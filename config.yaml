@@ -2,7 +2,25 @@
 #  Pilote YouTube — configuration (modifiable sur GitHub, icône crayon)
 # ============================================================
 
-videos_par_jour: 2                # Shorts par jour (complément des vidéos longues)
+videos_par_jour: 1                # Shorts par jour (complément des vidéos longues) : moins mais mieux
+
+# --- Identité de la chaîne : la même voix, le même personnage, les mêmes séries -------------
+identite:
+  chaine: "Faits Cachés"
+  promesse: "L'histoire cachée derrière ce dont tout le monde parle : enquêtes, mystères et vérités oubliées, sourcées et vérifiées."
+  regard: "Chaque vidéo apporte un regard propre : on recoupe les sources, on corrige les idées reçues et on explique ce que ça change aujourd'hui."
+  gardien:
+    nom: "le Gardien des Faits Cachés"
+    role: "Personnage fictif qui présente la chaîne : un archiviste mystérieux qui ouvre les dossiers, monte lui-même les vidéos et les referme. Il parle à la première personne lors de ses interventions, avec calme, précision et une pointe d'ironie. Il ne prétend jamais être une vraie personne."
+    voix: Charon
+    apparence: "A mysterious fictional archivist character called the Keeper: tall figure in a long dark teal wool coat with brass buttons, wide-brimmed black felt hat, deep red scarf, his face completely hidden in deep shadow under the hat brim (no visible face, no eyes), black leather gloves, holding an antique brass lantern with a warm amber flame"
+    style: "semi-realistic cinematic digital painting, moody chiaroscuro lighting, warm amber lantern light against cold blue shadows, floating dust, film grain, highly detailed, no text, no letters, no logo, no watermark"
+    poses:
+      ouverture: "He stands in a vast underground archive vault with endless shelves of old files and wooden drawers, lantern raised, facing the viewer, light beams through the dust, the character on the right third of the frame, wide shot"
+      montage: "He sits at a vintage film editing desk covered with old CRT monitors showing black and white archive footage, film reels, cables and handwritten notes, the lantern on the desk, three-quarter back view, glowing screens, medium shot"
+      enquete: "He stands in front of a large investigation corkboard covered with old photographs, maps and documents connected by red string, pointing at one photograph with a gloved finger, the lantern in his other hand, medium shot"
+      cloture: "He closes a thick old leather file box stamped with a red wax seal on a wooden table in the archive vault, the lantern beside it, medium close shot"
+    apparitions_longue: true     # interventions à l'écran : ouverture, relances, abonnement, clôture
 
 # --- Vidéos longues (format principal) : 16:9, chapitres, miniature, sous-titres ----------
 longue:
@@ -43,7 +61,7 @@ teaser:
 
 publication:
   publier: true                  # false = vidéo fabriquée et gardée dans GitHub, sans envoi YouTube
-  heures: ["12:30", "18:30"]     # heure de Paris de la 1re et de la 2e vidéo ; heure passée = publication immédiate
+  heures: ["18:30"]              # heure de Paris du Short ; heure passée = publication immédiate
   categorie_youtube: "27"        # 27 Éducation, 24 Divertissement, 25 Actualités
 
 # --- Stratégie : formats testés ; l'analyste réoriente vers ce qui fait des vues --------

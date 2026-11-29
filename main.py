@@ -5,6 +5,10 @@
   python main.py test                répétition générale d'un Short, sans aucun appel extérieur
   python main.py test-longue         répétition générale d'une vidéo longue, sans aucun appel extérieur
   python main.py diagnostic          vérifie chaque clé et chaque service gratuit, un par un
+  python main.py bilan               bilan de la semaine : statistiques, concurrents, stratégie, message Telegram
+  python main.py gardien [--vertical] portraits candidats du Gardien (personnage de la chaîne)
+  python main.py adopter-gardien N   range le jeu de portraits de graine N comme portraits officiels
+  python main.py message             envoie data/bilan/message.md sur Telegram
 """
 from __future__ import annotations
 
@@ -179,6 +183,29 @@ def cmd_diagnostic() -> int:
     return 0 if textes_ok and not essentiels else 1
 
 
+def cmd_gardien(vertical: bool) -> int:
+    from pipeline import gardien
+
+    r = gardien.generer_candidats(load_config(), paysage=not vertical)
+    log(f"Portraits : {json.dumps(r, ensure_ascii=False)}")
+    return 0 if any(r["jeux"].values()) else 1
+
+
+def cmd_message() -> int:
+    from pipeline.config import DATA
+    from pipeline.orchestre import notifier
+
+    f = DATA / "bilan" / "message.md"
+    if not f.exists():
+        log("Aucun message à envoyer.")
+        return 0
+    texte = f.read_text(encoding="utf-8").strip()
+    for k in range(0, len(texte), 3900):
+        notifier(texte[k:k + 3900])
+    log(f"Message envoyé ({len(texte)} caractères).")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Pilote Shorts")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -189,7 +216,28 @@ def main() -> int:
     sub.add_parser("test")
     sub.add_parser("test-longue")
     sub.add_parser("diagnostic")
+    sub.add_parser("bilan")
+    sub.add_parser("message")
+    g = sub.add_parser("gardien")
+    g.add_argument("--vertical", action="store_true")
+    ad = sub.add_parser("adopter-gardien")
+    ad.add_argument("graine", type=int)
+    ad.add_argument("--vertical", action="store_true")
     a = ap.parse_args()
+    if a.cmd == "gardien":
+        return cmd_gardien(a.vertical)
+    if a.cmd == "adopter-gardien":
+        from pipeline import gardien
+
+        faits = gardien.adopter(a.graine, paysage=not a.vertical)
+        log(f"Portraits officiels : {[str(f) for f in faits]}")
+        return 0 if faits else 1
+    if a.cmd == "message":
+        return cmd_message()
+    if a.cmd == "bilan":
+        from pipeline import bilan
+
+        return bilan.lancer(load_config())
     if a.cmd in ("video", "longue"):
         return cmd_video(a.forcer, longue=a.cmd == "longue")
     if a.cmd in ("test", "test-longue"):

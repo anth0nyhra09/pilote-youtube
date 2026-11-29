@@ -2,15 +2,13 @@ name: Pilote YouTube
 
 # Tout tourne seul. Heures en UTC (Paris = UTC+1 en hiver, UTC+2 en été).
 # - Vidéo longue : fabriquée tôt le matin les mardis, jeudis et samedis, publiée à 17 h 30 (heure de Paris).
-# - Shorts : 2 par jour, publiés à 12 h 30 et 18 h 30. Celui de 18 h 30 devient la bande-annonce
-#   de la vidéo longue du jour quand il y en a une.
+# - Short : 1 par jour, publié à 18 h 30. Les jours de vidéo longue, il en devient la bande-annonce.
 # - Les lancements de rattrapage ne font rien si la vidéo prévue existe déjà.
 on:
   schedule:
     - cron: "23 4 * * 2,4,6"    # vidéo longue
     - cron: "53 10 * * 2,4,6"   # rattrapage vidéo longue
-    - cron: "17 8 * * *"        # Short du midi
-    - cron: "17 14 * * *"       # Short du soir
+    - cron: "17 14 * * *"       # Short du jour (publié à 18 h 30)
     - cron: "47 19 * * *"       # rattrapage Shorts
   workflow_dispatch:
     inputs:
