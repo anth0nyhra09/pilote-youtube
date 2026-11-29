@@ -1,0 +1,30 @@
+{
+  "regles": [
+    {
+      "regle": "Conserver impérativement la structure narrative 'POV : tu...' et l'immersion visuelle subjective dans les 3 premières secondes de chaque Short.",
+      "pour": "scenariste",
+      "preuve": "La vidéo Tour Eiffel en POV génère 146 vues/jour avec 68,8 % de rétention, contre 24 vues/jour pour la vidéo classique sur le Tunnel sous la Manche.",
+      "depuis": "2026-11-29",
+      "source": "autopsie (meilleure contre moins bonne vidéo)"
+    },
+    {
+      "regle": "Privilégier les monuments, événements ou métiers iconiques créant une sensation physique (vertige, danger, froid).",
+      "pour": "redacteur",
+      "preuve": "1740 vues pour la Tour Eiffel (vertige) contre 322 vues pour Rome et 304 pour le Black Friday.",
+      "depuis": "2026-11-29",
+      "source": "autopsie (meilleure contre moins bonne vidéo)"
+    },
+    {
+      "regle": "Conserver impérativement la structure narrative 'POV : tu...' et l'immersion visuelle subjective dans les 3 premières secondes.",
+      "pour": "scenariste",
+      "depuis": "2026-11-29",
+      "source": "stratège (bilan du lundi)"
+    },
+    {
+      "regle": "Terminer chaque Short par une question ouverte ou un choix moral pour booster l'engagement.",
+      "pour": "scenariste",
+      "depuis": "2026-11-29",
+      "source": "stratège (bilan du lundi)"
+    }
+  ]
+}

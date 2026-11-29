@@ -1,0 +1,53 @@
+{
+  "vues": [
+    "7O3Dm1YCCq0",
+    "juCpZrMBtAU"
+  ],
+  "tactiques": [
+    {
+      "tactique": "Utiliser une structure d'évolution linéaire (du plus petit au plus grand, du moins dangereux au plus mortel).",
+      "application": "Appliquer ce format aux documentaires : 'L'évolution des armes secrètes' ou 'Les virus du moins au plus mortel' avec une barre de progression visuelle en haut de l'écran.",
+      "agent": "architecte",
+      "priorite": 5,
+      "preuve": "1,4 million de vues sur un concept de croissance infinie par paliers.",
+      "source": "HE WOULDN'T STOP GROWING.. — https://youtu.be/juCpZrMBtAU",
+      "le": "2026-11-29"
+    },
+    {
+      "tactique": "Comparaison d'échelle visuelle systématique pour créer un choc cognitif.",
+      "application": "Intégrer des silhouettes humaines ou des objets connus (Tour Eiffel, bus) à côté des faits présentés pour que l'IA génère des visuels qui frappent l'imaginaire sur la taille ou la puissance.",
+      "agent": "miniaturiste",
+      "priorite": 4,
+      "preuve": "La vidéo montre le parasite à côté d'un humain, puis d'un immeuble, puis d'un navire pour maintenir l'intérêt visuel.",
+      "source": "HE WOULDN'T STOP GROWING.. — https://youtu.be/juCpZrMBtAU",
+      "le": "2026-11-29"
+    },
+    {
+      "tactique": "Appel à l'action (CTA) intégré directement à la narration et aux enjeux.",
+      "application": "Le Gardien des Faits Cachés doit dire : 'Abonne-toi pour débloquer le dossier secret suivant' ou 'Seuls ceux qui s'abonnent survivront à ce qui arrive' au lieu d'un simple 'Abonnez-vous'.",
+      "agent": "redacteur",
+      "priorite": 4,
+      "preuve": "Utilisation du CTA 'Subscribe to save Tyler' à un moment de tension narrative.",
+      "source": "HE WOULDN'T STOP GROWING.. — https://youtu.be/juCpZrMBtAU",
+      "le": "2026-11-29"
+    },
+    {
+      "tactique": "Rythme de 'Level Up' avec changement visuel de l'avatar.",
+      "application": "Modifier l'apparence du Gardien (accessoires, aura, décor) toutes les 2 minutes au fur et à mesure que les faits deviennent plus sombres ou impressionnants.",
+      "agent": "architecte",
+      "priorite": 3,
+      "preuve": "Le personnage change de forme (mutation) à chaque étape clé, relançant l'attention du spectateur.",
+      "source": "HE WOULDN'T STOP GROWING.. — https://youtu.be/juCpZrMBtAU",
+      "le": "2026-11-29"
+    },
+    {
+      "tactique": "Gamification de la rétention par la promesse d'une fin spectaculaire.",
+      "application": "Annoncer dès l'accroche : 'À la fin de cette vidéo, vous verrez le fait qui a terrifié le gouvernement' pour forcer le visionnage complet.",
+      "agent": "scenariste",
+      "priorite": 5,
+      "preuve": "Promesse initiale : 'By the end of this video, I'll be big enough to eat the entire world'.",
+      "source": "HE WOULDN'T STOP GROWING.. — https://youtu.be/juCpZrMBtAU",
+      "le": "2026-11-29"
+    }
+  ]
+}

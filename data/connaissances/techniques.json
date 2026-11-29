@@ -1,0 +1,61 @@
+{
+  "vues": [
+    "Zom5x4pWhfA",
+    "MxbEQ0qa340",
+    "6UE5oE3_rzo"
+  ],
+  "analyses": [
+    {
+      "accroche": "La vidéo démarre par un basculement radical : du jour au lendemain, tout coûte un million de fois moins cher, sauf votre propre argent. Elle utilise des comparaisons visuelles immédiates (le prix d'une maison qui s'effondre) pour rendre l'absurde concret.",
+      "question_centrale": "Comment le monde réagirait-il si vous deveniez soudainement l'unique milliardaire d'une planète appauvrie par une dévaluation massive ?",
+      "rythme": "Plans ultra-courts (2-3 secondes), affichage dynamique des chiffres à l'écran, bruitages de caisse enregistreuse et musique entraînante qui souligne chaque découverte du protagoniste.",
+      "principes": [
+        "Le contraste extrême : opposer une situation banale à un chiffre astronomique pour créer un choc visuel.",
+        "L'escalade des enjeux : passer d'un petit achat (chewing-gum) à un geste de pouvoir (nourrir toute une école) pour maintenir l'intérêt.",
+        "La vulgarisation par l'objet : utiliser des éléments du quotidien (café, pizza) pour expliquer des mécanismes économiques complexes.",
+        "La boucle de curiosité : poser une règle dès le début et tester ses limites immédiatement par l'action."
+      ],
+      "titre": "L'utilisation du 'SAUF VOUS' crée un sentiment d'exclusivité et de pouvoir qui transforme une question théorique en un fantasme irrésistible.",
+      "a_eviter": "Le style d'animation trop enfantin qui pourrait décrédibiliser le sérieux de 'Faits Cachés' ; nous devons privilégier des images d'archives ou des reconstitutions IA plus sombres et mystérieuses.",
+      "video": "What If Everyones Money Shrank 1,000,000x EXCEPT Yours?",
+      "chaine": "Hypothtica",
+      "url": "https://youtu.be/Zom5x4pWhfA",
+      "le": "2026-11-29"
+    },
+    {
+      "accroche": "La vidéo s'ouvre sur un rappel d'une théorie célèbre de Game Theory, affirmant que le mystère de « Chica's Secret Party » est insoluble. Elle pose immédiatement la question centrale : et si ce mystère, considéré comme un échec par les experts, pouvait enfin être résolu ?",
+      "question_centrale": "Le mini-jeu « Chica's Secret Party » existe-t-il réellement, ou est-ce un canular élaboré ?",
+      "rythme": "Le rythme est soutenu, alternant entre des extraits de vidéos, des captures d'écran de livres, des animations 2D simples et des interventions face caméra. La musique est mystérieuse et rythmée, ponctuée par des effets sonores de type glitch.",
+      "principes": [
+        "Utiliser une 'boucle ouverte' dès le début : présenter une énigme comme insoluble pour mieux promettre sa résolution.",
+        "Adopter une posture de 'challenger' : se positionner comme celui qui va corriger les erreurs des plus grands créateurs du milieu.",
+        "Structurer le contenu autour d'une enquête : transformer une analyse de jeu en une quête de vérité avec des preuves visuelles.",
+        "Intégrer des éléments de narration visuelle : utiliser des reconstitutions ou des graphismes simples pour illustrer des points complexes sans saturer l'écran."
+      ],
+      "titre": "Le titre est cliquable car il interpelle directement une autorité du milieu (Game Theory) et promet une résolution définitive sur un sujet mystérieux.",
+      "a_eviter": "L'utilisation de théories basées sur des contenus fan-made présentés comme officiels sans un avertissement clair, ce qui pourrait nuire à la crédibilité de la chaîne.",
+      "video": "Dear Game Theory, I SOLVED Chica's Secret Party!",
+      "chaine": "WitheredCircle",
+      "url": "https://youtu.be/MxbEQ0qa340",
+      "le": "2026-11-29"
+    },
+    {
+      "accroche": "Le présentateur pose une question provocatrice sur les limites de la science, en utilisant des exemples absurdes pour susciter la curiosité. Il enchaîne immédiatement sur une promesse de classement des phénomènes réellement inexpliqués.",
+      "question_centrale": "Quels sont les phénomènes naturels que la science ne peut toujours pas expliquer ?",
+      "rythme": "Le rythme est soutenu et dynamique, alternant entre des plans serrés sur le présentateur, des incrustations d'images d'archives, des schémas explicatifs et des effets visuels simples. La musique est entraînante et souligne les moments de tension ou d'humour.",
+      "principes": [
+        "Utiliser une accroche qui remet en question une croyance commune pour capter l'attention.",
+        "Alterner entre des explications scientifiques et des moments d'humour pour maintenir l'engagement.",
+        "Utiliser des visuels variés (images d'archives, schémas, IA) pour illustrer les propos.",
+        "Créer un sentiment d'urgence ou de mystère dès le début de la vidéo.",
+        "Utiliser un personnage récurrent pour créer un lien avec l'audience."
+      ],
+      "titre": "L'utilisation du superlatif « plus grands » et de l'adjectif « inexpliqués » crée un fort sentiment de mystère et de curiosité.",
+      "a_eviter": "L'utilisation d'un ton trop sarcastique ou moqueur envers la science, qui pourrait discréditer le contenu, ainsi que des transitions trop rapides qui pourraient perdre le spectateur.",
+      "video": "Les 8 plus grands mystères NON RÉSOLUS de la science",
+      "chaine": "Max Bird",
+      "url": "https://youtu.be/6UE5oE3_rzo",
+      "le": "2026-11-29"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "constats": [
+    "Format 'POV' validé : la vidéo 'Tour Eiffel' génère 146 vues/jour, soit 5x plus que les autres sujets moins iconiques.",
+    "Rétention critique : les vidéos avec une sensation physique immédiate (vertige, danger) dépassent les 65% de rétention.",
+    "Le format documentaire classique sans immersion (Tunnel sous la Manche) est un échec d'audience (24 vues/jour).",
+    "La croissance des abonnés est corrélée aux Shorts les plus immersifs (3 abonnés gagnés sur le format POV)."
+  ],
+  "lecons_titres": [
+    "Utiliser systématiquement la structure 'POV : tu...' pour ancrer l'immersion.",
+    "Inclure un élément de tension ou de danger dans le titre (ex: 'Tu construis...').",
+    "Éviter les titres informatifs/encyclopédiques au profit de titres expérientiels."
+  ],
+  "lecons_miniatures": [
+    "Afficher un plan subjectif (POV) vertigineux dès la miniature.",
+    "Utiliser des contrastes visuels forts (ciel bleu vs structure métallique, ombre vs lumière).",
+    "Intégrer un élément de taille humaine pour donner l'échelle du monument ou du danger."
+  ],
+  "sujets_porteurs": [
+    "Grands chantiers historiques avec risque physique.",
+    "Métiers disparus ou extrêmes (gladiateur, mineur, explorateur).",
+    "Catastrophes naturelles vues de l'intérieur.",
+    "Secrets d'objets du quotidien à travers l'histoire.",
+    "Enquêtes sur des mystères non résolus iconiques."
+  ],
+  "a_eviter": [
+    "Les sujets traités comme des fiches Wikipédia (trop académiques).",
+    "L'abandon du format 'POV' pour des montages documentaires génériques.",
+    "Les accroches passives ('Pendant des siècles...')."
+  ],
+  "formats_prioritaires_longue": [
+    "recit_documentaire"
+  ],
+  "formats_prioritaires_short": [
+    "pov_immersif"
+  ],
+  "chaines_a_suivre": [
+    {
+      "id": "UCNxmsWPUrh9w3VSqgJnOyew",
+      "nom": "Enquête Choc",
+      "pourquoi": "Maîtrise la tension narrative et l'immersion dans des situations extrêmes."
+    },
+    {
+      "id": "UCoFxU7v0xVzmWFmhE_SDF8Q",
+      "nom": "SNIR",
+      "pourquoi": "Expertise dans la résolution de mystères et le maintien de la curiosité."
+    }
+  ],
+  "regles_apprises": [
+    {
+      "regle": "Conserver impérativement la structure narrative 'POV : tu...' et l'immersion visuelle subjective dans les 3 premières secondes.",
+      "pour": "scenariste",
+      "depuis": "2026-11-29",
+      "source": "stratège (bilan du lundi)"
+    },
+    {
+      "regle": "Privilégier les monuments, événements ou métiers iconiques créant une sensation physique (vertige, danger, froid).",
+      "pour": "redacteur"
+    },
+    {
+      "regle": "Terminer chaque Short par une question ouverte ou un choix moral pour booster l'engagement.",
+      "pour": "scenariste",
+      "depuis": "2026-11-29",
+      "source": "stratège (bilan du lundi)"
+    }
+  ],
+  "objectif_semaine": "Atteindre 150 vues/jour en moyenne sur les nouveaux Shorts et publier une première vidéo longue de 8 minutes.",
+  "message": "L'équipe, on a trouvé notre signature : l'immersion totale. Le 'POV' est notre moteur, il transforme un fait historique en expérience vécue. Pour cette semaine, on se concentre uniquement sur des sujets qui donnent le vertige ou provoquent une réaction physique immédiate. Gardez le rythme, soignez le sound design, et surtout, finissez chaque vidéo par une question qui force le spectateur à commenter. On vise la monétisation, un pas après l'autre.",
+  "semaine": "2026-11-29"
+}
