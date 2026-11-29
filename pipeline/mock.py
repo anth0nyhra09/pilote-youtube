@@ -183,6 +183,26 @@ def fake_llm(agent: str, user: str) -> str:
              "tags": ["notre-dame", "histoire de paris", "cathédrale"], "commentaire": "Tu l'as déjà visitée ?"}
     elif agent == "controle_final_long":
         r = {"publier": True, "note": 8, "problemes": []}
+    elif agent == "stratege":
+        r = {"constats": ["Les vidéos d'enquête retiennent mieux que les classements"],
+             "lecons_titres": ["Une question précise dans le titre"], "lecons_miniatures": ["Un seul sujet, gros plan"],
+             "sujets_porteurs": ["mystères historiques français"], "a_eviter": ["sujets trop généraux"],
+             "formats_prioritaires_longue": ["enquete_mystere"], "formats_prioritaires_short": ["pov_immersif"],
+             "chaines_a_suivre": [], "objectif_semaine": "Gagner 25 abonnés", "message": "Bilan de test."}
+    elif agent == "coach":
+        r = {"video_utile": True, "tactiques": [{"tactique": "Une question dans les 5 premières secondes",
+                                                 "application": "accroche du rédacteur", "agent": "redacteur",
+                                                 "priorite": 4, "preuve": "test"}]}
+    elif agent == "decortiqueur":
+        r = {"accroche": "test", "question_centrale": "test", "rythme": "plans de 3 s",
+             "principes": ["Montrer la fin dès le début"], "titre": "test", "a_eviter": ""}
+    elif agent == "autopsie":
+        r = {"meilleure": "a", "moins_bonne": "b", "pourquoi_meilleure": ["sujet intemporel"],
+             "pourquoi_moins_bonne": ["sujet daté"], "regles": [{"regle": "Préférer les sujets intemporels",
+                                                                  "pour": "veilleur", "preuve": "test"}],
+             "a_tester": ["accroche en question"], "message": "Autopsie de test."}
+    elif agent == "relanceur":
+        r = {"titre": "Le secret que personne n'a vu pendant 800 ans", "angle": "révélation"}
     elif agent == "diagnostic":
         return "OK"
     return json.dumps(r, ensure_ascii=False)
@@ -287,3 +307,24 @@ def fake_music(dest: Path) -> Path:
           f"aevalsrc='0.25*sin(2*PI*{f}*t)*(0.6+0.4*sin(2*PI*2*t))+0.15*sin(2*PI*{2 * f}*t)'"
           ":s=44100:d=200", "-ac", "2", str(dest)])
     return dest
+
+
+def fake_analytics(metrics: str, dimensions: str | None) -> list[dict]:
+    noms = metrics.split(",")
+    base = {m: 120 for m in noms}
+    if dimensions == "creatorContentType":
+        return [{"creatorContentType": "SHORTS", **base}, {"creatorContentType": "VIDEO_ON_DEMAND", **base}]
+    if dimensions == "insightTrafficSourceType":
+        return [{"insightTrafficSourceType": "SHORTS", **base}, {"insightTrafficSourceType": "RELATED_VIDEO", **base}]
+    if dimensions == "video":
+        return [{"video": "TEST_VIDEO_ID", **base}]
+    if dimensions == "day":
+        return [{"day": "2026-11-23", **base}]
+    return [base]
+
+
+def fake_videos(ids: list[str]) -> list[dict]:
+    return [{"id": f"v{i}", "titre": f"Le mystère {i} enfin résolu", "chaine": f"Chaîne {i % 3}",
+             "chaine_id": f"UC{i % 3}", "publie": "2026-11-20", "duree_s": 600 if i % 2 else 50,
+             "vues": 100000 * (i + 1), "likes": 900, "commentaires": 80, "vues_par_jour": 10000 * (i + 1),
+             "url": f"https://youtu.be/v{i}"} for i, _ in enumerate(ids)]

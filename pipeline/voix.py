@@ -32,6 +32,8 @@ def synthetiser(cfg: dict, gemini, direction: dict, phrases: list[str], dossier:
     if len(texte_dit) != len(phrases):
         texte_dit = phrases
     voix = direction.get("voix") or cfg["voix"]["signature"]
+    if cfg["voix"].get("imposer_signature"):  # la voix du Gardien : reconnaissable d'une vidéo à l'autre
+        voix = cfg["voix"]["signature"]
     if voix not in cfg["voix"]["casting"]:
         voix = cfg["voix"]["signature"]
     consigne = (direction.get("consigne") or cfg["voix"]["consigne_defaut"]).strip().rstrip(":")

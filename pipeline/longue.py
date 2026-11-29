@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import random
 import re
 import shutil
 import threading
@@ -13,7 +14,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from . import cloudflare, medias, montage, montage_long, musique, tendances, voix
-from .config import CleRefusee, log, mock_mode, nb_mots
+from .config import DATA, CleRefusee, log, mock_mode, nb_mots
+from .identite import serie
 from .orchestre import PARIS, Pilote, notifier, sauver_historique
 
 BLOC_MOTS = 520  # mots par appel de synthèse vocale (≈ 3 min d'audio)
@@ -66,13 +68,15 @@ class PiloteLong(Pilote):
         deja = "\n".join(f"- {s}" for s in self._deja())
         today = dt.datetime.now(PARIS).strftime("%A %d %B %Y")
         idees = self._ask("veilleur_long", f"Nous sommes le {today}.\n\n# Signaux\n{bloc}\n\n# Formats\n{formats}\n\n"
-                          f"# Analyste\n{json.dumps(analyse, ensure_ascii=False)}\n\n# Déjà traités\n{deja}")
+                          f"# Analyste\n{json.dumps(analyse, ensure_ascii=False)}\n\n# Déjà traités\n{deja}"
+                          + self._ctx("veilleur"))
         self._sauve("idees", idees)
         liste = idees.get("idees") or []
         if not liste:
             raise RuntimeError("le veilleur n'a proposé aucune idée")
         choix = self._ask("programmateur_long", "Idées (index à partir de 0) :\n" + json.dumps(liste, ensure_ascii=False)
-                          + f"\n\nAnalyste : {json.dumps(analyse, ensure_ascii=False)}\n\nDéjà traités :\n{deja}")
+                          + f"\n\nAnalyste : {json.dumps(analyse, ensure_ascii=False)}\n\nDéjà traités :\n{deja}"
+                          + self._ctx("veilleur"))
         idx = choix.get("choix", 0)
         base = liste[idx] if isinstance(idx, int) and 0 <= idx < len(liste) else liste[0]
         sujet = {**base, **{k: v for k, v in choix.items() if v}}
@@ -85,14 +89,23 @@ class PiloteLong(Pilote):
     def mots_vises(self) -> int:
         return int(self.L["minutes_cible"] * 60 * self.L["debit_cible"])
 
+    def structure(self) -> dict:
+        """Une structure de récit différente des 3 dernières vidéos longues (pas deux vidéos construites pareil)."""
+        toutes = self.L.get("structures") or [{"id": "libre", "description": "Structure libre la plus adaptée"}]
+        recentes = [h.get("structure") for h in self.mes_videos if h.get("structure")][-3:]
+        libres = [x for x in toutes if x["id"] not in recentes] or toutes
+        return random.choice(libres)
+
     def plan(self, sujet: dict, analyse: dict) -> dict:
         n_min, n_max = self.L["chapitres"]
         fmt = next((f for f in self.formats if f["id"] == sujet["format"]), self.formats[0])
+        self.structure_choisie = sujet.get("structure_imposee") or self.structure()
         demande = (f"Format : {fmt['id']} — {fmt['description']}\nSujet : {sujet.get('sujet')}\nAngle : "
                    f"{sujet.get('angle', '')}\nPromesse : {sujet.get('promesse', '')}\nSignal : {sujet.get('signal', '')}\n"
                    f"Durée visée : {self.L['minutes_cible']} minutes (≈ {self.mots_vises()} mots)\n"
                    f"Chapitres : une introduction (chapitre 0) puis {n_min} à {n_max} chapitres\n"
-                   f"Leçons de l'analyste : {analyse.get('lecons', [])}")
+                   f"Structure de récit imposée : {self.structure_choisie['id']} — {self.structure_choisie['description']}\n"
+                   f"Leçons de l'analyste : {analyse.get('lecons', [])}" + self._ctx("architecte"))
         plan = self._ask("architecte", demande)
         for _ in range(2):
             ch = [c for c in plan.get("chapitres", []) if isinstance(c, dict) and c.get("titre")]
@@ -107,12 +120,103 @@ class PiloteLong(Pilote):
         log(f"  plan : {len(plan['chapitres'])} chapitres — " + " | ".join(c["titre"] for c in plan["chapitres"]))
         return plan
 
+    MOMENTS = {
+        "ouverture": ("le Gardien se présente et ouvre le dossier (variation libre de « Je suis le Gardien des Faits "
+                      "Cachés. Ce dossier, je l'ai sorti des archives pour toi. Ouvrons-le. »)", "ouverture", None),
+        "abonnement": ("le Gardien coupe son montage un instant pour inviter, en une phrase brève et naturelle, à "
+                       "s'abonner pour les prochains dossiers", "abonnement", None),
+        "enquete": ("le Gardien fait le point : il relie les indices, montre une preuve ou un détail, et annonce la "
+                    "révélation qui arrive", None, None),
+        "montage": ("le Gardien commente son propre montage comme s'il montait la vidéo en direct (ex. : « J'arrête le "
+                    "montage une seconde… », « Regarde bien ce plan. »)", None, None),
+        "cloture": ("le Gardien referme le dossier (variation libre de « Dossier refermé. Mais d'autres attendent dans "
+                    "les archives. »), puis pose la question au public", None, "cloture"),
+    }
+
+    def apparitions_gardien(self, n: int, abo: int) -> dict[int, str]:
+        """Chapitre → moment d'intervention du Gardien à la fin de ce chapitre (il « présente et monte » la vidéo)."""
+        if not (self.cfg.get("identite", {}).get("gardien", {}).get("apparitions_longue")):
+            return {}
+        from . import gardien
+
+        if not gardien.image("ouverture", True):
+            return {}
+        a = {0: "ouverture", abo: "abonnement", n - 1: "cloture"}
+        milieu = max(abo + 1, round(n * 0.65))
+        if milieu < n - 1:
+            a[milieu] = "enquete"
+        if abo + 1 < milieu:
+            a[abo + 1 + (milieu - abo - 1) // 2] = "montage"
+        return a
+
+    def consigne_gardien(self, i: int, n: int) -> str:
+        from . import gardien
+
+        moment = getattr(self, "apparitions", {}).get(i)
+        if not moment:
+            return ""
+        texte, debut, fin = self.MOMENTS[moment]
+        dispo = gardien.disponibles(self.cfg, True)
+        deja = getattr(self, "poses_utilisees", set())
+        bib = "\n".join(f"  - {k} : {v.get('usage', '')}" + (" (déjà utilisée dans cette vidéo)" if k in deja else "")
+                        for k, v in dispo.items())
+        qui = "les 2 dernières phrases" if moment == "cloture" else "la ou les 2 dernières phrases"
+        regle = (f" La 1re posture doit être « {debut} »." if debut else "") + (
+            f" La dernière posture doit être « {fin} »." if fin else "")
+        return (f"\nIntervention du Gardien à l'écran : {qui} de ce chapitre sont dites par le Gardien à la première "
+                f"personne — {texte}. Courtes (8 à 20 mots), naturelles, utiles à l'histoire, jamais identiques d'une "
+                "vidéo à l'autre.\nChoisis 2 postures DIFFÉRENTES du Gardien qui illustrent exactement ce qu'il dit, "
+                f"dans l'ordre où elles apparaissent, sans reprendre une posture déjà utilisée.{regle}\nPostures :\n{bib}"
+                "\nAjoute au JSON : \"gardien_poses\": [\"<id>\", \"<id>\"]")
+
+    PREFERENCES = {
+        "ouverture": ["tiroir", "couloir", "lecture", "loupe"],
+        "abonnement": ["montage", "ecran"],
+        "enquete": ["enquete", "revelation", "loupe", "carte", "tiroir"],
+        "montage": ["montage", "ecran", "couloir", "lecture", "loupe"],
+        "cloture": ["lecture", "revelation", "couloir"],
+    }
+
+    def poses_valides(self, moment: str, proposees) -> list[str]:
+        """2 postures pour une intervention : existantes, différentes, adaptées au moment (« ouverture » seulement
+        à l'ouverture, « cloture » seulement à la clôture), si possible pas encore vues dans la vidéo."""
+        from . import gardien
+
+        dispo = set(gardien.disponibles(self.cfg, True))
+        deja = getattr(self, "poses_utilisees", set())
+        _, debut, fin = self.MOMENTS[moment]
+        interdit = {"ouverture", "cloture"} - {debut, fin}
+        ok = [x for x in dict.fromkeys(proposees or []) if isinstance(x, str) and x in dispo and x not in interdit]
+        if debut and debut in dispo:
+            ok = [debut] + [x for x in ok if x != debut]
+        if fin and fin in dispo:
+            ok = [x for x in ok if x != fin]
+        besoin = 2 - (1 if fin and fin in dispo else 0)
+        ok = ok[:besoin]
+        candidats = [x for x in dict.fromkeys(self.PREFERENCES.get(moment, []) + sorted(dispo))
+                     if x in dispo and x not in interdit and x not in ok and x != fin]
+        for x in sorted(candidats, key=lambda x: x in deja):  # d'abord les postures pas encore vues
+            if len(ok) >= besoin:
+                break
+            ok.append(x)
+        if fin and fin in dispo:
+            ok.append(fin)
+        self.poses_utilisees = deja | set(ok)
+        return ok
+
     def rediger(self, plan: dict) -> list[list[str]]:
         chapitres = plan["chapitres"]
         total = self.mots_vises()
         intro = min(170, total // 8)
         par_chapitre = (total - intro) // max(1, len(chapitres) - 1)
         abo = plan.get("abonnement_apres_chapitre")
+        if not isinstance(abo, int) or not 1 <= abo < len(chapitres) - 1:
+            abo = max(1, round(len(chapitres) * 0.35))
+            plan["abonnement_apres_chapitre"] = abo
+        self.apparitions = self.apparitions_gardien(len(chapitres), abo)
+        self.poses_gardien: dict[int, list[str]] = {}
+        self.poses_utilisees: set[str] = set()
+        ctx = self._ctx("redacteur")
         textes: list[list[str]] = []
         resume_plan = json.dumps({"titre": plan.get("titre_travail"), "promesse": plan.get("promesse"),
                                   "chapitres": [{"n": i, "titre": c["titre"], "points": c.get("points")}
@@ -125,22 +229,29 @@ class PiloteLong(Pilote):
                        f"Points : {ch.get('points', [])}\nRelance de fin : {ch.get('relance', '')}\n"
                        f"Dernier chapitre : {'oui' if i == len(chapitres) - 1 else 'non'}\n"
                        f"Appel à l'abonnement à la fin de ce chapitre : {'oui' if abo == i else 'non'}\n"
-                       f"Fin du chapitre précédent : {precedent}\nMots visés : {cible}")
+                       f"Fin du chapitre précédent : {precedent}\nMots visés : {cible}\n"
+                       + self.consigne_gardien(i, len(chapitres)) + ctx)
             phrases: list[str] = []
+            proposees = None
             for essai in range(2):
                 r = self._ask("redacteur", demande if essai == 0 else demande + f"\n\nTa version faisait "
                               f"{sum(nb_mots(p) for p in phrases)} mots : respecte {cible} mots (± 10 %).")
                 phrases = [p.strip() for p in r.get("phrases", []) if isinstance(p, str) and nb_mots(p) >= 2]
+                proposees = r.get("gardien_poses")
                 if 0.75 * cible <= sum(nb_mots(p) for p in phrases) <= 1.35 * cible:
                     break
             if len(phrases) < 3:
                 raise RuntimeError(f"chapitre {i} vide")
             textes.append(phrases)
+            if i in self.apparitions:
+                self.poses_gardien[i] = self.poses_valides(self.apparitions[i], proposees)
+                log(f"  Gardien ({self.apparitions[i]}) : {' → '.join(self.poses_gardien[i])}")
             log(f"  chapitre {i} « {ch['titre']} » : {len(phrases)} phrases, {sum(nb_mots(p) for p in phrases)} mots")
         return textes
 
     def verifier_tout(self, sujet: dict, textes: list[list[str]]) -> list[list[str]]:
         contexte = tendances.wikipedia_contexte(sujet.get("sujet", ""), n=3)
+        self.sources_wiki = re.findall(r"\[Wikipédia — ([^\]]+)\]", contexte or "")
 
         def un(i: int) -> list[str]:
             try:
@@ -265,6 +376,7 @@ class PiloteLong(Pilote):
         plans = montage_long.decouper(v["mots"], len(phrases), total, self.L["plan_min"], self.L["plan_max"])
         for k, p in enumerate(plans):
             p["k"], p["chapitre"] = k, chap_de[p["phrase"]]
+        self.placer_gardien(plans, textes)
         log(f"  {len(plans)} plans à illustrer ({total / max(1, len(plans)):.1f} s en moyenne)")
         ia_restantes = [self.L["images_ia_max"]]
         secours_ia = [self.L.get("images_ia_secours", 8)]  # en plus, si aucune vraie image n'est trouvée
@@ -274,7 +386,7 @@ class PiloteLong(Pilote):
         dossier.mkdir(exist_ok=True)
 
         def chapitre(c: int) -> None:
-            mes = [p for p in plans if p["chapitre"] == c]
+            mes = [p for p in plans if p["chapitre"] == c and not p.get("fichier")]
             if not mes:
                 return
             lignes = "\n".join(f"{p['k']} | {p['fin'] - p['debut']:.1f} s | « {phrases[p['phrase']]} »" for p in mes)
@@ -414,6 +526,34 @@ class PiloteLong(Pilote):
             f"{n_ia} images IA" + (f", {n_rep} plans réutilisés (autre passage)" if n_rep else ""))
         return plans
 
+    def placer_gardien(self, plans: list[dict], textes: list[list[str]]) -> None:
+        """Le Gardien apparaît sur ses phrases (fin des chapitres prévus) : ses postures s'enchaînent d'un plan à
+        l'autre, avec un mouvement de caméra, pour donner l'impression qu'il bouge."""
+        from . import gardien
+
+        fin_chap, n = [], 0
+        for ch in textes:
+            n += len(ch)
+            fin_chap.append(n - 1)
+        total = 0
+        for c, moment in sorted(getattr(self, "apparitions", {}).items()):
+            poses = [x for x in getattr(self, "poses_gardien", {}).get(c, []) if gardien.image(x, True)]
+            if not poses or c >= len(fin_chap):
+                continue
+            nb_ph = 2 if moment == "cloture" or len(poses) > 1 else 1
+            debut_ph = max(fin_chap[c] - nb_ph + 1, (fin_chap[c - 1] + 1) if c else 0)
+            mes = [q for q in plans if debut_ph <= q["phrase"] <= fin_chap[c]][:4]
+            if not mes:
+                continue
+            # répartit les postures dans l'ordre sur les plans (la dernière garde la fin)
+            for j, p in enumerate(mes):
+                pose = poses[min(j * len(poses) // len(mes), len(poses) - 1)]
+                p.update(fichier=gardien.image(pose, True), est_video=False, credit=None, media=f"gardien_{pose}",
+                         source="gardien", depart=0.0, mouvement_force="lent_avant" if j % 2 == 0 else "lent_arriere")
+                total += 1
+        if total:
+            log(f"  le Gardien apparaît sur {total} plans")
+
     # ------------------------------------------------------------------ 6. monteur
     def monteur_long(self, plan: dict, plans: list[dict], phrases: list[str]) -> list[dict]:
         callouts = []
@@ -530,7 +670,7 @@ class PiloteLong(Pilote):
     def miniature(self, plan: dict, textes: list[list[str]], plans: list[dict], titre: str) -> Path | None:
         try:
             r = self._ask("miniaturiste", f"Titre : {titre}\nPromesse : {plan.get('promesse')}\nÉpoque/lieu : "
-                          f"{plan.get('epoque_lieu')}\nRésumé : " + " ".join(textes[0])[:1500])
+                          f"{plan.get('epoque_lieu')}\nRésumé : " + " ".join(textes[0])[:1500] + self._ctx("miniaturiste"))
         except Exception as e:  # noqa: BLE001
             log(f"  ! miniaturiste : {str(e)[:100]}")
             r = {}
@@ -565,6 +705,7 @@ class PiloteLong(Pilote):
         try:
             qa = self._ask("controle_miniature", f"Titre : {titre}", fichiers=[self.dossier / "miniatures_AB.jpg"])
             choix = 1 if str(qa.get("choix", "A")).strip().upper().startswith("B") else 0
+            self.miniature_b = faites[1 - choix]
             log(f"  miniature {'AB'[choix]} retenue ({qa.get('note')}/10)")
         except Exception:  # noqa: BLE001
             choix = 0
@@ -577,7 +718,7 @@ class PiloteLong(Pilote):
                       f"Mots-clés recherchés : {plan.get('mots_cles_seo', [])}\nChapitres : "
                       + " | ".join(c["titre"] for c in chapitres)
                       + "\nDébut du texte : " + " ".join(textes[0])[:1200]
-                      + f"\n\nLeçons de l'analyste : {analyse.get('lecons', [])}")
+                      + f"\n\nLeçons de l'analyste : {analyse.get('lecons', [])}" + self._ctx("community_manager"))
         titre = re.sub(r"#\w+", "", (t.get("titre") or sujet.get("titre_provisoire") or plan.get("titre_travail", ""))
                        ).strip()[:100]
         # chapitres YouTube : 00:00 en premier, au moins 10 s chacun
@@ -594,8 +735,15 @@ class PiloteLong(Pilote):
         if credits_images:
             sources.append("Archives (Wikimedia Commons) :\n" + "\n".join(f"- {c}" for c in credits_images[:25]))
         sources += credits_musique
-        sources.append("Voix off et certaines illustrations générées par IA. Faits vérifiés avant publication.")
-        description = (t.get("description", "").strip() + "\n\n⏱ Chapitres\n" + "\n".join(lignes)
+        wiki = getattr(self, "sources_wiki", [])
+        if wiki:
+            sources.insert(0, "Pour aller plus loin :\n" + "\n".join(
+                f"- Wikipédia — {w} : https://fr.wikipedia.org/wiki/{w.replace(' ', '_')}" for w in wiki[:4]))
+        sources.append("Voix off et certaines illustrations générées par IA. Faits vérifiés avant publication. "
+                       "Le Gardien des Faits Cachés est un personnage fictif.")
+        nom_serie = serie(self.cfg, sujet.get("format", ""), True)
+        entete = f"📁 {nom_serie} — un dossier du Gardien des Faits Cachés\n\n" if nom_serie else ""
+        description = (entete + t.get("description", "").strip() + "\n\n⏱ Chapitres\n" + "\n".join(lignes)
                        + "\n\nSources et crédits\n" + "\n".join(sources))
         if len(description) > 4900:
             description = description[:4890].rsplit("\n", 1)[0]
@@ -627,9 +775,10 @@ class PiloteLong(Pilote):
                 sujet = self.choisir_sujet(analyse)
                 self._sauve("sujet", sujet)
                 entree.update(format=sujet["format"], theme=sujet.get("theme"), sujet=sujet.get("sujet"),
-                              signal=sujet.get("signal"))
+                              signal=sujet.get("signal"), serie=serie(self.cfg, sujet["format"], True) or None)
             with self.etape("3/12 Architecte + rédacteur"):
                 plan = self.plan(sujet, analyse)
+                entree["structure"] = self.structure_choisie["id"]
                 self._sauve("plan", plan)
                 textes = self.rediger(plan)
             with self.etape("4/12 Vérificateur"):
@@ -688,6 +837,13 @@ class PiloteLong(Pilote):
                                   statut="programmee" if quand else "publiee")
                     if mini:
                         entree["miniature"] = self.yt.miniature(vid, mini)
+                    if getattr(self, "miniature_b", None) and vid != "TEST_VIDEO_ID":
+                        (DATA / "miniatures").mkdir(parents=True, exist_ok=True)
+                        shutil.copy(self.miniature_b, DATA / "miniatures" / f"{vid}_B.jpg")
+                        entree["miniature_b"] = f"data/miniatures/{vid}_B.jpg"
+                    if entree.get("serie"):
+                        self.yt.ajouter_a_serie(vid, f"{entree['serie']} | Faits Cachés",
+                                                f"Les dossiers « {entree['serie']} » du Gardien des Faits Cachés.")
                     entree["sous_titres"] = self.yt.sous_titres(vid, srt)
                     if quand:
                         entree["commentaire_en_attente"] = meta.get("commentaire")

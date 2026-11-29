@@ -67,7 +67,10 @@ def normaliser(plans: list[dict], decisions: list[dict], est_video: list[bool]) 
         if k > 0 and plans[k - 1].get("transition") not in ("cut", "fondu") and tr not in ("cut", "fondu"):
             tr = "cut"  # jamais deux transitions spectaculaires d'affilée
         mv = d.get("mouvement")
-        if est_video[k]:
+        if p.get("mouvement_force"):  # le Gardien : mouvements alternés imposés (impression d'animation)
+            p["mouvement"] = p["mouvement_force"]
+            tr = "cut" if tr not in ("cut", "fondu") else tr
+        elif est_video[k]:
             p["mouvement"] = mv if mv in MOUVEMENTS else "fixe"  # une vraie vidéo bouge déjà toute seule
         else:
             p["mouvement"] = mv if mv in MOUVEMENTS_LONGS else MOUVEMENTS_LONGS[k % len(MOUVEMENTS_LONGS)]

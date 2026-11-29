@@ -15,7 +15,20 @@ import requests
 from .config import DATA, ROOT, Compteur, log, mock_mode, retry
 
 DOSSIER = ROOT / "assets" / "gardien"
-POSES = ("ouverture", "montage", "enquete", "cloture")
+POSES = ("ouverture", "montage", "enquete", "cloture")  # postures de base (les autres sont dans config.yaml)
+
+
+def poses(cfg: dict) -> dict[str, dict]:
+    """Bibliothèque de postures {id: {prompt, usage}} (config.yaml)."""
+    out = {}
+    for k, v in (cfg.get("identite", {}).get("gardien", {}).get("poses") or {}).items():
+        out[k] = v if isinstance(v, dict) else {"prompt": v, "usage": ""}
+    return out
+
+
+def disponibles(cfg: dict, paysage: bool = True) -> dict[str, dict]:
+    """Postures dont le portrait officiel existe."""
+    return {k: v for k, v in poses(cfg).items() if image(k, paysage)}
 
 
 def image(pose: str, paysage: bool = True) -> Path | None:
@@ -46,10 +59,15 @@ def _flux(cfg: dict, prompt: str, dest: Path, larg: int, haut: int, seed: int, r
     return _ecrire_image(_verifie(r, "portrait du Gardien")["image"], dest)
 
 
-def generer_candidats(cfg: dict, paysage: bool = True, graines: tuple[int, ...] = (7, 21, 63)) -> dict:
-    """Pour chaque graine : le portrait d'ouverture, puis les 3 autres poses avec ce portrait en référence
-    (même personnage). Renvoie {graine: {pose: fichier}} et une planche de comparaison."""
+def generer_candidats(cfg: dict, paysage: bool = True, graines: tuple[int, ...] = (7, 21, 63),
+                      seulement: list[str] | None = None) -> dict:
+    """Pour chaque graine : le portrait d'ouverture, puis les autres postures avec ce portrait en référence
+    (même personnage). Si le portrait officiel d'ouverture existe, il sert de référence à toutes les postures
+    demandées (seulement=…). Renvoie {graine: {pose: fichier}} et une planche de comparaison."""
     g = cfg["identite"]["gardien"]
+    bib = poses(cfg)
+    officiel = image("ouverture", True)
+    liste = seulement or list(POSES)
     larg, haut = cfg["images"]["largeur"], cfg["images"]["hauteur"]
     if paysage:
         larg, haut = haut, larg
@@ -60,8 +78,10 @@ def generer_candidats(cfg: dict, paysage: bool = True, graines: tuple[int, ...] 
     jeux: dict[int, dict[str, Path]] = {}
     for graine in graines:
         jeux[graine] = {}
-        for pose in POSES:
-            prompt = (f"{g['apparence']}. {g['poses'][pose]}. {g['style']}"
+        if officiel and seulement:
+            jeux[graine]["ouverture"] = officiel
+        for pose in liste:
+            prompt = (f"{g['apparence']}. {bib[pose]['prompt']}. {g['style']}"
                       + (f". {'Wide 16:9 frame' if paysage else 'Vertical 9:16 frame, character centered'}"))
             if pose != "ouverture" and jeux[graine].get("ouverture"):
                 prompt = "The exact same character as in the reference image (same coat, hat, scarf, lantern). " + prompt
@@ -85,10 +105,11 @@ def generer_candidats(cfg: dict, paysage: bool = True, graines: tuple[int, ...] 
     from PIL import Image, ImageDraw
 
     tw, th = (480, 270) if paysage else (216, 384)
-    planche = Image.new("RGB", (tw * len(POSES), th * len(graines)), (0, 0, 0))
+    planche = Image.new("RGB", (tw * min(len(liste), 4), th * len(graines) * -(-len(liste) // 4)), (0, 0, 0))
     d = ImageDraw.Draw(planche)
-    for ligne, graine in enumerate(graines):
-        for col, pose in enumerate(POSES):
+    for g_i, graine in enumerate(graines):
+        for n_pose, pose in enumerate(liste):
+            col, ligne = n_pose % 4, g_i * -(-len(liste) // 4) + n_pose // 4
             f = jeux[graine].get(pose)
             if f:
                 planche.paste(Image.open(f).convert("RGB").resize((tw, th)), (col * tw, ligne * th))
@@ -113,7 +134,7 @@ def adopter(graine: int, paysage: bool = True) -> list[Path]:
 
     suffixe = "16x9" if paysage else "9x16"
     faits = []
-    for pose in POSES:
+    for pose in [p.stem.split("_", 1)[1].rsplit("_", 1)[0] for p in (DOSSIER / "candidats").glob(f"{graine}_*_{suffixe}.*")]:
         src = next((DOSSIER / "candidats").glob(f"{graine}_{pose}_{suffixe}.*"), None)
         if src:
             dest = DOSSIER / f"{pose}_{suffixe}.jpg"

@@ -1,0 +1,108 @@
+"""Identité de la chaîne « Faits Cachés » : séries, Gardien, stratégie de la semaine et savoir accumulé,
+résumés pour les agents."""
+from __future__ import annotations
+
+import json
+
+from .config import DATA
+
+STRATEGIE = DATA / "strategie.json"
+SAVOIR = DATA / "connaissances"
+LECONS = DATA / "lecons.json"
+
+
+def _lire(f, defaut):
+    try:
+        return json.loads(f.read_text(encoding="utf-8")) if f.exists() else defaut
+    except Exception:  # noqa: BLE001
+        return defaut
+
+
+def connaissances_texte(pour: str = "tous") -> str:
+    """Ce que le Coach et le Décortiqueur ont appris (pour les agents d'écriture)."""
+    lignes = []
+    tech = _lire(SAVOIR / "techniques.json", {}).get("analyses", [])[-6:]
+    principes = list(dict.fromkeys(p for a in tech for p in a.get("principes", [])))[-12:]
+    if principes:
+        lignes.append("Techniques observées dans les succès concurrents (principes, à transposer sans copier) :\n- "
+                      + "\n- ".join(principes))
+    tac = _lire(SAVOIR / "croissance.json", {}).get("tactiques", [])
+    tac = [t for t in tac if pour == "tous" or t.get("agent") in (pour, "tous")]
+    tac = list({t.get("tactique"): t for t in tac}.values())
+    tac = sorted(tac, key=lambda t: -int(t.get("priorite", 0) or 0))[:10]
+    if tac:
+        lignes.append("Tactiques de croissance retenues par le Coach :\n- "
+                      + "\n- ".join(f"{t.get('tactique')} → {t.get('application')}" for t in tac))
+    return "\n\n".join(lignes)[:3000]
+
+
+def strategie_texte() -> str:
+    """La stratégie de la semaine, résumée pour les agents (vide s'il n'y en a pas encore)."""
+    if not STRATEGIE.exists():
+        return ""
+    try:
+        s = json.loads(STRATEGIE.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return ""
+    lignes = [f"Stratégie de la semaine du {s.get('semaine', '?')} (bilan des statistiques et des concurrents) :"]
+    for cle, nom in (("constats", "Constats"), ("sujets_porteurs", "Sujets qui marchent"),
+                     ("a_eviter", "À éviter"), ("lecons_titres", "Titres"), ("lecons_miniatures", "Miniatures"),
+                     ("formats_prioritaires_longue", "Formats longs prioritaires"),
+                     ("formats_prioritaires_short", "Formats Shorts prioritaires"),
+                     ("consignes", "Consignes du bilan Claude")):
+        v = s.get(cle)
+        if v:
+            lignes.append(f"- {nom} : " + (" ; ".join(map(str, v)) if isinstance(v, list) else str(v)))
+    return "\n".join(lignes)[:3500]
+
+
+
+
+def lecons_texte(pour: str = "tous") -> str:
+    """Carnet de leçons : règles apprises (statistiques, erreurs corrigées) que les agents ne doivent plus enfreindre."""
+    regles = [r for r in _lire(LECONS, {}).get("regles", []) if isinstance(r, dict) and r.get("regle")
+              and (pour == "tous" or r.get("pour", "tous") in (pour, "tous"))]
+    if not regles:
+        return ""
+    return ("Carnet de leçons (règles apprises, à respecter absolument) :\n- "
+            + "\n- ".join(r["regle"] for r in regles[-25:]))[:3000]
+
+
+def ajouter_lecons(regles: list, source: str) -> int:
+    """Ajoute des règles au carnet (sans doublon). Renvoie le nombre de règles nouvelles."""
+    import datetime as dt
+
+    base = _lire(LECONS, {"regles": []})
+    connues = {r.get("regle", "").strip().lower() for r in base["regles"]}
+    n = 0
+    for r in regles or []:
+        if isinstance(r, str):
+            r = {"regle": r}
+        if not isinstance(r, dict) or not r.get("regle") or r["regle"].strip().lower() in connues:
+            continue
+        r.setdefault("pour", "tous")
+        r.update(depuis=dt.date.today().isoformat(), source=source)
+        base["regles"].append(r)
+        connues.add(r["regle"].strip().lower())
+        n += 1
+    base["regles"] = base["regles"][-60:]
+    LECONS.write_text(json.dumps(base, ensure_ascii=False, indent=2), encoding="utf-8")
+    return n
+
+
+def serie(cfg: dict, format_id: str, longue: bool) -> str:
+    formats = cfg["longue"]["formats"] if longue else cfg["strategie"]["formats"]
+    return next((f.get("serie", "") for f in formats if f["id"] == format_id), "")
+
+
+def bloc_identite(cfg: dict) -> str:
+    i = cfg.get("identite") or {}
+    g = i.get("gardien") or {}
+    return (f"Chaîne : {i.get('chaine', '')} — {i.get('promesse', '')}\n{i.get('regard', '')}\n"
+            f"Présentateur : {g.get('nom', '')}. {g.get('role', '')}")
+
+
+def contexte_agents(cfg: dict, pour: str = "tous") -> str:
+    """Identité + stratégie de la semaine + savoir du Coach et du Décortiqueur, en un bloc pour les agents."""
+    morceaux = [bloc_identite(cfg), lecons_texte(pour), strategie_texte(), connaissances_texte(pour)]
+    return "\n\n".join(m for m in morceaux if m)

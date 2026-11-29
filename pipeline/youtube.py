@@ -200,3 +200,133 @@ class YouTube:
         except Exception as e:  # noqa: BLE001
             log(f"  (rétention indisponible : {str(e)[:100]})")
         return out
+
+    # ------------------------------------------------------------------ bilan de la semaine
+    def analytics(self, debut: str, fin: str, metrics: str, dimensions: str | None = None,
+                  filters: str | None = None, sort: str | None = None, n: int | None = None) -> list[dict]:
+        """Rapport YouTube Analytics de la chaîne : liste de lignes {colonne: valeur}."""
+        if mock_mode():
+            from .mock import fake_analytics
+
+            return fake_analytics(metrics, dimensions)
+        params = {"ids": "channel==MINE", "startDate": debut, "endDate": fin, "metrics": metrics}
+        for k, v in (("dimensions", dimensions), ("filters", filters), ("sort", sort), ("maxResults", n)):
+            if v:
+                params[k] = v
+        r = requests.get("https://youtubeanalytics.googleapis.com/v2/reports", headers=self._h(), params=params,
+                         timeout=30)
+        if r.status_code != 200:
+            raise RuntimeError(f"Analytics HTTP {r.status_code} : {r.text[:200]}")
+        j = r.json()
+        noms = [c["name"] for c in j.get("columnHeaders", [])]
+        return [dict(zip(noms, ligne)) for ligne in j.get("rows") or []]
+
+    @staticmethod
+    def _duree_iso(d: str) -> int:
+        import re
+
+        m = re.match(r"P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", d or "")
+        if not m:
+            return 0
+        j, h, mi, s = (int(x or 0) for x in m.groups())
+        return j * 86400 + h * 3600 + mi * 60 + s
+
+    def details(self, ids: list[str]) -> list[dict]:
+        """Titre, chaîne, vues, durée et âge de n'importe quelles vidéos publiques (concurrents compris)."""
+        if mock_mode():
+            from .mock import fake_videos
+
+            return fake_videos(ids)
+        out, maintenant = [], dt.datetime.now(dt.timezone.utc)
+        for k in range(0, len(ids), 50):
+            for v in self._get("videos", part="snippet,statistics,contentDetails", id=",".join(ids[k:k + 50]))["items"]:
+                sn, st = v["snippet"], v.get("statistics", {})
+                pub = dt.datetime.fromisoformat(sn["publishedAt"].replace("Z", "+00:00"))
+                jours = max((maintenant - pub).total_seconds() / 86400, 0.5)
+                vues = int(st.get("viewCount", 0))
+                out.append({"id": v["id"], "titre": sn["title"], "chaine": sn["channelTitle"],
+                            "chaine_id": sn["channelId"], "publie": sn["publishedAt"][:10],
+                            "duree_s": self._duree_iso(v["contentDetails"].get("duration", "")), "vues": vues,
+                            "likes": int(st.get("likeCount", 0)), "commentaires": int(st.get("commentCount", 0)),
+                            "vues_par_jour": round(vues / jours), "url": f"https://youtu.be/{v['id']}"})
+        return out
+
+    def recherche(self, q: str, jours: int = 30, duree: str | None = None, n: int = 15) -> list[dict]:
+        """Vidéos francophones les plus vues sur une requête, publiées ces derniers jours (100 unités de quota)."""
+        if mock_mode():
+            from .mock import fake_videos
+
+            return fake_videos([f"{q}-{i}" for i in range(4)])
+        apres = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=jours)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        params = {"part": "id", "q": q, "type": "video", "order": "viewCount", "regionCode": "FR",
+                  "relevanceLanguage": "fr", "publishedAfter": apres, "maxResults": n}
+        if duree:
+            params["videoDuration"] = duree
+        ids = [it["id"]["videoId"] for it in self._get("search", **params).get("items", [])]
+        return self.details(ids)
+
+    def dernieres_videos(self, chaine_id: str, n: int = 10) -> list[dict]:
+        """Dernières vidéos d'une chaîne de référence (3 unités de quota)."""
+        if mock_mode():
+            from .mock import fake_videos
+
+            return fake_videos([f"{chaine_id}-{i}" for i in range(3)])
+        it = self._get("channels", part="contentDetails", id=chaine_id).get("items") or []
+        if not it:
+            return []
+        uploads = it[0]["contentDetails"]["relatedPlaylists"]["uploads"]
+        items = self._get("playlistItems", part="contentDetails", playlistId=uploads, maxResults=n).get("items", [])
+        return self.details([x["contentDetails"]["videoId"] for x in items])
+
+    # ------------------------------------------------------------------ séries = playlists
+    def ajouter_a_serie(self, video_id: str, serie: str, description: str = "") -> bool:
+        """Range la vidéo dans la playlist de sa série (créée au besoin). Les playlists font enchaîner les vidéos."""
+        if mock_mode() or not serie or not video_id:
+            return True
+        from .config import DATA
+
+        f = DATA / "playlists.json"
+        connues = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+        try:
+            pid = connues.get(serie)
+            if not pid:
+                for p in self._get("playlists", part="snippet", mine="true", maxResults=50).get("items", []):
+                    if p["snippet"]["title"].strip().lower() == serie.lower():
+                        pid = p["id"]
+                if not pid:
+                    r = requests.post(f"{API}/playlists", params={"part": "snippet,status"}, headers=self._h(),
+                                      timeout=30, json={"snippet": {"title": serie, "description": description[:4900],
+                                                                    "defaultLanguage": "fr"},
+                                                        "status": {"privacyStatus": "public"}})
+                    r.raise_for_status()
+                    pid = r.json()["id"]
+                    log(f"  ✓ playlist créée : {serie}")
+                connues[serie] = pid
+                f.write_text(json.dumps(connues, ensure_ascii=False, indent=2), encoding="utf-8")
+            r = requests.post(f"{API}/playlistItems", params={"part": "snippet"}, headers=self._h(), timeout=30,
+                              json={"snippet": {"playlistId": pid,
+                                                "resourceId": {"kind": "youtube#video", "videoId": video_id}}})
+            r.raise_for_status()
+            log(f"  ✓ ajoutée à la série « {serie} »")
+            return True
+        except Exception as e:  # noqa: BLE001
+            log(f"  ! playlist « {serie} » : {str(e)[:150]}")
+            return False
+
+    def changer_titre(self, video_id: str, titre: str) -> bool:
+        """Nouveau titre (le Relanceur). On renvoie le snippet complet, comme l'exige l'API."""
+        if mock_mode():
+            log(f"  [test] nouveau titre simulé : {titre}")
+            return True
+        it = self._get("videos", part="snippet", id=video_id).get("items") or []
+        if not it:
+            return False
+        sn = it[0]["snippet"]
+        corps = {"id": video_id, "snippet": {k: sn[k] for k in ("description", "tags", "categoryId", "defaultLanguage",
+                                                                 "defaultAudioLanguage") if k in sn}}
+        corps["snippet"]["title"] = titre[:100]
+        r = requests.put(f"{API}/videos", params={"part": "snippet"}, headers=self._h(), json=corps, timeout=30)
+        if r.status_code >= 300:
+            log(f"  ! nouveau titre refusé ({r.status_code}) : {r.text[:200]}")
+            return False
+        return True

@@ -15,12 +15,65 @@ identite:
     voix: Charon
     apparence: "A mysterious fictional archivist character called the Keeper: tall figure in a long dark teal wool coat with brass buttons, wide-brimmed black felt hat, deep red scarf, his face completely hidden in deep shadow under the hat brim (no visible face, no eyes), black leather gloves, holding an antique brass lantern with a warm amber flame"
     style: "semi-realistic cinematic digital painting, moody chiaroscuro lighting, warm amber lantern light against cold blue shadows, floating dust, film grain, highly detailed, no text, no letters, no logo, no watermark"
-    poses:
-      ouverture: "He stands in a vast underground archive vault with endless shelves of old files and wooden drawers, lantern raised, facing the viewer, light beams through the dust, the character on the right third of the frame, wide shot"
-      montage: "He sits at a vintage film editing desk covered with old CRT monitors showing black and white archive footage, film reels, cables and handwritten notes, the lantern on the desk, three-quarter back view, glowing screens, medium shot"
-      enquete: "He stands in front of a large investigation corkboard covered with old photographs, maps and documents connected by red string, pointing at one photograph with a gloved finger, the lantern in his other hand, medium shot"
-      cloture: "He closes a thick old leather file box stamped with a red wax seal on a wooden table in the archive vault, the lantern beside it, medium close shot"
+    poses:                       # bibliothèque de postures : le rédacteur choisit celles qui collent au texte
+      ouverture:
+        prompt: "He stands in a vast underground archive vault with endless shelves of old files and wooden drawers, lantern raised, facing the viewer, light beams through the dust, the character on the right third of the frame, wide shot"
+        usage: "se présente et ouvre le dossier"
+      montage:
+        prompt: "He sits at a vintage film editing desk covered with old CRT monitors showing black and white archive footage, film reels, cables and handwritten notes, the lantern on the desk, three-quarter back view, glowing screens, medium shot"
+        usage: "commente son propre montage, coupe la vidéo, reprend le fil"
+      enquete:
+        prompt: "He stands in front of a large investigation corkboard covered with old photographs, maps and documents connected by red string, pointing at one photograph with a gloved finger, the lantern in his other hand, medium shot"
+        usage: "relie les indices, fait le point de l'enquête"
+      cloture:
+        prompt: "He closes a thick old leather file box stamped with a red wax seal on a wooden table in the archive vault, the lantern beside it, medium close shot"
+        usage: "referme le dossier, conclut"
+      ecran:
+        prompt: "He leans toward one glowing CRT monitor at his editing desk and points with a gloved finger at the frozen black and white image on the screen, film reels around, medium close shot"
+        usage: "attire l'attention sur une image précise : « regarde bien ce plan »"
+      loupe:
+        prompt: "He examines an old yellowed handwritten document with a brass magnifying glass under the lantern light, close shot on his gloved hands, the magnifying glass and the document, his hat brim in the foreground shadow"
+        usage: "vérifie une source, repère un détail, une date, une incohérence"
+      revelation:
+        prompt: "He holds up an old black and white photograph toward the viewer with one gloved hand, the lantern light falling on the photograph, archive shelves blurred behind, medium shot"
+        usage: "révèle une preuve, un fait que personne ne connaît"
+      lecture:
+        prompt: "He sits in a worn brown leather armchair between archive shelves, reading an open old file by the light of the lantern placed on a small table, calm atmosphere, medium wide shot"
+        usage: "pose le contexte, raconte calmement, moment de réflexion"
+      couloir:
+        prompt: "He walks away down a long narrow archive corridor holding the lantern, seen from behind, tall shelves of files on both sides, the lantern glow ahead in the darkness, wide shot"
+        usage: "transition vers la suite : « suis-moi », « ce n'est pas fini »"
+      abonnement:
+        prompt: "He stands beside his editing desk and turns toward the viewer, one gloved hand extended in an inviting gesture, CRT monitors glowing behind him, the lantern on the desk, medium shot"
+        usage: "invite à s'abonner ou à rester jusqu'à la fin"
+      carte:
+        prompt: "He leans over a large old map spread on a wooden table, gloved finger tracing a route between red pins, the lantern lighting the map, medium shot from above at an angle"
+        usage: "parle de lieux, de trajets, de géographie, de frontières"
+      tiroir:
+        prompt: "He pulls open a long wooden archive drawer full of old index cards and envelopes, the lantern raised above it, discovering something, medium shot"
+        usage: "trouve une nouvelle pièce du dossier, sort un document oublié"
     apparitions_longue: true     # interventions à l'écran : ouverture, relances, abonnement, clôture
+
+# --- Objectif : le Programme Partenaire YouTube (monétisation) -----------------------------
+objectif:
+  abonnes: 1000
+  heures_longues: 4000           # heures de visionnage des vidéos longues sur 365 jours (les Shorts ne comptent pas)
+  heures_longues_2027: 8000      # seuil annoncé à partir du 1er février 2027
+  date_2027: "2027-02-01"
+  vues_shorts_90j: 10000000      # autre voie : vues Shorts sur 90 jours
+
+# --- Veille concurrence (bilan du lundi) : ce qui marche sur les autres chaînes françaises ---------
+concurrence:
+  jours: 30
+  requetes: ["histoire vraie incroyable", "mystère jamais résolu", "ce qu'on ne vous a jamais dit",
+             "secrets de l'histoire", "enquête documentaire", "que se passerait-il si"]
+  chaines: []                    # identifiants UC… de chaînes de référence (ajoutés par le bilan hebdomadaire)
+
+# --- Coach croissance (bilan du lundi) : il regarde des vidéos qui expliquent comment faire grandir une chaîne ----
+coach:
+  videos_par_semaine: 2
+  requetes: ["comment percer sur youtube", "algorithme youtube conseils", "how to grow a youtube channel",
+             "youtube algorithm explained", "faceless youtube channel growth"]
 
 # --- Vidéos longues (format principal) : 16:9, chapitres, miniature, sous-titres ----------
 longue:
@@ -41,19 +94,39 @@ longue:
   images_ia_max: 16              # le reste : vraies vidéos et photos libres (Pexels, Pixabay, Wikimedia)
   images_ia_secours: 8           # images IA en plus seulement si aucune vraie image n'est trouvée pour un plan
   neurones_max: 3800
+  # structures de récit tirées au sort (jamais la même que les 3 dernières) : pas deux vidéos construites pareil
+  structures:
+    - id: enquete_indices
+      description: "Enquête : on part de l'énigme et on avance indice par indice, fausses pistes comprises, jusqu'à la révélation"
+    - id: compte_a_rebours
+      description: "Compte à rebours : les jours ou les heures qui mènent au point de bascule, la tension monte jusqu'au moment clé"
+    - id: mythe_realite
+      description: "Idée reçue contre réalité : ce que tout le monde croit, puis ce que disent vraiment les sources, couche par couche"
+    - id: destins_croises
+      description: "Destins croisés : deux personnes, deux lieux ou deux époques dont les histoires convergent vers le même moment"
+    - id: thriller_chronologique
+      description: "Récit chronologique raconté comme un thriller, avec un saut en avant vers le moment le plus fort dans l'introduction"
+    - id: trois_questions
+      description: "Trois grandes questions : chaque partie répond à une question et en ouvre une plus grande, jusqu'à la dernière"
   formats:
     - id: recit_documentaire
       description: "Une histoire vraie incroyable racontée comme un thriller (événement, exploit, catastrophe, destin hors norme)"
+      serie: "Histoires vraies"
     - id: enquete_mystere
       description: "Une énigme, une disparition ou un mystère : les indices, les hypothèses, ce qu'on sait vraiment"
+      serie: "Dossiers non résolus"
     - id: actu_decryptee
       description: "Une actualité du moment décryptée en profondeur : contexte, histoire cachée, coulisses, enjeux"
+      serie: "Derrière l'actu"
     - id: top_classement
       description: "Un classement (7 à 10 éléments) de faits, lieux, inventions ou records surprenants autour d'un sujet tendance"
+      serie: "Le Top des archives"
     - id: et_si_scenario
       description: "Et si… : un scénario hypothétique crédible déroulé étape par étape, appuyé sur la science"
+      serie: "Et si… ?"
     - id: comment_ca_marche
       description: "Les coulisses d'un lieu, d'un objet, d'un métier ou d'un phénomène célèbre : comment c'est vraiment fait"
+      serie: "Les Coulisses"
 
 teaser:
   actif: true                    # un Short sur deux après une vidéo longue en est la bande-annonce
@@ -70,20 +143,35 @@ strategie:
   formats:
     - id: pov_immersif
       description: "POV à la 2e personne : tu te retrouves dans une époque, un lieu ou une situation liée à l'actu"
+      serie: "POV : tu y es"
     - id: fait_choc
       description: "Le fait incroyable que presque personne ne connaît sur un sujet qui est dans l'actualité"
+      serie: "Le fait caché du jour"
     - id: actu_expliquee
       description: "Une actualité du jour expliquée en 45 s avec un angle surprenant ou historique"
+      serie: "Derrière l'actu en 1 minute"
     - id: mystere
       description: "Un mystère, une énigme ou une découverte inexpliquée, avec une chute"
+      serie: "Mystères en 1 minute"
     - id: et_si
       description: "Et si… : un scénario hypothétique crédible et scientifique lié à l'actu"
+      serie: "Et si… ? en 1 minute"
     - id: avant_apres
       description: "Comment c'était avant / ce qui a radicalement changé, sur un sujet du moment"
+      serie: "Avant / Après"
+
+# --- Relanceur : nouvelle chance pour une vidéo longue qui décolle mal (nouveau titre + miniature B) -----------
+relance:
+  actif: true
+  apres_heures: 48
+  avant_heures: 120
+  ratio: 0.6                     # relance si moins de 60 % des vues par heure habituelles des vidéos longues
+  vues_min_48h: 150              # tant qu'il n'y a pas 2 vidéos de référence : relance sous 150 vues en 48 h
 
 # --- Voix ---------------------------------------------------------------------------
 voix:
-  signature: Charon
+  signature: Charon              # la voix du Gardien des Faits Cachés
+  imposer_signature: true        # toujours la même voix : la chaîne se reconnaît à l'oreille
   casting:                       # voix Gemini autorisées et leur caractère (pour le directeur voix)
     Charon: "grave, posée, informative — narrateur documentaire"
     Fenrir: "excitée, énergique — idéal pour les faits choc"

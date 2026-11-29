@@ -19,6 +19,7 @@ import threading
 from . import cloudflare, medias, montage, musique, tendances, voix
 from .config import (DATA, CleRefusee, Compteur, QuotaEpuise, log, mock_mode, nb_mots, prompt, secret)
 from .gemini import Gemini
+from .identite import contexte_agents, serie
 from .youtube import YouTube
 
 PARIS = ZoneInfo("Europe/Paris")
@@ -97,6 +98,14 @@ class Pilote:
     def _ask(self, agent: str, user: str, **kw):
         return self.gemini.ask_json(agent, prompt(agent), user, **kw)
 
+    def _ctx(self, pour: str = "tous") -> str:
+        """Identité de la chaîne, carnet de leçons, stratégie de la semaine et savoir accumulé."""
+        try:
+            c = contexte_agents(self.cfg, pour)
+        except Exception:  # noqa: BLE001
+            return ""
+        return f"\n\n# Ligne de la chaîne, leçons et stratégie\n{c}" if c else ""
+
     @property
     def formats(self) -> list[dict]:
         return self.cfg["strategie"]["formats"]
@@ -122,6 +131,10 @@ class Pilote:
             if not h.get("en_ligne_verifie") and maintenant - pub > dt.timedelta(minutes=20) \
                     and maintenant - pub < dt.timedelta(days=3):
                 a_verifier.append(h)
+        try:
+            self.relancer_videos()
+        except Exception as e:  # noqa: BLE001
+            log(f"  ! relanceur : {str(e)[:150]}")
         # la vidéo est-elle vraiment publique à son heure ? (sinon YouTube bloque les envois par programme)
         try:
             vis = self.yt.stats([h["video_id"] for h in a_verifier])
@@ -137,6 +150,54 @@ class Pilote:
                 notifier(f"⚠️ YouTube a gardé en privé : {h.get('titre')} ({h.get('url')}).\n"
                          "Les envois par programme semblent bloqués : il faut demander l'audit de l'API "
                          "(formulaire gratuit, voir INSTALL_CLAUDE.md, étape « audit »).")
+
+    def relancer_videos(self) -> None:
+        """Le Relanceur : une vidéo longue qui décolle mal après 2 jours reçoit un nouveau titre et la miniature B.
+        Une seule fois par vidéo ; la comparaison se fait en vues par heure avec les autres vidéos longues."""
+        r_cfg = self.cfg.get("relance") or {}
+        if not r_cfg.get("actif") or not self.yt:
+            return
+        maintenant = dt.datetime.now(dt.timezone.utc)
+
+        def age_h(h: dict) -> float:
+            return max((maintenant - dt.datetime.fromisoformat(h["publication"].replace("Z", "+00:00"))).total_seconds()
+                       / 3600, 1)
+
+        longues = [h for h in self.histo if h.get("type") == "longue" and h.get("video_id")
+                   and h["video_id"] != "TEST_VIDEO_ID" and h.get("publication") and h.get("statut") != "echec"]
+        cibles = [h for h in longues if not h.get("relancee")
+                  and r_cfg.get("apres_heures", 48) <= age_h(h) <= r_cfg.get("avant_heures", 120)]
+        if not cibles:
+            return
+        vues = {v["id"]: v["vues"] for v in self.yt.details([h["video_id"] for h in longues[-15:]])}
+        autres = sorted(vues[h["video_id"]] / age_h(h) for h in longues
+                        if h["video_id"] in vues and h not in cibles and age_h(h) >= 48)
+        reference = autres[len(autres) // 2] if len(autres) >= 2 else None
+        for h in cibles:
+            if h["video_id"] not in vues:
+                continue
+            vph = vues[h["video_id"]] / age_h(h)
+            seuil = r_cfg.get("ratio", 0.6) * reference if reference else r_cfg.get("vues_min_48h", 150) / 48
+            if vph >= seuil:
+                continue
+            log(f"  Relanceur : « {h.get('titre')} » décolle mal ({vph:.1f} vues/h, seuil {seuil:.1f})")
+            r = self._ask("relanceur", f"Ancien titre : {h.get('titre')}\nSujet : {h.get('sujet')}\nFiche : "
+                          f"{json.dumps(h.get('fiche') or {}, ensure_ascii=False)[:1500]}\nStatistiques : "
+                          f"{vues[h['video_id']]} vues en {age_h(h):.0f} h" + self._ctx("community_manager"))
+            titre = re.sub(r"#\w+", "", r.get("titre") or "").strip()
+            fait = []
+            if titre and titre != h.get("titre") and self.yt.changer_titre(h["video_id"], titre):
+                fait.append("titre")
+            mini = DATA.parent / h["miniature_b"] if h.get("miniature_b") else None
+            if mini and mini.exists() and self.yt.miniature(h["video_id"], mini):
+                fait.append("miniature")
+            h["relancee"] = {"le": maintenant.isoformat(timespec="minutes"), "ancien_titre": h.get("titre"),
+                             "vues_avant": vues[h["video_id"]], "fait": fait}
+            if "titre" in fait:
+                h["titre"] = titre
+            notifier(f"🔁 Relance : « {h['relancee']['ancien_titre']} » décollait mal "
+                     f"({vues[h['video_id']]} vues en {age_h(h):.0f} h).\nNouveau titre : {titre}"
+                     + (" + miniature B" if "miniature" in fait else "") + f"\n{h.get('url', '')}")
 
     def creneau(self) -> int | None:
         aujourdhui = dt.datetime.now(PARIS).date().isoformat()
@@ -182,7 +243,7 @@ class Pilote:
         a = self._ask("analyste", f"Type : {'vidéos longues' if self.type_video == 'longue' else 'Shorts'}\n"
                       "Formats : " + ", ".join(ids_formats) + "\n\nVidéos (format | thème | titre | âge | "
                       "vues | likes | commentaires) :\n" + "\n".join(lignes)
-                      + f"\n\nCe tour-ci est un tour d'{'EXPLORATION' if explorer else 'EXPLOITATION'}.")
+                      + f"\n\nCe tour-ci est un tour d'{'EXPLORATION' if explorer else 'EXPLOITATION'}." + self._ctx())
         if a.get("format_conseille") not in ids_formats:
             a["format_conseille"] = random.choice(ids_formats)
         return a
@@ -223,13 +284,15 @@ class Pilote:
         deja = "\n".join(f"- {s}" for s in self._deja())
         today = dt.datetime.now(PARIS).strftime("%A %d %B %Y")
         idees = self._ask("veilleur", f"Nous sommes le {today}.\n\n# Signaux\n{bloc}\n\n# Formats\n{formats}\n\n"
-                          f"# Analyste\n{json.dumps(analyse, ensure_ascii=False)}\n\n# Déjà traités\n{deja}")
+                          f"# Analyste\n{json.dumps(analyse, ensure_ascii=False)}\n\n# Déjà traités\n{deja}"
+                          + self._ctx("veilleur"))
         self._sauve("idees", idees)
         liste = idees.get("idees") or []
         if not liste:
             raise RuntimeError("le veilleur n'a proposé aucune idée")
         choix = self._ask("programmateur", "Idées (index à partir de 0) :\n" + json.dumps(liste, ensure_ascii=False)
-                          + f"\n\nAnalyste : {json.dumps(analyse, ensure_ascii=False)}\n\nDéjà traités :\n{deja}")
+                          + f"\n\nAnalyste : {json.dumps(analyse, ensure_ascii=False)}\n\nDéjà traités :\n{deja}"
+                          + self._ctx("veilleur"))
         idx = choix.get("choix", 0)
         base = liste[idx] if isinstance(idx, int) and 0 <= idx < len(liste) else liste[0]
         sujet = {**base, **{k: v for k, v in choix.items() if v}}
@@ -266,7 +329,7 @@ class Pilote:
         demande = (f"Format : {fmt['id']} — {fmt['description']}\nSujet : {sujet.get('sujet')}\nAngle : "
                    f"{sujet.get('angle', '')}\nSignal d'actualité : {sujet.get('signal', '')}\nAccroche proposée : "
                    f"{sujet.get('accroche', '')}\nTitre écran proposé : {sujet.get('titre_ecran', '')}\n"
-                   f"Leçons de l'analyste : {analyse.get('lecons', [])}")
+                   f"Leçons de l'analyste : {analyse.get('lecons', [])}" + self._ctx("scenariste"))
         if sujet["format"] == "teaser":
             demande += ("\n\nContenu de la vidéo longue (fiche) :\n" + sujet.get("contexte", "")
                         + "\n\nRègle spéciale bande-annonce : raconte le moment le plus fort en gardant le mystère, et "
@@ -463,6 +526,14 @@ class Pilote:
             with ThreadPoolExecutor(max_workers=self.cfg["images"]["paralleles"]) as ex:
                 list(ex.map(gen, a_refaire))
             imgs = [x for x in imgs if x.get("fichier")]
+        if sujet.get("format") == "teaser":  # la bande-annonce se termine sur le Gardien qui referme le dossier
+            from . import gardien
+
+            g = gardien.image("cloture", paysage=False)
+            if g:
+                for x in imgs:
+                    if x["phrase"] == len(phrases) - 1:
+                        x.update(fichier=g, genre="photo", vignette=g)
         return imgs
 
     # ------------------------------------------------------------------ 10. monteur
@@ -496,7 +567,8 @@ class Pilote:
     def textes(self, sujet: dict, script: dict, analyse: dict, credit: str) -> dict:
         t = self._ask("community_manager", f"Format : {sujet['format']}\nSujet : {sujet.get('sujet')}\nSignal : "
                       f"{sujet.get('signal')}\nTitre écran : {script.get('titre_ecran')}\nTexte :\n"
-                      + "\n".join(script["phrases"]) + f"\n\nLeçons de l'analyste : {analyse.get('lecons', [])}")
+                      + "\n".join(script["phrases"]) + f"\n\nLeçons de l'analyste : {analyse.get('lecons', [])}"
+                      + self._ctx("community_manager"))
         titre = (t.get("titre") or script.get("titre_ecran", "")).strip()
         if "#shorts" not in titre.lower():
             titre = f"{titre} #Shorts"
@@ -505,6 +577,9 @@ class Pilote:
                             + "Vidéos : Pexels et Pixabay (licences libres). Voix et certaines images générées par IA. "
                             "Faits vérifiés.").strip()
         t["tags"] = [str(x)[:30] for x in t.get("tags", [])][:15]
+        nom_serie = serie(self.cfg, sujet.get("format", ""), False)
+        if nom_serie:
+            t["description"] += f"\n\n📁 Série « {nom_serie} » — Faits Cachés, présenté par le Gardien (personnage fictif)."
         if sujet.get("lien"):
             t["description"] = f"▶ La vidéo complète : {sujet['lien']}\n\n" + t["description"]
             t["commentaire"] = f"La vidéo complète est ici 👉 {sujet['lien']}\n{t.get('commentaire', '')}".strip()
@@ -541,7 +616,7 @@ class Pilote:
                 sujet = self.choisir_sujet(analyse)
                 self._sauve("sujet", sujet)
                 entree.update(format=sujet["format"], theme=sujet.get("theme"), sujet=sujet.get("sujet"),
-                              signal=sujet.get("signal"))
+                              signal=sujet.get("signal"), serie=serie(self.cfg, sujet["format"], False) or None)
                 if sujet.get("teaser_de"):
                     entree["teaser_de"] = sujet["teaser_de"]
             with self.etape("3/9 Scénariste + vérificateur"):
@@ -594,6 +669,9 @@ class Pilote:
                     entree.update(video_id=vid, url=f"https://youtube.com/shorts/{vid}",
                                   publication=quand or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                                   statut="programmee" if quand else "publiee")
+                    if entree.get("serie"):
+                        self.yt.ajouter_a_serie(vid, f"{entree['serie']} | Faits Cachés",
+                                                "Une série de Shorts Faits Cachés, présentée par le Gardien.")
                     if quand:
                         entree["commentaire_en_attente"] = meta.get("commentaire")
                     else:

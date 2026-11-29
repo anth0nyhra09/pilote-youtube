@@ -183,10 +183,18 @@ def cmd_diagnostic() -> int:
     return 0 if textes_ok and not essentiels else 1
 
 
-def cmd_gardien(vertical: bool) -> int:
+def cmd_gardien(vertical: bool, nouvelles: bool = False) -> int:
     from pipeline import gardien
 
-    r = gardien.generer_candidats(load_config(), paysage=not vertical)
+    cfg = load_config()
+    if nouvelles:  # postures de la bibliothèque qui n'ont pas encore de portrait officiel (même personnage)
+        manquantes = [k for k in gardien.poses(cfg) if not gardien.image(k, not vertical)]
+        if not manquantes:
+            log("Toutes les postures ont déjà leur portrait.")
+            return 0
+        r = gardien.generer_candidats(cfg, paysage=not vertical, graines=(7,), seulement=manquantes)
+    else:
+        r = gardien.generer_candidats(cfg, paysage=not vertical)
     log(f"Portraits : {json.dumps(r, ensure_ascii=False)}")
     return 0 if any(r["jeux"].values()) else 1
 
@@ -220,12 +228,13 @@ def main() -> int:
     sub.add_parser("message")
     g = sub.add_parser("gardien")
     g.add_argument("--vertical", action="store_true")
+    g.add_argument("--nouvelles", action="store_true", help="seulement les postures sans portrait officiel")
     ad = sub.add_parser("adopter-gardien")
     ad.add_argument("graine", type=int)
     ad.add_argument("--vertical", action="store_true")
     a = ap.parse_args()
     if a.cmd == "gardien":
-        return cmd_gardien(a.vertical)
+        return cmd_gardien(a.vertical, a.nouvelles)
     if a.cmd == "adopter-gardien":
         from pipeline import gardien
 

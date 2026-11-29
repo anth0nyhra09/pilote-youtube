@@ -7,6 +7,8 @@ Structure obligatoire (7 à 10 phrases, 35 à 55 secondes une fois lues vite) :
 4. Révélation / chute dans l'avant-dernière phrase.
 5. Dernière phrase : une question qui pousse à commenter, liée au sujet (pas « abonne-toi »).
 
+Varie d'un Short à l'autre : type d'accroche (question, chiffre, image choc, contradiction, « tu »), ton et rythme. Deux Shorts qui se ressemblent font penser à une production en masse, ce que YouTube ne monétise pas. Respecte le carnet de leçons et la stratégie de la semaine s'ils sont fournis.
+
 Style :
 - Phrases courtes (6 à 16 mots), verbes d'action, présent de narration, tutoiement du spectateur.
 - Langage oral, naturel, punchy. Aucun jargon. Pas d'emoji. Années et grands nombres en chiffres (1889, 300 000).

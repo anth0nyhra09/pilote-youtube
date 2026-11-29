@@ -1,0 +1,66 @@
+name: Bilan de la semaine
+
+# Lundi tôt : statistiques de la chaîne, progression vers la monétisation, succès des concurrents,
+# nouvelle stratégie pour les agents (data/strategie.json) et message Telegram.
+# Quand le bilan Claude du lundi pousse data/bilan/message.md, ce message part aussi sur Telegram.
+on:
+  schedule:
+    - cron: "41 5 * * 1"        # lundi 6 h 41 (heure de Paris en hiver)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["data/bilan/message.md"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bilan
+  cancel-in-progress: false
+
+jobs:
+  bilan:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - name: Bilan
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python main.py bilan
+      - name: Mémoriser le bilan
+        if: always()
+        run: |
+          git config user.name "pilote-youtube"
+          git config user.email "pilote-youtube@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet || git commit -q -m "Bilan $(date -u +%F)"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep $((i * 5)); done
+
+  message:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - name: Envoyer le message du bilan Claude
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python main.py message

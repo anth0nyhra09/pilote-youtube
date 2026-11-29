@@ -80,13 +80,18 @@ class Gemini:
 
     # ------------------------------------------------------------------ agents
     def ask(self, agent: str, system: str, user: str, *, web: bool = False, json_mode: bool = True,
-            fichiers: list[Path] | None = None, temperature: float = 0.9) -> str:
+            fichiers: list[Path] | None = None, temperature: float = 0.9,
+            videos: list[tuple[str, int, int]] | None = None) -> str:
+        """videos : vidéos YouTube publiques à faire regarder au modèle [(url, début_s, fin_s)]."""
         if mock_mode():
             from .mock import fake_llm
 
             return fake_llm(agent, user)
 
         parts: list[dict] = []
+        for url, debut, fin in videos or []:
+            parts.append({"fileData": {"fileUri": url},
+                          "videoMetadata": {"startOffset": f"{int(debut)}s", "endOffset": f"{int(fin)}s"}})
         for p in fichiers or []:
             p = Path(p)
             parts.append({"inlineData": {"mimeType": MIME.get(p.suffix.lower(), "application/octet-stream"),
@@ -103,6 +108,8 @@ class Gemini:
         body: dict = {"systemInstruction": {"parts": [{"text": system}]},
                       "contents": [{"role": "user", "parts": parts}],
                       "generationConfig": {"temperature": temperature}}
+        if videos:
+            body["generationConfig"]["mediaResolution"] = "MEDIA_RESOLUTION_LOW"
         if web:
             body["tools"] = [{"google_search": {}}]
         elif json_mode:
@@ -111,7 +118,7 @@ class Gemini:
         derniere = None
         for model in self._chaine("recherche" if web else "texte"):
             try:
-                txt = self._texte(self._post(model, body))
+                txt = self._texte(self._post(model, body, timeout=420) if videos else self._post(model, body))
                 self.compteur.appel(f"Gemini {agent}")
                 return txt
             except QuotaEpuise as e:

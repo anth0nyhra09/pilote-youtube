@@ -12,7 +12,7 @@ on:
       action:
         description: "Que lancer ?"
         type: choice
-        options: [diagnostic, telegram, test, test-longue, test-pannes, gardien, gardien-vertical, bilan, message]
+        options: [diagnostic, telegram, test, test-longue, test-pannes, gardien, gardien-postures, gardien-vertical, bilan, message]
         default: diagnostic
 
 permissions:
@@ -55,12 +55,13 @@ jobs:
         run: |
           case "$ACTION" in
             test-pannes) python tests/test_pannes.py ;;
+            gardien-postures) python main.py gardien --nouvelles ;;
             gardien-vertical) python main.py gardien --vertical ;;
             *) python main.py "$ACTION" ;;
           esac
 
       - name: Mémoriser (portraits, bilan, historique)
-        if: always() && (inputs.action == 'gardien' || inputs.action == 'gardien-vertical' || inputs.action == 'bilan')
+        if: always() && (startsWith(inputs.action, 'gardien') || inputs.action == 'bilan')
         run: |
           git config user.name "pilote-youtube"
           git config user.email "pilote-youtube@users.noreply.github.com"
