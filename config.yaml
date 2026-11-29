@@ -293,6 +293,14 @@ format:
   plan_max: 3.0
   musique_sous_voix_db: 17
 
+# --- Réponses aux commentaires des spectateurs (workflow commentaires.yml, 2 passages par jour) -------
+commentaires:
+  actif: true
+  max_par_jour: 15               # réponses par jour au plus (50 unités de quota YouTube chacune)
+  max_par_passage: 10
+  age_max_jours: 7               # au-delà, on ne répond plus ; priorité aux commentaires de moins de 24 h
+  fils_lus: 60                   # derniers fils de commentaires lus à chaque passage
+
 garde_fous:
   tours_verification: 2
   tours_controle_image: 2

@@ -106,3 +106,12 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   livres_kdp en attente, même déclencheur (200 abonnés + 500 h longues). Doublage automatique YouTube : GO d'Anthony ;
   à cocher dans Studio (Paramètres > Chaîne > Paramètres avancés > Autoriser le doublage automatique) — pas faisable
   par l'API. Vérifié le 29/11 (21 h) dans Studio : DÉJÀ COCHÉ ; les envois déclarent bien l'audio en français.
+
+## 29/11/2026 (21 h 10) — Réponses automatiques aux commentaires
+- Anthony : « ok go ». Pas de « j'aime » ni de cœur automatique (l'API YouTube ne le permet pas) : Anthony les met
+  lui-même dans l'appli YouTube Studio s'il veut.
+- `pipeline/commentaires.py` + `prompts/repondeur.md` + workflow `commentaires.yml` (10 h 13 et 21 h 29) + outil
+  `commentaires`. Voix du Gardien, réponses courtes et précises (jamais génériques), 15 par jour au plus, priorité
+  aux commentaires de moins de 24 h, rien après 7 jours. Spam ignoré ; collaboration, critique grave ou détresse :
+  pas de réponse, alerte Telegram à Anthony. Répond aussi aux spectateurs qui répondent à la question d'ouverture.
+  Saute tout fil où la chaîne a déjà répondu (même à la main). Mémoire : `data/commentaires.json`.

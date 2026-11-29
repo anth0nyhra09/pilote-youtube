@@ -52,7 +52,7 @@ jobs:
           A="$CHOIX"
           if [ -z "$A" ]; then A=$(head -n 1 commandes/outil.txt | tr -cd 'a-z-'); fi
           case "$A" in
-            diagnostic|verif-youtube|business|telegram|test|test-longue|test-pannes|gardien|gardien-postures|gardien-vertical|bilan|message) ;;
+            diagnostic|verif-youtube|business|commentaires|telegram|test|test-longue|test-pannes|gardien|gardien-postures|gardien-vertical|bilan|message) ;;
             *) echo "Action inconnue : $A"; exit 1 ;;
           esac
           echo "ACTION=$A" >> "$GITHUB_ENV"

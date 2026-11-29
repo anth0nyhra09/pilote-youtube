@@ -168,6 +168,61 @@ class YouTube:
         if r.status_code >= 300:
             log(f"  ! premier commentaire non posté ({r.status_code}) : {r.text[:150]}")
 
+    # ------------------------------------------------------------------ commentaires des spectateurs
+    @staticmethod
+    def _com(c: dict, video_id: str = "") -> dict:
+        s = c["snippet"]
+        return {"id": c["id"], "video_id": s.get("videoId") or video_id, "auteur": s.get("authorDisplayName", ""),
+                "auteur_id": (s.get("authorChannelId") or {}).get("value", ""),
+                "texte": s.get("textOriginal") or s.get("textDisplay", ""), "date": s.get("publishedAt", ""),
+                "likes": s.get("likeCount", 0)}
+
+    def fils_commentaires(self, chaine_id: str, n: int = 50) -> list[dict]:
+        """Derniers fils de commentaires de toute la chaîne (1 unité de quota par page) :
+        [{id, video_id, auteur, auteur_id, texte, date, likes, reponses: [mêmes champs]}]."""
+        if mock_mode():
+            from .mock import faux_commentaires
+
+            return faux_commentaires(chaine_id)
+        fils, jeton = [], None
+        while len(fils) < n:
+            p = {"part": "snippet,replies", "allThreadsRelatedToChannelId": chaine_id, "order": "time",
+                 "textFormat": "plainText", "maxResults": min(100, n - len(fils))}
+            if jeton:
+                p["pageToken"] = jeton
+            rep = self._get("commentThreads", **p)
+            for t in rep.get("items", []):
+                vid = t["snippet"].get("videoId", "")
+                f = self._com(t["snippet"]["topLevelComment"], vid)
+                f["nb_reponses"] = t["snippet"].get("totalReplyCount", 0)
+                f["reponses"] = [self._com(c, vid) for c in (t.get("replies") or {}).get("comments", [])]
+                fils.append(f)
+            jeton = rep.get("nextPageToken")
+            if not jeton:
+                break
+        return fils
+
+    def reponses(self, parent_id: str, video_id: str = "") -> list[dict]:
+        """Toutes les réponses d'un fil (commentThreads n'en renvoie que 5)."""
+        if mock_mode():
+            return []
+        rep = self._get("comments", part="snippet", parentId=parent_id, maxResults=100, textFormat="plainText")
+        return [self._com(c, video_id) for c in rep.get("items", [])]
+
+    def repondre(self, parent_id: str, texte: str) -> str | None:
+        """Répond dans un fil (50 unités de quota). parent_id = commentaire principal du fil."""
+        if mock_mode():
+            log(f"  [test] réponse simulée à {parent_id} : {texte[:80]}")
+            return f"rep_{parent_id}"
+        r = requests.post(f"{API}/comments", params={"part": "snippet"}, headers=self._h(), timeout=30,
+                          json={"snippet": {"parentId": parent_id, "textOriginal": texte[:1000]}})
+        if r.status_code == 401 or "insufficientPermissions" in r.text or "quotaExceeded" in r.text:
+            raise CleRefusee(f"YouTube comments HTTP {r.status_code} : {r.text[:200]}")
+        if r.status_code >= 300:  # ex. commentaire supprimé entre-temps : on passe au suivant
+            log(f"  ! réponse non postée ({r.status_code}) : {r.text[:150]}")
+            return None
+        return r.json().get("id")
+
     def miniature(self, video_id: str, jpg: Path) -> bool:
         """Miniature personnalisée (la chaîne doit être validée par téléphone une fois)."""
         if mock_mode():

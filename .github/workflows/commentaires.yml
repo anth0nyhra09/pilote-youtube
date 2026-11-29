@@ -1,0 +1,52 @@
+name: Réponses aux commentaires
+
+# Le Gardien répond aux commentaires des spectateurs, deux fois par jour (heures en UTC, Paris = UTC+1 en hiver) :
+# - 10 h 13 : les commentaires de la nuit et du matin ;
+# - 21 h 29 : la soirée des vidéos (vidéo longue à 17 h 30, Short à 18 h 30), fenêtre des premières heures.
+# Réglages : config.yaml → commentaires. Mémoire : data/commentaires.json.
+on:
+  schedule:
+    - cron: "13 9 * * *"
+    - cron: "29 20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: commentaires
+  cancel-in-progress: false
+
+jobs:
+  repondre:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Outils
+        run: pip install -q -r requirements.txt
+
+      - name: Répondre aux commentaires
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python main.py commentaires
+
+      - name: Mémoriser les réponses
+        if: always()
+        run: |
+          git config user.name "pilote-youtube"
+          git config user.email "pilote-youtube@users.noreply.github.com"
+          git add data/commentaires.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -q -m "Commentaires $(date -u +%F_%H%M)"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep $((i * 5)); done

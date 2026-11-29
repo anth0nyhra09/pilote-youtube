@@ -209,6 +209,11 @@ def fake_llm(agent: str, user: str) -> str:
              "a_tester": ["accroche en question"], "message": "Autopsie de test."}
     elif agent == "relanceur":
         r = {"titre": "Le secret que personne n'a vu pendant 800 ans", "angle": "révélation"}
+    elif agent == "repondeur":
+        coms = json.loads(user.split("COMMENTAIRES :", 1)[1].strip())
+        r = {"reponses": [{"id": c["id"], "action": "ignorer" if "http" in c["texte"] else "repondre",
+                           "texte": "" if "http" in c["texte"] else f"Dans mes archives, ce détail revient souvent ({k}).",
+                           "raison": "test"} for k, c in enumerate(coms)]}
     elif agent == "diagnostic":
         return "OK"
     return json.dumps(r, ensure_ascii=False)
@@ -334,3 +339,28 @@ def fake_videos(ids: list[str]) -> list[dict]:
              "chaine_id": f"UC{i % 3}", "publie": "2026-11-20", "duree_s": 600 if i % 2 else 50,
              "vues": 100000 * (i + 1), "likes": 900, "commentaires": 80, "vues_par_jour": 10000 * (i + 1),
              "url": f"https://youtu.be/v{i}"} for i, _ in enumerate(ids)]
+
+
+def faux_commentaires(chaine_id: str) -> list[dict]:
+    """Fils de commentaires plausibles pour la simulation des réponses automatiques."""
+    import datetime as dt
+
+    def il_y_a(h: float) -> str:
+        return (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=h)).isoformat(timespec="seconds")
+
+    def c(i, auteur, aid, texte, h, likes=0, vid="vid_test"):
+        return {"id": i, "video_id": vid, "auteur": auteur, "auteur_id": aid, "texte": texte, "date": il_y_a(h),
+                "likes": likes}
+
+    moi = chaine_id
+    return [
+        {**c("c1", "@marie", "UC_marie", "Je savais pas que la traversée prenait autant de temps avant le tunnel !", 3, 2),
+         "nb_reponses": 0, "reponses": []},
+        {**c("c2", "@spam", "UC_spam", "Gagne 500 euros par jour ici http://arnaque.example", 5), "nb_reponses": 0,
+         "reponses": []},
+        {**c("c3", "@Faits Cachés", moi, "Et toi, tu aurais pris le ferry ou le tunnel ?", 6), "nb_reponses": 1,
+         "reponses": [c("c3r1", "@paul", "UC_paul", "Le ferry, pour la vue sur les falaises !", 2, 1)]},
+        {**c("c4", "@lea", "UC_lea", "Superbe vidéo", 30), "nb_reponses": 1,
+         "reponses": [c("c4r1", "@Faits Cachés", moi, "Merci Léa, un autre dossier arrive bientôt.", 20)]},
+        {**c("c5", "@vieux", "UC_vieux", "Commentaire trop ancien", 24 * 30), "nb_reponses": 0, "reponses": []},
+    ]

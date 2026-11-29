@@ -247,6 +247,7 @@ def main() -> int:
     sub.add_parser("diagnostic")
     sub.add_parser("business", help="tableau de bord et décision du business manager (sans le bilan complet)")
     sub.add_parser("verif-youtube", help="vérifie l'autorisation YouTube (rien n'est publié)")
+    sub.add_parser("commentaires", help="répond aux commentaires des spectateurs (voix du Gardien)")
     sub.add_parser("bilan")
     sub.add_parser("message")
     g = sub.add_parser("gardien")
@@ -279,6 +280,13 @@ def main() -> int:
         d = business.lancer(load_config(), Gemini(load_config(), Compteur(0)))
         log("\n".join(business.message(d)))
         return 0 if d.get("verdict") else 1
+    if a.cmd == "commentaires":
+        from pipeline import commentaires
+        from pipeline.gemini import Gemini
+
+        cfg = load_config()
+        commentaires.lancer(cfg, Gemini(cfg, Compteur(0)))
+        return 0
     if a.cmd == "bilan":
         from pipeline import bilan
 

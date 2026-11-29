@@ -66,6 +66,9 @@
 
 ## Automatismes
 - `pilote.yml` : vidéo longue mar/jeu/sam (17 h 30), 1 Short par jour (18 h 30), rattrapages.
+- `commentaires.yml` : le Gardien répond aux commentaires 2 fois par jour (10 h 13, 21 h 29), 15 réponses/jour
+  au plus, spam ignoré, cas délicats signalés à Anthony sur Telegram (`data/commentaires.json`, prompt `repondeur`).
+  L'API ne permet ni « j'aime » ni cœur sur un commentaire : c'est Anthony, dans l'appli YouTube Studio.
 - `bilan.yml` : bilan le lundi 6 h 41 (stats, Autopsie, Coach, Décortiqueur, Stratège → Telegram) ; un push de
   `data/bilan/message.md` envoie ce message sur Telegram.
 - Tâche programmée Claude « Bilan hebdo chaîne Faits Cachés » : lundi 10 h 23, relit tout, corrige, ajuste, rend compte.
