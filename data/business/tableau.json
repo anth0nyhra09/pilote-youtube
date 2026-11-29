@@ -1,0 +1,129 @@
+{
+  "date": "2026-11-29",
+  "releves": 1,
+  "actuel": {
+    "date": "2026-11-29",
+    "abonnes": 5,
+    "heures": 0.0,
+    "vues_shorts_90j": 3299
+  },
+  "rythme_par_semaine": {
+    "abonnes": 2.2,
+    "heures_longues": 0.0
+  },
+  "seuils": {
+    "palier1": {
+      "abonnes": 500,
+      "heures": 3000,
+      "vues_shorts_90j": 3000000
+    },
+    "complet": {
+      "abonnes": 1000,
+      "heures": 8000,
+      "vues_shorts_90j": 20000000
+    }
+  },
+  "previsions": {
+    "palier1": {
+      "abonnes": "2031-04-01",
+      "heures_longues": "jamais à ce rythme"
+    },
+    "complet": {
+      "abonnes": "2035-08-18",
+      "heures_longues": "jamais à ce rythme"
+    }
+  },
+  "jalons": [
+    {
+      "nom": "Traction",
+      "date": "2027-01-31",
+      "jours_restants": 63,
+      "etat": "en retard",
+      "manque": [
+        "abonnés 5/150",
+        "h longues 0/100"
+      ],
+      "si_rate": "pivot : changer de sujets et de formats de vidéos longues, revoir titres et miniatures"
+    },
+    {
+      "nom": "Palier 1 YouTube en vue",
+      "date": "2027-05-31",
+      "jours_restants": 183,
+      "etat": "en retard",
+      "manque": [
+        "abonnés 5/500",
+        "h longues 0/1000"
+      ],
+      "si_rate": "pivot majeur : 2e langue (anglais) ou autre niche, décision avec Anthony"
+    },
+    {
+      "nom": "Rentable",
+      "date": "2027-11-30",
+      "jours_restants": 366,
+      "etat": "en retard",
+      "manque": [
+        "€/mois 0/50"
+      ],
+      "si_rate": "arrêt du projet (proposé à Anthony, jamais décidé seul)"
+    }
+  ],
+  "jalons_valides_par_anthony": false,
+  "revenus": {
+    "total_eur": 0,
+    "par_mois": {},
+    "dernier_mois": null,
+    "dernier_mois_eur": 0.0
+  },
+  "couts_mensuels_eur": 0.0,
+  "resultat_dernier_mois_eur": 0.0,
+  "sources": [
+    {
+      "id": "youtube_pub",
+      "nom": "Pubs YouTube + Premium (YPP complet)",
+      "condition": "1 000 abonnés + 8 000 h de vidéos longues sur 12 mois, ou 20 M de vues Shorts sur 90 j (règle au 01/02/2027)",
+      "statut": "en_attente_seuil"
+    },
+    {
+      "id": "youtube_palier1",
+      "nom": "YPP palier 1 : soutiens des fans, Shopping, affiliation YouTube",
+      "condition": "500 abonnés + 3 vidéos publiques en 90 j + 3 000 h longues sur 12 mois, ou 3 M de vues Shorts sur 90 j",
+      "statut": "en_attente_seuil"
+    },
+    {
+      "id": "tiktok_rewards",
+      "nom": "TikTok Creator Rewards (vidéos de plus d'1 min)",
+      "condition": "10 000 abonnés + 100 000 vues sur 30 j ; publication auto = appli TikTok auditée (gratuit)",
+      "statut": "a_decider"
+    },
+    {
+      "id": "meta_reels",
+      "nom": "Instagram + Facebook Reels (audience, puis monétisation Facebook sur invitation)",
+      "condition": "compte pro + publication auto par l'API officielle de Meta (gratuit)",
+      "statut": "a_decider"
+    },
+    {
+      "id": "affiliation_livres",
+      "nom": "Liens affiliés vers des livres d'histoire (Amazon Partenaires) dans les descriptions",
+      "condition": "compte Amazon Partenaires au nom d'Anthony ; mention « lien affilié » obligatoire",
+      "statut": "a_decider"
+    },
+    {
+      "id": "version_anglaise",
+      "nom": "Version anglaise des vidéos longues (audience et pubs mieux payées)",
+      "condition": "2e chaîne ou pistes audio ; même pilote, voix anglaise",
+      "statut": "a_decider"
+    },
+    {
+      "id": "produits_numeriques",
+      "nom": "Produits numériques (carnets de faits, quiz imprimables)",
+      "condition": "audience fidèle (≈ 5 000 abonnés)",
+      "statut": "plus_tard"
+    },
+    {
+      "id": "sponsors",
+      "nom": "Placements de produits et partenariats",
+      "condition": "≈ 10 000 abonnés ou vidéos longues régulières à plus de 5 000 vues",
+      "statut": "plus_tard"
+    }
+  ]
+}

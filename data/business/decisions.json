@@ -1,0 +1,35 @@
+[
+  {
+    "date": "2026-11-29",
+    "verdict": "continuer",
+    "pourquoi": "Avec un seul relevé disponible (5 abonnés, 3 299 vues Shorts et 0 h de visionnage long), nous fonctionnons sur des hypothèses de démarrage. Le jalon Traction du 31/01/2027 nécessite 100 h longues, ce qui impose d'amorcer d'urgence le format long.",
+    "kpi_cle": "Heures de visionnage longues : 10 heures cumulées cette semaine",
+    "priorites": [
+      "Scénariste et Rédacteur : Écrire et produire la 1re vidéo longue de 8 minutes au format récit immersif ('Tu...') sur un sujet iconique à forte tension.",
+      "Miniaturiste et CM : Concevoir une miniature à fort taux de clic et programmer 3 Shorts 'POV' contenant un appel à l'action direct vers la vidéo longue.",
+      "Veilleur : Cibler uniquement des monuments ou événements historiques instantanément identifiables par le public français pour les prochains Shorts."
+    ],
+    "demandes_a_anthony": [
+      "Valider les 3 jalons de trajectoire proposés (Traction 31/01/2027, Palier 1 31/05/2027, Rentabilité 30/11/2027) pour fixer le cadre opérationnel.",
+      "Ouvrir un compte Amazon Partenaires à ton nom pour autoriser l'affiliation de livres en description (gain attendu : premières conversions dès la publication du format long)."
+    ],
+    "diversification": [
+      {
+        "source": "affiliation_livres",
+        "decision": "lancer",
+        "pourquoi": "Revenu passif immédiat à intégrer dans les descriptions de la première vidéo longue."
+      },
+      {
+        "source": "tiktok_rewards",
+        "decision": "attendre",
+        "pourquoi": "Concentration des efforts sur l'acquisition d'heures longues YouTube avant la rediffusion."
+      },
+      {
+        "source": "meta_reels",
+        "decision": "attendre",
+        "pourquoi": "Priorité à la conversion de l'audience Shorts vers le format long YouTube."
+      }
+    ],
+    "message": "Bonjour Anthony !\nVerdict de la semaine : CONTINUER. Avec un seul relevé (5 abonnés, 3 299 vues Shorts et 0 h longue), nous testons nos premières hypothèses.\nOù on en est : Le jalon Traction du 31/01/2027 (150 abonnés / 100 h) nécessite le lancement immédiat du format long.\nPriorité : Publier la première vidéo longue de 8 minutes et aller chercher nos 10 premières heures de visionnage.\nJ'ai besoin de toi pour : valider nos 3 jalons officiels et ouvrir le compte Amazon Partenaires pour activer l'affiliation."
+  }
+]
