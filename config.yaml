@@ -65,6 +65,63 @@ objectif:
   date_2027: "2027-02-01"
   vues_shorts_90j: 10000000      # autre voie : vues Shorts sur 90 jours
 
+# --- Business : la chaîne est gérée comme une entreprise (bilan du lundi, agent business_manager) ---------
+# Pas de profit = fin du projet. Coûts monétaires = 0 € (tout est gratuit) : chaque euro gagné est du profit.
+business:
+  debut: "2026-11-13"            # premières vidéos de la chaîne
+  couts_mensuels_eur: 0
+  # Jalons go / no-go. PROPOSÉS par Claude le 29/11/2026 — à valider ou changer par Anthony.
+  jalons_valides_par_anthony: false
+  jalons:
+    - nom: "Traction"
+      date: "2027-01-31"
+      abonnes: 150
+      heures_longues: 100
+      si_rate: "pivot : changer de sujets et de formats de vidéos longues, revoir titres et miniatures"
+    - nom: "Palier 1 YouTube en vue"
+      date: "2027-05-31"
+      abonnes: 500
+      heures_longues: 1000
+      si_rate: "pivot majeur : 2e langue (anglais) ou autre niche, décision avec Anthony"
+    - nom: "Rentable"
+      date: "2027-11-30"
+      revenu_mensuel_eur: 50
+      si_rate: "arrêt du projet (proposé à Anthony, jamais décidé seul)"
+  # Sources de revenus. statut : active | en_attente_seuil | a_decider | plus_tard | abandonnee
+  sources:
+    - id: youtube_pub
+      nom: "Pubs YouTube + Premium (YPP complet)"
+      condition: "1 000 abonnés + 8 000 h de vidéos longues sur 12 mois, ou 20 M de vues Shorts sur 90 j (règle au 01/02/2027)"
+      statut: en_attente_seuil
+    - id: youtube_palier1
+      nom: "YPP palier 1 : soutiens des fans, Shopping, affiliation YouTube"
+      condition: "500 abonnés + 3 vidéos publiques en 90 j + 3 000 h longues sur 12 mois, ou 3 M de vues Shorts sur 90 j"
+      statut: en_attente_seuil
+    - id: tiktok_rewards
+      nom: "TikTok Creator Rewards (vidéos de plus d'1 min)"
+      condition: "10 000 abonnés + 100 000 vues sur 30 j ; publication auto = appli TikTok auditée (gratuit)"
+      statut: a_decider
+    - id: meta_reels
+      nom: "Instagram + Facebook Reels (audience, puis monétisation Facebook sur invitation)"
+      condition: "compte pro + publication auto par l'API officielle de Meta (gratuit)"
+      statut: a_decider
+    - id: affiliation_livres
+      nom: "Liens affiliés vers des livres d'histoire (Amazon Partenaires) dans les descriptions"
+      condition: "compte Amazon Partenaires au nom d'Anthony ; mention « lien affilié » obligatoire"
+      statut: a_decider
+    - id: version_anglaise
+      nom: "Version anglaise des vidéos longues (audience et pubs mieux payées)"
+      condition: "2e chaîne ou pistes audio ; même pilote, voix anglaise"
+      statut: a_decider
+    - id: produits_numeriques
+      nom: "Produits numériques (carnets de faits, quiz imprimables)"
+      condition: "audience fidèle (≈ 5 000 abonnés)"
+      statut: plus_tard
+    - id: sponsors
+      nom: "Placements de produits et partenariats"
+      condition: "≈ 10 000 abonnés ou vidéos longues régulières à plus de 5 000 vues"
+      statut: plus_tard
+
 # --- Veille concurrence (bilan du lundi) : ce qui marche sur les autres chaînes françaises ---------
 concurrence:
   jours: 30

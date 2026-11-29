@@ -298,6 +298,16 @@ def lancer(cfg: dict) -> int:
                 pass
         sur_disque(STRATEGIE).write_text(json.dumps(s, ensure_ascii=False, indent=2), encoding="utf-8")
 
+    # business manager : la chaîne gérée comme une entreprise (verdict, jalons, revenus, diversification)
+    log("▶ Business manager")
+    business_d: dict = {}
+    try:
+        from . import business
+
+        business_d = business.lancer(cfg, g)
+    except Exception as e:  # noqa: BLE001
+        log(f"  ! business manager : {str(e)[:150]}")
+
     # message Telegram
     mo = ch.get("monetisation", {})
     sem = (ch.get("semaine") or {}) if isinstance(ch.get("semaine"), dict) else {}
@@ -318,6 +328,13 @@ def lancer(cfg: dict) -> int:
         lignes += ["", s["message"]]
     if s.get("objectif_semaine"):
         lignes.append(f"🎯 {s['objectif_semaine']}")
+    if business_d:
+        try:
+            from . import business
+
+            lignes += business.message(business_d)
+        except Exception as e:  # noqa: BLE001
+            log(f"  ! message business : {str(e)[:150]}")
     if rapport.get("erreur"):
         lignes.append("⚠️ Une partie des statistiques n'a pas pu être lue (détail dans data/stats).")
     message = "\n".join(lignes)

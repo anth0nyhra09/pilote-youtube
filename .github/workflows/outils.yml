@@ -6,6 +6,7 @@ name: Outils (diagnostic / tests)
 # test-pannes   = 7 répétitions avec pannes provoquées (quota épuisé, voix coupée, aucune vidéo trouvée…)
 # gardien       = portraits candidats du Gardien (16:9) ; gardien-vertical = idem en 9:16
 # bilan         = bilan de la semaine tout de suite ; message = envoie data/bilan/message.md sur Telegram
+# business      = tableau de bord + décision du business manager (data/business/)
 # verif-youtube = vérifie l'autorisation YouTube (durable ou limitée à 7 jours) → data/verif_youtube.json
 # Sans Chrome ni PC : écrire le nom de l'action sur la 1re ligne de commandes/outil.txt et pousser sur main.
 on:
@@ -17,7 +18,7 @@ on:
       action:
         description: "Que lancer ?"
         type: choice
-        options: [diagnostic, verif-youtube, telegram, test, test-longue, test-pannes, gardien, gardien-postures, gardien-vertical, bilan, message]
+        options: [diagnostic, verif-youtube, business, telegram, test, test-longue, test-pannes, gardien, gardien-postures, gardien-vertical, bilan, message]
         default: diagnostic
 
 permissions:
@@ -51,7 +52,7 @@ jobs:
           A="$CHOIX"
           if [ -z "$A" ]; then A=$(head -n 1 commandes/outil.txt | tr -cd 'a-z-'); fi
           case "$A" in
-            diagnostic|verif-youtube|telegram|test|test-longue|test-pannes|gardien|gardien-postures|gardien-vertical|bilan|message) ;;
+            diagnostic|verif-youtube|business|telegram|test|test-longue|test-pannes|gardien|gardien-postures|gardien-vertical|bilan|message) ;;
             *) echo "Action inconnue : $A"; exit 1 ;;
           esac
           echo "ACTION=$A" >> "$GITHUB_ENV"
@@ -77,7 +78,7 @@ jobs:
           esac
 
       - name: Mémoriser (portraits, bilan, historique)
-        if: always() && (startsWith(env.ACTION, 'gardien') || env.ACTION == 'bilan' || env.ACTION == 'verif-youtube')
+        if: always() && (startsWith(env.ACTION, 'gardien') || env.ACTION == 'bilan' || env.ACTION == 'verif-youtube' || env.ACTION == 'business')
         run: |
           git config user.name "pilote-youtube"
           git config user.email "pilote-youtube@users.noreply.github.com"

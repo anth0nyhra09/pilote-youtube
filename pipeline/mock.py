@@ -189,6 +189,12 @@ def fake_llm(agent: str, user: str) -> str:
              "sujets_porteurs": ["mystères historiques français"], "a_eviter": ["sujets trop généraux"],
              "formats_prioritaires_longue": ["enquete_mystere"], "formats_prioritaires_short": ["pov_immersif"],
              "chaines_a_suivre": [], "objectif_semaine": "Gagner 25 abonnés", "message": "Bilan de test."}
+    elif agent == "business_manager":
+        r = {"verdict": "continuer", "pourquoi": "test", "kpi_cle": "abonnés par semaine",
+             "priorites": ["Vidéos longues sur les sujets français les plus reconnaissables"],
+             "demandes_a_anthony": [], "diversification": [{"source": "affiliation_livres", "decision": "attendre",
+                                                           "pourquoi": "test"}],
+             "message": "Business de test."}
     elif agent == "coach":
         r = {"video_utile": True, "tactiques": [{"tactique": "Une question dans les 5 premières secondes",
                                                  "application": "accroche du rédacteur", "agent": "redacteur",

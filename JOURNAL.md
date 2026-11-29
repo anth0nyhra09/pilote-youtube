@@ -77,3 +77,15 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   L'autorisation YouTube ne s'arrête donc pas au bout de 7 jours ; verif-youtube : aucune expiration annoncée.
 - Tâche programmée « Point 1re vidéo longue Faits Cachés » (trig_01En1QeQvajC71uvfxbHoibE) : mardi 01/12 à 21 h 07,
   dans le cloud ; vérifie la vidéo longue, la relance une fois si elle a échoué, premiers chiffres → téléphone.
+
+## 29/11/2026 (20 h) — La chaîne devient une entreprise
+- Anthony : la finalité est un business rentable ; pas de profit = fin du projet ; diversification souhaitée.
+- Seuils vérifiés : YPP palier 1 (France) = 500 abonnés + 3 vidéos/90 j + 3 000 h longues/12 mois ou 3 M vues
+  Shorts/90 j ; pubs = 1 000 abonnés + 4 000 h ou 10 M vues Shorts/90 j, **8 000 h ou 20 M dès le 01/02/2027**.
+  4 000 h avant le 01/02/2027 est hors de portée (0 h au 29/11) → la vraie cible est 8 000 h.
+  TikTok Creator Rewards (France) : 10 000 abonnés + 100 000 vues/30 j, vidéos > 1 min ; l'API TikTok publie en
+  privé tant que l'appli n'est pas auditée. Facebook : monétisation sur invitation.
+- Créé : agent business_manager (tableau de bord, jalons, verdict, priorités, demandes à Anthony), branché au bilan.
+- Rythme au 29/11 : ≈ 2 abonnés/semaine → 500 abonnés en 2031 à ce rythme : les vidéos longues doivent changer la donne.
+- Jalons proposés (à valider) : Traction 31/01/2027 (150 abonnés, 100 h) ; Palier 1 en vue 31/05/2027 (500 abonnés,
+  1 000 h) ; Rentable 30/11/2027 (≥ 50 €/mois, sinon arrêt proposé).

@@ -49,7 +49,8 @@ def strategie_texte() -> str:
                      ("a_eviter", "À éviter"), ("lecons_titres", "Titres"), ("lecons_miniatures", "Miniatures"),
                      ("formats_prioritaires_longue", "Formats longs prioritaires"),
                      ("formats_prioritaires_short", "Formats Shorts prioritaires"),
-                     ("consignes", "Consignes du bilan Claude")):
+                     ("consignes", "Consignes du bilan Claude"),
+                     ("priorites_business", "Priorités du business manager (la chaîne doit devenir rentable)")):
         v = s.get(cle)
         if v:
             lignes.append(f"- {nom} : " + (" ; ".join(map(str, v)) if isinstance(v, list) else str(v)))

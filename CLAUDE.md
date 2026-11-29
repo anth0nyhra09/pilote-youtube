@@ -37,6 +37,16 @@
 - Secrets : ne jamais lire, afficher ou écrire une clé ; c'est Anthony qui les colle. Pas de CAPTCHA à résoudre.
 - Commits en français, `git pull --rebase` avant `git push` (les workflows commitent aussi dans `data/`).
 
+## Business (exigence d'Anthony, 29/11) : la chaîne est une entreprise
+- Finalité : le PROFIT. Pas de profit = fin du projet. Coûts = 0 € (tout gratuit), donc tout euro gagné est du profit.
+- Agent `business_manager` (pipeline/business.py, prompts/business_manager.md), lancé dans le bilan du lundi ou
+  seul (`python main.py business`, outil `business`) : tableau de bord, prévisions, jalons go/no-go, verdict
+  (accélérer / continuer / pivoter / arrêter), priorités → `data/strategie.json` (`priorites_business`), demandes
+  à Anthony → Telegram. Données : `data/business/` (tableau.json, decisions.json, revenus.json saisis par Claude).
+- Jalons et sources de revenus : `config.yaml` → `business`. Jalons proposés le 29/11, **à faire valider par Anthony**
+  (`jalons_valides_par_anthony`). « Arrêter » n'est jamais décidé seul : c'est une proposition à Anthony.
+- Diversification : toute source qui demande un compte, une signature ou des infos d'Anthony = une demande à lui.
+
 ## Sans PC ni Chrome (exigence d'Anthony, 29/11)
 - Création ET publication doivent marcher PC éteint, Chrome fermé, sans lui : tout passe par GitHub Actions.
 - Ne jamais dépendre du navigateur ou de l'ordinateur d'Anthony. Si `gh` refuse (jeton invalide), utiliser

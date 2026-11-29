@@ -1,2 +1,2 @@
-verif-youtube
-2026-11-29_1506 : vérification de l autorisation YouTube (lancée par Claude)
+business
+2026-11-29_1916 : premier passage du business manager (lancé par Claude)

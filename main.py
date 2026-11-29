@@ -245,6 +245,7 @@ def main() -> int:
     sub.add_parser("test")
     sub.add_parser("test-longue")
     sub.add_parser("diagnostic")
+    sub.add_parser("business", help="tableau de bord et décision du business manager (sans le bilan complet)")
     sub.add_parser("verif-youtube", help="vérifie l'autorisation YouTube (rien n'est publié)")
     sub.add_parser("bilan")
     sub.add_parser("message")
@@ -271,6 +272,13 @@ def main() -> int:
         return cmd_message()
     if a.cmd == "verif-youtube":
         return cmd_verif_youtube()
+    if a.cmd == "business":
+        from pipeline import business
+        from pipeline.gemini import Gemini
+
+        d = business.lancer(load_config(), Gemini(load_config(), Compteur(0)))
+        log("\n".join(business.message(d)))
+        return 0 if d.get("verdict") else 1
     if a.cmd == "bilan":
         from pipeline import bilan
 
