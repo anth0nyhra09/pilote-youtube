@@ -131,8 +131,10 @@ def sources(yt, v: dict) -> dict:
             for x in sorted(lignes, key=lambda x: -float(x.get("views", 0)))[:5]}
 
 
-def tableau(cfg: dict, yt=None) -> dict:
+def tableau(cfg: dict, yt=None, videos: list[dict] | None = None) -> dict:
     rel = _lire(DATA / "stats" / "dernier.json", {})
+    if videos is not None:  # chiffres frais, relevés juste avant une production
+        rel = {"date": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "videos": videos}
     videos = rel.get("videos") or []
     ms = mesures(videos)
     histo = {h.get("video_id"): h for h in _lire(DATA / "historique.json", []) if h.get("video_id")}
@@ -187,9 +189,13 @@ def _texte(t: dict) -> str:
     return "\n".join(l)
 
 
-def lancer(cfg: dict, gem, yt=None) -> dict:
-    t = tableau(cfg, yt)
+def lancer(cfg: dict, gem, yt=None, videos: list[dict] | None = None, prochaine: str = "",
+           regles: bool = True) -> dict:
+    t = tableau(cfg, yt, videos)
     texte = _texte(t)
+    if prochaine:
+        texte += (f"\n\n# Prochaine production : {prochaine}\nDonne en priorité les actions utiles pour CETTE "
+                  "vidéo (agents qui la fabriquent).")
     try:
         r = gem.ask_json("statisticien", prompt("statisticien"), texte, temperature=0.3)
     except Exception as e:  # noqa: BLE001
@@ -198,13 +204,28 @@ def lancer(cfg: dict, gem, yt=None) -> dict:
     t["interpretation"] = r
     t["texte"] = texte
     sur_disque(SORTIE).write_text(json.dumps(t, ensure_ascii=False, indent=2), encoding="utf-8")
-    if r.get("regles"):
+    if regles and r.get("regles"):  # le carnet n'est enrichi qu'au bilan du lundi
         from .identite import ajouter_lecons
 
         n = ajouter_lecons(r["regles"], "statisticien (chiffres du bilan)")
         log(f"  statisticien : {n} règle(s) ajoutée(s) au carnet")
     log(texte)
     return t
+
+
+def avant_production(cfg: dict, gem, yt, histo: list[dict], type_video: str) -> dict:
+    """Juste avant d'écrire une vidéo : chiffres relevés à l'instant sur YouTube (vidéos faites à la main comprises),
+    puis lecture du statisticien. Ne bloque jamais la production."""
+    videos = None
+    if yt is not None:
+        from .bilan import videos_de_la_chaine
+
+        try:
+            videos = videos_de_la_chaine(yt, histo, yt.chaine().get("id"))
+        except Exception as e:  # noqa: BLE001
+            log(f"  ! statisticien : relevé YouTube impossible ({str(e)[:100]}), dernier relevé utilisé")
+    t = lancer(cfg, gem, yt, videos, "vidéo longue" if type_video == "longue" else "Short", regles=False)
+    return t.get("interpretation") or {}
 
 
 def message(t: dict) -> list[str]:

@@ -218,8 +218,27 @@ class Pilote:
             return None
         return n
 
-    # ------------------------------------------------------------------ 1. analyste
+    # ------------------------------------------------------------------ 1. statisticien + analyste
     def analyste(self) -> dict:
+        """Chiffres frais lus par le statisticien JUSTE AVANT la production (Anthony, 29/11), puis analyste."""
+        a = self._analyste_formats()
+        if (self.cfg.get("statistiques") or {}).get("avant_production", True):
+            try:
+                from . import statisticien
+
+                s = statisticien.avant_production(self.cfg, self.gemini, self.yt, self.histo, self.type_video)
+            except Exception as e:  # noqa: BLE001
+                log(f"  ! statisticien : {str(e)[:150]}")
+                s = {}
+            if s:
+                a["statisticien"] = {k: s.get(k) for k in ("constats", "actions", "experiences")}
+                a["lecons"] = list(a.get("lecons") or []) + [
+                    f"{x.get('action')} (pour {x.get('agent')} ; preuve : {x.get('preuve')})"
+                    for x in (s.get("actions") or []) if isinstance(x, dict)][:4]
+                log(f"  statisticien : {len(s.get('actions') or [])} action(s) pour cette vidéo")
+        return a
+
+    def _analyste_formats(self) -> dict:
         ids = [h["video_id"] for h in self.histo if h.get("video_id") and h["video_id"] != "TEST_VIDEO_ID"]
         if self.yt and ids:
             try:

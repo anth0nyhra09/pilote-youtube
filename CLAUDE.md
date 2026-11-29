@@ -73,6 +73,9 @@
   72 h de chaque côté). **Tout changement important = une expérience ajoutée là.**
 - Vidéos longues : courbe de rétention (encore là à 30 s, mi-vidéo, fin, décrochages au chapitre près grâce à
   `chapitres_debuts` dans l'historique) + sources des vues. Lancé dans le bilan du lundi ou seul (outil `statisticien`).
+- **Aussi juste avant chaque production** (Anthony, 29/11) : étape 1 de chaque Short et vidéo longue, chiffres relus
+  à l'instant sur YouTube, ses actions passent aux agents de la vidéo (`statistiques.avant_production`). Il n'ajoute
+  des règles au carnet qu'au bilan du lundi.
 
 ## Automatismes
 - `pilote.yml` : vidéo longue mar/jeu/sam (17 h 30), 1 Short par jour (18 h 30), rattrapages.

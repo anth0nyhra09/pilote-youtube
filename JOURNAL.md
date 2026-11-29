@@ -135,3 +135,11 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   des vidéos longues (décrochages au chapitre près : l'historique garde maintenant `chapitres_debuts`), sources des vues.
 - 1re expérience suivie : `shorts_1min` depuis le 30/11 (référence : 4 POV manuels de 58 à 73 s, médiane 43,5 s
   regardées, 59,8 % ; + Tunnel 37 s). Verdict possible vers le 05/12 (3 Shorts de plus de 72 h).
+
+## 29/11/2026 (22 h 35) — Statisticien avant chaque production
+- Anthony : « l'analyse doit être faite avant l'écriture et la réalisation du prochain Short, juste avant de produire ».
+- Constat : l'analyste d'avant production ne lisait rien tant qu'il n'y avait pas 3 vidéos automatiques mesurées
+  (les 4 POV faits à la main n'étaient pas comptés).
+- Fait : étape 1 de chaque Short et vidéo longue = Statisticien sur des chiffres relevés à l'instant (toutes les
+  vidéos de la chaîne), ses actions sont ajoutées aux leçons transmises au scénariste, rédacteur, etc.
+  Simulations Short et longue réussies.

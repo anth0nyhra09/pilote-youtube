@@ -298,6 +298,7 @@ format:
 statistiques:
   age_min_heures: 72             # une vidéo plus jeune ne compte pas dans les comparaisons
   min_videos_par_groupe: 3       # en dessous : verdict « attendre »
+  avant_production: true         # chiffres relus juste avant chaque Short et chaque vidéo longue (Anthony, 29/11)
   experiences:                   # chaque changement important est suivi ici jusqu'au verdict
     - id: shorts_1min
       nom: "Shorts d'au moins 1 minute (60 à 75 s)"
