@@ -66,11 +66,19 @@
 - Autorisation YouTube : outil `verif-youtube` → `data/verif_youtube.json`. Si ok=false ou expire_dans_jours
   rempli, le dire EN TÊTE du bilan (Anthony doit refaire le jeton). Le pilote alerte aussi sur Telegram.
 
+## Statisticien (Anthony, 29/11 : « bien faire attention aux stats »)
+- `pipeline/statisticien.py` + `prompts/statisticien.md` → `data/stats/analyse.json`. Chiffres calculés par le CODE
+  (vues/jour, % regardé, s regardées, abonnés/1 000 vues, heures) ; l'IA interprète sans recalculer.
+- Expériences avant/après : `config.yaml` → `statistiques.experiences` (verdict seulement avec 3 vidéos de plus de
+  72 h de chaque côté). **Tout changement important = une expérience ajoutée là.**
+- Vidéos longues : courbe de rétention (encore là à 30 s, mi-vidéo, fin, décrochages au chapitre près grâce à
+  `chapitres_debuts` dans l'historique) + sources des vues. Lancé dans le bilan du lundi ou seul (outil `statisticien`).
+
 ## Automatismes
 - `pilote.yml` : vidéo longue mar/jeu/sam (17 h 30), 1 Short par jour (18 h 30), rattrapages.
 - `commentaires.yml` : le Gardien répond aux commentaires 2 fois par jour (10 h 13, 21 h 29), 15 réponses/jour
   au plus, spam ignoré, cas délicats signalés à Anthony sur Telegram (`data/commentaires.json`, prompt `repondeur`).
   L'API ne permet ni « j'aime » ni cœur sur un commentaire : c'est Anthony, dans l'appli YouTube Studio.
-- `bilan.yml` : bilan le lundi 6 h 41 (stats, Autopsie, Coach, Décortiqueur, Stratège → Telegram) ; un push de
+- `bilan.yml` : bilan le lundi 6 h 41 (stats, Statisticien, Autopsie, Coach, Décortiqueur, Stratège → Telegram) ; un push de
   `data/bilan/message.md` envoie ce message sur Telegram.
 - Tâche programmée Claude « Bilan hebdo chaîne Faits Cachés » : lundi 10 h 23, relit tout, corrige, ajuste, rend compte.

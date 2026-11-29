@@ -1,0 +1,218 @@
+"""Statisticien : les chiffres exacts de la chaîne, calculés par le code (jamais par l'IA), puis interprétés.
+
+- Par vidéo : âge, vues par jour, % regardé, durée moyenne regardée, abonnés pour 1 000 vues, heures regardées.
+- Expériences (config.yaml → statistiques.experiences) : comparaison AVANT / APRÈS un changement (ex. Shorts
+  d'au moins 1 minute depuis le 30/11), en médianes, seulement sur des vidéos de plus de 72 h.
+- Vidéos longues : courbe de rétention (où les spectateurs décrochent, à la seconde et au chapitre près),
+  rétention à 30 s et à mi-vidéo, performance relative face aux vidéos de même durée, sources de trafic.
+L'agent « statisticien » lit ce tableau et rend : verdicts des expériences, actions concrètes, règles prouvées.
+Lancé dans le bilan du lundi, ou seul : python main.py statisticien (outil « statisticien »)."""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import statistics
+
+from .config import DATA, log, prompt, sur_disque
+
+SORTIE = DATA / "stats" / "analyse.json"
+METRIQUES = {"vues_par_jour": "vues/jour", "retention_pct": "% regardé", "duree_moy_s": "s regardées en moyenne",
+             "abonnes_1000": "abonnés pour 1 000 vues", "duree_s": "durée de la vidéo (s)"}
+
+
+def _lire(f, defaut):
+    try:
+        return json.loads(f.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return defaut
+
+
+def _mmss(s: float) -> str:
+    s = int(round(s))
+    return f"{s // 60}:{s % 60:02d}"
+
+
+def mesures(videos: list[dict], aujourd: dt.date | None = None) -> list[dict]:
+    """Indicateurs calculés pour chaque vidéo (dernier relevé de data/stats)."""
+    aujourd = aujourd or dt.date.today()
+    out = []
+    for v in videos:
+        try:
+            age_j = max((aujourd - dt.date.fromisoformat(v["publie"][:10])).days, 0)
+        except Exception:  # noqa: BLE001
+            continue
+        vues = v.get("vues") or 0
+        m = {"id": v.get("id"), "titre": (v.get("titre") or "")[:70], "type": v.get("type"), "publie": v["publie"][:10],
+             "age_j": age_j, "format": v.get("format"), "duree_s": v.get("duree_s"), "vues": vues,
+             "vues_par_jour": round(vues / max(age_j, 1), 1)}
+        if v.get("retention_pct") is not None:
+            m["retention_pct"] = v["retention_pct"]
+        if v.get("duree_moy_s") is not None:
+            m["duree_moy_s"] = v["duree_moy_s"]
+            m["heures"] = round(vues * v["duree_moy_s"] / 3600, 2)
+        if v.get("abonnes_gagnes") is not None and vues:
+            m["abonnes_1000"] = round(1000 * v["abonnes_gagnes"] / vues, 1)
+        out.append(m)
+    return out
+
+
+def _mediane(xs: list[float]) -> float | None:
+    xs = [x for x in xs if x is not None]
+    return round(statistics.median(xs), 1) if xs else None
+
+
+def experiences(cfg: dict, ms: list[dict]) -> list[dict]:
+    st = cfg.get("statistiques") or {}
+    age_min, n_min = st.get("age_min_heures", 72) / 24, st.get("min_videos_par_groupe", 3)
+    out = []
+    for e in st.get("experiences", []):
+        groupe = [m for m in ms if m["type"] == e.get("type", "short") and m["age_j"] >= age_min]
+        avant = [m for m in groupe if m["publie"] < e["depuis"]]
+        apres = [m for m in groupe if m["publie"] >= e["depuis"]]
+        r = {"id": e["id"], "nom": e["nom"], "note": e.get("note", ""), "depuis": e["depuis"], "videos_avant": len(avant),
+             "videos_apres": len(apres), "comparaison": {}}
+        for k in e.get("metriques", list(METRIQUES)):
+            r["comparaison"][k] = {"avant": _mediane([m.get(k) for m in avant]),
+                                   "apres": _mediane([m.get(k) for m in apres])}
+        r["concluable"] = len(avant) >= n_min and len(apres) >= n_min
+        if not r["concluable"]:
+            r["attente"] = (f"il faut {n_min} vidéos de plus de {int(age_min * 24)} h de chaque côté "
+                            f"(avant : {len(avant)}, après : {len(apres)})")
+        out.append(r)
+    return out
+
+
+def courbe(yt, v: dict, chapitres: list[dict]) -> dict:
+    """Où les spectateurs d'une vidéo longue décrochent (YouTube Analytics, 100 points)."""
+    duree = v.get("duree_s") or 0
+    lignes = yt.analytics(v["publie"][:10], dt.date.today().isoformat(),
+                          "audienceWatchRatio,relativeRetentionPerformance", "elapsedVideoTimeRatio",
+                          filters=f"video=={v['id']}")
+    pts = sorted((float(x["elapsedVideoTimeRatio"]), float(x["audienceWatchRatio"]),
+                  float(x.get("relativeRetentionPerformance") or 0)) for x in lignes if "elapsedVideoTimeRatio" in x)
+    if len(pts) < 10 or not duree:
+        return {}
+
+    def a(t: float) -> float:  # part des spectateurs encore là à t secondes
+        return min(pts, key=lambda p: abs(p[0] * duree - t))[1]
+
+    def chapitre(t: float) -> str:
+        nom = ""
+        for c in chapitres:
+            if c.get("t", 0) <= t:
+                nom = c.get("titre", "")
+        return nom
+
+    chutes = []
+    for i in range(1, len(pts) - 1):  # pertes sur une fenêtre de 3 % de la vidéo, hors toute première seconde
+        j = min(i + 3, len(pts) - 1)
+        chutes.append((pts[i][1] - pts[j][1], pts[i][0] * duree))
+    chutes.sort(reverse=True)
+    pires, pris = [], []
+    for perte, t in chutes:
+        if perte > 0.01 and all(abs(t - x) > duree * 0.06 for x in pris):
+            pris.append(t)
+            pires.append({"a": _mmss(t), "perte_pct": round(100 * perte, 1), "chapitre": chapitre(t)})
+        if len(pires) == 3:
+            break
+    rebonds = [{"a": _mmss(p[0] * duree), "chapitre": chapitre(p[0] * duree)}
+               for k, p in enumerate(pts[1:], 1) if p[1] > pts[k - 1][1] + 0.03][:3]
+    return {"restent_30s_pct": round(100 * a(30), 1), "restent_mi_video_pct": round(100 * a(duree / 2), 1),
+            "restent_fin_pct": round(100 * pts[-1][1], 1),
+            "perf_relative": round(statistics.mean(p[2] for p in pts), 2),
+            "pires_decrochages": pires, "passages_revus": rebonds}
+
+
+def sources(yt, v: dict) -> dict:
+    lignes = yt.analytics(v["publie"][:10], dt.date.today().isoformat(), "views", "insightTrafficSourceType",
+                          filters=f"video=={v['id']}")
+    total = sum(float(x.get("views", 0)) for x in lignes) or 1
+    return {x["insightTrafficSourceType"]: round(100 * float(x.get("views", 0)) / total)
+            for x in sorted(lignes, key=lambda x: -float(x.get("views", 0)))[:5]}
+
+
+def tableau(cfg: dict, yt=None) -> dict:
+    rel = _lire(DATA / "stats" / "dernier.json", {})
+    videos = rel.get("videos") or []
+    ms = mesures(videos)
+    histo = {h.get("video_id"): h for h in _lire(DATA / "historique.json", []) if h.get("video_id")}
+    longues = []
+    for v in [x for x in videos if x.get("type") == "longue"][-6:]:
+        m = next((x for x in ms if x["id"] == v.get("id")), {})
+        d = {**m}
+        if yt is not None and m.get("age_j", 0) >= 2:  # YouTube met ~48 h à calculer la courbe
+            for cle, fn in (("courbe", lambda: courbe(yt, v, histo.get(v["id"], {}).get("chapitres_debuts") or [])),
+                            ("sources_pct", lambda: sources(yt, v))):
+                try:
+                    d[cle] = fn()
+                except Exception as e:  # noqa: BLE001
+                    log(f"  ! statisticien, {cle} de {v.get('id')} : {str(e)[:120]}")
+        longues.append(d)
+    return {"date": dt.date.today().isoformat(), "releve_du": rel.get("date"), "videos": ms,
+            "experiences": experiences(cfg, ms), "longues": longues}
+
+
+def _texte(t: dict) -> str:
+    l = [f"Relevé du {t.get('releve_du')} (chiffres exacts, calculés par le code)", "", "# Vidéos"]
+    for m in t["videos"][-25:]:
+        l.append(f"- [{m['type']}] {m['publie']} ({m['age_j']} j) « {m['titre']} » {m.get('duree_s')} s | "
+                 f"{m['vues']} vues, {m['vues_par_jour']}/jour | {m.get('retention_pct', '?')} % regardé, "
+                 f"{m.get('duree_moy_s', '?')} s en moyenne | {m.get('abonnes_1000', '?')} abonnés/1 000 vues | "
+                 f"format {m.get('format') or '?'}")
+    l += ["", "# Expériences (médianes, vidéos de plus de 72 h)"]
+    for e in t["experiences"]:
+        l.append(f"- {e['nom']} (depuis le {e['depuis']}) : {e['videos_avant']} vidéos avant, "
+                 f"{e['videos_apres']} après" + ("" if e["concluable"] else f" → PAS ENCORE CONCLUABLE : {e['attente']}"))
+        if e.get("note"):
+            l.append(f"    ({e['note']})")
+        for k, c in e["comparaison"].items():
+            l.append(f"    {METRIQUES.get(k, k)} : avant {c['avant']} → après {c['apres']}")
+    l += ["", "# Vidéos longues"]
+    for d in t["longues"] or []:
+        c = d.get("courbe") or {}
+        l.append(f"- « {d.get('titre')} » ({d.get('age_j')} j) : {d.get('vues')} vues, {d.get('heures', '?')} h "
+                 f"regardées, {d.get('retention_pct', '?')} % regardé")
+        if c:
+            l.append(f"    encore là à 30 s : {c['restent_30s_pct']} % ; à mi-vidéo : {c['restent_mi_video_pct']} % ; "
+                     f"à la fin : {c['restent_fin_pct']} % ; performance relative {c['perf_relative']} "
+                     "(0,5 = comme les vidéos de même durée sur YouTube)")
+            for p in c["pires_decrochages"]:
+                l.append(f"    décrochage à {p['a']} (−{p['perte_pct']} points) chapitre « {p['chapitre']} »")
+            for p in c["passages_revus"]:
+                l.append(f"    passage revu à {p['a']} (chapitre « {p['chapitre']} »)")
+        if d.get("sources_pct"):
+            l.append(f"    sources des vues (%) : {d['sources_pct']}")
+    if not t["longues"]:
+        l.append("(aucune vidéo longue publiée pour l'instant)")
+    return "\n".join(l)
+
+
+def lancer(cfg: dict, gem, yt=None) -> dict:
+    t = tableau(cfg, yt)
+    texte = _texte(t)
+    try:
+        r = gem.ask_json("statisticien", prompt("statisticien"), texte, temperature=0.3)
+    except Exception as e:  # noqa: BLE001
+        log(f"  ! statisticien indisponible : {str(e)[:150]}")
+        r = {}
+    t["interpretation"] = r
+    t["texte"] = texte
+    sur_disque(SORTIE).write_text(json.dumps(t, ensure_ascii=False, indent=2), encoding="utf-8")
+    if r.get("regles"):
+        from .identite import ajouter_lecons
+
+        n = ajouter_lecons(r["regles"], "statisticien (chiffres du bilan)")
+        log(f"  statisticien : {n} règle(s) ajoutée(s) au carnet")
+    log(texte)
+    return t
+
+
+def message(t: dict) -> list[str]:
+    r = t.get("interpretation") or {}
+    lignes = []
+    if r.get("message"):
+        lignes += ["", "📈 " + r["message"]]
+    for e in r.get("experiences", []):
+        if e.get("verdict") in ("garder", "annuler"):
+            lignes.append(f"• {e.get('id')} : {e['verdict'].upper()} — {e.get('pourquoi', '')}")
+    return lignes

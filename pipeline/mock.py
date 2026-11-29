@@ -213,6 +213,10 @@ def fake_llm(agent: str, user: str) -> str:
              "a_tester": ["accroche en question"], "message": "Autopsie de test."}
     elif agent == "relanceur":
         r = {"titre": "Le secret que personne n'a vu pendant 800 ans", "angle": "révélation"}
+    elif agent == "statisticien":
+        r = {"constats": ["test"], "experiences": [{"id": "shorts_1min", "verdict": "attendre", "pourquoi": "test"}],
+             "actions": [{"action": "test", "agent": "scenariste", "preuve": "test"}], "regles": [],
+             "message": "Statistiques de test."}
     elif agent == "repondeur":
         coms = json.loads(user.split("COMMENTAIRES :", 1)[1].strip())
         r = {"reponses": [{"id": c["id"], "action": "ignorer" if "http" in c["texte"] else "repondre",
@@ -329,6 +333,9 @@ def fake_analytics(metrics: str, dimensions: str | None) -> list[dict]:
     base = {m: 120 for m in noms}
     if dimensions == "creatorContentType":
         return [{"creatorContentType": "SHORTS", **base}, {"creatorContentType": "VIDEO_ON_DEMAND", **base}]
+    if dimensions == "elapsedVideoTimeRatio":  # courbe de rétention : décrochage net vers 40 %
+        return [{"elapsedVideoTimeRatio": k / 100, "audienceWatchRatio": (0.75 if k < 40 else 0.45) - k * 0.002,
+                 "relativeRetentionPerformance": 0.52} for k in range(1, 101)]
     if dimensions == "insightTrafficSourceType":
         return [{"insightTrafficSourceType": "SHORTS", **base}, {"insightTrafficSourceType": "RELATED_VIDEO", **base}]
     if dimensions == "video":

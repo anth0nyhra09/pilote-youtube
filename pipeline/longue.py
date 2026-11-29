@@ -802,6 +802,7 @@ class PiloteLong(Pilote):
                 entree["musique"] = ", ".join(c.split("«")[1].split("»")[0].strip() for c in credits if "«" in c) or None
                 video, total, chapitres, srt = self.rendu(plan, plans, callouts, v, textes, pistes)
                 entree.update(duree=total, plans=len(plans), chapitres=len(chapitres),
+                              chapitres_debuts=[{"t": round(c["debut"]), "titre": c["titre"]} for c in chapitres],
                               vraies_videos=sum(1 for p in plans if p["est_video"]))
             with self.etape("9/12 Contrôle final"):
                 titre_prov = sujet.get("titre_provisoire") or plan.get("titre_travail", "")

@@ -248,6 +248,7 @@ def main() -> int:
     sub.add_parser("business", help="tableau de bord et décision du business manager (sans le bilan complet)")
     sub.add_parser("verif-youtube", help="vérifie l'autorisation YouTube (rien n'est publié)")
     sub.add_parser("commentaires", help="répond aux commentaires des spectateurs (voix du Gardien)")
+    sub.add_parser("statisticien", help="chiffres exacts, expériences avant/après, courbes de rétention")
     sub.add_parser("bilan")
     sub.add_parser("message")
     g = sub.add_parser("gardien")
@@ -286,6 +287,15 @@ def main() -> int:
 
         cfg = load_config()
         commentaires.lancer(cfg, Gemini(cfg, Compteur(0)))
+        return 0
+    if a.cmd == "statisticien":
+        from pipeline import statisticien
+        from pipeline.gemini import Gemini
+        from pipeline.youtube import YouTube
+
+        cfg = load_config()
+        t = statisticien.lancer(cfg, Gemini(cfg, Compteur(0)), YouTube())
+        log("\n".join(statisticien.message(t)))
         return 0
     if a.cmd == "bilan":
         from pipeline import bilan

@@ -294,6 +294,18 @@ format:
   plan_max: 3.0
   musique_sous_voix_db: 17
 
+# --- Statisticien (pipeline/statisticien.py) : chiffres exacts, expériences avant/après, courbes de rétention ---------
+statistiques:
+  age_min_heures: 72             # une vidéo plus jeune ne compte pas dans les comparaisons
+  min_videos_par_groupe: 3       # en dessous : verdict « attendre »
+  experiences:                   # chaque changement important est suivi ici jusqu'au verdict
+    - id: shorts_1min
+      nom: "Shorts d'au moins 1 minute (60 à 75 s)"
+      depuis: "2026-11-30"
+      type: short
+      note: "Référence « avant » = 4 Shorts POV faits à la main (58 à 73 s) + 1 automatique de 37 s. Question : les Shorts automatiques d'1 minute tiennent-ils les spectateurs aussi bien que les POV faits à la main ?"
+      metriques: [duree_s, duree_moy_s, retention_pct, abonnes_1000, vues_par_jour]
+
 # --- Réponses aux commentaires des spectateurs (workflow commentaires.yml, 2 passages par jour) -------
 commentaires:
   actif: true

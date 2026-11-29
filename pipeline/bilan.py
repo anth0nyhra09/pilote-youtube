@@ -246,6 +246,14 @@ def lancer(cfg: dict) -> int:
 
     # le Coach et le Décortiqueur regardent des vidéos (Gemini sait analyser une vidéo YouTube publique)
     g = Gemini(cfg, Compteur(0))
+    log("▶ Statisticien")
+    stat: dict = {}
+    try:
+        from . import statisticien
+
+        stat = statisticien.lancer(cfg, g, yt)
+    except Exception as e:  # noqa: BLE001
+        log(f"  ! statisticien : {str(e)[:150]}")
     autopsie_r: dict = {}
 
     def faire_autopsie():
@@ -273,6 +281,8 @@ def lancer(cfg: dict) -> int:
                + "\n".join(_ligne_video(v) for v in conc.get("shorts", [])[:15])
                + "\n\n# Chaînes qui reviennent souvent\n" + json.dumps(conc.get("chaines_recurrentes", []),
                                                                         ensure_ascii=False)
+               + "\n\n# Statisticien (chiffres exacts et verdicts)\n" + json.dumps(
+                   stat.get("interpretation") or {}, ensure_ascii=False)[:2500]
                + "\n\n# Autopsie (meilleure contre moins bonne vidéo)\n" + json.dumps(autopsie_r, ensure_ascii=False)[:2000]
                + "\n\n# Ce qu'ont appris le Coach et le Décortiqueur\n" + connaissances_texte()
                + "\n\n# Carnet de leçons\n" + (lecons_texte() or "(vide)")
@@ -322,6 +332,10 @@ def lancer(cfg: dict) -> int:
             lignes.append(f"{nom_t} (7 j) : {int(x.get('views', 0))} vues, "
                           f"{x.get('estimatedMinutesWatched', 0) / 60:.1f} h regardées, "
                           f"+{int(x.get('subscribersGained', 0) - x.get('subscribersLost', 0))} abonnés")
+    if stat:
+        from . import statisticien
+
+        lignes += statisticien.message(stat)
     if autopsie_r.get("message"):
         lignes += ["", "🔬 " + autopsie_r["message"]]
     if s.get("message"):

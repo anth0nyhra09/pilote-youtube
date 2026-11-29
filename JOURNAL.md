@@ -126,3 +126,12 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - Leçon corrigée : le Short « avant/après » Tunnel (12 vues après quelques heures) a apporté ~6 abonnés le jour
   même (Anthony) → nouvelle règle « ne jamais conclure avant 72 h ».
 - Réponses aux commentaires : âge maximum porté à 30 jours (la chaîne est petite, chaque spectateur compte).
+
+## 29/11/2026 (21 h 35) — Agent Statisticien
+- Anthony : « il faut bien faire attention aux stats, peut-être créer un agent d'analyse statistique ».
+- Créé : `pipeline/statisticien.py`, `prompts/statisticien.md`, outil `statisticien`, intégré au bilan du lundi
+  (avant l'Autopsie ; le Stratège lit ses verdicts ; message 📈 dans le Telegram du lundi).
+- Chiffres exacts calculés par le code, verdicts d'expériences (garder / annuler / attendre), courbes de rétention
+  des vidéos longues (décrochages au chapitre près : l'historique garde maintenant `chapitres_debuts`), sources des vues.
+- 1re expérience suivie : `shorts_1min` depuis le 30/11 (référence : 4 POV manuels de 58 à 73 s, médiane 43,5 s
+  regardées, 59,8 % ; + Tunnel 37 s). Verdict possible vers le 05/12 (3 Shorts de plus de 72 h).
