@@ -16,6 +16,8 @@
   techniques des concurrents, tactiques de croissance ; `data/historique.json` : toutes les vidéos (ID, format, série).
 - `config.yaml` : rythme, formats, séries, identité et postures du Gardien, budgets. `prompts/` : les agents.
 - `README.md` (fonctionnement), `INSTALL_CLAUDE.md` (installation et personnalisation de la chaîne).
+- `JOURNAL.md` : ce qu'Anthony veut, chronologie des décisions, repères (IDs, liens), pièges, à faire.
+  **Ajouter en bas de JOURNAL.md toute décision importante de la session** (date, décision, chiffres).
 
 ## Ce qu'on sait déjà (29/11/2026)
 - Shorts « POV : tu… » = la force de la chaîne (300 à 1 740 vues) ; un Short documentaire « avant/après » : 12 vues.

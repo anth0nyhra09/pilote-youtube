@@ -1,0 +1,66 @@
+# Journal du projet « Faits Cachés »
+
+Archive des conversations avec Claude (jusqu'au 29/11/2026). À lire avec `CLAUDE.md`.
+Chaque session Claude ajoute ses décisions en bas, datées.
+
+## Repères
+
+| Quoi | Valeur |
+|---|---|
+| Chaîne | « Faits Cachés », @faits.caches, ID `UCOWGwdi0pCDClfHvHmMwDpw` (ex-« POV Histoire ») |
+| Dépôt | github.com/anth0nyhra09/pilote-youtube (public, GitHub Actions gratuit) |
+| Telegram | bot @FaitsCachesPiloteBot (alertes, bilans du lundi) |
+| Guide d'installation | doc Claude « POV Histoire — Installer le pilote automatique » : https://claude.ai/artifact/7JyvMdUv1HTz6PEJESLj4z |
+| Tâche programmée | « Bilan hebdo chaîne Faits Cachés », lundi 10 h 23 (Paris), id `trig_013et8tFkr8w6k1wTH2NHrQg` |
+| Secrets GitHub | GEMINI_API_KEY, CF_ACCOUNT_ID, CF_API_TOKEN, PEXELS_API_KEY, PIXABAY_API_KEY, YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID (valeurs jamais écrites ailleurs) |
+
+## Ce qu'Anthony veut (ses mots, résumés)
+- Un revenu complémentaire, depuis son téléphone, sans avancer d'argent, sans y passer de temps. Ni sa voix ni son visage.
+- Un système 100 % autonome et gratuit (améliorations payantes plus tard, payées par les revenus). Claude fait tout.
+- **Objectif principal : la monétisation le plus vite possible.** Priorité aux vidéos longues. « Tout est autorisé » :
+  réduire le rythme, s'adapter aux stats, étudier les autres chaînes, faire des bilans.
+- Le système doit apprendre, se corriger, ne jamais refaire une erreur, s'adapter à ce qui marche.
+- Chaque vidéo doit faire plus de vues que la précédente.
+- Se démarquer ; pas attaché à l'histoire si un autre sujet marche mieux (changer l'identité si nécessaire).
+- Un présentateur récurrent (le Gardien), animé : postures différentes, interventions pertinentes.
+- Réponses en français, courtes, pour téléphone.
+
+## Chronologie
+- **13-20/11/2026** : concept POV « Tu te réveilles en… ». Shorts faits à la main : Été 98 (16/11, 939 vues),
+  Tour Eiffel 1888 (17/11, 1 740 vues), Gladiateur (18/11, 322), Black Friday 1961 (20/11, 304).
+  TikTok et Instagram abandonnés : YouTube seul.
+- **Fin novembre** : construction du Pilote YouTube (24 agents, GitHub Actions, Gemini, Cloudflare, Pexels,
+  Pixabay, Wikimedia, incompetech). Chaîne renommée « Faits Cachés ». Premier Short automatique le 29/11
+  (Tunnel sous la Manche, format avant/après : 12 vues le 1er jour).
+- **29/11/2026** :
+  - Rythme réduit : 3 vidéos longues/semaine (mar/jeu/sam 17 h 30) + 1 Short/jour (18 h 30).
+  - Le Gardien des Faits Cachés : personnage fictif, visage caché (manteau sarcelle, chapeau noir, écharpe rouge,
+    lanterne). Choisi plutôt qu'un avatar réaliste : reconnaissable, et conforme à la règle YouTube 2026 sur les
+    personas IA (déclaré fictif). 12 postures ; 10 adoptées (graine 7), « couloir » et « tiroir » à refaire.
+  - Séries en playlists, 6 structures de récit tournantes, chapitre d'analyse originale, sources Wikipédia.
+  - Agents ajoutés : Relanceur, Coach, Décortiqueur, Autopsie, Stratège (29 agents). Bilan du lundi + carnet de leçons.
+  - Chaîne personnalisée : avatar, bannière, filigrane (toute la vidéo), description, mots-clés, pays France,
+    « non conçue pour les enfants », doublage automatique activé.
+  - Bug corrigé : un test interrompu avait vidé `data/historique.json` → les simulations n'écrivent plus dans `data/`.
+  - Premier bilan réel : 5 abonnés, 0 h de longues, 95 % des vues via le fil Shorts.
+    Leçon : la rétention ne suffit pas (Black Friday 90 % regardé mais 35 vues/jour ; Tour Eiffel 69 % et 146/jour) ;
+    tout se joue dans la 1re seconde → sujet reconnaissable instantanément par un Français. Format POV imposé 7/10.
+  - Tâche programmée du lundi créée ; `CLAUDE.md` et ce journal créés ; suite dans un projet claude.ai « Faits Cachés ».
+
+## Pièges techniques déjà rencontrés
+- Gemini gratuit : la recherche Google intégrée (grounding) est refusée ; modèles qui marchent : 3.5-flash,
+  3-flash-preview, 3.1-flash-lite. Gemini peut regarder une vidéo YouTube publique (fileData + videoMetadata).
+- Cloudflare FLUX.2 klein : `seed` + image de référence `input_image_0` = même personnage d'une image à l'autre,
+  mais la référence impose aussi la pose (d'où la clé `reference` par posture). ~625 neurones par image 1920×1080.
+- YouTube : les heures de Shorts ne comptent pas pour les 4 000 h ; search.list coûte 100 unités de quota.
+- Deux tests lancés en même temps se marchent dessus ; un test tué en plein milieu ne restaure rien.
+
+## À faire / à surveiller
+- Lundi 30/11 : refaire « couloir » et « tiroir » + portraits verticaux (cloture, ouverture) — prévu dans la tâche.
+- Mardi 01/12 : première vidéo longue automatique → vérifier rendu, rétention, miniature, playlist.
+- Quand des vidéos longues existent : bande-annonce de chaîne et sections de séries sur l'onglet Accueil (Studio).
+- 1er février 2027 : le seuil passe à 8 000 h de vidéos longues.
+- Si YouTube force les envois en privé : audit gratuit de l'API (voir INSTALL_CLAUDE.md §10).
+
+## Décisions des sessions suivantes
+<!-- Ajouter ici : AAAA-MM-JJ — décision — pourquoi (chiffres) -->
