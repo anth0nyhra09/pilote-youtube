@@ -102,3 +102,7 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   Conseil : s'inscrire après la 10e vidéo longue (vers le 22/12), car Amazon ferme le compte sans 3 ventes en 180 jours.
 - 29/11 (21 h) : Amazon Partenaires = OUI mais plus tard. Déclencheur dans config.yaml : 200 abonnés + 500 h longues ;
   le business manager ne le repropose à Anthony qu'une fois ce palier atteint (business.py : declencheur_atteint).
+- 29/11 (21 h) : livres KDP (recueils « Faits cachés » tirés des scripts) = « pourquoi pas, mais trop tôt » → source
+  livres_kdp en attente, même déclencheur (200 abonnés + 500 h longues). Doublage automatique YouTube : GO d'Anthony ;
+  à cocher dans Studio (Paramètres > Chaîne > Paramètres avancés > Autoriser le doublage automatique) — pas faisable
+  par l'API, Chrome injoignable le 29/11 : à vérifier.

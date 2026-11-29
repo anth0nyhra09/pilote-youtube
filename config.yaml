@@ -127,6 +127,11 @@ business:
       statut: en_attente_seuil   # Anthony, 29/11 : oui, mais seulement quand la chaîne aura un palier d'abonnés et de vues
       declencheur: {abonnes: 200, heures_longues: 500}   # ≈ jalon Traction (≈ 10 000 vues longues)
       guide: "https://claude.ai/artifact/XWmi1imGbB1QW7QS5QVwF5"
+    - id: livres_kdp
+      nom: "Livres « Faits cachés » sur Amazon KDP (recueils, quiz) tirés des scripts des vidéos"
+      condition: "compte KDP au nom d'Anthony (identité, impôts, banque) ; contenu IA à déclarer ; 3 titres par jour au plus"
+      statut: en_attente_seuil   # Anthony, 29/11 : pourquoi pas, mais trop tôt
+      declencheur: {abonnes: 200, heures_longues: 500}   # assez de scripts et de sujets qui ont fait leurs preuves
     - id: version_anglaise
       nom: "Version anglaise des vidéos longues (audience et pubs mieux payées)"
       condition: "2e chaîne ou pistes audio ; même pilote, voix anglaise"
