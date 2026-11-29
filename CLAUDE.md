@@ -37,6 +37,16 @@
 - Secrets : ne jamais lire, afficher ou écrire une clé ; c'est Anthony qui les colle. Pas de CAPTCHA à résoudre.
 - Commits en français, `git pull --rebase` avant `git push` (les workflows commitent aussi dans `data/`).
 
+## Sans PC ni Chrome (exigence d'Anthony, 29/11)
+- Création ET publication doivent marcher PC éteint, Chrome fermé, sans lui : tout passe par GitHub Actions.
+- Ne jamais dépendre du navigateur ou de l'ordinateur d'Anthony. Si `gh` refuse (jeton invalide), utiliser
+  `commandes/` (voir commandes/LISEZMOI.md) : 1re ligne de `commandes/outil.txt` = action d'Outils,
+  `commandes/lancer.txt` = `short` / `longue` (+ `forcer`), puis commit + `git pull --rebase` + push sur main.
+  Suivi : `curl -s "https://api.github.com/repos/anth0nyhra09/pilote-youtube/actions/runs?per_page=20"`.
+- Lancer une vidéo à la main seulement si une vidéo prévue a échoué, jamais pour publier en masse.
+- Autorisation YouTube : outil `verif-youtube` → `data/verif_youtube.json`. Si ok=false ou expire_dans_jours
+  rempli, le dire EN TÊTE du bilan (Anthony doit refaire le jeton). Le pilote alerte aussi sur Telegram.
+
 ## Automatismes
 - `pilote.yml` : vidéo longue mar/jeu/sam (17 h 30), 1 Short par jour (18 h 30), rattrapages.
 - `bilan.yml` : bilan le lundi 6 h 41 (stats, Autopsie, Coach, Décortiqueur, Stratège → Telegram) ; un push de
