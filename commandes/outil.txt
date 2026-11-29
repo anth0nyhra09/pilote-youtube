@@ -1,2 +1,2 @@
-business
+commentaires
 2026-11-29_1916 : premier passage du business manager (lancé par Claude)
