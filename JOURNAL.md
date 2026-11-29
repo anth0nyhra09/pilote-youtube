@@ -75,3 +75,5 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - Vérifié dans Google Cloud : projet `pilote-youtube` (ID pilote-youtube-516212), compte Google « POV Histoire »
   (celui de la chaîne, pas anth0nyhra09) → Google Auth Platform → Cible : **En production**, type Externe.
   L'autorisation YouTube ne s'arrête donc pas au bout de 7 jours ; verif-youtube : aucune expiration annoncée.
+- Tâche programmée « Point 1re vidéo longue Faits Cachés » (trig_01En1QeQvajC71uvfxbHoibE) : mardi 01/12 à 21 h 07,
+  dans le cloud ; vérifie la vidéo longue, la relance une fois si elle a échoué, premiers chiffres → téléphone.
