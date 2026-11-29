@@ -153,5 +153,6 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - Fait : option `--essai` (vidéo longue fabriquée, jamais publiée), workflow `essai.yml` (cron unique lundi 30/11 à
   7 h 47, avant le renouvellement des quotas Gemini de 9 h), journal masqué (`tests/masquer.py`, aucune clé dans le
   dépôt public), comptage des appels par modèle et des quotas épuisés, rapport dans `essais/<date>/`.
-- Tâche programmée Claude lundi 9 h 37 : lit le rapport, corrige avant mardi 5 h 23, prévient Anthony.
+- Tâche programmée Claude « Crash test vidéo longue Faits Cachés » (trig_012bB8yuQboSWtNZ21DNLnpB), lundi 30/11
+  9 h 37 : lit essais/2026-11-30/, corrige avant mardi 4 h, retire le cron unique, prévient Anthony (Telegram).
 - À faire après le 30/11 : retirer la ligne cron « 47 6 30 11 * » d'essai.yml (sinon elle revient chaque 30/11).
