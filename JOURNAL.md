@@ -72,3 +72,6 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   car `gh` peut être sans jeton valide dans une session Claude. Suivi des runs via l'API publique (voir commandes/LISEZMOI.md).
 - Ajouté : alerte Telegram si l'autorisation YouTube expire (mode « Testing » = 7 jours) ou est refusée ;
   commande `verif-youtube` → data/verif_youtube.json.
+- Vérifié dans Google Cloud : projet `pilote-youtube` (ID pilote-youtube-516212), compte Google « POV Histoire »
+  (celui de la chaîne, pas anth0nyhra09) → Google Auth Platform → Cible : **En production**, type Externe.
+  L'autorisation YouTube ne s'arrête donc pas au bout de 7 jours ; verif-youtube : aucune expiration annoncée.
