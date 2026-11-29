@@ -3,7 +3,62 @@
   "UgyplnPlkorTkCfVP2J4AaABAg": {
    "action": "deja",
    "date": "2026-11-29T20:12:43+00:00"
+  },
+  "Ugw9h0ee4_lwIIgHacN4AaABAg": {
+   "date": "2026-11-29T21:18:13+00:00",
+   "action": "repondre",
+   "video": "IEdzwGe_VPs",
+   "commentaire": "Au paradis",
+   "raison": "Commentaire nostalgique sur l'été 98, réponse axée sur le souvenir",
+   "texte": "Un été sans smartphones, bercé par les Game Boy et l'effervescence de la victoire en juillet. Mes archives s'en souviennent très bien.",
+   "reponse_id": "Ugw9h0ee4_lwIIgHacN4AaABAg.AdKIASmQcvCAdoHjakxSyr"
+  },
+  "UgzAwrZPG2kuSrWUkS94AaABAg": {
+   "date": "2026-11-29T21:18:13+00:00",
+   "action": "repondre",
+   "video": "IEdzwGe_VPs",
+   "commentaire": "J’étais en prison.",
+   "raison": "Témoignage particulier sur 1998, réponse sobre et neutre du Gardien",
+   "texte": "Même derrière les barreaux, l'écho de la victoire du 12 juillet 1998 s'est fait entendre. Mes dossiers n'oublient aucun témoin de cette époque.",
+   "reponse_id": "UgzAwrZPG2kuSrWUkS94AaABAg.AdK6-Jz_fJ8AdoHjeqkrjV"
+  },
+  "UgxW1kq8xyZlzM7-IgZ4AaABAg": {
+   "date": "2026-11-29T21:18:13+00:00",
+   "action": "repondre",
+   "video": "IEdzwGe_VPs",
+   "commentaire": "J'étais en famille au boulodrome de ma ville pour la retransmission sur écran géant. Une soirée \"INOUBLIABLE\"!!!",
+   "raison": "Partage de souvenir personnel, relance par une question précise",
+   "texte": "Ces retransmissions collectives ont marqué tout le pays. Te souviens-tu de la réaction de la foule au moment du troisième but d'Emmanuel Petit ?",
+   "reponse_id": "UgxW1kq8xyZlzM7-IgZ4AaABAg.AdJI_rHAR8zAdoHjiy7LLL"
   }
  },
- "journal": []
+ "journal": [
+  {
+   "date": "2026-11-29T21:18:13+00:00",
+   "action": "repondre",
+   "video": "IEdzwGe_VPs",
+   "commentaire": "Au paradis",
+   "raison": "Commentaire nostalgique sur l'été 98, réponse axée sur le souvenir",
+   "texte": "Un été sans smartphones, bercé par les Game Boy et l'effervescence de la victoire en juillet. Mes archives s'en souviennent très bien.",
+   "lien": "https://www.youtube.com/watch?v=IEdzwGe_VPs&lc=Ugw9h0ee4_lwIIgHacN4AaABAg"
+  },
+  {
+   "date": "2026-11-29T21:18:13+00:00",
+   "action": "repondre",
+   "video": "IEdzwGe_VPs",
+   "commentaire": "J’étais en prison.",
+   "raison": "Témoignage particulier sur 1998, réponse sobre et neutre du Gardien",
+   "texte": "Même derrière les barreaux, l'écho de la victoire du 12 juillet 1998 s'est fait entendre. Mes dossiers n'oublient aucun témoin de cette époque.",
+   "lien": "https://www.youtube.com/watch?v=IEdzwGe_VPs&lc=UgzAwrZPG2kuSrWUkS94AaABAg"
+  },
+  {
+   "date": "2026-11-29T21:18:13+00:00",
+   "action": "repondre",
+   "video": "IEdzwGe_VPs",
+   "commentaire": "J'étais en famille au boulodrome de ma ville pour la retransmission sur écran géant. Une soirée \"INOUBLIABLE\"!!!",
+   "raison": "Partage de souvenir personnel, relance par une question précise",
+   "texte": "Ces retransmissions collectives ont marqué tout le pays. Te souviens-tu de la réaction de la foule au moment du troisième but d'Emmanuel Petit ?",
+   "lien": "https://www.youtube.com/watch?v=IEdzwGe_VPs&lc=UgxW1kq8xyZlzM7-IgZ4AaABAg"
+  }
+ ]
 }
