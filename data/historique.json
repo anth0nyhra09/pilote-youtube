@@ -87,5 +87,13 @@
     "publication": "2026-11-29T13:33:16Z",
     "temps_s": 835,
     "neurones": 3466
+  },
+  {
+    "type": "outil",
+    "date": "2026-11-29",
+    "statut": "outil",
+    "jour_utc": "2026-11-29",
+    "neurones": 3282,
+    "note": "portraits du Gardien"
   }
 ]
