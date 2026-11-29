@@ -64,3 +64,11 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 
 ## Décisions des sessions suivantes
 <!-- Ajouter ici : AAAA-MM-JJ — décision — pourquoi (chiffres) -->
+
+## 29/11/2026 (16 h) — Autonomie totale, PC éteint
+- Anthony : création ET publication doivent marcher PC éteint, Chrome fermé, sans son intervention.
+- Constat : déjà le cas pour le calendrier (Short du 29/11 6y2tOBizjc4 publié seul par GitHub Actions).
+- Ajouté : lancement à distance par simple push (`commandes/lancer.txt` → vidéo, `commandes/outil.txt` → outils),
+  car `gh` peut être sans jeton valide dans une session Claude. Suivi des runs via l'API publique (voir commandes/LISEZMOI.md).
+- Ajouté : alerte Telegram si l'autorisation YouTube expire (mode « Testing » = 7 jours) ou est refusée ;
+  commande `verif-youtube` → data/verif_youtube.json.

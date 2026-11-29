@@ -18,17 +18,38 @@ class YouTube:
     def __init__(self):
         self.jeton = None
         self.verrou = False
+        self.expire_dans = None  # secondes restantes si Google limite l'autorisation dans le temps
         if not mock_mode():
             self.jeton = self._jeton()
 
     @staticmethod
-    def _jeton() -> str:
+    def _alerter(texte: str) -> None:
+        log(texte)
+        try:
+            from .orchestre import notifier  # import tardif (orchestre importe ce module)
+
+            notifier(texte)
+        except Exception:  # noqa: BLE001
+            pass
+
+    def _jeton(self) -> str:
         r = requests.post("https://oauth2.googleapis.com/token", timeout=30, data={
             "client_id": secret("YT_CLIENT_ID"), "client_secret": secret("YT_CLIENT_SECRET"),
             "refresh_token": secret("YT_REFRESH_TOKEN"), "grant_type": "refresh_token"})
         if r.status_code != 200:
+            if "invalid_grant" in r.text:
+                self._alerter("⛔ Faits Cachés : l'autorisation YouTube a expiré ou a été retirée. Plus aucune vidéo "
+                              "ne peut partir. À refaire : INSTALL_CLAUDE.md, étapes OAuth (Publish app → In "
+                              "production, puis nouveau jeton YT_REFRESH_TOKEN). Demande-le à Claude.")
             raise CleRefusee(f"YouTube refuse l'autorisation (HTTP {r.status_code}) : {r.text[:200]}")
-        return r.json()["access_token"]
+        rep = r.json()
+        self.expire_dans = rep.get("refresh_token_expires_in")
+        if self.expire_dans:
+            jours = int(self.expire_dans) / 86400
+            self._alerter(f"⚠️ Faits Cachés : l'autorisation YouTube expire dans {jours:.1f} jours (application "
+                          "Google en mode « Testing »). Passer l'appli en « In production » puis refaire le jeton "
+                          "YT_REFRESH_TOKEN, sinon les vidéos s'arrêtent. Demande-le à Claude.")
+        return rep["access_token"]
 
     def _h(self) -> dict:
         return {"Authorization": f"Bearer {self.jeton}"}

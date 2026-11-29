@@ -4,7 +4,12 @@ name: Pilote YouTube
 # - Vidéo longue : fabriquée tôt le matin les mardis, jeudis et samedis, publiée à 17 h 30 (heure de Paris).
 # - Short : 1 par jour, publié à 18 h 30. Les jours de vidéo longue, il en devient la bande-annonce.
 # - Les lancements de rattrapage ne font rien si la vidéo prévue existe déjà.
+# - Lancement à la demande SANS Chrome ni PC : écrire « short », « longue » (ajouter « forcer » pour une vidéo
+#   en plus) sur la 1re ligne de commandes/lancer.txt et pousser sur main (Claude le fait depuis n'importe où).
 on:
+  push:
+    branches: [main]
+    paths: ["commandes/lancer.txt"]
   schedule:
     - cron: "23 4 * * 2,4,6"    # vidéo longue
     - cron: "53 10 * * 2,4,6"   # rattrapage vidéo longue
@@ -62,7 +67,13 @@ jobs:
           PLANIF: ${{ github.event.schedule }}
           QUOI: ${{ inputs.quoi }}
           FORCER: ${{ inputs.forcer && '--forcer' || '' }}
+          EVENEMENT: ${{ github.event_name }}
         run: |
+          if [ "$EVENEMENT" = "push" ]; then
+            DEMANDE=$(head -n 1 commandes/lancer.txt | tr '[:upper:]' '[:lower:]')
+            case "$DEMANDE" in *longue*) QUOI=longue ;; *) QUOI=short ;; esac
+            case "$DEMANDE" in *forcer*) FORCER=--forcer ;; esac
+          fi
           case "$PLANIF" in
             *"2,4,6") CMD=longue ;;
             "") if [ "$QUOI" = "longue" ]; then CMD=longue; else CMD=video; fi ;;

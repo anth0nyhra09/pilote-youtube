@@ -6,13 +6,18 @@ name: Outils (diagnostic / tests)
 # test-pannes   = 7 répétitions avec pannes provoquées (quota épuisé, voix coupée, aucune vidéo trouvée…)
 # gardien       = portraits candidats du Gardien (16:9) ; gardien-vertical = idem en 9:16
 # bilan         = bilan de la semaine tout de suite ; message = envoie data/bilan/message.md sur Telegram
+# verif-youtube = vérifie l'autorisation YouTube (durable ou limitée à 7 jours) → data/verif_youtube.json
+# Sans Chrome ni PC : écrire le nom de l'action sur la 1re ligne de commandes/outil.txt et pousser sur main.
 on:
+  push:
+    branches: [main]
+    paths: ["commandes/outil.txt"]
   workflow_dispatch:
     inputs:
       action:
         description: "Que lancer ?"
         type: choice
-        options: [diagnostic, telegram, test, test-longue, test-pannes, gardien, gardien-postures, gardien-vertical, bilan, message]
+        options: [diagnostic, verif-youtube, telegram, test, test-longue, test-pannes, gardien, gardien-postures, gardien-vertical, bilan, message]
         default: diagnostic
 
 permissions:
@@ -39,6 +44,18 @@ jobs:
           which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
           pip install -q -r requirements.txt
 
+      - name: Choisir l'action
+        env:
+          CHOIX: ${{ inputs.action }}
+        run: |
+          A="$CHOIX"
+          if [ -z "$A" ]; then A=$(head -n 1 commandes/outil.txt | tr -cd 'a-z-'); fi
+          case "$A" in
+            diagnostic|verif-youtube|telegram|test|test-longue|test-pannes|gardien|gardien-postures|gardien-vertical|bilan|message) ;;
+            *) echo "Action inconnue : $A"; exit 1 ;;
+          esac
+          echo "ACTION=$A" >> "$GITHUB_ENV"
+
       - name: Lancer
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -51,7 +68,6 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          ACTION: ${{ inputs.action }}
         run: |
           case "$ACTION" in
             test-pannes) python tests/test_pannes.py ;;
@@ -61,21 +77,19 @@ jobs:
           esac
 
       - name: Mémoriser (portraits, bilan, historique)
-        if: always() && (startsWith(inputs.action, 'gardien') || inputs.action == 'bilan')
+        if: always() && (startsWith(env.ACTION, 'gardien') || env.ACTION == 'bilan' || env.ACTION == 'verif-youtube')
         run: |
           git config user.name "pilote-youtube"
           git config user.email "pilote-youtube@users.noreply.github.com"
           git add data/ assets/gardien/ 2>/dev/null || true
           git diff --cached --quiet || git commit -q -m "Outils : $ACTION $(date -u +%F_%H%M)"
           for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep $((i * 5)); done
-        env:
-          ACTION: ${{ inputs.action }}
 
       - name: Résultats
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ inputs.action }}-${{ github.run_number }}
+          name: ${{ env.ACTION }}-${{ github.run_number }}
           retention-days: 3
           if-no-files-found: ignore
           path: |

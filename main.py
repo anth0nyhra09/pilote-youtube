@@ -181,6 +181,26 @@ def cmd_diagnostic() -> int:
     return 0 if textes_ok and not essentiels else 1
 
 
+def cmd_verif_youtube() -> int:
+    """Vérifie l'autorisation YouTube sans rien publier et écrit le résultat dans data/verif_youtube.json
+    (lisible par Claude après un git pull, sans accès aux journaux GitHub)."""
+    from pipeline.config import DATA, sur_disque
+    from pipeline.youtube import YouTube
+
+    r = {"date": dt.datetime.now(ZoneInfo("Europe/Paris")).strftime("%Y-%m-%d %H:%M")}
+    try:
+        yt = YouTube()
+        c = yt.chaine()
+        r.update(ok=True, chaine=c.get("titre"), abonnes=c.get("abonnes"), vues=c.get("vues"),
+                 autorisation="limitée" if yt.expire_dans else "durable (aucune date d'expiration annoncée)",
+                 expire_dans_jours=round(int(yt.expire_dans) / 86400, 1) if yt.expire_dans else None)
+    except Exception as e:  # noqa: BLE001
+        r.update(ok=False, erreur=f"{type(e).__name__}: {str(e)[:200]}")
+    sur_disque(DATA / "verif_youtube.json").write_text(json.dumps(r, ensure_ascii=False, indent=2), encoding="utf-8")
+    log(("✅ " if r["ok"] else "❌ ") + json.dumps(r, ensure_ascii=False))
+    return 0 if r["ok"] else 1
+
+
 def cmd_gardien(vertical: bool, nouvelles: bool = False) -> int:
     from pipeline import gardien
 
@@ -225,6 +245,7 @@ def main() -> int:
     sub.add_parser("test")
     sub.add_parser("test-longue")
     sub.add_parser("diagnostic")
+    sub.add_parser("verif-youtube", help="vérifie l'autorisation YouTube (rien n'est publié)")
     sub.add_parser("bilan")
     sub.add_parser("message")
     g = sub.add_parser("gardien")
@@ -248,6 +269,8 @@ def main() -> int:
         return 0 if faits else 1
     if a.cmd == "message":
         return cmd_message()
+    if a.cmd == "verif-youtube":
+        return cmd_verif_youtube()
     if a.cmd == "bilan":
         from pipeline import bilan
 
