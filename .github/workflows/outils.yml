@@ -10,7 +10,7 @@ on:
       action:
         description: "Que lancer ?"
         type: choice
-        options: [diagnostic, test, test-longue, test-pannes]
+        options: [diagnostic, telegram, test, test-longue, test-pannes]
         default: diagnostic
 
 jobs:

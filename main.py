@@ -65,6 +65,36 @@ def cmd_test(longue: bool = False) -> int:
     return 0
 
 
+def verifier_telegram() -> str:
+    import requests
+
+    tok = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    if not tok:
+        return "non configuré"
+    api = f"https://api.telegram.org/bot{tok}"
+    moi = requests.get(f"{api}/getMe", timeout=20).json()
+    if not moi.get("ok"):
+        raise RuntimeError(f"jeton du bot refusé : {moi.get('description')}")
+    chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if not chat:  # on retrouve la conversation grâce au dernier message envoyé au bot
+        rep = requests.get(f"{api}/getUpdates", timeout=20).json()
+        maj = rep.get("result", []) if rep.get("ok") else []
+        chats = [(m.get("message") or m.get("edited_message") or m.get("my_chat_member") or {}).get("chat", {}).get("id")
+                 for m in maj]
+        chats = [c for c in chats if c]
+        if not chats:
+            wh = requests.get(f"{api}/getWebhookInfo", timeout=20).json().get("result", {})
+            raise RuntimeError(f"@{moi['result']['username']} : aucun message reçu (ok={rep.get('ok')}, "
+                               f"{rep.get('description', '')} mises à jour={len(maj)}, webhook={wh.get('url') or 'aucun'}, "
+                               f"en attente={wh.get('pending_update_count')}) — envoie « salut » au bot puis relance")
+        chat = str(chats[-1])
+    r = requests.post(f"{api}/sendMessage", timeout=20, data={
+        "chat_id": chat, "text": "✅ Pilote YouTube connecté : les alertes de la chaîne arriveront ici."}).json()
+    if not r.get("ok"):
+        raise RuntimeError(f"envoi refusé : {r.get('description')}")
+    return f"@{moi['result']['username']} → TELEGRAM_CHAT_ID = {chat} (message de test envoyé)"
+
+
 def cmd_diagnostic() -> int:
     """Teste chaque brique pour de vrai, avec le minimum de consommation."""
     import requests
@@ -137,27 +167,7 @@ def cmd_diagnostic() -> int:
     except Exception as e:  # noqa: BLE001
         res.append(("YouTube", False, str(e)))
         log(f"❌ YouTube — {e}")
-    def _telegram():
-        tok = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-        if not tok:
-            return "non configuré"
-        api = f"https://api.telegram.org/bot{tok}"
-        moi = requests.get(f"{api}/getMe", timeout=20).json()
-        if not moi.get("ok"):
-            raise RuntimeError(f"jeton du bot refusé : {moi.get('description')}")
-        chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
-        if not chat:  # on retrouve la conversation grâce au dernier message envoyé au bot
-            maj = requests.get(f"{api}/getUpdates", timeout=20).json().get("result", [])
-            chats = [m.get("message", {}).get("chat", {}).get("id") for m in maj if m.get("message")]
-            if not chats:
-                raise RuntimeError(f"@{moi['result']['username']} : envoie un message au bot sur Telegram puis relance")
-            chat = str(chats[-1])
-        r = requests.post(f"{api}/sendMessage", timeout=20, data={
-            "chat_id": chat, "text": "✅ Pilote YouTube connecté : les alertes de la chaîne arriveront ici."}).json()
-        if not r.get("ok"):
-            raise RuntimeError(f"envoi refusé : {r.get('description')}")
-        return f"@{moi['result']['username']} → TELEGRAM_CHAT_ID = {chat} (message de test envoyé)"
-    essai("Telegram (facultatif)", _telegram)
+    essai("Telegram (facultatif)", verifier_telegram)
     ok = sum(1 for _, b, _ in res if b)
     log(f"BILAN : {ok}/{len(res)} services OK — {compteur.resume()}")
     rapport = ROOT / "sortie" / "diagnostic.json"
@@ -172,6 +182,7 @@ def cmd_diagnostic() -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(description="Pilote Shorts")
     sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("telegram", help="teste seulement Telegram (message d'essai)")
     for nom in ("video", "longue"):
         v = sub.add_parser(nom)
         v.add_argument("--forcer", action="store_true", help="ignore le calendrier et la limite du jour")
@@ -183,6 +194,13 @@ def main() -> int:
         return cmd_video(a.forcer, longue=a.cmd == "longue")
     if a.cmd in ("test", "test-longue"):
         return cmd_test(longue=a.cmd == "test-longue")
+    if a.cmd == "telegram":
+        try:
+            log(f"✅ Telegram — {verifier_telegram()}")
+            return 0
+        except Exception as e:  # noqa: BLE001
+            log(f"❌ Telegram — {e}")
+            return 1
     return cmd_diagnostic()
 
 
