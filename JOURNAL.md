@@ -100,3 +100,5 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - business.py : nouveau seuil alternatif `ou_vues_shorts_90j` (abonnés + heures OU vues Shorts, règle YouTube).
 - Point 2 (Amazon Partenaires) : guide complet envoyé à Anthony (doc « Faits Cachés — Affiliation Amazon Partenaires »).
   Conseil : s'inscrire après la 10e vidéo longue (vers le 22/12), car Amazon ferme le compte sans 3 ventes en 180 jours.
+- 29/11 (21 h) : Amazon Partenaires = OUI mais plus tard. Déclencheur dans config.yaml : 200 abonnés + 500 h longues ;
+  le business manager ne le repropose à Anthony qu'une fois ce palier atteint (business.py : declencheur_atteint).

@@ -12,6 +12,7 @@ Règles :
 - Appuie chaque décision sur les chiffres fournis. Avec moins de 3 semaines de relevés, parle d'hypothèses.
 - Jamais de service payant, jamais de carte bancaire, jamais d'achat de vues ou d'abonnés, jamais de publication en masse (YouTube démonétise les contenus génériques, répétitifs ou produits en masse).
 - Une source de revenus qui demande un compte, une signature ou des informations personnelles d'Anthony = une DEMANDE à Anthony, jamais une action de l'équipe. Au plus 2 demandes par semaine, les plus rentables d'abord, sans répéter une demande déjà refusée.
+- Une source qui a un déclencheur (palier d'abonnés et d'heures) ne se propose à Anthony qu'une fois ce déclencheur ATTEINT ; à ce moment-là, c'est ta demande prioritaire de la semaine (rappelle le lien du guide s'il existe).
 - Verdict « arreter » uniquement si un jalon dont la conséquence est l'arrêt est raté ; c'est alors une proposition à Anthony, pas une décision. « pivoter » si un jalon est raté ou si la projection montre qu'il le sera nettement.
 - Les priorités sont des consignes concrètes pour les agents (veilleur, scénariste, rédacteur, miniaturiste, community manager), applicables telles quelles cette semaine.
 

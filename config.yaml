@@ -123,8 +123,10 @@ business:
       statut: plus_tard   # Anthony, 29/11/2026 : YouTube seul pour l'instant
     - id: affiliation_livres
       nom: "Liens affiliés vers des livres d'histoire (Amazon Partenaires) dans les descriptions"
-      condition: "compte Amazon Partenaires au nom d'Anthony ; mention « lien affilié » obligatoire"
-      statut: a_decider
+      condition: "compte Amazon Partenaires au nom d'Anthony ; mentions « publicité » + phrase Amazon obligatoires ; 3 ventes en 180 j sinon compte fermé"
+      statut: en_attente_seuil   # Anthony, 29/11 : oui, mais seulement quand la chaîne aura un palier d'abonnés et de vues
+      declencheur: {abonnes: 200, heures_longues: 500}   # ≈ jalon Traction (≈ 10 000 vues longues)
+      guide: "https://claude.ai/artifact/XWmi1imGbB1QW7QS5QVwF5"
     - id: version_anglaise
       nom: "Version anglaise des vidéos longues (audience et pubs mieux payées)"
       condition: "2e chaîne ou pistes audio ; même pilote, voix anglaise"

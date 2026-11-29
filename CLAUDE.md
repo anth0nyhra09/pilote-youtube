@@ -49,8 +49,9 @@
 - Jalons et sources de revenus : `config.yaml` → `business`. Jalons validés le 29/11 (« le plus rapide faisable ») :
   31/12 50 abonnés + 25 h, 28/02 200 + 500 h, 31/05 palier 1, 31/08 dernier délai (sinon arrêt proposé), 30/11/2027 pubs.
   « Arrêter » n'est jamais décidé seul : c'est une proposition à Anthony.
-- Amazon Partenaires (affiliation livres) : guide envoyé à Anthony le 29/11, décision à lui ; inscription conseillée
-  après la 10e vidéo longue (règle Amazon : 3 ventes en 180 jours, sinon compte fermé).
+- Amazon Partenaires (affiliation livres) : Anthony d'accord le 29/11, mais **seulement quand un palier est atteint** :
+  déclencheur 200 abonnés + 500 h longues (config.yaml) ; le business manager le lui repropose alors (guide :
+  https://claude.ai/artifact/XWmi1imGbB1QW7QS5QVwF5). Règle Amazon : 3 ventes en 180 jours, sinon compte fermé.
 - Diversification : toute source qui demande un compte, une signature ou des infos d'Anthony = une demande à lui.
 
 ## Sans PC ni Chrome (exigence d'Anthony, 29/11)

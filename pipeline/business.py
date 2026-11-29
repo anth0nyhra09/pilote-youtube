@@ -128,6 +128,16 @@ def tableau(cfg: dict, auj: dt.date | None = None) -> dict:
         jalons.append({"nom": j["nom"], "date": j["date"], "jours_restants": restant, "etat": etat,
                        "manque": manque, "si_rate": j.get("si_rate", "")})
 
+    # Sources « en attente d'un palier » : declencheur = {abonnes, heures_longues} ; atteint → à proposer à Anthony.
+    sources = []
+    for s in b.get("sources", []):
+        s = dict(s)
+        dec = s.get("declencheur")
+        if isinstance(dec, dict):
+            s["declencheur_atteint"] = (der["abonnes"] >= dec.get("abonnes", 0)
+                                        and der["heures"] >= dec.get("heures_longues", 0))
+        sources.append(s)
+
     previsions = {}
     for palier, s in SEUILS.items():
         previsions[palier] = {
@@ -141,7 +151,7 @@ def tableau(cfg: dict, auj: dt.date | None = None) -> dict:
         "jalons": jalons, "jalons_valides_par_anthony": bool(b.get("jalons_valides_par_anthony")),
         "revenus": rev, "couts_mensuels_eur": couts,
         "resultat_dernier_mois_eur": round(rev["dernier_mois_eur"] - couts, 2),
-        "sources": b.get("sources", []),
+        "sources": sources,
     }
 
 
@@ -165,7 +175,13 @@ def _texte_tableau(t: dict) -> str:
                   f"{t['couts_mensuels_eur']} €/mois ; résultat dernier mois {t['resultat_dernier_mois_eur']} €")
     lignes.append("Sources de revenus :")
     for s in t["sources"]:
-        lignes.append(f"- {s['id']} [{s['statut']}] {s['nom']} — condition : {s['condition']}")
+        ligne = f"- {s['id']} [{s['statut']}] {s['nom']} — condition : {s['condition']}"
+        if "declencheur_atteint" in s:
+            d = s["declencheur"]
+            ligne += (f" — déclencheur ({d.get('abonnes', 0)} abonnés + {d.get('heures_longues', 0)} h longues) : "
+                      + ("ATTEINT, à proposer à Anthony cette semaine" if s["declencheur_atteint"]
+                         else "pas encore atteint, ne pas en parler à Anthony"))
+        lignes.append(ligne)
     return "\n".join(lignes)
 
 
