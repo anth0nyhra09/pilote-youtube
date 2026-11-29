@@ -28,6 +28,7 @@ def _mmss(t: float) -> str:
 
 class PiloteLong(Pilote):
     type_video = "longue"
+    essai = False  # crash test (jours sans vidéo longue) : tout est fabriqué, rien n'est publié
 
     @property
     def L(self) -> dict:
@@ -760,7 +761,7 @@ class PiloteLong(Pilote):
     # ------------------------------------------------------------------ lancement
     def lancer(self) -> dict:
         t0 = time.time()
-        entree: dict = {"type": "longue", "date": dt.datetime.now(PARIS).date().isoformat(),
+        entree: dict = {"type": "essai_longue" if self.essai else "longue", "date": dt.datetime.now(PARIS).date().isoformat(),
                         "heure": dt.datetime.now(PARIS).strftime("%H:%M"), "statut": "echec", "jour_utc": self.jour_utc}
         try:
             self.taches_en_attente()
@@ -825,6 +826,9 @@ class PiloteLong(Pilote):
                     entree["statut"] = "bloquee"
                     entree["raison"] = "; ".join(qa.get("problemes", []))[:300]
                     log("  ✋ vidéo bloquée par le contrôle final, non publiée")
+                elif self.essai:
+                    entree["statut"] = "essai"
+                    log("  🧪 crash test : vidéo fabriquée, non publiée")
                 elif not self.cfg["publication"]["publier"] or not self.yt:
                     entree["statut"] = "fabriquee"
                 else:
@@ -854,12 +858,13 @@ class PiloteLong(Pilote):
                     if mock_mode():
                         entree["statut"] = "test"
             entree["temps_s"] = round(time.time() - t0)
-            notifier(f"🎬 Vidéo longue : {entree.get('titre')}\n{entree['statut']} {entree.get('url', '')}\n"
+            notifier(f"{'🧪 Crash test vidéo longue' if self.essai else '🎬 Vidéo longue'} : {entree.get('titre')}\n"
+                     f"{entree['statut']} {entree.get('url', '')}\n"
                      f"{total / 60:.1f} min, fabriquée en {entree['temps_s'] // 60} min — {self.compteur.resume()}")
             return entree
         except Exception as e:
             entree["raison"] = f"{type(e).__name__}: {str(e)[:300]}"
-            notifier(f"⚠️ Vidéo longue non publiée : {entree['raison']}")
+            notifier(f"⚠️ {'Crash test vidéo longue' if self.essai else 'Vidéo longue non publiée'} : {entree['raison']}")
             raise
         finally:
             entree["temps_s"] = round(time.time() - t0)

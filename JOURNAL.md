@@ -143,3 +143,15 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - Fait : étape 1 de chaque Short et vidéo longue = Statisticien sur des chiffres relevés à l'instant (toutes les
   vidéos de la chaîne), ses actions sont ajoutées aux leçons transmises au scénariste, rédacteur, etc.
   Simulations Short et longue réussies.
+
+## 29/11/2026 (22 h 55) — Crash test de la vidéo longue, jours d'essai
+- Anthony : « prépare le crash test lundi ; les jours off sont là pour que tu puisses tester des choses pour être
+  opérationnel les jours J ».
+- Aucune vraie vidéo longue n'a encore été fabriquée (seulement la simulation). Risques identifiés : quota gratuit de
+  la voix Gemini (environ 10 requêtes/jour selon un développeur, Google ne publie pas le chiffre ; une vidéo de 9 min =
+  3 blocs de 520 mots + reprises), temps de rendu réel, quotas texte.
+- Fait : option `--essai` (vidéo longue fabriquée, jamais publiée), workflow `essai.yml` (cron unique lundi 30/11 à
+  7 h 47, avant le renouvellement des quotas Gemini de 9 h), journal masqué (`tests/masquer.py`, aucune clé dans le
+  dépôt public), comptage des appels par modèle et des quotas épuisés, rapport dans `essais/<date>/`.
+- Tâche programmée Claude lundi 9 h 37 : lit le rapport, corrige avant mardi 5 h 23, prévient Anthony.
+- À faire après le 30/11 : retirer la ligne cron « 47 6 30 11 * » d'essai.yml (sinon elle revient chaque 30/11).

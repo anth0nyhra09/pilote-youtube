@@ -120,8 +120,10 @@ class Gemini:
             try:
                 txt = self._texte(self._post(model, body, timeout=420) if videos else self._post(model, body))
                 self.compteur.appel(f"Gemini {agent}")
+                self.compteur.appel(f"modèle {model}")
                 return txt
             except QuotaEpuise as e:
+                self.compteur.appel(f"quota épuisé {model}")
                 (self.morts_recherche if web and "recherche Google" in str(e) else self.morts).add(model)
                 derniere = e
                 log(f"  ↪ {e} — modèle suivant")
@@ -157,6 +159,7 @@ class Gemini:
                 part = resp["candidates"][0]["content"]["parts"][0]["inlineData"]
                 raw = base64.b64decode(part["data"])
                 self.compteur.appel("Gemini voix")
+                self.compteur.appel(f"modèle {model}")
                 if raw[:4] == b"RIFF":
                     return raw
                 rate = int((re.search(r"rate=(\d+)", part.get("mimeType", "")) or [0, 24000])[1])
@@ -168,6 +171,7 @@ class Gemini:
                     w.writeframes(raw)
                 return buf.getvalue()
             except QuotaEpuise as e:
+                self.compteur.appel(f"quota épuisé {model}")
                 self.morts.add(model)
                 derniere = e
                 log(f"  ↪ {e} — modèle de voix suivant")

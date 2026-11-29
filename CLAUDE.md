@@ -77,6 +77,16 @@
   à l'instant sur YouTube, ses actions passent aux agents de la vidéo (`statistiques.avant_production`). Il n'ajoute
   des règles au carnet qu'au bilan du lundi.
 
+## Jours J et jours d'essai (Anthony, 29/11)
+- Jours J = mardi, jeudi, samedi (vidéo longue). **Les autres jours servent à tester** pour être opérationnel les
+  jours J : nouveautés et corrections essayées en réel SANS publier.
+- Crash test d'une vidéo longue : workflow `essai.yml` (`python main.py longue --essai` : tout est fabriqué, rien
+  n'est publié, historique `type: essai_longue`). Lancement : push de `commandes/essai.txt` ou bouton. Rapport commis
+  dans `essais/<date>/` (journal masqué, chronos, appels par modèle et quotas épuisés, planche toutes les 30 s,
+  miniatures, fiches des agents) ; la vidéo reste 3 jours en artefact GitHub.
+- Quotas : les requêtes/jour Gemini repartent à 9 h (heure de Paris) ; Cloudflare à 1 h. Un essai fait AVANT 9 h
+  ne mange pas le quota de la vidéo longue du lendemain 5 h 23 (même fenêtre 9 h → 9 h).
+
 ## Automatismes
 - `pilote.yml` : vidéo longue mar/jeu/sam (17 h 30), 1 Short par jour (18 h 30), rattrapages.
 - `commentaires.yml` : le Gardien répond aux commentaires 2 fois par jour (10 h 13, 21 h 29), 15 réponses/jour

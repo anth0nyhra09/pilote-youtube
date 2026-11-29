@@ -33,14 +33,19 @@ def _dossier(longue: bool = False) -> Path:
     return SORTIE / (dt.datetime.now(ZoneInfo("Europe/Paris")).strftime("%Y-%m-%d_%H%M") + ("_longue" if longue else ""))
 
 
-def cmd_video(forcer: bool, longue: bool = False) -> int:
+def cmd_video(forcer: bool, longue: bool = False, essai: bool = False) -> int:
     from pipeline.longue import PiloteLong
     from pipeline.orchestre import Pilote
 
     cfg = load_config()
     classe = PiloteLong if longue else Pilote
+    if essai and not longue:
+        log("✖ --essai n'existe que pour la vidéo longue (un Short d'essai serait publié).")
+        return 1
     try:
-        r = classe(cfg, _dossier(longue), forcer=forcer).lancer()
+        p = classe(cfg, _dossier(longue), forcer=forcer or essai)
+        p.essai = essai
+        r = p.lancer()
     except CleRefusee as e:
         log(f"✖ {e}")
         return 2
@@ -242,6 +247,7 @@ def main() -> int:
     for nom in ("video", "longue"):
         v = sub.add_parser(nom)
         v.add_argument("--forcer", action="store_true", help="ignore le calendrier et la limite du jour")
+        v.add_argument("--essai", action="store_true", help="crash test : tout est fabriqué, rien n'est publié")
     sub.add_parser("test")
     sub.add_parser("test-longue")
     sub.add_parser("diagnostic")
@@ -302,7 +308,7 @@ def main() -> int:
 
         return bilan.lancer(load_config())
     if a.cmd in ("video", "longue"):
-        return cmd_video(a.forcer, longue=a.cmd == "longue")
+        return cmd_video(a.forcer, longue=a.cmd == "longue", essai=a.essai)
     if a.cmd in ("test", "test-longue"):
         return cmd_test(longue=a.cmd == "test-longue")
     if a.cmd == "telegram":

@@ -1,0 +1,96 @@
+name: Crash test vidéo longue
+
+# Fabrication COMPLÈTE d'une vidéo longue, SANS publication, les jours sans vidéo longue (Anthony, 29/11 :
+# « les jours off sont là pour tester et être opérationnel les jours J »).
+# Le rapport (journal masqué, chronos, appels par modèle, quotas épuisés, planche d'images, miniature, fiches des
+# agents) est commis dans essais/<date>/ pour que Claude puisse le lire sans accès aux journaux GitHub.
+# Lancement : push de commandes/essai.txt (1re ligne « longue »), bouton « Run workflow », ou la date ci-dessous.
+on:
+  push:
+    branches: [main]
+    paths: ["commandes/essai.txt"]
+  schedule:
+    - cron: "47 6 30 11 *"      # lundi 30/11/2026, 7 h 47 à Paris (avant le renouvellement des quotas Gemini à 9 h)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pilote                 # jamais en même temps qu'une vraie fabrication
+  cancel-in-progress: false
+
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Outils
+        run: |
+          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          pip install -q -r requirements.txt
+
+      - name: Fabriquer la vidéo longue (sans publier)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          set -o pipefail
+          D="essais/$(TZ=Europe/Paris date +%F)"
+          mkdir -p "$D"
+          echo "DOSSIER_ESSAI=$D" >> "$GITHUB_ENV"
+          START=$(date +%s)
+          python -u main.py longue --essai 2>&1 | python -u tests/masquer.py | tee "$D/journal.txt"
+          echo "durée totale du job : $(( ($(date +%s) - START) / 60 )) min" | tee -a "$D/journal.txt"
+
+      - name: Rapport (planche d'images, miniature, fiches des agents)
+        if: always()
+        run: |
+          D="$DOSSIER_ESSAI"
+          [ -n "$D" ] || exit 0
+          S=$(ls -td sortie/*_longue 2>/dev/null | head -1)
+          if [ -n "$S" ]; then
+            cp "$S"/*.json "$D"/ 2>/dev/null || true
+            M=$(ls "$S"/*.mp4 2>/dev/null | head -1)
+            if [ -n "$M" ]; then
+              ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,r_frame_rate \
+                -of default=nw=1 "$M" > "$D/video.txt" 2>&1 || true
+              ffmpeg -v error -y -i "$M" -vf "fps=1/30,scale=384:-1,tile=4x5" -frames:v 1 -q:v 4 "$D/planche.jpg" || true
+            fi
+            J=$(ls "$S"/miniatures_AB.jpg "$S"/miniature.jpg "$S"/planche_ia.jpg "$S"/planche_video.jpg 2>/dev/null)
+            for f in $J; do ffmpeg -v error -y -i "$f" -vf "scale='min(1280,iw)':-1" -q:v 4 "$D/$(basename "$f")" || true; done
+          fi
+          ls -la "$D"
+
+      - name: Mémoriser le rapport
+        if: always()
+        run: |
+          git config user.name "pilote-youtube"
+          git config user.email "pilote-youtube@users.noreply.github.com"
+          git add essais/ data/ 2>/dev/null || true
+          git diff --cached --quiet || git commit -q -m "Crash test vidéo longue $(date -u +%F_%H%M)"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep $((i * 5)); done
+
+      - name: Garder la vidéo 3 jours (téléchargeable depuis GitHub)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: crash-test-${{ github.run_number }}
+          retention-days: 3
+          if-no-files-found: ignore
+          path: sortie/*_longue/*.mp4
