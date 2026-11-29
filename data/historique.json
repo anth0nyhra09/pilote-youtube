@@ -95,5 +95,13 @@
     "jour_utc": "2026-11-29",
     "neurones": 3282,
     "note": "portraits du Gardien"
+  },
+  {
+    "type": "outil",
+    "date": "2026-11-29",
+    "statut": "outil",
+    "jour_utc": "2026-11-29",
+    "neurones": 2501,
+    "note": "portraits du Gardien"
   }
 ]
