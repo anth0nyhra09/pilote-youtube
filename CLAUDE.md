@@ -1,0 +1,42 @@
+# CLAUDE.md — chaîne « Faits Cachés » (Pilote YouTube)
+
+À lire en premier par toute session Claude qui travaille sur ce dépôt.
+
+## Qui, quoi
+- Propriétaire : Anthony. Réponses **toujours en français**, courtes, lisibles sur téléphone, décisions nettes.
+- Chaîne YouTube « Faits Cachés » (@faits.caches, ID UCOWGwdi0pCDClfHvHmMwDpw), 100 % automatique via GitHub Actions.
+- **Objectif n° 1 : la monétisation** (1 000 abonnés + 4 000 h de vidéos LONGUES sur 12 mois ; 8 000 h dès le
+  1er février 2027). Les vidéos longues passent avant tout. Chaque vidéo doit faire mieux que la précédente.
+- **100 % gratuit** : aucun service payant, aucune carte bancaire, jamais de facturation activée.
+
+## Où est la mémoire du projet
+- `data/lecons.json` : carnet de leçons (règles prouvées, erreurs corrigées). **Le lire avant de changer quoi que ce soit.**
+- `data/strategie.json` : stratégie de la semaine (bilan du lundi) + `consignes` écrites par Claude.
+- `data/stats/dernier.json`, `data/bilan/stats.md` : derniers chiffres réels ; `data/connaissances/` : autopsies,
+  techniques des concurrents, tactiques de croissance ; `data/historique.json` : toutes les vidéos (ID, format, série).
+- `config.yaml` : rythme, formats, séries, identité et postures du Gardien, budgets. `prompts/` : les agents.
+- `README.md` (fonctionnement), `INSTALL_CLAUDE.md` (installation et personnalisation de la chaîne).
+
+## Ce qu'on sait déjà (29/11/2026)
+- Shorts « POV : tu… » = la force de la chaîne (300 à 1 740 vues) ; un Short documentaire « avant/après » : 12 vues.
+- La rétention ne suffit pas : le fil des Shorts se joue dans la 1re seconde → sujet reconnaissable instantanément
+  par un Français (Tour Eiffel 146 vues/jour contre Black Friday 1961 35 vues/jour malgré 90 % de rétention).
+- Le Gardien des Faits Cachés (fictif, déclaré) présente les vidéos longues ; il est aussi l'avatar, la bannière et
+  le filigrane de la chaîne. Politique YouTube 2026 : structures variées, un apport original par vidéo, IA déclarée.
+
+## Règles de travail (leçons d'erreurs passées)
+- Tests en simulation : `PILOTE_MOCK=1 python main.py test`, `test-longue`, `python tests/test_pannes.py`.
+  **Une seule exécution à la fois** (deux en parallèle se marchent dessus). La simulation n'écrit jamais dans `data/`
+  (tout va dans `sortie/simulation/`) ; vérifier `git status` avant de commiter.
+- **Jamais `adopter-gardien` en simulation** (il écraserait les vrais portraits par des images factices).
+- Portraits du Gardien : Outils → `gardien-postures` / `gardien-vertical`, regarder la planche, puis
+  `python main.py adopter-gardien 7 --seulement a,b`. Une posture qui copie l'ouverture → changer sa clé `reference`.
+- Budget Cloudflare : 10 000 neurones/jour, partagé entre vidéos et portraits (le code garde une réserve).
+- Secrets : ne jamais lire, afficher ou écrire une clé ; c'est Anthony qui les colle. Pas de CAPTCHA à résoudre.
+- Commits en français, `git pull --rebase` avant `git push` (les workflows commitent aussi dans `data/`).
+
+## Automatismes
+- `pilote.yml` : vidéo longue mar/jeu/sam (17 h 30), 1 Short par jour (18 h 30), rattrapages.
+- `bilan.yml` : bilan le lundi 6 h 41 (stats, Autopsie, Coach, Décortiqueur, Stratège → Telegram) ; un push de
+  `data/bilan/message.md` envoie ce message sur Telegram.
+- Tâche programmée Claude « Bilan hebdo chaîne Faits Cachés » : lundi 10 h 23, relit tout, corrige, ajuste, rend compte.
