@@ -23,13 +23,14 @@ class Gemini:
         self.compteur = compteur
         self.cle = None if mock_mode() else secret("GEMINI_API_KEY")
         self.morts: set[str] = set()  # modèles indisponibles ou à court de quota pendant ce run
+        self.morts_recherche: set[str] = set()  # modèles dont la recherche Google est refusée (quota gratuit)
 
     # ------------------------------------------------------------------ bas niveau
-    def _post(self, model: str, body: dict, timeout: int = 240) -> dict:
+    def _post(self, model: str, body: dict, timeout: int = 150) -> dict:
         """Un appel generateContent, avec gestion fine des quotas gratuits."""
         for essai in range(4):
             try:
-                r = requests.post(f"{BASE}/{model}:generateContent", json=body, timeout=timeout,
+                r = requests.post(f"{BASE}/{model}:generateContent", json=body, timeout=(15, timeout),
                                   headers={"x-goog-api-key": self.cle})
             except requests.RequestException as e:
                 if essai == 3:
@@ -44,6 +45,10 @@ class Gemini:
                 raise CleRefusee(f"Gemini refuse la clé (HTTP {r.status_code}) : {txt[:200]}")
             if r.status_code == 404 or "is not found" in txt or "not supported" in txt:
                 raise QuotaEpuise(f"{model} indisponible")
+            if r.status_code == 429 and body.get("tools") and essai >= 1:
+                # la recherche Google a son propre quota gratuit : inutile d'attendre des minutes
+                raison = re.sub(r"\s+", " ", txt)[:220]
+                raise QuotaEpuise(f"{model} : recherche Google refusée ({raison})")
             if r.status_code == 429:
                 if "PerDay" in txt or "per day" in txt.lower() or "limit: 0" in txt:
                     raise QuotaEpuise(f"{model} : quota gratuit du jour épuisé")
@@ -70,7 +75,8 @@ class Gemini:
         return txt
 
     def _chaine(self, liste: str) -> list[str]:
-        return [m for m in self.cfg["modeles"][liste] if m not in self.morts]
+        exclus = self.morts | (self.morts_recherche if liste == "recherche" else set())
+        return [m for m in self.cfg["modeles"][liste] if m not in exclus]
 
     # ------------------------------------------------------------------ agents
     def ask(self, agent: str, system: str, user: str, *, web: bool = False, json_mode: bool = True,
@@ -101,7 +107,7 @@ class Gemini:
                 self.compteur.appel(f"Gemini {agent}")
                 return txt
             except QuotaEpuise as e:
-                self.morts.add(model)
+                (self.morts_recherche if web and "recherche Google" in str(e) else self.morts).add(model)
                 derniere = e
                 log(f"  ↪ {e} — modèle suivant")
             except CleRefusee:
