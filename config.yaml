@@ -85,7 +85,7 @@ voix:
 # --- Modèles gratuits (remplacés automatiquement dans l'ordre si l'un est saturé) -------
 modeles:
   texte: [gemini-3.5-flash, gemini-3-flash-preview, gemini-3.1-flash-lite, gemini-2.5-flash, gemini-2.5-flash-lite]
-  recherche: [gemini-2.5-flash, gemini-2.5-flash-lite]
+  recherche: [gemini-3.5-flash, gemini-3-flash-preview, gemini-3.1-flash-lite, gemini-2.5-flash, gemini-2.5-flash-lite]
   voix: [gemini-3.1-flash-tts-preview, gemini-2.5-flash-preview-tts]
   image: "@cf/black-forest-labs/flux-2-klein-4b"
   image_secours: "@cf/black-forest-labs/flux-1-schnell"

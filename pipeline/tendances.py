@@ -8,7 +8,7 @@ import requests
 
 from .config import log, mock_mode
 
-UA = {"User-Agent": "PiloteShorts/2.0 (bot de veille; contact via GitHub)"}
+UA = {"User-Agent": "PiloteYouTube/2.1 (https://github.com/anth0nyhra09/pilote-youtube; contact via GitHub issues)"}
 HT = "{https://trends.google.com/trending/rss}"
 
 

@@ -97,8 +97,12 @@ def cmd_diagnostic() -> int:
         for m in cfg["modeles"]["texte"]:
             essai(f"Gemini texte {m}", lambda m=m: g._texte(g._post(m, {
                 "contents": [{"role": "user", "parts": [{"text": "Réponds juste OK"}]}]}))[:20])
-        essai("Gemini recherche Google", lambda: g.ask("diagnostic", "Réponds en une ligne.",
-                                                     "Quelle est la date du jour ? Cherche sur le web.", web=True)[:100])
+        def _recherche():
+            rep = g.ask("diagnostic", "Réponds en une ligne.", "Quelle est la date du jour ? Cherche sur le web.", web=True)
+            if str(dt.date.today().year) not in rep:
+                raise RuntimeError(f"recherche web inactive (réponse : {rep[:80]})")
+            return rep[:100]
+        essai("Gemini recherche Google", _recherche)
         essai("Gemini voix", lambda: f"{len(g.tts('Test de la voix du pilote.', cfg['voix']['signature'])) // 1000} Ko")
     essai("Cloudflare image", lambda: cloudflare.generer_image(
         cfg, compteur, "a lighthouse on a cliff at sunset, 35mm film photo", tmp / "img").name)

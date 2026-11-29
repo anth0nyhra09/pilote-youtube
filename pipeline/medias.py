@@ -11,12 +11,24 @@ import requests
 
 from .config import FONTS, log, mock_mode, panne, secret
 
-UA = {"User-Agent": "PiloteShorts/2.0 (chaine YouTube automatisee; https://github.com) python-requests"}
+UA = {"User-Agent": "PiloteYouTube/2.1 (https://github.com/anth0nyhra09/pilote-youtube; contact via GitHub issues)"}
 LICENCES_OK = ("public domain", "pd", "cc0", "cc by", "cc-by", "attribution")
 
 
 def _get(url: str, **kw) -> dict:
-    r = requests.get(url, timeout=25, **kw)
+    """GET JSON ; en cas de limitation (429/503), attend comme demandé puis réessaie (3 fois max)."""
+    import time
+    for essai in range(4):
+        r = requests.get(url, timeout=25, **kw)
+        if r.status_code in (429, 503) and essai < 3:
+            try:
+                pause = min(float(r.headers.get("Retry-After", "")), 20.0)
+            except ValueError:
+                pause = 4.0 * (essai + 1)
+            time.sleep(max(pause, 2.0))
+            continue
+        r.raise_for_status()
+        return r.json()
     r.raise_for_status()
     return r.json()
 
