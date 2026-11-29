@@ -298,6 +298,7 @@ class PiloteLong(Pilote):
                 blocs[-1].append(debut + j)
         reglages = {k: self.L[k] for k in ("debit_cible", "tempo_max", "pause_max", "pause_gardee")}
         reglages["duree_max"] = 10_000
+        reglages["duree_min"] = 0
         dossier = self.dossier / "voix"
         dossier.mkdir(exist_ok=True)
 

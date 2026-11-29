@@ -3,7 +3,7 @@
     {
       "regle": "Conserver impérativement la structure narrative 'POV : tu...' et l'immersion visuelle subjective dans les 3 premières secondes de chaque Short.",
       "pour": "scenariste",
-      "preuve": "La vidéo Tour Eiffel en POV génère 146 vues/jour avec 68,8 % de rétention, contre 24 vues/jour pour la vidéo classique sur le Tunnel sous la Manche.",
+      "preuve": "La vidéo Tour Eiffel en POV génère 146 vues/jour avec 68,8 % de rétention, contre 24 vues/jour pour la vidéo classique sur le Tunnel sous la Manche. (Attention : chiffres du Tunnel pris quelques heures après la mise en ligne ; selon Anthony, ce Short a apporté environ 6 abonnés le jour même, plus que les 4 POV réunis. Le format avant/après n'est donc pas un échec prouvé.)",
       "depuis": "2026-11-29",
       "source": "autopsie (meilleure contre moins bonne vidéo)"
     },
@@ -35,11 +35,18 @@
       "source": "bilan Claude du 29/11"
     },
     {
-      "regle": "Shorts : garder le format « POV : tu… » à la 2e personne ; ne pas le remplacer par un format documentaire.",
+      "regle": "Shorts : le format « POV : tu… » à la 2e personne reste le format principal ; le documentaire « avant/après » reste à l'essai (bon en abonnés, à confirmer en vues).",
       "pour": "tous",
-      "preuve": "4 Shorts POV : 300 à 1 740 vues ; Short « avant/après » Tunnel sous la Manche : 12 vues le 1er jour",
+      "preuve": "4 Shorts POV : 300 à 1 740 vues ; Short « avant/après » Tunnel sous la Manche : 12 vues le 1er jour (Attention : chiffres du Tunnel pris quelques heures après la mise en ligne ; selon Anthony, ce Short a apporté environ 6 abonnés le jour même, plus que les 4 POV réunis. Le format avant/après n'est donc pas un échec prouvé.)",
       "depuis": "2026-11-29",
       "source": "bilan Claude du 29/11"
+    },
+    {
+      "regle": "Ne jamais conclure sur une vidéo de moins de 72 h : comparer à âge égal (vues par jour, % regardé, abonnés pour 1 000 vues).",
+      "pour": "tous",
+      "preuve": "Short Tunnel sous la Manche jugé « 12 vues, échec » 1 h après sa sortie ; il a apporté environ 6 abonnés le jour même (Anthony, 29/11).",
+      "depuis": "2026-11-29",
+      "source": "Anthony + Claude, 29/11"
     }
   ]
 }

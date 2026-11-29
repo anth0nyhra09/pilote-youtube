@@ -71,7 +71,8 @@ def synthetiser(cfg: dict, gemini, direction: dict, phrases: list[str], dossier:
 # ---------------------------------------------------------------------- nettoyage + rythme
 def preparer(cfg: dict, brut: Path, phrases: list[str], dest: Path, reglages: dict | None = None) -> tuple[Path, float]:
     """Coupe les blancs, resserre les pauses, normalise le volume puis accélère si besoin. Renvoie (wav, tempo)."""
-    r = {**cfg["voix"], "duree_max": cfg["format"]["duree_max"], **(reglages or {})}
+    r = {**cfg["voix"], "duree_max": cfg["format"]["duree_max"], "duree_min": cfg["format"].get("duree_min", 0),
+         **(reglages or {})}
     tmp = dest.with_name(dest.stem + "_nette.wav")
     run(["ffmpeg", "-y", "-i", str(brut), "-af",
          "aresample=44100,"
@@ -85,6 +86,8 @@ def preparer(cfg: dict, brut: Path, phrases: list[str], dest: Path, reglages: di
     debit = mots / max(d, 0.1)
     tempo = r["debit_cible"] / debit if debit else 1.0
     tempo = max(1.0, min(tempo, r["tempo_max"]))
+    if r.get("duree_min") and d / tempo < r["duree_min"]:  # on accélère moins plutôt que de passer sous la minute
+        tempo = max(1.0, min(tempo, d / r["duree_min"]))
     if d / tempo > r["duree_max"]:
         tempo = min(max(tempo, d / r["duree_max"]), r["tempo_max"] + 0.05)
     run(["ffmpeg", "-y", "-i", str(tmp), "-af", f"atempo={tempo:.3f}", "-ar", "44100", "-ac", "1", str(dest)])

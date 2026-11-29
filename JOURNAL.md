@@ -115,3 +115,14 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   aux commentaires de moins de 24 h, rien après 7 jours. Spam ignoré ; collaboration, critique grave ou détresse :
   pas de réponse, alerte Telegram à Anthony. Répond aussi aux spectateurs qui répondent à la question d'ouverture.
   Saute tout fil où la chaîne a déjà répondu (même à la main). Mémoire : `data/commentaires.json`.
+
+## 29/11/2026 (21 h 20) — Shorts d'au moins 1 minute
+- Anthony : « On part donc sur des Shorts d'1 min minimum ; pour les vidéos longues on s'adaptera aux retours ».
+  Preuve : Shorts de 58 à 73 s regardés 50 s en moyenne (Black Friday 58 s : 52 s, 90 % ; Tour Eiffel 73 s : 50 s,
+  69 %), le Short auto de 37 s plafonne mécaniquement à 37 s.
+- Réglages : `format` 11 à 15 phrases, 60 à 75 s (`duree_min`/`duree_max`), 180 à 205 mots ; le scénariste ajoute
+  une RELANCE vers 30 s ; la voix accélère moins plutôt que de passer sous 60 s (`voix.preparer`) ; budget images
+  d'un Short 3 000 → 4 500 neurones (long 3 800 + Short 4 500 < 9 500/jour).
+- Leçon corrigée : le Short « avant/après » Tunnel (12 vues après quelques heures) a apporté ~6 abonnés le jour
+  même (Anthony) → nouvelle règle « ne jamais conclure avant 72 h ».
+- Réponses aux commentaires : âge maximum porté à 30 jours (la chaîne est petite, chaque spectateur compte).

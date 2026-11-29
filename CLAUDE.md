@@ -23,7 +23,9 @@
   **Ajouter en bas de JOURNAL.md toute décision importante de la session** (date, décision, chiffres).
 
 ## Ce qu'on sait déjà (29/11/2026)
-- Shorts « POV : tu… » = la force de la chaîne (300 à 1 740 vues) ; un Short documentaire « avant/après » : 12 vues.
+- Shorts « POV : tu… » = la force de la chaîne (300 à 1 740 vues). Le Short « avant/après » Tunnel : 12 vues après
+  quelques heures mais ~6 abonnés le jour même → ne jamais juger une vidéo avant 72 h.
+- Shorts d'au moins 1 minute depuis le 29/11 (Anthony) : 60 à 75 s, relance vers 30 s (`config.yaml` → `format`).
 - La rétention ne suffit pas : le fil des Shorts se joue dans la 1re seconde → sujet reconnaissable instantanément
   par un Français (Tour Eiffel 146 vues/jour contre Black Friday 1961 35 vues/jour malgré 90 % de rétention).
 - Le Gardien des Faits Cachés (fictif, déclaré) présente les vidéos longues ; il est aussi l'avatar, la bannière et

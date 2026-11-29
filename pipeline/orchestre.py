@@ -343,8 +343,10 @@ class Pilote:
         maxi = int(self.cfg["voix"]["debit_cible"] * f["duree_max"] * 0.95)
         if total > maxi:
             d.append(f"texte trop long ({total} mots), {maxi} maximum")
-        if total < 85:
-            d.append(f"texte trop court ({total} mots), 85 minimum")
+        mini = int(self.cfg["voix"]["debit_cible"] * f.get("duree_min", 30) * 0.97)
+        if total < mini:
+            d.append(f"texte trop court ({total} mots), {mini} minimum : le Short doit durer au moins "
+                     f"{f.get('duree_min', 30)} secondes")
         return d
 
     def ecrire_script(self, sujet: dict, analyse: dict) -> dict:
