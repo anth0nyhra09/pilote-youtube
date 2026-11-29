@@ -78,7 +78,7 @@ jobs:
           esac
 
       - name: Mémoriser (portraits, bilan, historique)
-        if: always() && (startsWith(env.ACTION, 'gardien') || env.ACTION == 'bilan' || env.ACTION == 'verif-youtube' || env.ACTION == 'business')
+        if: always() && (startsWith(env.ACTION, 'gardien') || env.ACTION == 'bilan' || env.ACTION == 'verif-youtube' || env.ACTION == 'business' || env.ACTION == 'commentaires')
         run: |
           git config user.name "pilote-youtube"
           git config user.email "pilote-youtube@users.noreply.github.com"
