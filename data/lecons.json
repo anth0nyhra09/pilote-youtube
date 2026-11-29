@@ -15,16 +15,31 @@
       "source": "autopsie (meilleure contre moins bonne vidéo)"
     },
     {
-      "regle": "Conserver impérativement la structure narrative 'POV : tu...' et l'immersion visuelle subjective dans les 3 premières secondes.",
+      "regle": "Terminer chaque Short par une question ouverte ou un choix moral pour booster l'engagement.",
       "pour": "scenariste",
       "depuis": "2026-11-29",
       "source": "stratège (bilan du lundi)"
     },
     {
-      "regle": "Terminer chaque Short par une question ouverte ou un choix moral pour booster l'engagement.",
-      "pour": "scenariste",
+      "regle": "La rétention ne suffit pas : le fil des Shorts se joue dans la 1re seconde. Choisir un sujet que tout spectateur français reconnaît instantanément (monument, événement ou souvenir commun) et le montrer dès la 1re image.",
+      "pour": "veilleur",
+      "preuve": "Black Friday 1961 : 90 % regardé mais 35 vues/jour ; tour Eiffel : 69 % regardé et 146 vues/jour (1 740 vues)",
       "depuis": "2026-11-29",
-      "source": "stratège (bilan du lundi)"
+      "source": "bilan Claude du 29/11"
+    },
+    {
+      "regle": "Éviter les sujets qui demandent une explication avant d'accrocher (pays étranger, métier obscur, mot trompeur comme « Black Friday » qui évoque les soldes).",
+      "pour": "veilleur",
+      "preuve": "flic à Philadelphie 1961 : 304 vues ; gladiateur : 322 ; été 98 en France : 939 ; tour Eiffel : 1 740",
+      "depuis": "2026-11-29",
+      "source": "bilan Claude du 29/11"
+    },
+    {
+      "regle": "Shorts : garder le format « POV : tu… » à la 2e personne ; ne pas le remplacer par un format documentaire.",
+      "pour": "tous",
+      "preuve": "4 Shorts POV : 300 à 1 740 vues ; Short « avant/après » Tunnel sous la Manche : 12 vues le 1er jour",
+      "depuis": "2026-11-29",
+      "source": "bilan Claude du 29/11"
     }
   ]
 }

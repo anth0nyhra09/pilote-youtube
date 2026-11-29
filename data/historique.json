@@ -4,64 +4,108 @@
     "titre": "POV : tu te réveilles à Versailles en 1685",
     "sujet": "POV : tu te réveilles à Versailles en 1685",
     "type": "histoire",
-    "statut": "publiee",
-    "note": "fait à la main avant l'automatisation"
-  },
-  {
-    "date": "2026-11-13",
-    "titre": "POV : tu construis la tour Eiffel en 1888",
-    "sujet": "POV : tu construis la tour Eiffel en 1888",
-    "type": "histoire",
-    "statut": "publiee",
-    "note": "fait à la main avant l'automatisation"
-  },
-  {
-    "date": "2026-11-13",
-    "titre": "POV : tu es gladiateur à Rome",
-    "sujet": "POV : tu es gladiateur à Rome",
-    "type": "histoire",
-    "statut": "publiee",
-    "note": "fait à la main avant l'automatisation"
+    "statut": "non_publiee",
+    "note": "script écrit à la main, jamais mis en ligne"
   },
   {
     "date": "2026-11-13",
     "titre": "POV : tu construis la Grande Pyramide",
     "sujet": "POV : tu construis la Grande Pyramide",
     "type": "histoire",
-    "statut": "publiee",
-    "note": "fait à la main avant l'automatisation"
+    "statut": "non_publiee",
+    "note": "script écrit à la main, jamais mis en ligne"
   },
   {
     "date": "2026-11-13",
     "titre": "POV : tu te réveilles dans un château en 1250",
     "sujet": "POV : tu te réveilles dans un château en 1250",
     "type": "histoire",
-    "statut": "publiee",
-    "note": "fait à la main avant l'automatisation"
+    "statut": "non_publiee",
+    "note": "script écrit à la main, jamais mis en ligne"
   },
   {
     "date": "2026-11-13",
     "titre": "POV : tu es à Paris en 1900 (Exposition universelle)",
     "sujet": "POV : tu es à Paris en 1900 (Exposition universelle)",
     "type": "histoire",
-    "statut": "publiee",
-    "note": "fait à la main avant l'automatisation"
-  },
-  {
-    "date": "2026-11-13",
-    "titre": "POV : tu as 10 ans en France en 1998",
-    "sujet": "POV : tu as 10 ans en France en 1998",
-    "type": "nostalgie",
-    "statut": "publiee",
-    "note": "fait à la main avant l'automatisation"
+    "statut": "non_publiee",
+    "note": "script écrit à la main, jamais mis en ligne"
   },
   {
     "date": "2026-11-13",
     "titre": "POV : tu as 10 ans en France en 2005",
     "sujet": "POV : tu as 10 ans en France en 2005",
     "type": "nostalgie",
+    "statut": "non_publiee",
+    "note": "script écrit à la main, jamais mis en ligne"
+  },
+  {
+    "date": "2026-11-16",
+    "titre": "POV : tu as 10 ans, été 98",
+    "sujet": "POV : tu as 10 ans en France en 1998",
+    "type": "short",
     "statut": "publiee",
+    "note": "fait à la main avant l'automatisation",
+    "format": "pov_immersif",
+    "video_id": "IEdzwGe_VPs",
+    "url": "https://youtu.be/IEdzwGe_VPs",
+    "theme": "nostalgie",
+    "publication": "2026-11-16T17:00:00Z"
+  },
+  {
+    "date": "2026-11-17",
+    "titre": "POV : tu construis la tour Eiffel en 1888",
+    "sujet": "POV : tu construis la tour Eiffel en 1888",
+    "type": "short",
+    "statut": "publiee",
+    "note": "fait à la main avant l'automatisation",
+    "format": "pov_immersif",
+    "video_id": "JAjZEphyqJ8",
+    "url": "https://youtu.be/JAjZEphyqJ8",
+    "theme": "histoire",
+    "publication": "2026-11-17T17:00:00Z"
+  },
+  {
+    "date": "2026-11-18",
+    "titre": "POV : tu te réveilles gladiateur à Rome",
+    "sujet": "POV : tu es gladiateur à Rome",
+    "type": "short",
+    "statut": "publiee",
+    "note": "fait à la main avant l'automatisation",
+    "format": "pov_immersif",
+    "video_id": "bRo1Mj3fq1s",
+    "url": "https://youtu.be/bRo1Mj3fq1s",
+    "theme": "histoire",
+    "publication": "2026-11-18T17:00:00Z"
+  },
+  {
+    "date": "2026-11-20",
+    "type": "short",
+    "format": "pov_immersif",
+    "statut": "publiee",
+    "video_id": "Z3gsar0zdzQ",
+    "url": "https://youtu.be/Z3gsar0zdzQ",
+    "theme": "histoire",
+    "titre": "POV : t'es flic le Black Friday de 1961",
+    "sujet": "POV : t'es flic le Black Friday de 1961",
+    "publication": "2026-11-20T17:00:00Z",
     "note": "fait à la main avant l'automatisation"
+  },
+  {
+    "type": "outil",
+    "date": "2026-11-29",
+    "statut": "outil",
+    "jour_utc": "2026-11-29",
+    "neurones": 3282,
+    "note": "portraits du Gardien"
+  },
+  {
+    "type": "outil",
+    "date": "2026-11-29",
+    "statut": "outil",
+    "jour_utc": "2026-11-29",
+    "neurones": 2501,
+    "note": "portraits du Gardien"
   },
   {
     "type": "short",
@@ -87,21 +131,5 @@
     "publication": "2026-11-29T13:33:16Z",
     "temps_s": 835,
     "neurones": 3466
-  },
-  {
-    "type": "outil",
-    "date": "2026-11-29",
-    "statut": "outil",
-    "jour_utc": "2026-11-29",
-    "neurones": 3282,
-    "note": "portraits du Gardien"
-  },
-  {
-    "type": "outil",
-    "date": "2026-11-29",
-    "statut": "outil",
-    "jour_utc": "2026-11-29",
-    "neurones": 2501,
-    "note": "portraits du Gardien"
   }
 ]

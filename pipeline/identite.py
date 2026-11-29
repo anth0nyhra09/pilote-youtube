@@ -72,13 +72,20 @@ def ajouter_lecons(regles: list, source: str) -> int:
     """Ajoute des règles au carnet (sans doublon). Renvoie le nombre de règles nouvelles."""
     import datetime as dt
 
+    from difflib import SequenceMatcher
+
     base = _lire(LECONS, {"regles": []})
     connues = {r.get("regle", "").strip().lower() for r in base["regles"]}
+
+    def deja(texte: str) -> bool:  # même règle reformulée à peine (ex. « … 3 premières secondes. » en double)
+        t = texte.strip().lower()
+        return any(t == c or SequenceMatcher(None, t, c).ratio() >= 0.85 for c in connues)
+
     n = 0
     for r in regles or []:
         if isinstance(r, str):
             r = {"regle": r}
-        if not isinstance(r, dict) or not r.get("regle") or r["regle"].strip().lower() in connues:
+        if not isinstance(r, dict) or not r.get("regle") or deja(r["regle"]):
             continue
         r.setdefault("pour", "tous")
         r.update(depuis=dt.date.today().isoformat(), source=source)
@@ -88,6 +95,12 @@ def ajouter_lecons(regles: list, source: str) -> int:
     base["regles"] = base["regles"][-60:]
     sur_disque(LECONS).write_text(json.dumps(base, ensure_ascii=False, indent=2), encoding="utf-8")
     return n
+
+
+def formats_prioritaires(longue: bool) -> list[str]:
+    """Formats que le bilan de la semaine met en avant (data/strategie.json)."""
+    v = _lire(STRATEGIE, {}).get("formats_prioritaires_longue" if longue else "formats_prioritaires_short") or []
+    return [str(x) for x in v] if isinstance(v, list) else [str(v)]
 
 
 def serie(cfg: dict, format_id: str, longue: bool) -> str:

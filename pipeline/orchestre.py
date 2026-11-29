@@ -19,7 +19,7 @@ import threading
 from . import cloudflare, medias, montage, musique, tendances, voix
 from .config import (DATA, CleRefusee, Compteur, QuotaEpuise, log, mock_mode, nb_mots, prompt, secret)
 from .gemini import Gemini
-from .identite import contexte_agents, serie
+from .identite import contexte_agents, formats_prioritaires, serie
 from .youtube import YouTube
 
 PARIS = ZoneInfo("Europe/Paris")
@@ -234,6 +234,13 @@ class Pilote:
                 log(f"  ! statistiques YouTube indisponibles : {str(e)[:120]}")
         mesures = [h for h in self.mes_videos if "vues" in h and h.get("publication")]
         ids_formats = [f["id"] for f in self.formats]
+        # le format mis en avant par le bilan de la semaine passe en premier, sauf en tour d'exploration
+        # (leçon du 29/11 : les Shorts « POV » faisaient 300 à 1 740 vues, l'essai d'un autre format 12)
+        prio = [f for f in formats_prioritaires(self.type_video == "longue") if f in ids_formats]
+        explorer = random.random() < self.cfg["strategie"]["part_exploration"]
+        if len(mesures) < 3 and prio and not explorer:
+            return {"format_conseille": random.choice(prio), "explorer": False, "themes_qui_marchent": [],
+                    "themes_a_eviter": [], "lecons": [], "resume": "Format prioritaire du bilan de la semaine."}
         if len(mesures) < 3:
             # pas assez de données : on teste en priorité les formats les moins essayés
             essais = {f: sum(1 for h in self.mes_videos if h.get("format") == f) for f in ids_formats}
@@ -250,13 +257,16 @@ class Pilote:
                    if "retention_pct" in h else "")
             lignes.append(f"{h.get('format')} | {h.get('theme')} | {h.get('titre')} | {age:.0f} h | {h['vues']} vues "
                           f"({h['vues'] / age:.1f}/h) | {h.get('likes', 0)} likes | {h.get('commentaires', 0)} comm.{ret}")
-        explorer = random.random() < self.cfg["strategie"]["part_exploration"]
         a = self._ask("analyste", f"Type : {'vidéos longues' if self.type_video == 'longue' else 'Shorts'}\n"
                       "Formats : " + ", ".join(ids_formats) + "\n\nVidéos (format | thème | titre | âge | "
                       "vues | likes | commentaires) :\n" + "\n".join(lignes)
                       + f"\n\nCe tour-ci est un tour d'{'EXPLORATION' if explorer else 'EXPLOITATION'}." + self._ctx())
         if a.get("format_conseille") not in ids_formats:
             a["format_conseille"] = random.choice(ids_formats)
+        if prio and not explorer and a["format_conseille"] not in prio:
+            log(f"  format {a['format_conseille']} remplacé par le format prioritaire du bilan")
+            a["format_conseille"] = random.choice(prio)
+        a["explorer"] = explorer
         return a
 
     # ------------------------------------------------------------------ 2-3. veille + programmation
@@ -294,21 +304,26 @@ class Pilote:
         formats = "\n".join(f"- {f['id']} : {f['description']}" for f in self.formats)
         deja = "\n".join(f"- {s}" for s in self._deja())
         today = dt.datetime.now(PARIS).strftime("%A %d %B %Y")
+        impose = analyse.get("format_conseille") if analyse.get("explorer") is False else None
+        consigne = (f"\n\n# FORMAT IMPOSÉ\nToutes les idées doivent être au format « {impose} » (celui qui marche "
+                    "le mieux sur la chaîne).") if impose else ""
         idees = self._ask("veilleur", f"Nous sommes le {today}.\n\n# Signaux\n{bloc}\n\n# Formats\n{formats}\n\n"
                           f"# Analyste\n{json.dumps(analyse, ensure_ascii=False)}\n\n# Déjà traités\n{deja}"
-                          + self._ctx("veilleur"))
+                          + consigne + self._ctx("veilleur"))
         self._sauve("idees", idees)
         liste = idees.get("idees") or []
         if not liste:
             raise RuntimeError("le veilleur n'a proposé aucune idée")
+        if impose:
+            liste = [i for i in liste if i.get("format") == impose] or liste
         choix = self._ask("programmateur", "Idées (index à partir de 0) :\n" + json.dumps(liste, ensure_ascii=False)
                           + f"\n\nAnalyste : {json.dumps(analyse, ensure_ascii=False)}\n\nDéjà traités :\n{deja}"
                           + self._ctx("veilleur"))
         idx = choix.get("choix", 0)
         base = liste[idx] if isinstance(idx, int) and 0 <= idx < len(liste) else liste[0]
         sujet = {**base, **{k: v for k, v in choix.items() if v}}
-        if sujet.get("format") not in [f["id"] for f in self.formats]:
-            sujet["format"] = analyse["format_conseille"]
+        if impose or sujet.get("format") not in [f["id"] for f in self.formats]:
+            sujet["format"] = impose or analyse["format_conseille"]
         log(f"  → [{sujet['format']}] {sujet.get('sujet')}")
         return sujet
 
