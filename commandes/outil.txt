@@ -1,2 +1,2 @@
 commentaires
-2026-11-29_1916 : premier passage du business manager (lancé par Claude)
+2026-11-29_2015 : 2e passage des réponses aux commentaires (vérification, lancé par Claude)
