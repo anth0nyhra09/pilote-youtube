@@ -137,9 +137,27 @@ def cmd_diagnostic() -> int:
     except Exception as e:  # noqa: BLE001
         res.append(("YouTube", False, str(e)))
         log(f"❌ YouTube — {e}")
-    essai("Telegram (facultatif)", lambda: "non configuré" if not os.environ.get("TELEGRAM_BOT_TOKEN") else
-          requests.get(f"https://api.telegram.org/bot{os.environ['TELEGRAM_BOT_TOKEN']}/getMe", timeout=20).json()
-          .get("result", {}).get("username"))
+    def _telegram():
+        tok = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+        if not tok:
+            return "non configuré"
+        api = f"https://api.telegram.org/bot{tok}"
+        moi = requests.get(f"{api}/getMe", timeout=20).json()
+        if not moi.get("ok"):
+            raise RuntimeError(f"jeton du bot refusé : {moi.get('description')}")
+        chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+        if not chat:  # on retrouve la conversation grâce au dernier message envoyé au bot
+            maj = requests.get(f"{api}/getUpdates", timeout=20).json().get("result", [])
+            chats = [m.get("message", {}).get("chat", {}).get("id") for m in maj if m.get("message")]
+            if not chats:
+                raise RuntimeError(f"@{moi['result']['username']} : envoie un message au bot sur Telegram puis relance")
+            chat = str(chats[-1])
+        r = requests.post(f"{api}/sendMessage", timeout=20, data={
+            "chat_id": chat, "text": "✅ Pilote YouTube connecté : les alertes de la chaîne arriveront ici."}).json()
+        if not r.get("ok"):
+            raise RuntimeError(f"envoi refusé : {r.get('description')}")
+        return f"@{moi['result']['username']} → TELEGRAM_CHAT_ID = {chat} (message de test envoyé)"
+    essai("Telegram (facultatif)", _telegram)
     ok = sum(1 for _, b, _ in res if b)
     log(f"BILAN : {ok}/{len(res)} services OK — {compteur.resume()}")
     rapport = ROOT / "sortie" / "diagnostic.json"
