@@ -62,5 +62,30 @@
     "type": "nostalgie",
     "statut": "publiee",
     "note": "fait à la main avant l'automatisation"
+  },
+  {
+    "type": "short",
+    "date": "2026-11-29",
+    "heure": "14:19",
+    "statut": "publiee",
+    "jour_utc": "2026-11-29",
+    "format": "avant_apres",
+    "theme": "histoire",
+    "sujet": "La traversée de la Manche avant et après le percement du Tunnel sous la Manche en 1990",
+    "signal": "Éphéméride du 1er décembre 1990 : Jonction historique des tunnels sous la Manche",
+    "titre_ecran": "Traverser la Manche : Avant vs Après",
+    "voix": "Gemini Charon",
+    "note_voix": 10,
+    "images": 13,
+    "vraies_videos": 1,
+    "musique": "The Complex",
+    "duree": 36.126,
+    "plans": 19,
+    "titre": "Tunnel sous la Manche : la fin d'un calvaire maritime #Shorts",
+    "video_id": "6y2tOBizjc4",
+    "url": "https://youtube.com/shorts/6y2tOBizjc4",
+    "publication": "2026-11-29T13:33:16Z",
+    "temps_s": 835,
+    "neurones": 3466
   }
 ]
