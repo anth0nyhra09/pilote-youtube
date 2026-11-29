@@ -92,6 +92,14 @@ class Gemini:
             parts.append({"inlineData": {"mimeType": MIME.get(p.suffix.lower(), "application/octet-stream"),
                                          "data": base64.b64encode(p.read_bytes()).decode()}})
         parts.append({"text": user})
+        import datetime as _dt
+        jours = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
+        mois = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre",
+                "novembre", "décembre"]
+        d = _dt.date.today()
+        date_fr = f"{jours[d.weekday()]} {d.day} {mois[d.month - 1]} {d.year}"
+        system = (f"Date du jour : {date_fr}. Tes connaissances peuvent s'arrêter avant cette date : un fait n'est "
+                  f"jamais faux simplement parce qu'il est récent ou que tu ne le connais pas.\n\n{system}")
         body: dict = {"systemInstruction": {"parts": [{"text": system}]},
                       "contents": [{"role": "user", "parts": parts}],
                       "generationConfig": {"temperature": temperature}}

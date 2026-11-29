@@ -283,10 +283,25 @@ class Pilote:
         script["phrases"] = [p.strip() for p in script["phrases"] if p.strip()]
         return script
 
+    @staticmethod
+    def _actus_recentes(sujet: dict) -> str:
+        """Titres Google Actualités sur le sujet : la référence pour les faits récents (sans recherche web Gemini)."""
+        if mock_mode():
+            return ""
+        titres: list[str] = []
+        for q in (sujet.get("signal"), sujet.get("sujet")):
+            if q and not titres:
+                try:
+                    titres = tendances.google_actus(q[:120], 10)
+                except Exception:  # noqa: BLE001
+                    titres = []
+        return ("\n\nActualités récentes (Google Actualités, titres du jour) :\n" + "\n".join(f"- {t}" for t in titres)) if titres else ""
+
     def verifier(self, sujet: dict, script: dict, contexte: str | None = None, nom: str = "verification",
                  minimum: int | None = None) -> dict:
         if contexte is None:
             contexte = tendances.wikipedia_contexte(sujet.get("sujet", ""))
+        contexte = (contexte or "") + self._actus_recentes(sujet)
         for tour in range(self.cfg["garde_fous"]["tours_verification"] + 1):
             texte = "\n".join(f"{i}. {p}" for i, p in enumerate(script["phrases"], 1))
             v = self._ask("verificateur", f"Sujet : {sujet.get('sujet')}\n\nScript :\n{texte}\n\n"
