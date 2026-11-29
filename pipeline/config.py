@@ -42,6 +42,19 @@ def mock_mode() -> bool:
     return os.environ.get("PILOTE_MOCK", "") == "1"
 
 
+def sur_disque(f) -> Path:
+    """Chemin d'écriture. En simulation, tout ce qui vise data/ part dans sortie/simulation/data/ :
+    une répétition ne doit jamais modifier la mémoire réelle de la chaîne."""
+    f = Path(f)
+    if mock_mode():
+        try:
+            f = ROOT / "sortie" / "simulation" / "data" / f.resolve().relative_to(DATA.resolve())
+        except ValueError:
+            pass
+    f.parent.mkdir(parents=True, exist_ok=True)
+    return f
+
+
 def panne(nom: str) -> bool:
     """Simulation : pannes à provoquer (PILOTE_PANNES=images,medias,voix,voix_milieu,whisper)."""
     return mock_mode() and nom in os.environ.get("PILOTE_PANNES", "").split(",")

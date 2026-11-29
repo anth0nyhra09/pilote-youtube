@@ -4,7 +4,7 @@
     python tests/test_pannes.py teaser     # un seul
 
 Chaque scénario lance la vraie chaîne (agents simulés, vrais rendus ffmpeg) et vérifie le résultat.
-L'historique réel n'est jamais modifié (sauvegarde puis restauration).
+L'historique réel n'est jamais touché : la simulation écrit dans sortie/simulation/.
 """
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ os.environ["PILOTE_MOCK"] = "1"
 from pipeline import longue as module_longue  # noqa: E402
 from pipeline.config import load_config  # noqa: E402
 from pipeline.longue import PiloteLong  # noqa: E402
-from pipeline.orchestre import HISTO, Pilote  # noqa: E402
+from pipeline.orchestre import Pilote, chemin_historique  # noqa: E402
 
 SORTIE = RACINE / "sortie" / "test_pannes"
 
@@ -52,15 +52,14 @@ def lancer(nom: str, longue: bool, pannes: str = "", histo: list | None = None, 
     cfg = load_config()
     if reglages:
         reglages(cfg)
-    sauvegarde = HISTO.read_bytes() if HISTO.exists() else None
+    histo_f = chemin_historique()  # fichier de simulation, jamais data/historique.json
+    assert "sortie" in histo_f.parts, histo_f
+    histo_f.parent.mkdir(parents=True, exist_ok=True)
     try:
-        HISTO.write_text(json.dumps(histo or [], ensure_ascii=False), encoding="utf-8")
+        histo_f.write_text(json.dumps(histo or [], ensure_ascii=False), encoding="utf-8")
         r = (PiloteLong if longue else Pilote)(cfg, dossier, forcer=True).lancer()
     finally:
-        if sauvegarde is not None:
-            HISTO.write_bytes(sauvegarde)
-        else:
-            HISTO.unlink(missing_ok=True)
+        histo_f.unlink(missing_ok=True)
         os.environ["PILOTE_PANNES"] = ""
     return r, dossier
 

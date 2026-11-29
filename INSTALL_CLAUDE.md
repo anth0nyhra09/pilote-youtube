@@ -79,7 +79,17 @@ aucune donnée d'autres utilisateurs. Joindre des captures du dépôt GitHub et 
 En attendant la réponse (quelques jours à quelques semaines), le pilote continue de fabriquer ; passer
 `publication.publier: false` dans `config.yaml` pour garder les vidéos dans GitHub au lieu de les envoyer.
 
+## 11. Personnalisation de la chaîne (YouTube Studio → Personnalisation, fait le 29/11/2026)
+- Photo de profil : `assets/chaine/avatar.jpg` (le Gardien) ; bannière : `assets/chaine/banniere.jpg` ;
+  filigrane : `assets/chaine/filigrane.png`, affiché pendant toute la vidéo.
+- Description : présentation du Gardien + mention « personnage fictif, voix et illustrations IA ».
+- Paramètres → Chaîne : pays France (obligatoire pour la monétisation), mots-clés, audience « non conçue pour
+  les enfants », doublage automatique activé (audiences étrangères).
+- Les portraits du Gardien se régénèrent avec Outils → `gardien-postures` / `gardien-vertical`, puis
+  `python main.py adopter-gardien 7 --seulement …` après avoir regardé `assets/gardien/candidats/planche_*.jpg`.
+
 ## Entretien (rien à faire normalement)
+- Chaque lundi, le bilan automatique envoie les chiffres sur Telegram (progression vers la monétisation).
 - GitHub désactive les tâches programmées d'un dépôt public sans activité pendant 60 jours :
   l'historique est commité à chaque vidéo, ce qui suffit.
 - Si une clé est révoquée, l'alerte Telegram le signale : refaire l'étape concernée puis la 9.1.

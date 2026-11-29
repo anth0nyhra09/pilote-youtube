@@ -24,14 +24,25 @@ from .youtube import YouTube
 
 PARIS = ZoneInfo("Europe/Paris")
 HISTO = DATA / "historique.json"
+HISTO_SIMU = DATA.parent / "sortie" / "simulation" / "historique.json"
+
+
+def chemin_historique():
+    """En simulation, on n'écrit JAMAIS dans le vrai historique (leçon du 29/11 : un test interrompu l'avait vidé)."""
+    return HISTO_SIMU if mock_mode() else HISTO
 
 
 def charger_historique() -> list[dict]:
-    return json.loads(HISTO.read_text(encoding="utf-8")) if HISTO.exists() else []
+    f = chemin_historique()
+    if not f.exists() and mock_mode():
+        f = HISTO  # lecture seule du vrai historique pour une simulation réaliste
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
 
 
 def sauver_historique(h: list[dict]) -> None:
-    HISTO.write_text(json.dumps(h, ensure_ascii=False, indent=2), encoding="utf-8")
+    f = chemin_historique()
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps(h, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def notifier(texte: str) -> None:

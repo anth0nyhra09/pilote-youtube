@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 
-from .config import DATA
+from .config import DATA, sur_disque
 
 STRATEGIE = DATA / "strategie.json"
 SAVOIR = DATA / "connaissances"
@@ -86,7 +86,7 @@ def ajouter_lecons(regles: list, source: str) -> int:
         connues.add(r["regle"].strip().lower())
         n += 1
     base["regles"] = base["regles"][-60:]
-    LECONS.write_text(json.dumps(base, ensure_ascii=False, indent=2), encoding="utf-8")
+    sur_disque(LECONS).write_text(json.dumps(base, ensure_ascii=False, indent=2), encoding="utf-8")
     return n
 
 

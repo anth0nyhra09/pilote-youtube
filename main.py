@@ -7,7 +7,7 @@
   python main.py diagnostic          vérifie chaque clé et chaque service gratuit, un par un
   python main.py bilan               bilan de la semaine : statistiques, concurrents, stratégie, message Telegram
   python main.py gardien [--vertical] portraits candidats du Gardien (personnage de la chaîne)
-  python main.py adopter-gardien N   range le jeu de portraits de graine N comme portraits officiels
+  python main.py adopter-gardien N [--sauf a,b] [--seulement a,b]   range les portraits de la graine N
   python main.py message             envoie data/bilan/message.md sur Telegram
 """
 from __future__ import annotations
@@ -54,17 +54,15 @@ def cmd_video(forcer: bool, longue: bool = False) -> int:
 def cmd_test(longue: bool = False) -> int:
     os.environ["PILOTE_MOCK"] = "1"
     from pipeline.longue import PiloteLong
-    from pipeline.orchestre import HISTO, Pilote
+    from pipeline.orchestre import Pilote, chemin_historique
 
     cfg = load_config()
-    sauvegarde = HISTO.read_bytes() if HISTO.exists() else None
     dossier = SORTIE / ("test_longue" if longue else "test")
     shutil.rmtree(dossier, ignore_errors=True)
     try:
         r = (PiloteLong if longue else Pilote)(cfg, dossier, forcer=True).lancer()
     finally:
-        if sauvegarde is not None:
-            HISTO.write_bytes(sauvegarde)
+        chemin_historique().unlink(missing_ok=True)  # historique de simulation jeté, le vrai n'est jamais touché
     log(f"TEST RÉUSSI : {json.dumps(r, ensure_ascii=False)}")
     return 0
 
@@ -189,6 +187,9 @@ def cmd_gardien(vertical: bool, nouvelles: bool = False) -> int:
     cfg = load_config()
     if nouvelles:  # postures de la bibliothèque qui n'ont pas encore de portrait officiel (même personnage)
         manquantes = [k for k in gardien.poses(cfg) if not gardien.image(k, not vertical)]
+        if vertical:  # les Shorts n'utilisent que quelques postures : on ne paie que celles-là
+            utiles = cfg["identite"]["gardien"].get("poses_verticales", ["cloture", "ouverture"])
+            manquantes = [k for k in manquantes if k in utiles]
         if not manquantes:
             log("Toutes les postures ont déjà leur portrait.")
             return 0
@@ -232,13 +233,17 @@ def main() -> int:
     ad = sub.add_parser("adopter-gardien")
     ad.add_argument("graine", type=int)
     ad.add_argument("--vertical", action="store_true")
+    ad.add_argument("--seulement", default="", help="postures à adopter, séparées par des virgules")
+    ad.add_argument("--sauf", default="", help="postures à ne pas adopter (à refaire)")
     a = ap.parse_args()
     if a.cmd == "gardien":
         return cmd_gardien(a.vertical, a.nouvelles)
     if a.cmd == "adopter-gardien":
         from pipeline import gardien
 
-        faits = gardien.adopter(a.graine, paysage=not a.vertical)
+        faits = gardien.adopter(a.graine, paysage=not a.vertical,
+                                seulement=[x for x in a.seulement.split(",") if x] or None,
+                                sauf=[x for x in a.sauf.split(",") if x] or None)
         log(f"Portraits officiels : {[str(f) for f in faits]}")
         return 0 if faits else 1
     if a.cmd == "message":

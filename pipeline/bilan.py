@@ -6,7 +6,7 @@ import datetime as dt
 import json
 import traceback
 
-from .config import DATA, Compteur, log, mock_mode, prompt
+from .config import DATA, Compteur, log, mock_mode, prompt, sur_disque
 from .gemini import Gemini
 from .orchestre import charger_historique, notifier
 from .youtube import YouTube
@@ -119,11 +119,10 @@ def autopsie(g: Gemini, videos: list[dict]) -> dict:
         r = g.ask_json("autopsie", prompt("autopsie"), "Vidéos de la chaîne :\n" + lignes
                        + "\n\n(Tu n'as pas pu regarder les vidéos : raisonne sur les chiffres et les titres.)",
                        temperature=0.3)
-    SAVOIR.mkdir(parents=True, exist_ok=True)
     f = SAVOIR / "autopsies.json"
     base = _lire(f, {"autopsies": []})
     base["autopsies"] = (base["autopsies"] + [{**r, "le": dt.date.today().isoformat()}])[-12:]
-    f.write_text(json.dumps(base, ensure_ascii=False, indent=2), encoding="utf-8")
+    sur_disque(f).write_text(json.dumps(base, ensure_ascii=False, indent=2), encoding="utf-8")
     n = ajouter_lecons(r.get("regles"), "autopsie (meilleure contre moins bonne vidéo)")
     log(f"  autopsie : {len(r.get('regles', []))} règle(s), {n} nouvelle(s) dans le carnet")
     return r
@@ -190,8 +189,7 @@ def coach(yt: YouTube, g: Gemini, cfg: dict) -> list[dict]:
         log(f"  coach : « {v['titre'][:60]} » → {len(r.get('tactiques', []))} tactique(s)")
     base["tactiques"] = (base["tactiques"] + nouvelles)[-40:]
     base["vues"] = base["vues"][-200:]
-    SAVOIR.mkdir(parents=True, exist_ok=True)
-    f.write_text(json.dumps(base, ensure_ascii=False, indent=2), encoding="utf-8")
+    sur_disque(f).write_text(json.dumps(base, ensure_ascii=False, indent=2), encoding="utf-8")
     return nouvelles
 
 
@@ -215,8 +213,7 @@ def decortiquer(g: Gemini, conc: dict, n: int = 3) -> list[dict]:
         log(f"  décortiqueur : « {v['titre'][:60]} » analysée")
     base["analyses"] = (base["analyses"] + nouvelles)[-15:]
     base["vues"] = base["vues"][-300:]
-    SAVOIR.mkdir(parents=True, exist_ok=True)
-    f.write_text(json.dumps(base, ensure_ascii=False, indent=2), encoding="utf-8")
+    sur_disque(f).write_text(json.dumps(base, ensure_ascii=False, indent=2), encoding="utf-8")
     return nouvelles
 
 
@@ -228,8 +225,6 @@ def _ligne_video(v: dict) -> str:
 
 
 def lancer(cfg: dict) -> int:
-    STATS.mkdir(parents=True, exist_ok=True)
-    (DATA / "bilan").mkdir(parents=True, exist_ok=True)
     histo = charger_historique()
     yt = YouTube()
     rapport: dict = {"date": dt.date.today().isoformat()}
@@ -245,8 +240,8 @@ def lancer(cfg: dict) -> int:
         rapport["erreur"] = traceback.format_exc()[-600:]
     nom = STATS / f"{rapport['date']}.json"
     texte = json.dumps(rapport, ensure_ascii=False, indent=2)
-    nom.write_text(texte, encoding="utf-8")
-    (STATS / "dernier.json").write_text(texte, encoding="utf-8")
+    sur_disque(nom).write_text(texte, encoding="utf-8")
+    sur_disque(STATS / "dernier.json").write_text(texte, encoding="utf-8")
     log(f"  statistiques enregistrées : {nom.name}")
 
     # le Coach et le Décortiqueur regardent des vidéos (Gemini sait analyser une vidéo YouTube publique)
@@ -301,7 +296,7 @@ def lancer(cfg: dict) -> int:
                 s.setdefault("consignes", json.loads(ancienne).get("consignes", []))
             except Exception:  # noqa: BLE001
                 pass
-        STRATEGIE.write_text(json.dumps(s, ensure_ascii=False, indent=2), encoding="utf-8")
+        sur_disque(STRATEGIE).write_text(json.dumps(s, ensure_ascii=False, indent=2), encoding="utf-8")
 
     # message Telegram
     mo = ch.get("monetisation", {})
@@ -326,7 +321,7 @@ def lancer(cfg: dict) -> int:
     if rapport.get("erreur"):
         lignes.append("⚠️ Une partie des statistiques n'a pas pu être lue (détail dans data/stats).")
     message = "\n".join(lignes)
-    (DATA / "bilan" / "stats.md").write_text(message, encoding="utf-8")
+    sur_disque(DATA / "bilan" / "stats.md").write_text(message, encoding="utf-8")
     notifier(message)
     log(message)
     return 0 if not mock_mode() or rapport.get("chaine") else 1

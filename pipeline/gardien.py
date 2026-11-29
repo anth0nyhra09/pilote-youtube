@@ -7,12 +7,11 @@ vidéo : c'est ce qui le rend reconnaissable.
 from __future__ import annotations
 
 import datetime as dt
-import json
 from pathlib import Path
 
 import requests
 
-from .config import DATA, ROOT, Compteur, log, mock_mode, retry
+from .config import ROOT, Compteur, log, mock_mode, retry
 
 DOSSIER = ROOT / "assets" / "gardien"
 POSES = ("ouverture", "montage", "enquete", "cloture")  # postures de base (les autres sont dans config.yaml)
@@ -59,6 +58,33 @@ def _flux(cfg: dict, prompt: str, dest: Path, larg: int, haut: int, seed: int, r
     return _ecrire_image(_verifie(r, "portrait du Gardien")["image"], dest)
 
 
+def budget_du_jour(cfg: dict) -> float:
+    """Neurones Cloudflare encore disponibles aujourd'hui pour les portraits, sans affamer les vidéos :
+    on garde une réserve tant que le Short du jour n'est pas publié (leçon du 29/11 : 9 249/10 000 utilisés)."""
+    from .orchestre import charger_historique
+
+    jour = dt.datetime.now(dt.timezone.utc).date().isoformat()
+    h = charger_historique()
+    deja = sum(float(x.get("neurones", 0) or 0) for x in h if x.get("jour_utc") == jour)
+    short_fait = any(x.get("type") == "short" and x.get("statut") == "publiee" and x.get("jour_utc") == jour for x in h)
+    reserve = 0 if short_fait else cfg["garde_fous"].get("reserve_videos", 4000)
+    reste = max(0.0, cfg["garde_fous"]["neurones_jour"] - deja - reserve)
+    log(f"  budget portraits : {reste:.0f} neurones (déjà {deja:.0f} aujourd'hui, réserve vidéos {reserve})")
+    return reste
+
+
+def reference(cfg: dict, pose: str, jeu: dict, paysage: bool = True) -> Path | None:
+    """Image de référence d'une posture (même personnage). Par défaut le portrait d'ouverture ; une posture peut
+    en demander une autre (reference: loupe) ou aucune (reference: aucune), car la référence impose aussi sa
+    position du corps : un Gardien vu de dos ou penché sur un tiroir ne peut pas partir de l'ouverture."""
+    if pose == "ouverture":  # portrait de base ; en vertical, il copie l'ouverture officielle 16:9
+        return None if paysage else image("ouverture", True)
+    voulue = (poses(cfg).get(pose) or {}).get("reference", "ouverture")
+    if voulue in ("aucune", None, False):
+        return None
+    return jeu.get(voulue) or image(voulue, True) or jeu.get("ouverture")
+
+
 def generer_candidats(cfg: dict, paysage: bool = True, graines: tuple[int, ...] = (7, 21, 63),
                       seulement: list[str] | None = None) -> dict:
     """Pour chaque graine : le portrait d'ouverture, puis les autres postures avec ce portrait en référence
@@ -74,7 +100,7 @@ def generer_candidats(cfg: dict, paysage: bool = True, graines: tuple[int, ...] 
     sortie = DOSSIER / "candidats"
     sortie.mkdir(parents=True, exist_ok=True)
     tuiles = -(-larg // 512) * -(-haut // 512)
-    compteur = Compteur(cfg["garde_fous"]["neurones_jour"])
+    compteur = Compteur(budget_du_jour(cfg))
     jeux: dict[int, dict[str, Path]] = {}
     for graine in graines:
         jeux[graine] = {}
@@ -83,8 +109,9 @@ def generer_candidats(cfg: dict, paysage: bool = True, graines: tuple[int, ...] 
         for pose in liste:
             prompt = (f"{g['apparence']}. {bib[pose]['prompt']}. {g['style']}"
                       + (f". {'Wide 16:9 frame' if paysage else 'Vertical 9:16 frame, character centered'}"))
-            if pose != "ouverture" and jeux[graine].get("ouverture"):
-                prompt = "The exact same character as in the reference image (same coat, hat, scarf, lantern). " + prompt
+            if reference(cfg, pose, jeux[graine], paysage):
+                prompt = ("The exact same character as in the reference image (same coat, hat, scarf, lantern), "
+                          "but in a NEW pose and a NEW camera angle as described. ") + prompt
             dest = sortie / f"{graine}_{pose}_{'16x9' if paysage else '9x16'}"
             try:
                 if mock_mode():
@@ -93,7 +120,7 @@ def generer_candidats(cfg: dict, paysage: bool = True, graines: tuple[int, ...] 
                     f = fake_image(prompt, dest, larg, haut)
                 else:
                     compteur.verifier(tuiles * 26.05 * 2)
-                    ref = jeux[graine].get("ouverture") if pose != "ouverture" else None
+                    ref = reference(cfg, pose, jeux[graine], paysage)
                     f = retry(lambda: _flux(cfg, prompt, dest, larg, haut, graine, ref), tries=2, base=4,
                               what=f"portrait {pose}")
                     compteur.neurone(tuiles * 26.05 * (2 if pose != "ouverture" else 1))
@@ -118,23 +145,27 @@ def generer_candidats(cfg: dict, paysage: bool = True, graines: tuple[int, ...] 
     planche.save(chemin, quality=88)
     # les neurones consommés comptent dans le budget du jour des vidéos
     if not mock_mode() and compteur.neurones:
-        histo_f = DATA / "historique.json"
-        h = json.loads(histo_f.read_text(encoding="utf-8")) if histo_f.exists() else []
+        from .orchestre import charger_historique, sauver_historique
+
+        h = charger_historique()
         h.append({"type": "outil", "date": dt.date.today().isoformat(), "statut": "outil",
                   "jour_utc": dt.datetime.now(dt.timezone.utc).date().isoformat(),
                   "neurones": round(compteur.neurones), "note": "portraits du Gardien"})
-        histo_f.write_text(json.dumps(h, ensure_ascii=False, indent=2), encoding="utf-8")
+        sauver_historique(h)
     return {"planche": str(chemin), "jeux": {k: {p: str(f) for p, f in v.items()} for k, v in jeux.items()},
             "neurones": round(compteur.neurones)}
 
 
-def adopter(graine: int, paysage: bool = True) -> list[Path]:
-    """Range le jeu choisi comme portraits officiels."""
+def adopter(graine: int, paysage: bool = True, seulement: list[str] | None = None,
+            sauf: list[str] | None = None) -> list[Path]:
+    """Range le jeu choisi comme portraits officiels (toutes les postures, ou seulement / sauf certaines)."""
     from PIL import Image
 
     suffixe = "16x9" if paysage else "9x16"
     faits = []
     for pose in [p.stem.split("_", 1)[1].rsplit("_", 1)[0] for p in (DOSSIER / "candidats").glob(f"{graine}_*_{suffixe}.*")]:
+        if (seulement and pose not in seulement) or (sauf and pose in sauf):
+            continue
         src = next((DOSSIER / "candidats").glob(f"{graine}_{pose}_{suffixe}.*"), None)
         if src:
             dest = DOSSIER / f"{pose}_{suffixe}.jpg"
