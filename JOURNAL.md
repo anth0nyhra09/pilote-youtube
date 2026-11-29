@@ -105,4 +105,4 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - 29/11 (21 h) : livres KDP (recueils « Faits cachés » tirés des scripts) = « pourquoi pas, mais trop tôt » → source
   livres_kdp en attente, même déclencheur (200 abonnés + 500 h longues). Doublage automatique YouTube : GO d'Anthony ;
   à cocher dans Studio (Paramètres > Chaîne > Paramètres avancés > Autoriser le doublage automatique) — pas faisable
-  par l'API, Chrome injoignable le 29/11 : à vérifier.
+  par l'API. Vérifié le 29/11 (21 h) dans Studio : DÉJÀ COCHÉ ; les envois déclarent bien l'audio en français.
