@@ -1,0 +1,605 @@
+"""Chef d'orchestre : fait travailler les 12 agents, de la veille d'actualité à la publication YouTube."""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import random
+import re
+import shutil
+import time
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import requests
+
+import threading
+
+from . import cloudflare, medias, montage, musique, tendances, voix
+from .config import (DATA, CleRefusee, Compteur, QuotaEpuise, log, mock_mode, nb_mots, prompt, secret)
+from .gemini import Gemini
+from .youtube import YouTube
+
+PARIS = ZoneInfo("Europe/Paris")
+HISTO = DATA / "historique.json"
+
+
+def charger_historique() -> list[dict]:
+    return json.loads(HISTO.read_text(encoding="utf-8")) if HISTO.exists() else []
+
+
+def sauver_historique(h: list[dict]) -> None:
+    HISTO.write_text(json.dumps(h, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def notifier(texte: str) -> None:
+    """Message Telegram facultatif (seulement si TELEGRAM_BOT_TOKEN et TELEGRAM_CHAT_ID existent)."""
+    tok, chat = secret("TELEGRAM_BOT_TOKEN", False), secret("TELEGRAM_CHAT_ID", False)
+    if mock_mode() or not tok or not chat:
+        return
+    try:
+        requests.post(f"https://api.telegram.org/bot{tok}/sendMessage", data={"chat_id": chat, "text": texte[:4000]},
+                      timeout=30)
+    except Exception:  # noqa: BLE001
+        pass
+
+
+class Pilote:
+    """Équipe des Shorts (la classe PiloteLong, dans longue.py, en hérite pour les vidéos longues)."""
+    type_video = "short"
+
+    def __init__(self, cfg: dict, dossier: Path, forcer: bool = False):
+        self.cfg = cfg
+        self.dossier = dossier.resolve()
+        self.dossier.mkdir(parents=True, exist_ok=True)
+        self.forcer = forcer
+        self.histo = charger_historique()
+        # budget Cloudflare partagé sur la journée (remis à zéro à minuit UTC) entre vidéo longue et Shorts
+        self.jour_utc = dt.datetime.now(dt.timezone.utc).date().isoformat()
+        deja = sum(float(h.get("neurones", 0) or 0) for h in self.histo if h.get("jour_utc") == self.jour_utc)
+        plafond = min(self.plafond_neurones(), cfg["garde_fous"]["neurones_jour"] - deja)
+        self.compteur = Compteur(max(0.0, plafond))
+        if deja:
+            log(f"  budget images du jour : {deja:.0f} neurones déjà utilisés, {max(0.0, plafond):.0f} disponibles")
+        self.gemini = Gemini(cfg, self.compteur)
+        self.creneau_courant = 0
+        self.chronos: dict[str, float] = {}
+        self.yt = None
+        if mock_mode():
+            self.yt = YouTube()
+        else:
+            try:
+                self.yt = YouTube()
+            except CleRefusee as e:
+                if cfg["publication"]["publier"]:
+                    raise
+                log(f"  (YouTube non configuré : {e} — fabrication seule)")
+
+    # ------------------------------------------------------------------ outils
+    def plafond_neurones(self) -> float:
+        return self.cfg["garde_fous"]["neurones_max_par_video"]
+
+    @property
+    def mes_videos(self) -> list[dict]:
+        return [h for h in self.histo if h.get("type", "short") == self.type_video]
+
+    @contextmanager
+    def etape(self, nom: str):
+        log(f"▶ {nom}")
+        t = time.time()
+        yield
+        self.chronos[nom] = round(time.time() - t, 1)
+
+    def _sauve(self, nom: str, data) -> None:
+        (self.dossier / f"{nom}.json").write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    def _ask(self, agent: str, user: str, **kw):
+        return self.gemini.ask_json(agent, prompt(agent), user, **kw)
+
+    @property
+    def formats(self) -> list[dict]:
+        return self.cfg["strategie"]["formats"]
+
+    def _deja(self) -> list[str]:
+        return [h.get("sujet") or h.get("titre", "") for h in self.histo][-60:]
+
+    # ------------------------------------------------------------------ 0. tâches en attente
+    def taches_en_attente(self) -> None:
+        if not self.yt or mock_mode():
+            return
+        maintenant = dt.datetime.now(dt.timezone.utc)
+        a_verifier = []
+        for h in self.histo:
+            if not (h.get("video_id") and h.get("publication")):
+                continue
+            pub = dt.datetime.fromisoformat(h["publication"].replace("Z", "+00:00"))
+            if pub > maintenant:
+                continue
+            if h.get("commentaire_en_attente"):
+                self.yt.commenter(h["video_id"], h.pop("commentaire_en_attente"))
+                h["statut"] = "publiee"
+            if not h.get("en_ligne_verifie") and maintenant - pub > dt.timedelta(minutes=20) \
+                    and maintenant - pub < dt.timedelta(days=3):
+                a_verifier.append(h)
+        # la vidéo est-elle vraiment publique à son heure ? (sinon YouTube bloque les envois par programme)
+        try:
+            vis = self.yt.stats([h["video_id"] for h in a_verifier])
+        except Exception as e:  # noqa: BLE001
+            log(f"  ! vérification de mise en ligne impossible : {str(e)[:120]}")
+            vis = {}
+        for h in a_verifier:
+            v = vis.get(h["video_id"], {}).get("visibilite")
+            if v == "public":
+                h["en_ligne_verifie"] = True
+            elif v == "private" and not h.get("verrouillee"):
+                h["verrouillee"] = True
+                notifier(f"⚠️ YouTube a gardé en privé : {h.get('titre')} ({h.get('url')}).\n"
+                         "Les envois par programme semblent bloqués : il faut demander l'audit de l'API "
+                         "(formulaire gratuit, voir INSTALL_CLAUDE.md, étape « audit »).")
+
+    def creneau(self) -> int | None:
+        aujourdhui = dt.datetime.now(PARIS).date().isoformat()
+        n = sum(1 for h in self.mes_videos
+                if h.get("date") == aujourdhui and h.get("statut") in ("publiee", "programmee", "fabriquee"))
+        if n >= self.cfg["videos_par_jour"] and not self.forcer:
+            return None
+        return n
+
+    # ------------------------------------------------------------------ 1. analyste
+    def analyste(self) -> dict:
+        ids = [h["video_id"] for h in self.histo if h.get("video_id") and h["video_id"] != "TEST_VIDEO_ID"]
+        if self.yt and ids:
+            try:
+                stats = self.yt.stats(ids[-150:])
+                retention = self.yt.retention(ids[-150:])
+                for h in self.histo:
+                    if h.get("video_id") in stats:
+                        h.update(stats[h["video_id"]])
+                        h.update(retention.get(h["video_id"], {}))
+                        h["stats_le"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")
+            except Exception as e:  # noqa: BLE001
+                log(f"  ! statistiques YouTube indisponibles : {str(e)[:120]}")
+        mesures = [h for h in self.mes_videos if "vues" in h and h.get("publication")]
+        ids_formats = [f["id"] for f in self.formats]
+        if len(mesures) < 3:
+            # pas assez de données : on teste en priorité les formats les moins essayés
+            essais = {f: sum(1 for h in self.mes_videos if h.get("format") == f) for f in ids_formats}
+            moins = min(essais.values())
+            choix = random.choice([f for f, n in essais.items() if n == moins])
+            return {"format_conseille": choix, "explorer": True, "themes_qui_marchent": [], "themes_a_eviter": [],
+                    "lecons": [], "resume": "Pas encore assez de vidéos mesurées : phase de test des formats."}
+        maintenant = dt.datetime.now(dt.timezone.utc)
+        lignes = []
+        for h in mesures[-40:]:
+            age = max((maintenant - dt.datetime.fromisoformat(h["publication"].replace("Z", "+00:00"))).total_seconds()
+                      / 3600, 1)
+            ret = (f" | rétention {h['retention_pct']} % ({h.get('duree_moy_s')} s) | +{h.get('abonnes_gagnes', 0)} abonnés"
+                   if "retention_pct" in h else "")
+            lignes.append(f"{h.get('format')} | {h.get('theme')} | {h.get('titre')} | {age:.0f} h | {h['vues']} vues "
+                          f"({h['vues'] / age:.1f}/h) | {h.get('likes', 0)} likes | {h.get('commentaires', 0)} comm.{ret}")
+        explorer = random.random() < self.cfg["strategie"]["part_exploration"]
+        a = self._ask("analyste", f"Type : {'vidéos longues' if self.type_video == 'longue' else 'Shorts'}\n"
+                      "Formats : " + ", ".join(ids_formats) + "\n\nVidéos (format | thème | titre | âge | "
+                      "vues | likes | commentaires) :\n" + "\n".join(lignes)
+                      + f"\n\nCe tour-ci est un tour d'{'EXPLORATION' if explorer else 'EXPLOITATION'}.")
+        if a.get("format_conseille") not in ids_formats:
+            a["format_conseille"] = random.choice(ids_formats)
+        return a
+
+    # ------------------------------------------------------------------ 2-3. veille + programmation
+    def teaser(self) -> dict | None:
+        """Le Short devient la bande-annonce de la dernière vidéo longue (si elle est en ligne à son heure)."""
+        if not self.cfg.get("teaser", {}).get("actif"):
+            return None
+        deja = {h.get("teaser_de") for h in self.histo if h.get("teaser_de")}
+        maintenant = dt.datetime.now(dt.timezone.utc)
+        quand = self.horaire(self.creneau_courant)
+        sortie_short = dt.datetime.fromisoformat(quand.replace("Z", "+00:00")) if quand else maintenant
+        for h in reversed(self.histo):
+            if h.get("type") != "longue" or not h.get("video_id") or h["video_id"] == "TEST_VIDEO_ID" \
+                    or not h.get("publication") or h["video_id"] in deja:
+                continue
+            pub = dt.datetime.fromisoformat(h["publication"].replace("Z", "+00:00"))
+            if maintenant - pub > dt.timedelta(days=3) or sortie_short < pub + dt.timedelta(minutes=30):
+                continue
+            fiche = h.get("fiche") or {}
+            log(f"  → Short bande-annonce de : {h.get('titre')}")
+            return {"format": "teaser", "theme": h.get("theme"), "sujet": f"Bande-annonce : {h.get('titre')}",
+                    "angle": "Le moment le plus fort de la vidéo longue, raconté en 40 s sans dévoiler la chute",
+                    "signal": f"vidéo longue de la chaîne : {h.get('titre')}", "accroche": "", "titre_ecran": "",
+                    "teaser_de": h["video_id"], "lien": h.get("url"),
+                    "contexte": json.dumps(fiche, ensure_ascii=False)[:3000]}
+        return None
+
+    def choisir_sujet(self, analyse: dict) -> dict:
+        t = self.teaser()
+        if t:
+            return t
+        signaux = tendances.collecter(self.yt)
+        self._sauve("signaux", signaux)
+        bloc = "\n\n".join(f"## {k}\n" + "\n".join(f"- {x}" for x in v[:25]) for k, v in signaux.items() if v)
+        formats = "\n".join(f"- {f['id']} : {f['description']}" for f in self.formats)
+        deja = "\n".join(f"- {s}" for s in self._deja())
+        today = dt.datetime.now(PARIS).strftime("%A %d %B %Y")
+        idees = self._ask("veilleur", f"Nous sommes le {today}.\n\n# Signaux\n{bloc}\n\n# Formats\n{formats}\n\n"
+                          f"# Analyste\n{json.dumps(analyse, ensure_ascii=False)}\n\n# Déjà traités\n{deja}")
+        self._sauve("idees", idees)
+        liste = idees.get("idees") or []
+        if not liste:
+            raise RuntimeError("le veilleur n'a proposé aucune idée")
+        choix = self._ask("programmateur", "Idées (index à partir de 0) :\n" + json.dumps(liste, ensure_ascii=False)
+                          + f"\n\nAnalyste : {json.dumps(analyse, ensure_ascii=False)}\n\nDéjà traités :\n{deja}")
+        idx = choix.get("choix", 0)
+        base = liste[idx] if isinstance(idx, int) and 0 <= idx < len(liste) else liste[0]
+        sujet = {**base, **{k: v for k, v in choix.items() if v}}
+        if sujet.get("format") not in [f["id"] for f in self.formats]:
+            sujet["format"] = analyse["format_conseille"]
+        log(f"  → [{sujet['format']}] {sujet.get('sujet')}")
+        return sujet
+
+    # ------------------------------------------------------------------ 4-5. script + vérification
+    def _defauts(self, s: dict) -> list[str]:
+        f, ph = self.cfg["format"], s.get("phrases") or []
+        d = []
+        if not f["phrases_min"] <= len(ph) <= f["phrases_max"]:
+            d.append(f"il faut entre {f['phrases_min']} et {f['phrases_max']} phrases (tu en as {len(ph)})")
+        for i, p in enumerate(ph, 1):
+            n = nb_mots(p)
+            if n > 16 or n < 4:
+                d.append(f"phrase {i} : {n} mots, il en faut 4 à 16")
+        if ph and nb_mots(ph[0]) > 12:
+            d.append("l'accroche (phrase 1) doit faire 12 mots maximum")
+        total = sum(nb_mots(p) for p in ph)
+        maxi = int(self.cfg["voix"]["debit_cible"] * f["duree_max"] * 0.95)
+        if total > maxi:
+            d.append(f"texte trop long ({total} mots), {maxi} maximum")
+        if total < 85:
+            d.append(f"texte trop court ({total} mots), 85 minimum")
+        return d
+
+    def ecrire_script(self, sujet: dict, analyse: dict) -> dict:
+        if sujet["format"] == "teaser":
+            fmt = {"id": "teaser", "description": self.cfg["teaser"]["description"]}
+        else:
+            fmt = next((f for f in self.formats if f["id"] == sujet["format"]), self.formats[0])
+        demande = (f"Format : {fmt['id']} — {fmt['description']}\nSujet : {sujet.get('sujet')}\nAngle : "
+                   f"{sujet.get('angle', '')}\nSignal d'actualité : {sujet.get('signal', '')}\nAccroche proposée : "
+                   f"{sujet.get('accroche', '')}\nTitre écran proposé : {sujet.get('titre_ecran', '')}\n"
+                   f"Leçons de l'analyste : {analyse.get('lecons', [])}")
+        if sujet["format"] == "teaser":
+            demande += ("\n\nContenu de la vidéo longue (fiche) :\n" + sujet.get("contexte", "")
+                        + "\n\nRègle spéciale bande-annonce : raconte le moment le plus fort en gardant le mystère, et "
+                        "la DERNIÈRE phrase renvoie vers la vidéo complète sur la chaîne (au lieu d'une question), "
+                        "par exemple « La suite de l'histoire est dans la vidéo complète sur la chaîne. »")
+        script = self._ask("scenariste", demande)
+        for _ in range(2):
+            d = self._defauts(script)
+            if not d:
+                break
+            log(f"  scénariste : {len(d)} correction(s) demandée(s)")
+            script = self._ask("scenariste", demande + "\n\nTa version :\n" + json.dumps(script, ensure_ascii=False)
+                               + "\n\nCorrige et renvoie le JSON complet :\n- " + "\n- ".join(d))
+        script["phrases"] = [p.strip() for p in script["phrases"] if p.strip()]
+        return script
+
+    def verifier(self, sujet: dict, script: dict, contexte: str | None = None, nom: str = "verification",
+                 minimum: int | None = None) -> dict:
+        if contexte is None:
+            contexte = tendances.wikipedia_contexte(sujet.get("sujet", ""))
+        for tour in range(self.cfg["garde_fous"]["tours_verification"] + 1):
+            texte = "\n".join(f"{i}. {p}" for i, p in enumerate(script["phrases"], 1))
+            v = self._ask("verificateur", f"Sujet : {sujet.get('sujet')}\n\nScript :\n{texte}\n\n"
+                          f"Sources de référence :\n{contexte or '(aucune)'}", web=True)
+            self._sauve(f"{nom}_{tour + 1}", v)
+            pb = [x for x in v.get("verdicts", []) if x.get("verdict") in ("imprecis", "faux")]
+            if not pb:
+                log(f"  ✓ faits vérifiés (tour {tour + 1})")
+                return script
+            log(f"  vérificateur : {len(pb)} phrase(s) corrigée(s)")
+            for x in pb:
+                i = int(x.get("phrase", 0)) - 1
+                if 0 <= i < len(script["phrases"]):
+                    if x.get("correction"):
+                        script["phrases"][i] = x["correction"].strip()
+                    elif x.get("verdict") == "faux":
+                        script["phrases"][i] = ""
+            script["phrases"] = [p for p in script["phrases"] if p]
+        if len(script["phrases"]) < (minimum if minimum is not None else self.cfg["format"]["phrases_min"] - 1):
+            raise RuntimeError("faits impossibles à valider : sujet abandonné par prudence")
+        return script
+
+    # ------------------------------------------------------------------ 6-7. voix
+    def branche_voix(self, sujet: dict, script: dict) -> dict:
+        phrases = script["phrases"]
+        casting = "\n".join(f"- {k} : {v}" for k, v in self.cfg["voix"]["casting"].items())
+        direction = self._ask("directeur_voix", f"Format : {sujet['format']}\nSujet : {sujet.get('sujet')}\n"
+                              f"Voix signature : {self.cfg['voix']['signature']}\nVoix disponibles :\n{casting}\n\n"
+                              "Script :\n" + "\n".join(f"{i}. {p}" for i, p in enumerate(phrases, 1)))
+        self._sauve("direction_voix", direction)
+        meilleur = None
+        for prise in range(2):
+            brut, moteur = voix.synthetiser(self.cfg, self.gemini, direction, phrases, self.dossier)
+            wav, tempo = voix.preparer(self.cfg, brut, phrases, self.dossier / f"voix_prise{prise + 1}.wav")
+            qa = {"ok": True, "note": 7}
+            if moteur.startswith("Gemini") or mock_mode():
+                mp3 = wav.with_suffix(".mp3")
+                voix.run(["ffmpeg", "-y", "-i", str(wav), "-b:a", "96k", str(mp3)])
+                try:
+                    qa = self._ask("controle_voix", "Texte attendu :\n" + "\n".join(phrases), fichiers=[mp3])
+                except Exception as e:  # noqa: BLE001
+                    log(f"  ! contrôle voix impossible ({str(e)[:100]}), voix acceptée")
+            log(f"  voix {moteur} : note {qa.get('note')}/10 {qa.get('problemes') or ''}")
+            if meilleur is None or qa.get("note", 0) > meilleur[2].get("note", 0):
+                meilleur = (wav, moteur, qa, tempo)
+            if qa.get("ok"):
+                break
+            if prise == 0:
+                direction["consigne"] = (direction.get("consigne", "") + " " + qa.get("conseil", "")).strip()
+                log("  ↻ nouvelle prise de voix")
+        wav, moteur, qa, tempo = meilleur
+        final = self.dossier / "voix.wav"
+        shutil.copy(wav, final)
+        mots, score = voix.horodater(self.cfg, self.compteur, final, phrases, score=True)
+        if 0 <= score < 0.6 and not moteur.startswith("Edge"):
+            log("  ✋ voix incomplète ou déformée : nouvelle voix (secours)")
+            brut, moteur = voix.synthetiser(self.cfg, self.gemini, {**direction, "forcer_edge": True}, phrases,
+                                            self.dossier, nom="voix_secours")
+            wav, _ = voix.preparer(self.cfg, brut, phrases, self.dossier / "voix_prise3.wav")
+            shutil.copy(wav, final)
+            mots = voix.horodater(self.cfg, self.compteur, final, phrases)
+        return {"wav": final, "moteur": moteur, "qa": qa, "mots": mots, "duree": voix.duree(final),
+                "voix": direction.get("voix")}
+
+    # ------------------------------------------------------------------ 8-9. images
+    def branche_images(self, sujet: dict, script: dict) -> list[dict]:
+        phrases = script["phrases"]
+        da = self._ask("directeur_artistique", f"Format : {sujet['format']}\nÉpoque/lieu : "
+                       f"{script.get('epoque_lieu', '')}\nScript :\n"
+                       + "\n".join(f"{i}. {p}" for i, p in enumerate(phrases, 1)))
+        imgs = [x for x in da.get("images", []) if isinstance(x, dict) and x.get("prompt")]
+        if len(imgs) < len(phrases):
+            log("  ! directeur artistique : pas assez d'images, je redemande")
+            da = self._ask("directeur_artistique", "Il faut EXACTEMENT 2 images par phrase.\n" + "\n".join(
+                f"{i}. {p}" for i, p in enumerate(phrases, 1)))
+            imgs = [x for x in da.get("images", []) if isinstance(x, dict) and x.get("prompt")]
+        imgs = imgs[: 2 * len(phrases)]
+        style = da.get("style", "")
+        self._sauve("direction_artistique", da)
+        for k, x in enumerate(imgs):
+            x["index"] = k
+            x["phrase"] = max(0, min(int(x.get("phrase", 1)) - 1, len(phrases) - 1))
+            if style and style[:25].lower() not in x["prompt"].lower():
+                x["prompt"] = f"{x['prompt']}. {style}"
+
+        verrou = threading.Lock()
+        utilises: set[str] = set()
+
+        def gen_ia(x: dict) -> dict:
+            try:
+                x["fichier"] = cloudflare.generer_image(self.cfg, self.compteur, x["prompt"],
+                                                        self.dossier / f"image_{x['index']:02d}")
+                x["genre"], x["vignette"] = "ia", x["fichier"]
+            except QuotaEpuise as e:
+                log(f"  ! {e}")
+                x["fichier"] = None
+            except CleRefusee:
+                raise
+            except Exception as e:  # noqa: BLE001
+                log(f"  ! image {x['index']} : {str(e)[:120]}")
+                x["fichier"] = None
+            return x
+
+        def stock(x: dict, requete: str) -> bool:
+            for c in medias.chercher(requete, "stock", "portrait", 3):
+                with verrou:
+                    if c["id"] in utilises:
+                        continue
+                    utilises.add(c["id"])
+                f = medias.telecharger(c, self.dossier / f"media_{x['index']:02d}")
+                if f:
+                    x.update(fichier=f, genre="video" if c["genre"] == "video" else "photo", media_id=c["id"])
+                    x["vignette"] = montage.vignette(f, self.dossier / f"vignette_{x['index']:02d}.jpg")
+                    return True
+            return False
+
+        def gen(x: dict) -> dict:
+            if (x.get("stock") or "").strip() and not x.get("forcer_ia"):
+                try:
+                    if stock(x, x["stock"].strip()):
+                        return x
+                except Exception as e:  # noqa: BLE001
+                    log(f"  ! vraie vidéo {x['index']} : {str(e)[:100]}")
+            gen_ia(x)
+            if not x.get("fichier"):  # quota IA épuisé : on cherche quand même une vraie image
+                mots = " ".join(re.findall(r"[A-Za-z]+", x["prompt"])[:6])
+                try:
+                    stock(x, x.get("stock") or mots)
+                except Exception:  # noqa: BLE001
+                    pass
+            return x
+
+        with ThreadPoolExecutor(max_workers=self.cfg["images"]["paralleles"]) as ex:
+            imgs = list(ex.map(gen, imgs))
+        imgs = [x for x in imgs if x.get("fichier")]
+        if len(imgs) < max(4, len(phrases) // 2):
+            raise RuntimeError(f"trop peu d'images ({len(imgs)})")
+        log(f"  visuels : {sum(1 for x in imgs if x['genre'] == 'video')} vraies vidéos, "
+            f"{sum(1 for x in imgs if x['genre'] == 'photo')} photos, {sum(1 for x in imgs if x['genre'] == 'ia')} IA")
+
+        for tour in range(self.cfg["garde_fous"]["tours_controle_image"]):
+            planche = montage.planche_images([x["vignette"] for x in imgs], self.dossier / f"planche_images_{tour}.jpg")
+            attendu = "\n".join(f"{k} : phrase « {phrases[x['phrase']]} » — "
+                                + (f"vraie vidéo « {x.get('stock')} »" if x["genre"] != "ia" else x["prompt"][:160])
+                                for k, x in enumerate(imgs))
+            qa = self._ask("controle_image", f"Ce que chaque image doit montrer :\n{attendu}", fichiers=[planche])
+            rejets = [r for r in qa.get("rejets", []) if isinstance(r, dict)
+                      and str(r.get("index", "")).isdigit() and int(r["index"]) < len(imgs)]
+            log(f"  contrôle image (tour {tour + 1}) : {len(rejets)} rejet(s)")
+            if not rejets:
+                break
+            for r in rejets:
+                x = imgs[int(r["index"])]
+                x["prompt"] = r.get("prompt_corrige") or x["prompt"]
+                x["rejetee"] = True
+                if x["genre"] != "ia":
+                    x["forcer_ia"] = True  # vraie vidéo refusée : remplacée par une image IA
+            a_refaire = [x for x in imgs if x.pop("rejetee", False)]
+            with ThreadPoolExecutor(max_workers=self.cfg["images"]["paralleles"]) as ex:
+                list(ex.map(gen, a_refaire))
+            imgs = [x for x in imgs if x.get("fichier")]
+        return imgs
+
+    # ------------------------------------------------------------------ 10. monteur
+    def monteur(self, script: dict, v: dict, imgs: list[dict]) -> dict:
+        mots = v["mots"]
+        liste_mots = "\n".join(f"{i} | {m['debut']:.2f}s | phrase {m['phrase'] + 1} | {m['mot']}"
+                               for i, m in enumerate(mots))
+        liste_imgs = "\n".join(f"{k} | phrase {x['phrase'] + 1} | {x['prompt'][:110]}" for k, x in enumerate(imgs))
+        edl = self._ask("monteur", f"Durée totale : {v['duree']:.2f} s\nMots forts suggérés par le scénariste : "
+                        f"{script.get('mots_forts', [])}\n\nMots (numéro | début | phrase | mot) :\n{liste_mots}\n\n"
+                        f"Images (numéro | phrase | description) :\n{liste_imgs}\n\n"
+                        f"Mouvements : {', '.join(montage.MOUVEMENTS)}\nTransitions : {', '.join(montage.TRANSITIONS)}\n"
+                        "Bruitages : auto, impact, riser, whoosh, glitch, aucun")
+        self._sauve("montage_ia", edl)
+        propre = montage.normaliser(edl, mots, [x["phrase"] for x in imgs], v["duree"] + 0.45, self.cfg)
+        self._sauve("montage_final", propre)
+        return propre
+
+    # ------------------------------------------------------------------ 11-12. contrôles + textes
+    def controle_final(self, video: Path, total: float, script: dict) -> dict:
+        inf = montage.infos(video)
+        if (inf["largeur"], inf["hauteur"]) != (1080, 1920) or max(abs(inf["duree"] - total),
+                                                                  abs(inf["duree_image"] - total)) > 0.3:
+            raise RuntimeError(f"vidéo hors format : {inf}")
+        planche = montage.planche_video(video, total, self.dossier / "planche_video.jpg")
+        qa = self._ask("controle_final", f"Titre écran : {script.get('titre_ecran')}\nTexte :\n"
+                       + "\n".join(script["phrases"]), fichiers=[planche])
+        qa["technique"] = inf
+        return qa
+
+    def textes(self, sujet: dict, script: dict, analyse: dict, credit: str) -> dict:
+        t = self._ask("community_manager", f"Format : {sujet['format']}\nSujet : {sujet.get('sujet')}\nSignal : "
+                      f"{sujet.get('signal')}\nTitre écran : {script.get('titre_ecran')}\nTexte :\n"
+                      + "\n".join(script["phrases"]) + f"\n\nLeçons de l'analyste : {analyse.get('lecons', [])}")
+        titre = (t.get("titre") or script.get("titre_ecran", "")).strip()
+        if "#shorts" not in titre.lower():
+            titre = f"{titre} #Shorts"
+        t["titre"] = titre[:100]
+        t["description"] = (t.get("description", "").strip() + "\n\n" + (credit + "\n" if credit else "")
+                            + "Vidéos : Pexels et Pixabay (licences libres). Voix et certaines images générées par IA. "
+                            "Faits vérifiés.").strip()
+        t["tags"] = [str(x)[:30] for x in t.get("tags", [])][:15]
+        if sujet.get("lien"):
+            t["description"] = f"▶ La vidéo complète : {sujet['lien']}\n\n" + t["description"]
+            t["commentaire"] = f"La vidéo complète est ici 👉 {sujet['lien']}\n{t.get('commentaire', '')}".strip()
+        return t
+
+    def horaire(self, creneau: int) -> str | None:
+        """Heure de publication programmée (UTC) ou None pour une publication immédiate."""
+        heures = self.cfg["publication"]["heures"]
+        h, m = map(int, heures[min(creneau, len(heures) - 1)].split(":"))
+        maintenant = dt.datetime.now(PARIS)
+        cible = maintenant.replace(hour=h, minute=m, second=0, microsecond=0)
+        if cible - maintenant < dt.timedelta(minutes=20):
+            return None
+        return cible.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    # ------------------------------------------------------------------ lancement
+    def lancer(self) -> dict:
+        t0 = time.time()
+        entree: dict = {"type": self.type_video, "date": dt.datetime.now(PARIS).date().isoformat(),
+                        "heure": dt.datetime.now(PARIS).strftime("%H:%M"), "statut": "echec", "jour_utc": self.jour_utc}
+        try:
+            self.taches_en_attente()
+            creneau = self.creneau()
+            if creneau is None:
+                log(f"Quota du jour atteint ({self.cfg['videos_par_jour']} vidéos) : rien à faire.")
+                sauver_historique(self.histo)
+                return {"statut": "rien_a_faire"}
+            self.creneau_courant = creneau
+            with self.etape("1/9 Analyste performances"):
+                analyse = self.analyste()
+                self._sauve("analyse", analyse)
+                log(f"  → format conseillé : {analyse['format_conseille']} — {analyse.get('resume', '')}")
+            with self.etape("2/9 Veilleur tendances + programmateur"):
+                sujet = self.choisir_sujet(analyse)
+                self._sauve("sujet", sujet)
+                entree.update(format=sujet["format"], theme=sujet.get("theme"), sujet=sujet.get("sujet"),
+                              signal=sujet.get("signal"))
+                if sujet.get("teaser_de"):
+                    entree["teaser_de"] = sujet["teaser_de"]
+            with self.etape("3/9 Scénariste + vérificateur"):
+                script = self.verifier(sujet, self.ecrire_script(sujet, analyse))
+                self._sauve("script", script)
+                entree["titre_ecran"] = script.get("titre_ecran")
+            with self.etape("4/9 Voix (directeur + contrôle) ∥ images (directeur artistique + contrôle)"):
+                with ThreadPoolExecutor(max_workers=2) as ex:
+                    fv = ex.submit(self.branche_voix, sujet, script)
+                    fi = ex.submit(self.branche_images, sujet, script)
+                    v, imgs = fv.result(), fi.result()
+                self._sauve("mots", v["mots"])
+                entree.update(voix=v["moteur"], note_voix=v["qa"].get("note"), images=len(imgs),
+                              vraies_videos=sum(1 for x in imgs if x.get("genre") == "video"))
+            with self.etape("5/9 Monteur"):
+                edl = self.monteur(script, v, imgs)
+            with self.etape("6/9 Musique + rendu"):
+                deja = [h.get("musique") for h in self.histo if h.get("musique")]
+                piste, credit = musique.choisir(script.get("ambiance", "dynamique"), deja, self.dossier)
+                entree["musique"] = credit.split("«")[1].split("»")[0].strip() if "«" in credit else None
+                total = round(v["duree"] + 0.45, 3)
+                video = montage.monter([x["fichier"] for x in imgs], edl, v["mots"], script.get("titre_ecran", ""),
+                                       v["wav"], piste, total, self.cfg, self.dossier)
+                entree.update(duree=total, plans=len(edl["plans"]))
+            with self.etape("7/9 Contrôle final"):
+                qa = self.controle_final(video, total, script)
+                self._sauve("controle_final", qa)
+                log(f"  contrôle final : {qa.get('note')}/10 {qa.get('problemes') or ''}")
+            with self.etape("8/9 Community manager"):
+                meta = self.textes(sujet, script, analyse, credit)
+                meta["categorie"] = self.cfg["publication"]["categorie_youtube"]
+                self._sauve("textes", meta)
+                entree["titre"] = meta["titre"]
+            with self.etape("9/9 Publication YouTube"):
+                final = self.dossier / f"{entree['date']}_{entree['format']}.mp4"
+                shutil.move(video, final)
+                if not qa.get("publier", True):
+                    entree["statut"] = "bloquee"
+                    entree["raison"] = "; ".join(qa.get("problemes", []))[:300]
+                    log("  ✋ vidéo bloquée par le contrôle final, non publiée")
+                elif not self.cfg["publication"]["publier"] or not self.yt:
+                    entree["statut"] = "fabriquee"
+                else:
+                    quand = self.horaire(creneau)
+                    vid = self.yt.televerser(final, meta, quand)
+                    if self.yt.verrou:
+                        entree["verrouillee"] = True
+                        notifier(f"⚠️ YouTube a gardé en privé : {meta['titre']}. Audit de l'API à demander "
+                                 "(voir INSTALL_CLAUDE.md, étape « audit »).")
+                    entree.update(video_id=vid, url=f"https://youtube.com/shorts/{vid}",
+                                  publication=quand or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                                  statut="programmee" if quand else "publiee")
+                    if quand:
+                        entree["commentaire_en_attente"] = meta.get("commentaire")
+                    else:
+                        self.yt.commenter(vid, meta.get("commentaire"))
+                    if mock_mode():
+                        entree["statut"] = "test"
+            entree["temps_s"] = round(time.time() - t0)
+            notifier(f"✅ {entree.get('titre')}\n{entree['statut']} {entree.get('url', '')}\n"
+                     f"Fabriquée en {entree['temps_s']} s — {self.compteur.resume()}")
+            return entree
+        except Exception as e:
+            entree["raison"] = f"{type(e).__name__}: {str(e)[:300]}"
+            notifier(f"⚠️ Vidéo non publiée : {entree['raison']}")
+            raise
+        finally:
+            entree["temps_s"] = round(time.time() - t0)
+            entree["neurones"] = round(self.compteur.neurones)
+            if entree.get("statut") != "test" and (entree.get("sujet") or entree["statut"] != "echec"):
+                self.histo.append(entree)
+            sauver_historique(self.histo)
+            self._sauve("resume", {**entree, "chronos": self.chronos, "consommation": self.compteur.resume()})
+            log("⏱ " + " | ".join(f"{k.split(' ')[0]} {v}s" for k, v in self.chronos.items())
+                + f" | TOTAL {entree['temps_s']}s")
+            log(f"💰 {self.compteur.resume()}")

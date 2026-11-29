@@ -1,0 +1,97 @@
+name: Pilote YouTube
+
+# Tout tourne seul. Heures en UTC (Paris = UTC+1 en hiver, UTC+2 en été).
+# - Vidéo longue : fabriquée tôt le matin les mardis, jeudis et samedis, publiée à 17 h 30 (heure de Paris).
+# - Shorts : 2 par jour, publiés à 12 h 30 et 18 h 30. Celui de 18 h 30 devient la bande-annonce
+#   de la vidéo longue du jour quand il y en a une.
+# - Les lancements de rattrapage ne font rien si la vidéo prévue existe déjà.
+on:
+  schedule:
+    - cron: "23 4 * * 2,4,6"    # vidéo longue
+    - cron: "53 10 * * 2,4,6"   # rattrapage vidéo longue
+    - cron: "17 8 * * *"        # Short du midi
+    - cron: "17 14 * * *"       # Short du soir
+    - cron: "47 19 * * *"       # rattrapage Shorts
+  workflow_dispatch:
+    inputs:
+      quoi:
+        description: "Type de vidéo à fabriquer maintenant"
+        type: choice
+        options: [short, longue]
+        default: short
+      forcer:
+        description: "Faire la vidéo même si celle du créneau existe déjà"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+# une seule fabrication à la fois : historique et quotas partagés
+concurrency:
+  group: pilote
+  cancel-in-progress: false
+
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Outils
+        run: |
+          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          pip install -q -r requirements.txt
+
+      - name: Fabriquer et publier la vidéo
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PLANIF: ${{ github.event.schedule }}
+          QUOI: ${{ inputs.quoi }}
+          FORCER: ${{ inputs.forcer && '--forcer' || '' }}
+        run: |
+          case "$PLANIF" in
+            *"2,4,6") CMD=longue ;;
+            "") if [ "$QUOI" = "longue" ]; then CMD=longue; else CMD=video; fi ;;
+            *) CMD=video ;;
+          esac
+          echo "Commande : $CMD $FORCER"
+          python main.py $CMD $FORCER
+
+      - name: Mémoriser l'historique (sert à l'analyste et aux quotas)
+        if: always()
+        run: |
+          git config user.name "pilote-youtube"
+          git config user.email "pilote-youtube@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet || git commit -q -m "Historique $(date -u +%F_%H%M)"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep $((i * 5)); done
+
+      - name: Garder la vidéo finale et les rapports 3 jours
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ github.run_number }}
+          retention-days: 3
+          if-no-files-found: ignore
+          path: |
+            sortie/*/20*.mp4
+            sortie/*/*.json
+            sortie/*/*.jpg
+            sortie/*/*.srt
+            sortie/*/*.ass

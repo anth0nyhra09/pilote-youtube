@@ -1,0 +1,151 @@
+"""Configuration, secrets et petits utilitaires communs à tous les agents."""
+from __future__ import annotations
+
+import json
+import os
+import re
+import time
+import unicodedata
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+PROMPTS = ROOT / "prompts"
+ASSETS = ROOT / "assets"
+FONTS = ASSETS / "fonts"
+SFX = ASSETS / "sfx"
+
+
+class QuotaEpuise(RuntimeError):
+    """Quota gratuit du jour épuisé pour un modèle : on passe au suivant."""
+
+
+class CleRefusee(RuntimeError):
+    """Clé absente ou refusée : inutile de réessayer."""
+
+
+def load_config() -> dict:
+    with open(ROOT / "config.yaml", encoding="utf-8") as f:
+        return yaml.safe_load(f)
+
+
+def secret(name: str, required: bool = True) -> str | None:
+    val = os.environ.get(name, "").strip()
+    if required and not val:
+        raise CleRefusee(f"Secret manquant : {name}")
+    return val or None
+
+
+def mock_mode() -> bool:
+    return os.environ.get("PILOTE_MOCK", "") == "1"
+
+
+def panne(nom: str) -> bool:
+    """Simulation : pannes à provoquer (PILOTE_PANNES=images,medias,voix,voix_milieu,whisper)."""
+    return mock_mode() and nom in os.environ.get("PILOTE_PANNES", "").split(",")
+
+
+def prompt(name: str) -> str:
+    return (PROMPTS / f"{name}.md").read_text(encoding="utf-8")
+
+
+_T0 = time.time()
+
+
+def log(msg: str) -> None:
+    print(f"[{time.time() - _T0:6.1f}s] {msg}", flush=True)
+
+
+def retry(fn, tries: int = 3, base: float = 4.0, what: str = "appel"):
+    """Relance en cas d'erreur passagère. Ne relance jamais une clé refusée ni un quota épuisé."""
+    last = None
+    for i in range(tries):
+        try:
+            return fn()
+        except (CleRefusee, QuotaEpuise):
+            raise
+        except Exception as e:  # noqa: BLE001
+            last = e
+            if i == tries - 1:
+                break
+            wait = base * (2 ** i)
+            log(f"  ! {what} : {type(e).__name__} {str(e)[:160]} — nouvel essai dans {wait:.0f}s")
+            time.sleep(wait)
+    raise RuntimeError(f"{what} : échec après {tries} essais — {str(last)[:300]}") from last
+
+
+def extract_json(text: str):
+    """Récupère le premier objet/tableau JSON d'une réponse de modèle."""
+    text = text.strip()
+    try:
+        return json.loads(text)
+    except Exception:  # noqa: BLE001
+        pass
+    m = re.search(r"```(?:json)?\s*([\[{].*?[\]}])\s*```", text, re.S)
+    if m:
+        return json.loads(m.group(1))
+    starts = [i for i in (text.find("{"), text.find("[")) if i != -1]
+    if not starts:
+        raise ValueError("Pas de JSON dans la réponse")
+    raw = text[min(starts):]
+    opener = raw[0]
+    closer = "}" if opener == "{" else "]"
+    depth, in_str, esc = 0, False, False
+    for i, ch in enumerate(raw):
+        if in_str:
+            if esc:
+                esc = False
+            elif ch == "\\":
+                esc = True
+            elif ch == '"':
+                in_str = False
+            continue
+        if ch == '"':
+            in_str = True
+        elif ch == opener:
+            depth += 1
+        elif ch == closer:
+            depth -= 1
+            if depth == 0:
+                return json.loads(raw[: i + 1])
+    return json.loads(raw)
+
+
+def norm(mot: str) -> str:
+    """Mot normalisé pour comparer texte et transcription (minuscules, sans accents ni ponctuation)."""
+    s = unicodedata.normalize("NFKD", mot.lower())
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    return re.sub(r"[^a-z0-9]", "", s)
+
+
+def nb_mots(s: str) -> int:
+    return len([w for w in s.split() if re.search(r"\w", w)])
+
+
+class Compteur:
+    """Suit la consommation gratuite (neurones Cloudflare, appels Gemini) pour rester sous les quotas."""
+
+    def __init__(self, neurones_max: float):
+        self.neurones_max = neurones_max
+        self.neurones = 0.0
+        self.appels: dict[str, int] = {}
+
+    def neurone(self, n: float, prioritaire: bool = False) -> None:
+        """Compte une consommation. La transcription (prioritaire) garde une petite réserve hors plafond."""
+        self.neurones += n
+        if self.neurones > self.neurones_max + (500 if prioritaire else 0):
+            raise QuotaEpuise(f"Plafond Cloudflare atteint pour cette vidéo ({self.neurones:.0f} neurones)")
+
+    def verifier(self, n: float, prioritaire: bool = False) -> None:
+        """Refuse AVANT l'appel si le budget ne suffit pas (aucun appel inutile)."""
+        if self.neurones + n > self.neurones_max + (500 if prioritaire else 0):
+            raise QuotaEpuise(f"Budget images du jour atteint ({self.neurones:.0f}/{self.neurones_max:.0f} neurones)")
+
+    def appel(self, quoi: str) -> None:
+        self.appels[quoi] = self.appels.get(quoi, 0) + 1
+
+    def resume(self) -> str:
+        a = ", ".join(f"{k} ×{v}" for k, v in sorted(self.appels.items()))
+        return f"0 € — {a} | Cloudflare ≈ {self.neurones:.0f}/10 000 neurones du jour"

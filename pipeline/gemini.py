@@ -1,0 +1,158 @@
+"""Accès à Gemini (offre gratuite de Google AI Studio) pour tous les agents : texte, vision, écoute, voix."""
+from __future__ import annotations
+
+import base64
+import io
+import re
+import time
+import wave
+from pathlib import Path
+
+import requests
+
+from .config import CleRefusee, Compteur, QuotaEpuise, extract_json, log, mock_mode, secret
+
+BASE = "https://generativelanguage.googleapis.com/v1beta/models"
+MIME = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png",
+        ".wav": "audio/wav", ".mp3": "audio/mp3"}
+
+
+class Gemini:
+    def __init__(self, cfg: dict, compteur: Compteur):
+        self.cfg = cfg
+        self.compteur = compteur
+        self.cle = None if mock_mode() else secret("GEMINI_API_KEY")
+        self.morts: set[str] = set()  # modèles indisponibles ou à court de quota pendant ce run
+
+    # ------------------------------------------------------------------ bas niveau
+    def _post(self, model: str, body: dict, timeout: int = 240) -> dict:
+        """Un appel generateContent, avec gestion fine des quotas gratuits."""
+        for essai in range(4):
+            try:
+                r = requests.post(f"{BASE}/{model}:generateContent", json=body, timeout=timeout,
+                                  headers={"x-goog-api-key": self.cle})
+            except requests.RequestException as e:
+                if essai == 3:
+                    raise
+                log(f"  ! réseau Gemini ({type(e).__name__}), nouvel essai")
+                time.sleep(4 * (essai + 1))
+                continue
+            if r.status_code == 200:
+                return r.json()
+            txt = r.text[:600]
+            if r.status_code in (401, 403) or "API key not valid" in txt or "API_KEY_INVALID" in txt:
+                raise CleRefusee(f"Gemini refuse la clé (HTTP {r.status_code}) : {txt[:200]}")
+            if r.status_code == 404 or "is not found" in txt or "not supported" in txt:
+                raise QuotaEpuise(f"{model} indisponible")
+            if r.status_code == 429:
+                if "PerDay" in txt or "per day" in txt.lower() or "limit: 0" in txt:
+                    raise QuotaEpuise(f"{model} : quota gratuit du jour épuisé")
+                m = re.search(r'"retryDelay":\s*"(\d+)', txt)
+                attente = min(int(m.group(1)) + 2 if m else 20 * (essai + 1), 70)
+                log(f"  ⏳ {model} : limite par minute, pause {attente}s")
+                time.sleep(attente)
+                continue
+            if r.status_code >= 500:
+                time.sleep(5 * (essai + 1))
+                continue
+            raise RuntimeError(f"Gemini HTTP {r.status_code} : {txt}")
+        raise RuntimeError(f"{model} : pas de réponse après plusieurs essais")
+
+    @staticmethod
+    def _texte(resp: dict) -> str:
+        cands = resp.get("candidates") or []
+        if not cands:
+            raise RuntimeError(f"réponse vide ({resp.get('promptFeedback', {}).get('blockReason', '?')})")
+        parts = (cands[0].get("content") or {}).get("parts") or []
+        txt = "".join(p.get("text", "") for p in parts if not p.get("thought"))
+        if not txt.strip():
+            raise RuntimeError(f"réponse sans texte (fin : {cands[0].get('finishReason')})")
+        return txt
+
+    def _chaine(self, liste: str) -> list[str]:
+        return [m for m in self.cfg["modeles"][liste] if m not in self.morts]
+
+    # ------------------------------------------------------------------ agents
+    def ask(self, agent: str, system: str, user: str, *, web: bool = False, json_mode: bool = True,
+            fichiers: list[Path] | None = None, temperature: float = 0.9) -> str:
+        if mock_mode():
+            from .mock import fake_llm
+
+            return fake_llm(agent, user)
+
+        parts: list[dict] = []
+        for p in fichiers or []:
+            p = Path(p)
+            parts.append({"inlineData": {"mimeType": MIME.get(p.suffix.lower(), "application/octet-stream"),
+                                         "data": base64.b64encode(p.read_bytes()).decode()}})
+        parts.append({"text": user})
+        body: dict = {"systemInstruction": {"parts": [{"text": system}]},
+                      "contents": [{"role": "user", "parts": parts}],
+                      "generationConfig": {"temperature": temperature}}
+        if web:
+            body["tools"] = [{"google_search": {}}]
+        elif json_mode:
+            body["generationConfig"]["responseMimeType"] = "application/json"
+
+        derniere = None
+        for model in self._chaine("recherche" if web else "texte"):
+            try:
+                txt = self._texte(self._post(model, body))
+                self.compteur.appel(f"Gemini {agent}")
+                return txt
+            except QuotaEpuise as e:
+                self.morts.add(model)
+                derniere = e
+                log(f"  ↪ {e} — modèle suivant")
+            except CleRefusee:
+                raise
+            except Exception as e:  # noqa: BLE001
+                derniere = e
+                log(f"  ↪ {model} ({agent}) : {str(e)[:160]} — modèle suivant")
+        if web:  # plus de recherche web gratuite : on continue sans, avec les sources fournies dans la demande
+            log("  ↪ recherche Google indisponible, vérification sur les sources fournies")
+            return self.ask(agent, system, user, web=False, json_mode=True, fichiers=fichiers)
+        raise RuntimeError(f"{agent} : aucun modèle Gemini disponible ({derniere})")
+
+    def ask_json(self, agent: str, system: str, user: str, **kw):
+        txt = self.ask(agent, system, user, **kw)
+        try:
+            return extract_json(txt)
+        except Exception:  # noqa: BLE001
+            log(f"  ! {agent} : JSON illisible, je redemande")
+            txt = self.ask(agent, system, user + "\n\nRéponds UNIQUEMENT avec le JSON demandé.", **kw)
+            return extract_json(txt)
+
+    # ------------------------------------------------------------------ voix
+    def tts(self, texte: str, voix: str) -> bytes:
+        """Synthèse vocale Gemini. Renvoie un WAV."""
+        body = {"contents": [{"role": "user", "parts": [{"text": texte}]}],
+                "generationConfig": {"responseModalities": ["AUDIO"],
+                                     "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voix}}}}}
+        derniere = None
+        for model in self._chaine("voix"):
+            try:
+                resp = self._post(model, body, timeout=300)
+                part = resp["candidates"][0]["content"]["parts"][0]["inlineData"]
+                raw = base64.b64decode(part["data"])
+                self.compteur.appel("Gemini voix")
+                if raw[:4] == b"RIFF":
+                    return raw
+                rate = int((re.search(r"rate=(\d+)", part.get("mimeType", "")) or [0, 24000])[1])
+                buf = io.BytesIO()
+                with wave.open(buf, "wb") as w:
+                    w.setnchannels(1)
+                    w.setsampwidth(2)
+                    w.setframerate(rate)
+                    w.writeframes(raw)
+                return buf.getvalue()
+            except QuotaEpuise as e:
+                self.morts.add(model)
+                derniere = e
+                log(f"  ↪ {e} — modèle de voix suivant")
+            except CleRefusee:
+                raise
+            except Exception as e:  # noqa: BLE001
+                derniere = e
+                log(f"  ↪ voix {model} : {str(e)[:160]}")
+        raise RuntimeError(f"voix Gemini indisponible ({derniere})")

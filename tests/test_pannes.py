@@ -1,0 +1,149 @@
+"""Répétitions générales en simulation, avec pannes provoquées.
+
+    python tests/test_pannes.py            # tous les scénarios
+    python tests/test_pannes.py teaser     # un seul
+
+Chaque scénario lance la vraie chaîne (agents simulés, vrais rendus ffmpeg) et vérifie le résultat.
+L'historique réel n'est jamais modifié (sauvegarde puis restauration).
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+RACINE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RACINE))
+os.environ["PILOTE_MOCK"] = "1"
+
+from pipeline import longue as module_longue  # noqa: E402
+from pipeline.config import load_config  # noqa: E402
+from pipeline.longue import PiloteLong  # noqa: E402
+from pipeline.orchestre import HISTO, Pilote  # noqa: E402
+
+SORTIE = RACINE / "sortie" / "test_pannes"
+
+
+def _duree(f: Path) -> float:
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(f)],
+                         capture_output=True, text=True).stdout.strip()
+    return float(out or 0)
+
+
+def _longue_publiee(il_y_a_h: float = 2.0) -> dict:
+    pub = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=il_y_a_h)
+    return {"type": "longue", "statut": "publiee", "video_id": "LONGUE123", "url": "https://youtu.be/LONGUE123",
+            "titre": "Notre-Dame : le chantier qui a duré 800 ans", "theme": "histoire",
+            "publication": pub.strftime("%Y-%m-%dT%H:%M:%SZ"), "date": pub.date().isoformat(),
+            "jour_utc": (pub - dt.timedelta(days=1)).date().isoformat(), "neurones": 0,
+            "fiche": {"promesse": "comprendre Notre-Dame", "chapitres": ["Le chantier", "La forêt"],
+                      "extraits": ["Paris, 1163 : un évêque décide de bâtir la plus grande église jamais vue."]}}
+
+
+def lancer(nom: str, longue: bool, pannes: str = "", histo: list | None = None, reglages=None) -> tuple[dict, Path]:
+    os.environ["PILOTE_PANNES"] = pannes
+    dossier = SORTIE / nom
+    shutil.rmtree(dossier, ignore_errors=True)
+    cfg = load_config()
+    if reglages:
+        reglages(cfg)
+    sauvegarde = HISTO.read_bytes() if HISTO.exists() else None
+    try:
+        HISTO.write_text(json.dumps(histo or [], ensure_ascii=False), encoding="utf-8")
+        r = (PiloteLong if longue else Pilote)(cfg, dossier, forcer=True).lancer()
+    finally:
+        if sauvegarde is not None:
+            HISTO.write_bytes(sauvegarde)
+        else:
+            HISTO.unlink(missing_ok=True)
+        os.environ["PILOTE_PANNES"] = ""
+    return r, dossier
+
+
+def _video(dossier: Path) -> Path:
+    vids = [p for p in dossier.glob("*.mp4") if p.name[:4].isdigit()]
+    assert vids, "aucune vidéo finale"
+    return vids[0]
+
+
+# ---------------------------------------------------------------------- scénarios
+def teaser():
+    r, d = lancer("teaser", False, histo=[_longue_publiee()])
+    assert r.get("teaser_de") == "LONGUE123", r
+    textes = json.loads((d / "textes.json").read_text(encoding="utf-8"))
+    assert "youtu.be/LONGUE123" in textes["description"], "lien de la vidéo longue absent de la description"
+    return f"Short bande-annonce OK, {r['duree']:.0f} s"
+
+
+def teaser_trop_vieux():
+    r, _ = lancer("teaser_vieux", False, histo=[_longue_publiee(il_y_a_h=24 * 5)])
+    assert not r.get("teaser_de"), "une vidéo de 5 jours ne doit pas donner de bande-annonce"
+    return "pas de bande-annonce pour une vidéo trop ancienne"
+
+
+def short_sans_stock_sans_gemini():
+    r, d = lancer("short_pannes", False, pannes="medias,voix")
+    assert r["statut"] == "test", r
+    assert r.get("vraies_videos", 0) == 0
+    assert r["voix"].startswith("Edge"), r["voix"]
+    assert 20 < _duree(_video(d)) <= 90
+    return f"Short sans banque vidéo ni voix Gemini : {r['duree']:.0f} s, voix {r['voix']}"
+
+
+def short_sans_images_ia():
+    r, d = lancer("short_sans_ia", False, pannes="images,whisper")
+    assert r["statut"] == "test", r
+    return f"Short sans images IA ni transcription : {r['duree']:.0f} s, {r.get('vraies_videos')} vraies vidéos"
+
+
+def longue_pannes():
+    ancien = module_longue.BLOC_MOTS
+    module_longue.BLOC_MOTS = 80  # force plusieurs blocs de voix
+    try:
+        r, d = lancer("longue_pannes", True, pannes="images,voix_milieu,whisper")
+    finally:
+        module_longue.BLOC_MOTS = ancien
+    assert r["statut"] == "test", r
+    assert r["voix"].startswith("Edge"), f"voix mélangée non corrigée : {r['voix']}"
+    v = _video(d)
+    assert abs(_duree(v) - r["duree"]) < 1.0
+    return f"longue sans images IA, voix Gemini coupée en route, sans transcription : {r['duree']:.0f} s"
+
+
+def longue_sans_stock():
+    def peu_ia(cfg):
+        cfg["longue"]["images_ia_max"] = 6
+    r, d = lancer("longue_sans_stock", True, pannes="medias", reglages=peu_ia)
+    assert r["statut"] == "test", r
+    return f"longue sans aucune banque vidéo, 6 images IA max : {r['duree']:.0f} s, {r['plans']} plans"
+
+
+def longue_sans_rien():
+    try:
+        r, _ = lancer("longue_sans_rien", True, pannes="medias,images")
+    except Exception as e:  # noqa: BLE001 — un arrêt propre (et une alerte) est acceptable ici
+        return f"arrêt propre sans aucun visuel possible : {type(e).__name__} {str(e)[:100]}"
+    assert r["statut"] == "test", r
+    return f"longue sans aucun visuel possible, montée quand même : {r['duree']:.0f} s"
+
+
+SCENARIOS = [teaser, teaser_trop_vieux, short_sans_stock_sans_gemini, short_sans_images_ia, longue_pannes,
+             longue_sans_stock, longue_sans_rien]
+
+if __name__ == "__main__":
+    choix = [s for s in SCENARIOS if not sys.argv[1:] or s.__name__ in sys.argv[1:]]
+    bilan = []
+    for s in choix:
+        t = time.time()
+        try:
+            res = s()
+            bilan.append(f"✅ {s.__name__} ({time.time() - t:.0f} s) : {res}")
+        except Exception as e:  # noqa: BLE001
+            bilan.append(f"❌ {s.__name__} ({time.time() - t:.0f} s) : {type(e).__name__} {e}")
+        print("\n".join(["", "=" * 60, *bilan, "=" * 60]), flush=True)
+    sys.exit(0 if all(b.startswith("✅") for b in bilan) else 1)

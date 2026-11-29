@@ -1,0 +1,95 @@
+"""Signaux d'actualité gratuits : Google Trends, Google Actualités, éphémérides Wikipédia, tendances YouTube France."""
+from __future__ import annotations
+
+import datetime as dt
+import xml.etree.ElementTree as ET
+
+import requests
+
+from .config import log, mock_mode
+
+UA = {"User-Agent": "PiloteShorts/2.0 (bot de veille; contact via GitHub)"}
+HT = "{https://trends.google.com/trending/rss}"
+
+
+def _rss(url: str, n: int) -> list[ET.Element]:
+    r = requests.get(url, headers=UA, timeout=20)
+    r.raise_for_status()
+    return ET.fromstring(r.content).findall(".//item")[:n]
+
+
+def google_trends() -> list[str]:
+    out = []
+    for it in _rss("https://trends.google.com/trending/rss?geo=FR", 20):
+        titre = it.findtext("title", "")
+        trafic = it.findtext(f"{HT}approx_traffic", "")
+        news = [x.findtext(f"{HT}news_item_title", "") for x in it.findall(f"{HT}news_item")][:2]
+        out.append(f"{titre} ({trafic} recherches) — " + " / ".join(n for n in news if n))
+    return out
+
+
+def google_actus(requete: str | None = None, n: int = 15) -> list[str]:
+    if requete:
+        url = f"https://news.google.com/rss/search?q={requests.utils.quote(requete)}&hl=fr&gl=FR&ceid=FR:fr"
+    else:
+        url = "https://news.google.com/rss?hl=fr&gl=FR&ceid=FR:fr"
+    return [it.findtext("title", "") for it in _rss(url, n)]
+
+
+def ephemerides(jours: int = 3) -> list[str]:
+    out = []
+    today = dt.date.today()
+    for k in range(jours):
+        d = today + dt.timedelta(days=k)
+        r = requests.get(f"https://api.wikimedia.org/feed/v1/wikipedia/fr/onthisday/selected/{d:%m}/{d:%d}",
+                         headers=UA, timeout=20)
+        if r.status_code != 200:
+            continue
+        for e in (r.json().get("selected") or [])[:8]:
+            out.append(f"{d:%d/%m} {e.get('year')} : {e.get('text')}")
+    return out
+
+
+def wikipedia_contexte(requete: str, n: int = 2) -> str:
+    """Résumés Wikipédia du sujet : base de vérification en plus de la recherche Google."""
+    if mock_mode():
+        return ""
+    try:
+        r = requests.get("https://fr.wikipedia.org/w/api.php", headers=UA, timeout=20, params={
+            "action": "query", "list": "search", "srsearch": requete, "srlimit": n, "format": "json"})
+        titres = [x["title"] for x in r.json()["query"]["search"]]
+        if not titres:
+            return ""
+        r = requests.get("https://fr.wikipedia.org/w/api.php", headers=UA, timeout=20, params={
+            "action": "query", "prop": "extracts", "exintro": 1, "explaintext": 1, "titles": "|".join(titres),
+            "format": "json"})
+        pages = r.json()["query"]["pages"].values()
+        return "\n\n".join(f"[Wikipédia — {p['title']}]\n{p.get('extract', '')[:1800]}" for p in pages)
+    except Exception as e:  # noqa: BLE001
+        log(f"  ! Wikipédia indisponible : {str(e)[:100]}")
+        return ""
+
+
+def collecter(youtube=None) -> dict:
+    if mock_mode():
+        from .mock import fake_tendances
+
+        return fake_tendances()
+    sources = {
+        "recherches_google_du_jour": google_trends,
+        "titres_actualite": lambda: google_actus(),
+        "actualite_insolite_science_histoire": lambda: google_actus(
+            "découverte OR archéologie OR insolite OR mystère OR record when:3d"),
+        "ephemerides_3_jours": ephemerides,
+    }
+    if youtube is not None:
+        sources["videos_tendance_youtube_fr"] = youtube.tendances_fr
+    signaux = {}
+    for nom, fn in sources.items():
+        try:
+            signaux[nom] = fn()
+        except Exception as e:  # noqa: BLE001
+            log(f"  ! source {nom} indisponible : {str(e)[:120]}")
+            signaux[nom] = []
+    log("  signaux : " + ", ".join(f"{k} {len(v)}" for k, v in signaux.items()))
+    return signaux

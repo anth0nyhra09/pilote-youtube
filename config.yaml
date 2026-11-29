@@ -1,0 +1,111 @@
+# ============================================================
+#  Pilote YouTube — configuration (modifiable sur GitHub, icône crayon)
+# ============================================================
+
+videos_par_jour: 2                # Shorts par jour (complément des vidéos longues)
+
+# --- Vidéos longues (format principal) : 16:9, chapitres, miniature, sous-titres ----------
+longue:
+  actif: true
+  jours: [1, 3, 5]               # 0 = lundi … 6 = dimanche → mardi, jeudi, samedi
+  heure: "17:30"                 # heure de Paris de mise en ligne
+  minutes_cible: 9               # durée visée (8 à 12 min : place pour les publicités mid-roll)
+  chapitres: [6, 8]
+  categorie_youtube: "27"
+  sous_titres_incrustes: false   # les sous-titres sont envoyés à YouTube (CC), pas incrustés
+  musique_sous_voix_db: 21
+  debit_cible: 2.6               # voix plus posée qu'un Short
+  tempo_max: 1.10
+  pause_max: 0.38
+  pause_gardee: 0.24
+  plan_min: 2.2
+  plan_max: 5.0
+  images_ia_max: 16              # le reste : vraies vidéos et photos libres (Pexels, Pixabay, Wikimedia)
+  images_ia_secours: 8           # images IA en plus seulement si aucune vraie image n'est trouvée pour un plan
+  neurones_max: 3800
+  formats:
+    - id: recit_documentaire
+      description: "Une histoire vraie incroyable racontée comme un thriller (événement, exploit, catastrophe, destin hors norme)"
+    - id: enquete_mystere
+      description: "Une énigme, une disparition ou un mystère : les indices, les hypothèses, ce qu'on sait vraiment"
+    - id: actu_decryptee
+      description: "Une actualité du moment décryptée en profondeur : contexte, histoire cachée, coulisses, enjeux"
+    - id: top_classement
+      description: "Un classement (7 à 10 éléments) de faits, lieux, inventions ou records surprenants autour d'un sujet tendance"
+    - id: et_si_scenario
+      description: "Et si… : un scénario hypothétique crédible déroulé étape par étape, appuyé sur la science"
+    - id: comment_ca_marche
+      description: "Les coulisses d'un lieu, d'un objet, d'un métier ou d'un phénomène célèbre : comment c'est vraiment fait"
+
+teaser:
+  actif: true                    # un Short sur deux après une vidéo longue en est la bande-annonce
+  description: "Bande-annonce d'une vidéo longue de la chaîne : le moment le plus fort, sans tout révéler, puis renvoi vers la vidéo complète"
+
+publication:
+  publier: true                  # false = vidéo fabriquée et gardée dans GitHub, sans envoi YouTube
+  heures: ["12:30", "18:30"]     # heure de Paris de la 1re et de la 2e vidéo ; heure passée = publication immédiate
+  categorie_youtube: "27"        # 27 Éducation, 24 Divertissement, 25 Actualités
+
+# --- Stratégie : formats testés ; l'analyste réoriente vers ce qui fait des vues --------
+strategie:
+  part_exploration: 0.3
+  formats:
+    - id: pov_immersif
+      description: "POV à la 2e personne : tu te retrouves dans une époque, un lieu ou une situation liée à l'actu"
+    - id: fait_choc
+      description: "Le fait incroyable que presque personne ne connaît sur un sujet qui est dans l'actualité"
+    - id: actu_expliquee
+      description: "Une actualité du jour expliquée en 45 s avec un angle surprenant ou historique"
+    - id: mystere
+      description: "Un mystère, une énigme ou une découverte inexpliquée, avec une chute"
+    - id: et_si
+      description: "Et si… : un scénario hypothétique crédible et scientifique lié à l'actu"
+    - id: avant_apres
+      description: "Comment c'était avant / ce qui a radicalement changé, sur un sujet du moment"
+
+# --- Voix ---------------------------------------------------------------------------
+voix:
+  signature: Charon
+  casting:                       # voix Gemini autorisées et leur caractère (pour le directeur voix)
+    Charon: "grave, posée, informative — narrateur documentaire"
+    Fenrir: "excitée, énergique — idéal pour les faits choc"
+    Orus: "ferme, autoritaire — actu et révélations"
+    Alnilam: "ferme et claire — explications"
+    Algenib: "rauque, mystérieuse — mystères et tension"
+    Puck: "enjouée, rythmée — sujets légers"
+    Sadachbia: "vive, dynamique — rythme rapide"
+    Gacrux: "mûre, chaleureuse — émotion et histoire"
+  consigne_defaut: "Raconte comme un narrateur de documentaire captivant, rythme rapide et énergique, appuie sur les dates et les mots choc, pauses très courtes"
+  secours_edge: fr-FR-HenriNeural
+  debit_cible: 3.0               # mots par seconde après accélération (voix rapide de Shorts)
+  tempo_max: 1.15
+  pause_max: 0.22                # toute pause plus longue est raccourcie…
+  pause_gardee: 0.12             # …à cette durée
+
+# --- Modèles gratuits (remplacés automatiquement dans l'ordre si l'un est saturé) -------
+modeles:
+  texte: [gemini-3.5-flash, gemini-3-flash-preview, gemini-3.1-flash-lite, gemini-2.5-flash, gemini-2.5-flash-lite]
+  recherche: [gemini-2.5-flash, gemini-2.5-flash-lite]
+  voix: [gemini-3.1-flash-tts-preview, gemini-2.5-flash-preview-tts]
+  image: "@cf/black-forest-labs/flux-2-klein-4b"
+  image_secours: "@cf/black-forest-labs/flux-1-schnell"
+  transcription: "@cf/openai/whisper-large-v3-turbo"
+
+images:
+  largeur: 864
+  hauteur: 1536
+  paralleles: 4
+
+format:
+  phrases_min: 7
+  phrases_max: 10
+  duree_max: 58
+  plan_min: 1.0
+  plan_max: 3.0
+  musique_sous_voix_db: 17
+
+garde_fous:
+  tours_verification: 2
+  tours_controle_image: 2
+  neurones_max_par_video: 3000   # par Short
+  neurones_jour: 9500            # Cloudflare offre 10 000 neurones par jour (remis à zéro à 1 h, heure de Paris)

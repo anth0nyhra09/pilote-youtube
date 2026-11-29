@@ -1,0 +1,168 @@
+"""Pilote Shorts — point d'entrée.
+
+  python main.py video [--forcer]    fabrique et publie le prochain Short (appelé 2 fois par jour par GitHub)
+  python main.py longue [--forcer]   fabrique et publie la vidéo longue du jour (mardi, jeudi, samedi par défaut)
+  python main.py test                répétition générale d'un Short, sans aucun appel extérieur
+  python main.py test-longue         répétition générale d'une vidéo longue, sans aucun appel extérieur
+  python main.py diagnostic          vérifie chaque clé et chaque service gratuit, un par un
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import traceback
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from pipeline.config import ROOT, CleRefusee, Compteur, load_config, log
+
+SORTIE = ROOT / "sortie"
+
+
+def _dossier(longue: bool = False) -> Path:
+    return SORTIE / (dt.datetime.now(ZoneInfo("Europe/Paris")).strftime("%Y-%m-%d_%H%M") + ("_longue" if longue else ""))
+
+
+def cmd_video(forcer: bool, longue: bool = False) -> int:
+    from pipeline.longue import PiloteLong
+    from pipeline.orchestre import Pilote
+
+    cfg = load_config()
+    classe = PiloteLong if longue else Pilote
+    try:
+        r = classe(cfg, _dossier(longue), forcer=forcer).lancer()
+    except CleRefusee as e:
+        log(f"✖ {e}")
+        return 2
+    except Exception:  # noqa: BLE001
+        traceback.print_exc()
+        return 1
+    log(f"Résultat : {json.dumps(r, ensure_ascii=False)}")
+    return 0
+
+
+def cmd_test(longue: bool = False) -> int:
+    os.environ["PILOTE_MOCK"] = "1"
+    from pipeline.longue import PiloteLong
+    from pipeline.orchestre import HISTO, Pilote
+
+    cfg = load_config()
+    sauvegarde = HISTO.read_bytes() if HISTO.exists() else None
+    dossier = SORTIE / ("test_longue" if longue else "test")
+    shutil.rmtree(dossier, ignore_errors=True)
+    try:
+        r = (PiloteLong if longue else Pilote)(cfg, dossier, forcer=True).lancer()
+    finally:
+        if sauvegarde is not None:
+            HISTO.write_bytes(sauvegarde)
+    log(f"TEST RÉUSSI : {json.dumps(r, ensure_ascii=False)}")
+    return 0
+
+
+def cmd_diagnostic() -> int:
+    """Teste chaque brique pour de vrai, avec le minimum de consommation."""
+    import requests
+
+    from pipeline import cloudflare, medias, musique, tendances
+    from pipeline.gemini import Gemini
+
+    cfg = load_config()
+    compteur = Compteur(10_000)
+    res: list[tuple[str, bool, str]] = []
+    tmp = Path(tempfile.mkdtemp())
+
+    def essai(nom: str, fn) -> None:
+        try:
+            info = fn()
+            res.append((nom, True, str(info or "ok")[:140]))
+        except Exception as e:  # noqa: BLE001
+            res.append((nom, False, f"{type(e).__name__}: {str(e)[:220]}"))
+        log(("✅ " if res[-1][1] else "❌ ") + nom + " — " + res[-1][2])
+
+    essai("ffmpeg", lambda: subprocess.run(["ffmpeg", "-version"], capture_output=True, text=True,
+                                           check=True).stdout.split("\n")[0])
+    g = None
+    try:
+        g = Gemini(cfg, compteur)
+    except Exception as e:  # noqa: BLE001
+        res.append(("Clé Gemini", False, str(e)))
+        log(f"❌ Clé Gemini — {e}")
+    if g:
+        for m in cfg["modeles"]["texte"]:
+            essai(f"Gemini texte {m}", lambda m=m: g._texte(g._post(m, {
+                "contents": [{"role": "user", "parts": [{"text": "Réponds juste OK"}]}]}))[:20])
+        essai("Gemini recherche Google", lambda: g.ask("diagnostic", "Réponds en une ligne.",
+                                                     "Quelle est la date du jour ? Cherche sur le web.", web=True)[:100])
+        essai("Gemini voix", lambda: f"{len(g.tts('Test de la voix du pilote.', cfg['voix']['signature'])) // 1000} Ko")
+    essai("Cloudflare image", lambda: cloudflare.generer_image(
+        cfg, compteur, "a lighthouse on a cliff at sunset, 35mm film photo", tmp / "img").name)
+
+    def whisper():
+        mp3 = tmp / "voix.mp3"
+        import asyncio
+
+        import edge_tts
+
+        asyncio.run(edge_tts.Communicate("Bonjour, ceci est un test de transcription.",
+                                         cfg["voix"]["secours_edge"]).save(str(mp3)))
+        return " ".join(w["mot"] for w in cloudflare.transcrire(cfg, compteur, mp3))
+
+    essai("Voix de secours Edge + Cloudflare Whisper", whisper)
+    essai("Google Trends FR", lambda: f"{len(tendances.google_trends())} tendances")
+    essai("Google Actualités", lambda: f"{len(tendances.google_actus())} titres")
+    essai("Wikimedia éphémérides", lambda: f"{len(tendances.ephemerides(1))} événements")
+    essai("Musique incompetech", lambda: musique.choisir("epique", [], tmp)[1])
+    essai("Pexels (vraies vidéos)", lambda: "clé absente" if not os.environ.get("PEXELS_API_KEY") else
+          f"{len(medias.pexels('ocean waves', 'video', 'landscape', 3))} vidéos trouvées")
+    essai("Pixabay (vraies vidéos)", lambda: "clé absente" if not os.environ.get("PIXABAY_API_KEY") else
+          f"{len(medias.pixabay('ocean waves', 'video', 'landscape', 3))} vidéos trouvées")
+    essai("Wikimedia Commons (archives)", lambda: f"{len(medias.commons('Notre-Dame de Paris 1860', 3))} archives")
+    try:
+        from pipeline.youtube import YouTube
+
+        yt = YouTube()
+        essai("YouTube chaîne", lambda: yt.chaine())
+        essai("YouTube tendances FR", lambda: f"{len(yt.tendances_fr())} vidéos")
+        essai("YouTube envoi public autorisé", lambda: yt.essai_envoi(tmp))
+    except Exception as e:  # noqa: BLE001
+        res.append(("YouTube", False, str(e)))
+        log(f"❌ YouTube — {e}")
+    essai("Telegram (facultatif)", lambda: "non configuré" if not os.environ.get("TELEGRAM_BOT_TOKEN") else
+          requests.get(f"https://api.telegram.org/bot{os.environ['TELEGRAM_BOT_TOKEN']}/getMe", timeout=20).json()
+          .get("result", {}).get("username"))
+    ok = sum(1 for _, b, _ in res if b)
+    log(f"BILAN : {ok}/{len(res)} services OK — {compteur.resume()}")
+    rapport = ROOT / "sortie" / "diagnostic.json"
+    rapport.parent.mkdir(exist_ok=True)
+    rapport.write_text(json.dumps([{"service": a, "ok": b, "detail": c} for a, b, c in res], ensure_ascii=False,
+                                  indent=2), encoding="utf-8")
+    essentiels = [n for n, b, _ in res if not b and not n.startswith(("Telegram", "Gemini texte", "Google", "Wiki"))]
+    textes_ok = any(b for n, b, _ in res if n.startswith("Gemini texte"))
+    return 0 if textes_ok and not essentiels else 1
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Pilote Shorts")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    for nom in ("video", "longue"):
+        v = sub.add_parser(nom)
+        v.add_argument("--forcer", action="store_true", help="ignore le calendrier et la limite du jour")
+    sub.add_parser("test")
+    sub.add_parser("test-longue")
+    sub.add_parser("diagnostic")
+    a = ap.parse_args()
+    if a.cmd in ("video", "longue"):
+        return cmd_video(a.forcer, longue=a.cmd == "longue")
+    if a.cmd in ("test", "test-longue"):
+        return cmd_test(longue=a.cmd == "test-longue")
+    return cmd_diagnostic()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

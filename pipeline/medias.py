@@ -1,0 +1,217 @@
+"""Banques gratuites de vraies images et vidéos : Pexels, Pixabay (licences libres, sans crédit obligatoire)
+et Wikimedia Commons (archives, photos historiques, cartes : crédits ajoutés automatiquement)."""
+from __future__ import annotations
+
+import html
+import re
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import requests
+
+from .config import FONTS, log, mock_mode, panne, secret
+
+UA = {"User-Agent": "PiloteShorts/2.0 (chaine YouTube automatisee; https://github.com) python-requests"}
+LICENCES_OK = ("public domain", "pd", "cc0", "cc by", "cc-by", "attribution")
+
+
+def _get(url: str, **kw) -> dict:
+    r = requests.get(url, timeout=25, **kw)
+    r.raise_for_status()
+    return r.json()
+
+
+# ---------------------------------------------------------------------- recherche
+def pexels(requete: str, genre: str, orientation: str, n: int = 4) -> list[dict]:
+    cle = secret("PEXELS_API_KEY", False)
+    if not cle:
+        return []
+    h = {"Authorization": cle, **UA}
+    out = []
+    if genre == "video":
+        j = _get("https://api.pexels.com/videos/search", headers=h, params={
+            "query": requete, "orientation": orientation, "per_page": n + 2, "size": "medium"})
+        for v in j.get("videos", []):
+            fichiers = [f for f in v.get("video_files", []) if f.get("file_type") == "video/mp4" and f.get("width")]
+            cote = (lambda f: f["width"]) if orientation == "landscape" else (lambda f: f["height"])
+            bons = sorted([f for f in fichiers if cote(f) >= 1080], key=cote) or sorted(fichiers, key=cote,
+                                                                                         reverse=True)
+            if bons and v.get("duration", 0) >= 3:
+                out.append({"id": f"pexels-v{v['id']}", "genre": "video", "apercu": v.get("image"),
+                            "url": bons[0]["link"], "duree": v.get("duration", 0), "credit": None})
+    else:
+        j = _get("https://api.pexels.com/v1/search", headers=h, params={
+            "query": requete, "orientation": orientation, "per_page": n + 2})
+        for p in j.get("photos", []):
+            out.append({"id": f"pexels-p{p['id']}", "genre": "image", "apercu": p["src"].get("medium"),
+                        "url": p["src"].get("large2x") or p["src"].get("original"), "credit": None})
+    return out[:n]
+
+
+def pixabay(requete: str, genre: str, orientation: str, n: int = 4) -> list[dict]:
+    cle = secret("PIXABAY_API_KEY", False)
+    if not cle:
+        return []
+    out = []
+    if genre == "video":
+        j = _get("https://pixabay.com/api/videos/", headers=UA, params={
+            "key": cle, "q": requete[:100], "per_page": max(3, n + 2), "safesearch": "true"})
+        for v in j.get("hits", []):
+            fichiers = v.get("videos", {})
+            # 4K inutile (plus lourd à télécharger et à décoder) : « large » seulement s'il ne dépasse pas la HD
+            grand = fichiers.get("large") or {}
+            f = grand if grand.get("url") and max(grand.get("width", 0), grand.get("height", 0)) <= 1920 \
+                else (fichiers.get("medium") if (fichiers.get("medium") or {}).get("url") else grand)
+            if not f or not f.get("url"):
+                continue
+            paysage = f.get("width", 16) >= f.get("height", 9)
+            if (orientation == "landscape") != paysage:
+                continue
+            out.append({"id": f"pixabay-v{v['id']}", "genre": "video",
+                        "apercu": (fichiers.get("medium") or {}).get("thumbnail") or f.get("thumbnail"),
+                        "url": f["url"], "duree": v.get("duration", 0), "credit": None})
+    else:
+        j = _get("https://pixabay.com/api/", headers=UA, params={
+            "key": cle, "q": requete[:100], "image_type": "photo", "per_page": max(3, n + 2), "safesearch": "true",
+            "orientation": "horizontal" if orientation == "landscape" else "vertical"})
+        for p in j.get("hits", []):
+            out.append({"id": f"pixabay-p{p['id']}", "genre": "image", "apercu": p.get("webformatURL"),
+                        "url": p.get("largeImageURL"), "credit": None})
+    return [c for c in out if c.get("apercu")][:n]
+
+
+def _nettoie(s: str) -> str:
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s or ""))).strip()
+
+
+def commons(requete: str, n: int = 4) -> list[dict]:
+    """Archives et photos libres de Wikimedia Commons (licences domaine public, CC0, CC BY, CC BY-SA)."""
+    j = _get("https://commons.wikimedia.org/w/api.php", headers=UA, params={
+        "action": "query", "format": "json", "generator": "search", "gsrsearch": f"{requete} filetype:bitmap",
+        "gsrnamespace": 6, "gsrlimit": n * 3, "prop": "imageinfo", "iiprop": "url|size|extmetadata|mime",
+        "iiurlwidth": 1280, "iiextmetadatafilter": "LicenseShortName|Artist|ObjectName"})
+    pages = sorted((j.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
+    out = []
+    for p in pages:
+        ii = (p.get("imageinfo") or [{}])[0]
+        meta = ii.get("extmetadata") or {}
+        lic = _nettoie((meta.get("LicenseShortName") or {}).get("value", ""))
+        lw = lic.lower()
+        if not lw.startswith(LICENCES_OK) or "nc" in lw.split() or "-nc" in lw or "nd" in lw.replace("-", " ").split():
+            continue
+        if ii.get("mime") not in ("image/jpeg", "image/png") or ii.get("width", 0) < 640:
+            continue
+        url = ii.get("thumburl") or ii.get("url")
+        apercu = re.sub(r"/\d+px-", "/330px-", url) if "/thumb/" in url else url
+        auteur = _nettoie((meta.get("Artist") or {}).get("value", ""))[:80] or "auteur inconnu"
+        titre = _nettoie((meta.get("ObjectName") or {}).get("value", "")) or p.get("title", "").replace("File:", "")
+        out.append({"id": f"commons-{p.get('pageid')}", "genre": "image", "apercu": apercu, "url": url,
+                    "credit": f"{titre[:70]} — {auteur} ({lic}), Wikimedia Commons"})
+        if len(out) >= n:
+            break
+    return out
+
+
+def chercher(requete: str, source: str, orientation: str = "landscape", n: int = 3) -> list[dict]:
+    """source = stock (vidéos d'abord) ou archive (Wikimedia d'abord). Renvoie jusqu'à n candidats."""
+    if mock_mode():
+        from .mock import fake_candidats
+
+        if panne("medias"):
+            return []
+        return fake_candidats(requete, source, n, orientation)
+    if source == "archive":
+        ordre = [lambda: commons(requete, n), lambda: pexels(requete, "image", orientation, n),
+                 lambda: pixabay(requete, "image", orientation, n)]
+    else:
+        ordre = [lambda: pexels(requete, "video", orientation, n), lambda: pixabay(requete, "video", orientation, n),
+                 lambda: pexels(requete, "image", orientation, n)]
+    vus: list[dict] = []
+    for fn in ordre:
+        try:
+            vus += fn()
+        except Exception as e:  # noqa: BLE001
+            log(f"  ! banque d'images ({requete[:40]}) : {str(e)[:100]}")
+        if len(vus) >= n:
+            break
+    return vus[:n]
+
+
+# ---------------------------------------------------------------------- téléchargement
+def telecharger(c: dict, dest: Path, max_mo: int = 90) -> Path | None:
+    if mock_mode():
+        from .mock import fake_media
+
+        return fake_media(c, dest)
+    ext = ".mp4" if c["genre"] == "video" else ".jpg"
+    out = dest.with_suffix(ext)
+    try:
+        with requests.get(c["url"], headers=UA, stream=True, timeout=(15, 60)) as r:
+            r.raise_for_status()
+            taille = 0
+            with open(out, "wb") as f:
+                for bloc in r.iter_content(1 << 16):
+                    taille += len(bloc)
+                    if taille > max_mo << 20:
+                        raise RuntimeError("fichier trop lourd")
+                    f.write(bloc)
+        return out if out.stat().st_size > 10_000 else None
+    except Exception as e:  # noqa: BLE001
+        log(f"  ! téléchargement {c['id']} : {str(e)[:100]}")
+        out.unlink(missing_ok=True)
+        return None
+
+
+def apercus(candidats: list[dict], dossier: Path) -> None:
+    """Télécharge les petites vignettes (pour la planche du contrôle médias)."""
+    dossier.mkdir(exist_ok=True)
+
+    def un(c: dict) -> None:
+        dest = dossier / f"{re.sub(r'[^a-zA-Z0-9-]', '_', c['id'])}.jpg"
+        if mock_mode():
+            from .mock import fake_apercu
+
+            c["apercu_fichier"] = fake_apercu(c, dest)
+            return
+        try:
+            r = requests.get(c["apercu"], headers=UA, timeout=20)
+            r.raise_for_status()
+            dest.write_bytes(r.content)
+            c["apercu_fichier"] = dest
+        except Exception:  # noqa: BLE001
+            c["apercu_fichier"] = None
+
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        list(ex.map(un, candidats))
+
+
+def planche_candidats(groupes: list[tuple[str, list[dict]]], dest: Path) -> Path:
+    """Une ligne par plan (étiquette), jusqu'à 3 vignettes a/b/c. Pour un seul contrôle visuel par chapitre."""
+    from PIL import Image, ImageDraw, ImageFont
+
+    tw, th, marge = 320, 180, 6
+    police = ImageFont.truetype(str(FONTS / "Anton-Regular.ttf"), 30)
+    planche = Image.new("RGB", (90 + 3 * (tw + marge), max(1, len(groupes)) * (th + marge)), (20, 20, 20))
+    d = ImageDraw.Draw(planche)
+    for r, (etiquette, cands) in enumerate(groupes):
+        y = r * (th + marge)
+        d.text((8, y + th // 2 - 18), etiquette, font=police, fill=(255, 212, 0))
+        for k, c in enumerate(cands[:3]):
+            x = 90 + k * (tw + marge)
+            try:
+                im = Image.open(c["apercu_fichier"]).convert("RGB")
+                im = _couvrir(im, tw, th)
+            except Exception:  # noqa: BLE001
+                im = Image.new("RGB", (tw, th), (60, 0, 0))
+            planche.paste(im, (x, y))
+            lettre = "abc"[k] + (" ▶" if c["genre"] == "video" else "")
+            d.text((x + 8, y + 4), lettre, font=police, fill=(255, 212, 0), stroke_width=3, stroke_fill=(0, 0, 0))
+    planche.save(dest, quality=85)
+    return dest
+
+
+def _couvrir(im, w: int, h: int):
+    r = max(w / im.width, h / im.height)
+    im = im.resize((max(w, round(im.width * r)), max(h, round(im.height * r))))
+    x, y = (im.width - w) // 2, (im.height - h) // 2
+    return im.crop((x, y, x + w, y + h))

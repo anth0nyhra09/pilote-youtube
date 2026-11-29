@@ -1,0 +1,62 @@
+name: Outils (diagnostic / tests)
+
+# diagnostic    = vérifie pour de vrai chaque clé et chaque service (consommation minimale, rien n'est publié)
+# test          = Short d'essai complet en simulation (aucun service appelé)
+# test-longue   = vidéo longue d'essai complète en simulation
+# test-pannes   = 7 répétitions avec pannes provoquées (quota épuisé, voix coupée, aucune vidéo trouvée…)
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "Que lancer ?"
+        type: choice
+        options: [diagnostic, test, test-longue, test-pannes]
+        default: diagnostic
+
+jobs:
+  outil:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Outils
+        run: |
+          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          pip install -q -r requirements.txt
+
+      - name: Lancer
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ACTION: ${{ inputs.action }}
+        run: |
+          if [ "$ACTION" = "test-pannes" ]; then python tests/test_pannes.py; else python main.py "$ACTION"; fi
+
+      - name: Résultats
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.action }}-${{ github.run_number }}
+          retention-days: 3
+          if-no-files-found: ignore
+          path: |
+            sortie/*.json
+            sortie/*/20*.mp4
+            sortie/*/*.json
+            sortie/*/*.jpg
+            sortie/test_pannes/*/20*.mp4
+            sortie/test_pannes/*/*.json

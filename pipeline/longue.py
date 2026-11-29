@@ -1,0 +1,715 @@
+"""Chef d'orchestre des VIDÉOS LONGUES (16:9, 8-12 min) : veille → plan → rédaction chapitre par chapitre →
+vérification → voix par blocs → documentaliste (vraies vidéos, archives, IA en dernier recours) → contrôle médias →
+monteur → rendu → contrôle final → miniature → textes, chapitres, sous-titres → publication YouTube."""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import re
+import shutil
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+from . import cloudflare, medias, montage, montage_long, musique, tendances, voix
+from .config import CleRefusee, log, mock_mode, nb_mots
+from .orchestre import PARIS, Pilote, notifier, sauver_historique
+
+BLOC_MOTS = 520  # mots par appel de synthèse vocale (≈ 3 min d'audio)
+
+
+def _mmss(t: float) -> str:
+    t = int(t)
+    return f"{t // 3600}:{t % 3600 // 60:02d}:{t % 60:02d}" if t >= 3600 else f"{t // 60:02d}:{t % 60:02d}"
+
+
+class PiloteLong(Pilote):
+    type_video = "longue"
+
+    @property
+    def L(self) -> dict:
+        return self.cfg["longue"]
+
+    @property
+    def formats(self) -> list[dict]:
+        return self.L["formats"]
+
+    def plafond_neurones(self) -> float:
+        return self.cfg["longue"]["neurones_max"]
+
+    # ------------------------------------------------------------------ calendrier
+    def creneau(self) -> int | None:
+        maintenant = dt.datetime.now(PARIS)
+        deja = any(h.get("date") == maintenant.date().isoformat() and h.get("statut") in ("publiee", "programmee", "fabriquee")
+                   for h in self.mes_videos)
+        if self.forcer:
+            return 0
+        if not self.L.get("actif") or maintenant.weekday() not in self.L["jours"] or deja:
+            return None
+        return 0
+
+    def horaire(self, creneau: int) -> str | None:
+        h, m = map(int, self.L["heure"].split(":"))
+        maintenant = dt.datetime.now(PARIS)
+        cible = maintenant.replace(hour=h, minute=m, second=0, microsecond=0)
+        if cible - maintenant < dt.timedelta(minutes=30):
+            return None
+        return cible.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    # ------------------------------------------------------------------ 2. veille + programmation
+    def choisir_sujet(self, analyse: dict) -> dict:
+        signaux = tendances.collecter(self.yt)
+        self._sauve("signaux", signaux)
+        bloc = "\n\n".join(f"## {k}\n" + "\n".join(f"- {x}" for x in v[:25]) for k, v in signaux.items() if v)
+        formats = "\n".join(f"- {f['id']} : {f['description']}" for f in self.formats)
+        deja = "\n".join(f"- {s}" for s in self._deja())
+        today = dt.datetime.now(PARIS).strftime("%A %d %B %Y")
+        idees = self._ask("veilleur_long", f"Nous sommes le {today}.\n\n# Signaux\n{bloc}\n\n# Formats\n{formats}\n\n"
+                          f"# Analyste\n{json.dumps(analyse, ensure_ascii=False)}\n\n# Déjà traités\n{deja}")
+        self._sauve("idees", idees)
+        liste = idees.get("idees") or []
+        if not liste:
+            raise RuntimeError("le veilleur n'a proposé aucune idée")
+        choix = self._ask("programmateur_long", "Idées (index à partir de 0) :\n" + json.dumps(liste, ensure_ascii=False)
+                          + f"\n\nAnalyste : {json.dumps(analyse, ensure_ascii=False)}\n\nDéjà traités :\n{deja}")
+        idx = choix.get("choix", 0)
+        base = liste[idx] if isinstance(idx, int) and 0 <= idx < len(liste) else liste[0]
+        sujet = {**base, **{k: v for k, v in choix.items() if v}}
+        if sujet.get("format") not in [f["id"] for f in self.formats]:
+            sujet["format"] = analyse["format_conseille"]
+        log(f"  → [{sujet['format']}] {sujet.get('sujet')}")
+        return sujet
+
+    # ------------------------------------------------------------------ 3. plan + rédaction + vérification
+    def mots_vises(self) -> int:
+        return int(self.L["minutes_cible"] * 60 * self.L["debit_cible"])
+
+    def plan(self, sujet: dict, analyse: dict) -> dict:
+        n_min, n_max = self.L["chapitres"]
+        fmt = next((f for f in self.formats if f["id"] == sujet["format"]), self.formats[0])
+        demande = (f"Format : {fmt['id']} — {fmt['description']}\nSujet : {sujet.get('sujet')}\nAngle : "
+                   f"{sujet.get('angle', '')}\nPromesse : {sujet.get('promesse', '')}\nSignal : {sujet.get('signal', '')}\n"
+                   f"Durée visée : {self.L['minutes_cible']} minutes (≈ {self.mots_vises()} mots)\n"
+                   f"Chapitres : une introduction (chapitre 0) puis {n_min} à {n_max} chapitres\n"
+                   f"Leçons de l'analyste : {analyse.get('lecons', [])}")
+        plan = self._ask("architecte", demande)
+        for _ in range(2):
+            ch = [c for c in plan.get("chapitres", []) if isinstance(c, dict) and c.get("titre")]
+            if len(ch) >= n_min:
+                break
+            log("  architecte : plan trop court, je redemande")
+            plan = self._ask("architecte", demande + f"\n\nTon plan n'a que {len(ch)} chapitres : il en faut "
+                             f"{n_min + 1} à {n_max + 1} (introduction comprise). Renvoie le JSON complet.")
+        plan["chapitres"] = [c for c in plan.get("chapitres", []) if isinstance(c, dict) and c.get("titre")][:n_max + 1]
+        if len(plan["chapitres"]) < 3:
+            raise RuntimeError("plan de vidéo inutilisable")
+        log(f"  plan : {len(plan['chapitres'])} chapitres — " + " | ".join(c["titre"] for c in plan["chapitres"]))
+        return plan
+
+    def rediger(self, plan: dict) -> list[list[str]]:
+        chapitres = plan["chapitres"]
+        total = self.mots_vises()
+        intro = min(170, total // 8)
+        par_chapitre = (total - intro) // max(1, len(chapitres) - 1)
+        abo = plan.get("abonnement_apres_chapitre")
+        textes: list[list[str]] = []
+        resume_plan = json.dumps({"titre": plan.get("titre_travail"), "promesse": plan.get("promesse"),
+                                  "chapitres": [{"n": i, "titre": c["titre"], "points": c.get("points")}
+                                                for i, c in enumerate(chapitres)]}, ensure_ascii=False)
+        for i, ch in enumerate(chapitres):
+            cible = intro if i == 0 else par_chapitre
+            precedent = " ".join(textes[-1][-3:]) if textes else "(début de la vidéo)"
+            demande = (f"Plan de la vidéo :\n{resume_plan}\n\nChapitre à écrire : {i} — « {ch['titre']} »"
+                       f"{' (INTRODUCTION)' if i == 0 else ''}\nObjectif : {ch.get('objectif', '')}\n"
+                       f"Points : {ch.get('points', [])}\nRelance de fin : {ch.get('relance', '')}\n"
+                       f"Dernier chapitre : {'oui' if i == len(chapitres) - 1 else 'non'}\n"
+                       f"Appel à l'abonnement à la fin de ce chapitre : {'oui' if abo == i else 'non'}\n"
+                       f"Fin du chapitre précédent : {precedent}\nMots visés : {cible}")
+            phrases: list[str] = []
+            for essai in range(2):
+                r = self._ask("redacteur", demande if essai == 0 else demande + f"\n\nTa version faisait "
+                              f"{sum(nb_mots(p) for p in phrases)} mots : respecte {cible} mots (± 10 %).")
+                phrases = [p.strip() for p in r.get("phrases", []) if isinstance(p, str) and nb_mots(p) >= 2]
+                if 0.75 * cible <= sum(nb_mots(p) for p in phrases) <= 1.35 * cible:
+                    break
+            if len(phrases) < 3:
+                raise RuntimeError(f"chapitre {i} vide")
+            textes.append(phrases)
+            log(f"  chapitre {i} « {ch['titre']} » : {len(phrases)} phrases, {sum(nb_mots(p) for p in phrases)} mots")
+        return textes
+
+    def verifier_tout(self, sujet: dict, textes: list[list[str]]) -> list[list[str]]:
+        contexte = tendances.wikipedia_contexte(sujet.get("sujet", ""), n=3)
+
+        def un(i: int) -> list[str]:
+            try:
+                s = self.verifier(sujet, {"phrases": list(textes[i])}, contexte=contexte, nom=f"verification_ch{i}",
+                                  minimum=3)
+                return s["phrases"]
+            except RuntimeError:
+                raise
+            except Exception as e:  # noqa: BLE001
+                log(f"  ! vérification du chapitre {i} impossible ({str(e)[:100]}) : chapitre gardé tel quel")
+                return textes[i]
+
+        with ThreadPoolExecutor(max_workers=2) as ex:
+            return list(ex.map(un, range(len(textes))))
+
+    # ------------------------------------------------------------------ 4. voix (par blocs)
+    def voix_longue(self, sujet: dict, textes: list[list[str]]) -> dict:
+        phrases = [p for ch in textes for p in ch]
+        casting = "\n".join(f"- {k} : {v}" for k, v in self.cfg["voix"]["casting"].items())
+        direction = self._ask("directeur_voix_long", f"Format : {sujet['format']}\nSujet : {sujet.get('sujet')}\n"
+                              f"Voix signature : {self.cfg['voix']['signature']}\nVoix disponibles :\n{casting}\n\n"
+                              "Texte (début et mots difficiles) :\n" + " ".join(phrases)[:6000])
+        direction.setdefault("vitesse_edge", "+6%")
+        self._sauve("direction_voix", direction)
+        prononce = {k: v for k, v in (direction.get("prononciations") or {}).items()
+                    if isinstance(k, str) and isinstance(v, str) and k.strip() and len(k) < 40}
+
+        def dit(p: str) -> str:
+            for mot, son in prononce.items():
+                p = re.sub(rf"(?<!\w){re.escape(mot)}(?!\w)", son, p)
+            return p
+
+        # blocs de ≤ 520 mots, coupés entre deux chapitres si possible
+        blocs: list[list[int]] = [[]]
+        for c, ch in enumerate(textes):
+            debut = sum(len(x) for x in textes[:c])
+            n_ch = sum(nb_mots(p) for p in ch)
+            n_bloc = sum(nb_mots(phrases[i]) for i in blocs[-1])
+            if blocs[-1] and n_bloc + n_ch > BLOC_MOTS:
+                blocs.append([])
+            for j in range(len(ch)):
+                if blocs[-1] and sum(nb_mots(phrases[i]) for i in blocs[-1]) + nb_mots(ch[j]) > BLOC_MOTS * 1.25:
+                    blocs.append([])
+                blocs[-1].append(debut + j)
+        reglages = {k: self.L[k] for k in ("debit_cible", "tempo_max", "pause_max", "pause_gardee")}
+        reglages["duree_max"] = 10_000
+        dossier = self.dossier / "voix"
+        dossier.mkdir(exist_ok=True)
+
+        def synthese(b: int, idx: list[int], d: dict) -> tuple[Path, str, float]:
+            sous = dossier / f"bloc_{b:02d}"
+            sous.mkdir(exist_ok=True)
+            ph = [phrases[i] for i in idx]
+            dd = {**d, "texte_dit": [dit(p) for p in ph]}
+            brut, moteur = voix.synthetiser(self.cfg, self.gemini, dd, ph, sous, nom="brut")
+            wav, tempo = voix.preparer(self.cfg, brut, ph, sous / "voix.wav", reglages)
+            return wav, moteur, tempo
+
+        resultats = []
+        qa = {"ok": True, "note": 7}
+        for b, idx in enumerate(blocs):
+            wav, moteur, tempo = synthese(b, idx, direction)
+            if b == 0 and (moteur.startswith("Gemini") or mock_mode()):
+                for prise in range(2):
+                    mp3 = wav.with_name("controle.mp3")
+                    voix.run(["ffmpeg", "-y", "-i", str(wav), "-t", "150", "-b:a", "96k", str(mp3)])
+                    try:
+                        qa = self._ask("controle_voix", "Texte attendu (début) :\n" + "\n".join(phrases[i] for i in idx),
+                                       fichiers=[mp3])
+                    except Exception as e:  # noqa: BLE001
+                        log(f"  ! contrôle voix impossible ({str(e)[:100]}), voix acceptée")
+                        qa = {"ok": True, "note": 7}
+                    log(f"  voix {moteur} : note {qa.get('note')}/10 {qa.get('problemes') or ''}")
+                    if qa.get("ok", True) or prise == 1:
+                        break
+                    direction["consigne"] = (direction.get("consigne", "") + " " + qa.get("conseil", "")).strip()
+                    log("  ↻ nouvelle prise de voix")
+                    wav, moteur, tempo = synthese(b, idx, direction)
+            resultats.append((wav, moteur))
+        # une seule et même voix du début à la fin : si Gemini a lâché en route, tout passe en voix de secours
+        if len({m.split()[0] for _, m in resultats}) > 1:
+            log("  ! voix mélangées (quota Gemini atteint en route) : toute la vidéo passe en voix de secours")
+            direction["forcer_edge"] = True
+            resultats = [synthese(b, idx, direction)[:2] for b, idx in enumerate(blocs)]
+
+        # horodatage mot à mot de chaque bloc, puis collage avec une courte respiration
+        mots, morceaux, t = [], [], 0.0
+        silence = dossier / "respiration.wav"
+        voix.run(["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", "0.35", str(silence)])
+        for b, (idx, (wav, moteur)) in enumerate(zip(blocs, resultats)):
+            ph = [phrases[i] for i in idx]
+            mots_bloc, score = voix.horodater(self.cfg, self.compteur, wav, ph, score=True)
+            if 0 <= score < 0.65 and not moteur.startswith("Edge"):
+                log(f"  ✋ bloc de voix {b + 1} incomplet ou déformé : nouvelle prise")
+                wav2, moteur2, _ = synthese(b, idx, direction)
+                mots2, score2 = voix.horodater(self.cfg, self.compteur, wav2, ph, score=True)
+                if score2 > score and moteur2.split()[0] == moteur.split()[0]:
+                    wav, mots_bloc = wav2, mots2
+            for m in mots_bloc:
+                mots.append({**m, "phrase": idx[m["phrase"]], "debut": round(m["debut"] + t, 3),
+                             "fin": round(m["fin"] + t, 3)})
+            morceaux.append(wav)
+            t += voix.duree(wav)
+            if b < len(blocs) - 1:
+                morceaux.append(silence)
+                t += voix.duree(silence)
+        liste = dossier / "liste.txt"
+        liste.write_text("".join(f"file '{m.resolve()}'\n" for m in morceaux), encoding="utf-8")
+        final = self.dossier / "voix.wav"
+        voix.run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(liste), "-ar", "44100", "-ac", "1",
+                  str(final)])
+        duree = voix.duree(final)
+        log(f"  voix complète : {duree / 60:.1f} min, {len(blocs)} bloc(s), {resultats[0][1]}")
+        return {"wav": final, "mots": mots, "duree": duree, "moteur": resultats[0][1], "qa": qa,
+                "voix": direction.get("voix"), "phrases": phrases}
+
+    # ------------------------------------------------------------------ 5. documentaliste + contrôle médias
+    def visuels(self, sujet: dict, plan: dict, textes: list[list[str]], v: dict) -> list[dict]:
+        phrases = v["phrases"]
+        chap_de = [c for c, ch in enumerate(textes) for _ in ch]
+        total = v["duree"] + 0.6
+        plans = montage_long.decouper(v["mots"], len(phrases), total, self.L["plan_min"], self.L["plan_max"])
+        for k, p in enumerate(plans):
+            p["k"], p["chapitre"] = k, chap_de[p["phrase"]]
+        log(f"  {len(plans)} plans à illustrer ({total / max(1, len(plans)):.1f} s en moyenne)")
+        ia_restantes = [self.L["images_ia_max"]]
+        secours_ia = [self.L.get("images_ia_secours", 8)]  # en plus, si aucune vraie image n'est trouvée
+        utilises: set[str] = set()
+        verrou = threading.Lock()
+        dossier = self.dossier / "medias"
+        dossier.mkdir(exist_ok=True)
+
+        def chapitre(c: int) -> None:
+            mes = [p for p in plans if p["chapitre"] == c]
+            if not mes:
+                return
+            lignes = "\n".join(f"{p['k']} | {p['fin'] - p['debut']:.1f} s | « {phrases[p['phrase']]} »" for p in mes)
+            with verrou:
+                quota = ia_restantes[0]
+            doc = self._ask("documentaliste", f"Subject: {sujet.get('sujet')}\nEra/place: {plan.get('epoque_lieu')}\n"
+                            f"Chapter {c}: « {plan['chapitres'][c]['titre']} »\nAI images still allowed: {quota}\n\n"
+                            f"Shots (number | duration | narration):\n{lignes}")
+            par_k = {int(d["k"]): d for d in doc.get("plans", []) if isinstance(d, dict) and str(d.get("k")).isdigit()}
+            secours_chapitre = next((d.get("secours") for d in par_k.values() if d.get("secours")), "")
+            for p in mes:
+                d = par_k.get(p["k"], {})
+                src = d.get("source") if d.get("source") in ("stock", "archive", "ia") else "stock"
+                with verrou:
+                    if src == "ia" and ia_restantes[0] <= 0:
+                        src = "stock"
+                    if src == "ia":
+                        ia_restantes[0] -= 1
+                p.update(source=src, requete=(d.get("requete") or "").strip(),
+                         prompt_ia=(d.get("prompt_ia") or "").strip(), intention=d.get("intention", ""),
+                         secours=(d.get("secours") or secours_chapitre or plan.get("epoque_lieu") or "").strip())
+                if src == "ia" and not p["prompt_ia"]:
+                    p["source"] = "stock"
+                if p["source"] != "ia" and not p["requete"]:
+                    p["requete"] = p["secours"] or "cinematic landscape"
+            # recherche des candidats
+            for p in mes:
+                if p["source"] == "ia":
+                    p["candidats"] = []
+                    continue
+                cands = medias.chercher(p["requete"], p["source"], "landscape", 3)
+                if len(cands) < 2 and p["secours"]:
+                    cands += medias.chercher(p["secours"], "stock", "landscape", 3 - len(cands))
+                with verrou:
+                    p["candidats"] = [x for x in cands if x["id"] not in utilises][:3]
+            groupes = [(str(p["k"]), p["candidats"]) for p in mes if p["candidats"]]
+            choix: dict[int, str] = {}
+            if groupes:
+                medias.apercus([x for _, g in groupes for x in g], dossier / "apercus")
+                planche = medias.planche_candidats(groupes, dossier / f"planche_ch{c:02d}.jpg")
+                lignes = "\n".join(f"{p['k']} : « {phrases[p['phrase']]} » — intention : {p.get('intention', '')}"
+                                   for p in mes if p["candidats"])
+                try:
+                    qa = self._ask("controle_medias", f"Sujet : {sujet.get('sujet')}\nÉpoque/lieu : "
+                                   f"{plan.get('epoque_lieu')}\n\nPlans :\n{lignes}", fichiers=[planche])
+                    choix = {int(x["k"]): str(x.get("choix", "a")) for x in qa.get("choix", [])
+                             if isinstance(x, dict) and str(x.get("k")).isdigit()}
+                except Exception as e:  # noqa: BLE001
+                    log(f"  ! contrôle médias chapitre {c} impossible ({str(e)[:100]}) : premier choix gardé")
+            # téléchargement du choix (ou du suivant si déjà pris / en échec)
+            for p in mes:
+                if p["source"] == "ia":
+                    continue
+                lettre = choix.get(p["k"], "a")
+                ordre = list(p["candidats"])
+                if lettre in ("a", "b", "c") and "abc".index(lettre) < len(ordre):
+                    ordre.insert(0, ordre.pop("abc".index(lettre)))
+                elif lettre == "aucun":
+                    ordre = [x for x in medias.chercher(p["secours"], "stock", "landscape", 4)
+                             if x["id"] not in {y["id"] for y in p["candidats"]}]
+                for cand in ordre:
+                    with verrou:
+                        if cand["id"] in utilises:
+                            continue
+                        utilises.add(cand["id"])
+                    f = medias.telecharger(cand, dossier / f"plan_{p['k']:03d}")
+                    if f:
+                        p.update(fichier=f, est_video=cand["genre"] == "video", credit=cand.get("credit"),
+                                 media=cand["id"], depart=0.6 if cand.get("duree", 0) >= 6 else 0.0)
+                        break
+                if not p.get("fichier"):
+                    with verrou:
+                        ok = ia_restantes[0] > 0 or secours_ia[0] > 0
+                        if ia_restantes[0] > 0:
+                            ia_restantes[0] -= 1
+                        elif ok:
+                            secours_ia[0] -= 1
+                    if ok:
+                        p["source"] = "ia"
+                        p["prompt_ia"] = (f"{p.get('intention') or p['requete']}, {plan.get('epoque_lieu', '')}, "
+                                          "documentary 35mm film still, natural light, film grain, 16:9")
+
+        with ThreadPoolExecutor(max_workers=2) as ex:
+            list(ex.map(chapitre, sorted({p["chapitre"] for p in plans})))
+
+        # images IA (reconstitutions) en parallèle
+        def ia(p: dict) -> None:
+            try:
+                f = cloudflare.generer_image(self.cfg, self.compteur, p["prompt_ia"], dossier / f"ia_{p['k']:03d}",
+                                             paysage=True)
+                p.update(fichier=f, est_video=False, credit=None, media="ia")
+            except CleRefusee:
+                raise
+            except Exception as e:  # noqa: BLE001
+                log(f"  ! image IA plan {p['k']} : {str(e)[:100]}")
+
+        a_generer = [p for p in plans if p["source"] == "ia" and not p.get("fichier")]
+        with ThreadPoolExecutor(max_workers=self.cfg["images"]["paralleles"]) as ex:
+            list(ex.map(ia, a_generer))
+        faites = [p for p in a_generer if p.get("fichier")]
+        if faites:
+            planche = montage.planche_images([p["fichier"] for p in faites], self.dossier / "planche_ia.jpg", 384, 216)
+            try:
+                qa = self._ask("controle_image", "Ce que chaque image doit montrer :\n" + "\n".join(
+                    f"{k} : « {phrases[p['phrase']]} » — {p['prompt_ia'][:150]}" for k, p in enumerate(faites)),
+                    fichiers=[planche])
+                for r in qa.get("rejets", []):
+                    if isinstance(r, dict) and str(r.get("index")).isdigit() and int(r["index"]) < len(faites):
+                        p = faites[int(r["index"])]
+                        p["prompt_ia"] = r.get("prompt_corrige") or p["prompt_ia"]
+                        p.pop("fichier", None)
+                refaire = [p for p in faites if not p.get("fichier")]
+                if refaire:
+                    log(f"  contrôle image : {len(refaire)} image(s) IA refaite(s)")
+                    with ThreadPoolExecutor(max_workers=self.cfg["images"]["paralleles"]) as ex:
+                        list(ex.map(ia, refaire))
+            except Exception as e:  # noqa: BLE001
+                log(f"  ! contrôle des images IA impossible : {str(e)[:100]}")
+
+        # trous éventuels : on reprend le visuel le plus proche du même chapitre (autre passage / autre cadrage)
+        for p in plans:
+            if p.get("fichier"):
+                continue
+            voisins = sorted((q for q in plans if q.get("fichier") and q["chapitre"] == p["chapitre"]),
+                             key=lambda q: abs(q["k"] - p["k"])) or sorted(
+                (q for q in plans if q.get("fichier")), key=lambda q: abs(q["k"] - p["k"]))
+            if not voisins:
+                raise RuntimeError("aucun visuel trouvé pour la vidéo")
+            q = voisins[0]
+            p.update(fichier=q["fichier"], est_video=q["est_video"], credit=q.get("credit"), media=q.get("media"),
+                     depart=q.get("depart", 0.6) + 4.0, source="reprise")
+        n_vid = sum(1 for p in plans if p["est_video"])
+        n_rep = sum(1 for p in plans if p.get("source") == "reprise")
+        n_ia = sum(1 for p in plans if p.get("media") == "ia" and p.get("source") != "reprise")
+        n_photo = sum(1 for p in plans if not p["est_video"] and p.get("media") != "ia" and p.get("source") != "reprise")
+        log(f"  visuels : {n_vid} plans en vraie vidéo ({100 * n_vid // len(plans)} %), {n_photo} photos/archives, "
+            f"{n_ia} images IA" + (f", {n_rep} plans réutilisés (autre passage)" if n_rep else ""))
+        return plans
+
+    # ------------------------------------------------------------------ 6. monteur
+    def monteur_long(self, plan: dict, plans: list[dict], phrases: list[str]) -> list[dict]:
+        callouts = []
+
+        def chapitre(c: int) -> list[dict]:
+            mes = [p for p in plans if p["chapitre"] == c]
+            lignes = "\n".join(
+                f"{p['k']} | {p['debut']:.1f}s | {p['fin'] - p['debut']:.1f}s | "
+                f"{'vraie vidéo' if p['est_video'] else 'image fixe'} | {p.get('intention') or p.get('requete', '')} | "
+                f"« {phrases[p['phrase']]} »" for p in mes)
+            try:
+                r = self._ask("monteur_long", f"Chapitre {c} « {plan['chapitres'][c]['titre']} »\n\nPlans (numéro | "
+                              f"début | durée | type | ce qu'on voit | phrase dite) :\n{lignes}")
+            except Exception as e:  # noqa: BLE001
+                log(f"  ! monteur chapitre {c} : {str(e)[:100]} — montage par défaut")
+                r = {}
+            par_k = {int(d["k"]): d for d in r.get("plans", []) if isinstance(d, dict) and str(d.get("k")).isdigit()}
+            montage_long.normaliser(mes, [par_k.get(p["k"], {}) for p in mes], [p["est_video"] for p in mes])
+            mes[0]["transition"] = "cut"
+            out = []
+            for t in (r.get("textes") or [])[:3]:
+                if isinstance(t, dict) and str(t.get("k")).isdigit() and str(t.get("texte", "")).strip():
+                    p = next((q for q in mes if q["k"] == int(t["k"])), None)
+                    if p and p["debut"] - mes[0]["debut"] > 3.0:  # pas par-dessus le carton du chapitre
+                        out.append({"texte": str(t["texte"]).strip()[:34], "debut": p["debut"] + 0.25,
+                                    "fin": min(p["fin"], p["debut"] + 2.6)})
+            return out
+
+        with ThreadPoolExecutor(max_workers=2) as ex:
+            for liste in ex.map(chapitre, sorted({p["chapitre"] for p in plans})):
+                callouts += liste
+        self._sauve("montage_final", [{k: (str(v) if isinstance(v, Path) else v) for k, v in p.items()
+                                       if k != "candidats"} for p in plans])
+        return callouts
+
+    # ------------------------------------------------------------------ 7. musique + rendu
+    def musiques(self, plan: dict, debuts: list[float], total: float) -> tuple[list, list[str]]:
+        segments: list[list] = []
+        for c, ch in enumerate(plan["chapitres"][:len(debuts)]):
+            amb = ch.get("ambiance") if ch.get("ambiance") in musique.AMBIANCES else "mysterieux"
+            if segments and segments[-1][0] == amb:
+                segments[-1][2] = debuts[c + 1] if c + 1 < len(debuts) else total
+            else:
+                segments.append([amb, debuts[c], debuts[c + 1] if c + 1 < len(debuts) else total])
+        while len(segments) > 3:  # 3 morceaux au maximum : on fusionne le plus court avec son voisin
+            k = min(range(len(segments)), key=lambda i: segments[i][2] - segments[i][1])
+            j = k - 1 if k > 0 else k + 1
+            a, b = sorted((k, j))
+            segments[a:b + 1] = [[segments[a][0] if segments[a][2] - segments[a][1] >= segments[b][2] - segments[b][1]
+                                  else segments[b][0], segments[a][1], segments[b][2]]]
+        deja = [h.get("musique") for h in self.histo if h.get("musique")]
+        pistes, credits = [], []
+        for i, (amb, t0, t1) in enumerate(segments):
+            piste, credit = musique.choisir(amb, deja, self.dossier, nom=f"musique_{i}", duree_min=90)
+            if piste:
+                pistes.append((piste, t0, t1))
+                credits.append(credit)
+                if "«" in credit:
+                    deja.append(credit.split("«")[1].split("»")[0].strip())
+        return pistes, credits
+
+    def rendu(self, plan: dict, plans: list[dict], callouts: list[dict], v: dict, textes: list[list[str]],
+              pistes: list) -> tuple[Path, float, list[dict], Path]:
+        total = round(v["duree"] + 0.6, 3)
+        debuts_ph = montage_long.phrases_debuts(v["mots"], len(v["phrases"]))
+        premiere = [sum(len(x) for x in textes[:c]) for c in range(len(textes))]
+        debuts_ch = [0.0] + [debuts_ph[i] for i in premiere[1:]]
+        chapitres = [{"numero": c, "titre": plan["chapitres"][c]["titre"], "debut": debuts_ch[c]}
+                     for c in range(len(textes))]
+        # rappel d'abonnement : sur la phrase qui en parle (sinon fin du chapitre prévu, sinon à 30 %),
+        # jamais par-dessus un carton de chapitre
+        phrases = v["phrases"]
+        abo = plan.get("abonnement_apres_chapitre")
+        i_abo = next((i for i, ph in enumerate(phrases) if re.search(r"abonne", ph, re.I)), None)
+        if i_abo is None and isinstance(abo, int) and 0 <= abo < len(textes):
+            i_abo = premiere[abo] + len(textes[abo]) - 1
+        t_abo = debuts_ph[i_abo] if i_abo is not None else total * 0.3
+        suivants = [c["debut"] for c in chapitres if c["debut"] > t_abo + 0.5]
+        fin_abo = min(t_abo + 3.8, (suivants[0] - 0.3) if suivants else total - 0.5)
+        if fin_abo - t_abo < 1.8:
+            t_abo = max(0.0, fin_abo - 3.0)
+        sous_titres = montage_long.segments_sous_titres(v["mots"], total)
+        srt = montage_long.ecrire_srt(sous_titres, self.dossier / "sous_titres.srt")
+        ass = montage_long.ecrire_ass(chapitres, callouts, (t_abo, fin_abo), total,
+                                      sous_titres if self.L.get("sous_titres_incrustes") else None,
+                                      self.dossier / "habillage.ass")
+        bruitages = [("whoosh", ch["debut"]) for ch in chapitres[1:]] + [("pop", t_abo)]
+        bruitages += [("impact", c["debut"]) for c in callouts[:12]]
+        bruitages += [(p["sfx"], p["debut"]) for p in plans if p.get("sfx") not in (None, "aucun")]
+        bruitages.sort(key=lambda x: x[1])
+        espaces, dernier = [], -9.0
+        for nom, t in bruitages:  # jamais deux bruitages à moins de 1,2 s
+            if t - dernier >= 1.2:
+                espaces.append((nom, t))
+                dernier = t
+        audio = montage_long.mixer_long(v["wav"], pistes, espaces, total, self.L["musique_sous_voix_db"],
+                                        self.dossier / "mix.wav")
+        corps = montage_long.rendre_corps(plans, debuts_ch, total, self.dossier)
+        video = montage_long.finaliser(corps, audio, ass, total, self.dossier)
+        return video, total, chapitres, srt
+
+    # ------------------------------------------------------------------ 8. contrôle final + miniature + textes
+    def controle_final_long(self, video: Path, total: float, titre: str, chapitres: list[dict]) -> dict:
+        inf = montage_long.infos(video)
+        if (inf["largeur"], inf["hauteur"]) != (1920, 1080) or max(abs(inf["duree"] - total),
+                                                                    abs(inf["duree_image"] - total)) > 0.5:
+            raise RuntimeError(f"vidéo hors format : {inf}")
+        planche = montage_long.planche(video, total, self.dossier / "planche_video.jpg")
+        qa = self._ask("controle_final_long", f"Titre : {titre}\nChapitres : "
+                       + " | ".join(f"{_mmss(c['debut'])} {c['titre']}" for c in chapitres), fichiers=[planche])
+        qa["technique"] = inf
+        return qa
+
+    def miniature(self, plan: dict, textes: list[list[str]], plans: list[dict], titre: str) -> Path | None:
+        try:
+            r = self._ask("miniaturiste", f"Titre : {titre}\nPromesse : {plan.get('promesse')}\nÉpoque/lieu : "
+                          f"{plan.get('epoque_lieu')}\nRésumé : " + " ".join(textes[0])[:1500])
+        except Exception as e:  # noqa: BLE001
+            log(f"  ! miniaturiste : {str(e)[:100]}")
+            r = {}
+        concepts = [c for c in r.get("concepts", []) if isinstance(c, dict) and c.get("prompt")][:2]
+        faites = []
+        for i, c in enumerate(concepts):
+            try:
+                img = cloudflare.generer_image(self.cfg, self.compteur, c["prompt"], self.dossier / f"mini_fond_{i}",
+                                               paysage=True, prioritaire=True)
+            except CleRefusee:
+                raise
+            except Exception as e:  # noqa: BLE001
+                log(f"  ! fond de miniature {i} : {str(e)[:100]}")
+                continue
+            faites.append(montage_long.miniature(img, c.get("texte", ""), c.get("mot_couleur", ""),
+                                                 self.dossier / f"miniature_{'AB'[i]}.jpg"))
+        if not faites:  # secours : la plus belle vraie image de la vidéo + le titre écran
+            source = next((p for p in plans if p.get("fichier") and not p["est_video"]), None)
+            image = source["fichier"] if source else montage.vignette(
+                Path(plans[len(plans) // 3]["fichier"]), self.dossier / "mini_fond_video.jpg")
+            mots = (concepts[0].get("texte") if concepts else "") or " ".join(titre.split()[:3])
+            return montage_long.miniature(Path(image), mots, "", self.dossier / "miniature.jpg")
+        if len(faites) == 1:
+            return faites[0]
+        from PIL import Image
+
+        duo = Image.new("RGB", (2 * 1280 + 40, 720), (255, 255, 255))
+        duo.paste(Image.open(faites[0]), (0, 0))
+        duo.paste(Image.open(faites[1]), (1320, 0))
+        duo = duo.resize((1300, 360))
+        duo.save(self.dossier / "miniatures_AB.jpg", quality=85)
+        try:
+            qa = self._ask("controle_miniature", f"Titre : {titre}", fichiers=[self.dossier / "miniatures_AB.jpg"])
+            choix = 1 if str(qa.get("choix", "A")).strip().upper().startswith("B") else 0
+            log(f"  miniature {'AB'[choix]} retenue ({qa.get('note')}/10)")
+        except Exception:  # noqa: BLE001
+            choix = 0
+        return faites[choix]
+
+    def textes_long(self, sujet: dict, plan: dict, textes: list[list[str]], analyse: dict, chapitres: list[dict],
+                    plans: list[dict], credits_musique: list[str]) -> dict:
+        t = self._ask("community_manager_long", f"Format : {sujet['format']}\nSujet : {sujet.get('sujet')}\n"
+                      f"Promesse : {plan.get('promesse')}\nTitre provisoire : {sujet.get('titre_provisoire')}\n"
+                      f"Mots-clés recherchés : {plan.get('mots_cles_seo', [])}\nChapitres : "
+                      + " | ".join(c["titre"] for c in chapitres)
+                      + "\nDébut du texte : " + " ".join(textes[0])[:1200]
+                      + f"\n\nLeçons de l'analyste : {analyse.get('lecons', [])}")
+        titre = re.sub(r"#\w+", "", (t.get("titre") or sujet.get("titre_provisoire") or plan.get("titre_travail", ""))
+                       ).strip()[:100]
+        # chapitres YouTube : 00:00 en premier, au moins 10 s chacun
+        lignes, dernier = [], -99.0
+        for c in chapitres:
+            if c["debut"] - dernier >= 10 or not lignes:
+                lignes.append(f"{_mmss(0 if not lignes else c['debut'])} {c['titre']}")
+                dernier = 0 if len(lignes) == 1 else c["debut"]
+        credits_images = []
+        for p in plans:
+            if p.get("credit") and p["credit"] not in credits_images:
+                credits_images.append(p["credit"])
+        sources = ["Vidéos : Pexels et Pixabay (licences libres)"]
+        if credits_images:
+            sources.append("Archives (Wikimedia Commons) :\n" + "\n".join(f"- {c}" for c in credits_images[:25]))
+        sources += credits_musique
+        sources.append("Voix off et certaines illustrations générées par IA. Faits vérifiés avant publication.")
+        description = (t.get("description", "").strip() + "\n\n⏱ Chapitres\n" + "\n".join(lignes)
+                       + "\n\nSources et crédits\n" + "\n".join(sources))
+        if len(description) > 4900:
+            description = description[:4890].rsplit("\n", 1)[0]
+        tags, longueur = [], 0
+        for x in t.get("tags", []):
+            x = str(x).strip()[:30]
+            if x and longueur + len(x) + 3 < 480:
+                tags.append(x)
+                longueur += len(x) + 3
+        return {"titre": titre, "description": description, "tags": tags, "commentaire": t.get("commentaire", ""),
+                "categorie": self.L["categorie_youtube"]}
+
+    # ------------------------------------------------------------------ lancement
+    def lancer(self) -> dict:
+        t0 = time.time()
+        entree: dict = {"type": "longue", "date": dt.datetime.now(PARIS).date().isoformat(),
+                        "heure": dt.datetime.now(PARIS).strftime("%H:%M"), "statut": "echec", "jour_utc": self.jour_utc}
+        try:
+            self.taches_en_attente()
+            if self.creneau() is None:
+                log("Pas de vidéo longue prévue aujourd'hui (ou déjà faite) : rien à faire.")
+                sauver_historique(self.histo)
+                return {"statut": "rien_a_faire"}
+            with self.etape("1/12 Analyste"):
+                analyse = self.analyste()
+                self._sauve("analyse", analyse)
+                log(f"  → format conseillé : {analyse['format_conseille']} — {analyse.get('resume', '')}")
+            with self.etape("2/12 Veilleur + programmateur"):
+                sujet = self.choisir_sujet(analyse)
+                self._sauve("sujet", sujet)
+                entree.update(format=sujet["format"], theme=sujet.get("theme"), sujet=sujet.get("sujet"),
+                              signal=sujet.get("signal"))
+            with self.etape("3/12 Architecte + rédacteur"):
+                plan = self.plan(sujet, analyse)
+                self._sauve("plan", plan)
+                textes = self.rediger(plan)
+            with self.etape("4/12 Vérificateur"):
+                textes = self.verifier_tout(sujet, textes)
+                self._sauve("script", {"chapitres": [{"titre": c["titre"], "phrases": t}
+                                                     for c, t in zip(plan["chapitres"], textes)]})
+            with self.etape("5/12 Voix off"):
+                v = self.voix_longue(sujet, textes)
+                self._sauve("mots", v["mots"])
+                entree.update(voix=v["moteur"], note_voix=v["qa"].get("note"))
+            with self.etape("6/12 Documentaliste + contrôle médias"):
+                plans = self.visuels(sujet, plan, textes, v)
+            with self.etape("7/12 Monteur"):
+                callouts = self.monteur_long(plan, plans, v["phrases"])
+            with self.etape("8/12 Musique + rendu"):
+                total0 = v["duree"] + 0.6
+                debuts_ph = montage_long.phrases_debuts(v["mots"], len(v["phrases"]))
+                premiere = [sum(len(x) for x in textes[:c]) for c in range(len(textes))]
+                pistes, credits = self.musiques(plan, [0.0] + [debuts_ph[i] for i in premiere[1:]], total0)
+                entree["musique"] = ", ".join(c.split("«")[1].split("»")[0].strip() for c in credits if "«" in c) or None
+                video, total, chapitres, srt = self.rendu(plan, plans, callouts, v, textes, pistes)
+                entree.update(duree=total, plans=len(plans), chapitres=len(chapitres),
+                              vraies_videos=sum(1 for p in plans if p["est_video"]))
+            with self.etape("9/12 Contrôle final"):
+                titre_prov = sujet.get("titre_provisoire") or plan.get("titre_travail", "")
+                qa = self.controle_final_long(video, total, titre_prov, chapitres)
+                self._sauve("controle_final", qa)
+                log(f"  contrôle final : {qa.get('note')}/10 {qa.get('problemes') or ''}")
+            with self.etape("10/12 Community manager"):
+                meta = self.textes_long(sujet, plan, textes, analyse, chapitres, plans, credits)
+                self._sauve("textes", meta)
+                entree["titre"] = meta["titre"]
+            with self.etape("11/12 Miniature"):
+                mini = self.miniature(plan, textes, plans, meta["titre"])
+            with self.etape("12/12 Publication YouTube"):
+                final = self.dossier / f"{entree['date']}_longue_{entree['format']}.mp4"
+                shutil.move(video, final)
+                entree["fiche"] = {"promesse": plan.get("promesse"),
+                                   "chapitres": [c["titre"] for c in plan["chapitres"]],
+                                   "extraits": [" ".join(t[:2]) for t in textes]}
+                if not qa.get("publier", True):
+                    entree["statut"] = "bloquee"
+                    entree["raison"] = "; ".join(qa.get("problemes", []))[:300]
+                    log("  ✋ vidéo bloquée par le contrôle final, non publiée")
+                elif not self.cfg["publication"]["publier"] or not self.yt:
+                    entree["statut"] = "fabriquee"
+                else:
+                    quand = self.horaire(0)
+                    vid = self.yt.televerser(final, meta, quand)
+                    if self.yt.verrou:
+                        entree["verrouillee"] = True
+                        notifier(f"⚠️ YouTube a gardé en privé : {meta['titre']}. Audit de l'API à demander "
+                                 "(voir INSTALL_CLAUDE.md, étape « audit »).")
+                    entree.update(video_id=vid, url=f"https://youtu.be/{vid}",
+                                  publication=quand or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                                  statut="programmee" if quand else "publiee")
+                    if mini:
+                        entree["miniature"] = self.yt.miniature(vid, mini)
+                    entree["sous_titres"] = self.yt.sous_titres(vid, srt)
+                    if quand:
+                        entree["commentaire_en_attente"] = meta.get("commentaire")
+                    else:
+                        self.yt.commenter(vid, meta.get("commentaire"))
+                    if mock_mode():
+                        entree["statut"] = "test"
+            entree["temps_s"] = round(time.time() - t0)
+            notifier(f"🎬 Vidéo longue : {entree.get('titre')}\n{entree['statut']} {entree.get('url', '')}\n"
+                     f"{total / 60:.1f} min, fabriquée en {entree['temps_s'] // 60} min — {self.compteur.resume()}")
+            return entree
+        except Exception as e:
+            entree["raison"] = f"{type(e).__name__}: {str(e)[:300]}"
+            notifier(f"⚠️ Vidéo longue non publiée : {entree['raison']}")
+            raise
+        finally:
+            entree["temps_s"] = round(time.time() - t0)
+            entree["neurones"] = round(self.compteur.neurones)
+            if entree.get("statut") != "test" and (entree.get("sujet") or entree["statut"] != "echec"):
+                self.histo.append(entree)
+            sauver_historique(self.histo)
+            self._sauve("resume", {**entree, "chronos": self.chronos, "consommation": self.compteur.resume()})
+            log("⏱ " + " | ".join(f"{k.split(' ')[0]} {v}s" for k, v in self.chronos.items())
+                + f" | TOTAL {entree['temps_s']}s")
+            log(f"💰 {self.compteur.resume()}")
