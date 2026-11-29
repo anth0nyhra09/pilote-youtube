@@ -5,8 +5,11 @@
 ## Qui, quoi
 - Propriétaire : Anthony. Réponses **toujours en français**, courtes, lisibles sur téléphone, décisions nettes.
 - Chaîne YouTube « Faits Cachés » (@faits.caches, ID UCOWGwdi0pCDClfHvHmMwDpw), 100 % automatique via GitHub Actions.
-- **Objectif n° 1 : la monétisation** (1 000 abonnés + 4 000 h de vidéos LONGUES sur 12 mois ; 8 000 h dès le
-  1er février 2027). Les vidéos longues passent avant tout. Chaque vidéo doit faire mieux que la précédente.
+- **Objectif n° 1 : une chaîne MONÉTISABLE au plus vite** (Anthony, 29/11 : « le plus rapide qui reste faisable »,
+  pas un revenu principal). Palier 1 YPP (500 abonnés + 3 000 h de vidéos LONGUES sur 12 mois) visé au 31/05/2027,
+  dernier délai 31/08/2027 ; pubs (1 000 abonnés + 8 000 h dès le 1er février 2027) visées au 30/11/2027.
+  Les vidéos longues passent avant tout. Chaque vidéo doit faire mieux que la précédente.
+- **YouTube seul** (Anthony, 29/11) : TikTok, Instagram, Facebook mis de côté tant qu'il ne les redemande pas.
 - **100 % gratuit** : aucun service payant, aucune carte bancaire, jamais de facturation activée.
 
 ## Où est la mémoire du projet
@@ -43,8 +46,11 @@
   seul (`python main.py business`, outil `business`) : tableau de bord, prévisions, jalons go/no-go, verdict
   (accélérer / continuer / pivoter / arrêter), priorités → `data/strategie.json` (`priorites_business`), demandes
   à Anthony → Telegram. Données : `data/business/` (tableau.json, decisions.json, revenus.json saisis par Claude).
-- Jalons et sources de revenus : `config.yaml` → `business`. Jalons proposés le 29/11, **à faire valider par Anthony**
-  (`jalons_valides_par_anthony`). « Arrêter » n'est jamais décidé seul : c'est une proposition à Anthony.
+- Jalons et sources de revenus : `config.yaml` → `business`. Jalons validés le 29/11 (« le plus rapide faisable ») :
+  31/12 50 abonnés + 25 h, 28/02 200 + 500 h, 31/05 palier 1, 31/08 dernier délai (sinon arrêt proposé), 30/11/2027 pubs.
+  « Arrêter » n'est jamais décidé seul : c'est une proposition à Anthony.
+- Amazon Partenaires (affiliation livres) : guide envoyé à Anthony le 29/11, décision à lui ; inscription conseillée
+  après la 10e vidéo longue (règle Amazon : 3 ventes en 180 jours, sinon compte fermé).
 - Diversification : toute source qui demande un compte, une signature ou des infos d'Anthony = une demande à lui.
 
 ## Sans PC ni Chrome (exigence d'Anthony, 29/11)

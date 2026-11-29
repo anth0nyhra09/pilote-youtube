@@ -107,9 +107,11 @@ def tableau(cfg: dict, auj: dt.date | None = None) -> dict:
         date_j = _jour(j["date"])
         restant = (date_j - auj).days
         manque, prevu = [], []
+        # Règle YouTube : abonnés + (heures longues OU vues Shorts) ; le seuil Shorts atteint remplace les heures.
+        shorts_ok = "ou_vues_shorts_90j" in j and der.get("vues_shorts_90j", 0) >= j["ou_vues_shorts_90j"]
         for cle, val, nom in (("abonnes", der["abonnes"], "abonnés"), ("heures_longues", der["heures"], "h longues"),
                               ("revenu_mensuel_eur", rev["dernier_mois_eur"], "€/mois")):
-            if cle not in j:
+            if cle not in j or (cle == "heures_longues" and shorts_ok):
                 continue
             if val < j[cle]:
                 manque.append(f"{nom} {val:g}/{j[cle]:g}")

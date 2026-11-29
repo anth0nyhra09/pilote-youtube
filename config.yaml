@@ -70,23 +70,39 @@ objectif:
 business:
   debut: "2026-11-13"            # premières vidéos de la chaîne
   couts_mensuels_eur: 0
-  # Jalons go / no-go. PROPOSÉS par Claude le 29/11/2026 — à valider ou changer par Anthony.
-  jalons_valides_par_anthony: false
+  # Jalons go / no-go. Anthony (29/11/2026) : « le plus rapide qui reste faisable » ; le but est une chaîne
+  # MONÉTISABLE (pas un revenu principal). Point de départ au 29/11 : 5 abonnés, 0 h longues, 1re longue le 01/12.
+  # ou_vues_shorts_90j : seuil alternatif aux heures (règle YouTube « abonnés + heures OU vues Shorts »).
+  jalons_valides_par_anthony: true
   jalons:
+    - nom: "Décollage"
+      date: "2026-12-31"
+      abonnes: 50
+      heures_longues: 25
+      si_rate: "pivot : sujets, titres et miniatures des vidéos longues ; Shorts qui renvoient vers les longues"
     - nom: "Traction"
-      date: "2027-01-31"
-      abonnes: 150
-      heures_longues: 100
-      si_rate: "pivot : changer de sujets et de formats de vidéos longues, revoir titres et miniatures"
-    - nom: "Palier 1 YouTube en vue"
+      date: "2027-02-28"
+      abonnes: 200
+      heures_longues: 500
+      si_rate: "pivot majeur : autre niche ou autre format de vidéo longue, décision avec Anthony"
+    - nom: "Monétisable (YPP palier 1)"
       date: "2027-05-31"
       abonnes: 500
-      heures_longues: 1000
-      si_rate: "pivot majeur : 2e langue (anglais) ou autre niche, décision avec Anthony"
-    - nom: "Rentable"
-      date: "2027-11-30"
-      revenu_mensuel_eur: 50
+      heures_longues: 3000
+      ou_vues_shorts_90j: 3000000
+      si_rate: "dernier délai au 31/08/2027 (jalon suivant), tout l'effort sur les heures des vidéos longues"
+    - nom: "Dernier délai monétisable"
+      date: "2027-08-31"
+      abonnes: 500
+      heures_longues: 3000
+      ou_vues_shorts_90j: 3000000
       si_rate: "arrêt du projet (proposé à Anthony, jamais décidé seul)"
+    - nom: "Pubs YouTube (YPP complet)"
+      date: "2027-11-30"
+      abonnes: 1000
+      heures_longues: 8000
+      ou_vues_shorts_90j: 20000000
+      si_rate: "bonus, pas d'arrêt : si le palier 1 est atteint, on continue"
   # Sources de revenus. statut : active | en_attente_seuil | a_decider | plus_tard | abandonnee
   sources:
     - id: youtube_pub
@@ -100,11 +116,11 @@ business:
     - id: tiktok_rewards
       nom: "TikTok Creator Rewards (vidéos de plus d'1 min)"
       condition: "10 000 abonnés + 100 000 vues sur 30 j ; publication auto = appli TikTok auditée (gratuit)"
-      statut: a_decider
+      statut: plus_tard   # Anthony, 29/11/2026 : YouTube seul pour l'instant
     - id: meta_reels
       nom: "Instagram + Facebook Reels (audience, puis monétisation Facebook sur invitation)"
       condition: "compte pro + publication auto par l'API officielle de Meta (gratuit)"
-      statut: a_decider
+      statut: plus_tard   # Anthony, 29/11/2026 : YouTube seul pour l'instant
     - id: affiliation_livres
       nom: "Liens affiliés vers des livres d'histoire (Amazon Partenaires) dans les descriptions"
       condition: "compte Amazon Partenaires au nom d'Anthony ; mention « lien affilié » obligatoire"

@@ -89,3 +89,14 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - Rythme au 29/11 : ≈ 2 abonnés/semaine → 500 abonnés en 2031 à ce rythme : les vidéos longues doivent changer la donne.
 - Jalons proposés (à valider) : Traction 31/01/2027 (150 abonnés, 100 h) ; Palier 1 en vue 31/05/2027 (500 abonnés,
   1 000 h) ; Rentable 30/11/2027 (≥ 50 €/mois, sinon arrêt proposé).
+
+## 29/11/2026 (21 h) — Jalons accélérés, YouTube seul
+- Anthony : jalons pas assez rapides → « le plus rapide qui reste faisable » ; il veut une chaîne MONÉTISABLE, pas
+  un revenu principal. TikTok / Instagram / Facebook mis de côté : YouTube seul (sources passées en plus_tard).
+- Jalons validés (config.yaml, jalons_valides_par_anthony: true) : Décollage 31/12/2026 (50 abonnés + 25 h longues) ;
+  Traction 28/02/2027 (200 + 500 h) ; Monétisable = palier 1 au 31/05/2027 (500 + 3 000 h ou 3 M vues Shorts/90 j) ;
+  dernier délai 31/08/2027, sinon arrêt PROPOSÉ ; Pubs YouTube 30/11/2027 (1 000 + 8 000 h), bonus sans arrêt.
+  Départ : 5 abonnés, 0 h longues → il faut environ 10 fois le rythme actuel ; c'est ambitieux mais pas impossible.
+- business.py : nouveau seuil alternatif `ou_vues_shorts_90j` (abonnés + heures OU vues Shorts, règle YouTube).
+- Point 2 (Amazon Partenaires) : guide complet envoyé à Anthony (doc « Faits Cachés — Affiliation Amazon Partenaires »).
+  Conseil : s'inscrire après la 10e vidéo longue (vers le 22/12), car Amazon ferme le compte sans 3 ventes en 180 jours.
