@@ -1,0 +1,143 @@
+{
+  "date": "2026-11-29",
+  "releve_du": "2026-11-29",
+  "videos": [
+    {
+      "id": "IEdzwGe_VPs",
+      "titre": "POV : tu as 10 ans, été 98 ⚽🇫🇷 #shorts  #histoire  #pov #football",
+      "type": "short",
+      "publie": "2026-11-16",
+      "age_j": 13,
+      "format": null,
+      "duree_s": 70,
+      "vues": 939,
+      "vues_par_jour": 72.2,
+      "retention_pct": 47.1,
+      "duree_moy_s": 32,
+      "heures": 8.35,
+      "abonnes_1000": 1.1
+    },
+    {
+      "id": "JAjZEphyqJ8",
+      "titre": "POV : tu construis la tour Eiffel en 1888 🗼 #shorts  #histoire  #pov #",
+      "type": "short",
+      "publie": "2026-11-17",
+      "age_j": 12,
+      "format": null,
+      "duree_s": 73,
+      "vues": 1740,
+      "vues_par_jour": 145.0,
+      "retention_pct": 68.8,
+      "duree_moy_s": 50,
+      "heures": 24.17,
+      "abonnes_1000": 1.1
+    },
+    {
+      "id": "bRo1Mj3fq1s",
+      "titre": "POV : tu te réveilles gladiateur à Rome ⚔️ #shorts  #histoire  #pov #r",
+      "type": "short",
+      "publie": "2026-11-18",
+      "age_j": 11,
+      "format": null,
+      "duree_s": 73,
+      "vues": 322,
+      "vues_par_jour": 29.3,
+      "retention_pct": 50.9,
+      "duree_moy_s": 37,
+      "heures": 3.31,
+      "abonnes_1000": 0.0
+    },
+    {
+      "id": "Z3gsar0zdzQ",
+      "titre": "POV : t'es flic le Black Friday de 1961 #shorts  #histoire  #pov  #bla",
+      "type": "short",
+      "publie": "2026-11-20",
+      "age_j": 9,
+      "format": null,
+      "duree_s": 58,
+      "vues": 304,
+      "vues_par_jour": 33.8,
+      "retention_pct": 90.2,
+      "duree_moy_s": 52,
+      "heures": 4.39,
+      "abonnes_1000": 0.0
+    },
+    {
+      "id": "6y2tOBizjc4",
+      "titre": "Tunnel sous la Manche : la fin d'un calvaire maritime #Shorts",
+      "type": "short",
+      "publie": "2026-11-29",
+      "age_j": 0,
+      "format": "avant_apres",
+      "duree_s": 37,
+      "vues": 12,
+      "vues_par_jour": 12.0
+    }
+  ],
+  "experiences": [
+    {
+      "id": "shorts_1min",
+      "nom": "Shorts d'au moins 1 minute (60 à 75 s)",
+      "note": "Référence « avant » = 4 Shorts POV faits à la main (58 à 73 s) + 1 automatique de 37 s. Question : les Shorts automatiques d'1 minute tiennent-ils les spectateurs aussi bien que les POV faits à la main ?",
+      "depuis": "2026-11-30",
+      "videos_avant": 4,
+      "videos_apres": 0,
+      "comparaison": {
+        "duree_s": {
+          "avant": 71.5,
+          "apres": null
+        },
+        "duree_moy_s": {
+          "avant": 43.5,
+          "apres": null
+        },
+        "retention_pct": {
+          "avant": 59.8,
+          "apres": null
+        },
+        "abonnes_1000": {
+          "avant": 0.6,
+          "apres": null
+        },
+        "vues_par_jour": {
+          "avant": 53.0,
+          "apres": null
+        }
+      },
+      "concluable": false,
+      "attente": "il faut 3 vidéos de plus de 72 h de chaque côté (avant : 4, après : 0)"
+    }
+  ],
+  "longues": [],
+  "interpretation": {
+    "constats": [
+      "Le Short Tour Eiffel est le plus performant avec 1 740 vues (145.0/jour), 68.8 % regardé, 50 s en moyenne et 1.1 abonnés/1 000 vues.",
+      "Le Short Black Friday obtient la meilleure rétention avec 90.2 % regardé et 52 s en moyenne, mais réalise 304 vues (33.8/jour) et 0.0 abonnés/1 000 vues.",
+      "Le Short Été 98 génère 939 vues (72.2/jour), 47.1 % regardé, 32 s en moyenne et 1.1 abonnés/1 000 vues.",
+      "Le Short Gladiateur enregistre 322 vues (29.3/jour), 50.9 % regardé, 37 s en moyenne et 0.0 abonnés/1 000 vues.",
+      "Aucune vidéo longue n'a été publiée à ce jour, empêchant la progression vers les 3 000 heures requises pour la monétisation."
+    ],
+    "experiences": [
+      {
+        "id": "Shorts d'au moins 1 minute (60 à 75 s)",
+        "verdict": "attendre",
+        "pourquoi": "L'expérience comporte 4 vidéos de plus de 72 h avant et 0 après, elle est donc PAS ENCORE CONCLUABLE."
+      }
+    ],
+    "actions": [
+      {
+        "action": "Produire et publier les premières vidéos longues pour entamer le compteur d'heures de visionnage.",
+        "agent": "tous",
+        "preuve": "0 vidéo longue publiée à ce jour."
+      },
+      {
+        "action": "Reprendre les mécanismes d'accroche du Short Tour Eiffel pour stimuler les abonnements.",
+        "agent": "scenariste",
+        "preuve": "1 740 vues, 145.0/jour et 1.1 abonnés/1 000 vues pour le Short Tour Eiffel."
+      }
+    ],
+    "regles": [],
+    "message": "Bonjour Anthony. La Tour Eiffel mène les résultats avec 1 740 vues et 1.1 abonnés/1 000 vues, et Black Friday enregistre 90.2 % regardé.\nL'expérience Shorts +1 min est à attendre (0 vidéo de plus de 72 h publiées après).\nPriorité stratégique : lancer les vidéos longues pour cumuler les 3 000 heures requis pour la monétisation."
+  },
+  "texte": "Relevé du 2026-11-29 (chiffres exacts, calculés par le code)\n\n# Vidéos\n- [short] 2026-11-16 (13 j) « POV : tu as 10 ans, été 98 ⚽🇫🇷 #shorts  #histoire  #pov #football » 70 s | 939 vues, 72.2/jour | 47.1 % regardé, 32 s en moyenne | 1.1 abonnés/1 000 vues | format ?\n- [short] 2026-11-17 (12 j) « POV : tu construis la tour Eiffel en 1888 🗼 #shorts  #histoire  #pov # » 73 s | 1740 vues, 145.0/jour | 68.8 % regardé, 50 s en moyenne | 1.1 abonnés/1 000 vues | format ?\n- [short] 2026-11-18 (11 j) « POV : tu te réveilles gladiateur à Rome ⚔️ #shorts  #histoire  #pov #r » 73 s | 322 vues, 29.3/jour | 50.9 % regardé, 37 s en moyenne | 0.0 abonnés/1 000 vues | format ?\n- [short] 2026-11-20 (9 j) « POV : t'es flic le Black Friday de 1961 #shorts  #histoire  #pov  #bla » 58 s | 304 vues, 33.8/jour | 90.2 % regardé, 52 s en moyenne | 0.0 abonnés/1 000 vues | format ?\n- [short] 2026-11-29 (0 j) « Tunnel sous la Manche : la fin d'un calvaire maritime #Shorts » 37 s | 12 vues, 12.0/jour | ? % regardé, ? s en moyenne | ? abonnés/1 000 vues | format avant_apres\n\n# Expériences (médianes, vidéos de plus de 72 h)\n- Shorts d'au moins 1 minute (60 à 75 s) (depuis le 2026-11-30) : 4 vidéos avant, 0 après → PAS ENCORE CONCLUABLE : il faut 3 vidéos de plus de 72 h de chaque côté (avant : 4, après : 0)\n    (Référence « avant » = 4 Shorts POV faits à la main (58 à 73 s) + 1 automatique de 37 s. Question : les Shorts automatiques d'1 minute tiennent-ils les spectateurs aussi bien que les POV faits à la main ?)\n    durée de la vidéo (s) : avant 71.5 → après None\n    s regardées en moyenne : avant 43.5 → après None\n    % regardé : avant 59.8 → après None\n    abonnés pour 1 000 vues : avant 0.6 → après None\n    vues/jour : avant 53.0 → après None\n\n# Vidéos longues\n(aucune vidéo longue publiée pour l'instant)"
+}
