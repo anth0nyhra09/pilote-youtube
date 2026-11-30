@@ -406,3 +406,28 @@ Chaque session Claude ajoute ses décisions en bas, datées.
     quotidien français, les lieux français, les vieilles catastrophes et affaires françaises ; titres concrets ; > 15 min
     possible. Veilleur long + programmateur long enrichis. Le lien « vidéo associée » d'un Short vers une longue ne se
     règle pas par l'API (seulement dans YouTube Studio) ; le lien d'un Short envoie peu de monde : son rôle = abonnés.
+
+## 30/11/2026 (22 h) — Agent « Expert algorithme YouTube »
+- Anthony : « un agent expert en algorithme YouTube qui aide à faire les bons choix, qui va très loin et décèle les
+  moindres subtilités pour aider tous les autres agents ».
+- Recherche faite (sources officielles 2025-2026) → `data/connaissances/algorithme.json` : 27 principes datés et sourcés
+  (Beaupré/Creator Insider 01/09/2026, politique « contenu générique ou répétitif » 13/07/2026, comptage des vues du
+  24/08/2026, YPP 2027, API Reporting « Reach » du 15/01/2026…), niveaux officiel / constaté / interne.
+- Créé : `pipeline/algorithme.py` (signaux calculés par le code, 0 requête), `prompts/expert_algorithme.md` (1 requête),
+  outil `algorithme` (outils.yml), étape du bilan du lundi avant le Stratège (qui lit son diagnostic) + lignes 🧠/🙋 dans
+  le Telegram. Consignes par agent → `data/algorithme/analyse.json`, injectées dans le contexte de l'agent visé
+  (`identite.algorithme_texte`), périmées après 14 jours. Config : `algorithme` dans config.yaml.
+- 3 pièges trouvés dans nos chiffres actuels : (1) depuis le 24/08/2026 les vues publiques comptent dès la 1re image,
+  mais durée moyenne/rétention/clic/YPP sont en vues engagées → le Statisticien calcule `heures = vues × durée moyenne`,
+  ce qui SURESTIME les heures (et l'analyste/le relanceur raisonnent en vues publiques) ; (2) « SUBSCRIBER » dans les
+  sources de trafic = Accueil + fil Abonnements, pas les abonnés (le Stratège le lisait brut) ; (3) abonnés par vidéo =
+  seulement ceux pris sur sa page de lecture. L'Expert, lui, utilise les vues engagées et les heures réelles.
+- Impressions et taux de clic : l'Expert crée seul les tâches de rapport YouTube Reporting (30 jours d'historique sous
+  ~48 h). Si l'API n'est pas activée dans Google Cloud, il envoie à Anthony le lien d'activation (1 clic, gratuit).
+- Pas touché ce soir (veille de la 1re vraie longue, règle du 30/11) : statisticien, analyste, relanceur, youtube.py.
+  **À faire mercredi 02/12 (jour d'essai)** : passer le Statisticien et l'analyste aux heures réelles
+  (estimatedMinutesWatched) et aux vues engagées (engagedViews), puis simulations ; lancer l'outil `algorithme` en réel
+  et lire sa 1re analyse.
+- Tests : `python tests/test_algorithme.py` (14 vérifications), bilan simulé, simulations Short et longue avec consignes
+  présentes : OK ; data/ inchangé (hors savoir ajouté).
+

@@ -285,6 +285,19 @@ def lancer(cfg: dict) -> int:
         except Exception as e:  # noqa: BLE001
             log(f"  ! {nom_agent} : {str(e)[:150]}")
 
+    # Expert algorithme (30/11) : ce que l'algorithme « voit » de chaque vidéo → consignes par agent, lues par le Stratège
+    algo: dict = {}
+    if (cfg.get("algorithme") or {}).get("actif", True):
+        log("▶ Expert algorithme YouTube")
+        try:
+            from . import algorithme
+
+            ch0 = rapport.get("chaine") or {}
+            algo = algorithme.lancer(cfg, g, yt, rapport.get("videos"), histo,
+                                     {k: ch0.get(k) for k in ("monetisation", "semaine", "28_jours", "sources_trafic_28j")})
+        except Exception as e:  # noqa: BLE001
+            log(f"  ! expert algorithme : {str(e)[:150]}")
+
     # stratégie de la semaine
     ancienne = STRATEGIE.read_text(encoding="utf-8") if STRATEGIE.exists() else "(aucune)"
     ch, conc = rapport.get("chaine", {}), rapport.get("concurrents", {})
@@ -305,6 +318,10 @@ def lancer(cfg: dict) -> int:
                + "\n\n# Statisticien (chiffres exacts et verdicts)\n" + json.dumps(
                    stat.get("interpretation") or {}, ensure_ascii=False)[:2500]
                + "\n\n# Autopsie (meilleure contre moins bonne vidéo)\n" + json.dumps(autopsie_r, ensure_ascii=False)[:2000]
+               + "\n\n# Expert algorithme YouTube (lecture des signaux : surfaces, vues engagées, voisinage, risques ; "
+               "NB : la source « SUBSCRIBER » = Accueil + fil Abonnements, pas les abonnés)\n" + json.dumps(
+                   {k: algo.get(k) for k in ("diagnostic", "lecture_surfaces", "subtilites", "consignes", "risques",
+                                             "mots_cles")}, ensure_ascii=False)[:3500]
                + "\n\n# Ce qu'ont appris le Coach et le Décortiqueur\n" + connaissances_texte()
                + "\n\n# Carnet de leçons\n" + (lecons_texte() or "(vide)")
                + "\n\n# Échecs des 14 derniers jours\n" + "\n".join(
@@ -377,6 +394,13 @@ def lancer(cfg: dict) -> int:
         lignes += statisticien.message(stat)
     if autopsie_r.get("message"):
         lignes += ["", "🔬 " + autopsie_r["message"]]
+    if algo:
+        try:
+            from . import algorithme
+
+            lignes += algorithme.message(algo)
+        except Exception as e:  # noqa: BLE001
+            log(f"  ! message expert algorithme : {str(e)[:150]}")
     if s.get("message"):
         lignes += ["", s["message"]]
     if s.get("objectif_semaine"):

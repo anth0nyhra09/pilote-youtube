@@ -405,6 +405,19 @@ agents_plus:
     langues: [en, es]
   series:                        # Programmateur de séries : calendrier des 3 prochains épisodes au bilan du lundi
     actif: true
+# Expert algorithme YouTube (30/11, Anthony : « un agent expert en algorithme qui aide tous les autres agents ») :
+# signaux réels lus par le code (vues ENGAGÉES, heures réelles, surfaces, recherche, voisinage, vitesse, public,
+# impressions/clic si l'API YouTube Reporting est activée), savoir officiel (data/connaissances/algorithme.json),
+# puis 1 requête Gemini au bilan du lundi → consignes par agent (data/algorithme/analyse.json), lues par chaque agent.
+algorithme:
+  actif: true
+  consignes_aux_agents: true     # les consignes arrivent dans le contexte de l'agent visé (0 requête de plus par vidéo)
+  consignes_valables_jours: 14   # au-delà, consignes périmées : plus transmises
+  videos_max: 20                 # vidéos lues (les plus récentes, hors vidéos exclues)
+  vitesse_max: 12                # vidéos dont on lit la diffusion jour par jour
+  jours: 28                      # fenêtre des sources, recherche, voisinage, public
+  reporting: true                # impressions et taux de clic (API YouTube Reporting, rapports « Reach »)
+  dispersion_n: 10               # dernières vidéos pour mesurer la dispersion de la ligne éditoriale
 # Gardien des quotas (gemini.py) : data/quotas/<workflow>.json garde les modèles épuisés de la fenêtre 9 h → 9 h ;
 # les agents facultatifs ci-dessous sont sautés quand les 2 meilleurs modèles texte sont épuisés.
 quotas:

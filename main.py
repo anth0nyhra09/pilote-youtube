@@ -362,6 +362,7 @@ def main() -> int:
     sub.add_parser("verif-youtube", help="vérifie l'autorisation YouTube (rien n'est publié)")
     sub.add_parser("commentaires", help="répond aux commentaires des spectateurs (voix du Gardien)")
     sub.add_parser("statisticien", help="chiffres exacts, expériences avant/après, courbes de rétention")
+    sub.add_parser("algorithme", help="Expert algorithme YouTube : signaux réels, diagnostic, consignes par agent")
     sub.add_parser("bilan")
     sub.add_parser("message")
     g = sub.add_parser("gardien")
@@ -414,6 +415,21 @@ def main() -> int:
         t = statisticien.lancer(cfg, Gemini(cfg, Compteur(0)), YouTube())
         log("\n".join(statisticien.message(t)))
         return 0
+    if a.cmd == "algorithme":
+        from pipeline import algorithme
+        from pipeline.gemini import Gemini
+        from pipeline.orchestre import notifier
+        from pipeline.youtube import YouTube
+
+        cfg = load_config()
+        r = algorithme.lancer(cfg, Gemini(cfg, Compteur(0)), YouTube())
+        texte = "\n".join(["🧠 Expert algorithme YouTube — Faits Cachés"] + algorithme.message(r)[1:])
+        if r.get("consignes"):
+            notifier(texte)
+        log(texte)
+        log(json.dumps({k: r.get(k) for k in ("diagnostic", "subtilites", "consignes", "risques", "demandes_anthony")},
+                       ensure_ascii=False, indent=1)[:6000])
+        return 0 if r.get("consignes") or r.get("signaux") else 1
     if a.cmd == "bilan":
         from pipeline import bilan
 

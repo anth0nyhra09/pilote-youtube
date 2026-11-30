@@ -145,7 +145,21 @@ def bloc_identite(cfg: dict) -> str:
             f"Présentateur : {g.get('nom', '')}. {g.get('role', '')}")
 
 
+def algorithme_texte(cfg: dict, pour: str = "tous") -> str:
+    """Consignes de l'Expert algorithme YouTube destinées à cet agent (30/11). Vide si absentes ou périmées."""
+    try:
+        c = cfg.get("algorithme") or {}
+        if not c.get("actif", True) or not c.get("consignes_aux_agents", True):
+            return ""
+        from .algorithme import consignes_texte
+
+        return consignes_texte(pour, {pour, "tous", *ALIAS.get(pour, ())}, int(c.get("consignes_valables_jours", 14)))
+    except Exception:  # noqa: BLE001
+        return ""
+
+
 def contexte_agents(cfg: dict, pour: str = "tous") -> str:
-    """Identité + stratégie de la semaine + savoir du Coach et du Décortiqueur, en un bloc pour les agents."""
-    morceaux = [bloc_identite(cfg), lecons_texte(pour), strategie_texte(), connaissances_texte(pour)]
+    """Identité + stratégie de la semaine + savoir du Coach et du Décortiqueur + consignes de l'Expert algorithme."""
+    morceaux = [bloc_identite(cfg), lecons_texte(pour), strategie_texte(), connaissances_texte(pour),
+                algorithme_texte(cfg, pour)]
     return "\n\n".join(m for m in morceaux if m)

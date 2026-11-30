@@ -234,6 +234,19 @@ def fake_llm(agent: str, user: str) -> str:
              "a_tester": ["accroche en question"], "message": "Autopsie de test."}
     elif agent == "relanceur":
         r = {"titre": "Le secret que personne n'a vu pendant 800 ans", "angle": "révélation"}
+    elif agent == "expert_algorithme":
+        r = {"diagnostic": "test", "lecture_surfaces": ["test"],
+             "videos": [{"id": "v1", "titre": "test", "etat": "testee", "lecture": "test", "levier": "test"}],
+             "subtilites": ["SUBSCRIBER = Accueil, pas les abonnés"],
+             "consignes": [{"agent": "veilleur", "type": "longue", "consigne": "Sujets intemporels très connus",
+                            "pourquoi": "tirage_par_session", "priorite": 5},
+                           {"agent": "relanceur", "type": "longue", "consigne": "Nom du sujet en tête du titre",
+                            "pourquoi": "recherche", "priorite": "4"},
+                           {"agent": "inconnu", "type": "x", "consigne": "Accroche en 1 seconde", "priorite": 9}],
+             "risques": [{"risque": "titres au même moule", "gravite": "moyenne", "parade": "varier"}],
+             "experiences": [], "mots_cles": ["test"],
+             "demandes_anthony": [{"demande": "Activer l'API YouTube Reporting", "pourquoi": "test", "temps": "1 min"}],
+             "message": "Algorithme de test."}
     elif agent == "statisticien":
         r = {"constats": ["test"], "experiences": [{"id": "shorts_1min", "verdict": "attendre", "pourquoi": "test"}],
              "actions": [{"action": "test", "agent": "scenariste", "preuve": "test"}], "regles": [],
@@ -357,12 +370,21 @@ def fake_analytics(metrics: str, dimensions: str | None) -> list[dict]:
     if dimensions == "elapsedVideoTimeRatio":  # courbe de rétention : décrochage net vers 40 %
         return [{"elapsedVideoTimeRatio": k / 100, "audienceWatchRatio": (0.75 if k < 40 else 0.45) - k * 0.002,
                  "relativeRetentionPerformance": 0.52} for k in range(1, 101)]
+    if dimensions == "insightTrafficSourceDetail":
+        return [{"insightTrafficSourceDetail": d, **base} for d in ("tunnel sous la manche", "dQw4w9WgXcQ", "/")]
+    if dimensions == "subscribedStatus":
+        return [{"subscribedStatus": "SUBSCRIBED", **base}, {"subscribedStatus": "UNSUBSCRIBED", **base}]
+    if dimensions == "ageGroup,gender":
+        return [{"ageGroup": "age25-34", "gender": "male", "viewerPercentage": 40.0},
+                {"ageGroup": "age35-44", "gender": "female", "viewerPercentage": 25.0}]
+    if dimensions == "country":
+        return [{"country": "FR", **base}, {"country": "BE", **base}]
     if dimensions == "insightTrafficSourceType":
         return [{"insightTrafficSourceType": "SHORTS", **base}, {"insightTrafficSourceType": "RELATED_VIDEO", **base}]
     if dimensions == "video":
         return [{"video": "TEST_VIDEO_ID", **base}]
     if dimensions == "day":
-        return [{"day": "2026-11-23", **base}]
+        return [{"day": f"2026-11-{d:02d}", **{m: 120 - 8 * abs(d - 22) for m in noms}} for d in range(18, 30)]
     return [base]
 
 

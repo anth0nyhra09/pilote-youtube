@@ -111,6 +111,22 @@
   à l'instant sur YouTube, ses actions passent aux agents de la vidéo (`statistiques.avant_production`). Il n'ajoute
   des règles au carnet qu'au bilan du lundi.
 
+## Expert algorithme YouTube (Anthony, 30/11 : « un expert qui aide tous les autres agents à faire les bons choix »)
+- `pipeline/algorithme.py` + `prompts/expert_algorithme.md` + savoir `data/connaissances/algorithme.json` (principes
+  OFFICIELS datés et sourcés, « constatés » ou « internes » ; à tenir à jour par Claude à chaque bilan).
+- Code (0 requête) : vues ENGAGÉES vs publiques, heures réelles (estimatedMinutesWatched), surfaces par vidéo, mots tapés
+  en recherche, vidéos voisines (Suggestions), vitesse jour par jour (2e vague), public, dispersion de la ligne, titres
+  au même moule, impressions + taux de clic (API YouTube Reporting, rapports « Reach »). → `data/algorithme/signaux.json`.
+- IA (1 requête, bilan du lundi avant le Stratège, ou outil `algorithme`) → `data/algorithme/analyse.json` : diagnostic,
+  subtilités, consignes PAR AGENT (arrivent dans le contexte de l'agent visé via `identite.contexte_agents`, périmées
+  après 14 jours), risques, expériences proposées, 2 demandes à Anthony au plus. Ne bloque jamais une vidéo.
+- **Pièges de mesure à connaître** (vérifiés le 30/11) : depuis le 24/08/2026 les vues publiques comptent dès la 1re
+  image ; durée moyenne, rétention, clic et YPP sont en vues ENGAGÉES → « vues × durée moyenne » SURESTIME les heures.
+  Source « SUBSCRIBER » de l'API = Accueil + fil Abonnements, PAS les abonnés. subscribersGained par vidéo = abonnements
+  pris sur sa page de lecture seulement. Lien « vidéo associée » d'un Short : Studio seulement (pas d'API).
+- Si `portee = api_desactivee` : Anthony doit activer « YouTube Reporting API » dans le projet Google Cloud
+  pilote-youtube-516212 (1 clic, gratuit) ; le message Telegram lui donne le lien.
+
 ## Jours J et jours d'essai (Anthony, 29/11)
 - Jours J = mardi, jeudi, samedi (vidéo longue). **Les autres jours servent à tester** pour être opérationnel les
   jours J : nouveautés et corrections essayées en réel SANS publier.
@@ -130,6 +146,6 @@
 - `commentaires.yml` : le Gardien répond aux commentaires 2 fois par jour (10 h 13, 21 h 29), 15 réponses/jour
   au plus, spam ignoré, cas délicats signalés à Anthony sur Telegram (`data/commentaires.json`, prompt `repondeur`).
   L'API ne permet ni « j'aime » ni cœur sur un commentaire : c'est Anthony, dans l'appli YouTube Studio.
-- `bilan.yml` : bilan le lundi 6 h 41 (stats, Statisticien, Autopsie, Coach, Décortiqueur, Stratège → Telegram) ; un push de
+- `bilan.yml` : bilan le lundi 6 h 41 (stats, Statisticien, Autopsie, Coach, Décortiqueur, Expert algorithme, Stratège → Telegram) ; un push de
   `data/bilan/message.md` envoie ce message sur Telegram.
 - Tâche programmée Claude « Bilan hebdo chaîne Faits Cachés » : lundi 10 h 23, relit tout, corrige, ajuste, rend compte.

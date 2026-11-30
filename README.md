@@ -55,6 +55,9 @@ directeur_artistique → controle_image → monteur → controle_final → commu
   progression vers la monétisation) → **Autopsie** (regarde la meilleure et la moins bonne vidéo) → **Coach**
   (étudie les vidéos qui expliquent comment faire grandir une chaîne) → **Décortiqueur** (regarde les débuts des
   vidéos concurrentes qui cartonnent) → **Stratège** (stratégie de la semaine + règles apprises) → Telegram.
+- **Expert algorithme YouTube** (bilan du lundi, ou outil `algorithme`) : lit ce que l'algorithme « voit » de chaque
+  vidéo (vues engagées, heures réelles, surfaces, recherche, vidéos voisines, vitesse, impressions et clic) avec un
+  savoir officiel daté (`data/connaissances/algorithme.json`), puis donne des consignes à chaque agent.
 - **Carnet de leçons** `data/lecons.json` : règles prouvées par les chiffres et erreurs corrigées, jamais refaites.
 
 ## Garde-fous automatiques
