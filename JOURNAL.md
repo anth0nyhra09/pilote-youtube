@@ -314,3 +314,11 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   je te laisse gérer les quotas et les problèmes ». Décision : vrai crash test de la longue ce soir vers 19 h 25, APRÈS
   le Short de 18 h 30 (même fenêtre de quotas Gemini 9 h → 9 h : le Short publié passe d'abord ; la longue de demain
   9 h 13 a une fenêtre neuve). But : valider en réel les étapes 6 à 12 avant demain.
+- 30/11 (15 h 50) : Anthony : « s'il reste des quotas en fin de journée, profites-en pour tester, ou commence à
+  produire les vidéos longues à l'avance pour garder un maximum de quota le jour J ». Décisions :
+  - quota restant le soir = tests en réel (crash test, outils), jamais sur la fenêtre du jour J ;
+  - **À FAIRE après la 1re longue réussie (mardi 1/12) : production d'avance.** La veille d'un jour J (lun/mer/ven),
+    le soir, fabriquer la longue (sujet « intemporel », pas d'actualité) et la garder prête (artefact GitHub ou
+    brouillon privé). Le jour J à 9 h 13, si une vidéo prête, contrôlée et de moins de 36 h existe, on l'envoie au lieu
+    de tout refaire ; sinon fabrication normale. Pas branché avant mardi : on ne change pas le chemin du jour J la
+    veille de la 1re vraie longue.
