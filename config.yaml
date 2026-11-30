@@ -349,8 +349,10 @@ modeles:
   # SECOURS (Anthony, 30/11 : « plus de marge sans dégrader la qualité ») : utilisés SEULEMENT quand tous les modèles
   # « texte » ci-dessus sont épuisés ou en panne, et jamais pour les agents qui regardent une image, un son ou une
   # vidéo. Gemma = même clé Gemini, quota séparé bien plus large ; github: = GitHub Models, jeton Actions (gratuit).
-  # Vérifiés par l'outil « secours » (data/modeles_secours.json).
-  secours: [gemma-4-31b-it, gemma-4-26b-a4b-it, "github:openai/gpt-4.1", "github:openai/gpt-4.1-mini"]
+  # Vérifiés par l'outil « secours » (data/modeles_secours.json). 30/11 : Gemma 4 répond juste (31b parfois surchargé) ;
+  # GitHub Models répond « OK » en texte brut à tout appel depuis Actions (service inactif) → retiré ; le code reste
+  # prêt (préfixe github:), à remettre si l'outil « secours » le trouve un jour fonctionnel.
+  secours: [gemma-4-31b-it, gemma-4-26b-a4b-it]
   # 2.5-flash-preview-tts en tête (Charon 10/10 au crash test) ; 3.1-flash-tts-preview répondait sans audio : en dernier
   voix: [gemini-2.5-flash-preview-tts, gemini-3.8-flash-tts, gemini-3.8-flash-lite-tts, gemini-3.1-flash-tts-preview]
   image: "@cf/black-forest-labs/flux-2-klein-4b"

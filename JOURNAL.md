@@ -272,3 +272,6 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - Écarté : plusieurs projets/comptes Google pour multiplier les quotas (contraire aux conditions de Google, risque
   de perdre la clé). Outil `secours` → data/modeles_secours.json (test réel avec une question piège) ;
   `tests/test_secours.py` (sans réseau). Simulation Short OK.
+- Test réel (outil secours, 3 passages) : gemma-4-31b-it juste 2 fois sur 3 (1 fois surchargé), gemma-4-26b-a4b-it
+  juste 3 fois sur 3 (8 à 53 s). GitHub Models répond « OK » en texte brut à TOUT appel (catalogue compris) depuis
+  Actions → service inactif, retiré de la liste (code gardé, préfixe github:). Liste finale : les 2 Gemma.

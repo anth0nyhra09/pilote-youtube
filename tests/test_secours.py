@@ -48,11 +48,18 @@ r = g.ask_json("verificateur", "s", "u")
 assert r == {"ok": secours[0]}, r
 print("✅ Gemini épuisés : relais par", secours[0])
 
-# 3. Gemini + Gemma épuisés : GitHub Models
+# 3. Gemini + Gemma épuisés : GitHub Models s'il est dans la liste, sinon erreur claire comme avant
 g = nouveau(set(texte) | {m for m in secours if m.startswith("gemma")})
-r = g.ask_json("verificateur", "s", "u")
-assert r["ok"].startswith("github:"), r
-print("✅ Gemini + Gemma épuisés : relais par", r["ok"])
+if any(m.startswith("github:") for m in secours):
+    r = g.ask_json("verificateur", "s", "u")
+    assert r["ok"].startswith("github:"), r
+    print("✅ Gemini + Gemma épuisés : relais par", r["ok"])
+else:
+    try:
+        g.ask_json("verificateur", "s", "u")
+        raise SystemExit("❌ aucun modèle ne devait répondre")
+    except RuntimeError:
+        print("✅ Gemini + Gemma épuisés : erreur claire (rattrapages prévus par le calendrier)")
 
 # 4. agent avec image : jamais de secours (erreur comme avant plutôt qu'un modèle aveugle)
 g = nouveau(set(texte))
