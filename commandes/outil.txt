@@ -1,2 +1,2 @@
 secours
-2026-11-30_1244 2e test (diagnostic GitHub Models)
+2026-11-30_1248 3e test (en-têtes GitHub)

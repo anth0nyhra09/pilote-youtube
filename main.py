@@ -254,8 +254,13 @@ def cmd_secours() -> int:
     if jeton:
         try:
             r = requests.get("https://models.github.ai/catalog/models", timeout=30,
-                             headers={"Authorization": f"Bearer {jeton}", "Accept": "application/vnd.github+json"})
-            catalogue = sorted(m.get("id", "") for m in r.json()) if r.status_code == 200 else [f"HTTP {r.status_code}"]
+                             headers={"Authorization": f"Bearer {jeton}", "Accept": "application/vnd.github+json",
+                                      "X-GitHub-Api-Version": "2022-11-28"})
+            try:
+                catalogue = sorted(m.get("id", "") for m in r.json())
+            except ValueError:
+                catalogue = [f"HTTP {r.status_code} {r.headers.get('content-type')} {r.url} {r.text[:80]!r}",
+                             f"redirections : {[h.status_code for h in r.history]}"]
         except Exception as e:  # noqa: BLE001
             catalogue = [f"erreur {str(e)[:80]}"]
     for m in ("gemma-4-31b-it", "gemma-4-26b-a4b-it", "github:openai/gpt-4.1", "github:openai/gpt-4.1-mini",

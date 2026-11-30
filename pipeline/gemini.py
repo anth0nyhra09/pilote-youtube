@@ -109,9 +109,10 @@ class Gemini:
             body["response_format"] = {"type": "json_object"}
         for essai in range(3):
             try:
-                r = requests.post(GITHUB_MODELS, json=body, timeout=(15, 180),
+                r = requests.post(GITHUB_MODELS, json=body, timeout=(15, 180), allow_redirects=False,
                                   headers={"Authorization": f"Bearer {self.jeton_github}",
-                                           "Accept": "application/vnd.github+json"})
+                                           "Accept": "application/vnd.github+json",
+                                           "X-GitHub-Api-Version": "2022-11-28"})
             except requests.RequestException:
                 if essai == 2:
                     raise
@@ -121,12 +122,12 @@ class Gemini:
                 try:
                     d = r.json()
                 except ValueError:
-                    raise RuntimeError(f"réponse illisible ({r.headers.get('content-type')}) : {r.text[:200]!r}")
+                    raise RuntimeError(f"réponse illisible ({r.headers.get('content-type')}, {r.url}) : {r.text[:120]!r}")
                 txt = ((d.get("choices") or [{}])[0].get("message") or {}).get("content") or ""
                 if not txt.strip():
                     raise RuntimeError("réponse vide")
                 return txt
-            if r.status_code in (401, 403, 404):
+            if r.status_code in (301, 302, 307, 308, 401, 403, 404):
                 raise QuotaEpuise(f"{model} indisponible (HTTP {r.status_code})")
             if r.status_code == 429:
                 raise QuotaEpuise(f"{model} : limite gratuite atteinte")
