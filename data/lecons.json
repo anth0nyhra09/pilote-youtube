@@ -56,7 +56,7 @@
       "source": "autopsie du 30/11, corrigée par le bilan Claude"
     },
     {
-      "regle": "Durée des Shorts : 60 à 75 s, décidé par Anthony le 29/11 (expérience shorts_1min en cours). Aucun agent ne raccourcit sous 60 s tant que l'expérience n'a pas de verdict.",
+      "regle": "Durée des Shorts : 60 à 75 s pour l'instant (test d'Anthony, expérience shorts_1min). Personne ne la change avant le verdict du Statisticien ; ensuite, c'est lui qui choisit la durée.",
       "pour": "tous",
       "preuve": "Décision d'Anthony 29/11 ; une règle « 35-45 s » tirée le 30/11 d'un seul Short de moins de 24 h a été retirée.",
       "depuis": "2026-11-30",

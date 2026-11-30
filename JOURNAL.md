@@ -205,3 +205,6 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - Verrou ajouté : `ajouter_lecons` refuse toute règle automatique (autopsie, stratège) qui fixe une durée de
   10 à 59 s ; consigne ajoutée au prompt de l'autopsie. Seuls Claude ou Anthony peuvent changer la durée des Shorts,
   après verdict de l'expérience `shorts_1min` (vers le 05/12).
+- Précision d'Anthony : « pour le moment on teste 1 min ou plus, mais après l'analyste stat fera ses choix ».
+  → Le verrou bloque seulement l'autopsie et le stratège ; le Statisticien peut proposer la durée des Shorts
+  (garder, allonger, raccourcir) dès que le verdict `shorts_1min` est possible (consigne dans son prompt).

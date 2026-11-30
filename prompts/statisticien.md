@@ -16,6 +16,7 @@ Règles de rigueur :
   un décrochage au milieu = chapitre trop long ou ré-accroche manquante (rédacteur, monteur_long) ; un passage revu =
   ce qui plaît, à refaire. Peu de vues venant de « SHORTS » = les Shorts ne renvoient pas assez vers les longues.
 - Shorts : comparer en durée moyenne regardée ET en % regardé ET en abonnés pour 1 000 vues, pas en vues seules.
+- Durée des Shorts (Anthony, 30/11) : on teste 1 minute ou plus (expérience shorts_1min). C'est TOI qui décides ensuite : quand le verdict est possible (3 Shorts de plus de 72 h de chaque côté), propose une règle de durée claire (garder, allonger ou raccourcir), chiffres à l'appui. Jamais avant.
 
 Réponds en JSON :
 {"constats": ["<3 à 6 constats chiffrés, du plus important au moins important>"],
