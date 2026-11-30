@@ -118,7 +118,11 @@ class Gemini:
                 time.sleep(5)
                 continue
             if r.status_code == 200:
-                txt = ((r.json().get("choices") or [{}])[0].get("message") or {}).get("content") or ""
+                try:
+                    d = r.json()
+                except ValueError:
+                    raise RuntimeError(f"réponse illisible ({r.headers.get('content-type')}) : {r.text[:200]!r}")
+                txt = ((d.get("choices") or [{}])[0].get("message") or {}).get("content") or ""
                 if not txt.strip():
                     raise RuntimeError("réponse vide")
                 return txt
