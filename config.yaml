@@ -426,6 +426,14 @@ statistiques:
       metriques: [heures, duree_moy_s, abonnes_1000, retention_pct, vues_par_jour]
       seuil_apres: 6               # 6 vidéos longues de plus de 72 h (≈ 2 semaines)
       comparer: modele
+    - id: horaires
+      nom: "Horaires de publication (longues mar/jeu/sam 17 h 30, Shorts 18 h 30) à affiner"
+      depuis: "2026-12-01"
+      type: longue
+      note: "Anthony, 30/11 : horaires choisis par bon sens (1-2 h avant le pic du soir, Short 1 h après la longue pour l'aiguilleur), jamais testés. À affiner selon les retours : comparer les créneaux ; piste n° 1 = samedi 14 h-15 h (public du week-end plus tôt). Ne changer qu'avec 3 vidéos de plus de 72 h par créneau, ou avec le tableau « Quand vos spectateurs sont sur YouTube » de YouTube Studio (capture d'Anthony)."
+      metriques: [vues_par_jour, heures, abonnes_1000, duree_moy_s]
+      seuil_apres: 9
+      comparer: creneau
 
 # --- Réponses aux commentaires des spectateurs (workflow commentaires.yml, 2 passages par jour) -------
 commentaires:

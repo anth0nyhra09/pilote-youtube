@@ -325,3 +325,7 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - 30/11 (16 h) : 3 directives permanentes d'Anthony, écrites en tête de CLAUDE.md : quotas longue J > Shorts > reste
   (tests et longues préparées d'avance) ; au moindre doute, audit complet + corrections sans lui ; agents enrichis en
   continu par Claude à partir des chiffres réels.
+- 30/11 (16 h 30) : horaires de publication (longues 17 h 30, Shorts 18 h 30) = choix de bon sens jamais testé.
+  Anthony : « garde ce choix d'heures à affiner selon les retours ». Expérience `horaires` (config.yaml, comparaison par
+  créneau de Paris, statisticien) ; piste n° 1 : samedi 14 h-15 h. Tableau « Quand vos spectateurs sont sur YouTube »
+  de Studio à demander à Anthony dès qu'il apparaît.

@@ -57,6 +57,11 @@ def mesures(videos: list[dict], aujourd: dt.date | None = None) -> list[dict]:
                     + dt.timedelta(hours=24)
             pub = pub if pub.tzinfo else pub.replace(tzinfo=dt.timezone.utc)
             m["age_h"] = round(max((dt.datetime.now(dt.timezone.utc) - pub).total_seconds(), 0) / 3600, 1)
+            if len(iso) > 10:  # créneau de publication (heure de Paris) pour l'expérience « horaires »
+                from zoneinfo import ZoneInfo
+
+                loc = pub.astimezone(ZoneInfo("Europe/Paris"))
+                m["creneau"] = ("lun", "mar", "mer", "jeu", "ven", "sam", "dim")[loc.weekday()] + f" {loc.hour}h"
         except Exception:  # noqa: BLE001
             m["age_h"] = max(age_j - 1, 0) * 24
         if v.get("retention_pct") is not None:
@@ -96,10 +101,10 @@ def experiences(cfg: dict, ms: list[dict]) -> list[dict]:
         if not r["concluable"] and seuil and len(avant) < n_min:
             r["mode"] = "apres_seul"
             r["concluable"] = len(apres) >= int(seuil)
-        if e.get("comparer") == "modele":  # comparaison des modèles entre eux (médianes par modèle)
+        if e.get("comparer") in ("modele", "creneau"):  # comparaison entre modèles ou entre créneaux (médianes)
             par = {}
             for m in apres:
-                par.setdefault(m.get("modele") or "?", []).append(m)
+                par.setdefault(m.get(e["comparer"]) or "?", []).append(m)
             r["par_modele"] = {k: {"videos": len(v), **{x: _mediane([m.get(x) for m in v])
                                                         for x in e.get("metriques", list(METRIQUES))}}
                                for k, v in par.items()}
@@ -205,7 +210,7 @@ def _texte(t: dict) -> str:
         for k, c in e["comparaison"].items():
             l.append(f"    {METRIQUES.get(k, k)} : avant {c['avant']} → après {c['apres']}")
         for mod, v in (e.get("par_modele") or {}).items():
-            l.append(f"    modèle {mod} ({v.get('videos')} vidéos) : " + ", ".join(
+            l.append(f"    {'créneau' if e.get('comparer') == 'creneau' else 'modèle'} {mod} ({v.get('videos')} vidéos) : " + ", ".join(
                 f"{METRIQUES.get(k, k)} {x}" for k, x in v.items() if k != "videos"))
     l += ["", "# Vidéos longues"]
     for d in t["longues"] or []:
