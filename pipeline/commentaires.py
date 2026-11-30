@@ -148,6 +148,8 @@ def lancer(cfg: dict, gem, yt=None) -> dict:
         note = {"date": maintenant.isoformat(timespec="seconds"), "action": action, "video": x["video_id"],
                 "commentaire": x["texte"][:300], "raison": r.get("raison", "")}
         if action == "repondre":
+            # Anthony (30/11) : pas de signes d'IA ; le tiret long en est un → remplacé par une virgule.
+            texte = texte.replace(" — ", ", ").replace("—", ", ").strip()
             bloque = (not texte or len(texte) > 320 or "http" in texte or "www." in texte
                       or texte.lower() in deja_dits)
             if bloque:

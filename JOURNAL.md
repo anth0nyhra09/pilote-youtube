@@ -337,3 +337,7 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   prête avant 19 h → en ligne tout de suite ; après 19 h → programmée le lendemain 17 h 30. (Les rattrapages auto
   finissent vers 13 h, donc publiés à 17 h 30 le jour même ; le jour de secours publie le lendemain à 17 h 30.)
 - 30/11 (17 h 10) : Anthony valide le système de secours et de production (rattrapages 9 h 43 / 11 h 53, jour de secours, longue prête après 19 h → lendemain 17 h 30, rattrapage du bilan Claude, rappels de secours). À garder.
+- 30/11 (18 h 40) : Anthony trouve les réponses aux commentaires « beaucoup trop IA ». Règle : répondre JUSTE à ce
+  que dit le spectateur (pas de relance, pas de question ajoutée, pas de fait en plus), ton parlé et naturel, court,
+  aucune formule d'IA ni tiret long, plus de « mes archives ». Prompt `repondeur` réécrit, tiret long retiré par le
+  code. Effet dès le passage de 21 h 29 (Short du 30/11) et pour toutes les vidéos suivantes.
