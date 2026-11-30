@@ -198,3 +198,10 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - Fait : rattrapage immédiat à 9 h 43 (mis en file derrière la 1re fabrication grâce à la concurrence : il repart
   dès qu'elle finit si elle a échoué, ne fait rien sinon), 2e rattrapage 11 h 53 gardé ; jour de secours mer/ven/dim
   9 h 13 : la longue de la veille est refaite si elle manque (quotas Gemini neufs), sinon rien. `longue.secours_lendemain`.
+
+## 30/11/2026 — Shorts d'au moins 1 minute : verrou
+- Anthony : « on avait dit au moins 1 min pour faire des tests de rétention d'abonnés » (la règle « 35 à 45 s » de
+  l'autopsie, déjà retirée du carnet par le bilan Claude du 30/11).
+- Verrou ajouté : `ajouter_lecons` refuse toute règle automatique (autopsie, stratège) qui fixe une durée de
+  10 à 59 s ; consigne ajoutée au prompt de l'autopsie. Seuls Claude ou Anthony peuvent changer la durée des Shorts,
+  après verdict de l'expérience `shorts_1min` (vers le 05/12).

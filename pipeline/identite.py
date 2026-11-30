@@ -3,8 +3,9 @@ résumés pour les agents."""
 from __future__ import annotations
 
 import json
+import re
 
-from .config import DATA, sur_disque
+from .config import DATA, log, sur_disque
 
 STRATEGIE = DATA / "strategie.json"
 SAVOIR = DATA / "connaissances"
@@ -82,11 +83,23 @@ def ajouter_lecons(regles: list, source: str) -> int:
         t = texte.strip().lower()
         return any(t == c or SequenceMatcher(None, t, c).ratio() >= 0.85 for c in connues)
 
+    def duree_courte(texte: str) -> bool:
+        # Anthony, 29/11 et 30/11 : Shorts d'au moins 1 minute pour tester la rétention et les abonnés.
+        # Aucun agent automatique ne peut écrire au carnet une durée de moins de 60 s (l'autopsie du 30/11
+        # avait ajouté « viser 35 à 45 s » à partir d'un seul Short de moins de 24 h).
+        t = texte.lower()
+        if not re.search(r"dur[ée]e|\bdure\b|maximum|\bmax\b|dépasser|entre \d{2}", t):
+            return False
+        return any(10 <= int(x) < 60 for x in re.findall(r"\b(\d{2})\s*(?:s\b|sec|secondes?)", t))
+
     n = 0
     for r in regles or []:
         if isinstance(r, str):
             r = {"regle": r}
         if not isinstance(r, dict) or not r.get("regle") or deja(r["regle"]):
+            continue
+        if "claude" not in source.lower() and "anthony" not in source.lower() and duree_courte(r["regle"]):
+            log(f"  ↪ règle refusée (Shorts d'au moins 1 min, décision d'Anthony) : {r['regle'][:90]}")
             continue
         r.setdefault("pour", "tous")
         r.update(depuis=dt.date.today().isoformat(), source=source)
