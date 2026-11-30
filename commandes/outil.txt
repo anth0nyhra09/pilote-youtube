@@ -1,2 +1,2 @@
-statisticien
-2026-11-29_2035 : premier passage réel du Statisticien (lancé par Claude)
+modeles
+2026-11-30_1100 : audit Claude — modèles Gemini gratuits disponibles
