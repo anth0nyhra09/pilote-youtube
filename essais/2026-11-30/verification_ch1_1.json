@@ -1,0 +1,83 @@
+{
+  "verdicts": [
+    {
+      "phrase": 1,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Histoire du Projet Manhattan"
+    },
+    {
+      "phrase": 2,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Histoire du Projet Manhattan"
+    },
+    {
+      "phrase": 3,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Histoire du Projet Manhattan"
+    },
+    {
+      "phrase": 4,
+      "verdict": "ok",
+      "correction": "",
+      "source": "U.S. Department of Energy - Chicago Pile-1 Historic Site"
+    },
+    {
+      "phrase": 5,
+      "verdict": "ok",
+      "correction": "",
+      "source": "University of Chicago Library Archives"
+    },
+    {
+      "phrase": 6,
+      "verdict": "ok",
+      "correction": "",
+      "source": "US Census Bureau (Recensement de Chicago 1940)"
+    },
+    {
+      "phrase": 7,
+      "verdict": "faux",
+      "correction": "Le général Leslie Groves prévoit d'abord de construire l'enceinte dans une forêt de l'Illinois.",
+      "source": "Atomic Heritage Foundation - Red Gate Woods / Argonne site"
+    },
+    {
+      "phrase": 8,
+      "verdict": "imprecis",
+      "correction": "Mais des grèves et des retards de chantier sur le site prévu forcent l'équipe d'Enrico Fermi à improviser sur place.",
+      "source": "Argonne National Laboratory History"
+    },
+    {
+      "phrase": 9,
+      "verdict": "ok",
+      "correction": "",
+      "source": "U.S. Department of Energy - Chicago Pile-1"
+    },
+    {
+      "phrase": 10,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Témoignages des physiciens de CP-1 (Atomic Heritage Foundation)"
+    },
+    {
+      "phrase": 11,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Témoignages des physiciens de CP-1"
+    },
+    {
+      "phrase": 12,
+      "verdict": "imprecis",
+      "correction": "Même si les détecteurs de radiations fonctionnent, ils restent des instruments très artisanaux fabriqués au laboratoire.",
+      "source": "Instruments and Controls at Chicago Pile-1 (OSTI/DOE)"
+    },
+    {
+      "phrase": 13,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Histoire du Projet Manhattan"
+    }
+  ],
+  "risque": "aucun"
+}

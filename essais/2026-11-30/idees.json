@@ -1,0 +1,76 @@
+{
+  "idees": [
+    {
+      "format": "top_classement",
+      "sujet": "Les 7 méthodes de chauffage les plus extrêmes et surprenantes de l'Histoire humaine",
+      "signal": "chauffage (500+ recherches) — Fin du chauffage au gaz",
+      "pourquoi_maintenant": "En pleine transition énergétique et à l'approche de l'hiver, le sujet des alternatives au chauffage urbain suscite un fort intérêt de recherche.",
+      "promesse": "Découvrir comment les civilisations ont chauffé des cités entières grâce à des prouesses d'ingénierie méconnues, des réseaux sous-terrains romains aux centrales atomiques urbaines soviétiques.",
+      "titre_provisoire": "7 Méthodes Extrêmes Utilisées Pour Chauffer des Villes",
+      "matiere": "1. Les hypocaustes romains capables d'irriguer des cités entières. 2. Le chauffage géothermique pionnier de Reykjavik en 1930. 3. Les réseaux de vapeur sous la chaussée de Manhattan (New York Steam System). 4. La centrale nucléaire d'Bilibino en Sibérie conçue spécifiquement pour le chauffage urbain par -50°C. 5. Les serres souterraines victoriennes à compost chaud.",
+      "illustrable": "Vidéos de banques de données (vapeur dans New York, ruines romaines, paysages gelés de Sibérie, centrales géothermiques) et cartes anciennes.",
+      "potentiel": 8,
+      "risque": "faible + sujet historique et scientifique purement informatif"
+    },
+    {
+      "format": "top_classement",
+      "sujet": "Les 7 plus grandes failles de sécurité bancaire qui ont façonné nos règles de protection actuelles",
+      "signal": "fraude (2000+ recherches) — Arnaques bancaires : à quelles conditions les victimes sont-elles remboursées ?",
+      "pourquoi_maintenant": "Tendance de recherche massive sur la responsabilité des banques et le remboursement des victimes de fraude.",
+      "promesse": "Comprendre les braquages invisibles et les failles logistiques historiques qui ont forcé les banques à indemniser les clients et à créer le système moderne.",
+      "titre_provisoire": "7 Failles Bancaires Légendaires Qui Ont Tout Changé",
+      "matiere": "1. L'arnaque des faux bons du Trésor d'Alves dos Reis au Portugal en 1925 qui a presque ruiné l'économie nationale. 2. L'attaque de la Banque d'Angleterre en 1836 par un ouvrier infiltré dans les égouts sous la chambre des coffres. 3. Le premier piratage de distributeur automatique par falsification de bande magnétique dans les années 1970. 4. Le bug informatique de la Security Pacific Bank en 1978. 5. La faille du réseau SWIFT à la Banque du Bangladesh en 2016.",
+      "illustrable": "Archives d'époques, photos de presse anciennes, schémas de coffres-forts, vidéos d'illustration de banques et de serveurs informatiques modernes.",
+      "potentiel": 9,
+      "risque": "faible + focus sur des affaires d'archives et des principes de sécurité bancaire"
+    },
+    {
+      "format": "top_classement",
+      "sujet": "Les 7 catastrophes et erreurs d'ingénierie sur des barrages qui ont changé l'histoire des infrastructures",
+      "signal": "02/12 1959 : à Fréjus, la rupture du barrage de Malpasset entraîne le déferlement d'une onde ravageuse",
+      "pourquoi_maintenant": "Commémoration le 2 décembre de la catastrophe de Malpasset (423 morts), tragédie majeure du génie civil français.",
+      "promesse": "Découvrir la chaîne invisible d'erreurs géologiques et humaines qui ont mené aux plus grands effondrements de barrages de l'histoire.",
+      "titre_provisoire": "7 Erreurs de Barrages Qui Ont Déchaîné l'Enfer",
+      "matiere": "1. Malpasset (1959) : la roche sous-estimée sous la culée gauche. 2. Le barrage de St. Francis (1928, Californie) et l'obstination de William Mulholland. 3. Le barrage de Banqiao (1975, Chine) terrassé par le typhon Nina. 4. La catastrophe du Vajont (1963, Italie) provoquée par le glissement de terrain du mont Toc. 5. Le barrage de Dale Dike (1864, Angleterre) au début de l'ère industrielle.",
+      "illustrable": "Vidéos de banques (barrages géants, eau déchaînée, cartes topographiques), photos d'archives en noir et blanc de Malpasset et schémas géologiques.",
+      "potentiel": 9,
+      "risque": "moyen + traite de catastrophes humaines mais sous un angle strictement technique et d'ingénierie"
+    },
+    {
+      "format": "recit_documentaire",
+      "sujet": "Chicago Pile-1 : l'histoire secrète du premier réacteur nucléaire construit sous les gradins d'un stade",
+      "signal": "02/12 1942 : Enrico Fermi et Leó Szilárd obtiennent la première réaction nucléaire en chaîne",
+      "pourquoi_maintenant": "Éphéméride du 2 décembre 1942, marquant la naissance de l'ère atomique dans un lieu complètement improbable.",
+      "promesse": "Revivre heure par heure l'expérience ultra-risquée menée dans le centre de Chicago par une équipe de scientifiques prêts à tout.",
+      "titre_provisoire": "Le Premier Réacteur Nucléaire Était Caché Sous un Stade",
+      "matiere": "1. L'installation clandestine de blocs de graphite et d'uranium sous le terrain de squash désaffecté du Stagg Field. 2. L'absence totale de bouclier de protection et l'équipe d'urgence armée de haches et de produit neutralisant ('Suicide Squad'). 3. Le retrait manuel de la barre de contrôle par George Weil à 15h36. 4. Le message codé adressé à Washington : 'Le navigateur génois a débarqué dans le Nouveau Monde'.",
+      "illustrable": "Photos d'archives du Projet Manhattan, croquis originaux de Chicago Pile-1, vidéos libres d'universités et de laboratoires modernes.",
+      "potentiel": 8,
+      "risque": "faible + événement historique mondialement documenté"
+    },
+    {
+      "format": "enquete_mystere",
+      "sujet": "Les coulisses et découvertes secrètes du chantier sous la Manche entre 1987 et 1990",
+      "signal": "01/12 1990 : jonction des tunnels de service du tunnel sous la Manche",
+      "pourquoi_maintenant": "Anniversaire de la première jonction historique sous la mer le 1er décembre 1990 et excellent sujet de curiosité technique.",
+      "promesse": "Plonger dans les mystères et les défis géologiques imprévus rencontrés par les ouvriers à 40 mètres sous le lit de la mer.",
+      "titre_provisoire": "Ce Qu'ils Ont Vraiment Trouvé Sous la Manche en 1990",
+      "matiere": "1. La rencontre à la précision millimétrique des deux tunneliers français et britannique sous 40 mètres d'eau. 2. La découverte de failles géologiques non détectées par les sondages de surface qui ont failli tout noyer. 3. Le cimetière de tunneliers : l'abandon de machines géantes définitivement mues sous la roche. 4. La poignée de main historique de Phillippe Cozette et Graham Fagg retransmise dans le monde entier.",
+      "illustrable": "Archives d'époques de la jonction de 1990, schémas de coupe géologique de la Manche, vidéos de fonds marins et tunneliers modernes.",
+      "potentiel": 9,
+      "risque": "faible + sujet populaire sans polémique"
+    },
+    {
+      "format": "actu_decryptee",
+      "sujet": "La stratégie secrète du Women's Political Council derrière le boycott des bus de Montgomery",
+      "signal": "01/12 1955 : arrestation de Rosa Parks à Montgomery (Alabama)",
+      "pourquoi_maintenant": "Éphéméride du 1er décembre 1955. La décision de Rosa Parks est souvent présentée comme spontanée, alors qu'elle s'inscrit dans une opération d'une précision logistique remarquable.",
+      "promesse": "Découvrir les coulisses d'une organisation clandestine qui a distribué 35 000 tracts en une nuit et géré un réseau de transport parallèle pendant 381 jours.",
+      "titre_provisoire": "La Véritable Histoire Cachée du Boycott de Montgomery",
+      "matiere": "1. Jo Ann Robinson et le Women's Political Council qui préparaient l'action depuis plusieurs mois. 2. Le rôle effacé de Claudette Colvin, 15 ans, qui avait fait le même geste 9 mois plus tôt. 3. L'impression clandestine nocturne de 35 000 prospectus à l'université d'État de l'Alabama. 4. La création d'un système complet de 300 voitures privées et taxis aux tarifs régulés pour contourner les bus.",
+      "illustrable": "Photos d'archives du mouvement des droits civiques de 1955, cartes de Montgomery, images de bus d'époque et documents de presse.",
+      "potentiel": 8,
+      "risque": "faible + sujet historique emblématique traité sous l'angle du décryptage logistique"
+    }
+  ]
+}

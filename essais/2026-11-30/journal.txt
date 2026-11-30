@@ -1,0 +1,139 @@
+[   0.6s] ▶ 1/12 Analyste
+[  20.9s] Relevé du 2026-11-30 08:23 (chiffres exacts, calculés par le code)
+
+# Vidéos
+- [short] 2026-11-16 (14 j) « POV : tu as 10 ans, été 98 ⚽🇫🇷 #shorts  #histoire  #pov #football » 70 s | 941 vues, 67.2/jour | 47.1 % regardé, 32 s en moyenne | 1.1 abonnés/1 000 vues | format pov_immersif
+- [short] 2026-11-17 (13 j) « POV : tu construis la tour Eiffel en 1888 🗼 #shorts  #histoire  #pov # » 73 s | 1744 vues, 134.2/jour | 68.8 % regardé, 50 s en moyenne | 1.1 abonnés/1 000 vues | format pov_immersif
+- [short] 2026-11-18 (12 j) « POV : tu te réveilles gladiateur à Rome ⚔️ #shorts  #histoire  #pov #r » 73 s | 322 vues, 26.8/jour | 50.9 % regardé, 37 s en moyenne | 0.0 abonnés/1 000 vues | format pov_immersif
+- [short] 2026-11-20 (10 j) « POV : t'es flic le Black Friday de 1961 #shorts  #histoire  #pov  #bla » 58 s | 305 vues, 30.5/jour | 90.2 % regardé, 52 s en moyenne | 0.0 abonnés/1 000 vues | format pov_immersif
+- [short] 2026-11-29 (1 j) « Tunnel sous la Manche : la fin d'un calvaire maritime #Shorts » 37 s | 904 vues, 904.0/jour | ? % regardé, ? s en moyenne | ? abonnés/1 000 vues | format avant_apres
+
+# Expériences (médianes, vidéos de plus de 72 h)
+- Shorts d'au moins 1 minute (60 à 75 s) (depuis le 2026-11-30) : 4 vidéos avant, 0 après → PAS ENCORE CONCLUABLE : il faut 3 vidéos de plus de 72 h de chaque côté (avant : 4, après : 0)
+    (Référence « avant » = 4 Shorts POV faits à la main (58 à 73 s) + 1 automatique de 37 s. Question : les Shorts automatiques d'1 minute tiennent-ils les spectateurs aussi bien que les POV faits à la main ?)
+    durée de la vidéo (s) : avant 71.5 → après None
+    s regardées en moyenne : avant 43.5 → après None
+    % regardé : avant 59.8 → après None
+    abonnés pour 1 000 vues : avant 0.6 → après None
+    vues/jour : avant 48.9 → après None
+
+# Vidéos longues
+(aucune vidéo longue publiée pour l'instant)
+
+# Prochaine production : vidéo longue
+Donne en priorité les actions utiles pour CETTE vidéo (agents qui la fabriquent).
+[  20.9s]   statisticien : 3 action(s) pour cette vidéo
+[  20.9s]   → format conseillé : top_classement — Pas encore assez de vidéos mesurées : phase de test des formats.
+[  20.9s] ▶ 2/12 Veilleur + programmateur
+[  24.7s]   signaux : recherches_google_du_jour 10, titres_actualite 15, actualite_insolite_science_histoire 15, ephemerides_3_jours 18, videos_tendance_youtube_fr 29
+[  66.3s]   → [recit_documentaire] Chicago Pile-1 : l'histoire secrète du premier réacteur nucléaire construit sous les gradins d'un stade
+[  66.3s] ▶ 3/12 Architecte + rédacteur
+[  90.0s]   plan : 7 chapitres — Au-dessous des gradins : la menace invisible | Mythe n°1 : Le bunker de haute technologie | Mythe n°2 : L'unité de secours « Suicide Squad » | Mythe n°3 : La maîtrise mathématique absolue | 2 décembre 1942, 15 h 25 : L'étincelle critique | Regard propre : Le secret du coup de fil codé | L'héritage d'un monstre sous la terre
+[  99.3s]   Gardien (ouverture) : ouverture → enquete
+[  99.3s]   chapitre 0 « Au-dessous des gradins : la menace invisible » : 10 phrases, 156 mots
+[ 117.2s]   chapitre 1 « Mythe n°1 : Le bunker de haute technologie » : 13 phrases, 190 mots
+[ 129.1s]   Gardien (abonnement) : abonnement → montage
+[ 129.1s]   chapitre 2 « Mythe n°2 : L'unité de secours « Suicide Squad » » : 13 phrases, 196 mots
+[ 146.4s]   chapitre 3 « Mythe n°3 : La maîtrise mathématique absolue » : 15 phrases, 188 mots
+[ 159.3s]   Gardien (montage) : loupe → revelation
+[ 159.3s]   chapitre 4 « 2 décembre 1942, 15 h 25 : L'étincelle critique » : 12 phrases, 185 mots
+[ 176.3s]   Gardien (enquete) : ecran → carte
+[ 176.3s]   chapitre 5 « Regard propre : Le secret du coup de fil codé » : 12 phrases, 198 mots
+[ 204.0s]   Gardien (cloture) : lecture → cloture
+[ 204.0s]   chapitre 6 « L'héritage d'un monstre sous la terre » : 11 phrases, 183 mots
+[ 204.0s] ▶ 4/12 Vérificateur
+[ 205.0s]   ⏳ gemini-3.5-flash : limite par minute, pause 20s
+[ 205.0s]   ⏳ gemini-3.5-flash : limite par minute, pause 20s
+[ 225.1s]   ↪ gemini-3.5-flash : recherche Google refusée ({ "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor you) — modèle suivant
+[ 225.1s]   ↪ gemini-3.5-flash : recherche Google refusée ({ "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor you) — modèle suivant
+[ 225.2s]   ⏳ gemini-3-flash-preview : limite par minute, pause 20s
+[ 225.2s]   ⏳ gemini-3-flash-preview : limite par minute, pause 20s
+[ 245.3s]   ↪ gemini-3-flash-preview : recherche Google refusée ({ "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor you) — modèle suivant
+[ 245.3s]   ↪ gemini-3-flash-preview : recherche Google refusée ({ "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor you) — modèle suivant
+[ 245.4s]   ⏳ gemini-3.1-flash-lite : limite par minute, pause 20s
+[ 245.4s]   ⏳ gemini-3.1-flash-lite : limite par minute, pause 20s
+[ 265.5s]   ↪ gemini-3.1-flash-lite : recherche Google refusée ({ "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor you) — modèle suivant
+[ 265.5s]   ↪ gemini-3.1-flash-lite : recherche Google refusée ({ "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor you) — modèle suivant
+[ 265.6s]   ↪ gemini-2.5-flash indisponible — modèle suivant
+[ 265.6s]   ↪ gemini-2.5-flash indisponible — modèle suivant
+[ 265.7s]   ↪ gemini-2.5-flash-lite indisponible — modèle suivant
+[ 265.7s]   ↪ recherche Google indisponible, vérification sur les sources fournies
+[ 265.7s]   ↪ gemini-2.5-flash-lite indisponible — modèle suivant
+[ 265.7s]   ↪ recherche Google indisponible, vérification sur les sources fournies
+[ 292.6s]   vérificateur : 2 phrase(s) corrigée(s)
+[ 292.6s]   ↪ recherche Google indisponible, vérification sur les sources fournies
+[ 293.2s]   vérificateur : 3 phrase(s) corrigée(s)
+[ 293.2s]   ↪ recherche Google indisponible, vérification sur les sources fournies
+[ 312.7s]   ✓ faits vérifiés (tour 2)
+[ 312.8s]   ↪ recherche Google indisponible, vérification sur les sources fournies
+[ 320.7s]   vérificateur : 2 phrase(s) corrigée(s)
+[ 320.7s]   ↪ recherche Google indisponible, vérification sur les sources fournies
+[ 337.4s]   vérificateur : 2 phrase(s) corrigée(s)
+[ 337.4s]   ↪ recherche Google indisponible, vérification sur les sources fournies
+[ 339.1s]   ✓ faits vérifiés (tour 3)
+[ 339.9s]   ↪ recherche Google indisponible, vérification sur les sources fournies
+[ 356.8s]   ✓ faits vérifiés (tour 2)
+[ 356.9s]   ↪ recherche Google indisponible, vérification sur les sources fournies
+[ 360.1s]   vérificateur : 2 phrase(s) corrigée(s)
+[ 360.1s]   ↪ recherche Google indisponible, vérification sur les sources fournies
+[ 360.3s]   ↪ gemini-3.5-flash : quota gratuit du jour épuisé — modèle suivant
+[ 372.8s]   ✓ faits vérifiés (tour 2)
+[ 372.9s]   ↪ recherche Google indisponible, vérification sur les sources fournies
+[ 382.1s]   vérificateur : 3 phrase(s) corrigée(s)
+[ 382.1s]   ↪ recherche Google indisponible, vérification sur les sources fournies
+[ 389.4s]   ✓ faits vérifiés (tour 1)
+[ 389.5s]   ↪ recherche Google indisponible, vérification sur les sources fournies
+[ 389.7s]   vérificateur : 1 phrase(s) corrigée(s)
+[ 389.7s]   ↪ recherche Google indisponible, vérification sur les sources fournies
+[ 395.9s]   ✓ faits vérifiés (tour 1)
+[ 399.8s]   vérificateur : 3 phrase(s) corrigée(s)
+[ 399.8s] ▶ 5/12 Voix off
+[ 428.9s]   ↪ voix gemini-3.1-flash-tts-preview : 'content'
+[ 477.4s]   voix : 117.6s → 117.6s (débit 2.97 → 2.97 mots/s, tempo ×1.00)
+[ 484.8s]   voix Gemini Charon : note 6/10 ["Mauvaise prononciation du nom propre 'Enrico Fermi', entendu comme 'Henri-po' ou 'Enri-to' à deux reprises", "Prononciation incorrecte du nom de l'État 'Illinois', entendu comme 'Illinoé'"]
+[ 484.8s]   ↻ nouvelle prise de voix
+[ 511.5s]   ↪ voix gemini-3.1-flash-tts-preview : 'content'
+[ 559.4s]   voix : 127.2s → 127.2s (débit 2.74 → 2.74 mots/s, tempo ×1.00)
+[ 566.7s]   voix Gemini Charon : note 10/10 
+[ 594.8s]   ↪ voix gemini-3.1-flash-tts-preview : 'content'
+[ 640.7s]   voix : 132.9s → 132.9s (débit 2.87 → 2.87 mots/s, tempo ×1.00)
+[ 656.9s]   ↪ voix gemini-3.1-flash-tts-preview : 'content'
+[ 706.6s]   voix : 143.2s → 143.2s (débit 2.65 → 2.65 mots/s, tempo ×1.00)
+[ 739.0s]   voix : 82.5s → 75.0s (débit 2.22 → 2.44 mots/s, tempo ×1.10)
+[ 747.1s]   écoute automatique : 89 % des mots du texte reconnus dans la voix
+[ 755.6s]   écoute automatique : 86 % des mots du texte reconnus dans la voix
+[ 766.2s]   écoute automatique : 89 % des mots du texte reconnus dans la voix
+[ 769.1s]   écoute automatique : 88 % des mots du texte reconnus dans la voix
+[ 769.2s]   voix complète : 8.0 min, 4 bloc(s), Gemini Charon
+[ 769.2s] ▶ 6/12 Documentaliste + contrôle médias
+[ 769.2s]   le Gardien apparaît sur 16 plans
+[ 769.2s]   136 plans à illustrer (3.5 s en moyenne)
+[ 820.5s] ⏱ 1/12 20.3s | 2/12 45.5s | 3/12 137.7s | 4/12 195.7s | 5/12 369.4s | TOTAL 820s
+[ 820.5s] 💰 0 € — Cloudflare whisper ×4, Gemini architecte ×1, Gemini controle_medias ×1, Gemini controle_voix ×2, Gemini directeur_voix_long ×1, Gemini documentaliste ×3, Gemini programmateur_long ×1, Gemini redacteur ×7, Gemini statisticien ×1, Gemini veilleur_long ×1, Gemini verificateur ×14, Gemini voix ×5, modèle gemini-2.5-flash-preview-tts ×4, modèle gemini-3-flash-preview ×12, modèle gemini-3.1-flash-tts-preview ×1, modèle gemini-3.5-flash ×20, quota épuisé gemini-2.5-flash ×2, quota épuisé gemini-2.5-flash-lite ×2, quota épuisé gemini-3-flash-preview ×2, quota épuisé gemini-3.1-flash-lite ×2, quota épuisé gemini-3.5-flash ×3 | Cloudflare ≈ 370/10 000 neurones du jour
+Traceback (most recent call last):
+  File "/home/runner/work/pilote-youtube/pilote-youtube/main.py", line 48, in cmd_video
+    r = p.lancer()
+        ^^^^^^^^^^
+  File "/home/runner/work/pilote-youtube/pilote-youtube/pipeline/longue.py", line 795, in lancer
+    plans = self.visuels(sujet, plan, textes, v)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/pilote-youtube/pilote-youtube/pipeline/longue.py", line 475, in visuels
+    list(ex.map(chapitre, sorted({p["chapitre"] for p in plans})))
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/pilote-youtube/pilote-youtube/pipeline/longue.py", line 400, in chapitre
+    par_k = {int(d["k"]): d for d in doc.get("plans", []) if isinstance(d, dict) and str(d.get("k")).isdigit()}
+                                     ^^^^^^^
+AttributeError: 'list' object has no attribute 'get'

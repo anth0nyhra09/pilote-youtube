@@ -1,0 +1,65 @@
+{
+  "verdicts": [
+    {
+      "phrase": 1,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Archives de l'Université de Chicago, expérience du 2 décembre 1942 à Stagg Field"
+    },
+    {
+      "phrase": 2,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Histoire du Projet Manhattan, réacteur Chicago Pile-1"
+    },
+    {
+      "phrase": 3,
+      "verdict": "imprecis",
+      "correction": "Devant toi s'empilent 400 tonnes de graphite pur et 40 tonnes d'uranium naturel.",
+      "source": "Spécifications techniques de CP-1 (uranium naturel non enrichi, faiblement radioactif)"
+    },
+    {
+      "phrase": 4,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Conception de CP-1 (absence de blindage et de système de refroidissement dû à la très faible puissance visée)"
+    },
+    {
+      "phrase": 5,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Témoignages de l'expérience CP-1 (Norman Hilberry posté avec une hache)"
+    },
+    {
+      "phrase": 6,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Procédure d'arrêt d'urgence de la barre de sécurité suspendue par une corde"
+    },
+    {
+      "phrase": 7,
+      "verdict": "imprecis",
+      "correction": "Si Enrico Fermi échoue, l'expérience risque de provoquer un accident d'irradiation grave au cœur du campus.",
+      "source": "Physique du réacteur CP-1 (puissance de 0,5 watt, aucun risque de détruire le centre-ville de Chicago)"
+    },
+    {
+      "phrase": 8,
+      "verdict": "ok",
+      "correction": "",
+      "source": ""
+    },
+    {
+      "phrase": 9,
+      "verdict": "ok",
+      "correction": "",
+      "source": ""
+    },
+    {
+      "phrase": 10,
+      "verdict": "ok",
+      "correction": "",
+      "source": ""
+    }
+  ],
+  "risque": "aucun"
+}

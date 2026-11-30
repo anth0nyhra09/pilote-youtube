@@ -1,0 +1,108 @@
+{
+  "titre_travail": "POV : Tu vis l'expérience nucléaire secrète sous un stade de Chicago en 1942",
+  "promesse": "Revivre minute par minute la tentative ultra-risquée menée sous les gradins d'un stade de Chicago qui a secrètement fait basculer l'humanité dans l'ère atomique.",
+  "epoque_lieu": "Décembre 1942, Stade Stagg Field, Université de Chicago, Illinois, États-Unis",
+  "mots_cles_seo": [
+    "Chicago Pile 1",
+    "premier reacteur nucleaire",
+    "Enrico Fermi secret",
+    "Projet Manhattan histoire",
+    "expérience atomique Chicago 1942",
+    "histoire vraie bombe atomique",
+    "Stagg Field Chicago nuclear"
+  ],
+  "chapitres": [
+    {
+      "titre": "Au-dessous des gradins : la menace invisible",
+      "objectif": "Accrocher immédiatement le spectateur avec une tension physique extrême et poser le dilemme central.",
+      "points": [
+        "Froid glacial du 2 décembre 1942 dans les sous-sols obscurs d'un terrain de squash sous le stade Stagg Field.",
+        "Un empilement monstrueux de 400 tonnes de graphite pur et 40 tonnes d'uranium sans aucun mur de protection en plomb.",
+        "Un homme armé d'une hache se tient au sommet, prêt à trancher une corde en cas d'urgence absolue.",
+        "La tension : si l'expérience échappe à Fermi, le centre-ville de Chicago risque une catastrophe radioactive dévastatrice.",
+        "L'énigme initiale : comment la plus grande avancée scientifique du XXe siècle a-t-elle pu être tentée dans des conditions aussi rudimentaires ?"
+      ],
+      "relance": "Pour comprendre le danger fou de ce jour-là, il faut d'abord détruire la première idée reçue sur cette expérience...",
+      "ambiance": "tension"
+    },
+    {
+      "titre": "Mythe n°1 : Le bunker de haute technologie",
+      "objectif": "Démonter le cliché du laboratoire militaire ultra-moderne pour révéler la précarité de l'installation.",
+      "points": [
+        "Ce que la mémoire collective imagine : un laboratoire souterrain ultra-sécurisé dans le désert avec caméras et sas blindés.",
+        "La réalité historique : un simple terrain de squash abandonné en plein cœur d'une zone urbaine peuplée de millions d'habitants.",
+        "Le général Leslie Groves tente d'acheter un terrain dans l'Iowa, mais les retards de livraison l'imposent à Chicago.",
+        "Les scientifiques travaillent en combinaison de toile couverte de poussière de graphite noire, respirant des particules toxiques.",
+        "Les détecteurs de radiations sont des instruments de fortune assemblés à la hâte."
+      ],
+      "relance": "Mais l'absence de bunker n'était rien comparée à leur seul 'système de sécurité'...",
+      "ambiance": "mysterieux"
+    },
+    {
+      "titre": "Mythe n°2 : L'unité de secours « Suicide Squad »",
+      "objectif": "Exposer le système de sécurité absurde et choquant tout en plaçant l'appel à l'abonnement au sommet de la valeur.",
+      "points": [
+        "Ce que l'on croit : des dispositifs de coupure d'urgence automatiques et infaillibles commandés par ordinateur.",
+        "La réalité brute : la 'Suicide Squad', trois hommes juchés au sommet de la pile avec des seaux de liquide de cadmium.",
+        "Norman Hilberry posté avec son hache pour couper une corde de chanvre retenant la barre de sécurité 'ZIP'.",
+        "En cas d'emballement, ces hommes auraient été exposés à une dose de radiations mortelle en quelques secondes pour tenter d'arroser le réacteur.",
+        "Fermi ne disposait d'aucun plan d'évacuation pour la ville si le graphite prenait feu."
+      ],
+      "relance": "Est-ce que Fermi contrôlait vraiment l'expérience, ou jouait-il à la roulette russe atomique ?",
+      "ambiance": "tension"
+    },
+    {
+      "titre": "Mythe n°3 : La maîtrise mathématique absolue",
+      "objectif": "Montrer les zones d'ombre scientifiques et les doutes réels d'Enrico Fermi le matin du 2 décembre.",
+      "points": [
+        "Idée reçue : l'équation était parfaite et le résultat garanti à 100 % avant d'allumer le réacteur.",
+        "Les carnets de Fermi révèlent des marges d'erreur floues sur la masse critique exacte nécessaire.",
+        "Le physicien Leo Szilard avait prévenu dès 1939 du risque de fission incontrôlée dégageant une chaleur de 3 000 °C.",
+        "Pas de système de refroidissement : la pile fonctionnait uniquement sur l'inertie de sa propre matière.",
+        "9 h 45 du matin : Fermi ordonne le retrait progressif de la première barre de contrôle sous les yeux de 49 témoins pétrifiés."
+      ],
+      "relance": "À 11 h 30, un événement imprévu fait brusquement monter le pouls de toute la pièce...",
+      "ambiance": "dynamique"
+    },
+    {
+      "titre": "2 décembre 1942, 15 h 25 : L'étincelle critique",
+      "objectif": "Reconstituer le climax minute par minute lors du retrait final de la barre de contrôle.",
+      "points": [
+        "Interruption absurde à midi : Fermi stoppe tout pour aller déjeuner, gardant son calme légendaire.",
+        "14 h 00 : Reprise des opérations, George Weil retire la dernière barre manuelle pouce par pouce.",
+        "Les conteurs Geiger s'affolent, leur cliquetis s'accélère jusqu'à devenir un rugissement continu.",
+        "Le tracé du galvanomètre monte en flèche d'une manière exponentielle : la réaction en chaîne s'auto-entretient.",
+        "Pendant 28 minutes, la pile produit un demi-watt de puissance : l'homme vient d'apprivoiser l'énergie du noyau."
+      ],
+      "relance": "Mais un détail oublié dans les archives montre à quel point ils ont frôlé le drame sans que le public ne le sache...",
+      "ambiance": "epique"
+    },
+    {
+      "titre": "Regard propre : Le secret du coup de fil codé",
+      "objectif": "Apporter la valeur exclusive de la chaîne en analysant le câble diplomatique et les erreurs évitées de justesse.",
+      "points": [
+        "Recoupement de sources : la fameuse phrase 'Le navigateur génois a débarqué dans le Nouveau Monde' transmise à Washington.",
+        "Ce que les manuels oublient : le chimiste Glenn Seaborg découvre le soir même que la poussière de plutonium générée était déjà hautement toxique.",
+        "Correction d'idée reçue : les Allemands pensaient la pile au graphite impossible car leur graphite était impur, alors que Szilard avait exigé du graphite sans bore.",
+        "Sans l'exigence maniaque de Szilard sur la pureté des matériaux, Chicago Pile-1 aurait implosé ou échoué comme le réacteur de Heisenberg à Leipzig.",
+        "Les témoins ont fêté le succès en buvant du Chianti dans des gobelets en carton... signant le même contenant comme pièce d'archive."
+      ],
+      "relance": "Qu'est devenu ce lieu historique aujourd'hui, et que nous enseigne cette folie ?",
+      "ambiance": "mysterieux"
+    },
+    {
+      "titre": "L'héritage d'un monstre sous la terre",
+      "objectif": "Tirer la chute du récit, montrer l'impact contemporain et engager les spectateurs.",
+      "points": [
+        "Le stade Stagg Field a été démoli en 1957 ; une sculpture en bronze sombre d'Henry Moore marque aujourd'hui l'emplacement exact.",
+        "Le réacteur Chicago Pile-1 a été démonté et enterré dans la forêt de Red Gate Woods, où des marqueurs d'avertissement subsistent.",
+        "Cette expérience d'une vingtaine de minutes a immédiatement ouvert la voie au projet Manhattan, à Hiroshima et à l'énergie nucléaire moderne.",
+        "Réflexion finale du Gardien : l'audace scientifique de 1942 frontière entre génie visionnaire et inconscience absolue.",
+        "Question ouverte aux spectateurs : Selon vous, Fermi a-t-il eu raison de prendre ce risque insensé au milieu d'une grande ville ?"
+      ],
+      "relance": "Rejoignez l'archiviste dans les commentaires et proposez le prochain dossier secrètement gardé.",
+      "ambiance": "melancolique"
+    }
+  ],
+  "abonnement_apres_chapitre": 2
+}

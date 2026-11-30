@@ -1,0 +1,77 @@
+{
+  "verdicts": [
+    {
+      "phrase": 1,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Atomic Heritage Foundation"
+    },
+    {
+      "phrase": 2,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Atomic Heritage Foundation"
+    },
+    {
+      "phrase": 3,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Atomic Heritage Foundation"
+    },
+    {
+      "phrase": 4,
+      "verdict": "imprecis",
+      "correction": "Ce que les manuels oublient, c'est que l'équipe de Glenn Seaborg travaillait déjà en parallèle sur l'extraction du plutonium.",
+      "source": "Britannica"
+    },
+    {
+      "phrase": 5,
+      "verdict": "faux",
+      "correction": "La radioactivité produite restait faible ce jour-là, mais les risques de contamination hantaient déjà les esprits.",
+      "source": "World Nuclear Association"
+    },
+    {
+      "phrase": 6,
+      "verdict": "ok",
+      "correction": "",
+      "source": "History of Science"
+    },
+    {
+      "phrase": 7,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Britannica"
+    },
+    {
+      "phrase": 8,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Atomic Heritage Foundation"
+    },
+    {
+      "phrase": 9,
+      "verdict": "faux",
+      "correction": "Sans cette rigueur, la réaction en chaîne aurait échoué, condamnant le projet à un retard majeur face aux Allemands.",
+      "source": "Atomic Heritage Foundation"
+    },
+    {
+      "phrase": 10,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Argonne National Laboratory"
+    },
+    {
+      "phrase": 11,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Source visuelle"
+    },
+    {
+      "phrase": 12,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Phrase d'ambiance"
+    }
+  ],
+  "risque": "aucun"
+}

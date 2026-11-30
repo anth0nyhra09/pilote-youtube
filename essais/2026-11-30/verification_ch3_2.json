@@ -1,0 +1,95 @@
+{
+  "verdicts": [
+    {
+      "phrase": 1,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Archives du projet Manhattan"
+    },
+    {
+      "phrase": 2,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Littérature historique sur le premier réacteur nucléaire"
+    },
+    {
+      "phrase": 3,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Notes d'Enrico Fermi sur l'empilement du graphite et de l'uranium"
+    },
+    {
+      "phrase": 4,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Lettre Einstein-Szilárd de 1939"
+    },
+    {
+      "phrase": 5,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Principes de la fission nucléaire"
+    },
+    {
+      "phrase": 6,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Caractéristiques techniques de Chicago Pile-1 (CP-1)"
+    },
+    {
+      "phrase": 7,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Description du réacteur passif CP-1"
+    },
+    {
+      "phrase": 8,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Rôle des barres de contrôle en cadmium dans la pile de Fermi"
+    },
+    {
+      "phrase": 9,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Chronologie officielle du 2 décembre 1942, Stagg Field"
+    },
+    {
+      "phrase": 10,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Liste des 49 scientifiques présents à l'expérience CP-1"
+    },
+    {
+      "phrase": 11,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Témoignages de Herb Anderson et Leona Marshall Libby"
+    },
+    {
+      "phrase": 12,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Phrase d'ambiance"
+    },
+    {
+      "phrase": 13,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Rapport technique de George Weil sur l'opération des barres"
+    },
+    {
+      "phrase": 14,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Récits sur l'activation des compteurs de neutrons"
+    },
+    {
+      "phrase": 15,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Journal de bord de l'expérience CP-1 (incident de la barre de sécurité automatique à 11h30)"
+    }
+  ],
+  "risque": "aucun"
+}

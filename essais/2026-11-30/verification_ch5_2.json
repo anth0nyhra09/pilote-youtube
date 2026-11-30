@@ -1,0 +1,77 @@
+{
+  "verdicts": [
+    {
+      "phrase": 1,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Atomic Heritage Foundation - Chicago Pile-1"
+    },
+    {
+      "phrase": 2,
+      "verdict": "imprecis",
+      "correction": "Il murmure la phrase codée : « Le navigateur italien vient de débarquer dans le Nouveau Monde. »",
+      "source": "National Museum of Nuclear Science & History - The Italian Navigator"
+    },
+    {
+      "phrase": 3,
+      "verdict": "ok",
+      "correction": "",
+      "source": "University of Chicago Library - CP-1 archives"
+    },
+    {
+      "phrase": 4,
+      "verdict": "ok",
+      "correction": "",
+      "source": "DOE - Manhattan Project: Glenn Seaborg and Plutonium"
+    },
+    {
+      "phrase": 5,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Argonne National Laboratory - CP-1 History"
+    },
+    {
+      "phrase": 6,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Manhattan Project National Historical Park"
+    },
+    {
+      "phrase": 7,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Nature - The German Uranium Project"
+    },
+    {
+      "phrase": 8,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Richard Rhodes - The Making of the Atomic Bomb"
+    },
+    {
+      "phrase": 9,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Bulletin of the Atomic Scientists"
+    },
+    {
+      "phrase": 10,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Atomic Heritage Foundation - The Chianti Bottle"
+    },
+    {
+      "phrase": 11,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Archival document - CP-1 Signatures"
+    },
+    {
+      "phrase": 12,
+      "verdict": "ok",
+      "correction": "",
+      "source": "University of Chicago - Site of First Self-Sustaining Nuclear Chain Reaction"
+    }
+  ],
+  "risque": "aucun"
+}

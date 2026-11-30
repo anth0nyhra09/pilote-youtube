@@ -1,0 +1,65 @@
+{
+  "verdicts": [
+    {
+      "phrase": 1,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Argonne National Laboratory - Chicago Pile-1 History"
+    },
+    {
+      "phrase": 2,
+      "verdict": "imprecis",
+      "correction": "Dans ce terrain de squash abandonné, des hommes préparent dans le secret absolu une expérience terrifiante.",
+      "source": "Atomic Heritage Foundation - Chicago Pile-1"
+    },
+    {
+      "phrase": 3,
+      "verdict": "ok",
+      "correction": "",
+      "source": "U.S. Department of Energy - The First Reactor"
+    },
+    {
+      "phrase": 4,
+      "verdict": "ok",
+      "correction": "",
+      "source": "U.S. Department of Energy - The First Reactor"
+    },
+    {
+      "phrase": 5,
+      "verdict": "imprecis",
+      "correction": "Sur un balcon surplombant le réacteur, un homme attend une hache aiguisée à la main.",
+      "source": "Atomic Heritage Foundation - Norman Hilberry and SCRAM"
+    },
+    {
+      "phrase": 6,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Argonne National Laboratory - The Story of SCRAM"
+    },
+    {
+      "phrase": 7,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Atomic Heritage Foundation - Chicago Pile-1"
+    },
+    {
+      "phrase": 8,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Phrase d'accroche sans fait historique contestable"
+    },
+    {
+      "phrase": 9,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Phrase d'ambiance"
+    },
+    {
+      "phrase": 10,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Phrase de transition"
+    }
+  ],
+  "risque": "aucun"
+}

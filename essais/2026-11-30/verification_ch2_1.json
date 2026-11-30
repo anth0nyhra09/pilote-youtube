@@ -1,0 +1,83 @@
+{
+  "verdicts": [
+    {
+      "phrase": 1,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Histoire du nucléaire et du projet Manhattan"
+    },
+    {
+      "phrase": 2,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Histoire du projet Manhattan (Chicago Pile-1, 1942)"
+    },
+    {
+      "phrase": 3,
+      "verdict": "imprecis",
+      "correction": "L'ultime ligne de défense en cas de surchauffe s'appelle officieusement la Suicide Squad.",
+      "source": "Archives de l'Université de Chicago / Chicago Pile-1"
+    },
+    {
+      "phrase": 4,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Témoignages des physiciens de Chicago Pile-1 (A. Wattenberg, H. Lichtberger, W. Nyer)"
+    },
+    {
+      "phrase": 5,
+      "verdict": "ok",
+      "correction": "",
+      "source": "DOE / Argonne National Laboratory - Chicago Pile-1 Safety Measures"
+    },
+    {
+      "phrase": 6,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Argonne National Laboratory - CP-1 History"
+    },
+    {
+      "phrase": 7,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Argonne National Laboratory - CP-1 History"
+    },
+    {
+      "phrase": 8,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Atomic Heritage Foundation - Norman Hilberry"
+    },
+    {
+      "phrase": 9,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Atomic Heritage Foundation - Norman Hilberry and the SCRAM rod"
+    },
+    {
+      "phrase": 10,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Atomic Heritage Foundation - The birth of SCRAM / ZIP rod"
+    },
+    {
+      "phrase": 11,
+      "verdict": "imprecis",
+      "correction": "Et si le graphite s'enflamme malgré tout, Fermi n'a prévu aucun plan d'évacuation pour les 3,4 millions d'habitants de Chicago.",
+      "source": "Recensement des États-Unis de 1940 (Ville de Chicago) / Histoire du Met Lab"
+    },
+    {
+      "phrase": 12,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Phrase d'ambiance / appel à l'action"
+    },
+    {
+      "phrase": 13,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Phrase de conclusion / ouverture"
+    }
+  ],
+  "risque": "aucun"
+}

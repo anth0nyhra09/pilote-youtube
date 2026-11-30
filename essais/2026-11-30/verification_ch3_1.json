@@ -1,0 +1,95 @@
+{
+  "verdicts": [
+    {
+      "phrase": 1,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Histoire du projet Manhattan / Chicago Pile-1"
+    },
+    {
+      "phrase": 2,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Histoire du projet Manhattan / Chicago Pile-1"
+    },
+    {
+      "phrase": 3,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Archives du Chicago Pile-1 / Enrico Fermi"
+    },
+    {
+      "phrase": 4,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Lettre Einstein-Szilard (1939)"
+    },
+    {
+      "phrase": 5,
+      "verdict": "imprecis",
+      "correction": "Une fission incontrôlée dégagerait une chaleur massive et des radiations mortelles.",
+      "source": "Physique nucléaire / Chicago Pile-1"
+    },
+    {
+      "phrase": 6,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Argonne National Laboratory - CP-1 Specifications"
+    },
+    {
+      "phrase": 7,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Argonne National Laboratory - CP-1 Specifications"
+    },
+    {
+      "phrase": 8,
+      "verdict": "imprecis",
+      "correction": "Si le cœur s'emballe, les barres d'urgence de cadmium restent l'ultime rempart.",
+      "source": "Argonne National Laboratory - CP-1 Safety procedures"
+    },
+    {
+      "phrase": 9,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Argonne National Laboratory - History of CP-1 (December 2, 1942)"
+    },
+    {
+      "phrase": 10,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Argonne National Laboratory - List of 49 attendees at CP-1"
+    },
+    {
+      "phrase": 11,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Argonne National Laboratory - CP-1 Experiment logs"
+    },
+    {
+      "phrase": 12,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Phrase d'ambiance sans fait vérifiable"
+    },
+    {
+      "phrase": 13,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Argonne National Laboratory - Role of George Weil"
+    },
+    {
+      "phrase": 14,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Argonne National Laboratory - CP-1 Experiment logs"
+    },
+    {
+      "phrase": 15,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Argonne National Laboratory - CP-1 Experiment logs (11:30 AM automatic safety rod trip)"
+    }
+  ],
+  "risque": "aucun"
+}

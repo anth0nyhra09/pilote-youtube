@@ -1,0 +1,77 @@
+{
+  "verdicts": [
+    {
+      "phrase": 1,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Manhattan Project National Historical Park - Arthur Compton's call to James Conant."
+    },
+    {
+      "phrase": 2,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Atomic Heritage Foundation - The code phrase used to announce the success of CP-1."
+    },
+    {
+      "phrase": 3,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Atomic Heritage Foundation - 'The Italian navigator has landed in the New World. [...] Were the natives friendly? Very friendly.'"
+    },
+    {
+      "phrase": 4,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Glenn T. Seaborg - History of the Met Lab, University of Chicago."
+    },
+    {
+      "phrase": 5,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Chicago Pile-1 safety protocols and power levels (0.5 Watts)."
+    },
+    {
+      "phrase": 6,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Historical comparison of Allied vs. German nuclear programs."
+    },
+    {
+      "phrase": 7,
+      "verdict": "imprecis",
+      "correction": "En Allemagne, Heisenberg délaissa le graphite car les mesures de Bothe montraient des impuretés fatales de bore.",
+      "source": "Walther Bothe and the Graphite Purity problem - German Nuclear Program history."
+    },
+    {
+      "phrase": 8,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Leo Szilard and the procurement of ultra-pure graphite from National Carbon Company."
+    },
+    {
+      "phrase": 9,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Technical analysis of critical mass requirements for CP-1."
+    },
+    {
+      "phrase": 10,
+      "verdict": "imprecis",
+      "correction": "Soulagés, les 49 témoins fêtent l'événement en buvant du Chianti et signent l'osier entourant la bouteille.",
+      "source": "The Chianti bottle label/fiasco signed by the 49 participants at CP-1."
+    },
+    {
+      "phrase": 11,
+      "verdict": "imprecis",
+      "correction": "Regarde bien ce document d'archive sur mon écran : ces signatures sur l'osier cachent un miracle absolu.",
+      "source": "Argonne National Laboratory - Records of the Chianti bottle signatures."
+    },
+    {
+      "phrase": 12,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Atmospheric conclusion."
+    }
+  ],
+  "risque": "aucun"
+}

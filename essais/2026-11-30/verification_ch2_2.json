@@ -1,0 +1,83 @@
+{
+  "verdicts": [
+    {
+      "phrase": 1,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Culture générale / Histoire nucléaire"
+    },
+    {
+      "phrase": 2,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Histoire du Projet Manhattan / CP-1"
+    },
+    {
+      "phrase": 3,
+      "verdict": "ok",
+      "correction": "",
+      "source": "U.S. Department of Energy - The First Reactor / Chicago Pile-1"
+    },
+    {
+      "phrase": 4,
+      "verdict": "ok",
+      "correction": "",
+      "source": "U.S. Department of Energy - Chicago Pile-1"
+    },
+    {
+      "phrase": 5,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Atomic Heritage Foundation - Chicago Pile-1"
+    },
+    {
+      "phrase": 6,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Atomic Heritage Foundation - Chicago Pile-1"
+    },
+    {
+      "phrase": 7,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Atomic Heritage Foundation - Chicago Pile-1"
+    },
+    {
+      "phrase": 8,
+      "verdict": "ok",
+      "correction": "",
+      "source": "U.S. Nuclear Regulatory Commission - The History of SCRAM"
+    },
+    {
+      "phrase": 9,
+      "verdict": "ok",
+      "correction": "",
+      "source": "U.S. Nuclear Regulatory Commission - The History of SCRAM"
+    },
+    {
+      "phrase": 10,
+      "verdict": "ok",
+      "correction": "",
+      "source": "U.S. Department of Energy - Chicago Pile-1"
+    },
+    {
+      "phrase": 11,
+      "verdict": "ok",
+      "correction": "",
+      "source": "U.S. Census Bureau 1940 (Chicago population: 3,396,808) / Atomic Heritage Foundation"
+    },
+    {
+      "phrase": 12,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Phrase d'ambiance / Appel à l'action"
+    },
+    {
+      "phrase": 13,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Phrase d'ambiance / Conclusion"
+    }
+  ],
+  "risque": "aucun"
+}

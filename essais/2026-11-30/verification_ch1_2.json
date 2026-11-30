@@ -1,0 +1,83 @@
+{
+  "verdicts": [
+    {
+      "phrase": 1,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Histoire du Manhattan Project / Chicago Pile-1"
+    },
+    {
+      "phrase": 2,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Histoire du Manhattan Project / Chicago Pile-1"
+    },
+    {
+      "phrase": 3,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Histoire du Manhattan Project / Chicago Pile-1"
+    },
+    {
+      "phrase": 4,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Encyclopædia Britannica - Chicago Pile-1"
+    },
+    {
+      "phrase": 5,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Atomic Heritage Foundation - Stagg Field"
+    },
+    {
+      "phrase": 6,
+      "verdict": "ok",
+      "correction": "",
+      "source": "US Census 1940 (Chicago population ~3,4 millions)"
+    },
+    {
+      "phrase": 7,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Atomic Heritage Foundation - Site A / Palos Park"
+    },
+    {
+      "phrase": 8,
+      "verdict": "ok",
+      "correction": "",
+      "source": "U.S. Department of Energy - The First Reactor"
+    },
+    {
+      "phrase": 9,
+      "verdict": "ok",
+      "correction": "",
+      "source": "U.S. Department of Energy - Chicago Pile-1 construction"
+    },
+    {
+      "phrase": 10,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Atomic Heritage Foundation - Chicago Pile-1"
+    },
+    {
+      "phrase": 11,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Témoignages des physiciens du Metallurgical Laboratory (Chicago Pile-1)"
+    },
+    {
+      "phrase": 12,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Histoire des instruments de mesure des radiations (Met Lab 1942)"
+    },
+    {
+      "phrase": 13,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Histoire du Manhattan Project / Chicago Pile-1"
+    }
+  ],
+  "risque": "aucun"
+}
