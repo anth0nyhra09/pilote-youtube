@@ -20,6 +20,8 @@ def _get(url: str, **kw) -> dict:
     import time
     for essai in range(4):
         r = requests.get(url, timeout=25, **kw)
+        if r.status_code == 429 and "pexels.com" in url and not r.headers.get("Retry-After"):
+            break  # audit n°9 : quota horaire Pexels (200/h) atteint → banque suivante tout de suite, sans attendre
         if r.status_code in (429, 503) and essai < 3:
             try:
                 pause = min(float(r.headers.get("Retry-After", "")), 20.0)

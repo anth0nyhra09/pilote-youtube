@@ -300,3 +300,13 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   bon agent ; palier 1 (500 / 3 000 h) affiché au bilan ; 2 blocages max par jour pour la longue.
 - Décision : le rédacteur reste à 1 chapitre par appel (qualité du texte d'abord ; la longue passe en 1re dans sa
   fenêtre de quotas avec ≈ 30 requêtes des meilleurs modèles).
+- Audits n°4 à n°9 (30/11, fin d'après-midi) : n°4 0 critique / 5 importants, n°5 0 / 4, n°6 0 / 0 (2 mineurs), n°7 0 / 0
+  (3 mineurs), n°8 **1 critique** : le jeton d'accès YouTube (1 h) n'était jamais renouvelé → une longue fabriquée en
+  plus d'1 h n'aurait pas pu être envoyée ; corrigé (renouvelé après 45 min). **n°9 : 0 problème.**
+- Corrections : envoi YouTube avec reprise de session (plus de doublon si la réponse se perd) ; description ≤ 4 900
+  octets, crédits d'archives en trop → commentaire épinglé (≤ 9 500 car.) ; « < » « > » retirés avant envoi ; nouvelle
+  prise de voix dans un autre dossier ; champs null de l'IA tolérés ; contrôleur monétisation et community manager du
+  Short entièrement protégés ; recherche Google gratuite plus tentée (`recherche: []`, refusée en gratuit) ; verrou du
+  fichier de quotas ; réserve de neurones pour la longue les jours J ; Pexels 200/h atteint → banque suivante sans attendre.
+- Reste non prouvé en réel : étapes 6 à 12 de la longue (jamais allées au bout). Elles tourneront demain 9 h 13.
+- Piège : ne pas pousser dans `commandes/` un matin de jour J (un lancement en attente remplacerait celui de 9 h 13).

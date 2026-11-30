@@ -1,26 +1,11 @@
-📋 Bilan Claude — lundi 30/11
+🔧 Faits Cachés — audits terminés (30/11)
 
-💰 Monétisation
-• Abonnés : 14 / 500 palier 1 (2,8 %) — 1,4 % des 1 000
-• Heures longues : 0 / 3 000 (0 %) → la 1re longue sort DEMAIN
-• Autorisation YouTube : OK
+9 audits complets des agents, avec correction après chacun. Le dernier : 0 problème.
 
-✅ Ce qui marche
-• Short Tunnel sous la Manche (avant/après) : 884 vues en moins de 24 h, meilleur départ de la chaîne. Verdict après 72 h.
-• Sujets français connus : Tour Eiffel 139 vues/jour, été 98 70/jour.
+À retenir :
+• 5 nouveaux agents actifs : contrôle monétisation, aiguilleur Shorts → longues, traducteur EN/ES, gardien des quotas, programmateur de séries.
+• 1 bug critique trouvé et corrigé : l'autorisation YouTube expirait après 1 h, donc une longue de plus d'1 h n'aurait pas pu partir.
+• Plus de doublon possible à l'envoi ; une vidéo longue consomme ≈ 30-35 requêtes au lieu de ≈ 58.
+• Toutes les simulations passent (Short, longue, bilan, 7 tests de pannes).
 
-❌ Ce qui ne marche pas
-• Sujets étrangers/antiques : Rome 28/jour, Philadelphie 32/jour.
-• Abonnés : 0,6 pour 1 000 vues → il faut les longues.
-
-🔧 Corrigé
-• L'autopsie tirait des règles d'une vidéo de moins de 24 h (« Shorts de 35-45 s », contraire à ta décision ≥ 1 min). Bloqué dans le code (< 72 h = aucune règle) ; 2 règles fausses retirées du carnet.
-• Gardien : « couloir » (16:9) et « clôture » (9:16) adoptés. « Tiroir » et « ouverture » verticale refusés (visage visible) → prompts corrigés, nouvel essai mercredi.
-• Crash test de ce matin : corrigé (session précédente), simulations vertes.
-
-🎯 Semaine
-1. Mardi : 1re vraie vidéo longue (fabriquée 9 h 13, publiée 17 h 30, filet 11 h 53).
-2. Shorts 60-75 s : POV 7/10, avant/après 3/10.
-3. Sujets français reconnaissables dès la 1re image.
-4. Shorts mar/jeu/sam → renvoi vers la longue.
-5. Vers le 05/12 : verdict Shorts d'1 min.
+Demain : 1re vraie longue, fabriquée à 9 h 13 et publiée à 17 h 30, avec des rattrapages à 9 h 43 et 11 h 53. Les étapes 6 à 12 tourneront pour la première fois en réel.
