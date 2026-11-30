@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import random
+import re
 from pathlib import Path
 from urllib.parse import quote
 
@@ -57,7 +58,11 @@ def choisir(ambiance: str, deja: list[str], dossier: Path, nom: str = "musique",
             s += 1
         return s
 
+    # crash test 30/11 soir : « Cartoon Battle » choisi pour un documentaire → morceaux comiques ou enfantins exclus
+    comique = re.compile(r"cartoon|comic|funny|silly|goofy|clown|circus|polka|kids|monkey|wacky", re.I)
+    drole = re.compile(r"Humorous|Silly", re.I) if ambiance != "joyeux" else re.compile(r"$^")
     candidats = [p for p in pieces if p.get("filename", "").endswith(".mp3")
+                 and not comique.search(p.get("title") or "") and not drole.search(p.get("feel") or "")
                  and duree_min <= _secondes(p.get("length", "0:0:0")) <= 480 and p.get("title") not in deja[-15:]]
     candidats.sort(key=score, reverse=True)
     top = [p for p in candidats if score(p) >= max(1, score(candidats[0]) - 1)][:25] if candidats else []

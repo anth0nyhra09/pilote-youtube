@@ -74,7 +74,7 @@ jobs:
                 -of default=nw=1 "$M" > "$D/video.txt" 2>&1 || true
               ffmpeg -v error -y -i "$M" -vf "fps=1/30,scale=384:-1,tile=4x5" -frames:v 1 -q:v 4 "$D/planche.jpg" || true
             fi
-            J=$(ls "$S"/miniatures_AB.jpg "$S"/miniature.jpg "$S"/planche_ia.jpg "$S"/planche_video.jpg 2>/dev/null)
+            J=$(ls "$S"/miniatures_AB.jpg "$S"/miniature.jpg "$S"/planche_ia.jpg "$S"/planche_video.jpg 2>/dev/null || true)
             for f in $J; do ffmpeg -v error -y -i "$f" -vf "scale='min(1280,iw)':-1" -q:v 4 "$D/$(basename "$f")" || true; done
           fi
           ls -la "$D"

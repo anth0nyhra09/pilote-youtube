@@ -172,7 +172,7 @@ longue:
   sous_titres_incrustes: false   # les sous-titres sont envoyés à YouTube (CC), pas incrustés
   musique_sous_voix_db: 21
   debit_cible: 2.6               # voix plus posée qu'un Short
-  debit_reel: 2.75              # débit mesuré de Charon (crash test 30/11 : 2,65 à 2,97) → nombre de mots visé
+  debit_reel: 2.9               # débit mesuré de Charon (crash test 30/11 matin : 2,65 à 2,97 ; soir : 3,03 à 3,27) → mots visés
   tempo_max: 1.10
   pause_max: 0.38
   pause_gardee: 0.24

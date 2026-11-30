@@ -175,3 +175,25 @@ class Compteur:
     def resume(self) -> str:
         a = ", ".join(f"{k} ×{v}" for k, v in sorted(self.appels.items()))
         return f"0 € — {a} | Cloudflare ≈ {self.neurones:.0f}/10 000 neurones du jour"
+
+
+def casse_titre(titre: str, references: list[str]) -> str:
+    """Crash test 30/11 soir : l'IA a rendu un titre tout en minuscules (« tunnel sous la manche : … »).
+    Si le titre n'a aucune majuscule : noms propres rétablis d'après les textes de la vidéo, 1re lettre en majuscule."""
+    if not titre or any(c.isupper() for c in titre):
+        return titre
+    formes: dict[str, set[str]] = {}
+    for ref in references:
+        for m in re.finditer(r"[^\W\d_][\w'’-]*", ref or ""):
+            formes.setdefault(m.group().lower(), set()).add(m.group())
+
+    def remplace(m: re.Match) -> str:
+        mot = m.group()
+        vues = formes.get(mot.lower(), set())
+        if vues and not any(v.islower() for v in vues):  # jamais écrit en minuscules dans les textes = nom propre
+            return sorted(vues)[0]
+        return mot
+
+    t = re.sub(r"[^\W\d_][\w'’-]*", remplace, titre)
+    i = next((k for k, c in enumerate(t) if c.isalpha()), None)
+    return t if i is None else t[:i] + t[i].upper() + t[i + 1:]

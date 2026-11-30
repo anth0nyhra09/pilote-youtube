@@ -344,3 +344,30 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - 30/11 (18 h 45) : Anthony : si un spectateur demande si c'est une IA (ou une vraie personne), ne jamais répondre.
   Le répondeur classe ces commentaires en « ignorer ». Il ne prétend jamais être humain ailleurs ; l'IA reste déclarée
   sur les vidéos (politique YouTube).
+
+## 30/11 (soir) : crash test réel
+- Run 46484234715 (lancé 19 h 26 Paris, job 36 min). **Vidéo longue fabriquée de bout en bout, 12/12 étapes, rien publié** :
+  les étapes 6 à 12 marchent en réel pour la 1re fois. Sujet : jonction du tunnel sous la Manche (éphéméride 1/12/1990),
+  modèle « coulisses », structure mythe/réalité, 6 chapitres, 112 plans (82 vraies vidéos = 73 %, 19 photos/archives,
+  11 images IA), 1920×1080, 228 Mo, contrôle final 10/10, monétisation 10/10, miniature A 8/10.
+- Durées : analyste 44 s, veilleur 11 s, rédaction 83 s, vérification 3 s, voix 239 s, documentaliste 731 s, monteur 5 s,
+  musique + rendu 687 s, contrôle final 3 s, community manager 2 s, miniature 351 s. Total 36 min (limite 170 min).
+- Requêtes : gemini-3.5-flash-lite ×32 (3-flash-preview, 3.5-flash, 3.6-flash déjà épuisés par la journée ; 3.7 et
+  3.8-flash épuisés), voix gemini-2.5-flash-preview-tts ×3 (Charon 10/10, 89-91 % des mots reconnus), Cloudflare
+  image ×14 + whisper ×3 ≈ 2 059 neurones. Cloudflare FLUX.2 très lent le soir (délais de 120 s, ≈ 10 min perdues)
+  → modèle de secours, sans casse.
+- Problèmes et corrections :
+  - Vidéo trop courte : 6,3 min (1 213 mots ; visé 1 650). Le modèle « lite » écrit 65 à 80 % des mots demandés et
+    Charon a parlé plus vite (3,0 à 3,3 mots/s). → `debit_reel` 2,75 → 2,9 ; le déficit d'un chapitre passe au
+    suivant (jusqu'à +30 %) ; nouvel essai du rédacteur sous 85 % (au lieu de 75 %).
+  - Titre tout en minuscules (« tunnel sous la manche : … ») → prompt précisé + `casse_titre()` (config.py) : si aucun
+    caractère majuscule, noms propres rétablis d'après le texte de la vidéo, 1re lettre en majuscule.
+  - Musique « Cartoon Battle » sur un documentaire → morceaux au titre comique/enfantin exclus, et ambiance
+    « Humorous/Silly » exclue hors ambiance joyeuse (musique.py).
+  - Étape « Rapport » d'essai.yml en échec (`ls` des miniatures absentes, code 2) → `|| true` ; miniatures non copiées
+    ce soir (la vidéo et les miniatures restent 3 jours en artefact GitHub).
+- À améliorer (jour d'essai mercredi 2/12, pas la veille d'un jour J) : pertinence des vidéos de stock (planche : grains
+  de café, champ de blé, bureau moderne sur un sujet de tunnel) → contrôle médias plus sévère sur les plans hors sujet.
+- Simulations après corrections : test-longue OK, test OK ; data/ inchangé.
+- Note : le sujet (tunnel sous la Manche) est le même que le Short avant/après du 29/11 (le meilleur départ) ; la longue de
+  demain peut le reprendre (éphéméride du 1/12) : c'est acceptable, le Short peut renvoyer vers la longue.

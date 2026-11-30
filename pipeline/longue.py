@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from . import cloudflare, medias, modeles, montage, montage_long, musique, tendances, voix
-from .config import DATA, CleRefusee, log, mock_mode, nb_mots
+from .config import DATA, CleRefusee, casse_titre, log, mock_mode, nb_mots
 from .identite import serie
 from .orchestre import PARIS, Pilote, notifier, sauver_historique
 
@@ -290,8 +290,9 @@ class PiloteLong(Pilote):
         resume_plan = json.dumps({"titre": plan.get("titre_travail"), "promesse": plan.get("promesse"),
                                   "chapitres": [{"n": i, "titre": c["titre"], "points": c.get("points")}
                                                 for i, c in enumerate(chapitres)]}, ensure_ascii=False)
+        manque = 0  # crash test 30/11 soir : le modèle « lite » écrit 65 à 80 % des mots → le déficit passe au suivant
         for i, ch in enumerate(chapitres):
-            cible = intro if i == 0 else par_chapitre
+            cible = intro if i == 0 else min(round(par_chapitre * 1.3), par_chapitre + max(0, manque))
             precedent = " ".join(textes[-1][-3:]) if textes else "(début de la vidéo)"
             demande = (f"Plan de la vidéo :\n{resume_plan}\n\nChapitre à écrire : {i} — « {ch['titre']} »"
                        f"{' (INTRODUCTION)' if i == 0 else ''}\nObjectif : {ch.get('objectif', '')}\n"
@@ -321,12 +322,14 @@ class PiloteLong(Pilote):
                 if meilleur is None or ecart < meilleur[0]:
                     meilleur = (ecart, ph, r.get("gardien_poses"))
                 phrases = ph
-                if 0.75 * cible <= sum(nb_mots(p) for p in ph) <= 1.35 * cible:
+                if 0.85 * cible <= sum(nb_mots(p) for p in ph) <= 1.35 * cible:
                     break
             phrases, proposees = (meilleur[1], meilleur[2]) if meilleur else ([], None)
             if len(phrases) < 3:
                 raise RuntimeError(f"chapitre {i} vide")
             textes.append(phrases)
+            if i > 0:
+                manque = cible - sum(nb_mots(p) for p in phrases)
             if i in self.apparitions:
                 self.poses_gardien[i] = self.poses_valides(self.apparitions[i], proposees)
                 log(f"  Gardien ({self.apparitions[i]}) : {' → '.join(self.poses_gardien[i])}")
@@ -933,6 +936,8 @@ class PiloteLong(Pilote):
             t = {}
         titre = re.sub(r"#\w+", "", (t.get("titre") or sujet.get("titre_provisoire") or plan.get("titre_travail", ""))
                        ).strip()[:100]
+        titre = casse_titre(titre, [plan.get("titre_travail") or "", str(sujet.get("sujet") or ""),
+                                    " ".join(c["titre"] for c in chapitres)] + [" ".join(x) for x in textes])
         return self._textes_suite(t, titre, sujet, chapitres, plans, credits_musique)
 
     def _cm_long(self, sujet: dict, plan: dict, textes: list[list[str]], analyse: dict, chapitres: list[dict]) -> dict:
