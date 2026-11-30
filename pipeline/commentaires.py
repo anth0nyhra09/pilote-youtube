@@ -129,7 +129,13 @@ def lancer(cfg: dict, gem, yt=None) -> dict:
                                                                           if x.get("question") else {})}
               for x in liste]
     systeme = prompt("repondeur") + "\n\n" + bloc_identite(cfg)
-    rep = gem.ask_json("repondeur", systeme, "COMMENTAIRES : " + json.dumps(entree, ensure_ascii=False), temperature=0.8)
+    try:
+        rep = gem.ask_json("repondeur", systeme, "COMMENTAIRES : " + json.dumps(entree, ensure_ascii=False),
+                           temperature=0.8)
+    except Exception as e:  # noqa: BLE001  (audit n°4 : quota épuisé → on garde l'état, on réessaiera au prochain passage)
+        log(f"  ! répondeur indisponible ({str(e)[:120]}) : réponses au prochain passage")
+        _sauver(etat)
+        return {**bilan, "erreur": str(e)[:200]}
     choix = {r.get("id"): r for r in (rep.get("reponses") or []) if isinstance(r, dict)}
 
     deja_dits = {j.get("texte", "").strip().lower() for j in journal[-80:]}

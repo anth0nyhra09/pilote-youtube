@@ -76,7 +76,7 @@ class Pilote:
         # budget Cloudflare partagé sur la journée (remis à zéro à minuit UTC) entre vidéo longue et Shorts
         self.jour_utc = dt.datetime.now(dt.timezone.utc).date().isoformat()
         deja = sum(float(h.get("neurones", 0) or 0) for h in self.histo if h.get("jour_utc") == self.jour_utc)
-        plafond = min(self.plafond_neurones(), cfg["garde_fous"]["neurones_jour"] - deja)
+        plafond = min(self.plafond_neurones(), cfg["garde_fous"]["neurones_jour"] - deja - self.reserve_neurones())
         self.compteur = Compteur(max(0.0, plafond))
         if deja:
             log(f"  budget images du jour : {deja:.0f} neurones déjà utilisés, {max(0.0, plafond):.0f} disponibles")
@@ -97,6 +97,10 @@ class Pilote:
     # ------------------------------------------------------------------ outils
     def plafond_neurones(self) -> float:
         return self.cfg["garde_fous"]["neurones_max_par_video"]
+
+    def reserve_neurones(self) -> float:
+        """Neurones à laisser à une autre vidéo du jour (0 pour un Short ; la vidéo longue garde celui du Short)."""
+        return 0.0
 
     @property
     def mes_videos(self) -> list[dict]:
@@ -441,7 +445,9 @@ class Pilote:
             log(f"  scénariste : {len(d)} correction(s) demandée(s)")
             script = self._ask("scenariste", demande + "\n\nTa version :\n" + json.dumps(script, ensure_ascii=False)
                                + "\n\nCorrige et renvoie le JSON complet :\n- " + "\n- ".join(d))
-        script["phrases"] = [p.strip() for p in script["phrases"] if p.strip()]
+        script["phrases"] = [p.strip() for p in script.get("phrases") or [] if isinstance(p, str) and p.strip()]
+        if not script["phrases"]:
+            raise RuntimeError("le scénariste n'a renvoyé aucune phrase")
         return script
 
     @staticmethod

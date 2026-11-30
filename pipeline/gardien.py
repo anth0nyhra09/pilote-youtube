@@ -68,6 +68,14 @@ def budget_du_jour(cfg: dict) -> float:
     deja = sum(float(x.get("neurones", 0) or 0) for x in h if x.get("jour_utc") == jour)
     short_fait = any(x.get("type") == "short" and x.get("statut") == "publiee" and x.get("jour_utc") == jour for x in h)
     reserve = 0 if short_fait else cfg["garde_fous"].get("reserve_videos", 4000)
+    # audit n°4 : un jour J, la vidéo longue doit aussi garder son budget tant qu'elle n'est pas faite
+    from zoneinfo import ZoneInfo
+
+    paris = dt.datetime.now(ZoneInfo("Europe/Paris"))
+    longue_faite = any(x.get("type") == "longue" and x.get("date") == paris.date().isoformat()
+                       and x.get("statut") in ("publiee", "programmee", "fabriquee") for x in h)
+    if paris.weekday() in (cfg.get("longue") or {}).get("jours", []) and not longue_faite:
+        reserve += (cfg.get("longue") or {}).get("neurones_max", 3800)
     reste = max(0.0, cfg["garde_fous"]["neurones_jour"] - deja - reserve)
     log(f"  budget portraits : {reste:.0f} neurones (déjà {deja:.0f} aujourd'hui, réserve vidéos {reserve})")
     return reste

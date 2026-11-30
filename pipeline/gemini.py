@@ -280,7 +280,8 @@ class Gemini:
                 log(f"  ↪ {model} ({agent}) : {str(e)[:160]} — modèle suivant")
         if web:  # plus de recherche web gratuite : on continue sans, avec les sources fournies dans la demande
             log("  ↪ recherche Google indisponible, vérification sur les sources fournies")
-            return self.ask(agent, system, user, web=False, json_mode=True, fichiers=fichiers)
+            return self.ask(agent, system, user, web=False, json_mode=json_mode, fichiers=fichiers,
+                            temperature=temperature, videos=videos)  # audit n°4 : garder la température (vérificateur 0,2)
         raise RuntimeError(f"{agent} : aucun modèle Gemini disponible ({derniere})")
 
     # agents qui renvoient {"<clé>": [...]} : si l'IA renvoie directement la liste, on la remet sous sa clé

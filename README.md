@@ -1,7 +1,7 @@
 # Pilote YouTube — chaîne « Faits Cachés », 100 % automatique et gratuite
 
-**Objectif n° 1 : la monétisation** (1 000 abonnés + 4 000 h de vidéos longues sur 12 mois, 8 000 h dès le
-1er février 2027). Les vidéos longues sont la priorité ; chaque vidéo doit faire mieux que la précédente.
+**Objectif n° 1 : la monétisation** (palier 1 : 500 abonnés + 3 000 h de vidéos longues sur 12 mois, visé au
+31/05/2027 ; pubs : 1 000 abonnés + 8 000 h dès le 1er février 2027). Les vidéos longues sont la priorité ; chaque vidéo doit faire mieux que la précédente.
 
 Une équipe d'agents IA fabrique et publie seule, chaque semaine :
 

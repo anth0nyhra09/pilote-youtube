@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import time
 from pathlib import Path
 
 import requests
@@ -12,6 +13,15 @@ from .config import CleRefusee, log, mock_mode, retry, secret
 
 API = "https://www.googleapis.com/youtube/v3"
 UPLOAD = "https://www.googleapis.com/upload/youtube/v3/videos"
+
+
+def octets(texte: str, maxi: int = 4900) -> str:
+    """Description coupée à `maxi` OCTETS (limite YouTube : 5 000 octets, pas caractères), sur une fin de ligne."""
+    texte = texte or ""
+    if len(texte.encode()) <= maxi:
+        return texte
+    coupe = texte.encode()[:maxi].decode("utf-8", "ignore")
+    return coupe.rsplit("\n", 1)[0] if "\n" in coupe else coupe
 
 
 class YouTube:
@@ -100,27 +110,62 @@ class YouTube:
             status.update(privacyStatus="private", publishAt=publier_a)
         else:
             status["privacyStatus"] = "public"
-        corps = {"snippet": {"title": meta["titre"][:100], "description": meta["description"][:4900],
+        corps = {"snippet": {"title": meta["titre"][:100], "description": octets(meta["description"]),
                              "tags": meta.get("tags", [])[:15], "categoryId": meta.get("categorie", "27"),
                              "defaultLanguage": "fr", "defaultAudioLanguage": "fr"},
                  "status": status}
 
-        def envoi():
+        taille = mp4.stat().st_size
+
+        def initier():
             r = requests.post(UPLOAD, params={"uploadType": "resumable", "part": "snippet,status"},
                               headers={**self._h(), "Content-Type": "application/json; charset=UTF-8",
                                        "X-Upload-Content-Type": "video/mp4",
-                                       "X-Upload-Content-Length": str(mp4.stat().st_size)},
+                                       "X-Upload-Content-Length": str(taille)},
                               data=json.dumps(corps), timeout=60)
             if r.status_code in (401, 403):
                 raise CleRefusee(f"YouTube refuse l'envoi (HTTP {r.status_code}) : {r.text[:300]}")
             r.raise_for_status()
-            with open(mp4, "rb") as f:
-                up = requests.put(r.headers["Location"], data=f, timeout=(30, 1800),
-                                  headers={"Content-Type": "video/mp4"})
-            up.raise_for_status()
-            return up.json()
+            return r.headers["Location"]
 
-        res = retry(envoi, tries=3, base=10, what="envoi YouTube")
+        # L'initiation peut être relancée sans risque ; l'envoi du fichier NON (une réponse perdue après réception
+        # créerait un doublon). En cas de coupure, on demande à YouTube où en est l'envoi et on reprend la session.
+        session = retry(initier, tries=3, base=10, what="ouverture envoi YouTube")
+        res = None
+        debut = 0
+        for essai in range(4):
+            try:
+                with open(mp4, "rb") as f:
+                    f.seek(debut)
+                    entetes = {"Content-Type": "video/mp4"}
+                    if debut:
+                        entetes["Content-Range"] = f"bytes {debut}-{taille - 1}/{taille}"
+                    up = requests.put(session, data=f, timeout=(30, 1800), headers=entetes)
+                if up.status_code in (200, 201):
+                    res = up.json()
+                    break
+                if up.status_code < 500 and up.status_code != 308:
+                    up.raise_for_status()
+            except requests.RequestException as e:
+                if isinstance(e, requests.HTTPError) and e.response is not None and e.response.status_code < 500:
+                    raise
+                log(f"  ! envoi YouTube coupé ({str(e)[:80]}) : on demande où il en est")
+            time.sleep(10 * (essai + 1))
+            try:
+                etat = requests.put(session, headers={"Content-Range": f"bytes */{taille}"}, timeout=60)
+            except requests.RequestException as e:
+                log(f"  ! état de l'envoi illisible ({str(e)[:80]})")
+                continue
+            if etat.status_code in (200, 201):
+                res = etat.json()
+                break
+            if etat.status_code == 308:
+                rng = etat.headers.get("Range", "")
+                debut = int(rng.split("-")[-1]) + 1 if rng else 0
+                continue
+            etat.raise_for_status()
+        if res is None:
+            raise RuntimeError("envoi YouTube inachevé après 4 reprises")
         vid = res["id"]
         st = res.get("status", {})
         self.verrou = bool((publier_a and not st.get("publishAt")) or (not publier_a and st.get("privacyStatus") != "public"))
@@ -373,7 +418,7 @@ class YouTube:
                         pid = p["id"]
                 if not pid:
                     r = requests.post(f"{API}/playlists", params={"part": "snippet,status"}, headers=self._h(),
-                                      timeout=30, json={"snippet": {"title": serie, "description": description[:4900],
+                                      timeout=30, json={"snippet": {"title": serie, "description": octets(description),
                                                                     "defaultLanguage": "fr"},
                                                         "status": {"privacyStatus": "public"}})
                     r.raise_for_status()
@@ -429,7 +474,8 @@ class YouTube:
             corps = {"id": video_id,
                      "snippet": {k: sn[k] for k in ("title", "description", "tags", "categoryId", "defaultLanguage",
                                                      "defaultAudioLanguage") if k in sn},
-                     "localizations": {**(it[0].get("localizations") or {}), **loc}}
+                     "localizations": {**(it[0].get("localizations") or {}),
+                                       **{k: {**v, "description": octets(v.get("description", ""))} for k, v in loc.items()}}}
             corps["snippet"].setdefault("defaultLanguage", "fr")
             r = requests.put(f"{API}/videos", params={"part": "snippet,localizations"}, headers=self._h(),
                              json=corps, timeout=30)

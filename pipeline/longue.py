@@ -40,6 +40,13 @@ class PiloteLong(Pilote):
     def plafond_neurones(self) -> float:
         return self.cfg["longue"]["neurones_max"]
 
+    def reserve_neurones(self) -> float:
+        """Audit n°4 : un rattrapage de longue ne doit pas manger le budget images du Short du jour."""
+        jour = dt.datetime.now(dt.timezone.utc).date().isoformat()
+        short_fait = any(h.get("type") == "short" and h.get("jour_utc") == jour
+                         and h.get("statut") in ("publiee", "programmee") for h in self.histo)
+        return 0.0 if short_fait else float(self.cfg["garde_fous"].get("neurones_max_par_video", 4500))
+
     # ------------------------------------------------------------------ calendrier
     def creneau(self) -> int | None:
         maintenant = dt.datetime.now(PARIS)
@@ -107,6 +114,16 @@ class PiloteLong(Pilote):
         return sujet
 
     # ------------------------------------------------------------------ 3. plan + rédaction + vérification
+    def _consigne_modele(self, chapitre_abonnement: bool) -> str:
+        """Audit n°4 : le modèle du sujet (ton, appel à l'abonnement) doit arriver au texte dit, pas seulement au plan.
+        L'appel à l'abonnement du modèle n'est donné qu'au chapitre qui le porte (une seule fois par vidéo)."""
+        m = getattr(self, "modele", {"id": "libre"}) or {"id": "libre"}
+        if m.get("id") == "libre":
+            return ""
+        if chapitre_abonnement:
+            return "\n" + modeles.consigne(m, True).strip() + "\n"
+        return f"\nTon du modèle « {m['id']} » : {m.get('ton', '')}\n"
+
     def _teasing(self) -> str:
         """Dernier chapitre : donner envie d'ouvrir le dossier suivant (l'API ne permet pas les écrans de fin)."""
         t = ""
@@ -278,6 +295,7 @@ class PiloteLong(Pilote):
                        f"Appel à l'abonnement à la fin de ce chapitre : {'oui' if abo == i else 'non'}\n"
                        f"Fin du chapitre précédent : {precedent}\nMots visés : {cible}\n"
                        + (self._teasing() if i == len(chapitres) - 1 else "")
+                       + self._consigne_modele(abo == i)
                        + self.consigne_gardien(i, len(chapitres)) + ctx)
             phrases: list[str] = []
             proposees = None
@@ -931,29 +949,45 @@ class PiloteLong(Pilote):
         for p in plans:
             if p.get("credit") and p["credit"] not in credits_images:
                 credits_images.append(p["credit"])
-        sources = ["Vidéos : Pexels et Pixabay (licences libres)"]
-        if credits_images:
-            sources.append("Archives (Wikimedia Commons) :\n" + "\n".join(f"- {c}" for c in credits_images[:25]))
-        sources += credits_musique
+        # audit n°4 : YouTube limite la description à 5 000 OCTETS (accents et emoji comptent double ou plus).
+        # Mentions obligatoires (IA, musique) AVANT les archives ; les crédits d'archives qui ne tiennent pas vont
+        # dans le commentaire épinglé (l'attribution reste publiée).
+        sources = ["Voix off et certaines illustrations générées par IA. Faits vérifiés avant publication. "
+                   "Le Gardien des Faits Cachés est un personnage fictif.",
+                   "Vidéos : Pexels et Pixabay (licences libres)"] + list(credits_musique)
         wiki = getattr(self, "sources_wiki", [])
         if wiki:
             sources.insert(0, "Pour aller plus loin :\n" + "\n".join(
                 f"- Wikipédia — {w} : https://fr.wikipedia.org/wiki/{w.replace(' ', '_')}" for w in wiki[:4]))
-        sources.append("Voix off et certaines illustrations générées par IA. Faits vérifiés avant publication. "
-                       "Le Gardien des Faits Cachés est un personnage fictif.")
         nom_serie = serie(self.cfg, sujet.get("format", ""), True)
         entete = f"📁 {nom_serie} — un dossier du Gardien des Faits Cachés\n\n" if nom_serie else ""
-        description = (entete + t.get("description", "").strip() + "\n\n⏱ Chapitres\n" + "\n".join(lignes)
+        corps = t.get("description", "").strip()
+        while len(corps.encode()) > 1800:  # texte du community manager : jamais au détriment des mentions
+            corps = corps[: int(len(corps) * 0.9)].rsplit(" ", 1)[0] + "…"
+        description = (entete + corps + "\n\n⏱ Chapitres\n" + "\n".join(lignes)
                        + "\n\nSources et crédits\n" + "\n".join(sources))
-        if len(description) > 4900:
-            description = description[:4890].rsplit("\n", 1)[0]
+        self.credits_reste = []
+        if credits_images:
+            description += "\nArchives (Wikimedia Commons) :"
+            for c in credits_images:
+                ligne = f"\n- {c[:140]}"
+                if len((description + ligne).encode()) <= 4500:  # marge pour l'aiguilleur et le contrôle monétisation
+                    description += ligne
+                else:
+                    self.credits_reste.append(c)
+            if self.credits_reste:
+                description += "\n- (suite des crédits d'archives dans le commentaire épinglé)"
         tags, longueur = [], 0
         for x in t.get("tags", []):
             x = str(x).strip()[:30]
             if x and longueur + len(x) + 3 < 480:
                 tags.append(x)
                 longueur += len(x) + 3
-        return {"titre": titre, "description": description, "tags": tags, "commentaire": t.get("commentaire", ""),
+        commentaire = t.get("commentaire", "")
+        if self.credits_reste:
+            commentaire = (commentaire + "\n\nCrédits d'archives (Wikimedia Commons) :\n"
+                           + "\n".join(f"- {c[:140]}" for c in self.credits_reste))[:9000]
+        return {"titre": titre, "description": description, "tags": tags, "commentaire": commentaire,
                 "categorie": self.L["categorie_youtube"]}
 
     # ------------------------------------------------------------------ lancement
