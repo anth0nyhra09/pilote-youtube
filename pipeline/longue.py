@@ -101,7 +101,8 @@ class PiloteLong(Pilote):
 
     # ------------------------------------------------------------------ 3. plan + rédaction + vérification
     def mots_vises(self) -> int:
-        return int(self.L["minutes_cible"] * 60 * self.L["debit_cible"])
+        # audit 30/11 : la voix Gemini parle à ≈ 2,8 mots/s (crash test) → calcul sur le débit réel, pas la cible
+        return int(self.L["minutes_cible"] * 60 * self.L.get("debit_reel", self.L["debit_cible"]))
 
     def structure(self) -> dict:
         """Une structure de récit différente des 3 dernières vidéos longues (pas deux vidéos construites pareil)."""
@@ -263,22 +264,46 @@ class PiloteLong(Pilote):
         return textes
 
     def verifier_tout(self, sujet: dict, textes: list[list[str]]) -> list[list[str]]:
+        """Audit 30/11 : UN appel pour tout le script (au lieu d'un par chapitre et par tour : 14 appels au crash test),
+        puis un tour de contrôle seulement sur les phrases corrigées. Économise 10 à 20 requêtes Gemini par vidéo."""
         contexte = tendances.wikipedia_contexte(sujet.get("sujet", ""), n=3)
         self.sources_wiki = re.findall(r"\[Wikipédia — ([^\]]+)\]", contexte or "")
-
-        def un(i: int) -> list[str]:
+        contexte = (contexte or "") + self._actus_recentes(sujet)
+        textes = [list(ch) for ch in textes]
+        a_verifier = [(c, j) for c, ch in enumerate(textes) for j in range(len(ch))]
+        for tour in range(self.cfg["garde_fous"]["tours_verification"] + 1):
+            if not a_verifier:
+                break
+            lignes = "\n".join(f"{k}. {textes[c][j]}" for k, (c, j) in enumerate(a_verifier, 1))
             try:
-                s = self.verifier(sujet, {"phrases": list(textes[i])}, contexte=contexte, nom=f"verification_ch{i}",
-                                  minimum=3)
-                return s["phrases"]
-            except RuntimeError:
-                raise
+                v = self._ask("verificateur", f"Sujet : {sujet.get('sujet')}\n\nScript ({len(a_verifier)} phrases) :\n"
+                              f"{lignes}\n\nSources de référence :\n{contexte or '(aucune)'}\n\n"
+                              "Script long : dans « verdicts », ne liste QUE les phrases imprecis ou faux.", web=True)
             except Exception as e:  # noqa: BLE001
-                log(f"  ! vérification du chapitre {i} impossible ({str(e)[:100]}) : chapitre gardé tel quel")
-                return textes[i]
-
-        with ThreadPoolExecutor(max_workers=2) as ex:
-            return list(ex.map(un, range(len(textes))))
+                log(f"  ! vérification impossible ({str(e)[:100]}) : texte gardé tel quel")
+                break
+            self._sauve(f"verification_{tour + 1}", v)
+            pb = [x for x in v.get("verdicts") or [] if isinstance(x, dict) and x.get("verdict") in ("imprecis", "faux")
+                  and str(x.get("phrase", "")).strip().isdigit()]
+            if not pb:
+                log(f"  ✓ faits vérifiés (tour {tour + 1})")
+                break
+            corrigees = []
+            for x in pb:
+                k = int(str(x["phrase"]).strip()) - 1
+                if 0 <= k < len(a_verifier):
+                    c, j = a_verifier[k]
+                    if (x.get("correction") or "").strip():
+                        textes[c][j] = x["correction"].strip()
+                        corrigees.append((c, j))
+                    elif x.get("verdict") == "faux":
+                        textes[c][j] = ""
+            log(f"  vérificateur : {len(pb)} phrase(s) corrigée(s) (tour {tour + 1})")
+            a_verifier = corrigees  # le tour suivant ne relit que les phrases corrigées
+        textes = [[p for p in ch if p] for ch in textes]
+        if any(len(ch) < 3 for ch in textes):
+            raise RuntimeError("faits impossibles à valider : sujet abandonné par prudence")
+        return textes
 
     # ------------------------------------------------------------------ 4. voix (par blocs)
     def voix_longue(self, sujet: dict, textes: list[list[str]]) -> dict:
@@ -335,8 +360,17 @@ class PiloteLong(Pilote):
                     mp3 = wav.with_name("controle.mp3")
                     voix.run(["ffmpeg", "-y", "-i", str(wav), "-t", "150", "-b:a", "96k", str(mp3)])
                     try:
-                        qa = self._ask("controle_voix", "Texte attendu (début) :\n" + "\n".join(phrases[i] for i in idx),
-                                       fichiers=[mp3])
+                        # audit 30/11 : l'audio est coupé à 150 s → seulement le texte de ces 150 s (≈ 2,8 mots/s)
+                        attendu, n = [], 0
+                        for i in idx:
+                            n += nb_mots(phrases[i])
+                            if attendu and n > 380:
+                                break
+                            attendu.append(phrases[i])
+                        qa = self._ask("controle_voix", "VIDÉO LONGUE (documentaire) : rythme attendu POSÉ, pas rapide.\n"
+                                       f"Consigne de jeu : {direction.get('consigne', '')}\n"
+                                       "Audio coupé à 150 s : juge seulement ce passage (la fin du texte peut manquer).\n"
+                                       "Texte attendu (début) :\n" + "\n".join(attendu), fichiers=[mp3])
                     except Exception as e:  # noqa: BLE001
                         log(f"  ! contrôle voix impossible ({str(e)[:100]}), voix acceptée")
                         qa = {"ok": True, "note": 7}
@@ -580,32 +614,42 @@ class PiloteLong(Pilote):
     def monteur_long(self, plan: dict, plans: list[dict], phrases: list[str]) -> list[dict]:
         callouts = []
 
-        def chapitre(c: int) -> list[dict]:
-            mes = [p for p in plans if p["chapitre"] == c]
-            lignes = "\n".join(
-                f"{p['k']} | {p['debut']:.1f}s | {p['fin'] - p['debut']:.1f}s | "
-                f"{'vraie vidéo' if p['est_video'] else 'image fixe'} | {p.get('intention') or p.get('requete', '')} | "
-                f"« {phrases[p['phrase']]} »" for p in mes)
+        # audit 30/11 : 4 chapitres par appel (2 appels au lieu de 7 à 9) pour ménager le quota Gemini
+        def groupe(cs: list[int]) -> list[dict]:
+            blocs = []
+            for c in cs:
+                mes = [p for p in plans if p["chapitre"] == c]
+                blocs.append(f"## Chapitre {c} « {plan['chapitres'][c]['titre']} »\n" + "\n".join(
+                    f"{p['k']} | {p['debut']:.1f}s | {p['fin'] - p['debut']:.1f}s | "
+                    f"{'vraie vidéo' if p['est_video'] else 'image fixe'} | {p.get('intention') or p.get('requete', '')} | "
+                    f"« {phrases[p['phrase']]} »" for p in mes))
             try:
-                r = self._ask("monteur_long", f"Chapitre {c} « {plan['chapitres'][c]['titre']} »\n\nPlans (numéro | "
-                              f"début | durée | type | ce qu'on voit | phrase dite) :\n{lignes}")
+                r = self._ask("monteur_long", "Plans (numéro | début | durée | type | ce qu'on voit | phrase dite)\n\n"
+                              + "\n\n".join(blocs) + self._ctx("monteur_long"))
             except Exception as e:  # noqa: BLE001
-                log(f"  ! monteur chapitre {c} : {str(e)[:100]} — montage par défaut")
+                log(f"  ! monteur chapitres {cs} : {str(e)[:100]} — montage par défaut")
                 r = {}
-            par_k = {int(d["k"]): d for d in r.get("plans", []) if isinstance(d, dict) and str(d.get("k")).isdigit()}
-            montage_long.normaliser(mes, [par_k.get(p["k"], {}) for p in mes], [p["est_video"] for p in mes])
-            mes[0]["transition"] = "cut"
+            par_k = {int(d["k"]): d for d in r.get("plans") or [] if isinstance(d, dict) and str(d.get("k")).isdigit()}
+            textes = [t for t in r.get("textes") or []
+                      if isinstance(t, dict) and str(t.get("k")).isdigit() and str(t.get("texte", "")).strip()]
             out = []
-            for t in (r.get("textes") or [])[:3]:
-                if isinstance(t, dict) and str(t.get("k")).isdigit() and str(t.get("texte", "")).strip():
-                    p = next((q for q in mes if q["k"] == int(t["k"])), None)
-                    if p and p["debut"] - mes[0]["debut"] > 3.0:  # pas par-dessus le carton du chapitre
-                        out.append({"texte": str(t["texte"]).strip()[:34], "debut": p["debut"] + 0.25,
-                                    "fin": min(p["fin"], p["debut"] + 2.6)})
+            for c in cs:
+                mes = [p for p in plans if p["chapitre"] == c]
+                montage_long.normaliser(mes, [par_k.get(p["k"], {}) for p in mes], [p["est_video"] for p in mes])
+                mes[0]["transition"] = "cut"
+                n = 0
+                for t in textes:
+                    q = next((q for q in mes if q["k"] == int(t["k"])), None)
+                    if q and n < 3 and q["debut"] - mes[0]["debut"] > 3.0:  # pas par-dessus le carton du chapitre
+                        out.append({"texte": str(t["texte"]).strip()[:34], "debut": q["debut"] + 0.25,
+                                    "fin": min(q["fin"], q["debut"] + 2.6)})
+                        n += 1
             return out
 
+        chapitres = sorted({p["chapitre"] for p in plans})
+        groupes = [chapitres[i:i + 4] for i in range(0, len(chapitres), 4)]
         with ThreadPoolExecutor(max_workers=2) as ex:
-            for liste in ex.map(chapitre, sorted({p["chapitre"] for p in plans})):
+            for liste in ex.map(groupe, groupes):
                 callouts += liste
         self._sauve("montage_final", [{k: (str(v) if isinstance(v, Path) else v) for k, v in p.items()
                                        if k != "candidats"} for p in plans])

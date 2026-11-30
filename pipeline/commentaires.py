@@ -130,7 +130,7 @@ def lancer(cfg: dict, gem, yt=None) -> dict:
               for x in liste]
     systeme = prompt("repondeur") + "\n\n" + bloc_identite(cfg)
     rep = gem.ask_json("repondeur", systeme, "COMMENTAIRES : " + json.dumps(entree, ensure_ascii=False), temperature=0.8)
-    choix = {r.get("id"): r for r in (rep.get("reponses", []) if isinstance(rep, dict) else rep or [])}
+    choix = {r.get("id"): r for r in (rep.get("reponses") or []) if isinstance(r, dict)}
 
     deja_dits = {j.get("texte", "").strip().lower() for j in journal[-80:]}
     for x in liste:

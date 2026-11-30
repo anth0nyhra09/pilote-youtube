@@ -91,7 +91,8 @@ def fake_llm(agent: str, user: str) -> str:
         n = len(_lignes(user, r"^(\d+)\. "))
         r = {"verdicts": [{"phrase": i, "verdict": "ok", "correction": "", "source": "test"} for i in range(1, n + 1)],
              "risque": "aucun"}
-        if _ETAT["verificateur"] == 2 and n >= 3:  # une correction pour tester le circuit
+        long_1 = "Script long" in user and n > 20  # vidéo longue, 1er tour : on teste aussi le circuit de correction
+        if (_ETAT["verificateur"] == 2 or long_1) and n >= 3:  # une correction pour tester le circuit
             phrase = re.search(r"^3\. (.*)$", user, re.M).group(1)
             r["verdicts"][2] = {"phrase": 3, "verdict": "imprecis", "correction": phrase.replace(".", " !", 1),
                                 "source": "test"}

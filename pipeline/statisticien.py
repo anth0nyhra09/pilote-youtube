@@ -234,7 +234,7 @@ def message(t: dict) -> list[str]:
     lignes = []
     if r.get("message"):
         lignes += ["", "📈 " + r["message"]]
-    for e in r.get("experiences", []):
-        if e.get("verdict") in ("garder", "annuler"):
+    for e in r.get("experiences") or []:
+        if isinstance(e, dict) and e.get("verdict") in ("garder", "annuler"):
             lignes.append(f"• {e.get('id')} : {e['verdict'].upper()} — {e.get('pourquoi', '')}")
     return lignes

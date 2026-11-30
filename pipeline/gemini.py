@@ -211,14 +211,30 @@ class Gemini:
             return self.ask(agent, system, user, web=False, json_mode=True, fichiers=fichiers)
         raise RuntimeError(f"{agent} : aucun modèle Gemini disponible ({derniere})")
 
-    def ask_json(self, agent: str, system: str, user: str, **kw):
+    # agents qui renvoient {"<clé>": [...]} : si l'IA renvoie directement la liste, on la remet sous sa clé
+    # (crash test 30/11 : le documentaliste a renvoyé une liste → plantage ; audit 30/11 : idem possible partout)
+    LISTES = {"documentaliste": "plans", "controle_medias": "choix", "controle_image": "rejets",
+              "monteur_long": "plans", "monteur": "plans", "miniaturiste": "concepts", "veilleur": "idees",
+              "veilleur_long": "idees", "directeur_artistique": "images", "repondeur": "reponses",
+              "coach": "tactiques", "autopsie": "regles", "stratege": "regles_apprises", "statisticien": "actions",
+              "traducteur": "langues", "programmateur_series": "episodes", "controle_monetisation": "risques"}
+
+    def ask_json(self, agent: str, system: str, user: str, **kw) -> dict:
+        """Toujours un dict (jamais une liste ni None) : aucun agent ne peut faire planter le code par sa forme."""
         txt = self.ask(agent, system, user, **kw)
         try:
-            return extract_json(txt)
+            r = extract_json(txt)
         except Exception:  # noqa: BLE001
             log(f"  ! {agent} : JSON illisible, je redemande")
             txt = self.ask(agent, system, user + "\n\nRéponds UNIQUEMENT avec le JSON demandé.", **kw)
-            return extract_json(txt)
+            r = extract_json(txt)
+        if isinstance(r, list):
+            if len(r) == 1 and isinstance(r[0], dict) and agent not in self.LISTES:
+                return r[0]
+            cle = self.LISTES.get(agent, "elements")
+            log(f"  ↪ {agent} : liste reçue au lieu d'un objet, remise sous « {cle} »")
+            return {cle: r}
+        return r if isinstance(r, dict) else {}
 
     # ------------------------------------------------------------------ voix
     def tts(self, texte: str, voix: str) -> bytes:
