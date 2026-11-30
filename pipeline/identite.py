@@ -60,7 +60,8 @@ def strategie_texte() -> str:
         lignes.append("- Calendrier des séries (programmateur de séries) : " + " ; ".join(
             f"{e.get('jour')} {e.get('date')} [{e.get('serie')}] {e.get('sujet')}" for e in cal["episodes"]
             if isinstance(e, dict)) + (f" — fil rouge : {cal.get('fil_rouge')}" if cal.get("fil_rouge") else ""))
-    return "\n".join(lignes)[:3500]
+    # audit 30/11 : 3 500 caractères coupaient déjà presque les priorités du business manager (en dernier)
+    return "\n".join(lignes)[:5000]
 
 
 

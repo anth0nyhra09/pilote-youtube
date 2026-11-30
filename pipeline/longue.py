@@ -12,7 +12,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from . import cloudflare, medias, modeles, montage, montage_long, musique, tendances, voix
+from . import cloudflare, doublons, medias, modeles, montage, montage_long, musique, tendances, voix
 from .config import DATA, CleRefusee, casse_titre, log, mock_mode, nb_mots
 from .identite import serie
 from .orchestre import PARIS, Pilote, notifier, sauver_historique
@@ -100,7 +100,7 @@ class PiloteLong(Pilote):
                                          f"{formats}\n\n# Analyste\n{json.dumps(analyse, ensure_ascii=False)}\n\n"
                                          f"# Déjà traités (Shorts ET longues : INTERDITS, même avec un autre angle)\n{deja}"
                                          + self._ctx("veilleur") + self._episode())
-        choix = self._ask("programmateur_long", "Idées (index à partir de 0) :\n" + json.dumps(liste, ensure_ascii=False)
+        choix = self._ask("programmateur_long", "Idées (index à partir de 0) :\n" + json.dumps(doublons.sans_cle(liste), ensure_ascii=False)
                           + "\n\n# Modèles (classe le sujet choisi dans UN modèle selon sa nature)\n"
                           + modeles.liste_texte(self.cfg)
                           + f"\n\nAnalyste : {json.dumps(analyse, ensure_ascii=False)}\n\nDéjà traités :\n{deja}"
@@ -1019,6 +1019,8 @@ class PiloteLong(Pilote):
                 entree.update(format=sujet["format"], theme=sujet.get("theme"), sujet=sujet.get("sujet"),
                               signal=sujet.get("signal"), serie=serie(self.cfg, sujet["format"], True) or None,
                               modele=sujet.get("modele"))
+                if sujet.get("wiki"):  # anti-doublon : article Wikipédia du sujet
+                    entree["wiki"] = sujet["wiki"]
             with self.etape("3/12 Architecte + rédacteur"):
                 plan = self.plan(sujet, analyse)
                 entree["structure"] = self.structure_choisie["id"]
@@ -1070,7 +1072,10 @@ class PiloteLong(Pilote):
                 shutil.move(video, final)
                 entree["fiche"] = {"promesse": plan.get("promesse"),
                                    "chapitres": [c["titre"] for c in plan["chapitres"]],
-                                   "extraits": [" ".join(t[:2]) for t in textes]}
+                                   "extraits": [" ".join(t[:2]) for t in textes],
+                                   # Shorts satellites (30/11) : le texte de chaque chapitre (résumé, complément)
+                                   "points": [(lambda x: x if len(x) <= 700 else x[:350] + " … " + x[-340:])(" ".join(t))
+                                              for t in textes]}
                 if not qa.get("publier", True):
                     entree["statut"] = "bloquee"
                     entree["raison"] = "; ".join(str(x) for x in qa.get("problemes") or [])[:300]

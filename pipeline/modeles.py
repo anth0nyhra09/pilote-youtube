@@ -47,7 +47,7 @@ def choisir(cfg: dict, sujet: dict) -> dict:
     if not ms:
         return {"id": "libre"}
     mid = sujet.get("modele")
-    if mid in ms:
+    if isinstance(mid, str) and mid in ms:  # audit 30/11 : une liste renvoyée par l'IA ne doit pas planter
         return ms[mid]
     texte = _plat(" ".join(str(sujet.get(k, "")) for k in ("sujet", "angle", "titre_provisoire", "titre_ecran", "theme")))
     scores = {k: sum(1 for mot in v if mot in texte) for k, v in _MOTS.items() if k in ms}

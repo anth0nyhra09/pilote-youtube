@@ -79,6 +79,12 @@ def fake_llm(agent: str, user: str) -> str:
                         "risque": "faible"},
                        {"format": "fait_choc", "sujet": "Le secret des marques de tailleurs", "signal": "test",
                         "potentiel": 6, "risque": "faible"}]}
+    elif agent == "programmateur_satellite":
+        r = {"type": "complement" if "Type demandé : complement" in user else "resume", "chapitre": 1,
+             "style": "avant_apres" if "Style demandé : avant_apres" in user else "pov_immersif",
+             "theme": "histoire", "sujet": "La forêt de Notre-Dame : 1 300 chênes au-dessus des voûtes",
+             "angle": "les charpentiers du XIIIe siècle et leur forêt", "accroche": PHRASES[0],
+             "titre_ecran": "La forêt cachée de Notre-Dame", "modele": "coulisses", "raison": "test"}
     elif agent == "programmateur":
         r = {"choix": 0, "format": "pov_immersif", "theme": "histoire", "sujet": "POV : tu construis Notre-Dame en 1163",
              "angle": "immersion d'un apprenti", "accroche": PHRASES[0], "titre_ecran": "POV : tu bâtis Notre-Dame",

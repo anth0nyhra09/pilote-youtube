@@ -378,3 +378,31 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   doublons écartées, veilleur relancé 2 fois avec la liste des interdits, sujet réécrit par le programmateur revérifié ;
   si rien de neuf, échec franc → les rattrapages relancent (jamais de doublon publié). Les essais ne comptent pas
   comme « traités ». Tests : `python tests/test_doublons.py`, simulations Short et longue OK.
+- 30/11 (soir) : Anthony : « vérifie tout » + « checker les tendances des longues et adapter les Shorts autour
+  des longues (complément ou résumé) ». Décisions :
+  - **Crash test long : PAS 100 % nickel.** 12/12 étapes, mais 6,3 min, titre en minuscules et musique comique
+    (corrigés le 30/11) ; reste les plans de stock hors sujet → à traiter mercredi 2/12 (jour d'essai).
+  - **Shorts satellites** (`Pilote.satellite`, prompt `programmateur_satellite`, `config.yaml → satellites`) : après
+    la bande-annonce, les Shorts partent de la dernière longue en ligne (≤ 6 jours) : « résumé » d'UN point fort (sans
+    la révélation finale) ou « complément » inédit et vrai, 2 par longue au plus, types alternés par le code, renvoi
+    vers la longue en dernière phrase. Short « tendance » (veilleur) seulement s'il n'y a pas de longue récente.
+    Chaque satellite est écrit dans un STYLE imposé à tour de rôle par le code (POV « tu… » / avant-après, formats
+    prioritaires du bilan) : le test des styles continue (expérience `styles_short`, champ `style`). Fin du Short =
+    renvoi vers la longue ET appel à l'abonnement. 2 échecs pour une longue → on n'insiste plus. Expérience
+    `shorts_satellites` (comparer format).
+  - **Anti-doublon renforcé** : 2e filet Wikipédia (même article fr = même sujet, articles fourre-tout ignorés,
+    coupe-circuit si Wikipédia ne répond pas : 3 + 5 s une seule fois, puis mots-clés seuls). Audit : un doublon exige
+    un nom propre commun (« tunnel du Fréjus » ≠ « Tunnel sous la Manche », « canal de Suez » ≠ « Canal du Midi »,
+    « traité » ≠ « château de Versailles ») ; même sujet sous un autre angle = doublon (« Titanic : le Carpathia
+    arrive trop tard », « La Joconde volée en 1911 »), mais pas un nom cité au passage (« viaduc de Garabit,
+    chef-d'œuvre d'Eiffel »). Lieu + nom = un nom (« Tunnel sous la Manche », « canal de Suez »). Les 4 Shorts exclus
+    des analyses restent des sujets interdits (champ `mots_cles` ajouté dans data/historique.json pour eux).
+    Vérifié sur 48 sujets français types : 0 erreur. Verdict POV / avant-après seulement avec 3 Shorts de plus
+    de 72 h dans chaque style (bandes-annonces exclues). Satellites rangés dans la playlist de leur style.
+  - 3 audits (sous-agents, lecture seule) : 0 critique ; tous les points importants et mineurs corrigés.
+    Simulations : test, test-longue, test_doublons, test_pannes 9/9 OK.
+  - **Étude vidIQ des longues** (`data/connaissances/tendances_longues.md`, à refaire chaque lundi : BILAN_CLAUDE.md
+    étape 5 bis) : marchent en ce moment la vraie histoire derrière un film/une émission culte, les objets et marques du
+    quotidien français, les lieux français, les vieilles catastrophes et affaires françaises ; titres concrets ; > 15 min
+    possible. Veilleur long + programmateur long enrichis. Le lien « vidéo associée » d'un Short vers une longue ne se
+    règle pas par l'API (seulement dans YouTube Studio) ; le lien d'un Short envoie peu de monde : son rôle = abonnés.

@@ -63,6 +63,18 @@ def notifier(texte: str) -> None:
         pass
 
 
+def _fiche_satellite(fiche: dict, total: int = 6000) -> str:
+    """Fiche d'une longue pour un satellite (audit 30/11) : promesse, chapitres et le texte de CHAQUE chapitre (fin
+    comprise, pour que le résumé évite la révélation finale), chaque texte raccourci pour tenir dans `total`."""
+    pts = [str(p) for p in (fiche.get("points") or fiche.get("extraits") or [])]
+    court = {"promesse": fiche.get("promesse"), "chapitres": fiche.get("chapitres"), "points": []}
+    reste = total - len(json.dumps(court, ensure_ascii=False)) - 12 * len(pts)
+    per = max(200, reste // max(len(pts), 1))
+    # début ET fin de chaque chapitre (la fin du dernier = la révélation que le résumé doit garder pour la longue)
+    court["points"] = [p if len(p) <= per else p[:per // 2] + " … " + p[-(per // 2 - 3):] for p in pts]
+    return json.dumps(court, ensure_ascii=False)[:total]
+
+
 class Pilote:
     """Équipe des Shorts (la classe PiloteLong, dans longue.py, en hérite pour les vidéos longues)."""
     type_video = "short"
@@ -171,6 +183,10 @@ class Pilote:
 
     def _verifier_choix(self, sujet: dict, liste: list[dict], base: dict) -> dict:
         """Le programmateur peut réécrire le sujet : on revérifie le sujet final."""
+        sujet = dict(sujet)
+        sujet.pop("wiki", None)  # jamais une clé venue de l'IA ; celle de l'idée seulement si le texte est le même
+        if base.get("wiki") and str(sujet.get("sujet") or "").strip() == str(base.get("sujet") or "").strip():
+            sujet["wiki"] = base["wiki"]
         if not doublons.doublon_de(sujet, self.histo):
             return sujet
         log("  ! le sujet réécrit par le programmateur est un doublon → on garde l'idée du veilleur")
@@ -316,7 +332,8 @@ class Pilote:
                     "themes_a_eviter": [], "lecons": [], "resume": "Format prioritaire du bilan de la semaine."}
         if len(mesures) < 3:
             # pas assez de données : on teste en priorité les formats les moins essayés
-            essais = {f: sum(1 for h in self.mes_videos if h.get("format") == f) for f in ids_formats}
+            # un Short satellite écrit dans un style (POV, avant/après…) compte pour ce style
+            essais = {f: sum(1 for h in self.mes_videos if (h.get("style") or h.get("format")) == f) for f in ids_formats}
             moins = min(essais.values())
             choix = random.choice([f for f, n in essais.items() if n == moins])
             return {"format_conseille": choix, "explorer": True, "themes_qui_marchent": [], "themes_a_eviter": [],
@@ -334,7 +351,10 @@ class Pilote:
                 if h.get("duree_moy_s") is not None:
                     ret += f" | {h['vues'] * h['duree_moy_s'] / 3600:.1f} h regardées"
             jeune = " | MOINS DE 72 H : ne prouve rien" if age < 72 else ""
-            lignes.append(f"{h.get('format')} | modèle {h.get('modele') or '?'} | {h.get('theme')} | {h.get('titre')} | "
+            fmt = h.get("format")
+            if fmt == "satellite":
+                fmt = f"{h.get('style') or '?'} (satellite {h.get('satellite_type') or '?'})"
+            lignes.append(f"{fmt} | modèle {h.get('modele') or '?'} | {h.get('theme')} | {h.get('titre')} | "
                           f"{age:.0f} h | {h['vues']} vues ({h['vues'] / age:.1f}/h) | {h.get('likes', 0)} likes | "
                           f"{h.get('commentaires', 0)} comm.{ret}{jeune}")
         a = self._ask("analyste", f"Type : {'vidéos longues' if self.type_video == 'longue' else 'Shorts'}\n"
@@ -354,7 +374,13 @@ class Pilote:
         """Le Short devient la bande-annonce de la dernière vidéo longue (si elle est en ligne à son heure)."""
         if not self.cfg.get("teaser", {}).get("actif"):
             return None
-        deja = {h.get("teaser_de") for h in self.histo if h.get("teaser_de")}
+        deja = {h.get("teaser_de") for h in self.histo if h.get("teaser_de")
+                and h.get("statut") in ("publiee", "programmee", "fabriquee")}
+        rates: dict[str, int] = {}
+        for h in self.histo:
+            if h.get("teaser_de") and h.get("statut") in ("echec", "bloquee"):
+                rates[h["teaser_de"]] = rates.get(h["teaser_de"], 0) + 1
+        deja |= {v for v, n in rates.items() if n >= 2}  # 2 bandes-annonces ratées : on passe aux satellites
         maintenant = dt.datetime.now(dt.timezone.utc)
         quand = self.horaire(self.creneau_courant)
         sortie_short = dt.datetime.fromisoformat(quand.replace("Z", "+00:00")) if quand else maintenant
@@ -374,8 +400,100 @@ class Pilote:
                     "contexte": json.dumps(fiche, ensure_ascii=False)[:3000]}
         return None
 
+    def satellite(self) -> dict | None:
+        """Short satellite d'une vidéo longue récente (Anthony, 30/11 : « adapter les Shorts à propos des longues, en
+        complément ou en résumé »). Après la bande-annonce, les Shorts suivants partent de la dernière longue : résumé
+        d'UN point fort ou complément inédit, toujours avec renvoi vers la longue. 1 requête au lieu de 2.
+        Audit 30/11 : chaque satellite est écrit dans un STYLE imposé par le code (formats prioritaires du bilan :
+        POV / avant-après), à tour de rôle, pour que le test des styles continue (expérience styles_short)."""
+        c = self.cfg.get("satellites") or {}
+        if not c.get("actif"):
+            return None
+        maintenant = dt.datetime.now(dt.timezone.utc)
+        quand = self.horaire(getattr(self, "creneau_courant", 0))
+        sortie_short = dt.datetime.fromisoformat(quand.replace("Z", "+00:00")) if quand else maintenant
+        faits: dict[str, list[dict]] = {}
+        echecs: dict[str, int] = {}
+        for h in self.histo:
+            if h.get("satellite_de") and h.get("statut") in ("publiee", "programmee", "fabriquee"):
+                faits.setdefault(h["satellite_de"], []).append(h)
+            elif h.get("satellite_de") and h.get("statut") in ("echec", "bloquee"):
+                echecs[h["satellite_de"]] = echecs.get(h["satellite_de"], 0) + 1
+        styles = {f["id"]: f["description"] for f in self.formats}
+        prio = ([f for f in formats_prioritaires(False) if f in styles]
+                or [f for f in ("pov_immersif", "avant_apres") if f in styles] or list(styles)[:1])
+        n_style = {f: sum(1 for v in faits.values() for x in v if x.get("style") == f) for f in prio}
+        style = min(prio, key=lambda f: n_style[f])  # le style le moins fait (à égalité : l'ordre du bilan)
+        for h in reversed(self.histo):
+            if h.get("type") != "longue" or not h.get("video_id") or h["video_id"] == "TEST_VIDEO_ID" \
+                    or not h.get("publication") or h.get("verrouillee") \
+                    or h.get("statut") not in ("publiee", "programmee"):
+                continue
+            pub = dt.datetime.fromisoformat(h["publication"].replace("Z", "+00:00"))
+            if maintenant - pub > dt.timedelta(days=c.get("fenetre_jours", 6)) \
+                    or sortie_short < pub + dt.timedelta(minutes=30):
+                continue
+            deja = faits.get(h["video_id"], [])
+            if len(deja) >= c.get("par_longue", 2) or echecs.get(h["video_id"], 0) >= 2:
+                continue  # (2 satellites ratés pour cette longue : on n'insiste plus, Short tendance)
+            types = c.get("types") or ["resume", "complement"]
+            # les 2 types alternent sur toute la chaîne (expérience shorts_satellites), jamais 2 fois le même par longue ;
+            # décalage d'une semaine sur l'autre : le même jour de la semaine n'a pas toujours le même type (audit 30/11)
+            n_total = sum(len(v) for v in faits.values()) + dt.date.today().isocalendar()[1]
+            voulu = types[n_total % len(types)]
+            if voulu in {x.get("satellite_type") for x in deja}:
+                voulu = next((t for t in types if t not in {x.get("satellite_type") for x in deja}), voulu)
+            fiche = _fiche_satellite(h.get("fiche") or {})
+            ba = [x for x in self.histo if x.get("teaser_de") == h["video_id"]
+                  and x.get("statut") in ("publiee", "programmee", "fabriquee")]
+            # anti-doublon : un satellite peut reprendre SA longue, jamais le sujet d'une autre vidéo
+            autres = [x for x in self.histo if x.get("video_id") != h["video_id"]
+                      and x.get("satellite_de") != h["video_id"]]
+            r, refus = {}, []
+            for _ in range(2):
+                try:
+                    r = self._ask("programmateur_satellite",
+                                  f"Vidéo longue : {h.get('titre')}\nFiche :\n{fiche}"
+                                  + (("\n\nBande-annonce déjà faite (ne reprends pas son moment) : "
+                                      + " / ".join(str(x.get(k)) for x in ba for k in ("titre_ecran", "titre")
+                                                   if x.get(k))) if ba else "")
+                                  + "\n\nSatellites déjà faits à partir d'elle :\n"
+                                  + ("\n".join(f"- [{x.get('satellite_type')}] {x.get('sujet')}" for x in deja) or "(aucun)")
+                                  + f"\n\nType demandé : {voulu}\nStyle imposé : {style} — {styles[style]}"
+                                  + f"\n\n# Modèles\n{modeles.liste_texte(self.cfg)}"
+                                  + (("\n\n# INTERDIT (sujets déjà traités par d'autres vidéos de la chaîne)\n- "
+                                      + "\n- ".join(refus)) if refus else "")
+                                  + self._ctx("veilleur"))
+                except Exception as e:  # noqa: BLE001
+                    log(f"  ! satellite impossible ({str(e)[:100]}) : Short tendance à la place")
+                    return None
+                r = r if isinstance(r, dict) else {}
+                r.pop("wiki", None)  # la clé Wikipédia est calculée par le code, jamais reprise de l'IA
+                autre = doublons.doublon_de(r, autres) if str(r.get("sujet") or "").strip() else None
+                if not autre:
+                    break
+                log(f"  ✗ satellite écarté (doublon de « {autre.get('sujet') or autre.get('titre')} »)")
+                refus.append(str(autre.get("sujet") or autre.get("titre")))
+                r = {}
+            if not str(r.get("sujet") or "").strip():
+                log("  ! satellite : aucun sujet utilisable, Short tendance à la place")
+                return None
+            sujet = {"format": "satellite", "theme": r.get("theme") or h.get("theme"), "sujet": str(r["sujet"]).strip(),
+                     "angle": r.get("angle", ""), "accroche": r.get("accroche", ""),
+                     "titre_ecran": r.get("titre_ecran", ""),
+                     "signal": f"vidéo longue de la chaîne : {h.get('titre')}", "satellite_de": h["video_id"],
+                     # type et style imposés par le code (alternances mesurées : shorts_satellites, styles_short)
+                     "satellite_type": voulu, "style": style, "lien": h.get("url"), "modele": r.get("modele"),
+                     "contexte": fiche,
+                     **({"wiki": r["wiki"]} if r.get("wiki") else {})}
+            sujet["modele"] = modeles.choisir(self.cfg, sujet)["id"]
+            log(f"  → Short satellite ({sujet['satellite_type']}, style {sujet['style']}) de « {h.get('titre')} » : "
+                f"{sujet['sujet']}")
+            return sujet
+        return None
+
     def choisir_sujet(self, analyse: dict) -> dict:
-        t = self.teaser()
+        t = self.teaser() or self.satellite()
         if t:
             return t
         signaux = tendances.collecter(self.yt)
@@ -393,7 +511,7 @@ class Pilote:
                                          + consigne + self._ctx("veilleur"))
         if impose:
             liste = [i for i in liste if i.get("format") == impose] or liste
-        choix = self._ask("programmateur", "Idées (index à partir de 0) :\n" + json.dumps(liste, ensure_ascii=False)
+        choix = self._ask("programmateur", "Idées (index à partir de 0) :\n" + json.dumps(doublons.sans_cle(liste), ensure_ascii=False)
                           + "\n\n# Modèles (classe le sujet choisi dans UN modèle selon sa nature)\n"
                           + modeles.liste_texte(self.cfg)
                           + f"\n\nAnalyste : {json.dumps(analyse, ensure_ascii=False)}\n\nDéjà traités :\n{deja}"
@@ -456,6 +574,10 @@ class Pilote:
     def ecrire_script(self, sujet: dict, analyse: dict) -> dict:
         if sujet["format"] == "teaser":
             fmt = {"id": "teaser", "description": self.cfg["teaser"]["description"]}
+        elif sujet["format"] == "satellite":
+            st = next((f for f in self.formats if f["id"] == sujet.get("style")), None)
+            fmt = {"id": "satellite", "description": (self.cfg.get("satellites") or {}).get("description", "")
+                   + (f" STYLE IMPOSÉ : {st['id']} — {st['description']}." if st else "")}
         else:
             fmt = next((f for f in self.formats if f["id"] == sujet["format"]), self.formats[0])
         demande = (f"Format : {fmt['id']} — {fmt['description']}\nSujet : {sujet.get('sujet')}\nAngle : "
@@ -469,6 +591,16 @@ class Pilote:
                         + "\n\nRègle spéciale bande-annonce : raconte le moment le plus fort en gardant le mystère, et "
                         "la DERNIÈRE phrase renvoie vers la vidéo complète sur la chaîne (au lieu de l'appel à l'abonnement), "
                         "par exemple « La suite de l'histoire est dans la vidéo complète sur la chaîne. »")
+        if sujet["format"] == "satellite":
+            genre = ("RÉSUMÉ d'un point fort de la vidéo (raconte-le autrement, sans dévoiler sa révélation finale)"
+                     if sujet.get("satellite_type") == "resume" else
+                     "COMPLÉMENT : un fait vrai lié au sujet que la vidéo ne raconte pas (vérifiable, rien d'inventé)")
+            demande += ("\n\nContenu de la vidéo longue dont part ce Short (fiche) :\n" + sujet.get("contexte", "")
+                        + f"\n\nRègle spéciale Short satellite — {genre}. Le Short est une histoire COMPLÈTE qui tient "
+                        "seule (pas une bande-annonce). La DERNIÈRE phrase, courte, DOIT contenir le renvoi vers la "
+                        "vidéo complète du Gardien sur la chaîne ET l'appel à l'abonnement du modèle (le but des "
+                        "Shorts = des abonnés), par exemple « Le dossier complet est sur la chaîne : abonne-toi pour "
+                        "ne rien rater. »")
         script = self._ask("scenariste", demande)
         for _ in range(2):
             d = self._defauts(script)
@@ -724,7 +856,8 @@ class Pilote:
 
     def textes(self, sujet: dict, script: dict, analyse: dict, credit: str) -> dict:
         try:  # audit n°6 : le Short est déjà rendu, il ne doit pas être perdu faute de community manager
-            t = self._ask("community_manager", f"Format : {sujet['format']}\nSujet : {sujet.get('sujet')}\nSignal : "
+            t = self._ask("community_manager", f"Format : {sujet['format']}"
+                          + (f" (style {sujet['style']})" if sujet.get("style") else "") + f"\nSujet : {sujet.get('sujet')}\nSignal : "
                           f"{sujet.get('signal')}\nTitre écran : {script.get('titre_ecran')}\nTexte :\n"
                           + "\n".join(script["phrases"]) + f"\n\nLeçons de l'analyste : {analyse.get('lecons', [])}"
                           + self._ctx("community_manager"))
@@ -743,7 +876,7 @@ class Pilote:
                             + "Vidéos : Pexels et Pixabay (licences libres). Voix et certaines images générées par IA. "
                             "Faits vérifiés.").strip()
         t["tags"] = [str(x)[:30] for x in (t.get("tags") if isinstance(t.get("tags"), list) else [])][:15]
-        nom_serie = serie(self.cfg, sujet.get("format", ""), False)
+        nom_serie = serie(self.cfg, sujet.get("style") or sujet.get("format", ""), False)  # satellite : série du style
         if nom_serie:
             t["description"] += f"\n\n📁 Série « {nom_serie} » — Faits Cachés, présenté par le Gardien (personnage fictif)."
         if sujet.get("lien"):
@@ -789,10 +922,15 @@ class Pilote:
                 sujet = self.choisir_sujet(analyse)
                 self._sauve("sujet", sujet)
                 entree.update(format=sujet["format"], theme=sujet.get("theme"), sujet=sujet.get("sujet"),
-                              signal=sujet.get("signal"), serie=serie(self.cfg, sujet["format"], False) or None,
+                              signal=sujet.get("signal"), serie=serie(self.cfg, sujet.get("style") or sujet["format"], False) or None,
                               modele=sujet.get("modele"))
+                if sujet.get("wiki"):  # anti-doublon : article Wikipédia du sujet
+                    entree["wiki"] = sujet["wiki"]
                 if sujet.get("teaser_de"):
                     entree["teaser_de"] = sujet["teaser_de"]
+                if sujet.get("satellite_de"):  # Short satellite d'une longue (30/11)
+                    entree.update(satellite_de=sujet["satellite_de"], satellite_type=sujet.get("satellite_type"),
+                                  style=sujet.get("style"))
             with self.etape("3/9 Scénariste + vérificateur"):
                 script = self.verifier(sujet, self.ecrire_script(sujet, analyse))
                 script = self.completer(sujet, script)

@@ -7,6 +7,7 @@ Critères, dans l'ordre :
 4. Illustrable : surtout par de vraies vidéos libres et des archives ; peu de reconstitutions IA.
 5. Curiosité : une promesse claire qu'on veut voir tenue jusqu'au bout.
 6. Leçons de l'analyste ; jamais un doublon.
+7. À égalité, préfère ce qui marche en ce moment (étude vidIQ du 30/11) : la vraie histoire derrière un film ou une émission connue, un objet du quotidien français (montré sans marque ni logo), un lieu français au destin incroyable, une catastrophe ou une affaire ancienne qui a marqué la France.
 
 Améliore la promesse, l'angle et le titre provisoire si tu peux.
 

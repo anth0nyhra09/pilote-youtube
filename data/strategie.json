@@ -55,16 +55,16 @@
   "semaine": "2026-11-30",
   "consignes": [
     "Priorité n° 1 : réussir la 1re vraie vidéo longue mardi 1/12 (fabriquée 9 h 13, publiée 17 h 30). Sujet français reconnaissable, 8 à 12 min, ouverture à froid (scène forte), puis le Gardien annonce la promesse et le chemin du dossier ; chapitres YouTube dans la description.",
-    "Shorts : 60 à 75 s (décision d'Anthony), POV « tu… » et « avant/après » à parts égales pour mesurer les deux formats (les 4 Shorts de l'ancien modèle ne comptent plus) (verdict au 3e Short de plus de 72 h).",
+    "Shorts : 60 à 75 s (décision d'Anthony). Ils tournent autour des vidéos longues (bande-annonce le jour J, puis satellites résumé / complément) ; chaque satellite est écrit en POV « tu… » ou en « avant/après », à parts égales, pour mesurer les deux styles (expérience styles_short ; les 4 Shorts de l'ancien modèle ne comptent plus ; verdict au 3e Short de plus de 72 h de chaque style).",
     "Hypothèse à tester : d'abord la France (monuments, événements, souvenirs communs) montrés dès la 1re image ; pas d'Antiquité ni de faits étrangers obscurs en Short.",
-    "Les Shorts de mardi, jeudi et samedi annoncent la vidéo longue du jour (dernière phrase + commentaire épinglé) : seules les heures des longues comptent pour la monétisation.",
+    "Les Shorts de mardi, jeudi et samedi sont la bande-annonce de la vidéo longue du jour (dernière phrase + commentaire épinglé) ; les autres jours, un Short satellite de la dernière longue : seules les heures des longues comptent pour la monétisation.",
     "Aucune règle ni changement de format sur une vidéo de moins de 72 h : on note l'hypothèse, on attend.",
-    "Titres des SHORTS : « Tu… » + une tension concrète, sujet nommé dans les 3 premiers mots ; pas de titre encyclopédique. (Vidéos longues : voir le community manager long.)"
+    "Titres des SHORTS : sujet nommé dans les 3 premiers mots + une tension concrète (« Tu… » pour le style POV, « avant / après » visible pour ce style) ; pas de titre encyclopédique. (Vidéos longues : voir le community manager long.)"
   ],
   "priorites_business": [
     "Architecte + rédacteur : accroche de la vidéo longue en 15 secondes, basée sur une tension physique immédiate.",
     "Miniaturiste : miniature à fort contraste (avant/après), texte de moins de 4 mots.",
     "Aiguilleur (code) : chaque Short renvoie vers la dernière vidéo longue (description + commentaire épinglé) — fait automatiquement depuis le 30/11.",
-    "Veilleur : 3 sujets historiques français iconiques pour les prochains Shorts."
+    "Veilleur : 3 sujets historiques français iconiques pour les Shorts « tendance » (ceux des jours sans vidéo longue récente ; les autres Shorts sont les satellites des longues)."
   ]
 }

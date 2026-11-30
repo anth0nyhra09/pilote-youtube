@@ -282,8 +282,20 @@ modeles_sujet:
     appel: "chaque actu a son histoire cachée : s'abonner pour la prochaine"
 
 teaser:
-  actif: true                    # un Short sur deux après une vidéo longue en est la bande-annonce
+  actif: true                    # le Short du jour J (mar/jeu/sam) est la bande-annonce de la longue du jour
   description: "Bande-annonce d'une vidéo longue de la chaîne : le moment le plus fort, sans tout révéler, puis renvoi vers la vidéo complète"
+
+# --- Shorts satellites (Anthony, 30/11 : « adapter les Shorts à propos des longues, en complément ou en résumé ») ---
+# Ordre de choix du Short du jour : 1) bande-annonce de la nouvelle longue ; 2) satellite d'une longue récente ;
+# 3) seulement s'il n'y a aucune longue récente, Short « tendance » libre (veilleur). Chaque satellite tient debout
+# seul (vraie petite histoire) et renvoie vers la longue (description + commentaire épinglé ; le lien « vidéo associée »
+# de YouTube Studio n'existe pas dans l'API). 1 requête Gemini au lieu de 2 (veilleur + programmateur).
+satellites:
+  actif: true
+  par_longue: 2                  # satellites max par vidéo longue (en plus de la bande-annonce)
+  fenetre_jours: 6               # au-delà, la longue ne reçoit plus de satellite
+  types: [resume, complement]    # résumé d'UN point fort / complément inédit lié au sujet
+  description: "Short satellite d'une vidéo longue de la chaîne : une vraie petite histoire complète en 60 à 75 s (un point fort de la vidéo raconté autrement, ou un fait lié qu'elle ne développe pas), puis renvoi vers la vidéo complète"
 
 publication:
   publier: true                  # false = vidéo fabriquée et gardée dans GitHub, sans envoi YouTube
@@ -426,6 +438,22 @@ statistiques:
       metriques: [heures, duree_moy_s, abonnes_1000, retention_pct, vues_par_jour]
       seuil_apres: 6               # 6 vidéos longues de plus de 72 h (≈ 2 semaines)
       comparer: modele
+    - id: shorts_satellites
+      nom: "Shorts satellites des longues (résumé / complément) contre Shorts tendance"
+      depuis: "2026-12-01"
+      type: short
+      note: "Anthony, 30/11 : les Shorts tournent autour des vidéos longues. Comparer les formats (satellite, teaser, Shorts tendance) en abonnés/1 000 vues d'abord ; côté longues, regarder la part des vues venues des Shorts (sources des vues). Étude vidIQ du 30/11 : le lien d'un Short envoie peu de monde vers la longue ; son vrai rôle = abonnés + tester les sujets."
+      metriques: [abonnes_1000, duree_moy_s, retention_pct, vues_par_jour]
+      seuil_apres: 6
+      comparer: format
+    - id: styles_short
+      nom: "Style des Shorts : POV « tu… » contre avant/après (satellites compris)"
+      depuis: "2026-12-01"
+      type: short
+      note: "Audit 30/11 : presque tous les Shorts deviennent des satellites des longues ; chaque satellite est écrit dans un style imposé à tour de rôle par le code (formats prioritaires du bilan : POV / avant-après ; champ style de l'historique), pour que le test continue. Verdict seulement avec 2 styles d'au moins 3 Shorts de plus de 72 h chacun (bandes-annonces exclues). Critère n° 1 : abonnés pour 1 000 vues."
+      metriques: [abonnes_1000, duree_moy_s, retention_pct, vues_par_jour]
+      seuil_apres: 6
+      comparer: style
     - id: horaires
       nom: "Horaires de publication (longues mar/jeu/sam 17 h 30, Shorts 18 h 30) à affiner"
       depuis: "2026-12-01"

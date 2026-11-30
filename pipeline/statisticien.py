@@ -43,7 +43,8 @@ def mesures(videos: list[dict], aujourd: dt.date | None = None) -> list[dict]:
             continue
         vues = v.get("vues") or 0
         m = {"id": v.get("id"), "titre": (v.get("titre") or "")[:70], "type": v.get("type"), "publie": v["publie"][:10],
-             "age_j": age_j, "format": v.get("format"), "modele": v.get("modele"), "duree_s": v.get("duree_s"), "vues": vues,
+             "age_j": age_j, "format": v.get("format"), "style": v.get("style") or v.get("format"),
+             "satellite_type": v.get("satellite_type"), "modele": v.get("modele"), "duree_s": v.get("duree_s"), "vues": vues,
              "vues_par_jour": round(vues / max(age_j, 1), 1)}
         # audit 30/11 : âge exact en heures (« plus de 72 h » ne doit jamais compter une vidéo plus jeune).
         # Sans heure de publication (anciens relevés : date seule), on suppose une publication en fin de journée :
@@ -101,15 +102,25 @@ def experiences(cfg: dict, ms: list[dict]) -> list[dict]:
         if not r["concluable"] and seuil and len(avant) < n_min:
             r["mode"] = "apres_seul"
             r["concluable"] = len(apres) >= int(seuil)
-        if e.get("comparer") in ("modele", "creneau"):  # comparaison entre modèles ou entre créneaux (médianes)
+        if e.get("comparer") in ("modele", "creneau", "format", "style", "satellite_type"):  # comparaison entre groupes (médianes)
             par = {}
             for m in apres:
                 par.setdefault(m.get(e["comparer"]) or "?", []).append(m)
             r["par_modele"] = {k: {"videos": len(v), **{x: _mediane([m.get(x) for m in v])
                                                         for x in e.get("metriques", list(METRIQUES))}}
                                for k, v in par.items()}
+            # audit 30/11 : une expérience qui compare des groupes se juge sur les groupes → il en faut au moins 2 de
+            # n_min vidéos chacun (« ? » exclu ; bandes-annonces exclues d'une comparaison de styles), pas 6 au total
+            if r["concluable"]:
+                valides = {k: len(v) for k, v in par.items()
+                           if k != "?" and not (e["comparer"] == "style" and k == "teaser")}
+                if sum(1 for n in valides.values() if n >= n_min) < 2:
+                    r["concluable"] = False
+                    r["attente_groupes"] = (f"il faut au moins 2 groupes ({e['comparer']}) de {n_min} vidéos de plus "
+                                            f"de {int(age_min * 24)} h chacun (aujourd'hui : "
+                                            + (", ".join(f"{k} {n}" for k, n in valides.items()) or "aucun") + ")")
         if not r["concluable"]:
-            r["attente"] = (f"il faut {seuil} vidéos « après » de plus de {int(age_min * 24)} h (après : {len(apres)})"
+            r["attente"] = r.get("attente_groupes") or (f"il faut {seuil} vidéos « après » de plus de {int(age_min * 24)} h (après : {len(apres)})"
                             if r.get("mode") == "apres_seul" else
                             f"il faut {n_min} vidéos de plus de {int(age_min * 24)} h de chaque côté "
                             f"(avant : {len(avant)}, après : {len(apres)})")
@@ -198,7 +209,10 @@ def _texte(t: dict) -> str:
                  + f" « {m['titre']} » {m.get('duree_s')} s | "
                  f"{m['vues']} vues, {m['vues_par_jour']}/jour | {m.get('retention_pct', '?')} % regardé, "
                  f"{m.get('duree_moy_s', '?')} s en moyenne | {m.get('abonnes_1000', '?')} abonnés/1 000 vues | "
-                 f"{m.get('heures', '?')} h regardées | format {m.get('format') or '?'} | modèle {m.get('modele') or '?'}")
+                 f"{m.get('heures', '?')} h regardées | format {m.get('format') or '?'}"
+                 + (f" (style {m['style']})" if m.get("style") and m.get("style") != m.get("format") else "")
+                 + (f" (satellite {m['satellite_type']})" if m.get("satellite_type") else "")
+                 + f" | modèle {m.get('modele') or '?'}")
     l += ["", "# Expériences (médianes, vidéos de plus de 72 h)"]
     for e in t["experiences"]:
         l.append(f"- {e['nom']} (depuis le {e['depuis']}) : {e['videos_avant']} vidéos avant, "
@@ -210,7 +224,7 @@ def _texte(t: dict) -> str:
         for k, c in e["comparaison"].items():
             l.append(f"    {METRIQUES.get(k, k)} : avant {c['avant']} → après {c['apres']}")
         for mod, v in (e.get("par_modele") or {}).items():
-            l.append(f"    {'créneau' if e.get('comparer') == 'creneau' else 'modèle'} {mod} ({v.get('videos')} vidéos) : " + ", ".join(
+            l.append(f"    { {'creneau': 'créneau', 'format': 'format', 'style': 'style', 'satellite_type': 'satellite'}.get(e.get('comparer'), 'modèle')} {mod} ({v.get('videos')} vidéos) : " + ", ".join(
                 f"{METRIQUES.get(k, k)} {x}" for k, x in v.items() if k != "videos"))
     l += ["", "# Vidéos longues"]
     for d in t["longues"] or []:

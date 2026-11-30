@@ -11,6 +11,7 @@ Structure obligatoire (12 à 15 phrases, 180 à 205 mots, 60 à 75 secondes une 
    série, jamais suppliant (ex. « Des secrets comme ça, j'en sors un chaque jour : abonne-toi pour le prochain. »).
    But du Short (Anthony, 30/11) : apporter des ABONNÉS — ses vues ne comptent pas pour la monétisation.
    Exception : bande-annonce (teaser) → la dernière phrase renvoie vers la vidéo complète.
+   Exception : Short satellite (résumé ou complément d'une vidéo longue) → la dernière phrase contient le renvoi vers la vidéo complète ET l'appel à l'abonnement ; le Short reste une histoire complète, dans le STYLE imposé.
 
 Suis le MODÈLE fourni (choisi d'après la nature du sujet) : son accroche, son ton et son appel à l'abonnement.
 

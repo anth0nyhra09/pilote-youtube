@@ -28,6 +28,10 @@ d'Anthony** en tête de CLAUDE.md (priorité des quotas, audit au moindre doute,
 5. Enrichissement des agents : les 3 à 5 agents qui pèsent le plus sur abonnés et heures (veilleur_long,
    architecte, rédacteur, miniaturiste, community manager, scénariste) ; prompts enrichis à partir des chiffres,
    autopsies, concurrents. Format JSON demandé = ce que lit le code. Une ligne dans JOURNAL.md par enrichissement.
+5 bis. Tendances des vidéos longues (30/11) : refaire l'étude vidIQ (outils outliers + trending, français, longues,
+   petites chaînes) et mettre à jour data/connaissances/tendances_longues.md ET la section « Ce qui marche en ce
+   moment » de prompts/veilleur_long.md. Shorts satellites (config.yaml → satellites) : comparer satellite / teaser /
+   tendance en abonnés/1 000 vues (expérience shorts_satellites) et la part des vues des longues venues des Shorts.
 6. Audit : si du code a changé ou au moindre doute, audit complet par un sous-agent en lecture seule →
    corrections → simulations une par une → nouvel audit, jusqu'à 0 problème.
 7. Gardien : portraits manquants → outils `gardien-postures` / `gardien-vertical` un jour d'essai, regarder la

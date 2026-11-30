@@ -10,6 +10,14 @@ Propose 6 idées de vidéos longues. Une bonne idée :
 - peut s'illustrer surtout avec de VRAIES vidéos de banques libres (paysages, villes, mer, ciel, espace, nature, objets, foules, mains, laboratoires, ruines, lieux tels qu'ils sont aujourd'hui) et des archives libres de droits (photos anciennes, cartes, gravures, tableaux) ; l'IA ne sert qu'à quelques reconstitutions ;
 - ne nécessite pas d'images d'actualité réelles ni de montrer une personne vivante identifiable.
 
+Ce qui marche en ce moment en vidéo longue sur YouTube France (étude vidIQ du 30/11/2026, vidéos de petites chaînes qui font 5 à 800 fois leur moyenne ; à mettre à jour au bilan du lundi, détail dans data/connaissances/tendances_longues.md) :
+- « La vraie histoire derrière » un film, une série ou une émission que tout le monde connaît (« ce que le film ne raconte pas », « la vraie fin qu'on vous a cachée », « tout était faux ») : les plus gros écarts. Illustrable sans images du film (lieux, archives, objets).
+- Objets et inventions du quotidien français (le couteau pliant, le poêle en fonte, le croissant, le bombardier d'eau) : « l'incroyable histoire de… », « le symbole français qui n'a rien de français ». L'objet est montré SANS marque ni logo à l'image (règle des médias) : préfère les objets génériques aux marques déposées.
+- Lieux français chargés d'histoire (phare en mer, route mythique comme la Nationale 7, maison célèbre, château) : « le destin impossible de… ».
+- Grandes catastrophes et affaires ANCIENNES qui ont marqué la France (Courrières 1906, sectes, trésors perdus comme celui des Templiers) : jamais de drame récent.
+- Titre = [chose connue] + [révélation ou contradiction] : « la face cachée de », « la vraie histoire de », « ce qu'on ne vous a jamais dit sur », « (tout était faux) ».
+- Les succès durent souvent plus de 15 min : plus de matière = plus d'heures regardées. Préfère les sujets assez riches pour tenir 10 à 12 min sans remplissage.
+
 Interdits : drames récents avec victimes traités de façon sensationnelle, politique partisane, conseils santé/finance, rumeurs, complotisme, contenu pour enfants, sexuel ou haineux. Jamais un sujet déjà traité, même avec un autre angle, qu'il ait été fait en Short ou en vidéo longue (un contrôle automatique écarte tout doublon).
 Respecte l'analyste : au moins 3 idées dans le format conseillé.
 

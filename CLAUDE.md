@@ -37,6 +37,16 @@
 - **Objectifs par type (Anthony, 30/11)** : Shorts = ABONNÉS (leurs vues ne comptent pas) → jugés en abonnés/1 000 vues ;
   vidéos longues = ABONNÉS + HEURES regardées. Le modèle de la vidéo dépend de la nature du sujet (`config.yaml` →
   `modeles_sujet`, `pipeline/modeles.py`) : structure, ton, miniature, accroche, appel à l'abonnement.
+- **Un sujet ne sert qu'une fois** (Anthony, 30/11), Short et longue confondus, même avec un autre angle : contrôle par
+  le CODE (`pipeline/doublons.py` : nom propre commun + mots-clés, puis article Wikipédia du sujet, coupe-circuit si
+  Wikipédia ne répond pas), veilleurs relancés, sinon échec franc.
+  Exceptions voulues : la bande-annonce d'une longue et ses Shorts satellites. Les 4 Shorts exclus des analyses
+  restent des sujets déjà traités (ils sont en ligne : tour Eiffel, gladiateur, Black Friday 1961, été 98 interdits).
+- **Les Shorts tournent autour des longues** (Anthony, 30/11) : bande-annonce le jour de la longue, puis Shorts
+  « satellites » (résumé d'UN point fort / complément inédit, 2 par longue au plus, `config.yaml → satellites`,
+  prompt `programmateur_satellite`), style imposé à tour de rôle (POV / avant-après, expérience `styles_short`) ;
+  Short « tendance » seulement sans longue récente. Étude vidIQ des longues :
+  `data/connaissances/tendances_longues.md` (à refaire au bilan du lundi).
 - Le Gardien des Faits Cachés (fictif, déclaré) présente les vidéos longues ; il est aussi l'avatar, la bannière et
   le filigrane de la chaîne. Politique YouTube 2026 : structures variées, un apport original par vidéo, IA déclarée.
 

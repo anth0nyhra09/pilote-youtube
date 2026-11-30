@@ -79,10 +79,39 @@ def teaser():
     return f"Short bande-annonce OK, {r['duree']:.0f} s"
 
 
+def _short_fait(**k) -> dict:
+    return {"type": "short", "statut": "publiee", "video_id": "S" + str(abs(hash(str(k))))[:8], "date": "2026-11-30",
+            "format": k.pop("format", "satellite"), "sujet": k.pop("sujet", "un sujet sans rapport"), **k}
+
+
+def satellite():
+    """Le lendemain d'une longue (bande-annonce déjà faite) : Short satellite de cette longue, avec son lien."""
+    r, d = lancer("satellite", False, histo=[_longue_publiee(il_y_a_h=26),
+                                             _short_fait(format="teaser", teaser_de="LONGUE123")])
+    assert r.get("satellite_de") == "LONGUE123" and r.get("format") == "satellite", r
+    assert r.get("satellite_type") in ("resume", "complement"), r
+    assert r.get("style") in [f["id"] for f in load_config()["strategie"]["formats"]], r  # style mesuré (audit 30/11)
+    textes = json.loads((d / "textes.json").read_text(encoding="utf-8"))
+    # le lien du satellite lui-même (l'aiguilleur ajoute aussi l'adresse de la dernière longue : pas une preuve)
+    assert "▶ La vidéo complète : https://youtu.be/LONGUE123" in textes["description"], textes["description"][:300]
+    return f"Short satellite ({r['satellite_type']}) OK, {r['duree']:.0f} s"
+
+
+def satellite_epuise():
+    """Longue qui a déjà ses 2 satellites : Short tendance classique (veilleur), sans planter."""
+    r, _ = lancer("satellite_epuise", False, histo=[
+        _longue_publiee(il_y_a_h=50), _short_fait(format="teaser", teaser_de="LONGUE123"),
+        _short_fait(satellite_de="LONGUE123", satellite_type="resume", sujet="A"),
+        _short_fait(satellite_de="LONGUE123", satellite_type="complement", sujet="B")])
+    assert not r.get("satellite_de") and r.get("format") != "satellite", r
+    return "longue épuisée → Short tendance OK"
+
+
 def teaser_trop_vieux():
-    r, _ = lancer("teaser_vieux", False, histo=[_longue_publiee(il_y_a_h=24 * 5)])
-    assert not r.get("teaser_de"), "une vidéo de 5 jours ne doit pas donner de bande-annonce"
-    return "pas de bande-annonce pour une vidéo trop ancienne"
+    r, _ = lancer("teaser_vieux", False, histo=[_longue_publiee(il_y_a_h=24 * 8)])
+    assert not r.get("teaser_de"), "une vidéo de 8 jours ne doit pas donner de bande-annonce"
+    assert not r.get("satellite_de"), "une vidéo de 8 jours ne doit plus donner de satellite (fenêtre 6 jours)"
+    return "vidéo trop ancienne : ni bande-annonce ni satellite → Short tendance OK"
 
 
 def short_sans_stock_sans_gemini():
@@ -131,7 +160,7 @@ def longue_sans_rien():
     return f"longue sans aucun visuel possible, montée quand même : {r['duree']:.0f} s"
 
 
-SCENARIOS = [teaser, teaser_trop_vieux, short_sans_stock_sans_gemini, short_sans_images_ia, longue_pannes,
+SCENARIOS = [teaser, teaser_trop_vieux, satellite, satellite_epuise, short_sans_stock_sans_gemini, short_sans_images_ia, longue_pannes,
              longue_sans_stock, longue_sans_rien]
 
 if __name__ == "__main__":
