@@ -80,7 +80,12 @@ class PiloteLong(Pilote):
         maintenant = dt.datetime.now(PARIS)
         cible = maintenant.replace(hour=h, minute=m, second=0, microsecond=0)
         if cible - maintenant < dt.timedelta(minutes=30):
-            return None
+            # Anthony, 30/11 : une longue prête en soirée (lancement manuel tardif) ne sort pas à 23 h devant personne :
+            # avant 19 h → mise en ligne tout de suite (encore l'heure de pointe) ; après → le lendemain, même heure.
+            if maintenant.hour < 19:
+                return None
+            cible += dt.timedelta(days=1)
+            log(f"  créneau du jour passé : mise en ligne programmée demain {self.L['heure']}")
         return cible.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     # ------------------------------------------------------------------ 2. veille + programmation

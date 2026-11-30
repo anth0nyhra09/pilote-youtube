@@ -333,3 +333,6 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   perdre une semaine ». Créé : tâche « Rattrapage bilan hebdo Faits Cachés » (lun/mar/mer 14 h 37, silencieuse si le
   bilan est fait), procédure BILAN_CLAUDE.md, rappels de secours du crash test de ce soir (21 h 40, 23 h 40).
   La création et la publication des vidéos ne dépendent pas de Claude (GitHub Actions + Gemini/Cloudflare/YouTube).
+- 30/11 (17 h) : Anthony : une longue lancée tard (erreur au lancement) ne doit pas sortir à 23 h. `horaire()` (longue.py) :
+  prête avant 19 h → en ligne tout de suite ; après 19 h → programmée le lendemain 17 h 30. (Les rattrapages auto
+  finissent vers 13 h, donc publiés à 17 h 30 le jour même ; le jour de secours publie le lendemain à 17 h 30.)
