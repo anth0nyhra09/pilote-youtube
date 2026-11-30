@@ -208,3 +208,24 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - Précision d'Anthony : « pour le moment on teste 1 min ou plus, mais après l'analyste stat fera ses choix ».
   → Le verrou bloque seulement l'autopsie et le stratège ; le Statisticien peut proposer la durée des Shorts
   (garder, allonger, raccourcir) dès que le verdict `shorts_1min` est possible (consigne dans son prompt).
+
+## 30/11/2026 (11 h) — Audit complet du système (demande d'Anthony)
+- Accès : dépôt rattaché en écriture à la session ; tâches programmées « Point 1re vidéo longue » (mar. 1/12 21 h 07)
+  et « Bilan hebdo » (lundi 10 h 23) réécrites : vrais seuils YPP (palier 1 = 500 abonnés + 3 000 h ; pubs = 1 000 +
+  8 000 h dès le 01/02/2027, confirmé par YouTube en août 2026), nouveaux horaires (9 h 13 / 9 h 43 / 11 h 53 / secours),
+  relevé de la consommation Gemini par run, outil `modeles`. Le point de mardi ne relance plus la longue le soir
+  (quotas usés) : le jour de secours de mercredi 9 h 13 s'en charge.
+- Risque n° 1 trouvé : le quota Gemini texte. Le crash test a usé 32 requêtes texte (3.5-flash 20 = épuisé, puis
+  3-flash-preview 12) dès les étapes 1 à 5 ; il en faut ≈ 26 de plus pour 6 à 12, et le Short du jour (≈ 15) et les
+  commentaires puisent dans la même fenêtre 9 h → 9 h.
+- Fait : outil `modeles` (data/modeles_gemini.json) → 3.5-flash-lite, 3.1-flash-lite-preview, flash-lite-latest
+  répondent et sont ajoutés (quotas gratuits séparés) ; 2.5-flash et 2.5-flash-lite retirés (404) ; 3.6/3.7/3.8-flash
+  en fin de chaîne (503 ce matin) ; un modèle texte qui échoue 2 fois est abandonné pour le run (≈ 50 s perdues par
+  appel sur un 503) ; recherche Google : un seul modèle tenté (refusée en gratuit). Voix : 2.5-flash-preview-tts en tête
+  (Charon 10/10), 3.8-flash-tts et 3.8-flash-lite-tts en secours, 3.1-flash-tts-preview en dernier.
+- Fait : la vidéo longue ne meurt plus si le quota lâche en fin de run (documentaliste → stock/archives par défaut,
+  contrôle final → contrôle technique seul + alerte Telegram, community manager → titre provisoire). Simulations
+  test-longue, test et « quota mort aux étapes 6 à 12 » réussies.
+- À surveiller : temps de rendu réel (136 plans, limite 170 min) ; Short des jours J (même quota) ; les textes des
+  commentaires des spectateurs sont stockés dans le dépôt public (data/commentaires.json) → à réduire aux IDs.
+- Hors chaîne : Anthony a aussi évoqué le dropshipping comme autre idée de revenu (29/11), rien de lancé.

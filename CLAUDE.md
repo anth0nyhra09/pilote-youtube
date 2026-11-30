@@ -88,7 +88,9 @@
   miniatures, fiches des agents) ; la vidéo reste 3 jours en artefact GitHub.
 - Quotas : les requêtes/jour Gemini repartent à 9 h (heure de Paris) ; Cloudflare à 1 h. Depuis le 30/11, la vidéo
   longue est fabriquée à 9 h 13 (1re de sa fenêtre 9 h → 9 h) : un essai la veille ne mange plus son quota.
-  gemini-3.5-flash ≈ 20 requêtes/jour ; gemini-2.5-flash et 2.5-flash-lite indisponibles (crash test 30/11).
+  gemini-3.5-flash ≈ 20 requêtes/jour ; 2.5-flash et 2.5-flash-lite n'existent plus. Audit 30/11 : outil `modeles`
+  (data/modeles_gemini.json) = modèles ouverts à la clé ; chaîne allongée avec les « lite » (quotas séparés). À relancer
+  dès qu'un quota manque ou qu'un modèle répond 404/503, puis ajuster `modeles` dans config.yaml.
 
 ## Automatismes
 - `pilote.yml` : vidéo longue mar/jeu/sam (fabriquée 9 h 13, publiée 17 h 30), rattrapages 9 h 43 (immédiat, attend la
