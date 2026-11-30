@@ -322,3 +322,6 @@ Chaque session Claude ajoute ses décisions en bas, datées.
     brouillon privé). Le jour J à 9 h 13, si une vidéo prête, contrôlée et de moins de 36 h existe, on l'envoie au lieu
     de tout refaire ; sinon fabrication normale. Pas branché avant mardi : on ne change pas le chemin du jour J la
     veille de la 1re vraie longue.
+- 30/11 (16 h) : 3 directives permanentes d'Anthony, écrites en tête de CLAUDE.md : quotas longue J > Shorts > reste
+  (tests et longues préparées d'avance) ; au moindre doute, audit complet + corrections sans lui ; agents enrichis en
+  continu par Claude à partir des chiffres réels.

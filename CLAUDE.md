@@ -40,6 +40,17 @@
 - Le Gardien des Faits Cachés (fictif, déclaré) présente les vidéos longues ; il est aussi l'avatar, la bannière et
   le filigrane de la chaîne. Politique YouTube 2026 : structures variées, un apport original par vidéo, IA déclarée.
 
+## Directives permanentes d'Anthony (30/11/2026) — à appliquer sans lui demander
+1. **Quotas, ordre de priorité** : (a) la vidéo longue du jour J a TOUT ce qu'il lui faut ; (b) les Shorts ne sont
+   jamais rognés ; (c) seulement ce qui reste sert aux tests en réel et à préparer les longues EN AVANCE (le soir, après
+   le Short du jour, sur la fenêtre de quotas qui finit à 9 h). Jamais l'inverse.
+2. **Au moindre doute → audit complet + corrections, sans attendre Anthony** : audit (sous-agent, lecture seule) →
+   corriger → simulations une par une → nouvel audit, jusqu'à 0 problème. Puis un compte rendu court.
+3. **Les agents s'améliorent en continu** : à chaque session (et chaque bilan du lundi), Claude enrichit les prompts
+   (`prompts/`) et le code des agents à partir des chiffres réels (stats, rétention, autopsies, concurrents, leçons) :
+   consignes plus précises, exemples réussis, erreurs à éviter, contrôles en plus. Chaque enrichissement important
+   = une ligne dans JOURNAL.md, et une expérience dans `config.yaml → statistiques.experiences` si mesurable.
+
 ## Règles de travail (leçons d'erreurs passées)
 - Tests en simulation : `PILOTE_MOCK=1 python main.py test`, `test-longue`, `python tests/test_pannes.py`.
   **Une seule exécution à la fois** (deux en parallèle se marchent dessus). La simulation n'écrit jamais dans `data/`
