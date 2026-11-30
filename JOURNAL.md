@@ -336,3 +336,4 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - 30/11 (17 h) : Anthony : une longue lancée tard (erreur au lancement) ne doit pas sortir à 23 h. `horaire()` (longue.py) :
   prête avant 19 h → en ligne tout de suite ; après 19 h → programmée le lendemain 17 h 30. (Les rattrapages auto
   finissent vers 13 h, donc publiés à 17 h 30 le jour même ; le jour de secours publie le lendemain à 17 h 30.)
+- 30/11 (17 h 10) : Anthony valide le système de secours et de production (rattrapages 9 h 43 / 11 h 53, jour de secours, longue prête après 19 h → lendemain 17 h 30, rattrapage du bilan Claude, rappels de secours). À garder.
