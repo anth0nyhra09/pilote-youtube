@@ -58,7 +58,7 @@
     "duree_moy_s": 32,
     "retention_pct": 47.1,
     "abonnes_gagnes": 1,
-    "stats_le": "2026-11-30T08:23+00:00",
+    "stats_le": "2026-11-30T15:30+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11"
   },
@@ -74,14 +74,14 @@
     "url": "https://youtu.be/JAjZEphyqJ8",
     "theme": "histoire",
     "publication": "2026-11-17T17:00:00Z",
-    "vues": 1744,
+    "vues": 1745,
     "likes": 28,
     "commentaires": 1,
     "visibilite": "public",
     "duree_moy_s": 50,
     "retention_pct": 68.8,
     "abonnes_gagnes": 2,
-    "stats_le": "2026-11-30T08:23+00:00",
+    "stats_le": "2026-11-30T15:30+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11"
   },
@@ -104,7 +104,7 @@
     "duree_moy_s": 37,
     "retention_pct": 50.9,
     "abonnes_gagnes": 0,
-    "stats_le": "2026-11-30T08:23+00:00",
+    "stats_le": "2026-11-30T15:30+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11"
   },
@@ -127,7 +127,7 @@
     "duree_moy_s": 52,
     "retention_pct": 90.2,
     "abonnes_gagnes": 0,
-    "stats_le": "2026-11-30T08:23+00:00",
+    "stats_le": "2026-11-30T15:30+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11"
   },
@@ -172,11 +172,11 @@
     "temps_s": 835,
     "neurones": 3466,
     "en_ligne_verifie": true,
-    "vues": 904,
+    "vues": 995,
     "likes": 29,
     "commentaires": 3,
     "visibilite": "public",
-    "stats_le": "2026-11-30T08:23+00:00"
+    "stats_le": "2026-11-30T15:30+00:00"
   },
   {
     "type": "essai_longue",
@@ -211,5 +211,34 @@
     "jour_utc": "2026-11-30",
     "neurones": 469,
     "note": "portraits du Gardien"
+  },
+  {
+    "type": "short",
+    "date": "2026-11-30",
+    "heure": "16:30",
+    "statut": "programmee",
+    "jour_utc": "2026-11-30",
+    "format": "pov_immersif",
+    "theme": "histoire, France",
+    "sujet": "La catastrophe du barrage de Malpasset en 1959",
+    "signal": "Éphéméride du 2 décembre 1959 (Rupture du barrage de Malpasset)",
+    "serie": "POV : tu y es",
+    "modele": "catastrophe",
+    "titre_ecran": "Tu fuis Malpasset : le barrage cède",
+    "voix": "Gemini Charon",
+    "note_voix": 9,
+    "images": 28,
+    "vraies_videos": 2,
+    "musique": "The House of Leaves",
+    "duree": 76.51,
+    "plans": 39,
+    "titre": "Malpasset : le barrage cède sous tes yeux 🌊 #Shorts",
+    "video_id": "YEf92IGN1S0",
+    "url": "https://youtube.com/shorts/YEf92IGN1S0",
+    "publication": "2026-11-30T17:30:00Z",
+    "traductions": false,
+    "commentaire_en_attente": "Quel autre grand drame historique français les manuels ont-ils oublié selon vous ? Dites-le-moi en réponse !",
+    "temps_s": 2261,
+    "neurones": 3761
   }
 ]
