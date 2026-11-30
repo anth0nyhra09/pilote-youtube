@@ -972,7 +972,7 @@ class PiloteLong(Pilote):
             description += "\nArchives (Wikimedia Commons) :"
             for c in credits_images:
                 ligne = f"\n- {c[:140]}"
-                if len((description + ligne).encode()) <= 4000:  # marge pour l'aiguilleur et le contrôle monétisation
+                if len((description + ligne).encode()) <= 3300:  # marge : aiguilleur (≈ 250) + précision monétisation (≤ 600 car.) + mention IA
                     description += ligne
                 else:
                     self.credits_reste.append(c)

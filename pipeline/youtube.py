@@ -34,6 +34,7 @@ class YouTube:
         self.jeton = None
         self.verrou = False
         self.expire_dans = None  # secondes restantes si Google limite l'autorisation dans le temps
+        self.t_jeton = 0.0
         if not mock_mode():
             self.jeton = self._jeton()
 
@@ -58,8 +59,10 @@ class YouTube:
                               "production, puis nouveau jeton YT_REFRESH_TOKEN). Demande-le à Claude.")
             raise CleRefusee(f"YouTube refuse l'autorisation (HTTP {r.status_code}) : {r.text[:200]}")
         rep = r.json()
+        deja_alerte = bool(self.expire_dans)
+        self.t_jeton = time.time()
         self.expire_dans = rep.get("refresh_token_expires_in")
-        if self.expire_dans:
+        if self.expire_dans and not deja_alerte:
             jours = int(self.expire_dans) / 86400
             self._alerter(f"⚠️ Faits Cachés : l'autorisation YouTube expire dans {jours:.1f} jours (application "
                           "Google en mode « Testing »). Passer l'appli en « In production » puis refaire le jeton "
@@ -67,6 +70,10 @@ class YouTube:
         return rep["access_token"]
 
     def _h(self) -> dict:
+        # audit n°8 : le jeton d'accès Google ne dure qu'1 h ; une vidéo longue peut prendre plus → renouvelé à 45 min
+        if self.jeton and not mock_mode() and time.time() - self.t_jeton > 45 * 60:
+            log("  jeton YouTube renouvelé (plus de 45 min)")
+            self.jeton = self._jeton()
         return {"Authorization": f"Bearer {self.jeton}"}
 
     def _get(self, path: str, **params) -> dict:
