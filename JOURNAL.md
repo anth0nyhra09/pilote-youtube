@@ -310,3 +310,7 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   fichier de quotas ; réserve de neurones pour la longue les jours J ; Pexels 200/h atteint → banque suivante sans attendre.
 - Reste non prouvé en réel : étapes 6 à 12 de la longue (jamais allées au bout). Elles tourneront demain 9 h 13.
 - Piège : ne pas pousser dans `commandes/` un matin de jour J (un lancement en attente remplacerait celui de 9 h 13).
+- 30/11 (15 h 40) : Anthony : « fais toujours tous les tests dont tu as besoin pour le bon fonctionnement de la chaîne,
+  je te laisse gérer les quotas et les problèmes ». Décision : vrai crash test de la longue ce soir vers 19 h 25, APRÈS
+  le Short de 18 h 30 (même fenêtre de quotas Gemini 9 h → 9 h : le Short publié passe d'abord ; la longue de demain
+  9 h 13 a une fenêtre neuve). But : valider en réel les étapes 6 à 12 avant demain.
