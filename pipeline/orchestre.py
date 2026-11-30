@@ -798,7 +798,7 @@ class Pilote:
                 shutil.move(video, final)
                 if not qa.get("publier", True):
                     entree["statut"] = "bloquee"
-                    entree["raison"] = "; ".join(qa.get("problemes", []))[:300]
+                    entree["raison"] = "; ".join(str(x) for x in qa.get("problemes") or [])[:300]
                     log("  ✋ vidéo bloquée par le contrôle final, non publiée")
                 elif not self.cfg["publication"]["publier"] or not self.yt:
                     entree["statut"] = "fabriquee"

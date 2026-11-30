@@ -66,7 +66,12 @@ def controle_monetisation(orch, sujet: dict, plan: dict, textes: list[list[str]]
             meta["titre"] = titre
         ajout = str(r.get("ajout_description") or "").strip()
         if ajout and ajout not in meta.get("description", ""):
-            meta["description"] = (meta["description"].rstrip() + "\n\n" + ajout)[:4900]
+            # audit n°7 : avant les chapitres et crédits, sinon la coupe à 4 900 octets pourrait la faire disparaître
+            if "\n\n⏱ Chapitres" in meta["description"]:
+                meta["description"] = meta["description"].replace("\n\n⏱ Chapitres", "\n\n" + ajout[:600]
+                                                                  + "\n\n⏱ Chapitres", 1)
+            else:
+                meta["description"] = (meta["description"].rstrip() + "\n\n" + ajout)[:4900]
             constats.append("précision ajoutée à la description")
         bloquer = note <= int(c.get("seuil_blocage", 3))
         log(f"  monétisation : {note}/10, {len(risques)} risque(s)"

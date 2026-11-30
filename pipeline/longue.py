@@ -1066,7 +1066,7 @@ class PiloteLong(Pilote):
                                    "extraits": [" ".join(t[:2]) for t in textes]}
                 if not qa.get("publier", True):
                     entree["statut"] = "bloquee"
-                    entree["raison"] = "; ".join(qa.get("problemes", []))[:300]
+                    entree["raison"] = "; ".join(str(x) for x in qa.get("problemes") or [])[:300]
                     log("  ✋ vidéo bloquée par le contrôle final, non publiée")
                 elif monet.get("bloquer") and not self.essai:
                     entree["statut"] = "bloquee"

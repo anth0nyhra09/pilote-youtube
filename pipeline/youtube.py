@@ -15,6 +15,11 @@ API = "https://www.googleapis.com/youtube/v3"
 UPLOAD = "https://www.googleapis.com/upload/youtube/v3/videos"
 
 
+def propre(texte) -> str:
+    """YouTube refuse « < » et « > » dans titres, descriptions et tags (HTTP 400) : remplacés (audit n°7)."""
+    return str(texte or "").replace("<", "‹").replace(">", "›")
+
+
 def octets(texte: str, maxi: int = 4900) -> str:
     """Description coupée à `maxi` OCTETS (limite YouTube : 5 000 octets, pas caractères), sur une fin de ligne."""
     texte = texte or ""
@@ -110,8 +115,8 @@ class YouTube:
             status.update(privacyStatus="private", publishAt=publier_a)
         else:
             status["privacyStatus"] = "public"
-        corps = {"snippet": {"title": meta["titre"][:100], "description": octets(meta["description"]),
-                             "tags": meta.get("tags", [])[:15], "categoryId": meta.get("categorie", "27"),
+        corps = {"snippet": {"title": propre(meta["titre"])[:100], "description": octets(propre(meta["description"])),
+                             "tags": [propre(x) for x in meta.get("tags", [])[:15]], "categoryId": meta.get("categorie", "27"),
                              "defaultLanguage": "fr", "defaultAudioLanguage": "fr"},
                  "status": status}
 
@@ -475,7 +480,8 @@ class YouTube:
                      "snippet": {k: sn[k] for k in ("title", "description", "tags", "categoryId", "defaultLanguage",
                                                      "defaultAudioLanguage") if k in sn},
                      "localizations": {**(it[0].get("localizations") or {}),
-                                       **{k: {**v, "description": octets(v.get("description", ""))} for k, v in loc.items()}}}
+                                       **{k: {**v, "title": propre(v.get("title"))[:100],
+                                              "description": octets(propre(v.get("description")))} for k, v in loc.items()}}}
             corps["snippet"].setdefault("defaultLanguage", "fr")
             r = requests.put(f"{API}/videos", params={"part": "snippet,localizations"}, headers=self._h(),
                              json=corps, timeout=30)
@@ -499,7 +505,7 @@ class YouTube:
         sn = it[0]["snippet"]
         corps = {"id": video_id, "snippet": {k: sn[k] for k in ("description", "tags", "categoryId", "defaultLanguage",
                                                                  "defaultAudioLanguage") if k in sn}}
-        corps["snippet"]["title"] = titre[:100]
+        corps["snippet"]["title"] = propre(titre)[:100]
         r = requests.put(f"{API}/videos", params={"part": "snippet"}, headers=self._h(), json=corps, timeout=30)
         if r.status_code >= 300:
             log(f"  ! nouveau titre refusé ({r.status_code}) : {r.text[:200]}")
