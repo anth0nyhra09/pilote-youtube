@@ -29,6 +29,73 @@ class Gemini:
         self.echecs_texte: dict[str, int] = {}
         self.morts: set[str] = set()  # modèles indisponibles ou à court de quota pendant ce run
         self.morts_recherche: set[str] = set()  # modèles dont la recherche Google est refusée (quota gratuit)
+        self.quotas = {"fenetre": self._fenetre(), "appels": {}, "epuises": []}
+        self._charger_quotas()
+
+    # ------------------------------------------------------------------ Gardien des quotas (30/11)
+    # Les quotas/jour Gemini repartent à minuit heure du Pacifique (9 h à Paris). Chaque workflow écrit son propre
+    # fichier data/quotas/<workflow>.json (jamais deux écritures concurrentes du même fichier → pas de conflit git) ;
+    # au démarrage, on relit tous les fichiers de la même fenêtre : un modèle déjà épuisé n'est plus essayé
+    # (chaque essai inutile coûte des pauses de 20 s et des requêtes).
+    @staticmethod
+    def _fenetre() -> str:
+        import datetime as _dt
+        from zoneinfo import ZoneInfo
+
+        return _dt.datetime.now(ZoneInfo("America/Los_Angeles")).date().isoformat()
+
+    def _fichier_quotas(self) -> Path:
+        import os
+
+        from .config import DATA
+
+        nom = re.sub(r"[^a-z0-9]+", "_", (os.environ.get("GITHUB_WORKFLOW") or "local").lower()).strip("_") or "local"
+        return DATA / "quotas" / f"{nom}.json"
+
+    def _charger_quotas(self) -> None:
+        if mock_mode():
+            return
+        import json
+
+        try:
+            dossier = self._fichier_quotas().parent
+            for f in dossier.glob("*.json") if dossier.exists() else []:
+                q = json.loads(f.read_text(encoding="utf-8"))
+                if q.get("fenetre") != self.quotas["fenetre"]:
+                    continue
+                if f == self._fichier_quotas():
+                    self.quotas = {**self.quotas, **q}
+                self.morts |= set(q.get("epuises") or [])
+            if self.morts:
+                log(f"  gardien des quotas : déjà épuisés aujourd'hui → {', '.join(sorted(self.morts))}")
+        except Exception as e:  # noqa: BLE001
+            log(f"  ! gardien des quotas : lecture impossible ({str(e)[:80]})")
+
+    def _noter(self, model: str, epuise: bool = False) -> None:
+        if mock_mode():
+            return
+        import json
+
+        from .config import sur_disque
+
+        try:
+            if self.quotas.get("fenetre") != self._fenetre():
+                self.quotas = {"fenetre": self._fenetre(), "appels": {}, "epuises": []}
+            if epuise:
+                if model not in self.quotas["epuises"]:
+                    self.quotas["epuises"].append(model)
+            else:
+                self.quotas["appels"][model] = self.quotas["appels"].get(model, 0) + 1
+            sur_disque(self._fichier_quotas()).write_text(json.dumps(self.quotas, ensure_ascii=False, indent=1),
+                                                          encoding="utf-8")
+        except Exception:  # noqa: BLE001
+            pass
+
+    def economiser(self, agent: str) -> bool:
+        """Agent facultatif + 2 meilleurs modèles texte épuisés → on le saute pour garder le quota aux vidéos."""
+        fac = (self.cfg.get("quotas") or {}).get("facultatifs") or []
+        meilleurs = self.cfg["modeles"]["texte"][:2]
+        return agent in fac and all(m in self.morts for m in meilleurs)
 
     # ------------------------------------------------------------------ bas niveau
     def _post(self, model: str, body: dict, timeout: int = 150) -> dict:
@@ -176,6 +243,8 @@ class Gemini:
         elif json_mode:
             body["generationConfig"]["responseMimeType"] = "application/json"
 
+        if self.economiser(agent):
+            raise QuotaEpuise(f"{agent} sauté pour économiser le quota (meilleurs modèles épuisés)")
         derniere = None
         for model in self._chaine("recherche" if web else "texte"):
             if self.secours(model) and (fichiers or videos):
@@ -191,10 +260,13 @@ class Gemini:
                     log(f"  ↪ {agent} : modèle de secours {model}")
                 self.compteur.appel(f"Gemini {agent}")
                 self.compteur.appel(f"modèle {model}")
+                self._noter(model)
                 return txt
             except QuotaEpuise as e:
                 self.compteur.appel(f"quota épuisé {model}")
                 (self.morts_recherche if web and "recherche Google" in str(e) else self.morts).add(model)
+                if "du jour" in str(e):
+                    self._noter(model, epuise=True)
                 derniere = e
                 log(f"  ↪ {e} — modèle suivant")
             except CleRefusee:
@@ -251,6 +323,7 @@ class Gemini:
                 raw = base64.b64decode(part["data"])
                 self.compteur.appel("Gemini voix")
                 self.compteur.appel(f"modèle {model}")
+                self._noter(model)
                 if raw[:4] == b"RIFF":
                     return raw
                 rate = int((re.search(r"rate=(\d+)", part.get("mimeType", "")) or [0, 24000])[1])
@@ -264,6 +337,8 @@ class Gemini:
             except QuotaEpuise as e:
                 self.compteur.appel(f"quota épuisé {model}")
                 self.morts.add(model)
+                if "du jour" in str(e):
+                    self._noter(model, epuise=True)
                 derniere = e
                 log(f"  ↪ {e} — modèle de voix suivant")
             except CleRefusee:

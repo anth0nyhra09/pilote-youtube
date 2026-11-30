@@ -55,15 +55,28 @@ def strategie_texte() -> str:
         v = s.get(cle)
         if v:
             lignes.append(f"- {nom} : " + (" ; ".join(map(str, v)) if isinstance(v, list) else str(v)))
+    cal = s.get("calendrier_series") or {}
+    if isinstance(cal, dict) and cal.get("episodes"):
+        lignes.append("- Calendrier des séries (programmateur de séries) : " + " ; ".join(
+            f"{e.get('jour')} {e.get('date')} [{e.get('serie')}] {e.get('sujet')}" for e in cal["episodes"]
+            if isinstance(e, dict)) + (f" — fil rouge : {cal.get('fil_rouge')}" if cal.get("fil_rouge") else ""))
     return "\n".join(lignes)[:3500]
 
 
 
 
+ALIAS = {"community_manager": ("community_manager_long",),
+         "veilleur": ("veilleur_long", "programmateur", "programmateur_long", "programmateur_series"),
+         "architecte": ("structure",), "redacteur": ("redacteur_long",),
+         "monteur_long": ("monteur",), "miniaturiste": ("controle_miniature",)}
+
+
 def lecons_texte(pour: str = "tous") -> str:
     """Carnet de leçons : règles apprises (statistiques, erreurs corrigées) que les agents ne doivent plus enfreindre."""
+    # audit 30/11 : une règle « pour community_manager_long » ou « programmateur » doit arriver à son agent
+    proches = {pour, "tous", *ALIAS.get(pour, ())}
     regles = [r for r in _lire(LECONS, {}).get("regles", []) if isinstance(r, dict) and r.get("regle")
-              and (pour == "tous" or r.get("pour", "tous") in (pour, "tous"))]
+              and (pour == "tous" or r.get("pour", "tous") in proches)]
     if not regles:
         return ""
     return ("Carnet de leçons (règles apprises, à respecter absolument) :\n- "

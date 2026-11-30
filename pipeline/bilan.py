@@ -319,6 +319,21 @@ def lancer(cfg: dict) -> int:
                 pass
         sur_disque(STRATEGIE).write_text(json.dumps(s, ensure_ascii=False, indent=2), encoding="utf-8")
 
+    # programmateur de séries (30/11) : les 3 prochains épisodes de vidéos longues, lus par le veilleur long
+    calendrier: dict = {}
+    if ((cfg.get("agents_plus") or {}).get("series") or {}).get("actif", True):
+        log("▶ Programmateur de séries")
+        try:
+            from .agents_plus import programmer_series
+
+            base = s or _lire(STRATEGIE, {})
+            calendrier = programmer_series(cfg, g, histo, base)
+            if calendrier.get("episodes"):
+                base["calendrier_series"] = calendrier
+                sur_disque(STRATEGIE).write_text(json.dumps(base, ensure_ascii=False, indent=2), encoding="utf-8")
+        except Exception as e:  # noqa: BLE001
+            log(f"  ! programmateur de séries : {str(e)[:150]}")
+
     # business manager : la chaîne gérée comme une entreprise (verdict, jalons, revenus, diversification)
     log("▶ Business manager")
     business_d: dict = {}
@@ -360,6 +375,9 @@ def lancer(cfg: dict) -> int:
             lignes += business.message(business_d)
         except Exception as e:  # noqa: BLE001
             log(f"  ! message business : {str(e)[:150]}")
+    if calendrier.get("episodes"):
+        lignes += ["", "🗓 Prochains dossiers : " + " | ".join(
+            f"{e.get('jour')} : {e.get('sujet')}" for e in calendrier["episodes"])]
     if rapport.get("erreur"):
         lignes.append("⚠️ Une partie des statistiques n'a pas pu être lue (détail dans data/stats).")
     message = "\n".join(lignes)

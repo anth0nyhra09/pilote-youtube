@@ -1,0 +1,194 @@
+"""Agents ajoutés le 30/11/2026 (demande d'Anthony : « go pour tout créer »).
+
+- Contrôleur monétisation : chaque vidéo longue relue avec les règles du Programme Partenaire YouTube
+  (contenu réutilisé, IA déclarée, titre trompeur, droits, sujets sensibles) AVANT publication.
+- Aiguilleur : relie les vidéos entre elles (Short → dernière vidéo longue, longue → dossier précédent et playlist)
+  pour transformer les vues des Shorts en heures de vidéos longues. Pur code : 0 requête Gemini.
+- Traducteur : titre et description en anglais et en espagnol (localisations YouTube) après publication.
+- Programmateur de séries : calendrier des 3 prochains épisodes (mar/jeu/sam), lancé au bilan du lundi.
+(Le Gardien des quotas est dans gemini.py : il retient d'un run à l'autre les modèles épuisés.)
+
+Règle commune : aucun de ces agents ne peut faire échouer une vidéo. En cas de panne, la vidéo continue sans lui.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+
+from .config import DATA, log, mock_mode, prompt, sur_disque
+
+JOURS_FR = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
+
+
+def _conf(cfg: dict) -> dict:
+    return cfg.get("agents_plus") or {}
+
+
+# ---------------------------------------------------------------------------------------------- monétisation
+def controle_monetisation(orch, sujet: dict, plan: dict, textes: list[list[str]], meta: dict,
+                          plans: list[dict]) -> dict:
+    """Relit titre, description et texte avec les règles de monétisation. Corrige ce qui peut l'être
+    (titre trompeur, mention IA manquante), alerte Anthony si un risque sérieux subsiste.
+    Renvoie {"bloquer": bool, ...}. Ne bloque que si la note est très basse (≤ seuil_blocage)."""
+    c = _conf(cfg := orch.cfg).get("monetisation") or {}
+    if not c.get("actif", True):
+        return {}
+    n_ia = sum(1 for p in plans if p.get("source") == "ia" and p.get("fichier"))
+    n_vrais = sum(1 for p in plans if p.get("fichier")) or 1
+    # contrôles de code (gratuits) d'abord
+    constats = []
+    if "IA" not in meta.get("description", ""):
+        meta["description"] = (meta.get("description", "").rstrip()
+                               + "\n\nVoix off et certaines illustrations générées par IA.")[:4900]
+        constats.append("mention IA ajoutée à la description")
+    texte = "\n".join(f"[{plan['chapitres'][i]['titre'] if i < len(plan.get('chapitres', [])) else i}] "
+                      + " ".join(ch) for i, ch in enumerate(textes))
+    try:
+        r = orch._ask("controle_monetisation",
+                      f"Titre : {meta.get('titre')}\nSujet : {sujet.get('sujet')}\nFormat : {sujet.get('format')}\n"
+                      f"Visuels : {n_vrais} plans dont {n_ia} images générées par IA ({100 * n_ia // n_vrais} %), "
+                      "le reste en vraies vidéos et archives libres (Pexels, Pixabay, Wikimedia), crédités.\n"
+                      "Voix : synthèse vocale (IA déclarée à YouTube : containsSyntheticMedia=true).\n"
+                      "Présentateur : le Gardien des Faits Cachés, personnage fictif déclaré.\n\n"
+                      f"Description :\n{meta.get('description', '')[:2500]}\n\nTexte complet de la voix off :\n"
+                      f"{texte[:14000]}")
+    except Exception as e:  # noqa: BLE001
+        log(f"  ! contrôle monétisation impossible ({str(e)[:100]}) : vidéo continue")
+        return {"constats": constats}
+    note = r.get("note")
+    note = int(note) if isinstance(note, (int, float)) or str(note).isdigit() else 7
+    risques = [x for x in r.get("risques") or [] if isinstance(x, dict)]
+    titre = str(r.get("titre_corrige") or "").strip()
+    if titre and titre != meta.get("titre") and 20 <= len(titre) <= 100:
+        constats.append(f"titre corrigé : « {meta.get('titre')} » → « {titre} »")
+        meta["titre"] = titre
+    ajout = str(r.get("ajout_description") or "").strip()
+    if ajout and ajout not in meta.get("description", ""):
+        meta["description"] = (meta["description"].rstrip() + "\n\n" + ajout)[:4900]
+        constats.append("précision ajoutée à la description")
+    bloquer = note <= int(c.get("seuil_blocage", 3))
+    log(f"  monétisation : {note}/10, {len(risques)} risque(s)"
+        + (f" — {'; '.join(constats)}" if constats else "") + (" — ✋ BLOQUÉE" if bloquer else ""))
+    sur_disque(orch.dossier / "controle_monetisation.json").write_text(
+        json.dumps({**r, "constats": constats}, ensure_ascii=False, indent=2), encoding="utf-8")
+    graves = [x for x in risques if x.get("gravite") == "grave"]
+    if graves or bloquer:
+        from .orchestre import notifier
+
+        notifier("⚠️ Contrôle monétisation : " + ("vidéo BLOQUÉE" if bloquer else "risque à regarder")
+                 + f" ({note}/10)\n« {meta.get('titre')} »\n"
+                 + "\n".join(f"• {x.get('type')} : {x.get('detail', '')[:150]}" for x in (graves or risques)[:3]))
+    return {"note": note, "risques": risques, "constats": constats, "bloquer": bloquer}
+
+
+# ---------------------------------------------------------------------------------------------- aiguilleur
+def derniere_longue(histo: list[dict]) -> dict | None:
+    """Dernière vidéo longue déjà EN LIGNE (jamais un lien vers une vidéo encore privée)."""
+    maintenant = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    for h in reversed(histo):
+        if (h.get("type") == "longue" and h.get("video_id") and h.get("video_id") != "TEST_VIDEO_ID"
+                and h.get("statut") in ("publiee", "programmee") and (h.get("publication") or "") <= maintenant):
+            return h
+    return None
+
+
+def lien_vers_longue(cfg: dict, histo: list[dict]) -> str:
+    """Ligne « ▶ Le dossier complet » à mettre dans le commentaire épinglé et la description d'un Short."""
+    if not (_conf(cfg).get("aiguilleur") or {}).get("actif", True):
+        return ""
+    h = derniere_longue(histo)
+    if not h:
+        return ""
+    return f"▶ Le dernier dossier complet du Gardien : {h.get('titre', '')} https://youtu.be/{h['video_id']}"
+
+
+def liens_longue(cfg: dict, histo: list[dict], serie_nom: str) -> str:
+    """Bas de description d'une nouvelle vidéo longue : dossier précédent (de la même série si possible) + playlist."""
+    if not (_conf(cfg).get("aiguilleur") or {}).get("actif", True):
+        return ""
+    lignes = []
+    h = derniere_longue(histo)
+    if h:
+        maintenant = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        meme = next((x for x in reversed(histo) if x.get("type") == "longue" and x.get("serie") == serie_nom
+                     and x.get("video_id") not in (None, "TEST_VIDEO_ID") and x.get("statut") in ("publiee", "programmee")
+                     and (x.get("publication") or "") <= maintenant), None) or h
+        lignes.append(f"▶ Le dossier précédent : {meme.get('titre', '')} https://youtu.be/{meme['video_id']}")
+    try:
+        pl = json.loads((DATA / "playlists.json").read_text(encoding="utf-8"))
+        pid = pl.get(f"{serie_nom} | Faits Cachés")
+        if pid:
+            lignes.append(f"▶ Tous les dossiers « {serie_nom} » : https://www.youtube.com/playlist?list={pid}")
+    except Exception:  # noqa: BLE001
+        pass
+    return "\n".join(lignes)
+
+
+# ---------------------------------------------------------------------------------------------- traducteur
+def traduire(orch, video_id: str, meta: dict, longue: bool) -> bool:
+    """Titres et descriptions localisés (anglais, espagnol). 1 requête Gemini, facultative."""
+    c = _conf(orch.cfg).get("traducteur") or {}
+    if not c.get("actif", True) or (not longue and not c.get("shorts", False)) or not video_id:
+        return False
+    langues = c.get("langues", ["en", "es"])
+    try:
+        r = orch._ask("traducteur", f"Langues : {', '.join(langues)}\nTitre : {meta.get('titre')}\n\nDescription :\n"
+                      f"{meta.get('description', '')[:4500]}")
+    except Exception as e:  # noqa: BLE001
+        log(f"  ! traducteur : {str(e)[:100]}")
+        return False
+    loc = {}
+    for x in r.get("langues") or []:
+        if isinstance(x, dict) and x.get("langue") in langues and x.get("titre"):
+            loc[x["langue"]] = {"title": str(x["titre"]).strip()[:100],
+                                "description": str(x.get("description") or "").strip()[:4900]}
+    if not loc:
+        return False
+    if mock_mode() or not orch.yt:
+        log(f"  [test] traductions simulées : {', '.join(loc)}")
+        return True
+    return orch.yt.localiser(video_id, loc)
+
+
+# ---------------------------------------------------------------------------------------------- séries
+def programmer_series(cfg: dict, g, histo: list[dict], strategie: dict) -> dict:
+    """Bilan du lundi : les 3 prochains épisodes de vidéos longues (mar/jeu/sam), en séries qui donnent envie de
+    revenir. Écrit dans strategie['calendrier_series'] ; le veilleur et le programmateur des longues le lisent."""
+    jours = cfg["longue"].get("jours", [1, 3, 5])
+    auj = dt.date.today()
+    dates = [auj + dt.timedelta(days=d) for d in range(1, 9) if (auj + dt.timedelta(days=d)).weekday() in jours][:3]
+    formats = "\n".join(f"- {f['id']} (série « {f.get('serie', '')} ») : {f.get('description', '')[:160]}"
+                        for f in cfg["longue"].get("formats", []))
+    deja = "\n".join(f"- {h.get('date')} [{h.get('serie', '')}] {h.get('sujet') or h.get('titre', '')}"
+                     for h in histo if h.get("type") == "longue")[-1500:] or "(aucune vidéo longue encore)"
+    try:
+        r = g.ask_json("programmateur_series", prompt("programmateur_series"),
+                       "Créneaux : " + ", ".join(f"{JOURS_FR[d.weekday()]} {d.isoformat()}" for d in dates)
+                       + f"\n\n# Formats et séries\n{formats}\n\n# Vidéos longues déjà faites\n{deja}\n\n"
+                       f"# Stratégie de la semaine\n{json.dumps({k: strategie.get(k) for k in ('constats', 'sujets_porteurs', 'a_eviter', 'formats_prioritaires_longue')}, ensure_ascii=False)[:3000]}",
+                       temperature=0.6)
+    except Exception as e:  # noqa: BLE001
+        log(f"  ! programmateur de séries : {str(e)[:120]}")
+        return {}
+    episodes = [e for e in r.get("episodes") or [] if isinstance(e, dict) and e.get("sujet")][:3]
+    for e, d in zip(episodes, dates):
+        e["date"] = d.isoformat()
+        e["jour"] = JOURS_FR[d.weekday()]
+    log(f"  programmateur de séries : {len(episodes)} épisode(s) planifié(s)")
+    return {"episodes": episodes, "fil_rouge": r.get("fil_rouge", "")}
+
+
+def episode_du_jour(strategie: dict) -> dict | None:
+    auj = dt.date.today().isoformat()
+    cal = (strategie or {}).get("calendrier_series") or {}
+    return next((e for e in cal.get("episodes") or [] if isinstance(e, dict) and e.get("date") == auj), None)
+
+
+def texte_episode(strategie: dict) -> str:
+    e = episode_du_jour(strategie)
+    if not e:
+        return ""
+    return (f"\n\n# Épisode prévu aujourd'hui par le programmateur de séries\nSérie « {e.get('serie', '')} » — "
+            f"{e.get('sujet')} (angle : {e.get('angle', '')}). Propose-le parmi tes idées ; il est préféré, sauf si "
+            "une actualité du jour promet nettement plus de vues.")
+

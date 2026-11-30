@@ -645,6 +645,13 @@ class Pilote:
         if sujet.get("lien"):
             t["description"] = f"▶ La vidéo complète : {sujet['lien']}\n\n" + t["description"]
             t["commentaire"] = f"La vidéo complète est ici 👉 {sujet['lien']}\n{t.get('commentaire', '')}".strip()
+        else:  # aiguilleur (30/11) : chaque Short renvoie vers la dernière vidéo longue en ligne (heures de visionnage)
+            from .agents_plus import lien_vers_longue
+
+            lien = lien_vers_longue(self.cfg, self.histo)
+            if lien:
+                t["description"] = lien + "\n\n" + t["description"]
+                t["commentaire"] = (t.get("commentaire", "").strip() + "\n\n" + lien).strip()
         return t
 
     def horaire(self, creneau: int) -> str | None:
@@ -735,6 +742,9 @@ class Pilote:
                     if entree.get("serie"):
                         self.yt.ajouter_a_serie(vid, f"{entree['serie']} | Faits Cachés",
                                                 "Une série de Shorts Faits Cachés, présentée par le Gardien.")
+                    from .agents_plus import traduire
+
+                    entree["traductions"] = traduire(self, vid, meta, longue=False)
                     if quand:
                         entree["commentaire_en_attente"] = meta.get("commentaire")
                     else:

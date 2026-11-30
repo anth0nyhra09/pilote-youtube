@@ -175,6 +175,19 @@ def fake_llm(agent: str, user: str) -> str:
         r = {"plans": [{"k": k, "transition": trans[j % 10], "mouvement": "lent_avant" if j % 2 else "fixe",
                         "sfx": "aucun"} for j, k in enumerate(ks)],
              "textes": [{"k": ks[min(2, len(ks) - 1)], "texte": "1163"}] if ks else []}
+    elif agent == "controle_monetisation":
+        r = {"note": 8, "risques": [{"type": "titre_trompeur", "gravite": "faible", "detail": "test",
+                                     "correction": "test"}], "titre_corrige": "",
+             "ajout_description": "Sources : Wikipédia (test).", "valeur_originale": "test"}
+    elif agent == "traducteur":
+        r = {"langues": [{"langue": "en", "titre": "Notre-Dame: 800 years of work (French documentary)",
+                          "description": "Narration in French."},
+                         {"langue": "es", "titre": "Notre-Dame: 800 años de obra (documental en francés)",
+                          "description": "Narración en francés."}]}
+    elif agent == "programmateur_series":
+        r = {"episodes": [{"serie": "Histoires vraies", "format": "recit_documentaire", "sujet": f"sujet test {i}",
+                           "angle": "test", "pourquoi": "test", "teasing_suivant": "test"} for i in range(3)],
+             "fil_rouge": "test"}
     elif agent == "miniaturiste":
         r = {"concepts": [{"idee": "flèche en feu", "prompt": "burning cathedral spire at night, dramatic",
                            "texte": "800 ANS DE CHANTIER", "mot_couleur": "800"},

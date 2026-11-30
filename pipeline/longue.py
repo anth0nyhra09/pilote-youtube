@@ -79,7 +79,7 @@ class PiloteLong(Pilote):
         today = dt.datetime.now(PARIS).strftime("%A %d %B %Y")
         idees = self._ask("veilleur_long", f"Nous sommes le {today}.\n\n# Signaux\n{bloc}\n\n# Formats\n{formats}\n\n"
                           f"# Analyste\n{json.dumps(analyse, ensure_ascii=False)}\n\n# Déjà traités\n{deja}"
-                          + self._ctx("veilleur"))
+                          + self._ctx("veilleur") + self._episode())
         self._sauve("idees", idees)
         liste = idees.get("idees") or []
         if not liste:
@@ -100,6 +100,16 @@ class PiloteLong(Pilote):
         return sujet
 
     # ------------------------------------------------------------------ 3. plan + rédaction + vérification
+    def _episode(self) -> str:
+        """Épisode prévu aujourd'hui par le programmateur de séries (bilan du lundi), s'il y en a un."""
+        try:
+            from .agents_plus import texte_episode
+            from .identite import STRATEGIE, _lire
+
+            return texte_episode(_lire(STRATEGIE, {}))
+        except Exception:  # noqa: BLE001
+            return ""
+
     def mots_vises(self) -> int:
         # audit 30/11 : la voix Gemini parle à ≈ 2,8 mots/s (crash test) → calcul sur le débit réel, pas la cible
         return int(self.L["minutes_cible"] * 60 * self.L.get("debit_reel", self.L["debit_cible"]))
@@ -115,6 +125,7 @@ class PiloteLong(Pilote):
         self.structure_choisie = sujet.get("structure_imposee") or self.structure()
         demande = (f"Format : {fmt['id']} — {fmt['description']}\nSujet : {sujet.get('sujet')}\nAngle : "
                    f"{sujet.get('angle', '')}\nPromesse : {sujet.get('promesse', '')}\nSignal : {sujet.get('signal', '')}\n"
+                   f"Matière (faits forts trouvés par le veilleur) : {sujet.get('matiere', '')}\n"
                    f"Durée visée : {self.L['minutes_cible']} minutes (≈ {self.mots_vises()} mots)\n"
                    f"Chapitres : une introduction (chapitre 0) puis {n_min} à {n_max} chapitres\n"
                    f"Structure de récit imposée : {self.structure_choisie['id']} — {self.structure_choisie['description']}\n"
@@ -900,6 +911,14 @@ class PiloteLong(Pilote):
                 log(f"  contrôle final : {qa.get('note')}/10 {qa.get('problemes') or ''}")
             with self.etape("10/12 Community manager"):
                 meta = self.textes_long(sujet, plan, textes, analyse, chapitres, plans, credits)
+                from .agents_plus import controle_monetisation, liens_longue, traduire
+
+                liens = liens_longue(self.cfg, self.histo, entree.get("serie", ""))  # aiguilleur (30/11)
+                if liens:
+                    meta["description"] = meta["description"].replace(
+                        "\n\n⏱ Chapitres", "\n\n" + liens + "\n\n⏱ Chapitres", 1)[:4900]
+                monet = controle_monetisation(self, sujet, plan, textes, meta, plans)
+                entree["monetisation"] = {k: monet.get(k) for k in ("note", "constats") if k in monet}
                 self._sauve("textes", meta)
                 entree["titre"] = meta["titre"]
             with self.etape("11/12 Miniature"):
@@ -914,6 +933,11 @@ class PiloteLong(Pilote):
                     entree["statut"] = "bloquee"
                     entree["raison"] = "; ".join(qa.get("problemes", []))[:300]
                     log("  ✋ vidéo bloquée par le contrôle final, non publiée")
+                elif monet.get("bloquer") and not self.essai:
+                    entree["statut"] = "bloquee"
+                    entree["raison"] = "contrôle monétisation : " + "; ".join(
+                        str(x.get("detail", "")) for x in monet.get("risques", [])[:3])[:280]
+                    log("  ✋ vidéo bloquée par le contrôle monétisation, non publiée")
                 elif self.essai:
                     entree["statut"] = "essai"
                     log("  🧪 crash test : vidéo fabriquée, non publiée")
@@ -939,6 +963,7 @@ class PiloteLong(Pilote):
                         self.yt.ajouter_a_serie(vid, f"{entree['serie']} | Faits Cachés",
                                                 f"Les dossiers « {entree['serie']} » du Gardien des Faits Cachés.")
                     entree["sous_titres"] = self.yt.sous_titres(vid, srt)
+                    entree["traductions"] = traduire(self, vid, meta, longue=True)
                     if quand:
                         entree["commentaire_en_attente"] = meta.get("commentaire")
                     else:

@@ -377,6 +377,25 @@ format:
   musique_sous_voix_db: 17
 
 # --- Statisticien (pipeline/statisticien.py) : chiffres exacts, expériences avant/après, courbes de rétention ---------
+# --- Agents ajoutés le 30/11 (Anthony : « go pour tout créer ») : pipeline/agents_plus.py ----------------------------
+# Aucun ne peut faire échouer une vidéo : en panne, la vidéo continue sans lui.
+agents_plus:
+  monetisation:                  # Contrôleur monétisation : règles YPP avant chaque vidéo longue (1 requête)
+    actif: true
+    seuil_blocage: 3             # note ≤ 3/10 = vidéo non publiée + alerte Telegram ; sinon corrections + alerte
+  aiguilleur:                    # liens Short → dernière longue en ligne, longue → dossier précédent + playlist (0 requête)
+    actif: true
+  traducteur:                    # titres/descriptions en anglais et espagnol après publication (1 requête, facultatif)
+    actif: true
+    shorts: false                # Shorts : non (quota Gemini) ; vidéos longues : oui
+    langues: [en, es]
+  series:                        # Programmateur de séries : calendrier des 3 prochains épisodes au bilan du lundi
+    actif: true
+# Gardien des quotas (gemini.py) : data/quotas/<workflow>.json garde les modèles épuisés de la fenêtre 9 h → 9 h ;
+# les agents facultatifs ci-dessous sont sautés quand les 2 meilleurs modèles texte sont épuisés.
+quotas:
+  facultatifs: [traducteur, relanceur, coach, decortiqueur, programmateur_series]
+
 statistiques:
   age_min_heures: 72             # une vidéo plus jeune ne compte pas dans les comparaisons
   min_videos_par_groupe: 3       # en dessous : verdict « attendre »

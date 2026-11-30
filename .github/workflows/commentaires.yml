@@ -49,6 +49,6 @@ jobs:
         run: |
           git config user.name "pilote-youtube"
           git config user.email "pilote-youtube@users.noreply.github.com"
-          git add data/commentaires.json 2>/dev/null || true
+          git add data/commentaires.json 2>/dev/null || true; git add data/quotas/ 2>/dev/null || true
           git diff --cached --quiet || git commit -q -m "Commentaires $(date -u +%F_%H%M)"
           for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep $((i * 5)); done
