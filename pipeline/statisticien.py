@@ -75,8 +75,23 @@ def experiences(cfg: dict, ms: list[dict]) -> list[dict]:
             r["comparaison"][k] = {"avant": _mediane([m.get(k) for m in avant]),
                                    "apres": _mediane([m.get(k) for m in apres])}
         r["concluable"] = len(avant) >= n_min and len(apres) >= n_min
+        # audit 30/11 : sans groupe « avant » assez grand (shorts_1min : 1 seul Short ; modeles_longue : aucun),
+        # l'expérience se juge sur le groupe « après » seul, dès `seuil_apres` vidéos (sinon jamais de verdict)
+        seuil = e.get("seuil_apres")
+        if not r["concluable"] and seuil and len(avant) < n_min:
+            r["mode"] = "apres_seul"
+            r["concluable"] = len(apres) >= int(seuil)
+        if e.get("comparer") == "modele":  # comparaison des modèles entre eux (médianes par modèle)
+            par = {}
+            for m in apres:
+                par.setdefault(m.get("modele") or "?", []).append(m)
+            r["par_modele"] = {k: {"videos": len(v), **{x: _mediane([m.get(x) for m in v])
+                                                        for x in e.get("metriques", list(METRIQUES))}}
+                               for k, v in par.items()}
         if not r["concluable"]:
-            r["attente"] = (f"il faut {n_min} vidéos de plus de {int(age_min * 24)} h de chaque côté "
+            r["attente"] = (f"il faut {seuil} vidéos « après » de plus de {int(age_min * 24)} h (après : {len(apres)})"
+                            if r.get("mode") == "apres_seul" else
+                            f"il faut {n_min} vidéos de plus de {int(age_min * 24)} h de chaque côté "
                             f"(avant : {len(avant)}, après : {len(apres)})")
         out.append(r)
     return out
@@ -168,8 +183,13 @@ def _texte(t: dict) -> str:
                  f"{e['videos_apres']} après" + ("" if e["concluable"] else f" → PAS ENCORE CONCLUABLE : {e['attente']}"))
         if e.get("note"):
             l.append(f"    ({e['note']})")
+        if e.get("mode") == "apres_seul":
+            l.append("    (pas de groupe « avant » suffisant : juge le groupe « après » sur ses propres chiffres)")
         for k, c in e["comparaison"].items():
             l.append(f"    {METRIQUES.get(k, k)} : avant {c['avant']} → après {c['apres']}")
+        for mod, v in (e.get("par_modele") or {}).items():
+            l.append(f"    modèle {mod} ({v.get('videos')} vidéos) : " + ", ".join(
+                f"{METRIQUES.get(k, k)} {x}" for k, x in v.items() if k != "videos"))
     l += ["", "# Vidéos longues"]
     for d in t["longues"] or []:
         c = d.get("courbe") or {}

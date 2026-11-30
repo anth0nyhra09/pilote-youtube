@@ -16,11 +16,13 @@ Règles :
 - Verdict « arreter » uniquement si un jalon dont la conséquence est l'arrêt est raté ; c'est alors une proposition à Anthony, pas une décision. « pivoter » si un jalon est raté ou si la projection montre qu'il le sera nettement.
 - Les priorités sont des consignes concrètes pour les agents (veilleur, scénariste, rédacteur, miniaturiste, community manager), applicables telles quelles cette semaine.
 
+Rôles des agents (adresse chaque priorité au bon) : veilleur/programmateur = choix des sujets ; scenariste = texte des Shorts ; architecte = plan des vidéos longues ; redacteur = texte des vidéos longues ; documentaliste/monteur_long = images et montage des longues ; miniaturiste = miniatures ; community_manager(_long) = titre, description, commentaire épinglé ; programmateur_series = calendrier des épisodes ; controle_monetisation = règles YPP.
+
 Réponds en JSON :
 {"verdict": "accelerer|continuer|pivoter|arreter",
  "pourquoi": "<2 phrases chiffrées>",
  "kpi_cle": "<l'indicateur unique à faire bouger cette semaine, avec la cible chiffrée>",
- "priorites": ["2 à 4 consignes concrètes pour l'équipe"],
+ "priorites": ["2 à 4 consignes concrètes, chacune adressée au BON agent (voir rôles)"],
  "demandes_a_anthony": ["0 à 2 décisions ou actions qui ne peuvent venir que de lui, avec le gain attendu"],
  "diversification": [{"source": "<id de source>", "decision": "lancer|attendre|abandonner", "pourquoi": "<court>"}],
  "message": "<message Telegram pour Anthony : 4 à 6 lignes simples en français, sans jargon : verdict, où on en est des jalons, la priorité, ce qu'on attend de lui>"}

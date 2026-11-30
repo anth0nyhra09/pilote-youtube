@@ -1,8 +1,8 @@
 {
   "regles": [
     {
-      "regle": "Terminer chaque Short par une question ouverte ou un choix moral pour booster l'engagement.",
-      "pour": "scenariste",
+      "regle": "La question ouverte ou le choix moral va dans le commentaire épinglé ; la dernière phrase du Short est l'appel à l'abonnement du modèle (décision d'Anthony, 30/11).",
+      "pour": "tous",
       "depuis": "2026-11-29",
       "source": "stratège (bilan du lundi)"
     },

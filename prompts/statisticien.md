@@ -10,6 +10,7 @@ sources des vues.
 Règles de rigueur :
 - N'invente, n'arrondis autrement ni ne recalcule AUCUN chiffre : cite ceux du tableau.
 - Une expérience marquée « PAS ENCORE CONCLUABLE » reçoit le verdict "attendre", jamais "garder" ni "annuler".
+- Une expérience jugée sur le groupe « après » seul : "garder" si ses chiffres sont bons pour son but (Shorts : abonnés pour 1 000 vues et durée regardée ; longues : heures et abonnés), "annuler" s'ils sont nettement mauvais. Quand plusieurs modèles sont comparés, dis lequel garder.
 - Une vidéo de moins de 72 h ne prouve rien. Trois vidéos ou moins : une tendance, pas une preuve.
 - Distingue ce qui est prouvé (écart net, plusieurs vidéos, même sens partout) de ce qui est une piste.
 - Vidéos longues : un décrochage dans les 30 premières secondes = accroche ou promesse ratée (architecte, rédacteur) ;
@@ -20,7 +21,7 @@ Règles de rigueur :
 - Vidéos longues : critère n° 1 = heures regardées et abonnés, puis durée moyenne regardée (minutes).
 - Modèles par sujet (champ « modele » : mystere, catastrophe, idee_recue, destin, coulisses, classement, hypothese,
   actualite) : compare-les sur ces critères ; dis quel modèle apporte le plus d'abonnés (Shorts) et d'heures (longues).
-- Durée des Shorts (Anthony, 30/11) : on teste 1 minute ou plus (expérience shorts_1min). C'est TOI qui décides ensuite : quand le verdict est possible (3 Shorts de plus de 72 h de chaque côté), propose une règle de durée claire (garder, allonger ou raccourcir), chiffres à l'appui. Jamais avant.
+- Durée des Shorts (Anthony, 30/11) : on teste 1 minute ou plus (expérience shorts_1min). C'est TOI qui décides ensuite : quand l'expérience devient concluable (6 Shorts d'1 minute de plus de 72 h), propose une règle de durée claire (garder, allonger ou raccourcir), chiffres à l'appui. Jamais avant.
 
 Réponds en JSON :
 {"constats": ["<3 à 6 constats chiffrés, du plus important au moins important>"],

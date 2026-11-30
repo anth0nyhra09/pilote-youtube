@@ -453,15 +453,18 @@ class PiloteLong(Pilote):
             lignes = "\n".join(f"{p['k']} | {p['fin'] - p['debut']:.1f} s | « {phrases[p['phrase']]} »" for p in mes)
             with verrou:
                 quota = ia_restantes[0]
-            try:
-                doc = self._ask("documentaliste", f"Subject: {sujet.get('sujet')}\nEra/place: {plan.get('epoque_lieu')}\n"
-                                f"Chapter {c}: « {plan['chapitres'][c]['titre']} »\nAI images still allowed: {quota}\n\n"
-                                f"Shots (number | duration | narration):\n{lignes}")
-            except CleRefusee:
-                raise
-            except Exception as e:  # noqa: BLE001  (audit 30/11 : quota texte épuisé en fin de run = vidéo perdue)
-                log(f"  ! documentaliste chapitre {c} impossible ({str(e)[:100]}) : images d'archive/stock par défaut")
-                doc = {}
+            doc = docs.get(c)
+            if doc is None or not any(isinstance(d, dict) and str(d.get("k")) in {str(p["k"]) for p in mes}
+                                      for d in doc.get("plans") or []):
+                try:
+                    doc = self._ask("documentaliste", f"Subject: {sujet.get('sujet')}\nEra/place: "
+                                    f"{plan.get('epoque_lieu')}\nChapter {c}: « {plan['chapitres'][c]['titre']} »\n"
+                                    f"AI images still allowed: {quota}\n\nShots (number | duration | narration):\n{lignes}")
+                except CleRefusee:
+                    raise
+                except Exception as e:  # noqa: BLE001  (audit 30/11 : quota texte épuisé en fin de run = vidéo perdue)
+                    log(f"  ! documentaliste chapitre {c} impossible ({str(e)[:100]}) : images d'archive/stock par défaut")
+                    doc = {}
             par_k = {int(d["k"]): d for d in doc.get("plans", []) if isinstance(d, dict) and str(d.get("k")).isdigit()}
             secours_chapitre = next((d.get("secours") for d in par_k.values() if d.get("secours")), "")
             for p in mes:
@@ -536,8 +539,37 @@ class PiloteLong(Pilote):
                         p["prompt_ia"] = (f"{p.get('intention') or p['requete']}, {plan.get('epoque_lieu', '')}, "
                                           "documentary 35mm film still, natural light, film grain, 16:9")
 
+        # audit 30/11 : le documentaliste reçoit 3 chapitres par appel (3 appels au lieu de 7 à 9) ; un chapitre
+        # oublié dans la réponse est redemandé seul
+        docs: dict[int, dict] = {}
+        tous = sorted({p["chapitre"] for p in plans})
+
+        def pre(cs: list[int]) -> None:
+            blocs = []
+            for c in cs:
+                mes = [p for p in plans if p["chapitre"] == c and not p.get("fichier")]
+                if mes:
+                    blocs.append(f"## Chapter {c}: « {plan['chapitres'][c]['titre']} »\n" + "\n".join(
+                        f"{p['k']} | {p['fin'] - p['debut']:.1f} s | « {phrases[p['phrase']]} »" for p in mes))
+            if not blocs:
+                return
+            try:
+                d = self._ask("documentaliste", f"Subject: {sujet.get('sujet')}\nEra/place: {plan.get('epoque_lieu')}\n"
+                              "AI images still allowed for these chapters: "
+                              f"{max(1, self.L['images_ia_max'] * len(cs) // max(1, len(tous)))}\n\n"
+                              "Shots (number | duration | narration), several chapters:\n\n" + "\n\n".join(blocs))
+            except CleRefusee:
+                raise
+            except Exception as e:  # noqa: BLE001
+                log(f"  ! documentaliste chapitres {cs} : {str(e)[:100]} — chapitre par chapitre")
+                return
+            for c in cs:
+                docs[c] = d
+
         with ThreadPoolExecutor(max_workers=2) as ex:
-            list(ex.map(chapitre, sorted({p["chapitre"] for p in plans})))
+            list(ex.map(pre, [tous[i:i + 3] for i in range(0, len(tous), 3)]))
+        with ThreadPoolExecutor(max_workers=2) as ex:
+            list(ex.map(chapitre, tous))
 
         # images IA (reconstitutions) en parallèle
         def ia(p: dict) -> None:

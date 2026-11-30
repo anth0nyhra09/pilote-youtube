@@ -299,7 +299,7 @@ strategie:
       description: "Le fait incroyable que presque personne ne connaît sur un sujet qui est dans l'actualité"
       serie: "Le fait caché du jour"
     - id: actu_expliquee
-      description: "Une actualité du jour expliquée en 45 s avec un angle surprenant ou historique"
+      description: "Une actualité du jour expliquée en 1 minute avec un angle surprenant ou historique"
       serie: "Derrière l'actu en 1 minute"
     - id: mystere
       description: "Un mystère, une énigme ou une découverte inexpliquée, avec une chute"
@@ -314,7 +314,7 @@ strategie:
 # --- Relanceur : nouvelle chance pour une vidéo longue qui décolle mal (nouveau titre + miniature B) -----------
 relance:
   actif: true
-  apres_heures: 48
+  apres_heures: 72               # règle d'Anthony : jamais juger une vidéo avant 72 h
   avant_heures: 120
   ratio: 0.6                     # relance si moins de 60 % des vues par heure habituelles des vidéos longues
   vues_min_48h: 150              # tant qu'il n'y a pas 2 vidéos de référence : relance sous 150 vues en 48 h
@@ -368,7 +368,7 @@ images:
   paralleles: 4
 
 format:
-  phrases_min: 11                # Shorts d'au moins 1 minute (Anthony, 29/11 : un spectateur accroché reste la minute)
+  phrases_min: 12                # Shorts d'au moins 1 minute (Anthony, 29/11 : un spectateur accroché reste la minute)
   phrases_max: 15
   duree_min: 60
   duree_max: 75
@@ -407,18 +407,23 @@ statistiques:
       type: short
       note: "30/11 : les 4 Shorts POV de l'ancien modèle sont exclus de toute analyse (Anthony). Référence « avant » = 1 seul Short (Tunnel, 37 s) : comparaison avant/après impossible. Verdict sur les Shorts d'1 min eux-mêmes (rétention, vues/jour, abonnés/1 000) dès 6 Shorts de plus de 72 h, au bilan du lundi."
       metriques: [duree_s, duree_moy_s, retention_pct, abonnes_1000, vues_par_jour]
+      seuil_apres: 6               # verdict sur les Shorts d'1 min eux-mêmes dès 6 Shorts de plus de 72 h
     - id: modeles_short
       nom: "Shorts : modèle choisi selon le sujet + appel à l'abonnement final"
       depuis: "2026-12-01"
       type: short
       note: "Anthony, 30/11 : le but des Shorts est d'apporter des abonnés (leurs vues ne comptent pas). Critère n° 1 : abonnés pour 1 000 vues."
       metriques: [abonnes_1000, duree_moy_s, retention_pct, vues_par_jour]
+      seuil_apres: 6
+      comparer: modele
     - id: modeles_longue
       nom: "Vidéos longues : modèle (structure, ton, miniature) choisi selon le sujet"
       depuis: "2026-12-01"
       type: longue
       note: "Anthony, 30/11 : le but des vidéos longues = abonnés + temps de visionnage. Avant = aucune vidéo longue : comparer les modèles entre eux (champ modele de l'historique)."
       metriques: [heures, duree_moy_s, abonnes_1000, retention_pct, vues_par_jour]
+      seuil_apres: 6               # 6 vidéos longues de plus de 72 h (≈ 2 semaines)
+      comparer: modele
 
 # --- Réponses aux commentaires des spectateurs (workflow commentaires.yml, 2 passages par jour) -------
 commentaires:

@@ -4,7 +4,7 @@ Critères, dans l'ordre :
 1. Sûr : vérifiable, pas de sujet interdit, pas de personne réelle à montrer.
 2. Actuel : le signal est fort et frais, le moment est maintenant.
 3. Curiosité : l'accroche donne envie de rester jusqu'au bout.
-4. Visuel : on peut l'illustrer par 14 à 20 images réalistes variées.
+4. Visuel : on peut l'illustrer par 26 à 30 visuels réalistes variés (2 par phrase), vraies vidéos de préférence.
 5. Cohérent avec les leçons de l'analyste.
 6. Jamais un doublon de l'historique.
 

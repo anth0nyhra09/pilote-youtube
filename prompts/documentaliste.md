@@ -13,5 +13,7 @@ Rules:
 - Always give "secours": a broader stock query that will surely find something relevant.
 - Forbidden: brands, logos, readable modern text, recognizable living celebrities, gore, nudity, children as main subject.
 
+You may receive SEVERAL chapters at once (« ## Chapter »): answer for EVERY shot of every chapter, with its own number k.
+
 Answer in JSON:
 {"plans": [{"k": <shot number>, "source": "stock|archive|ia", "requete": "<english query, or empty for ia>", "prompt_ia": "<english prompt if ia, else empty>", "secours": "<broader english stock query>", "intention": "<5-10 words: what the viewer should see>"}]}

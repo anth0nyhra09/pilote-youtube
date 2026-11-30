@@ -62,9 +62,9 @@
     "Titres : « Tu… » + une tension concrète, sujet nommé dans les 3 premiers mots ; pas de titre encyclopédique."
   ],
   "priorites_business": [
-    "Scénariste : Finaliser la structure de la vidéo longue avec un 'hook' (accroche) de 15 secondes basé sur une tension physique immédiate.",
-    "Miniaturiste : Créer une miniature avec un contraste visuel fort (avant/après) et un texte minimaliste (< 4 mots) pour maximiser le taux de clic.",
-    "Community Manager : Intégrer un appel à l'action verbal explicite dans les 3 derniers Shorts de la semaine, redirigeant vers la vidéo longue.",
-    "Veilleur : Identifier 3 sujets historiques français iconiques pour les prochains Shorts afin de maintenir le rythme de 5.8 abonnés/semaine."
+    "Architecte + rédacteur : accroche de la vidéo longue en 15 secondes, basée sur une tension physique immédiate.",
+    "Miniaturiste : miniature à fort contraste (avant/après), texte de moins de 4 mots.",
+    "Aiguilleur (code) : chaque Short renvoie vers la dernière vidéo longue (description + commentaire épinglé) — fait automatiquement depuis le 30/11.",
+    "Veilleur : 3 sujets historiques français iconiques pour les prochains Shorts."
   ]
 }

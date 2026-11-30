@@ -283,7 +283,10 @@ def lancer(cfg: dict) -> int:
     ch, conc = rapport.get("chaine", {}), rapport.get("concurrents", {})
     demande = ("# Chaîne\n" + json.dumps({k: ch.get(k) for k in ("chaine", "monetisation", "semaine", "28_jours",
                                                                    "sources_trafic_28j")}, ensure_ascii=False)
-               + "\n\n# Nos vidéos\n" + "\n".join(_ligne_video(v) for v in rapport.get("videos", [])[-40:])
+               + "\n\n# Nos vidéos (type | titre | série | durée | vues | âge)\n" + "\n".join(
+                   f"{v.get('type', '?')} | {_ligne_video(v)} | {round(v.get('age_h') or 0)} h"
+                   + (" | MOINS DE 72 H : aucune règle à tirer" if (v.get("age_h") or 999) < 72 else "")
+                   for v in rapport.get("videos", [])[-40:])
                + "\n\n# Formats possibles\nLongues : " + ", ".join(f["id"] for f in cfg["longue"]["formats"])
                + "\nShorts : " + ", ".join(f["id"] for f in cfg["strategie"]["formats"])
                + "\n\n# Succès actuels chez les concurrents — vidéos longues\n"

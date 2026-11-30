@@ -45,6 +45,12 @@ def sauver_historique(h: list[dict]) -> None:
     f.write_text(json.dumps(h, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+def _entier(x, defaut: int) -> int:
+    """« 3 », 3, 3.0 → 3 ; « 3a », None → défaut (audit 30/11 : un int() sur une réponse d'IA peut planter)."""
+    m = re.match(r"\s*(\d+)", str(x)) if x is not None else None
+    return int(m.group(1)) if m else defaut
+
+
 def notifier(texte: str) -> None:
     """Message Telegram facultatif (seulement si TELEGRAM_BOT_TOKEN et TELEGRAM_CHAT_ID existent)."""
     tok, chat = secret("TELEGRAM_BOT_TOKEN", False), secret("TELEGRAM_CHAT_ID", False)
@@ -178,7 +184,7 @@ class Pilote:
         longues = [h for h in self.histo if h.get("type") == "longue" and h.get("video_id")
                    and h["video_id"] != "TEST_VIDEO_ID" and h.get("publication") and h.get("statut") != "echec"]
         cibles = [h for h in longues if not h.get("relancee")
-                  and r_cfg.get("apres_heures", 48) <= age_h(h) <= r_cfg.get("avant_heures", 120)]
+                  and r_cfg.get("apres_heures", 72) <= age_h(h) <= r_cfg.get("avant_heures", 120)]
         if not cibles:
             return
         vues = {v["id"]: v["vues"] for v in self.yt.details([h["video_id"] for h in longues[-15:]])}
@@ -315,7 +321,7 @@ class Pilote:
             fiche = h.get("fiche") or {}
             log(f"  → Short bande-annonce de : {h.get('titre')}")
             return {"format": "teaser", "theme": h.get("theme"), "sujet": f"Bande-annonce : {h.get('titre')}",
-                    "angle": "Le moment le plus fort de la vidéo longue, raconté en 40 s sans dévoiler la chute",
+                    "angle": "Le moment le plus fort de la vidéo longue, raconté en 60 à 75 s sans dévoiler la chute",
                     "signal": f"vidéo longue de la chaîne : {h.get('titre')}", "accroche": "", "titre_ecran": "",
                     "teaser_de": h["video_id"], "lien": h.get("url"),
                     "contexte": json.dumps(fiche, ensure_ascii=False)[:3000]}
@@ -358,6 +364,30 @@ class Pilote:
         return sujet
 
     # ------------------------------------------------------------------ 4-5. script + vérification
+    def completer(self, sujet: dict, script: dict) -> dict:
+        """Audit 30/11 : le vérificateur peut retirer des phrases fausses → le Short repasserait sous 1 minute.
+        Dans ce cas seulement (1 requête de plus), le scénariste complète sans toucher aux phrases vérifiées."""
+        f = self.cfg["format"]
+        mini = int(self.cfg["voix"]["debit_cible"] * f.get("duree_min", 30) * 0.97)
+        ph = script.get("phrases") or []
+        total = sum(nb_mots(p) for p in ph)
+        if total >= mini and len(ph) >= f["phrases_min"]:
+            return script
+        log(f"  ! après vérification : {total} mots, {len(ph)} phrases → le scénariste complète")
+        try:
+            r = self._ask("scenariste", f"Sujet : {sujet.get('sujet')}\nVoici un script VÉRIFIÉ, trop court ({total} mots, "
+                          f"il en faut au moins {mini}, et {f['phrases_min']} à {f['phrases_max']} phrases). Ajoute "
+                          "1 à 3 phrases de développement VRAIES et sûres (aucun chiffre ni date douteux) avant "
+                          "l'avant-dernière phrase, sans modifier les autres. Renvoie le script complet au même format.\n\n"
+                          + "\n".join(f"{i}. {p}" for i, p in enumerate(ph, 1)))
+            nouv = [p for p in r.get("phrases") or [] if isinstance(p, str) and p.strip()]
+            if len(nouv) > len(ph) and sum(nb_mots(p) for p in nouv) > total and all(p in nouv for p in ph[-2:]):
+                script["phrases"] = nouv
+                log(f"  script complété : {sum(nb_mots(p) for p in nouv)} mots, {len(nouv)} phrases")
+        except Exception as e:  # noqa: BLE001
+            log(f"  ! complément impossible ({str(e)[:100]}) : la voix ralentira moins pour tenir la minute")
+        return script
+
     def _defauts(self, s: dict) -> list[str]:
         f, ph = self.cfg["format"], s.get("phrases") or []
         d = []
@@ -365,8 +395,8 @@ class Pilote:
             d.append(f"il faut entre {f['phrases_min']} et {f['phrases_max']} phrases (tu en as {len(ph)})")
         for i, p in enumerate(ph, 1):
             n = nb_mots(p)
-            if n > 16 or n < 4:
-                d.append(f"phrase {i} : {n} mots, il en faut 4 à 16")
+            if n > 18 or n < 4:
+                d.append(f"phrase {i} : {n} mots, il en faut 4 à 18")
         if ph and nb_mots(ph[0]) > 12:
             d.append("l'accroche (phrase 1) doit faire 12 mots maximum")
         total = sum(nb_mots(p) for p in ph)
@@ -393,7 +423,7 @@ class Pilote:
         if sujet["format"] == "teaser":
             demande += ("\n\nContenu de la vidéo longue (fiche) :\n" + sujet.get("contexte", "")
                         + "\n\nRègle spéciale bande-annonce : raconte le moment le plus fort en gardant le mystère, et "
-                        "la DERNIÈRE phrase renvoie vers la vidéo complète sur la chaîne (au lieu d'une question), "
+                        "la DERNIÈRE phrase renvoie vers la vidéo complète sur la chaîne (au lieu de l'appel à l'abonnement), "
                         "par exemple « La suite de l'histoire est dans la vidéo complète sur la chaîne. »")
         script = self._ask("scenariste", demande)
         for _ in range(2):
@@ -426,17 +456,18 @@ class Pilote:
             contexte = tendances.wikipedia_contexte(sujet.get("sujet", ""))
         contexte = (contexte or "") + self._actus_recentes(sujet)
         for tour in range(self.cfg["garde_fous"]["tours_verification"] + 1):
+            script["phrases"] = [p for p in script.get("phrases") or [] if isinstance(p, str)]
             texte = "\n".join(f"{i}. {p}" for i, p in enumerate(script["phrases"], 1))
             v = self._ask("verificateur", f"Sujet : {sujet.get('sujet')}\n\nScript :\n{texte}\n\n"
                           f"Sources de référence :\n{contexte or '(aucune)'}", web=True)
             self._sauve(f"{nom}_{tour + 1}", v)
-            pb = [x for x in v.get("verdicts", []) if x.get("verdict") in ("imprecis", "faux")]
+            pb = [x for x in v.get("verdicts") or [] if isinstance(x, dict) and x.get("verdict") in ("imprecis", "faux")]
             if not pb:
                 log(f"  ✓ faits vérifiés (tour {tour + 1})")
                 return script
             log(f"  vérificateur : {len(pb)} phrase(s) corrigée(s)")
             for x in pb:
-                i = int(x.get("phrase", 0)) - 1
+                i = _entier(x.get("phrase"), 0) - 1
                 if 0 <= i < len(script["phrases"]):
                     if x.get("correction"):
                         script["phrases"][i] = x["correction"].strip()
@@ -470,7 +501,7 @@ class Pilote:
                 except Exception as e:  # noqa: BLE001
                     log(f"  ! contrôle voix impossible ({str(e)[:100]}), voix acceptée")
             log(f"  voix {moteur} : note {qa.get('note')}/10 {qa.get('problemes') or ''}")
-            if meilleur is None or qa.get("note", 0) > meilleur[2].get("note", 0):
+            if meilleur is None or _entier(qa.get("note"), 0) > _entier(meilleur[2].get("note"), 0):
                 meilleur = (wav, moteur, qa, tempo)
             if qa.get("ok"):
                 break
@@ -494,21 +525,22 @@ class Pilote:
     # ------------------------------------------------------------------ 8-9. images
     def branche_images(self, sujet: dict, script: dict) -> list[dict]:
         phrases = script["phrases"]
-        da = self._ask("directeur_artistique", f"Format : {sujet['format']}\nÉpoque/lieu : "
-                       f"{script.get('epoque_lieu', '')}\nScript :\n"
-                       + "\n".join(f"{i}. {p}" for i, p in enumerate(phrases, 1)))
+        demande_da = (f"Format : {sujet['format']}\nÉpoque/lieu : {script.get('epoque_lieu', '')}\nScript :\n"
+                      + "\n".join(f"{i}. {p}" for i, p in enumerate(phrases, 1)))
+        da = self._ask("directeur_artistique", demande_da)
         imgs = [x for x in da.get("images", []) if isinstance(x, dict) and x.get("prompt")]
         if len(imgs) < len(phrases):
             log("  ! directeur artistique : pas assez d'images, je redemande")
-            da = self._ask("directeur_artistique", "Il faut EXACTEMENT 2 images par phrase.\n" + "\n".join(
-                f"{i}. {p}" for i, p in enumerate(phrases, 1)))
+            # audit 30/11 : on redonne tout le contexte (format, époque/lieu), sinon risque d'anachronisme
+            da = self._ask("directeur_artistique", f"Il faut EXACTEMENT 2 images par phrase ({2 * len(phrases)} au "
+                           f"total).\n{demande_da}")
             imgs = [x for x in da.get("images", []) if isinstance(x, dict) and x.get("prompt")]
         imgs = imgs[: 2 * len(phrases)]
         style = da.get("style", "")
         self._sauve("direction_artistique", da)
         for k, x in enumerate(imgs):
             x["index"] = k
-            x["phrase"] = max(0, min(int(x.get("phrase", 1)) - 1, len(phrases) - 1))
+            x["phrase"] = max(0, min(_entier(x.get("phrase"), 1) - 1, len(phrases) - 1))
             if style and style[:25].lower() not in x["prompt"].lower():
                 x["prompt"] = f"{x['prompt']}. {style}"
 
@@ -691,6 +723,7 @@ class Pilote:
                     entree["teaser_de"] = sujet["teaser_de"]
             with self.etape("3/9 Scénariste + vérificateur"):
                 script = self.verifier(sujet, self.ecrire_script(sujet, analyse))
+                script = self.completer(sujet, script)
                 self._sauve("script", script)
                 entree["titre_ecran"] = script.get("titre_ecran")
             with self.etape("4/9 Voix (directeur + contrôle) ∥ images (directeur artistique + contrôle)"):
