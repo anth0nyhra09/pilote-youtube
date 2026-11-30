@@ -82,7 +82,7 @@ def fake_llm(agent: str, user: str) -> str:
     elif agent == "programmateur":
         r = {"choix": 0, "format": "pov_immersif", "theme": "histoire", "sujet": "POV : tu construis Notre-Dame en 1163",
              "angle": "immersion d'un apprenti", "accroche": PHRASES[0], "titre_ecran": "POV : tu bâtis Notre-Dame",
-             "signal": "anniversaire de la réouverture", "raison": "test"}
+             "signal": "anniversaire de la réouverture", "modele": "coulisses", "raison": "test"}
     elif agent == "scenariste":
         r = {"titre_ecran": "POV : tu bâtis Notre-Dame en 1163", "phrases": PHRASES, "ambiance": "epique",
              "epoque_lieu": "Paris, XIIe siècle", "mots_forts": ["1163", "200 kilos", "200 ans"]}
@@ -145,7 +145,7 @@ def fake_llm(agent: str, user: str) -> str:
              "sujet": "Notre-Dame : le chantier de huit siècles", "angle": "de 1163 à 2024",
              "promesse": "comprendre comment on a bâti puis sauvé Notre-Dame",
              "titre_provisoire": "Notre-Dame : le chantier qui a duré 800 ans", "signal": "anniversaire",
-             "raison": "test"}
+             "raison": "test"}  # pas de « modele » : teste le repli par mots-clés
     elif agent == "architecte":
         amb = ["mysterieux", "epique", "epique", "melancolique"]
         r = {"titre_travail": "Notre-Dame, 800 ans de chantier", "promesse": "comprendre Notre-Dame",

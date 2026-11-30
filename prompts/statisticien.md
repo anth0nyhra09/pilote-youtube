@@ -15,7 +15,11 @@ Règles de rigueur :
 - Vidéos longues : un décrochage dans les 30 premières secondes = accroche ou promesse ratée (architecte, rédacteur) ;
   un décrochage au milieu = chapitre trop long ou ré-accroche manquante (rédacteur, monteur_long) ; un passage revu =
   ce qui plaît, à refaire. Peu de vues venant de « SHORTS » = les Shorts ne renvoient pas assez vers les longues.
-- Shorts : comparer en durée moyenne regardée ET en % regardé ET en abonnés pour 1 000 vues, pas en vues seules.
+- Shorts (Anthony, 30/11) : leur but est d'apporter des ABONNÉS. Critère n° 1 = abonnés pour 1 000 vues, puis durée
+  moyenne regardée et % regardé ; jamais les vues seules.
+- Vidéos longues : critère n° 1 = heures regardées et abonnés, puis durée moyenne regardée (minutes).
+- Modèles par sujet (champ « modele » : mystere, catastrophe, idee_recue, destin, coulisses, classement, hypothese,
+  actualite) : compare-les sur ces critères ; dis quel modèle apporte le plus d'abonnés (Shorts) et d'heures (longues).
 - Durée des Shorts (Anthony, 30/11) : on teste 1 minute ou plus (expérience shorts_1min). C'est TOI qui décides ensuite : quand le verdict est possible (3 Shorts de plus de 72 h de chaque côté), propose une règle de durée claire (garder, allonger ou raccourcir), chiffres à l'appui. Jamais avant.
 
 Réponds en JSON :

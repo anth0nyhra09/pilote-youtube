@@ -229,3 +229,19 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - À surveiller : temps de rendu réel (136 plans, limite 170 min) ; Short des jours J (même quota) ; les textes des
   commentaires des spectateurs sont stockés dans le dépôt public (data/commentaires.json) → à réduire aux IDs.
 - Hors chaîne : Anthony a aussi évoqué le dropshipping comme autre idée de revenu (29/11), rien de lancé.
+## 30/11/2026 (11 h) — Un modèle par sujet ; objectifs abonnés (Shorts) et abonnés + heures (longues)
+- Anthony : « il nous faut un modèle différent en fonction du sujet » ; « le but des Shorts est d'apporter des abonnés
+  car les vues ne sont pas prises en compte ; le but des vidéos est les abonnés et le temps de visionnage ».
+- Constat : la structure des longues était tirée AU HASARD (indépendante du sujet) et l'analyste classait les formats
+  en VUES par heure, Shorts compris.
+- Fait : `config.yaml` → `modeles_sujet` (8 modèles : mystere, catastrophe, idee_recue, destin, coulisses, classement,
+  hypothese, actualite) avec structures adaptées, ton de voix, style de miniature, accroche de Short et appel à
+  l'abonnement ; 2 structures ajoutées (crescendo, scenario_etapes). `pipeline/modeles.py` : le programmateur classe
+  le sujet (champ `modele`), sinon repli par mots-clés puis par format ; structure = la plus adaptée au sujet parmi
+  celles non utilisées dans les 3 dernières longues. Le modèle passe à l'architecte, au directeur voix, au
+  miniaturiste (longues) et au scénariste / directeur voix (Shorts). Historique : champ `modele`.
+- Shorts : la dernière phrase devient l'appel à l'abonnement du modèle (la question pour les commentaires reste dans
+  le commentaire épinglé) ; teaser inchangé (renvoi vers la vidéo complète).
+- Analyste, programmateurs, statisticien : critère n° 1 Shorts = abonnés pour 1 000 vues ; longues = heures regardées
+  + abonnés, puis durée moyenne regardée (minutes). Vidéos < 72 h signalées « ne prouve rien ».
+- Expériences ajoutées : `modeles_short` et `modeles_longue` (depuis le 01/12). Simulations Short et longue réussies.

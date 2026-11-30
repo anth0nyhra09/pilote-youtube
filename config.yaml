@@ -192,6 +192,10 @@ longue:
       description: "Récit chronologique raconté comme un thriller, avec un saut en avant vers le moment le plus fort dans l'introduction"
     - id: trois_questions
       description: "Trois grandes questions : chaque partie répond à une question et en ouvre une plus grande, jusqu'à la dernière"
+    - id: crescendo
+      description: "Crescendo : du moins fort au plus fort, chaque élément dépasse le précédent, le meilleur gardé pour la fin (annoncé dès l'intro)"
+    - id: scenario_etapes
+      description: "Scénario par étapes : minute 1, jour 1, an 1… chaque étape aggrave la situation, la science à l'appui, jusqu'au point de non-retour"
   formats:
     - id: recit_documentaire
       description: "Une histoire vraie incroyable racontée comme un thriller (événement, exploit, catastrophe, destin hors norme)"
@@ -212,6 +216,68 @@ longue:
       description: "Les coulisses d'un lieu, d'un objet, d'un métier ou d'un phénomène célèbre : comment c'est vraiment fait"
       serie: "Les Coulisses"
 
+# --- Modèles par sujet (Anthony, 30/11) : le MODÈLE de la vidéo dépend de la nature du sujet -------------------
+# Le programmateur classe le sujet ; le modèle fixe structure (longues), ton, miniature, accroche et appel à
+# l'abonnement. Objectifs : Shorts = ABONNÉS (les vues des Shorts ne comptent pas pour la monétisation) ;
+# vidéos longues = ABONNÉS + HEURES regardées.
+modeles_sujet:
+  - id: mystere
+    nature: "énigme, disparition, phénomène inexpliqué, affaire non résolue"
+    structures: [enquete_indices, trois_questions]
+    ton: "sombre et intrigant, chuchoté par moments, silences avant chaque indice"
+    miniature: "un détail inquiétant ou un élément manquant (silhouette effacée, porte entrouverte), 2 à 3 mots en question"
+    accroche_short: "le détail que personne n'explique, dès la 1re seconde"
+    appel: "chaque énigme ouvre un nouveau dossier : s'abonner pour suivre les Dossiers non résolus"
+  - id: catastrophe
+    nature: "catastrophe, accident, naufrage, attaque, journée qui a mal tourné"
+    structures: [compte_a_rebours, thriller_chronologique]
+    ton: "tendu, haletant, phrases courtes, heure exacte et chiffres appuyés"
+    miniature: "l'instant juste avant le drame, une heure ou un compte à rebours en gros"
+    accroche_short: "l'heure exacte et le chiffre choc avant le drame"
+    appel: "chaque jour une histoire vraie que les manuels ont oubliée : s'abonner pour la suivante"
+  - id: idee_recue
+    nature: "idée reçue, légende, mythe historique, ce que tout le monde croit à tort"
+    structures: [mythe_realite, trois_questions]
+    ton: "complice et malicieux, puis sûr de lui au moment de la preuve"
+    miniature: "l'image connue barrée ou fissurée, mot FAUX ou VRAI ?"
+    accroche_short: "« Tout le monde croit que… » contredit dans la même seconde"
+    appel: "on démonte une idée reçue à la fois : s'abonner pour ne plus se faire avoir"
+  - id: destin
+    nature: "personnage hors norme, exploit, ascension ou chute, rencontre qui change l'histoire"
+    structures: [thriller_chronologique, destins_croises]
+    ton: "chaleureux et épique, émotion sur les tournants de vie"
+    miniature: "silhouette ou objet emblématique du personnage (jamais une personne vivante), contraste avant/après"
+    accroche_short: "le moment où tout bascule pour lui ou pour elle"
+    appel: "des destins que personne ne raconte : s'abonner pour le prochain"
+  - id: coulisses
+    nature: "lieu, monument, objet, invention ou métier célèbre : comment c'est vraiment fait"
+    structures: [trois_questions, mythe_realite, enquete_indices]
+    ton: "curieux et émerveillé, explications claires, chiffres concrets"
+    miniature: "le lieu ou l'objet célèbre vu sous un angle jamais vu (coupe, coulisse, dessous)"
+    accroche_short: "le lieu reconnaissable en 1 seconde + le secret qu'on n'y voit pas"
+    appel: "chaque lieu célèbre a ses coulisses : s'abonner pour découvrir le suivant"
+  - id: classement
+    nature: "top, classement, liste de records ou de faits surprenants"
+    structures: [crescendo]
+    ton: "rythmé et enjoué, montée en puissance jusqu'au numéro 1"
+    miniature: "le numéro 1 caché ou flouté, chiffre géant"
+    accroche_short: "annoncer le n° 1 incroyable sans le dire"
+    appel: "un nouveau classement chaque semaine : s'abonner pour voir le prochain"
+  - id: hypothese
+    nature: "et si… : scénario hypothétique, science, futur, monde alternatif"
+    structures: [scenario_etapes, trois_questions]
+    ton: "vertigineux et posé, la science rend chaque étape plus crédible"
+    miniature: "la scène impossible (ville engloutie, ciel sans soleil), point d'interrogation"
+    accroche_short: "le scénario impossible posé en une phrase, puis la 1re conséquence"
+    appel: "un « et si… » vertigineux à chaque fois : s'abonner pour le suivant"
+  - id: actualite
+    nature: "actualité du moment, anniversaire, événement qui fait parler"
+    structures: [trois_questions, destins_croises, mythe_realite]
+    ton: "clair et direct, l'histoire cachée derrière l'actu"
+    miniature: "l'objet de l'actu reconnaissable + le détail caché entouré"
+    accroche_short: "le sujet du jour reconnaissable tout de suite + ce que personne ne dit"
+    appel: "chaque actu a son histoire cachée : s'abonner pour la prochaine"
+
 teaser:
   actif: true                    # un Short sur deux après une vidéo longue en est la bande-annonce
   description: "Bande-annonce d'une vidéo longue de la chaîne : le moment le plus fort, sans tout révéler, puis renvoi vers la vidéo complète"
@@ -221,7 +287,7 @@ publication:
   heures: ["18:30"]              # heure de Paris du Short ; heure passée = publication immédiate
   categorie_youtube: "27"        # 27 Éducation, 24 Divertissement, 25 Actualités
 
-# --- Stratégie : formats testés ; l'analyste réoriente vers ce qui fait des vues --------
+# --- Stratégie : formats testés ; l'analyste réoriente vers ce qui fait des ABONNÉS (Shorts) --------
 strategie:
   part_exploration: 0.3
   formats:
@@ -312,6 +378,18 @@ statistiques:
       type: short
       note: "Référence « avant » = 4 Shorts POV faits à la main (58 à 73 s) + 1 automatique de 37 s. Question : les Shorts automatiques d'1 minute tiennent-ils les spectateurs aussi bien que les POV faits à la main ?"
       metriques: [duree_s, duree_moy_s, retention_pct, abonnes_1000, vues_par_jour]
+    - id: modeles_short
+      nom: "Shorts : modèle choisi selon le sujet + appel à l'abonnement final"
+      depuis: "2026-12-01"
+      type: short
+      note: "Anthony, 30/11 : le but des Shorts est d'apporter des abonnés (leurs vues ne comptent pas). Critère n° 1 : abonnés pour 1 000 vues."
+      metriques: [abonnes_1000, duree_moy_s, retention_pct, vues_par_jour]
+    - id: modeles_longue
+      nom: "Vidéos longues : modèle (structure, ton, miniature) choisi selon le sujet"
+      depuis: "2026-12-01"
+      type: longue
+      note: "Anthony, 30/11 : le but des vidéos longues = abonnés + temps de visionnage. Avant = aucune vidéo longue : comparer les modèles entre eux (champ modele de l'historique)."
+      metriques: [heures, duree_moy_s, abonnes_1000, retention_pct, vues_par_jour]
 
 # --- Réponses aux commentaires des spectateurs (workflow commentaires.yml, 2 passages par jour) -------
 commentaires:

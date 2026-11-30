@@ -30,6 +30,9 @@
 - Shorts d'au moins 1 minute depuis le 29/11 (Anthony) : 60 à 75 s, relance vers 30 s (`config.yaml` → `format`).
 - La rétention ne suffit pas : le fil des Shorts se joue dans la 1re seconde → sujet reconnaissable instantanément
   par un Français (Tour Eiffel 146 vues/jour contre Black Friday 1961 35 vues/jour malgré 90 % de rétention).
+- **Objectifs par type (Anthony, 30/11)** : Shorts = ABONNÉS (leurs vues ne comptent pas) → jugés en abonnés/1 000 vues ;
+  vidéos longues = ABONNÉS + HEURES regardées. Le modèle de la vidéo dépend de la nature du sujet (`config.yaml` →
+  `modeles_sujet`, `pipeline/modeles.py`) : structure, ton, miniature, accroche, appel à l'abonnement.
 - Le Gardien des Faits Cachés (fictif, déclaré) présente les vidéos longues ; il est aussi l'avatar, la bannière et
   le filigrane de la chaîne. Politique YouTube 2026 : structures variées, un apport original par vidéo, IA déclarée.
 

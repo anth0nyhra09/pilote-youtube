@@ -43,7 +43,7 @@ def mesures(videos: list[dict], aujourd: dt.date | None = None) -> list[dict]:
             continue
         vues = v.get("vues") or 0
         m = {"id": v.get("id"), "titre": (v.get("titre") or "")[:70], "type": v.get("type"), "publie": v["publie"][:10],
-             "age_j": age_j, "format": v.get("format"), "duree_s": v.get("duree_s"), "vues": vues,
+             "age_j": age_j, "format": v.get("format"), "modele": v.get("modele"), "duree_s": v.get("duree_s"), "vues": vues,
              "vues_par_jour": round(vues / max(age_j, 1), 1)}
         if v.get("retention_pct") is not None:
             m["retention_pct"] = v["retention_pct"]
@@ -160,7 +160,7 @@ def _texte(t: dict) -> str:
         l.append(f"- [{m['type']}] {m['publie']} ({m['age_j']} j) « {m['titre']} » {m.get('duree_s')} s | "
                  f"{m['vues']} vues, {m['vues_par_jour']}/jour | {m.get('retention_pct', '?')} % regardé, "
                  f"{m.get('duree_moy_s', '?')} s en moyenne | {m.get('abonnes_1000', '?')} abonnés/1 000 vues | "
-                 f"format {m.get('format') or '?'}")
+                 f"{m.get('heures', '?')} h regardées | format {m.get('format') or '?'} | modèle {m.get('modele') or '?'}")
     l += ["", "# Expériences (médianes, vidéos de plus de 72 h)"]
     for e in t["experiences"]:
         l.append(f"- {e['nom']} (depuis le {e['depuis']}) : {e['videos_avant']} vidéos avant, "

@@ -91,7 +91,7 @@ def videos_de_la_chaine(yt: YouTube, histo: list[dict], chaine_id: str | None) -
     for v in videos:
         h = meta.get(v["id"], {})
         out.append({**v, "type": "short" if v.get("duree_s", 0) <= 180 else "longue", "serie": h.get("serie"),
-                    "format": h.get("format"), "structure": h.get("structure"), "automatique": bool(h),
+                    "format": h.get("format"), "modele": h.get("modele"), "structure": h.get("structure"), "automatique": bool(h),
                     "heure_publication": (h.get("publication") or "")[11:16] or None,
                     **ret.get(v["id"], {})})
     return sorted(out, key=lambda v: v.get("publie", ""))

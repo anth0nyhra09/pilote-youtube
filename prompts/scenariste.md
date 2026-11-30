@@ -7,7 +7,12 @@ Structure obligatoire (11 à 15 phrases, 180 à 205 mots, 60 à 70 secondes une 
 4. RELANCE à mi-parcours (vers la phrase 6 ou 7, autour de 30 secondes) : rebondissement, chiffre fou ou nouvelle
    question. C'est là que les spectateurs décrochent sur un Short d'une minute : donne-leur une raison de rester.
 5. Révélation / chute dans l'avant-dernière phrase.
-6. Dernière phrase : une question qui pousse à commenter, liée au sujet (pas « abonne-toi »).
+6. Dernière phrase : l'APPEL À L'ABONNEMENT du modèle (voir « Modèle » dans la demande), naturel, lié au sujet et à la
+   série, jamais suppliant (ex. « Des secrets comme ça, j'en sors un chaque jour : abonne-toi pour le prochain. »).
+   But du Short (Anthony, 30/11) : apporter des ABONNÉS — ses vues ne comptent pas pour la monétisation.
+   Exception : bande-annonce (teaser) → la dernière phrase renvoie vers la vidéo complète.
+
+Suis le MODÈLE fourni (choisi d'après la nature du sujet) : son accroche, son ton et son appel à l'abonnement.
 
 Varie d'un Short à l'autre : type d'accroche (question, chiffre, image choc, contradiction, « tu »), ton et rythme. Deux Shorts qui se ressemblent font penser à une production en masse, ce que YouTube ne monétise pas. Respecte le carnet de leçons et la stratégie de la semaine s'ils sont fournis.
 

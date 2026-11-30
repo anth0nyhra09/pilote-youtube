@@ -16,7 +16,7 @@ import requests
 
 import threading
 
-from . import cloudflare, medias, montage, musique, tendances, voix
+from . import cloudflare, medias, modeles, montage, musique, tendances, voix
 from .config import (DATA, CleRefusee, Compteur, QuotaEpuise, log, mock_mode, nb_mots, prompt, secret)
 from .gemini import Gemini
 from .identite import contexte_agents, formats_prioritaires, serie
@@ -288,13 +288,20 @@ class Pilote:
         for h in mesures[-40:]:
             age = max((maintenant - dt.datetime.fromisoformat(h["publication"].replace("Z", "+00:00"))).total_seconds()
                       / 3600, 1)
-            ret = (f" | rétention {h['retention_pct']} % ({h.get('duree_moy_s')} s) | +{h.get('abonnes_gagnes', 0)} abonnés"
-                   if "retention_pct" in h else "")
-            lignes.append(f"{h.get('format')} | {h.get('theme')} | {h.get('titre')} | {age:.0f} h | {h['vues']} vues "
-                          f"({h['vues'] / age:.1f}/h) | {h.get('likes', 0)} likes | {h.get('commentaires', 0)} comm.{ret}")
+            ret = ""
+            if "retention_pct" in h:
+                abos = h.get("abonnes_gagnes", 0) or 0
+                ret = (f" | rétention {h['retention_pct']} % ({h.get('duree_moy_s')} s) | +{abos} abonnés "
+                       f"({1000 * abos / max(h['vues'], 1):.1f} pour 1 000 vues)")
+                if h.get("duree_moy_s") is not None:
+                    ret += f" | {h['vues'] * h['duree_moy_s'] / 3600:.1f} h regardées"
+            jeune = " | MOINS DE 72 H : ne prouve rien" if age < 72 else ""
+            lignes.append(f"{h.get('format')} | modèle {h.get('modele') or '?'} | {h.get('theme')} | {h.get('titre')} | "
+                          f"{age:.0f} h | {h['vues']} vues ({h['vues'] / age:.1f}/h) | {h.get('likes', 0)} likes | "
+                          f"{h.get('commentaires', 0)} comm.{ret}{jeune}")
         a = self._ask("analyste", f"Type : {'vidéos longues' if self.type_video == 'longue' else 'Shorts'}\n"
-                      "Formats : " + ", ".join(ids_formats) + "\n\nVidéos (format | thème | titre | âge | "
-                      "vues | likes | commentaires) :\n" + "\n".join(lignes)
+                      "Formats : " + ", ".join(ids_formats) + "\n\nVidéos (format | modèle | thème | titre | âge | "
+                      "vues | likes | commentaires | rétention | abonnés | heures) :\n" + "\n".join(lignes)
                       + f"\n\nCe tour-ci est un tour d'{'EXPLORATION' if explorer else 'EXPLOITATION'}." + self._ctx())
         if a.get("format_conseille") not in ids_formats:
             a["format_conseille"] = random.choice(ids_formats)
@@ -352,6 +359,8 @@ class Pilote:
         if impose:
             liste = [i for i in liste if i.get("format") == impose] or liste
         choix = self._ask("programmateur", "Idées (index à partir de 0) :\n" + json.dumps(liste, ensure_ascii=False)
+                          + "\n\n# Modèles (classe le sujet choisi dans UN modèle selon sa nature)\n"
+                          + modeles.liste_texte(self.cfg)
                           + f"\n\nAnalyste : {json.dumps(analyse, ensure_ascii=False)}\n\nDéjà traités :\n{deja}"
                           + self._ctx("veilleur"))
         idx = choix.get("choix", 0)
@@ -359,7 +368,8 @@ class Pilote:
         sujet = {**base, **{k: v for k, v in choix.items() if v}}
         if impose or sujet.get("format") not in [f["id"] for f in self.formats]:
             sujet["format"] = impose or analyse["format_conseille"]
-        log(f"  → [{sujet['format']}] {sujet.get('sujet')}")
+        sujet["modele"] = modeles.choisir(self.cfg, sujet)["id"]
+        log(f"  → [{sujet['format']} / modèle {sujet['modele']}] {sujet.get('sujet')}")
         return sujet
 
     # ------------------------------------------------------------------ 4-5. script + vérification
@@ -393,6 +403,8 @@ class Pilote:
                    f"{sujet.get('angle', '')}\nSignal d'actualité : {sujet.get('signal', '')}\nAccroche proposée : "
                    f"{sujet.get('accroche', '')}\nTitre écran proposé : {sujet.get('titre_ecran', '')}\n"
                    f"Leçons de l'analyste : {analyse.get('lecons', [])}" + self._ctx("scenariste"))
+        if sujet["format"] != "teaser":
+            demande += modeles.consigne(modeles.choisir(self.cfg, sujet), False)
         if sujet["format"] == "teaser":
             demande += ("\n\nContenu de la vidéo longue (fiche) :\n" + sujet.get("contexte", "")
                         + "\n\nRègle spéciale bande-annonce : raconte le moment le plus fort en gardant le mystère, et "
@@ -455,7 +467,9 @@ class Pilote:
         phrases = script["phrases"]
         casting = "\n".join(f"- {k} : {v}" for k, v in self.cfg["voix"]["casting"].items())
         direction = self._ask("directeur_voix", f"Format : {sujet['format']}\nSujet : {sujet.get('sujet')}\n"
-                              f"Voix signature : {self.cfg['voix']['signature']}\nVoix disponibles :\n{casting}\n\n"
+                              + (f"Ton du modèle : {modeles.choisir(self.cfg, sujet).get('ton', '')}\n"
+                                 if sujet["format"] != "teaser" else "")
+                              + f"Voix signature : {self.cfg['voix']['signature']}\nVoix disponibles :\n{casting}\n\n"
                               "Script :\n" + "\n".join(f"{i}. {p}" for i, p in enumerate(phrases, 1)))
         self._sauve("direction_voix", direction)
         meilleur = None
@@ -679,7 +693,8 @@ class Pilote:
                 sujet = self.choisir_sujet(analyse)
                 self._sauve("sujet", sujet)
                 entree.update(format=sujet["format"], theme=sujet.get("theme"), sujet=sujet.get("sujet"),
-                              signal=sujet.get("signal"), serie=serie(self.cfg, sujet["format"], False) or None)
+                              signal=sujet.get("signal"), serie=serie(self.cfg, sujet["format"], False) or None,
+                              modele=sujet.get("modele"))
                 if sujet.get("teaser_de"):
                     entree["teaser_de"] = sujet["teaser_de"]
             with self.etape("3/9 Scénariste + vérificateur"):

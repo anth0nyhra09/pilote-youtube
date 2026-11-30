@@ -5,7 +5,6 @@ from __future__ import annotations
 
 import datetime as dt
 import json
-import random
 import re
 import shutil
 import threading
@@ -13,7 +12,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from . import cloudflare, medias, montage, montage_long, musique, tendances, voix
+from . import cloudflare, medias, modeles, montage, montage_long, musique, tendances, voix
 from .config import DATA, CleRefusee, log, mock_mode, nb_mots
 from .identite import serie
 from .orchestre import PARIS, Pilote, notifier, sauver_historique
@@ -86,6 +85,8 @@ class PiloteLong(Pilote):
         if not liste:
             raise RuntimeError("le veilleur n'a proposé aucune idée")
         choix = self._ask("programmateur_long", "Idées (index à partir de 0) :\n" + json.dumps(liste, ensure_ascii=False)
+                          + "\n\n# Modèles (classe le sujet choisi dans UN modèle selon sa nature)\n"
+                          + modeles.liste_texte(self.cfg)
                           + f"\n\nAnalyste : {json.dumps(analyse, ensure_ascii=False)}\n\nDéjà traités :\n{deja}"
                           + self._ctx("veilleur"))
         idx = choix.get("choix", 0)
@@ -93,7 +94,9 @@ class PiloteLong(Pilote):
         sujet = {**base, **{k: v for k, v in choix.items() if v}}
         if sujet.get("format") not in [f["id"] for f in self.formats]:
             sujet["format"] = analyse["format_conseille"]
-        log(f"  → [{sujet['format']}] {sujet.get('sujet')}")
+        self.modele = modeles.choisir(self.cfg, sujet)
+        sujet["modele"] = self.modele["id"]
+        log(f"  → [{sujet['format']} / modèle {sujet['modele']}] {sujet.get('sujet')}")
         return sujet
 
     # ------------------------------------------------------------------ 3. plan + rédaction + vérification
@@ -102,10 +105,8 @@ class PiloteLong(Pilote):
 
     def structure(self) -> dict:
         """Une structure de récit différente des 3 dernières vidéos longues (pas deux vidéos construites pareil)."""
-        toutes = self.L.get("structures") or [{"id": "libre", "description": "Structure libre la plus adaptée"}]
         recentes = [h.get("structure") for h in self.mes_videos if h.get("structure")][-3:]
-        libres = [x for x in toutes if x["id"] not in recentes] or toutes
-        return random.choice(libres)
+        return modeles.structure(self.cfg, getattr(self, "modele", {}), recentes)
 
     def plan(self, sujet: dict, analyse: dict) -> dict:
         n_min, n_max = self.L["chapitres"]
@@ -116,7 +117,8 @@ class PiloteLong(Pilote):
                    f"Durée visée : {self.L['minutes_cible']} minutes (≈ {self.mots_vises()} mots)\n"
                    f"Chapitres : une introduction (chapitre 0) puis {n_min} à {n_max} chapitres\n"
                    f"Structure de récit imposée : {self.structure_choisie['id']} — {self.structure_choisie['description']}\n"
-                   f"Leçons de l'analyste : {analyse.get('lecons', [])}" + self._ctx("architecte"))
+                   f"Leçons de l'analyste : {analyse.get('lecons', [])}"
+                   + modeles.consigne(getattr(self, "modele", {"id": "libre"}), True) + self._ctx("architecte"))
         plan = self._ask("architecte", demande)
         for _ in range(2):
             ch = [c for c in plan.get("chapitres", []) if isinstance(c, dict) and c.get("titre")]
@@ -283,6 +285,8 @@ class PiloteLong(Pilote):
         phrases = [p for ch in textes for p in ch]
         casting = "\n".join(f"- {k} : {v}" for k, v in self.cfg["voix"]["casting"].items())
         direction = self._ask("directeur_voix_long", f"Format : {sujet['format']}\nSujet : {sujet.get('sujet')}\n"
+                              f"Ton du modèle « {getattr(self, 'modele', {}).get('id', 'libre')} » : "
+                              f"{getattr(self, 'modele', {}).get('ton', 'libre')}\n"
                               f"Voix signature : {self.cfg['voix']['signature']}\nVoix disponibles :\n{casting}\n\n"
                               "Texte (début et mots difficiles) :\n" + " ".join(phrases)[:6000])
         direction.setdefault("vitesse_edge", "+6%")
@@ -696,7 +700,9 @@ class PiloteLong(Pilote):
     def miniature(self, plan: dict, textes: list[list[str]], plans: list[dict], titre: str) -> Path | None:
         try:
             r = self._ask("miniaturiste", f"Titre : {titre}\nPromesse : {plan.get('promesse')}\nÉpoque/lieu : "
-                          f"{plan.get('epoque_lieu')}\nRésumé : " + " ".join(textes[0])[:1500] + self._ctx("miniaturiste"))
+                          f"{plan.get('epoque_lieu')}\nStyle de miniature du modèle « {getattr(self, 'modele', {}).get('id', 'libre')} » : "
+                          f"{getattr(self, 'modele', {}).get('miniature', 'libre')}\nRésumé : "
+                          + " ".join(textes[0])[:1500] + self._ctx("miniaturiste"))
         except Exception as e:  # noqa: BLE001
             log(f"  ! miniaturiste : {str(e)[:100]}")
             r = {}
@@ -814,7 +820,8 @@ class PiloteLong(Pilote):
                 sujet = self.choisir_sujet(analyse)
                 self._sauve("sujet", sujet)
                 entree.update(format=sujet["format"], theme=sujet.get("theme"), sujet=sujet.get("sujet"),
-                              signal=sujet.get("signal"), serie=serie(self.cfg, sujet["format"], True) or None)
+                              signal=sujet.get("signal"), serie=serie(self.cfg, sujet["format"], True) or None,
+                              modele=sujet.get("modele"))
             with self.etape("3/12 Architecte + rédacteur"):
                 plan = self.plan(sujet, analyse)
                 entree["structure"] = self.structure_choisie["id"]
