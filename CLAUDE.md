@@ -22,14 +22,18 @@
 - `JOURNAL.md` : ce qu'Anthony veut, chronologie des décisions, repères (IDs, liens), pièges, à faire.
   **Ajouter en bas de JOURNAL.md toute décision importante de la session** (date, décision, chiffres).
 
-## Ce qu'on sait déjà (29/11/2026)
-- Shorts « POV : tu… » = la force de la chaîne (300 à 1 740 vues). Le Short « avant/après » Tunnel : 12 vues après
-  quelques heures mais ~6 abonnés le jour même → ne jamais juger une vidéo avant 72 h.
+## Ce qu'on sait déjà (mis à jour le 30/11/2026)
+- **Les 4 premiers Shorts (été 98, tour Eiffel, gladiateur, Black Friday 1961, du 16 au 20/11) sont EXCLUS de toute
+  analyse** (Anthony, 30/11 : faits avec un ancien modèle qui n'est plus utilisé). Marqués `"ignorer": true` dans
+  data/historique.json ; le code les filtre (`ids_ignores()` : bilan, statisticien, autopsie, analyste, expériences).
+  Ils ne comptent que dans les totaux de la chaîne (abonnés, vues). Aucune règle ne doit s'appuyer sur eux.
+- Le Short « avant/après » Tunnel : 12 vues après quelques heures mais ~6 abonnés le jour même → ne jamais juger une
+  vidéo avant 72 h. Aucun format n'est encore prouvé avec le pilote actuel (POV et avant/après en test).
 - Bilan 30/11 : le Short Tunnel (avant/après) a fait 884 vues en < 24 h (meilleur départ) ; l'autopsie n'a plus le droit
   de tirer une règle d'une vidéo de moins de 72 h (code + prompt), après 3 règles fausses ajoutées le 30/11.
 - Shorts d'au moins 1 minute depuis le 29/11 (Anthony) : 60 à 75 s, relance vers 30 s (`config.yaml` → `format`).
-- La rétention ne suffit pas : le fil des Shorts se joue dans la 1re seconde → sujet reconnaissable instantanément
-  par un Français (Tour Eiffel 146 vues/jour contre Black Friday 1961 35 vues/jour malgré 90 % de rétention).
+- Hypothèse à vérifier (sa preuve venait des Shorts exclus) : le fil des Shorts se joue dans la 1re seconde → sujet
+  reconnaissable instantanément par un Français.
 - **Objectifs par type (Anthony, 30/11)** : Shorts = ABONNÉS (leurs vues ne comptent pas) → jugés en abonnés/1 000 vues ;
   vidéos longues = ABONNÉS + HEURES regardées. Le modèle de la vidéo dépend de la nature du sujet (`config.yaml` →
   `modeles_sujet`, `pipeline/modeles.py`) : structure, ton, miniature, accroche, appel à l'abonnement.

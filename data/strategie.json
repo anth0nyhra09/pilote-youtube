@@ -1,11 +1,10 @@
 {
   "constats": [
-    "Le format POV est validé pour l'engagement mais la conversion en abonnés reste faible (0.6/1k vues).",
     "Le Short 'Tunnel sous la Manche' confirme l'efficacité du contraste 'Avant/Après' (884 vues en moins de 24 h) — à confirmer après 72 h.",
-    "Zéro heure de visionnage sur les vidéos longues : blocage total de la monétisation."
+    "Zéro heure de visionnage sur les vidéos longues : blocage total de la monétisation.",
+    "Les 4 premiers Shorts (ancien modèle, jusqu'au Black Friday) sont exclus des analyses (Anthony 30/11) : un seul Short du pilote actuel est mesuré (Tunnel), donc aucun format n'est encore prouvé."
   ],
   "lecons_titres": [
-    "Utiliser le format 'POV : tu...' pour l'immersion immédiate.",
     "Intégrer un adjectif de souffrance ou de miracle dans les 2 premières secondes.",
     "Laisser une boucle ouverte (question ou mystère) dans le titre."
   ],
@@ -24,8 +23,7 @@
   "a_eviter": [
     "Sujets encyclopédiques sans angle émotionnel.",
     "Vidéos longues sans structure en 3 chapitres annoncés.",
-    "Accroches passives ou trop académiques.",
-    "Sujets saturés sans angle inédit (ex: Gladiateur classique)."
+    "Accroches passives ou trop académiques."
   ],
   "formats_prioritaires_longue": [
     "recit_documentaire"
@@ -57,8 +55,8 @@
   "semaine": "2026-11-30",
   "consignes": [
     "Priorité n° 1 : réussir la 1re vraie vidéo longue mardi 1/12 (fabriquée 9 h 13, publiée 17 h 30). Sujet français reconnaissable, 8 à 12 min, chapitres annoncés dès l'ouverture par le Gardien.",
-    "Shorts : 60 à 75 s (décision d'Anthony), POV « tu… » 7 fois sur 10, « avant/après » 3 fois sur 10 pour mesurer le format (verdict au 3e Short de plus de 72 h).",
-    "Sujets : d'abord la France (monuments, événements, souvenirs communs) montrés dès la 1re image ; pas d'Antiquité ni de faits étrangers obscurs en Short.",
+    "Shorts : 60 à 75 s (décision d'Anthony), POV « tu… » et « avant/après » à parts égales pour mesurer les deux formats (les 4 Shorts de l'ancien modèle ne comptent plus) (verdict au 3e Short de plus de 72 h).",
+    "Hypothèse à tester : d'abord la France (monuments, événements, souvenirs communs) montrés dès la 1re image ; pas d'Antiquité ni de faits étrangers obscurs en Short.",
     "Les Shorts de mardi, jeudi et samedi annoncent la vidéo longue du jour (dernière phrase + commentaire épinglé) : seules les heures des longues comptent pour la monétisation.",
     "Aucune règle ni changement de format sur une vidéo de moins de 72 h : on note l'hypothèse, on attend.",
     "Titres : « Tu… » + une tension concrète, sujet nommé dans les 3 premiers mots ; pas de titre encyclopédique."

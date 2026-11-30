@@ -38,6 +38,19 @@ def secret(name: str, required: bool = True) -> str | None:
     return val or None
 
 
+def ids_ignores(histo: list[dict] | None = None) -> set[str]:
+    """Vidéos exclues de TOUTE analyse (stats, comparaisons, autopsie, expériences, analyste) : marquées « ignorer »
+    dans data/historique.json. Anthony, 30/11 : les 4 premiers Shorts (jusqu'au Black Friday) ont été faits avec un
+    ancien modèle qui n'est plus utilisé. Elles restent dans les totaux de la chaîne (abonnés, vues) calculés par YouTube."""
+    if histo is None:
+        f = DATA / "historique.json"
+        try:
+            histo = json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
+        except Exception:  # noqa: BLE001
+            histo = []
+    return {h["video_id"] for h in histo if isinstance(h, dict) and h.get("ignorer") and h.get("video_id")}
+
+
 def mock_mode() -> bool:
     return os.environ.get("PILOTE_MOCK", "") == "1"
 

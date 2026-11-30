@@ -13,7 +13,7 @@ import datetime as dt
 import json
 import statistics
 
-from .config import DATA, log, prompt, sur_disque
+from .config import DATA, ids_ignores, log, prompt, sur_disque
 
 SORTIE = DATA / "stats" / "analyse.json"
 METRIQUES = {"vues_par_jour": "vues/jour", "retention_pct": "% regardé", "duree_moy_s": "s regardées en moyenne",
@@ -135,7 +135,8 @@ def tableau(cfg: dict, yt=None, videos: list[dict] | None = None) -> dict:
     rel = _lire(DATA / "stats" / "dernier.json", {})
     if videos is not None:  # chiffres frais, relevés juste avant une production
         rel = {"date": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "videos": videos}
-    videos = rel.get("videos") or []
+    ignores = ids_ignores()
+    videos = [v for v in (rel.get("videos") or []) if v.get("id") not in ignores]  # ancien modèle exclu (30/11)
     ms = mesures(videos)
     histo = {h.get("video_id"): h for h in _lire(DATA / "historique.json", []) if h.get("video_id")}
     longues = []

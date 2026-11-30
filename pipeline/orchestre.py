@@ -94,7 +94,8 @@ class Pilote:
 
     @property
     def mes_videos(self) -> list[dict]:
-        return [h for h in self.histo if h.get("type", "short") == self.type_video]
+        # sans les vidéos exclues des analyses (Anthony 30/11 : ancien modèle)
+        return [h for h in self.histo if h.get("type", "short") == self.type_video and not h.get("ignorer")]
 
     @contextmanager
     def etape(self, nom: str):
@@ -270,7 +271,7 @@ class Pilote:
         mesures = [h for h in self.mes_videos if "vues" in h and h.get("publication")]
         ids_formats = [f["id"] for f in self.formats]
         # le format mis en avant par le bilan de la semaine passe en premier, sauf en tour d'exploration
-        # (leçon du 29/11 : les Shorts « POV » faisaient 300 à 1 740 vues, l'essai d'un autre format 12)
+        # (les 4 premiers Shorts POV de l'ancien modèle ne comptent plus : Anthony 30/11)
         prio = [f for f in formats_prioritaires(self.type_video == "longue") if f in ids_formats]
         explorer = random.random() < self.cfg["strategie"]["part_exploration"]
         if len(mesures) < 3 and prio and not explorer:

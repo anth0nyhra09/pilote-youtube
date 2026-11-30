@@ -1,45 +1,24 @@
 {
   "regles": [
     {
-      "regle": "Conserver impérativement la structure narrative 'POV : tu...' et l'immersion visuelle subjective dans les 3 premières secondes de chaque Short.",
-      "pour": "scenariste",
-      "preuve": "Tour Eiffel en POV : 139 vues/jour, 68,8 % regardé ; gladiateur à Rome en POV : 28 vues/jour. (Tunnel sous la Manche, 1er Short « avant/après » : 884 vues en moins de 24 h, 29 j'aime, meilleur départ de la chaîne ; à confirmer après 72 h.)",
-      "depuis": "2026-11-29",
-      "source": "autopsie (meilleure contre moins bonne vidéo)"
-    },
-    {
-      "regle": "Privilégier les monuments, événements ou métiers iconiques créant une sensation physique (vertige, danger, froid).",
-      "pour": "redacteur",
-      "preuve": "1740 vues pour la Tour Eiffel (vertige) contre 322 vues pour Rome et 304 pour le Black Friday.",
-      "depuis": "2026-11-29",
-      "source": "autopsie (meilleure contre moins bonne vidéo)"
-    },
-    {
       "regle": "Terminer chaque Short par une question ouverte ou un choix moral pour booster l'engagement.",
       "pour": "scenariste",
       "depuis": "2026-11-29",
       "source": "stratège (bilan du lundi)"
     },
     {
-      "regle": "La rétention ne suffit pas : le fil des Shorts se joue dans la 1re seconde. Choisir un sujet que tout spectateur français reconnaît instantanément (monument, événement ou souvenir commun) et le montrer dès la 1re image.",
+      "regle": "Hypothèse à tester (pas prouvée sur la chaîne) : le fil des Shorts se joue dans la 1re seconde ; montrer dès la 1re image un sujet que tout Français reconnaît (monument, événement, souvenir commun).",
       "pour": "veilleur",
-      "preuve": "Black Friday 1961 : 90 % regardé mais 35 vues/jour ; tour Eiffel : 69 % regardé et 146 vues/jour (1 740 vues)",
-      "depuis": "2026-11-29",
-      "source": "bilan Claude du 29/11"
+      "preuve": "Aucune preuve valable : l'ancienne preuve venait des 4 Shorts de l'ancien modèle, exclus par Anthony le 30/11. À vérifier sur les Shorts du pilote actuel (plus de 72 h).",
+      "depuis": "2026-11-30",
+      "source": "bilan Claude du 29/11, requalifiée le 30/11"
     },
     {
-      "regle": "Éviter les sujets qui demandent une explication avant d'accrocher (pays étranger, métier obscur, mot trompeur comme « Black Friday » qui évoque les soldes).",
-      "pour": "veilleur",
-      "preuve": "flic à Philadelphie 1961 : 304 vues ; gladiateur : 322 ; été 98 en France : 939 ; tour Eiffel : 1 740",
-      "depuis": "2026-11-29",
-      "source": "bilan Claude du 29/11"
-    },
-    {
-      "regle": "Shorts : le format « POV : tu… » reste le format principal ; le format « avant/après » est en essai sérieux (départ record), verdict après 3 Shorts de plus de 72 h.",
+      "regle": "Shorts : aucun format n'est encore prouvé avec le pilote actuel. « POV : tu… » et « avant/après » sont tous deux en test ; verdict après 3 Shorts de plus de 72 h pour chacun.",
       "pour": "tous",
-      "preuve": "4 Shorts POV : 305 à 1 743 vues (28 à 139 vues/jour). (Tunnel sous la Manche, 1er Short « avant/après » : 884 vues en moins de 24 h, 29 j'aime, meilleur départ de la chaîne ; à confirmer après 72 h.)",
-      "depuis": "2026-11-29",
-      "source": "bilan Claude du 29/11"
+      "preuve": "Les 4 Shorts POV de l'ancien modèle ne comptent plus (Anthony 30/11). Seul Short du pilote actuel mesuré : Tunnel sous la Manche (avant/après), 884 vues en moins de 24 h — à confirmer après 72 h.",
+      "depuis": "2026-11-30",
+      "source": "bilan Claude du 29/11, corrigée le 30/11"
     },
     {
       "regle": "Ne jamais conclure sur une vidéo de moins de 72 h : comparer à âge égal (vues par jour, % regardé, abonnés pour 1 000 vues).",
@@ -59,13 +38,6 @@
       "regle": "Durée des Shorts : 60 à 75 s pour l'instant (test d'Anthony, expérience shorts_1min). Personne ne la change avant le verdict du Statisticien ; ensuite, c'est lui qui choisit la durée.",
       "pour": "tous",
       "preuve": "Décision d'Anthony 29/11 ; une règle « 35-45 s » tirée le 30/11 d'un seul Short de moins de 24 h a été retirée.",
-      "depuis": "2026-11-30",
-      "source": "bilan Claude"
-    },
-    {
-      "regle": "Un sujet français que tout le monde a vu (monument, Coupe du monde, tunnel) bat un sujet étranger ou antique : le veilleur prend d'abord un sujet français reconnaissable en une image.",
-      "pour": "veilleur",
-      "preuve": "Tour Eiffel 139 vues/jour, été 98 70/jour, Tunnel 884 vues en 1 jour ; contre gladiateur à Rome 28/jour et flic à Philadelphie 32/jour.",
       "depuis": "2026-11-30",
       "source": "bilan Claude"
     }

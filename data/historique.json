@@ -58,7 +58,9 @@
     "duree_moy_s": 32,
     "retention_pct": 47.1,
     "abonnes_gagnes": 1,
-    "stats_le": "2026-11-30T08:23+00:00"
+    "stats_le": "2026-11-30T08:23+00:00",
+    "ignorer": true,
+    "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11"
   },
   {
     "date": "2026-11-17",
@@ -79,7 +81,9 @@
     "duree_moy_s": 50,
     "retention_pct": 68.8,
     "abonnes_gagnes": 2,
-    "stats_le": "2026-11-30T08:23+00:00"
+    "stats_le": "2026-11-30T08:23+00:00",
+    "ignorer": true,
+    "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11"
   },
   {
     "date": "2026-11-18",
@@ -100,7 +104,9 @@
     "duree_moy_s": 37,
     "retention_pct": 50.9,
     "abonnes_gagnes": 0,
-    "stats_le": "2026-11-30T08:23+00:00"
+    "stats_le": "2026-11-30T08:23+00:00",
+    "ignorer": true,
+    "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11"
   },
   {
     "date": "2026-11-20",
@@ -121,7 +127,9 @@
     "duree_moy_s": 52,
     "retention_pct": 90.2,
     "abonnes_gagnes": 0,
-    "stats_le": "2026-11-30T08:23+00:00"
+    "stats_le": "2026-11-30T08:23+00:00",
+    "ignorer": true,
+    "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11"
   },
   {
     "type": "outil",

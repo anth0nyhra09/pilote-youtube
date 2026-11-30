@@ -245,3 +245,19 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - Analyste, programmateurs, statisticien : critère n° 1 Shorts = abonnés pour 1 000 vues ; longues = heures regardées
   + abonnés, puis durée moyenne regardée (minutes). Vidéos < 72 h signalées « ne prouve rien ».
 - Expériences ajoutées : `modeles_short` et `modeles_longue` (depuis le 01/12). Simulations Short et longue réussies.
+
+## 30/11/2026 (11 h 30) — Les 4 premiers Shorts ne comptent plus
+- Anthony : « les 4 premières vidéos jusqu'au Black Friday ne sont plus à prendre en compte, car faites sous un ancien
+  modèle que nous n'utilisons plus ».
+- Vidéos exclues : IEdzwGe_VPs (été 98), JAjZEphyqJ8 (tour Eiffel), bRo1Mj3fq1s (gladiateur), Z3gsar0zdzQ (Black Friday
+  1961). Marquées `"ignorer": true` dans data/historique.json ; `ids_ignores()` (pipeline/config.py) les retire de
+  l'analyste, du bilan (liste des vidéos, top 28 jours, autopsie, coach), du Statisticien et des expériences.
+  Elles restent dans les totaux de la chaîne (abonnés, vues), calculés par YouTube.
+- Carnet : 4 règles retirées (preuves uniquement tirées de ces Shorts), 2 requalifiées (« 1re seconde » devient une
+  hypothèse ; « POV = format principal » devient « aucun format prouvé, POV et avant/après en test »). Les 2 autopsies
+  (tour Eiffel / Tunnel, Tunnel / gladiateur) sont supprimées. Stratégie : POV et avant/après à parts égales (avant :
+  7/3), « la France d'abord » devient une hypothèse.
+- Expérience shorts_1min : la référence « avant » n'a plus qu'un Short (Tunnel) → verdict sur les Shorts d'1 min
+  eux-mêmes dès 6 Shorts de plus de 72 h.
+- Conséquence : la chaîne repart presque de zéro côté preuves. Seul Short mesuré du pilote actuel : Tunnel (884 vues
+  en moins de 24 h). Simulations Short et vidéo longue réussies après le changement.

@@ -6,7 +6,7 @@ import datetime as dt
 import json
 import traceback
 
-from .config import DATA, Compteur, log, mock_mode, prompt, sur_disque
+from .config import DATA, Compteur, ids_ignores, log, mock_mode, prompt, sur_disque
 from .gemini import Gemini
 from .orchestre import charger_historique, notifier
 from .youtube import YouTube
@@ -52,9 +52,10 @@ def chiffres_chaine(yt: YouTube, cfg: dict) -> dict:
     essai("90_jours", lambda: _par_type(yt.analytics(d90.isoformat(), fin, "views", "creatorContentType")))
     essai("sources_trafic_28j", lambda: {x["insightTrafficSourceType"]: int(x["views"]) for x in yt.analytics(
         d28.isoformat(), fin, "views", "insightTrafficSourceType", sort="-views")})
-    essai("top_videos_28j", lambda: yt.analytics(
+    ignores = ids_ignores()
+    essai("top_videos_28j", lambda: [x for x in yt.analytics(
         d28.isoformat(), fin, "views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,subscribersGained",
-        "video", sort="-views", n=25))
+        "video", sort="-views", n=25) if not (isinstance(x, dict) and x.get("video") in ignores)])
     # progression vers la monétisation
     o = cfg["objectif"]
     seuil_h = o["heures_longues_2027"] if fin >= o["date_2027"] else o["heures_longues"]
@@ -87,8 +88,11 @@ def videos_de_la_chaine(yt: YouTube, histo: list[dict], chaine_id: str | None) -
         return []
     ret = yt.retention([v["id"] for v in videos])
     meta = {h.get("video_id"): h for h in histo if h.get("video_id")}
+    ignores = ids_ignores(histo)
     out = []
     for v in videos:
+        if v["id"] in ignores:  # ancien modèle : hors analyses (Anthony 30/11)
+            continue
         h = meta.get(v["id"], {})
         out.append({**v, "type": "short" if v.get("duree_s", 0) <= 180 else "longue", "serie": h.get("serie"),
                     "format": h.get("format"), "modele": h.get("modele"), "structure": h.get("structure"), "automatique": bool(h),
