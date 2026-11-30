@@ -329,3 +329,7 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   Anthony : « garde ce choix d'heures à affiner selon les retours ». Expérience `horaires` (config.yaml, comparaison par
   créneau de Paris, statisticien) ; piste n° 1 : samedi 14 h-15 h. Tableau « Quand vos spectateurs sont sur YouTube »
   de Studio à demander à Anthony dès qu'il apparaît.
+- 30/11 (16 h 55) : Anthony : « si les quotas Claude sont épuisés, relance dès qu'ils sont dispo, pas question de
+  perdre une semaine ». Créé : tâche « Rattrapage bilan hebdo Faits Cachés » (lun/mar/mer 14 h 37, silencieuse si le
+  bilan est fait), procédure BILAN_CLAUDE.md, rappels de secours du crash test de ce soir (21 h 40, 23 h 40).
+  La création et la publication des vidéos ne dépendent pas de Claude (GitHub Actions + Gemini/Cloudflare/YouTube).

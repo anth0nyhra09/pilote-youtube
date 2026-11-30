@@ -50,6 +50,10 @@
    (`prompts/`) et le code des agents à partir des chiffres réels (stats, rétention, autopsies, concurrents, leçons) :
    consignes plus précises, exemples réussis, erreurs à éviter, contrôles en plus. Chaque enrichissement important
    = une ligne dans JOURNAL.md, et une expérience dans `config.yaml → statistiques.experiences` si mesurable.
+4. **Jamais une semaine perdue** (Anthony, 30/11) : si les quotas Claude manquent quand une action est prévue, elle est
+   relancée dès qu'ils reviennent. Tâche « Rattrapage bilan hebdo » lun/mar/mer 14 h 37 : refait le bilan du lundi
+   (procédure `BILAN_CLAUDE.md`) s'il manque la ligne « JJ/MM/AAAA (bilan hebdo Claude) » de la semaine dans JOURNAL.md,
+   sinon ne fait rien. Toute action ponctuelle importante = un 2e rappel de secours quelques heures plus tard.
 
 ## Règles de travail (leçons d'erreurs passées)
 - Tests en simulation : `PILOTE_MOCK=1 python main.py test`, `test-longue`, `python tests/test_pannes.py`.
