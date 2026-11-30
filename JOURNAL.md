@@ -178,3 +178,16 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   quota voix Gemini inconnu (sinon voix de secours Edge). Filet : rattrapage 11 h 53.
 - À revoir (bilan) : l'autopsie du 30/11 a ajouté au carnet « viser 35 à 45 s » (pour l'architecte) en se fondant
   sur le Short Tunnel de 1 jour : contraire à la décision d'Anthony (Shorts ≥ 1 min) et à la règle des 72 h.
+
+## 30/11/2026 (bilan hebdo Claude)
+- Chiffres : 14 abonnés, 0 h de vidéos longues. Short Tunnel (avant/après, 37 s) : 884 vues en < 24 h (meilleur départ) ;
+  POV : Tour Eiffel 139 vues/jour, été 98 70, Black Friday 32, Rome 28. Abonnés ≈ 0,6 / 1 000 vues.
+- Pannes de la semaine : seulement le crash test (corrigé ce matin) et des diagnostics du 29/11 déjà réglés.
+- Corrigé : l'autopsie du 30/11 avait tiré 3 règles du Short Tunnel âgé de < 24 h (« 35-45 s », « adjectif de souffrance
+  ou de miracle », « 1 222 vues/jour »). Code : vues/jour calculées sur 1 jour minimum, `age_h` dans les détails,
+  vidéos < 72 h exclues du choix meilleure/moins bonne et marquées « aucune règle » ; prompt autopsie durci.
+  Carnet : 2 règles retirées, 1 requalifiée en hypothèse, 2 ajoutées (Shorts 60-75 s ; sujets français d'abord).
+- Gardien : couloir_16x9 et cloture_9x16 adoptés (graine 7). Refusés (visage éclairé) : tiroir 16:9, ouverture 9:16 →
+  prompt tiroir durci, `prompt_vertical` ajouté pour l'ouverture (lanterne basse). `gardien-vertical` ne refait plus
+  que les postures manquantes (avant : 3 graines × 12 postures).
+- À faire mercredi 2/12 (jour d'essai) : outils `gardien-postures` (tiroir) puis `gardien-vertical` (ouverture).

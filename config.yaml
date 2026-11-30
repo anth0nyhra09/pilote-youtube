@@ -19,6 +19,7 @@ identite:
       ouverture:
         prompt: "He stands in a vast underground archive vault with endless shelves of old files and wooden drawers, lantern raised, facing the viewer, light beams through the dust, the character on the right third of the frame, wide shot"
         usage: "se présente et ouvre le dossier"
+        prompt_vertical: "He stands in a narrow underground archive aisle with tall shelves of old files, the lantern held LOW at waist height so its light falls on the coat and the floor, his face stays in total black shadow under the wide brim, facing the viewer, full body centered, vertical frame"  # 30/11 : lanterne levée = visage éclairé (refusé)
       montage:
         prompt: "He sits at a vintage film editing desk covered with old CRT monitors showing black and white archive footage, film reels, cables and handwritten notes, the lantern on the desk, three-quarter back view, glowing screens, medium shot"
         usage: "commente son propre montage, coupe la vidéo, reprend le fil"
@@ -51,7 +52,7 @@ identite:
         prompt: "He leans over a large old map spread on a wooden table, gloved finger tracing a route between red pins, the lantern lighting the map, medium shot from above at an angle"
         usage: "parle de lieux, de trajets, de géographie, de frontières"
       tiroir:
-        prompt: "Three-quarter side view, he leans forward and pulls open with both gloved hands a long wooden card-catalogue drawer full of old index cards and yellowed envelopes, the lantern set down on top of the cabinet lights the drawer from above, close medium shot"
+        prompt: "Three-quarter side view, he leans forward and pulls open with both gloved hands a long wooden card-catalogue drawer full of old index cards and yellowed envelopes, the lantern set down on top of the cabinet lights the drawer from above, his face stays completely hidden in deep black shadow under the wide brim of his hat (no visible face, no skin), a single lantern only, close medium shot"
         reference: loupe             # mains occupées, penché : la loupe donne la bonne attitude (29/11)
         usage: "trouve une nouvelle pièce du dossier, sort un document oublié"
     poses_verticales: [cloture, ouverture]   # seules postures utilisées dans les Shorts (budget)

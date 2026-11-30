@@ -107,7 +107,8 @@ def generer_candidats(cfg: dict, paysage: bool = True, graines: tuple[int, ...] 
         if officiel and seulement:
             jeux[graine]["ouverture"] = officiel
         for pose in liste:
-            prompt = (f"{g['apparence']}. {bib[pose]['prompt']}. {g['style']}"
+            texte = (bib[pose].get("prompt_vertical") if not paysage else None) or bib[pose]["prompt"]
+            prompt = (f"{g['apparence']}. {texte}. {g['style']}"
                       + (f". {'Wide 16:9 frame' if paysage else 'Vertical 9:16 frame, character centered'}"))
             if reference(cfg, pose, jeux[graine], paysage):
                 prompt = ("The exact same character as in the reference image (same coat, hat, scarf, lantern), "

@@ -1,8 +1,7 @@
 {
   "constats": [
     "Le format POV est validé pour l'engagement mais la conversion en abonnés reste faible (0.6/1k vues).",
-    "Le Short 'Tunnel sous la Manche' confirme l'efficacité du contraste 'Avant/Après' avec 1222 vues/jour.",
-    "La rétention chute sur les vidéos dépassant 60s sans rebondissement, validant la règle des 35-45s pour l'information.",
+    "Le Short 'Tunnel sous la Manche' confirme l'efficacité du contraste 'Avant/Après' (884 vues en moins de 24 h) — à confirmer après 72 h.",
     "Zéro heure de visionnage sur les vidéos longues : blocage total de la monétisation."
   ],
   "lecons_titres": [
@@ -51,24 +50,18 @@
     {
       "regle": "Privilégier le contraste 'Avant/Après' ou 'Problème/Solution' pour capter l'attention en Short.",
       "pour": "scenariste"
-    },
-    {
-      "regle": "Viser une durée entre 35 et 45 secondes pour les sujets informatifs afin de garantir la relecture.",
-      "pour": "architecte"
-    },
-    {
-      "regle": "L'accroche doit contenir un adjectif de souffrance ou de miracle dans les 2 premières secondes.",
-      "pour": "redacteur"
     }
   ],
   "objectif_semaine": "Publier la première vidéo longue de 8-10 minutes structurée en 3 chapitres pour lancer le compteur d'heures.",
   "message": "Anthony, on a prouvé que le format POV fonctionne pour les vues, mais on stagne sur la monétisation. Ton objectif cette semaine est de sortir une vidéo longue. Utilise une structure en 3 chapitres, annonce-les dès le début pour garder les gens, et place un 'pattern interrupt' toutes les 40 secondes. On arrête de tester des Shorts inutiles, on se concentre sur la conversion en heures de visionnage. Le succès est dans la structure, pas dans la quantité.",
   "semaine": "2026-11-30",
   "consignes": [
-    "Shorts : format POV imposé 7 fois sur 10 (exploration 3 sur 10) ; sujets reconnus en une seconde par un Français.",
-    "Vidéos longues : première série « Histoires vraies » en récit immersif à la 2e personne, le Gardien ouvre et referme le dossier.",
-    "Chaque Short du mardi, jeudi et samedi renvoie vers la vidéo longue du jour (bande-annonce) : c'est elle qui compte pour les 4 000 h.",
-    "Titres : promesse d'expérience vécue (« Tu… ») + un élément de tension ; pas de titre encyclopédique."
+    "Priorité n° 1 : réussir la 1re vraie vidéo longue mardi 1/12 (fabriquée 9 h 13, publiée 17 h 30). Sujet français reconnaissable, 8 à 12 min, chapitres annoncés dès l'ouverture par le Gardien.",
+    "Shorts : 60 à 75 s (décision d'Anthony), POV « tu… » 7 fois sur 10, « avant/après » 3 fois sur 10 pour mesurer le format (verdict au 3e Short de plus de 72 h).",
+    "Sujets : d'abord la France (monuments, événements, souvenirs communs) montrés dès la 1re image ; pas d'Antiquité ni de faits étrangers obscurs en Short.",
+    "Les Shorts de mardi, jeudi et samedi annoncent la vidéo longue du jour (dernière phrase + commentaire épinglé) : seules les heures des longues comptent pour la monétisation.",
+    "Aucune règle ni changement de format sur une vidéo de moins de 72 h : on note l'hypothèse, on attend.",
+    "Titres : « Tu… » + une tension concrète, sujet nommé dans les 3 premiers mots ; pas de titre encyclopédique."
   ],
   "priorites_business": [
     "Scénariste : Finaliser la structure de la vidéo longue avec un 'hook' (accroche) de 15 secondes basé sur une tension physique immédiate.",

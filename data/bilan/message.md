@@ -1,9 +1,26 @@
-🧪 Crash test vidéo longue : ÉCHEC à l'étape 6/12, CORRIGÉ
+📋 Bilan Claude — lundi 30/11
 
-• Étapes 1 à 5 OK en 13 min 40 : sujet Chicago Pile-1, 7 chapitres, voix Gemini Charon (note 10/10 après 1 reprise), vidéo de 8,0 min.
-• Plantage : le documentaliste (IA) a répondu dans un format inattendu → corrigé + ajouté aux tests. Simulations et tests de pannes : tout vert.
-• Quotas : le test est parti à 9 h 22 (1 h 35 de retard GitHub) et a vidé le quota Gemini du jour (gemini-3.5-flash ≈ 20 requêtes/jour).
-• Décision : la vidéo longue est désormais fabriquée à 9 h 13 (juste après le renouvellement des quotas) au lieu de 5 h 23. Publication toujours à 17 h 30.
-• Durée visée relevée (9 → 10 min) pour rester entre 8 et 12 min.
+💰 Monétisation
+• Abonnés : 14 / 500 palier 1 (2,8 %) — 1,4 % des 1 000
+• Heures longues : 0 / 3 000 (0 %) → la 1re longue sort DEMAIN
+• Autorisation YouTube : OK
 
-🟠 Mardi 17 h 30 : feu vert avec réserve. Montage, rendu et miniature n'ont jamais tourné en vrai. Filet de sécurité : rattrapage auto à 11 h 53.
+✅ Ce qui marche
+• Short Tunnel sous la Manche (avant/après) : 884 vues en moins de 24 h, meilleur départ de la chaîne. Verdict après 72 h.
+• Sujets français connus : Tour Eiffel 139 vues/jour, été 98 70/jour.
+
+❌ Ce qui ne marche pas
+• Sujets étrangers/antiques : Rome 28/jour, Philadelphie 32/jour.
+• Abonnés : 0,6 pour 1 000 vues → il faut les longues.
+
+🔧 Corrigé
+• L'autopsie tirait des règles d'une vidéo de moins de 24 h (« Shorts de 35-45 s », contraire à ta décision ≥ 1 min). Bloqué dans le code (< 72 h = aucune règle) ; 2 règles fausses retirées du carnet.
+• Gardien : « couloir » (16:9) et « clôture » (9:16) adoptés. « Tiroir » et « ouverture » verticale refusés (visage visible) → prompts corrigés, nouvel essai mercredi.
+• Crash test de ce matin : corrigé (session précédente), simulations vertes.
+
+🎯 Semaine
+1. Mardi : 1re vraie vidéo longue (fabriquée 9 h 13, publiée 17 h 30, filet 11 h 53).
+2. Shorts 60-75 s : POV 7/10, avant/après 3/10.
+3. Sujets français reconnaissables dès la 1re image.
+4. Shorts mar/jeu/sam → renvoi vers la longue.
+5. Vers le 05/12 : verdict Shorts d'1 min.

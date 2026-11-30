@@ -3,7 +3,7 @@
     {
       "regle": "Conserver impérativement la structure narrative 'POV : tu...' et l'immersion visuelle subjective dans les 3 premières secondes de chaque Short.",
       "pour": "scenariste",
-      "preuve": "La vidéo Tour Eiffel en POV génère 146 vues/jour avec 68,8 % de rétention, contre 24 vues/jour pour la vidéo classique sur le Tunnel sous la Manche. (Attention : chiffres du Tunnel pris quelques heures après la mise en ligne ; selon Anthony, ce Short a apporté environ 6 abonnés le jour même, plus que les 4 POV réunis. Le format avant/après n'est donc pas un échec prouvé.)",
+      "preuve": "Tour Eiffel en POV : 139 vues/jour, 68,8 % regardé ; gladiateur à Rome en POV : 28 vues/jour. (Tunnel sous la Manche, 1er Short « avant/après » : 884 vues en moins de 24 h, 29 j'aime, meilleur départ de la chaîne ; à confirmer après 72 h.)",
       "depuis": "2026-11-29",
       "source": "autopsie (meilleure contre moins bonne vidéo)"
     },
@@ -35,9 +35,9 @@
       "source": "bilan Claude du 29/11"
     },
     {
-      "regle": "Shorts : le format « POV : tu… » à la 2e personne reste le format principal ; le documentaire « avant/après » reste à l'essai (bon en abonnés, à confirmer en vues).",
+      "regle": "Shorts : le format « POV : tu… » reste le format principal ; le format « avant/après » est en essai sérieux (départ record), verdict après 3 Shorts de plus de 72 h.",
       "pour": "tous",
-      "preuve": "4 Shorts POV : 300 à 1 740 vues ; Short « avant/après » Tunnel sous la Manche : 12 vues le 1er jour (Attention : chiffres du Tunnel pris quelques heures après la mise en ligne ; selon Anthony, ce Short a apporté environ 6 abonnés le jour même, plus que les 4 POV réunis. Le format avant/après n'est donc pas un échec prouvé.)",
+      "preuve": "4 Shorts POV : 305 à 1 743 vues (28 à 139 vues/jour). (Tunnel sous la Manche, 1er Short « avant/après » : 884 vues en moins de 24 h, 29 j'aime, meilleur départ de la chaîne ; à confirmer après 72 h.)",
       "depuis": "2026-11-29",
       "source": "bilan Claude du 29/11"
     },
@@ -49,25 +49,25 @@
       "source": "Anthony + Claude, 29/11"
     },
     {
-      "regle": "Privilégier le contraste 'Avant/Après' ou 'Problème/Solution' pour capter l'attention en Short.",
+      "regle": "Hypothèse à tester (pas encore prouvée) : le contraste « avant/après » sur un sujet connu des Français accroche mieux en Short.",
       "pour": "scenariste",
-      "preuve": "1222 vues/jour pour le Tunnel contre 28 pour Rome",
+      "preuve": "(Tunnel sous la Manche, 1er Short « avant/après » : 884 vues en moins de 24 h, 29 j'aime, meilleur départ de la chaîne ; à confirmer après 72 h.) Une seule vidéo, moins de 72 h : ne pas généraliser.",
       "depuis": "2026-11-30",
-      "source": "autopsie (meilleure contre moins bonne vidéo)"
+      "source": "autopsie du 30/11, corrigée par le bilan Claude"
     },
     {
-      "regle": "Viser une durée entre 35 et 45 secondes pour les sujets informatifs afin de garantir la relecture.",
-      "pour": "architecte",
-      "preuve": "Le Short de 37s surperforme tous les formats de plus de 60s",
+      "regle": "Durée des Shorts : 60 à 75 s, décidé par Anthony le 29/11 (expérience shorts_1min en cours). Aucun agent ne raccourcit sous 60 s tant que l'expérience n'a pas de verdict.",
+      "pour": "tous",
+      "preuve": "Décision d'Anthony 29/11 ; une règle « 35-45 s » tirée le 30/11 d'un seul Short de moins de 24 h a été retirée.",
       "depuis": "2026-11-30",
-      "source": "autopsie (meilleure contre moins bonne vidéo)"
+      "source": "bilan Claude"
     },
     {
-      "regle": "L'accroche doit contenir un adjectif de souffrance ou de miracle dans les 2 premières secondes.",
-      "pour": "redacteur",
-      "preuve": "Mots clés 'enfer' et 'miracle' utilisés dans le succès du jour",
+      "regle": "Un sujet français que tout le monde a vu (monument, Coupe du monde, tunnel) bat un sujet étranger ou antique : le veilleur prend d'abord un sujet français reconnaissable en une image.",
+      "pour": "veilleur",
+      "preuve": "Tour Eiffel 139 vues/jour, été 98 70/jour, Tunnel 884 vues en 1 jour ; contre gladiateur à Rome 28/jour et flic à Philadelphie 32/jour.",
       "depuis": "2026-11-30",
-      "source": "autopsie (meilleure contre moins bonne vidéo)"
+      "source": "bilan Claude"
     }
   ]
 }
