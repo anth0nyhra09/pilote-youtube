@@ -399,7 +399,7 @@ Chaque session Claude ajoute ses décisions en bas, datées.
     des analyses restent des sujets interdits (champ `mots_cles` ajouté dans data/historique.json pour eux).
     Vérifié sur 48 sujets français types : 0 erreur. Verdict POV / avant-après seulement avec 3 Shorts de plus
     de 72 h dans chaque style (bandes-annonces exclues). Satellites rangés dans la playlist de leur style.
-  - 3 audits (sous-agents, lecture seule) : 0 critique ; tous les points importants et mineurs corrigés.
+  - 4 audits (sous-agents, lecture seule) : 0 critique ; tous les points importants et mineurs corrigés.
     Simulations : test, test-longue, test_doublons, test_pannes 9/9 OK.
   - **Étude vidIQ des longues** (`data/connaissances/tendances_longues.md`, à refaire chaque lundi : BILAN_CLAUDE.md
     étape 5 bis) : marchent en ce moment la vraie histoire derrière un film/une émission culte, les objets et marques du
