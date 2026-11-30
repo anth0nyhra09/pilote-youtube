@@ -2,7 +2,10 @@
   "vues": [
     "Zom5x4pWhfA",
     "MxbEQ0qa340",
-    "6UE5oE3_rzo"
+    "6UE5oE3_rzo",
+    "fD8rMSw017U",
+    "nyTxdtP9ncs",
+    "0eo3hlf3WQU"
   ],
   "analyses": [
     {
@@ -56,6 +59,58 @@
       "chaine": "Max Bird",
       "url": "https://youtu.be/6UE5oE3_rzo",
       "le": "2026-11-29"
+    },
+    {
+      "accroche": "La vidéo s'ouvre sur un témoignage personnel poignant, comparant la douleur d'une tumeur cérébrale à un coup de batte de baseball. Elle enchaîne immédiatement sur la révélation d'un scandale médical impliquant un géant pharmaceutique, créant un contraste saisissant entre l'intime et le systémique.",
+      "question_centrale": "Comment un contraceptif largement prescrit a-t-il pu être lié à des tumeurs cérébrales, laissant des milliers de femmes dans l'ignorance ?",
+      "rythme": "Le rythme est soutenu et alterne entre des interviews face caméra, des images d'archives médicales (IRM, scans), des reconstitutions graphiques stylisées et des plans de coupe illustratifs. Une musique de fond dramatique et une voix off posée maintiennent une tension constante.",
+      "principes": [
+        "Utiliser le témoignage personnel comme point d'entrée pour humaniser un sujet complexe.",
+        "Alterner entre des preuves visuelles concrètes (documents officiels, scans) et une narration émotionnelle pour crédibiliser le propos.",
+        "Créer une boucle ouverte dès l'introduction en posant une question qui nécessite une enquête approfondie.",
+        "Utiliser des graphismes simples pour illustrer des concepts médicaux complexes sans alourdir la vidéo."
+      ],
+      "titre": "Le titre est cliquable car il associe une marque connue (Pfizer) à un terme fort (scandale médical) et un enjeu de santé publique, promettant une révélation exclusive.",
+      "a_eviter": "Éviter de se positionner comme un média d'investigation juridique pur, ce qui pourrait être risqué pour notre chaîne ; il vaut mieux rester sur le format 'décryptage de faits' plutôt que 'dénonciation directe'.",
+      "video": "Pfizer injection at centre of global medical scandal",
+      "chaine": "The Telegraph",
+      "url": "https://youtu.be/fD8rMSw017U",
+      "le": "2026-11-30"
+    },
+    {
+      "accroche": "La vidéo s'ouvre sur une simulation géopolitique : la Russie attaque le Nord. Elle pose immédiatement une question de survie nationale en utilisant une carte simple et une narration directe.",
+      "question_centrale": "Que se passerait-il si les cinq pays nordiques (Finlande, Suède, Norvège, Danemark, Islande) s'unissaient pour former une seule armée face à une menace russe ?",
+      "rythme": "Le rythme est soutenu et très visuel, alternant entre des cartes animées, des graphiques simples et des illustrations de type 'dessin animé'. La voix off est calme mais dynamique, avec une musique de fond qui souligne le sérieux du sujet sans être anxiogène.",
+      "principes": [
+        "Utiliser des simulations de type 'expérience de pensée' pour rendre des sujets complexes accessibles.",
+        "Décomposer un problème global en sous-ensembles logiques (chaque pays devient un élément d'une chaîne de défense).",
+        "Utiliser des visuels minimalistes et épurés pour faciliter la compréhension immédiate des données chiffrées.",
+        "Maintenir une boucle ouverte constante : chaque réponse apporte une nouvelle question sur la logistique ou la stratégie.",
+        "Intégrer des faits récents et concrets pour ancrer la fiction dans la réalité actuelle."
+      ],
+      "titre": "La promesse est claire : une analyse de puissance militaire combinée, ce qui attire les passionnés de géopolitique et de défense.",
+      "a_eviter": "Éviter les analyses trop spéculatives qui pourraient être perçues comme de la désinformation ou de la propagande, et rester strictement sur des données factuelles et des capacités militaires publiques.",
+      "video": "What Happens If the Five Nordic Countries Fight as One Army",
+      "chaine": "Very Finnish Problems",
+      "url": "https://youtu.be/nyTxdtP9ncs",
+      "le": "2026-11-30"
+    },
+    {
+      "accroche": "La vidéo commence par un rappel du succès légendaire d'Alien, enchaînant immédiatement sur une promesse de révélations inédites. La question centrale est posée dès la 15ème seconde, créant une curiosité immédiate sur les secrets cachés du film.",
+      "question_centrale": "Quels sont les secrets de production et les éléments narratifs supprimés qui auraient pu changer radicalement l'histoire et le sens du film Alien de 1979 ?",
+      "rythme": "Le rythme est soutenu par des changements de plans rapides, alternant entre des extraits du film, des interviews d'époque, des croquis conceptuels et des images d'archives. Une musique de fond mystérieuse et une voix off posée maintiennent une tension constante.",
+      "principes": [
+        "Utiliser des éléments visuels variés (archives, croquis, extraits) pour maintenir l'attention.",
+        "Structurer le contenu autour de 'faits cachés' ou de 'vérités méconnues' pour susciter la curiosité.",
+        "Intégrer des interviews d'experts ou des créateurs originaux pour renforcer la crédibilité.",
+        "Créer des boucles ouvertes en annonçant des révélations futures tout au long de la vidéo."
+      ],
+      "titre": "Le titre est cliquable car il promet une révélation exclusive sur un film culte, jouant sur le désir des fans de découvrir les coulisses et les versions alternatives.",
+      "a_eviter": "Éviter de trop s'appuyer sur des extraits longs du film original pour ne pas risquer de problèmes de droits d'auteur, et ne pas trop s'éloigner du sujet principal pour ne pas perdre l'audience.",
+      "video": "Alien (1979): Deleted Scene Reveals Why the Space Jockey Died Inside the Spaceship",
+      "chaine": "The Vintage Fame",
+      "url": "https://youtu.be/0eo3hlf3WQU",
+      "le": "2026-11-30"
     }
   ]
 }

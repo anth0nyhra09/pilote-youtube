@@ -1,7 +1,9 @@
 {
   "vues": [
     "7O3Dm1YCCq0",
-    "juCpZrMBtAU"
+    "juCpZrMBtAU",
+    "Ujdz-hT6lnQ",
+    "N2uQWfV6Jr4"
   ],
   "tactiques": [
     {
@@ -48,6 +50,87 @@
       "preuve": "Promesse initiale : 'By the end of this video, I'll be big enough to eat the entire world'.",
       "source": "HE WOULDN'T STOP GROWING.. — https://youtu.be/juCpZrMBtAU",
       "le": "2026-11-29"
+    },
+    {
+      "tactique": "Structure narrative en trois piliers (Largeur, Hauteur, Profondeur) pour simplifier un sujet complexe.",
+      "application": "Diviser chaque documentaire de 8-12 min en 3 chapitres distincts et nommés dès l'introduction pour augmenter la rétention.",
+      "agent": "scenariste",
+      "priorite": 5,
+      "preuve": "7,8 millions de vues avec une structure ultra-claire 1. Width, 2. Height, 3. Depth.",
+      "source": "How To Force Your Skinny Arms To Grow — https://youtu.be/Ujdz-hT6lnQ",
+      "le": "2026-11-30"
+    },
+    {
+      "tactique": "Style visuel minimaliste à fort contraste (Noir & Blanc avec une seule couleur d'accentuation).",
+      "application": "Utiliser des illustrations AI en noir et blanc pour le Gardien des Faits Cachés, et n'utiliser la couleur (ex: rouge ou bleu) que pour souligner l'élément clé de la preuve ou du mystère.",
+      "agent": "miniaturiste",
+      "priorite": 4,
+      "preuve": "L'utilisation du bleu/rouge/vert sur les muscles en noir et blanc focalise l'attention instantanément.",
+      "source": "How To Force Your Skinny Arms To Grow — https://youtu.be/Ujdz-hT6lnQ",
+      "le": "2026-11-30"
+    },
+    {
+      "tactique": "Accroche par identification directe et résolution d'un complexe.",
+      "application": "Commencer les vidéos par 'Si vous avez toujours eu l'impression que [Sujet caché] vous échappait, voici ce que vous devez savoir', au lieu d'une intro générique.",
+      "agent": "redacteur",
+      "priorite": 4,
+      "preuve": "L'intro 'If you're like me and struggle with skinny arms' crée un lien immédiat.",
+      "source": "How To Force Your Skinny Arms To Grow — https://youtu.be/Ujdz-hT6lnQ",
+      "le": "2026-11-30"
+    },
+    {
+      "tactique": "Utilisation de schémas techniques animés pour illustrer des concepts abstraits.",
+      "application": "Intégrer des infographies simples (flèches, zones surlignées) par-dessus nos images d'archives ou générées pour expliquer les mécanismes des faits cachés.",
+      "agent": "architecte",
+      "priorite": 3,
+      "preuve": "Les schémas anatomiques simplifiés permettent de comprendre l'exercice sans explication textuelle longue.",
+      "source": "How To Force Your Skinny Arms To Grow — https://youtu.be/Ujdz-hT6lnQ",
+      "le": "2026-11-30"
+    },
+    {
+      "tactique": "Appel à l'action final basé sur le défi et la psychologie inversée.",
+      "application": "Terminer la vidéo en disant : 'La plupart des gens vont oublier cette vidéo dans 5 minutes. Ne soyez pas comme eux. Vérifiez le premier fait dès maintenant.'",
+      "agent": "community_manager",
+      "priorite": 5,
+      "preuve": "Le CTA 'Don't be most people' à 04:25 pousse à l'engagement par l'ego.",
+      "source": "How To Force Your Skinny Arms To Grow — https://youtu.be/Ujdz-hT6lnQ",
+      "le": "2026-11-30"
+    },
+    {
+      "tactique": "Relancer l'attention toutes les 40 secondes avec un élément nouveau ou inattendu.",
+      "application": "Insérer un 'pattern interrupt' (changement de visuel, de musique ou fait choc) précisément toutes les 40 secondes pour contrer la baisse naturelle de concentration du spectateur.",
+      "agent": "scenariste",
+      "priorite": 5,
+      "preuve": "La durée d'attention moyenne sur une tâche numérique est passée de 75s en 2011 à 40s en 2016.",
+      "source": "4 ways to fix your attention span - Shannon Odell — https://youtu.be/N2uQWfV6Jr4",
+      "le": "2026-11-30"
+    },
+    {
+      "tactique": "Prioriser les faits à forte charge émotionnelle ou imprévisibles dès l'accroche.",
+      "application": "Sélectionner des sujets de vidéos qui provoquent une réaction émotionnelle immédiate pour forcer le cerveau à rediriger son attention vers notre contenu.",
+      "agent": "veilleur",
+      "priorite": 5,
+      "preuve": "Le cerveau redirige automatiquement le focus si un signal est nouveau, inattendu ou chargé émotionnellement.",
+      "source": "4 ways to fix your attention span - Shannon Odell — https://youtu.be/N2uQWfV6Jr4",
+      "le": "2026-11-30"
+    },
+    {
+      "tactique": "Augmenter la complexité narrative pour stimuler l'effort intellectuel.",
+      "application": "Ne pas se contenter d'une liste de faits simples ; structurer le script comme une énigme ou un puzzle complexe que le spectateur doit résoudre mentalement.",
+      "agent": "scenariste",
+      "priorite": 4,
+      "preuve": "Les tâches qui présentent un défi approprié, comme un puzzle difficile, retiennent mieux l'attention qu'une tâche simple.",
+      "source": "4 ways to fix your attention span - Shannon Odell — https://youtu.be/N2uQWfV6Jr4",
+      "le": "2026-11-30"
+    },
+    {
+      "tactique": "Éliminer les distractions visuelles secondaires pour éviter la surcharge cognitive.",
+      "application": "Éviter de superposer trop d'informations contradictoires à l'écran (texte, animations, icônes) qui ne servent pas directement le propos principal.",
+      "agent": "architecte",
+      "priorite": 3,
+      "preuve": "Le multitasking épuise les ressources attentionnelles limitées du cerveau plus rapidement.",
+      "source": "4 ways to fix your attention span - Shannon Odell — https://youtu.be/N2uQWfV6Jr4",
+      "le": "2026-11-30"
     }
   ]
 }

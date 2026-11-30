@@ -47,6 +47,27 @@
       "preuve": "Short Tunnel sous la Manche jugé « 12 vues, échec » 1 h après sa sortie ; il a apporté environ 6 abonnés le jour même (Anthony, 29/11).",
       "depuis": "2026-11-29",
       "source": "Anthony + Claude, 29/11"
+    },
+    {
+      "regle": "Privilégier le contraste 'Avant/Après' ou 'Problème/Solution' pour capter l'attention en Short.",
+      "pour": "scenariste",
+      "preuve": "1222 vues/jour pour le Tunnel contre 28 pour Rome",
+      "depuis": "2026-11-30",
+      "source": "autopsie (meilleure contre moins bonne vidéo)"
+    },
+    {
+      "regle": "Viser une durée entre 35 et 45 secondes pour les sujets informatifs afin de garantir la relecture.",
+      "pour": "architecte",
+      "preuve": "Le Short de 37s surperforme tous les formats de plus de 60s",
+      "depuis": "2026-11-30",
+      "source": "autopsie (meilleure contre moins bonne vidéo)"
+    },
+    {
+      "regle": "L'accroche doit contenir un adjectif de souffrance ou de miracle dans les 2 premières secondes.",
+      "pour": "redacteur",
+      "preuve": "Mots clés 'enfer' et 'miracle' utilisés dans le succès du jour",
+      "depuis": "2026-11-30",
+      "source": "autopsie (meilleure contre moins bonne vidéo)"
     }
   ]
 }

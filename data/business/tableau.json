@@ -1,14 +1,14 @@
 {
-  "date": "2026-11-29",
-  "releves": 1,
+  "date": "2026-11-30",
+  "releves": 2,
   "actuel": {
-    "date": "2026-11-29",
-    "abonnes": 5,
+    "date": "2026-11-30",
+    "abonnes": 14,
     "heures": 0.0,
-    "vues_shorts_90j": 3299
+    "vues_shorts_90j": 3304
   },
   "rythme_par_semaine": {
-    "abonnes": 2.2,
+    "abonnes": 5.8,
     "heures_longues": 0.0
   },
   "seuils": {
@@ -25,49 +25,72 @@
   },
   "previsions": {
     "palier1": {
-      "abonnes": "2031-04-01",
+      "abonnes": "2028-07-12",
       "heures_longues": "jamais à ce rythme"
     },
     "complet": {
-      "abonnes": "2035-08-18",
+      "abonnes": "2030-03-11",
       "heures_longues": "jamais à ce rythme"
     }
   },
   "jalons": [
     {
+      "nom": "Décollage",
+      "date": "2026-12-31",
+      "jours_restants": 31,
+      "etat": "en retard",
+      "manque": [
+        "abonnés 14/50",
+        "h longues 0/25"
+      ],
+      "si_rate": "pivot : sujets, titres et miniatures des vidéos longues ; Shorts qui renvoient vers les longues"
+    },
+    {
       "nom": "Traction",
-      "date": "2027-01-31",
-      "jours_restants": 63,
+      "date": "2027-02-28",
+      "jours_restants": 90,
       "etat": "en retard",
       "manque": [
-        "abonnés 5/150",
-        "h longues 0/100"
+        "abonnés 14/200",
+        "h longues 0/500"
       ],
-      "si_rate": "pivot : changer de sujets et de formats de vidéos longues, revoir titres et miniatures"
+      "si_rate": "pivot majeur : autre niche ou autre format de vidéo longue, décision avec Anthony"
     },
     {
-      "nom": "Palier 1 YouTube en vue",
+      "nom": "Monétisable (YPP palier 1)",
       "date": "2027-05-31",
-      "jours_restants": 183,
+      "jours_restants": 182,
       "etat": "en retard",
       "manque": [
-        "abonnés 5/500",
-        "h longues 0/1000"
+        "abonnés 14/500",
+        "h longues 0/3000"
       ],
-      "si_rate": "pivot majeur : 2e langue (anglais) ou autre niche, décision avec Anthony"
+      "si_rate": "dernier délai au 31/08/2027 (jalon suivant), tout l'effort sur les heures des vidéos longues"
     },
     {
-      "nom": "Rentable",
-      "date": "2027-11-30",
-      "jours_restants": 366,
+      "nom": "Dernier délai monétisable",
+      "date": "2027-08-31",
+      "jours_restants": 274,
       "etat": "en retard",
       "manque": [
-        "€/mois 0/50"
+        "abonnés 14/500",
+        "h longues 0/3000"
       ],
       "si_rate": "arrêt du projet (proposé à Anthony, jamais décidé seul)"
+    },
+    {
+      "nom": "Pubs YouTube (YPP complet)",
+      "date": "2027-11-30",
+      "jours_restants": 365,
+      "etat": "en retard",
+      "manque": [
+        "abonnés 14/1000",
+        "h longues 0/8000"
+      ],
+      "si_rate": "bonus, pas d'arrêt : si le palier 1 est atteint, on continue"
     }
   ],
-  "jalons_valides_par_anthony": false,
+  "jalons_valides_par_anthony": true,
   "revenus": {
     "total_eur": 0,
     "par_mois": {},
@@ -93,19 +116,36 @@
       "id": "tiktok_rewards",
       "nom": "TikTok Creator Rewards (vidéos de plus d'1 min)",
       "condition": "10 000 abonnés + 100 000 vues sur 30 j ; publication auto = appli TikTok auditée (gratuit)",
-      "statut": "a_decider"
+      "statut": "plus_tard"
     },
     {
       "id": "meta_reels",
       "nom": "Instagram + Facebook Reels (audience, puis monétisation Facebook sur invitation)",
       "condition": "compte pro + publication auto par l'API officielle de Meta (gratuit)",
-      "statut": "a_decider"
+      "statut": "plus_tard"
     },
     {
       "id": "affiliation_livres",
       "nom": "Liens affiliés vers des livres d'histoire (Amazon Partenaires) dans les descriptions",
-      "condition": "compte Amazon Partenaires au nom d'Anthony ; mention « lien affilié » obligatoire",
-      "statut": "a_decider"
+      "condition": "compte Amazon Partenaires au nom d'Anthony ; mentions « publicité » + phrase Amazon obligatoires ; 3 ventes en 180 j sinon compte fermé",
+      "statut": "en_attente_seuil",
+      "declencheur": {
+        "abonnes": 200,
+        "heures_longues": 500
+      },
+      "guide": "https://claude.ai/artifact/XWmi1imGbB1QW7QS5QVwF5",
+      "declencheur_atteint": false
+    },
+    {
+      "id": "livres_kdp",
+      "nom": "Livres « Faits cachés » sur Amazon KDP (recueils, quiz) tirés des scripts des vidéos",
+      "condition": "compte KDP au nom d'Anthony (identité, impôts, banque) ; contenu IA à déclarer ; 3 titres par jour au plus",
+      "statut": "en_attente_seuil",
+      "declencheur": {
+        "abonnes": 200,
+        "heures_longues": 500
+      },
+      "declencheur_atteint": false
     },
     {
       "id": "version_anglaise",

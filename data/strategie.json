@@ -1,43 +1,45 @@
 {
   "constats": [
-    "Format 'POV' validé : la vidéo 'Tour Eiffel' génère 146 vues/jour, soit 5x plus que les autres sujets moins iconiques.",
-    "Rétention critique : les vidéos avec une sensation physique immédiate (vertige, danger) dépassent les 65% de rétention.",
-    "Le Short documentaire « avant/après » (Tunnel sous la Manche) a eu peu de vues les premières heures, mais environ 6 abonnés le jour même (Anthony) : format à confirmer, pas un échec.",
-    "La croissance des abonnés est corrélée aux Shorts les plus immersifs (3 abonnés gagnés sur le format POV)."
+    "Le format POV est validé pour l'engagement mais la conversion en abonnés reste faible (0.6/1k vues).",
+    "Le Short 'Tunnel sous la Manche' confirme l'efficacité du contraste 'Avant/Après' avec 1222 vues/jour.",
+    "La rétention chute sur les vidéos dépassant 60s sans rebondissement, validant la règle des 35-45s pour l'information.",
+    "Zéro heure de visionnage sur les vidéos longues : blocage total de la monétisation."
   ],
   "lecons_titres": [
-    "Utiliser systématiquement la structure 'POV : tu...' pour ancrer l'immersion.",
-    "Inclure un élément de tension ou de danger dans le titre (ex: 'Tu construis...').",
-    "Éviter les titres informatifs/encyclopédiques au profit de titres expérientiels."
+    "Utiliser le format 'POV : tu...' pour l'immersion immédiate.",
+    "Intégrer un adjectif de souffrance ou de miracle dans les 2 premières secondes.",
+    "Laisser une boucle ouverte (question ou mystère) dans le titre."
   ],
   "lecons_miniatures": [
-    "Afficher un plan subjectif (POV) vertigineux dès la miniature.",
-    "Utiliser des contrastes visuels forts (ciel bleu vs structure métallique, ombre vs lumière).",
-    "Intégrer un élément de taille humaine pour donner l'échelle du monument ou du danger."
+    "Afficher un plan subjectif vertigineux ou extrême.",
+    "Utiliser un contraste visuel fort (ex: ombre/lumière).",
+    "Intégrer une silhouette humaine pour l'échelle."
   ],
   "sujets_porteurs": [
     "Grands chantiers historiques avec risque physique.",
-    "Métiers disparus ou extrêmes (gladiateur, mineur, explorateur).",
-    "Catastrophes naturelles vues de l'intérieur.",
-    "Secrets d'objets du quotidien à travers l'histoire.",
-    "Enquêtes sur des mystères non résolus iconiques."
+    "Mystères non résolus de la science ou de l'histoire.",
+    "Enquêtes sur des scandales ou faits cachés récents.",
+    "Expériences de pensée (ex: 'Et si...').",
+    "Évolution de dangers (du plus petit au plus mortel)."
   ],
   "a_eviter": [
-    "Les sujets traités comme des fiches Wikipédia (trop académiques).",
-    "L'abandon du format 'POV' pour des montages documentaires génériques.",
-    "Les accroches passives ('Pendant des siècles...')."
+    "Sujets encyclopédiques sans angle émotionnel.",
+    "Vidéos longues sans structure en 3 chapitres annoncés.",
+    "Accroches passives ou trop académiques.",
+    "Sujets saturés sans angle inédit (ex: Gladiateur classique)."
   ],
   "formats_prioritaires_longue": [
     "recit_documentaire"
   ],
   "formats_prioritaires_short": [
-    "pov_immersif"
+    "pov_immersif",
+    "avant_apres"
   ],
   "chaines_a_suivre": [
     {
       "id": "UCNxmsWPUrh9w3VSqgJnOyew",
       "nom": "Enquête Choc",
-      "pourquoi": "Maîtrise la tension narrative et l'immersion dans des situations extrêmes."
+      "pourquoi": "Maîtrise de la tension narrative et du rythme."
     },
     {
       "id": "UCoFxU7v0xVzmWFmhE_SDF8Q",
@@ -47,25 +49,21 @@
   ],
   "regles_apprises": [
     {
-      "regle": "Conserver impérativement la structure narrative 'POV : tu...' et l'immersion visuelle subjective dans les 3 premières secondes.",
-      "pour": "scenariste",
-      "depuis": "2026-11-29",
-      "source": "stratège (bilan du lundi)"
+      "regle": "Privilégier le contraste 'Avant/Après' ou 'Problème/Solution' pour capter l'attention en Short.",
+      "pour": "scenariste"
     },
     {
-      "regle": "Privilégier les monuments, événements ou métiers iconiques créant une sensation physique (vertige, danger, froid).",
+      "regle": "Viser une durée entre 35 et 45 secondes pour les sujets informatifs afin de garantir la relecture.",
+      "pour": "architecte"
+    },
+    {
+      "regle": "L'accroche doit contenir un adjectif de souffrance ou de miracle dans les 2 premières secondes.",
       "pour": "redacteur"
-    },
-    {
-      "regle": "Terminer chaque Short par une question ouverte ou un choix moral pour booster l'engagement.",
-      "pour": "scenariste",
-      "depuis": "2026-11-29",
-      "source": "stratège (bilan du lundi)"
     }
   ],
-  "objectif_semaine": "Atteindre 150 vues/jour en moyenne sur les nouveaux Shorts et publier une première vidéo longue de 8 minutes.",
-  "message": "L'équipe, on a trouvé notre signature : l'immersion totale. Le 'POV' est notre moteur, il transforme un fait historique en expérience vécue. Pour cette semaine, on se concentre uniquement sur des sujets qui donnent le vertige ou provoquent une réaction physique immédiate. Gardez le rythme, soignez le sound design, et surtout, finissez chaque vidéo par une question qui force le spectateur à commenter. On vise la monétisation, un pas après l'autre.",
-  "semaine": "2026-11-29",
+  "objectif_semaine": "Publier la première vidéo longue de 8-10 minutes structurée en 3 chapitres pour lancer le compteur d'heures.",
+  "message": "Anthony, on a prouvé que le format POV fonctionne pour les vues, mais on stagne sur la monétisation. Ton objectif cette semaine est de sortir une vidéo longue. Utilise une structure en 3 chapitres, annonce-les dès le début pour garder les gens, et place un 'pattern interrupt' toutes les 40 secondes. On arrête de tester des Shorts inutiles, on se concentre sur la conversion en heures de visionnage. Le succès est dans la structure, pas dans la quantité.",
+  "semaine": "2026-11-30",
   "consignes": [
     "Shorts : format POV imposé 7 fois sur 10 (exploration 3 sur 10) ; sujets reconnus en une seconde par un Français.",
     "Vidéos longues : première série « Histoires vraies » en récit immersif à la 2e personne, le Gardien ouvre et referme le dossier.",
@@ -73,8 +71,9 @@
     "Titres : promesse d'expérience vécue (« Tu… ») + un élément de tension ; pas de titre encyclopédique."
   ],
   "priorites_business": [
-    "Scénariste et Rédacteur : Écrire et produire la 1re vidéo longue de 8 minutes au format récit immersif ('Tu...') sur un sujet iconique à forte tension.",
-    "Miniaturiste et CM : Concevoir une miniature à fort taux de clic et programmer 3 Shorts 'POV' contenant un appel à l'action direct vers la vidéo longue.",
-    "Veilleur : Cibler uniquement des monuments ou événements historiques instantanément identifiables par le public français pour les prochains Shorts."
+    "Scénariste : Finaliser la structure de la vidéo longue avec un 'hook' (accroche) de 15 secondes basé sur une tension physique immédiate.",
+    "Miniaturiste : Créer une miniature avec un contraste visuel fort (avant/après) et un texte minimaliste (< 4 mots) pour maximiser le taux de clic.",
+    "Community Manager : Intégrer un appel à l'action verbal explicite dans les 3 derniers Shorts de la semaine, redirigeant vers la vidéo longue.",
+    "Veilleur : Identifier 3 sujets historiques français iconiques pour les prochains Shorts afin de maintenir le rythme de 5.8 abonnés/semaine."
   ]
 }
