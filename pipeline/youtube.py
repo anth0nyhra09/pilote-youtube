@@ -324,7 +324,8 @@ class YouTube:
                             "chaine_id": sn["channelId"], "publie": sn["publishedAt"][:10],
                             "duree_s": self._duree_iso(v["contentDetails"].get("duration", "")), "vues": vues,
                             "likes": int(st.get("likeCount", 0)), "commentaires": int(st.get("commentCount", 0)),
-                            "vues_par_jour": round(vues / jours), "url": f"https://youtu.be/{v['id']}"})
+                            "vues_par_jour": round(vues / max(jours, 1)), "age_h": round(jours * 24),
+                            "url": f"https://youtu.be/{v['id']}"})
         return out
 
     def recherche(self, q: str, jours: int = 30, duree: str | None = None, n: int = 15) -> list[dict]:

@@ -6,6 +6,8 @@ Méthode :
 - Compare à type égal (Short contre Short, longue contre longue) et en vues par jour de vie.
 - Cherche les causes concrètes : sujet (demande réelle ? intemporel ou daté ?), les 3 premières secondes (image, première phrase), la promesse du titre, la miniature, le rythme, la rétention, l'heure de publication, la saison, la concurrence sur le sujet.
 - Distingue ce qui est prouvé par plusieurs vidéos de ce qui n'est qu'une hypothèse à tester.
+- Une vidéo marquée « MOINS DE 72 H » ne prouve rien : ne fonde AUCUNE règle sur elle (tu peux la citer dans « a_tester »). Une règle doit s'appuyer sur au moins 2 vidéos de plus de 72 h.
+- Ne contredis jamais les décisions du propriétaire écrites dans les consignes (ex. : Shorts d'au moins 1 minute).
 - Si l'écart s'explique par le hasard ou un sujet daté (événement passé), dis-le.
 
 Réponds en JSON :

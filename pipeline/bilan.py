@@ -101,11 +101,18 @@ def autopsie(g: Gemini, videos: list[dict]) -> dict:
     """Pourquoi telle vidéo a cartonné et telle autre non : l'Autopsiste regarde la meilleure et la moins bonne."""
     if len(videos) < 2:
         return {}
+    # Leçon du 29/11 : jamais de conclusion sur une vidéo de moins de 72 h (le Short Tunnel avait été jugé
+    # « échec » à 12 vues, puis « 1 222 vues/jour » le lendemain : deux règles fausses).
+    def jeune(v: dict) -> bool:
+        return (v.get("age_h") or 999) < 72
+
     lignes = "\n".join(f"{v['type']} | {_ligne_video(v)} | publiée le {v.get('publie')} "
-                        f"{v.get('heure_publication') or ''}" for v in videos)
+                        f"{v.get('heure_publication') or ''}"
+                        + (" | MOINS DE 72 H : aucune règle à tirer de cette vidéo" if jeune(v) else "")
+                        for v in videos)
     a_regarder = []
     for t in ("short", "longue"):
-        du_type = [v for v in videos if v["type"] == t]
+        du_type = [v for v in videos if v["type"] == t and not jeune(v)]
         if len(du_type) >= 2:
             tri = sorted(du_type, key=lambda v: -v["vues_par_jour"])
             for v in (tri[0], tri[-1]):

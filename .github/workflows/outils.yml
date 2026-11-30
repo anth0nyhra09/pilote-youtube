@@ -73,7 +73,7 @@ jobs:
           case "$ACTION" in
             test-pannes) python tests/test_pannes.py ;;
             gardien-postures) python main.py gardien --nouvelles ;;
-            gardien-vertical) python main.py gardien --vertical ;;
+            gardien-vertical) python main.py gardien --vertical --nouvelles ;;
             *) python main.py "$ACTION" ;;
           esac
 
