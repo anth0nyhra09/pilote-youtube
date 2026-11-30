@@ -281,13 +281,26 @@ class PiloteLong(Pilote):
                        + self.consigne_gardien(i, len(chapitres)) + ctx)
             phrases: list[str] = []
             proposees = None
+            meilleur: tuple | None = None  # audit 30/11 n°3 : on garde la version la plus proche de la cible
             for essai in range(2):
-                r = self._ask("redacteur", demande if essai == 0 else demande + f"\n\nTa version faisait "
-                              f"{sum(nb_mots(p) for p in phrases)} mots : respecte {cible} mots (± 10 %).")
-                phrases = [p.strip() for p in r.get("phrases", []) if isinstance(p, str) and nb_mots(p) >= 2]
-                proposees = r.get("gardien_poses")
-                if 0.75 * cible <= sum(nb_mots(p) for p in phrases) <= 1.35 * cible:
+                try:
+                    r = self._ask("redacteur", demande if essai == 0 else demande + f"\n\nTa version faisait "
+                                  f"{sum(nb_mots(p) for p in phrases)} mots : respecte {cible} mots (± 10 %).")
+                except CleRefusee:
+                    raise
+                except Exception as e:  # noqa: BLE001
+                    if meilleur is None:
+                        raise
+                    log(f"  ! rédacteur, 2e essai impossible ({str(e)[:80]}) : 1re version gardée")
                     break
+                ph = [p.strip() for p in r.get("phrases") or [] if isinstance(p, str) and nb_mots(p) >= 2]
+                ecart = abs(sum(nb_mots(p) for p in ph) - cible) if len(ph) >= 3 else 10 ** 9
+                if meilleur is None or ecart < meilleur[0]:
+                    meilleur = (ecart, ph, r.get("gardien_poses"))
+                phrases = ph
+                if 0.75 * cible <= sum(nb_mots(p) for p in ph) <= 1.35 * cible:
+                    break
+            phrases, proposees = (meilleur[1], meilleur[2]) if meilleur else ([], None)
             if len(phrases) < 3:
                 raise RuntimeError(f"chapitre {i} vide")
             textes.append(phrases)
@@ -784,7 +797,14 @@ class PiloteLong(Pilote):
         # jamais par-dessus un carton de chapitre
         phrases = v["phrases"]
         abo = plan.get("abonnement_apres_chapitre")
-        i_abo = next((i for i, ph in enumerate(phrases) if re.search(r"abonne", ph, re.I)), None)
+        # audit 30/11 n°3 : l'invitation (« abonne-toi », « abonnez-vous »), pas un simple « 300 abonnés » dans le récit ;
+        # cherchée d'abord dans le chapitre prévu pour l'abonnement
+        invite = re.compile(r"abonne[-\s]?toi|abonnez|t'abonner|vous abonner|abonnement", re.I)
+        zone = range(premiere[abo], premiere[abo] + len(textes[abo])) \
+            if isinstance(abo, int) and 0 <= abo < len(textes) else range(len(phrases))
+        i_abo = next((i for i in zone if i < len(phrases) and invite.search(phrases[i])), None)
+        if i_abo is None:
+            i_abo = next((i for i, ph in enumerate(phrases) if invite.search(ph)), None)
         if i_abo is None and isinstance(abo, int) and 0 <= abo < len(textes):
             i_abo = premiere[abo] + len(textes[abo]) - 1
         t_abo = debuts_ph[i_abo] if i_abo is not None else total * 0.3

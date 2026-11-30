@@ -139,7 +139,8 @@ def autopsie(g: Gemini, videos: list[dict]) -> dict:
     base = _lire(f, {"autopsies": []})
     base["autopsies"] = (base["autopsies"] + [{**r, "le": dt.date.today().isoformat()}])[-12:]
     sur_disque(f).write_text(json.dumps(base, ensure_ascii=False, indent=2), encoding="utf-8")
-    n = ajouter_lecons(r.get("regles"), "autopsie (meilleure contre moins bonne vidéo)")
+    # audit 30/11 n°3 : sans vidéo de plus de 72 h regardée, l'autopsie n'écrit rien au carnet (garde-fou de code)
+    n = ajouter_lecons(r.get("regles"), "autopsie (meilleure contre moins bonne vidéo)") if a_regarder else 0
     log(f"  autopsie : {len(r.get('regles', []))} règle(s), {n} nouvelle(s) dans le carnet")
     return r
 

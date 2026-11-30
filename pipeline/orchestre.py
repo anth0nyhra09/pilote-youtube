@@ -321,7 +321,7 @@ class Pilote:
         sortie_short = dt.datetime.fromisoformat(quand.replace("Z", "+00:00")) if quand else maintenant
         for h in reversed(self.histo):
             if h.get("type") != "longue" or not h.get("video_id") or h["video_id"] == "TEST_VIDEO_ID" \
-                    or not h.get("publication") or h["video_id"] in deja:
+                    or not h.get("publication") or h["video_id"] in deja or h.get("verrouillee"):
                 continue
             pub = dt.datetime.fromisoformat(h["publication"].replace("Z", "+00:00"))
             if maintenant - pub > dt.timedelta(days=3) or sortie_short < pub + dt.timedelta(minutes=30):
@@ -331,7 +331,7 @@ class Pilote:
             return {"format": "teaser", "theme": h.get("theme"), "sujet": f"Bande-annonce : {h.get('titre')}",
                     "angle": "Le moment le plus fort de la vidéo longue, raconté en 60 à 75 s sans dévoiler la chute",
                     "signal": f"vidéo longue de la chaîne : {h.get('titre')}", "accroche": "", "titre_ecran": "",
-                    "teaser_de": h["video_id"], "lien": h.get("url"),
+                    "teaser_de": h["video_id"], "lien": h.get("url"), "modele": "teaser",
                     "contexte": json.dumps(fiche, ensure_ascii=False)[:3000]}
         return None
 

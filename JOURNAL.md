@@ -277,3 +277,26 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   Actions → service inactif, retiré de la liste (code gardé, préfixe github:). Liste finale : les 2 Gemma.
 - 30/11 (12 h 55) : Anthony « garde les modèles les plus performants en premier » → chaîne texte réordonnée :
   3.5-flash, 3-flash-preview, 3.8/3.7/3.6-flash, puis les « lite », puis Gemma 4 31b, puis 26b.
+
+## 30/11/2026 (après-midi) — 5 nouveaux agents + audits en boucle (Anthony : « go pour tout créer, puis audit + correction jusqu'à zéro souci »)
+- Nouveaux agents (pipeline/agents_plus.py, config.yaml → agents_plus / quotas) ; aucun ne peut faire échouer une vidéo :
+  - Contrôleur monétisation (prompts/controle_monetisation.md) : règles YPP avant chaque longue, corrige titre/description,
+    alerte Telegram si risque grave, bloque seulement si note ≤ 3/10.
+  - Aiguilleur (code, 0 requête) : chaque Short renvoie vers la dernière longue EN LIGNE (description + commentaire) ;
+    chaque longue renvoie vers le dossier précédent de la série + la playlist.
+  - Traducteur (prompts/traducteur.md) : titre + description en anglais et espagnol (localisations) pour les longues.
+  - Gardien des quotas (gemini.py) : data/quotas/<workflow>.json retient les modèles épuisés de la fenêtre 9 h → 9 h ;
+    agents facultatifs (traducteur, relanceur, coach, décortiqueur, séries) sautés si les 2 meilleurs modèles sont épuisés.
+  - Programmateur de séries (prompts/programmateur_series.md) : au bilan du lundi, 3 prochains épisodes (mar/jeu/sam)
+    → strategie.json `calendrier_series`, lu par le veilleur long ; la fin de chaque longue annonce le dossier suivant.
+- Audits complets (sous-agents) : n°1 (7 bugs, 11 contradictions), n°2 (0 critique, 7 importants), n°3 (1 critique :
+  lancement de rattrapage qui lisait un historique périmé → doublon possible de la longue ; corrigé par
+  `checkout ref: main` dans tous les workflows).
+- Corrections principales : réponses d'IA toujours lues comme objet ; appels regroupés (vérificateur long 1 appel,
+  documentaliste et contrôle médias 3 chapitres/appel, monteur 4) → longue ≈ 30-35 requêtes au lieu de ≈ 58 ;
+  contrôle voix sur les 150 s écoutées ; mots visés sur le débit réel (2,75 mots/s) ; Short protégé si le quota manque ;
+  règle des 72 h en heures exactes ; Shorts jugés en abonnés/1 000 vues, longues en heures (autopsie, stratège) ;
+  expériences jugeables sur le groupe « après » (shorts_1min dès 6 Shorts > 72 h) ; actions du Statisticien remises au
+  bon agent ; palier 1 (500 / 3 000 h) affiché au bilan ; 2 blocages max par jour pour la longue.
+- Décision : le rédacteur reste à 1 chapitre par appel (qualité du texte d'abord ; la longue passe en 1re dans sa
+  fenêtre de quotas avec ≈ 30 requêtes des meilleurs modèles).

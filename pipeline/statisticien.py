@@ -45,12 +45,20 @@ def mesures(videos: list[dict], aujourd: dt.date | None = None) -> list[dict]:
         m = {"id": v.get("id"), "titre": (v.get("titre") or "")[:70], "type": v.get("type"), "publie": v["publie"][:10],
              "age_j": age_j, "format": v.get("format"), "modele": v.get("modele"), "duree_s": v.get("duree_s"), "vues": vues,
              "vues_par_jour": round(vues / max(age_j, 1), 1)}
-        try:  # audit 30/11 n°2 : âge exact en heures (« plus de 72 h » ne doit pas compter des vidéos de 49 h)
-            pub = dt.datetime.fromisoformat(str(v["publie"]).replace("Z", "+00:00"))
+        # audit 30/11 : âge exact en heures (« plus de 72 h » ne doit jamais compter une vidéo plus jeune).
+        # Sans heure de publication (anciens relevés : date seule), on suppose une publication en fin de journée :
+        # l'âge est alors sous-estimé, jamais surestimé.
+        try:
+            iso = str(v.get("publie_iso") or "")
+            if len(iso) > 10:
+                pub = dt.datetime.fromisoformat(iso.replace("Z", "+00:00"))
+            else:
+                pub = dt.datetime.fromisoformat(str(v["publie"])[:10]).replace(tzinfo=dt.timezone.utc) \
+                    + dt.timedelta(hours=24)
             pub = pub if pub.tzinfo else pub.replace(tzinfo=dt.timezone.utc)
-            m["age_h"] = round((dt.datetime.now(dt.timezone.utc) - pub).total_seconds() / 3600, 1)
+            m["age_h"] = round(max((dt.datetime.now(dt.timezone.utc) - pub).total_seconds(), 0) / 3600, 1)
         except Exception:  # noqa: BLE001
-            m["age_h"] = age_j * 24
+            m["age_h"] = max(age_j - 1, 0) * 24
         if v.get("retention_pct") is not None:
             m["retention_pct"] = v["retention_pct"]
         if v.get("duree_moy_s") is not None:
@@ -180,7 +188,9 @@ def tableau(cfg: dict, yt=None, videos: list[dict] | None = None) -> dict:
 def _texte(t: dict) -> str:
     l = [f"Relevé du {t.get('releve_du')} (chiffres exacts, calculés par le code)", "", "# Vidéos"]
     for m in t["videos"][-25:]:
-        l.append(f"- [{m['type']}] {m['publie']} ({m['age_j']} j) « {m['titre']} » {m.get('duree_s')} s | "
+        l.append(f"- [{m['type']}] {m['publie']} ({m['age_j']} j)"
+                 + (" MOINS DE 72 H, ne prouve rien" if m.get("age_h", 999) < 72 else "")
+                 + f" « {m['titre']} » {m.get('duree_s')} s | "
                  f"{m['vues']} vues, {m['vues_par_jour']}/jour | {m.get('retention_pct', '?')} % regardé, "
                  f"{m.get('duree_moy_s', '?')} s en moyenne | {m.get('abonnes_1000', '?')} abonnés/1 000 vues | "
                  f"{m.get('heures', '?')} h regardées | format {m.get('format') or '?'} | modèle {m.get('modele') or '?'}")

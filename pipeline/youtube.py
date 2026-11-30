@@ -322,6 +322,7 @@ class YouTube:
                 vues = int(st.get("viewCount", 0))
                 out.append({"id": v["id"], "titre": sn["title"], "chaine": sn["channelTitle"],
                             "chaine_id": sn["channelId"], "publie": sn["publishedAt"][:10],
+                            "publie_iso": sn["publishedAt"],
                             "duree_s": self._duree_iso(v["contentDetails"].get("duration", "")), "vues": vues,
                             "likes": int(st.get("likeCount", 0)), "commentaires": int(st.get("commentCount", 0)),
                             "vues_par_jour": round(vues / max(jours, 1)), "age_h": round(jours * 24),

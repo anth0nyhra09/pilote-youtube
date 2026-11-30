@@ -193,5 +193,5 @@ def texte_episode(strategie: dict) -> str:
         return ""
     return (f"\n\n# Épisode prévu aujourd'hui par le programmateur de séries\nSérie « {e.get('serie', '')} » — "
             f"{e.get('sujet')} (angle : {e.get('angle', '')}). Propose-le parmi tes idées ; il est préféré, sauf si "
-            "une actualité du jour promet nettement plus de vues.")
+            "une actualité du jour promet nettement plus d'heures regardées et d'abonnés.")
 

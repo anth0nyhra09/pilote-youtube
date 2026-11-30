@@ -25,6 +25,8 @@ jobs:
     timeout-minutes: 170
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main             # audit 30/11 : un lancement mis en attente doit lire l'historique À JOUR (sinon doublon)
 
       - uses: actions/setup-python@v5
         with:

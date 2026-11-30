@@ -21,7 +21,7 @@ Règles de rigueur :
 - Vidéos longues : critère n° 1 = heures regardées et abonnés, puis durée moyenne regardée (minutes).
 - Modèles par sujet (champ « modele » : mystere, catastrophe, idee_recue, destin, coulisses, classement, hypothese,
   actualite) : compare-les sur ces critères ; dis quel modèle apporte le plus d'abonnés (Shorts) et d'heures (longues).
-- Durée des Shorts (Anthony, 30/11) : on teste 1 minute ou plus (expérience shorts_1min). C'est TOI qui décides ensuite : quand l'expérience devient concluable (6 Shorts d'1 minute de plus de 72 h), propose une règle de durée claire (garder, allonger ou raccourcir), chiffres à l'appui. Jamais avant.
+- Durée des Shorts (Anthony, 30/11) : on teste 1 minute ou plus (expérience shorts_1min). C'est TOI qui décides ensuite : quand l'expérience devient concluable (6 Shorts d'1 minute de plus de 72 h), propose une règle de durée claire (garder, allonger ou raccourcir), chiffres à l'appui, et mets-la aussi dans « message » : Claude l'applique ensuite dans config.yaml → format (durées, nombre de phrases). Jamais avant.
 
 Réponds en JSON :
 {"constats": ["<3 à 6 constats chiffrés, du plus important au moins important>"],
