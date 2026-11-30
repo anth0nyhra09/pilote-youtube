@@ -274,9 +274,14 @@ voix:
 
 # --- Modèles gratuits (remplacés automatiquement dans l'ordre si l'un est saturé) -------
 modeles:
-  texte: [gemini-3.5-flash, gemini-3-flash-preview, gemini-3.1-flash-lite, gemini-2.5-flash, gemini-2.5-flash-lite]
-  recherche: [gemini-3.5-flash, gemini-3-flash-preview, gemini-3.1-flash-lite, gemini-2.5-flash, gemini-2.5-flash-lite]
-  voix: [gemini-3.1-flash-tts-preview, gemini-2.5-flash-preview-tts]
+  # audit 30/11 (outil « modeles », data/modeles_gemini.json) : 2.5-flash et 2.5-flash-lite n'existent plus (404) ;
+  # 3.5-flash-lite, 3.1-flash-lite-preview, flash-lite-latest répondent (quotas gratuits séparés = plus de réserve) ;
+  # 3.6/3.7/3.8-flash répondaient 503 (surchargés) : en fin de chaîne. Recherche Google refusée en gratuit sur tous
+  # les modèles (crash test 30/11) : un seul essai par run.
+  texte: [gemini-3.5-flash, gemini-3-flash-preview, gemini-3.5-flash-lite, gemini-3.1-flash-lite, gemini-3.1-flash-lite-preview, gemini-flash-lite-latest, gemini-3.6-flash, gemini-3.7-flash, gemini-3.8-flash]
+  recherche: [gemini-3.5-flash]
+  # 2.5-flash-preview-tts en tête (Charon 10/10 au crash test) ; 3.1-flash-tts-preview répondait sans audio : en dernier
+  voix: [gemini-2.5-flash-preview-tts, gemini-3.8-flash-tts, gemini-3.8-flash-lite-tts, gemini-3.1-flash-tts-preview]
   image: "@cf/black-forest-labs/flux-2-klein-4b"
   image_secours: "@cf/black-forest-labs/flux-1-schnell"
   transcription: "@cf/openai/whisper-large-v3-turbo"

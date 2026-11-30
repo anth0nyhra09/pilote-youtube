@@ -23,6 +23,7 @@ class Gemini:
         self.compteur = compteur
         self.cle = None if mock_mode() else secret("GEMINI_API_KEY")
         self.echecs_voix: dict[str, int] = {}
+        self.echecs_texte: dict[str, int] = {}
         self.morts: set[str] = set()  # modèles indisponibles ou à court de quota pendant ce run
         self.morts_recherche: set[str] = set()  # modèles dont la recherche Google est refusée (quota gratuit)
 
@@ -132,6 +133,10 @@ class Gemini:
                 raise
             except Exception as e:  # noqa: BLE001
                 derniere = e
+                # audit 30/11 : un modèle surchargé (503) coûte ≈ 50 s à chaque appel → abandonné après 2 échecs
+                self.echecs_texte[model] = self.echecs_texte.get(model, 0) + 1
+                if self.echecs_texte[model] >= 2:
+                    self.morts.add(model)
                 log(f"  ↪ {model} ({agent}) : {str(e)[:160]} — modèle suivant")
         if web:  # plus de recherche web gratuite : on continue sans, avec les sources fournies dans la demande
             log("  ↪ recherche Google indisponible, vérification sur les sources fournies")
