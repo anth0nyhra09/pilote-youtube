@@ -5,7 +5,7 @@ Seule la **1re ligne** compte ; ajouter une 2e ligne (date, raison) pour que le 
 
 - `lancer.txt` → workflow « Pilote YouTube » : `short`, `longue`, ou `short forcer` / `longue forcer`
   (forcer = vidéo en plus même si celle du créneau existe déjà).
-- `outil.txt` → workflow « Outils » : `diagnostic`, `verif-youtube`, `telegram`, `test`, `test-longue`,
+- `outil.txt` → workflow « Outils » : `diagnostic`, `modeles` (modèles Gemini gratuits disponibles), `verif-youtube`, `telegram`, `test`, `test-longue`,
   `test-pannes`, `gardien`, `gardien-postures`, `gardien-vertical`, `bilan`, `business`, `message`.
 
 Suivi des lancements (dépôt public, aucun jeton nécessaire) :

@@ -186,6 +186,57 @@ def cmd_diagnostic() -> int:
     return 0 if textes_ok and not essentiels else 1
 
 
+def cmd_modeles() -> int:
+    """Liste les modèles Gemini ouverts à la clé (gratuit, sans quota) et essaie chaque modèle texte une fois.
+
+    Audit du 30/11 : le crash test a usé ≈ 32 requêtes texte avant l'étape 6 et la chaîne de modèles est courte.
+    À lancer un jour d'essai (après 9 h, la fenêtre de quotas repart le lendemain 9 h) pour allonger la chaîne.
+    """
+    import requests
+
+    from pipeline.config import secret
+
+    cle = secret("GEMINI_API_KEY")
+    entetes = {"x-goog-api-key": cle}
+    noms, page = [], ""
+    for _ in range(10):
+        r = requests.get("https://generativelanguage.googleapis.com/v1beta/models", headers=entetes,
+                         params={"pageSize": 1000, **({"pageToken": page} if page else {})}, timeout=30)
+        r.raise_for_status()
+        d = r.json()
+        noms += [m["name"].split("/", 1)[1] for m in d.get("models", [])
+                 if "generateContent" in m.get("supportedGenerationMethods", [])]
+        page = d.get("nextPageToken", "")
+        if not page:
+            break
+    exclus = ("tts", "image", "live", "audio", "embedding", "robotics", "computer-use", "veo", "imagen", "lyria",
+              "learnlm", "gemma", "aqa", "nano", "exp")
+    texte = [n for n in noms if "flash" in n and not any(x in n for x in exclus)]
+    a_essayer = list(dict.fromkeys(load_config()["modeles"]["texte"] + texte))[:14]
+    essais = {}
+    for m in a_essayer:
+        r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
+                          headers=entetes, timeout=60,
+                          json={"contents": [{"role": "user", "parts": [{"text": "Réponds juste OK"}]}]})
+        if r.status_code == 200:
+            essais[m] = "ok"
+        elif r.status_code == 429:
+            essais[m] = "quota du jour épuisé" if ("PerDay" in r.text or "limit: 0" in r.text) else "limite par minute"
+            if "limit: 0" in r.text:
+                essais[m] = "pas d'offre gratuite (limit 0)"
+        elif r.status_code == 404:
+            essais[m] = "indisponible"
+        else:
+            essais[m] = f"HTTP {r.status_code}"
+        log(f"  {m} : {essais[m]}")
+    rapport = {"date": dt.datetime.now(ZoneInfo("Europe/Paris")).strftime("%Y-%m-%d %H:%M"),
+               "modeles_generateContent": sorted(noms), "flash_texte": texte, "essais": essais}
+    f = ROOT / "data" / "modeles_gemini.json"
+    f.write_text(json.dumps(rapport, ensure_ascii=False, indent=2), encoding="utf-8")
+    log(f"Modèles : {len(noms)} ouverts à la clé, {sum(v == 'ok' for v in essais.values())} modèles texte répondent")
+    return 0
+
+
 def cmd_verif_youtube() -> int:
     """Vérifie l'autorisation YouTube sans rien publier et écrit le résultat dans data/verif_youtube.json
     (lisible par Claude après un git pull, sans accès aux journaux GitHub)."""
@@ -251,6 +302,7 @@ def main() -> int:
     sub.add_parser("test")
     sub.add_parser("test-longue")
     sub.add_parser("diagnostic")
+    sub.add_parser("modeles", help="modèles Gemini ouverts à la clé + un essai par modèle texte")
     sub.add_parser("business", help="tableau de bord et décision du business manager (sans le bilan complet)")
     sub.add_parser("verif-youtube", help="vérifie l'autorisation YouTube (rien n'est publié)")
     sub.add_parser("commentaires", help="répond aux commentaires des spectateurs (voix du Gardien)")
@@ -280,6 +332,8 @@ def main() -> int:
         return cmd_message()
     if a.cmd == "verif-youtube":
         return cmd_verif_youtube()
+    if a.cmd == "modeles":
+        return cmd_modeles()
     if a.cmd == "business":
         from pipeline import business
         from pipeline.gemini import Gemini

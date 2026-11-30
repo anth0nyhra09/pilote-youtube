@@ -404,9 +404,15 @@ class PiloteLong(Pilote):
             lignes = "\n".join(f"{p['k']} | {p['fin'] - p['debut']:.1f} s | « {phrases[p['phrase']]} »" for p in mes)
             with verrou:
                 quota = ia_restantes[0]
-            doc = self._ask("documentaliste", f"Subject: {sujet.get('sujet')}\nEra/place: {plan.get('epoque_lieu')}\n"
-                            f"Chapter {c}: « {plan['chapitres'][c]['titre']} »\nAI images still allowed: {quota}\n\n"
-                            f"Shots (number | duration | narration):\n{lignes}")
+            try:
+                doc = self._ask("documentaliste", f"Subject: {sujet.get('sujet')}\nEra/place: {plan.get('epoque_lieu')}\n"
+                                f"Chapter {c}: « {plan['chapitres'][c]['titre']} »\nAI images still allowed: {quota}\n\n"
+                                f"Shots (number | duration | narration):\n{lignes}")
+            except CleRefusee:
+                raise
+            except Exception as e:  # noqa: BLE001  (audit 30/11 : quota texte épuisé en fin de run = vidéo perdue)
+                log(f"  ! documentaliste chapitre {c} impossible ({str(e)[:100]}) : images d'archive/stock par défaut")
+                doc = {}
             par_k = {int(d["k"]): d for d in doc.get("plans", []) if isinstance(d, dict) and str(d.get("k")).isdigit()}
             secours_chapitre = next((d.get("secours") for d in par_k.values() if d.get("secours")), "")
             for p in mes:
@@ -674,8 +680,16 @@ class PiloteLong(Pilote):
                                                                     abs(inf["duree_image"] - total)) > 0.5:
             raise RuntimeError(f"vidéo hors format : {inf}")
         planche = montage_long.planche(video, total, self.dossier / "planche_video.jpg")
-        qa = self._ask("controle_final_long", f"Titre : {titre}\nChapitres : "
-                       + " | ".join(f"{_mmss(c['debut'])} {c['titre']}" for c in chapitres), fichiers=[planche])
+        try:
+            qa = self._ask("controle_final_long", f"Titre : {titre}\nChapitres : "
+                           + " | ".join(f"{_mmss(c['debut'])} {c['titre']}" for c in chapitres), fichiers=[planche])
+        except CleRefusee:
+            raise
+        except Exception as e:  # noqa: BLE001  (audit 30/11 : ne pas perdre une vidéo finie faute de quota)
+            log(f"  ! contrôle final IA impossible ({str(e)[:100]}) : contrôle technique seul")
+            notifier(f"⚠️ Faits Cachés : contrôle final IA impossible (quota), vidéo longue publiée sur contrôle "
+                     f"technique seul : {titre}")
+            qa = {"note": None, "publier": True, "problemes": ["contrôle IA impossible (quota)"]}
         qa["technique"] = inf
         return qa
 
@@ -725,14 +739,27 @@ class PiloteLong(Pilote):
 
     def textes_long(self, sujet: dict, plan: dict, textes: list[list[str]], analyse: dict, chapitres: list[dict],
                     plans: list[dict], credits_musique: list[str]) -> dict:
-        t = self._ask("community_manager_long", f"Format : {sujet['format']}\nSujet : {sujet.get('sujet')}\n"
-                      f"Promesse : {plan.get('promesse')}\nTitre provisoire : {sujet.get('titre_provisoire')}\n"
-                      f"Mots-clés recherchés : {plan.get('mots_cles_seo', [])}\nChapitres : "
-                      + " | ".join(c["titre"] for c in chapitres)
-                      + "\nDébut du texte : " + " ".join(textes[0])[:1200]
-                      + f"\n\nLeçons de l'analyste : {analyse.get('lecons', [])}" + self._ctx("community_manager"))
+        try:
+            t = self._cm_long(sujet, plan, textes, analyse, chapitres)
+        except CleRefusee:
+            raise
+        except Exception as e:  # noqa: BLE001  (audit 30/11 : titre de secours plutôt que vidéo perdue)
+            log(f"  ! community manager impossible ({str(e)[:100]}) : titre provisoire et description minimale")
+            t = {}
         titre = re.sub(r"#\w+", "", (t.get("titre") or sujet.get("titre_provisoire") or plan.get("titre_travail", ""))
                        ).strip()[:100]
+        return self._textes_suite(t, titre, sujet, chapitres, plans, credits_musique)
+
+    def _cm_long(self, sujet: dict, plan: dict, textes: list[list[str]], analyse: dict, chapitres: list[dict]) -> dict:
+        return self._ask("community_manager_long", f"Format : {sujet['format']}\nSujet : {sujet.get('sujet')}\n"
+                         f"Promesse : {plan.get('promesse')}\nTitre provisoire : {sujet.get('titre_provisoire')}\n"
+                         f"Mots-clés recherchés : {plan.get('mots_cles_seo', [])}\nChapitres : "
+                         + " | ".join(c["titre"] for c in chapitres)
+                         + "\nDébut du texte : " + " ".join(textes[0])[:1200]
+                         + f"\n\nLeçons de l'analyste : {analyse.get('lecons', [])}" + self._ctx("community_manager"))
+
+    def _textes_suite(self, t: dict, titre: str, sujet: dict, chapitres: list[dict], plans: list[dict],
+                      credits_musique: list[str]) -> dict:
         # chapitres YouTube : 00:00 en premier, au moins 10 s chacun
         lignes, dernier = [], -99.0
         for c in chapitres:

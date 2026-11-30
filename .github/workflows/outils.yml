@@ -18,7 +18,7 @@ on:
       action:
         description: "Que lancer ?"
         type: choice
-        options: [diagnostic, verif-youtube, business, telegram, test, test-longue, test-pannes, gardien, gardien-postures, gardien-vertical, bilan, message]
+        options: [diagnostic, modeles, verif-youtube, business, telegram, test, test-longue, test-pannes, gardien, gardien-postures, gardien-vertical, bilan, message]
         default: diagnostic
 
 permissions:
@@ -52,7 +52,7 @@ jobs:
           A="$CHOIX"
           if [ -z "$A" ]; then A=$(head -n 1 commandes/outil.txt | tr -cd 'a-z-'); fi
           case "$A" in
-            diagnostic|verif-youtube|business|commentaires|statisticien|telegram|test|test-longue|test-pannes|gardien|gardien-postures|gardien-vertical|bilan|message) ;;
+            diagnostic|modeles|verif-youtube|business|commentaires|statisticien|telegram|test|test-longue|test-pannes|gardien|gardien-postures|gardien-vertical|bilan|message) ;;
             *) echo "Action inconnue : $A"; exit 1 ;;
           esac
           echo "ACTION=$A" >> "$GITHUB_ENV"
@@ -78,7 +78,7 @@ jobs:
           esac
 
       - name: Mémoriser (portraits, bilan, historique)
-        if: always() && (startsWith(env.ACTION, 'gardien') || env.ACTION == 'bilan' || env.ACTION == 'verif-youtube' || env.ACTION == 'business' || env.ACTION == 'commentaires' || env.ACTION == 'statisticien')
+        if: always() && (startsWith(env.ACTION, 'gardien') || env.ACTION == 'bilan' || env.ACTION == 'verif-youtube' || env.ACTION == 'modeles' || env.ACTION == 'business' || env.ACTION == 'commentaires' || env.ACTION == 'statisticien')
         run: |
           git config user.name "pilote-youtube"
           git config user.email "pilote-youtube@users.noreply.github.com"
