@@ -7,6 +7,7 @@ name: Outils (diagnostic / tests)
 # gardien       = portraits candidats du Gardien (16:9) ; gardien-vertical = idem en 9:16
 # bilan         = bilan de la semaine tout de suite ; message = envoie data/bilan/message.md sur Telegram
 # business      = tableau de bord + décision du business manager (data/business/)
+# secours       = teste Gemma et GitHub Models (modèles de secours) → data/modeles_secours.json
 # verif-youtube = vérifie l'autorisation YouTube (durable ou limitée à 7 jours) → data/verif_youtube.json
 # Sans Chrome ni PC : écrire le nom de l'action sur la 1re ligne de commandes/outil.txt et pousser sur main.
 on:
@@ -18,11 +19,12 @@ on:
       action:
         description: "Que lancer ?"
         type: choice
-        options: [diagnostic, modeles, verif-youtube, business, telegram, test, test-longue, test-pannes, gardien, gardien-postures, gardien-vertical, bilan, message]
+        options: [diagnostic, modeles, secours, verif-youtube, business, telegram, test, test-longue, test-pannes, gardien, gardien-postures, gardien-vertical, bilan, message]
         default: diagnostic
 
 permissions:
   contents: write
+  models: read                   # GitHub Models (modèles de secours gratuits)
 
 concurrency:
   group: outils
@@ -52,7 +54,7 @@ jobs:
           A="$CHOIX"
           if [ -z "$A" ]; then A=$(head -n 1 commandes/outil.txt | tr -cd 'a-z-'); fi
           case "$A" in
-            diagnostic|modeles|verif-youtube|business|commentaires|statisticien|telegram|test|test-longue|test-pannes|gardien|gardien-postures|gardien-vertical|bilan|message) ;;
+            diagnostic|modeles|secours|verif-youtube|business|commentaires|statisticien|telegram|test|test-longue|test-pannes|gardien|gardien-postures|gardien-vertical|bilan|message) ;;
             *) echo "Action inconnue : $A"; exit 1 ;;
           esac
           echo "ACTION=$A" >> "$GITHUB_ENV"
@@ -60,6 +62,7 @@ jobs:
       - name: Lancer
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}

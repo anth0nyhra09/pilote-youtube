@@ -20,6 +20,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import traceback
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -237,6 +238,54 @@ def cmd_modeles() -> int:
     return 0
 
 
+def cmd_secours() -> int:
+    """Teste les modèles de SECOURS (Gemma via la clé Gemini, GitHub Models via le jeton Actions) par le vrai chemin
+    du pilote (consigne + JSON), sans toucher aux quotas des modèles Gemini habituels → data/modeles_secours.json."""
+    import requests
+
+    from pipeline.config import Compteur, extract_json, secret
+    from pipeline.gemini import Gemini
+
+    cfg = load_config()
+    g = Gemini(cfg, Compteur(9500))
+    candidats = list(cfg["modeles"].get("secours", []))
+    catalogue = []
+    jeton = secret("GITHUB_TOKEN", required=False)
+    if jeton:
+        try:
+            r = requests.get("https://models.github.ai/catalog/models", timeout=30,
+                             headers={"Authorization": f"Bearer {jeton}", "Accept": "application/vnd.github+json"})
+            catalogue = sorted(m.get("id", "") for m in r.json()) if r.status_code == 200 else [f"HTTP {r.status_code}"]
+        except Exception as e:  # noqa: BLE001
+            catalogue = [f"erreur {str(e)[:80]}"]
+    for m in ("gemma-4-31b-it", "gemma-4-26b-a4b-it", "github:openai/gpt-4.1", "github:openai/gpt-4.1-mini",
+              "github:openai/gpt-5-mini", "github:meta/llama-4-maverick-17b-128e-instruct-fp8"):
+        if m not in candidats:
+            candidats.append(m)
+    systeme = ("Tu es un vérificateur de faits historiques. Réponds en JSON : "
+               '{"verdict": "vrai|faux", "correction": "<phrase corrigée en français>"}')
+    question = "Phrase : « La tour Eiffel a été inaugurée en 1899 pour l'Exposition universelle de Paris. »"
+    essais = {}
+    for m in candidats:
+        t0 = time.time()
+        try:
+            txt = g._github(m, systeme, question, True, 0.3) if m.startswith("github:") else \
+                g._gemma(m, systeme, question, True, 0.3)
+            j = extract_json(txt)
+            bon = j.get("verdict") == "faux" and "1889" in str(j.get("correction", ""))
+            essais[m] = {"etat": "ok" if bon else "répond mais se trompe", "secondes": round(time.time() - t0, 1),
+                         "reponse": str(j)[:200]}
+        except Exception as e:  # noqa: BLE001
+            essais[m] = {"etat": f"échec : {str(e)[:160]}", "secondes": round(time.time() - t0, 1)}
+        log(f"  {m} : {essais[m]['etat']} ({essais[m]['secondes']} s)")
+    rapport = {"date": dt.datetime.now(ZoneInfo("Europe/Paris")).strftime("%Y-%m-%d %H:%M"),
+               "jeton_github": bool(jeton), "catalogue_github": catalogue, "essais": essais}
+    f = ROOT / "data" / "modeles_secours.json"
+    f.write_text(json.dumps(rapport, ensure_ascii=False, indent=2), encoding="utf-8")
+    log(f"Secours : {sum(v['etat'] == 'ok' for v in essais.values())}/{len(essais)} modèles justes")
+    return 0
+
+
 def cmd_verif_youtube() -> int:
     """Vérifie l'autorisation YouTube sans rien publier et écrit le résultat dans data/verif_youtube.json
     (lisible par Claude après un git pull, sans accès aux journaux GitHub)."""
@@ -303,6 +352,7 @@ def main() -> int:
     sub.add_parser("test-longue")
     sub.add_parser("diagnostic")
     sub.add_parser("modeles", help="modèles Gemini ouverts à la clé + un essai par modèle texte")
+    sub.add_parser("secours", help="teste les modèles de secours (Gemma, GitHub Models) sans toucher aux quotas Gemini")
     sub.add_parser("business", help="tableau de bord et décision du business manager (sans le bilan complet)")
     sub.add_parser("verif-youtube", help="vérifie l'autorisation YouTube (rien n'est publié)")
     sub.add_parser("commentaires", help="répond aux commentaires des spectateurs (voix du Gardien)")
@@ -334,6 +384,8 @@ def main() -> int:
         return cmd_verif_youtube()
     if a.cmd == "modeles":
         return cmd_modeles()
+    if a.cmd == "secours":
+        return cmd_secours()
     if a.cmd == "business":
         from pipeline import business
         from pipeline.gemini import Gemini

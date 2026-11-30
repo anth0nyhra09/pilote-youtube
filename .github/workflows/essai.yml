@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: write
+  models: read                   # GitHub Models (modèles de secours gratuits)
 
 concurrency:
   group: pilote                 # jamais en même temps qu'une vraie fabrication
@@ -38,6 +39,7 @@ jobs:
       - name: Fabriquer la vidéo longue (sans publier)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}

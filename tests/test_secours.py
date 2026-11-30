@@ -1,0 +1,66 @@
+"""Modèles de secours (30/11) : utilisés seulement quand tous les Gemini sont épuisés, jamais pour image/son/vidéo.
+Aucun appel réseau : _post et _github sont simulés. Lancer : python tests/test_secours.py"""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from pipeline.config import Compteur, QuotaEpuise, load_config  # noqa: E402
+from pipeline.gemini import Gemini  # noqa: E402
+
+cfg = load_config()
+appels: list[str] = []
+
+
+def nouveau(epuises: set[str]) -> Gemini:
+    g = Gemini.__new__(Gemini)
+    g.cfg, g.compteur, g.cle, g.jeton_github = cfg, Compteur(9500), "x", "y"
+    g.echecs_voix, g.echecs_texte, g.morts, g.morts_recherche = {}, {}, set(), set()
+
+    def post(model, body, timeout=150):
+        appels.append(model)
+        if model in epuises:
+            raise QuotaEpuise(f"{model} : quota gratuit du jour épuisé")
+        if model.startswith("gemma"):
+            assert "systemInstruction" not in body and "responseMimeType" not in body["generationConfig"]
+        return {"candidates": [{"content": {"parts": [{"text": '{"ok": "%s"}' % model}]}}]}
+
+    def github(model, *a):
+        appels.append(model)
+        return '{"ok": "%s"}' % model
+
+    g._post, g._github = post, github
+    return g
+
+
+texte = cfg["modeles"]["texte"]
+secours = cfg["modeles"]["secours"]
+assert secours and all(Gemini.secours(m) for m in secours), "liste de secours invalide"
+
+# 1. Gemini disponible : le 1er modèle habituel répond, aucun secours touché
+g = nouveau(set())
+assert g.ask_json("redacteur", "s", "u") == {"ok": texte[0]}
+print("✅ Gemini disponible : modèle habituel", texte[0])
+
+# 2. tous les Gemini épuisés : Gemma prend le relais
+g = nouveau(set(texte))
+r = g.ask_json("verificateur", "s", "u")
+assert r == {"ok": secours[0]}, r
+print("✅ Gemini épuisés : relais par", secours[0])
+
+# 3. Gemini + Gemma épuisés : GitHub Models
+g = nouveau(set(texte) | {m for m in secours if m.startswith("gemma")})
+r = g.ask_json("verificateur", "s", "u")
+assert r["ok"].startswith("github:"), r
+print("✅ Gemini + Gemma épuisés : relais par", r["ok"])
+
+# 4. agent avec image : jamais de secours (erreur comme avant plutôt qu'un modèle aveugle)
+g = nouveau(set(texte))
+appels.clear()
+try:
+    g.ask("controle_image", "s", "u", fichiers=[Path(__file__)])
+    raise SystemExit("❌ un secours a répondu à un agent qui doit voir une image")
+except RuntimeError:
+    assert not any(Gemini.secours(m) for m in appels), appels
+print("✅ agent avec image : aucun secours utilisé")
+print("Tous les tests de secours sont passés.")

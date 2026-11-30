@@ -13,6 +13,7 @@ import requests
 from .config import CleRefusee, Compteur, QuotaEpuise, extract_json, log, mock_mode, secret
 
 BASE = "https://generativelanguage.googleapis.com/v1beta/models"
+GITHUB_MODELS = "https://models.github.ai/inference/chat/completions"
 MIME = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png",
         ".wav": "audio/wav", ".mp3": "audio/mp3"}
 
@@ -22,6 +23,8 @@ class Gemini:
         self.cfg = cfg
         self.compteur = compteur
         self.cle = None if mock_mode() else secret("GEMINI_API_KEY")
+        # secours (Anthony, 30/11 : plus de marge sans perdre en qualité) : jeton GitHub fourni par Actions
+        self.jeton_github = None if mock_mode() else secret("GITHUB_TOKEN", required=False)
         self.echecs_voix: dict[str, int] = {}
         self.echecs_texte: dict[str, int] = {}
         self.morts: set[str] = set()  # modèles indisponibles ou à court de quota pendant ce run
@@ -78,7 +81,58 @@ class Gemini:
 
     def _chaine(self, liste: str) -> list[str]:
         exclus = self.morts | (self.morts_recherche if liste == "recherche" else set())
-        return [m for m in self.cfg["modeles"][liste] if m not in exclus]
+        modeles = list(self.cfg["modeles"][liste])
+        if liste == "texte":  # secours : seulement quand tous les Gemini sont épuisés ou en panne
+            modeles += [m for m in self.cfg["modeles"].get("secours", []) if m not in modeles]
+        return [m for m in modeles if m not in exclus]
+
+    # ------------------------------------------------------------------ modèles de secours (texte seul)
+    @staticmethod
+    def secours(model: str) -> bool:
+        return model.startswith(("gemma", "github:"))
+
+    def _gemma(self, model: str, system: str, user: str, json_mode: bool, temperature: float) -> str:
+        """Gemma via la même clé Gemini (quota séparé, bien plus large). Gemma ne prend ni consigne système ni mode
+        JSON forcé : tout passe dans le message, le JSON est relu par extract_json comme d'habitude."""
+        consigne = "\n\nRéponds UNIQUEMENT avec le JSON demandé, sans aucun texte autour." if json_mode else ""
+        body = {"contents": [{"role": "user", "parts": [{"text": f"{system}\n\n---\n\n{user}{consigne}"}]}],
+                "generationConfig": {"temperature": temperature}}
+        return self._texte(self._post(model, body))
+
+    def _github(self, model: str, system: str, user: str, json_mode: bool, temperature: float) -> str:
+        """GitHub Models (gratuit avec le jeton GitHub Actions, permission models: read)."""
+        if not self.jeton_github:
+            raise QuotaEpuise(f"{model} : pas de jeton GitHub (permission models: read)")
+        body: dict = {"model": model.split(":", 1)[1], "temperature": temperature,
+                      "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
+        if json_mode:
+            body["response_format"] = {"type": "json_object"}
+        for essai in range(3):
+            try:
+                r = requests.post(GITHUB_MODELS, json=body, timeout=(15, 180),
+                                  headers={"Authorization": f"Bearer {self.jeton_github}",
+                                           "Accept": "application/vnd.github+json"})
+            except requests.RequestException:
+                if essai == 2:
+                    raise
+                time.sleep(5)
+                continue
+            if r.status_code == 200:
+                txt = ((r.json().get("choices") or [{}])[0].get("message") or {}).get("content") or ""
+                if not txt.strip():
+                    raise RuntimeError("réponse vide")
+                return txt
+            if r.status_code in (401, 403, 404):
+                raise QuotaEpuise(f"{model} indisponible (HTTP {r.status_code})")
+            if r.status_code == 429:
+                raise QuotaEpuise(f"{model} : limite gratuite atteinte")
+            if r.status_code == 413 or "tokens_limit" in r.text:
+                raise RuntimeError(f"{model} : demande trop longue pour l'offre gratuite")
+            if r.status_code >= 500:
+                time.sleep(5 * (essai + 1))
+                continue
+            raise RuntimeError(f"GitHub Models HTTP {r.status_code} : {r.text[:200]}")
+        raise RuntimeError(f"{model} : pas de réponse")
 
     # ------------------------------------------------------------------ agents
     def ask(self, agent: str, system: str, user: str, *, web: bool = False, json_mode: bool = True,
@@ -119,8 +173,17 @@ class Gemini:
 
         derniere = None
         for model in self._chaine("recherche" if web else "texte"):
+            if self.secours(model) and (fichiers or videos):
+                continue  # les secours ne lisent ni image, ni son, ni vidéo : ces agents restent sur Gemini
             try:
-                txt = self._texte(self._post(model, body, timeout=420) if videos else self._post(model, body))
+                if model.startswith("github:"):
+                    txt = self._github(model, system, user, json_mode, temperature)
+                elif self.secours(model):
+                    txt = self._gemma(model, system, user, json_mode, temperature)
+                else:
+                    txt = self._texte(self._post(model, body, timeout=420) if videos else self._post(model, body))
+                if self.secours(model):
+                    log(f"  ↪ {agent} : modèle de secours {model}")
                 self.compteur.appel(f"Gemini {agent}")
                 self.compteur.appel(f"modèle {model}")
                 return txt

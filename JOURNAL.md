@@ -261,3 +261,14 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   eux-mêmes dès 6 Shorts de plus de 72 h.
 - Conséquence : la chaîne repart presque de zéro côté preuves. Seul Short mesuré du pilote actuel : Tunnel (884 vues
   en moins de 24 h). Simulations Short et vidéo longue réussies après le changement.
+
+## 30/11/2026 (12 h 45) — Modèles de secours : plus de marge sans perdre en qualité
+- Anthony : « mets tout en place pour ne plus te limiter, sans dégrader la qualité ni ajouter de risque ».
+- Fait : `modeles.secours` dans config.yaml = Gemma 4 (gemma-4-31b-it, gemma-4-26b-a4b-it : même clé Gemini, quota
+  séparé, Gemma 3 = 14 400 requêtes/jour) puis GitHub Models (github:openai/gpt-4.1, gpt-4.1-mini : jeton GitHub
+  Actions, permission `models: read` ajoutée aux 5 workflows, aucune clé à créer).
+- Règles : les secours ne servent QUE quand tous les modèles Gemini « texte » sont épuisés ou en panne (qualité
+  inchangée tant que Gemini répond) ; jamais pour un agent qui regarde une image, un son ou une vidéo.
+- Écarté : plusieurs projets/comptes Google pour multiplier les quotas (contraire aux conditions de Google, risque
+  de perdre la clé). Outil `secours` → data/modeles_secours.json (test réel avec une question piège) ;
+  `tests/test_secours.py` (sans réseau). Simulation Short OK.

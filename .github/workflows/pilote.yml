@@ -34,6 +34,7 @@ on:
 
 permissions:
   contents: write
+  models: read                   # GitHub Models (modèles de secours gratuits)
 
 # une seule fabrication à la fois : historique et quotas partagés
 concurrency:
@@ -60,6 +61,7 @@ jobs:
       - name: Fabriquer et publier la vidéo
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
