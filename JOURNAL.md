@@ -371,3 +371,10 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - Simulations après corrections : test-longue OK, test OK ; data/ inchangé.
 - Note : le sujet (tunnel sous la Manche) est le même que le Short avant/après du 29/11 (le meilleur départ) ; la longue de
   demain peut le reprendre (éphéméride du 1/12) : c'est acceptable, le Short peut renvoyer vers la longue.
+- 30/11 (20 h 15) : Anthony : « corrige impérativement » le doublon de sujet (le crash test long avait pris le Tunnel
+  sous la Manche, déjà traité en Short le 29/11, alors qu'il était dans « Déjà traités »). Règle : **un sujet ne sert
+  qu'une fois, Short et longue confondus, même avec un autre angle** (seule exception : le Short bande-annonce d'une
+  longue). Contrôle par le CODE (`pipeline/doublons.py`) dans le choix de sujet des Shorts et des longues : idées
+  doublons écartées, veilleur relancé 2 fois avec la liste des interdits, sujet réécrit par le programmateur revérifié ;
+  si rien de neuf, échec franc → les rattrapages relancent (jamais de doublon publié). Les essais ne comptent pas
+  comme « traités ». Tests : `python tests/test_doublons.py`, simulations Short et longue OK.

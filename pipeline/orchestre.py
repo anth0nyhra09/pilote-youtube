@@ -16,7 +16,7 @@ import requests
 
 import threading
 
-from . import cloudflare, medias, modeles, montage, musique, tendances, voix
+from . import doublons, cloudflare, medias, modeles, montage, musique, tendances, voix
 from .config import (DATA, CleRefusee, Compteur, QuotaEpuise, log, mock_mode, nb_mots, prompt, secret)
 from .gemini import Gemini
 from .identite import contexte_agents, formats_prioritaires, serie
@@ -142,7 +142,42 @@ class Pilote:
         return self.cfg["strategie"]["formats"]
 
     def _deja(self) -> list[str]:
-        return [h.get("sujet") or h.get("titre", "") for h in self.histo][-60:]
+        # Shorts ET longues publiés (pas les essais ni les outils) : un sujet ne sert qu'une fois, tous formats confondus
+        return [h.get("sujet") or h.get("titre", "") for h in doublons.traites(self.histo)][-80:]
+
+    def _idees_sans_doublon(self, agent: str, demande: str) -> list[dict]:
+        """Anti-doublon par le CODE (Anthony, 30/11) : les idées qui reprennent un sujet déjà traité sont écartées ;
+        si toutes le sont, le veilleur est relancé (2 fois au plus) avec la liste des sujets interdits."""
+        refus: list[str] = []
+        for essai in range(3):
+            extra = ""
+            if refus:
+                extra = ("\n\n# INTERDIT (déjà traités sur la chaîne, en Short ou en vidéo longue, même avec un autre "
+                         "angle)\n" + doublons.liste_interdits(self.histo)
+                         + "\nTes idées précédentes étaient TOUTES des doublons : " + " ; ".join(refus[-12:])
+                         + "\nPropose des sujets complètement différents.")
+            idees = self._ask(agent, demande + extra)
+            self._sauve("idees" if not essai else f"idees_relance{essai}", idees)
+            brutes = [i for i in (idees.get("idees") or []) if isinstance(i, dict)]
+            if not brutes:
+                raise RuntimeError("le veilleur n'a proposé aucune idée")
+            liste = doublons.filtrer(brutes, self.histo, log)
+            if liste:
+                return liste
+            refus += [str(i.get("sujet")) for i in brutes]
+            if essai < 2:
+                log(f"  ! toutes les idées étaient des doublons → veilleur relancé ({essai + 1}/2)")
+        raise RuntimeError("le veilleur ne propose que des sujets déjà traités")
+
+    def _verifier_choix(self, sujet: dict, liste: list[dict], base: dict) -> dict:
+        """Le programmateur peut réécrire le sujet : on revérifie le sujet final."""
+        if not doublons.doublon_de(sujet, self.histo):
+            return sujet
+        log("  ! le sujet réécrit par le programmateur est un doublon → on garde l'idée du veilleur")
+        for i in [base] + [x for x in liste if x is not base]:
+            if not doublons.doublon_de(i, self.histo):
+                return {**i, **{k: sujet[k] for k in ("format", "theme", "modele") if sujet.get(k)}}
+        raise RuntimeError("aucun sujet non traité disponible")
 
     # ------------------------------------------------------------------ 0. tâches en attente
     def taches_en_attente(self) -> None:
@@ -352,13 +387,10 @@ class Pilote:
         impose = analyse.get("format_conseille") if analyse.get("explorer") is False else None
         consigne = (f"\n\n# FORMAT IMPOSÉ\nToutes les idées doivent être au format « {impose} » (celui qui marche "
                     "le mieux sur la chaîne).") if impose else ""
-        idees = self._ask("veilleur", f"Nous sommes le {today}.\n\n# Signaux\n{bloc}\n\n# Formats\n{formats}\n\n"
-                          f"# Analyste\n{json.dumps(analyse, ensure_ascii=False)}\n\n# Déjà traités\n{deja}"
-                          + consigne + self._ctx("veilleur"))
-        self._sauve("idees", idees)
-        liste = idees.get("idees") or []
-        if not liste:
-            raise RuntimeError("le veilleur n'a proposé aucune idée")
+        liste = self._idees_sans_doublon("veilleur", f"Nous sommes le {today}.\n\n# Signaux\n{bloc}\n\n# Formats\n"
+                                         f"{formats}\n\n# Analyste\n{json.dumps(analyse, ensure_ascii=False)}\n\n"
+                                         f"# Déjà traités (INTERDITS, même avec un autre angle)\n{deja}"
+                                         + consigne + self._ctx("veilleur"))
         if impose:
             liste = [i for i in liste if i.get("format") == impose] or liste
         choix = self._ask("programmateur", "Idées (index à partir de 0) :\n" + json.dumps(liste, ensure_ascii=False)
@@ -368,7 +400,7 @@ class Pilote:
                           + self._ctx("veilleur"))
         idx = choix.get("choix", 0)
         base = liste[idx] if isinstance(idx, int) and 0 <= idx < len(liste) else liste[0]
-        sujet = {**base, **{k: v for k, v in choix.items() if v}}
+        sujet = self._verifier_choix({**base, **{k: v for k, v in choix.items() if v}}, liste, base)
         if impose or sujet.get("format") not in [f["id"] for f in self.formats]:
             sujet["format"] = impose or analyse["format_conseille"]
         sujet["modele"] = modeles.choisir(self.cfg, sujet)["id"]

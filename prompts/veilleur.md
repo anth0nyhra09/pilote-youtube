@@ -11,7 +11,7 @@ Règles :
 - Angle « curiosité » : un fait surprenant, une immersion, un mystère, une révélation. Le spectateur doit vouloir connaître la fin.
 - Pas de contenu qui nécessite de montrer une vraie personne reconnaissable, un logo, une marque ou des images d'actualité réelles.
 - Interdits : drames récents avec victimes traités de façon sensationnelle, politique partisane, santé/finance présentées comme des conseils, rumeurs non vérifiables, contenu pour enfants, sujets sexuels ou haineux.
-- Ne repropose jamais un sujet déjà traité (même reformulé).
+- Ne repropose jamais un sujet déjà traité (même reformulé, même avec un autre angle, qu'il ait été fait en Short ou en vidéo longue). Un contrôle automatique écarte tout doublon.
 - Respecte la recommandation de l'analyste : au moins 3 idées dans le format qu'il conseille ; les autres peuvent explorer.
 
 Réponds en JSON :

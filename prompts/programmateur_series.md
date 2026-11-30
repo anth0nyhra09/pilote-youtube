@@ -5,7 +5,7 @@ Tu reçois les 3 prochains créneaux, les formats et leurs séries, les vidéos 
 Règles :
 - Un épisode par créneau, dans l'ordre. Chaque sujet : connu de tout Français ou rattaché à quelque chose qu'il connaît (monument, ville, événement, objet du quotidien), vérifiable, pas une actualité tragique récente.
 - Au moins 2 épisodes sur 3 dans des séries déjà lancées (fidélité), au plus 1 « nouveauté » pour tester.
-- Varie les époques et les lieux ; jamais deux fois le même sujet que les vidéos déjà faites.
+- Varie les époques et les lieux ; jamais un sujet déjà fait, en Short comme en vidéo longue, même avec un autre angle (un contrôle automatique écarte tout doublon).
 - Donne à chaque épisode une raison de regarder le suivant (fil rouge de la semaine, teasing possible en fin de vidéo).
 - Tiens compte des sujets porteurs et à éviter de la stratégie ; une date anniversaire proche d'un créneau est un bonus.
 

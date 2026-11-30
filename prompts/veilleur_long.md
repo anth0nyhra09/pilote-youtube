@@ -10,7 +10,7 @@ Propose 6 idées de vidéos longues. Une bonne idée :
 - peut s'illustrer surtout avec de VRAIES vidéos de banques libres (paysages, villes, mer, ciel, espace, nature, objets, foules, mains, laboratoires, ruines, lieux tels qu'ils sont aujourd'hui) et des archives libres de droits (photos anciennes, cartes, gravures, tableaux) ; l'IA ne sert qu'à quelques reconstitutions ;
 - ne nécessite pas d'images d'actualité réelles ni de montrer une personne vivante identifiable.
 
-Interdits : drames récents avec victimes traités de façon sensationnelle, politique partisane, conseils santé/finance, rumeurs, complotisme, contenu pour enfants, sexuel ou haineux. Jamais un sujet déjà traité.
+Interdits : drames récents avec victimes traités de façon sensationnelle, politique partisane, conseils santé/finance, rumeurs, complotisme, contenu pour enfants, sexuel ou haineux. Jamais un sujet déjà traité, même avec un autre angle, qu'il ait été fait en Short ou en vidéo longue (un contrôle automatique écarte tout doublon).
 Respecte l'analyste : au moins 3 idées dans le format conseillé.
 
 Réponds en JSON :

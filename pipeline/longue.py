@@ -96,13 +96,10 @@ class PiloteLong(Pilote):
         formats = "\n".join(f"- {f['id']} : {f['description']}" for f in self.formats)
         deja = "\n".join(f"- {s}" for s in self._deja())
         today = dt.datetime.now(PARIS).strftime("%A %d %B %Y")
-        idees = self._ask("veilleur_long", f"Nous sommes le {today}.\n\n# Signaux\n{bloc}\n\n# Formats\n{formats}\n\n"
-                          f"# Analyste\n{json.dumps(analyse, ensure_ascii=False)}\n\n# Déjà traités\n{deja}"
-                          + self._ctx("veilleur") + self._episode())
-        self._sauve("idees", idees)
-        liste = idees.get("idees") or []
-        if not liste:
-            raise RuntimeError("le veilleur n'a proposé aucune idée")
+        liste = self._idees_sans_doublon("veilleur_long", f"Nous sommes le {today}.\n\n# Signaux\n{bloc}\n\n# Formats\n"
+                                         f"{formats}\n\n# Analyste\n{json.dumps(analyse, ensure_ascii=False)}\n\n"
+                                         f"# Déjà traités (Shorts ET longues : INTERDITS, même avec un autre angle)\n{deja}"
+                                         + self._ctx("veilleur") + self._episode())
         choix = self._ask("programmateur_long", "Idées (index à partir de 0) :\n" + json.dumps(liste, ensure_ascii=False)
                           + "\n\n# Modèles (classe le sujet choisi dans UN modèle selon sa nature)\n"
                           + modeles.liste_texte(self.cfg)
@@ -110,7 +107,7 @@ class PiloteLong(Pilote):
                           + self._ctx("veilleur"))
         idx = choix.get("choix", 0)
         base = liste[idx] if isinstance(idx, int) and 0 <= idx < len(liste) else liste[0]
-        sujet = {**base, **{k: v for k, v in choix.items() if v}}
+        sujet = self._verifier_choix({**base, **{k: v for k, v in choix.items() if v}}, liste, base)
         if sujet.get("format") not in [f["id"] for f in self.formats]:
             sujet["format"] = analyse["format_conseille"]
         self.modele = modeles.choisir(self.cfg, sujet)
