@@ -13,7 +13,11 @@ on:
   schedule:
     - cron: "13 8 * * 2,4,6"    # vidéo longue, 9 h 13 à Paris : juste APRÈS le renouvellement des quotas Gemini (9 h),
                                 #   la vidéo longue passe en premier dans la fenêtre 9 h → 9 h (crash test 30/11)
-    - cron: "53 10 * * 2,4,6"   # rattrapage vidéo longue
+    - cron: "43 8 * * 2,4,6"    # rattrapage IMMÉDIAT (9 h 43) : attend la fin de la 1re fabrication (concurrence),
+                                #   repart tout de suite si elle a échoué, ne fait rien si elle a réussi (30/11)
+    - cron: "53 10 * * 2,4,6"   # 2e rattrapage vidéo longue (11 h 53)
+    - cron: "13 8 * * 3,5,0"    # jour de secours (mer, ven, dim 9 h 13) : seulement si la longue de la veille
+                                #   a échoué ; quotas Gemini tout neufs (sinon : rien à faire)
     - cron: "17 14 * * *"       # Short du jour (publié à 18 h 30)
     - cron: "47 19 * * *"       # rattrapage Shorts
   workflow_dispatch:
@@ -76,7 +80,7 @@ jobs:
             case "$DEMANDE" in *forcer*) FORCER=--forcer ;; esac
           fi
           case "$PLANIF" in
-            *"2,4,6") CMD=longue ;;
+            *"2,4,6"|*"3,5,0") CMD=longue ;;
             "") if [ "$QUOI" = "longue" ]; then CMD=longue; else CMD=video; fi ;;
             *) CMD=video ;;
           esac

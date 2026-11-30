@@ -91,7 +91,8 @@
   gemini-3.5-flash ≈ 20 requêtes/jour ; gemini-2.5-flash et 2.5-flash-lite indisponibles (crash test 30/11).
 
 ## Automatismes
-- `pilote.yml` : vidéo longue mar/jeu/sam (17 h 30), 1 Short par jour (18 h 30), rattrapages.
+- `pilote.yml` : vidéo longue mar/jeu/sam (fabriquée 9 h 13, publiée 17 h 30), rattrapages 9 h 43 (immédiat, attend la
+  fin du 1er essai) et 11 h 53 ; si tout échoue, jour de secours le lendemain 9 h 13 (Anthony, 30/11). 1 Short/jour (18 h 30).
 - `commentaires.yml` : le Gardien répond aux commentaires 2 fois par jour (10 h 13, 21 h 29), 15 réponses/jour
   au plus, spam ignoré, cas délicats signalés à Anthony sur Telegram (`data/commentaires.json`, prompt `repondeur`).
   L'API ne permet ni « j'aime » ni cœur sur un commentaire : c'est Anthony, dans l'appli YouTube Studio.

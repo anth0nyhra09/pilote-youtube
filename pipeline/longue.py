@@ -48,9 +48,19 @@ class PiloteLong(Pilote):
                    for h in self.mes_videos)
         if self.forcer:
             return 0
-        if not self.L.get("actif") or maintenant.weekday() not in self.L["jours"] or deja:
+        if not self.L.get("actif") or deja:
             return None
-        return 0
+        if maintenant.weekday() in self.L["jours"]:
+            return 0
+        # jour de secours (Anthony, 30/11 : « on perd 1 jour ») : la vidéo longue d'hier a échoué → on la refait
+        # aujourd'hui, avec les quotas du jour tout neufs, plutôt que d'attendre le prochain jour J.
+        hier = maintenant.date() - dt.timedelta(days=1)
+        if self.L.get("secours_lendemain", True) and hier.weekday() in self.L["jours"] and not any(
+                h.get("date") == hier.isoformat() and h.get("statut") in ("publiee", "programmee", "fabriquee")
+                for h in self.mes_videos):
+            log(f"  vidéo longue du {hier.isoformat()} manquante : rattrapage aujourd'hui (jour de secours)")
+            return 0
+        return None
 
     def horaire(self, creneau: int) -> str | None:
         h, m = map(int, self.L["heure"].split(":"))

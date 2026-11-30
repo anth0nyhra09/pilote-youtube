@@ -191,3 +191,10 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   prompt tiroir durci, `prompt_vertical` ajouté pour l'ouverture (lanterne basse). `gardien-vertical` ne refait plus
   que les postures manquantes (avant : 3 graines × 12 postures).
 - À faire mercredi 2/12 (jour d'essai) : outils `gardien-postures` (tiroir) puis `gardien-vertical` (ouverture).
+
+## 30/11/2026 — Rattrapage de la vidéo longue avancé + jour de secours
+- Anthony : « le rattrapage est trop tardif », « on perd 1 jour non ? » → oui : si 9 h 13 et 11 h 53 échouaient,
+  la longue du jour était perdue jusqu'au jour J suivant.
+- Fait : rattrapage immédiat à 9 h 43 (mis en file derrière la 1re fabrication grâce à la concurrence : il repart
+  dès qu'elle finit si elle a échoué, ne fait rien sinon), 2e rattrapage 11 h 53 gardé ; jour de secours mer/ven/dim
+  9 h 13 : la longue de la veille est refaite si elle manque (quotas Gemini neufs), sinon rien. `longue.secours_lendemain`.
