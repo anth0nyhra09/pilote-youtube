@@ -1,7 +1,7 @@
 name: Pilote YouTube
 
 # Tout tourne seul. Heures en UTC (Paris = UTC+1 en hiver, UTC+2 en été).
-# - Vidéo longue : fabriquée tôt le matin les mardis, jeudis et samedis, publiée à 17 h 30 (heure de Paris).
+# - Vidéo longue : fabriquée à 9 h 13 (juste après le renouvellement des quotas Gemini) les mardis, jeudis et samedis, publiée à 17 h 30 (heure de Paris).
 # - Short : 1 par jour, publié à 18 h 30. Les jours de vidéo longue, il en devient la bande-annonce.
 # - Les lancements de rattrapage ne font rien si la vidéo prévue existe déjà.
 # - Lancement à la demande SANS Chrome ni PC : écrire « short », « longue » (ajouter « forcer » pour une vidéo
@@ -11,7 +11,8 @@ on:
     branches: [main]
     paths: ["commandes/lancer.txt"]
   schedule:
-    - cron: "23 4 * * 2,4,6"    # vidéo longue
+    - cron: "13 8 * * 2,4,6"    # vidéo longue, 9 h 13 à Paris : juste APRÈS le renouvellement des quotas Gemini (9 h),
+                                #   la vidéo longue passe en premier dans la fenêtre 9 h → 9 h (crash test 30/11)
     - cron: "53 10 * * 2,4,6"   # rattrapage vidéo longue
     - cron: "17 14 * * *"       # Short du jour (publié à 18 h 30)
     - cron: "47 19 * * *"       # rattrapage Shorts

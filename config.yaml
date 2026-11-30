@@ -163,7 +163,7 @@ longue:
   actif: true
   jours: [1, 3, 5]               # 0 = lundi … 6 = dimanche → mardi, jeudi, samedi
   heure: "17:30"                 # heure de Paris de mise en ligne
-  minutes_cible: 9               # durée visée (8 à 12 min : place pour les publicités mid-roll)
+  minutes_cible: 10              # durée visée (8 à 12 min) ; crash test 30/11 : 9 → 8,0 min réelles (voix ≈ 2,8 mots/s)
   chapitres: [6, 8]
   categorie_youtube: "27"
   sous_titres_incrustes: false   # les sous-titres sont envoyés à YouTube (CC), pas incrustés

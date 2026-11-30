@@ -22,6 +22,7 @@ class Gemini:
         self.cfg = cfg
         self.compteur = compteur
         self.cle = None if mock_mode() else secret("GEMINI_API_KEY")
+        self.echecs_voix: dict[str, int] = {}
         self.morts: set[str] = set()  # modèles indisponibles ou à court de quota pendant ce run
         self.morts_recherche: set[str] = set()  # modèles dont la recherche Google est refusée (quota gratuit)
 
@@ -154,6 +155,7 @@ class Gemini:
                                      "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voix}}}}}
         derniere = None
         for model in self._chaine("voix"):
+            resp = None
             try:
                 resp = self._post(model, body, timeout=300)
                 part = resp["candidates"][0]["content"]["parts"][0]["inlineData"]
@@ -179,5 +181,15 @@ class Gemini:
                 raise
             except Exception as e:  # noqa: BLE001
                 derniere = e
-                log(f"  ↪ voix {model} : {str(e)[:160]}")
+                # crash test 30/11 : gemini-3.1-flash-tts-preview a répondu sans audio à chaque bloc (≈ 30 s perdues
+                # par bloc) → après 2 échecs dans le même run, on passe directement au modèle suivant
+                self.echecs_voix[model] = self.echecs_voix.get(model, 0) + 1
+                if self.echecs_voix[model] >= 2:
+                    self.morts.add(model)
+                raison = ""
+                try:
+                    raison = f" (fin : {resp['candidates'][0].get('finishReason')})" if resp else ""
+                except Exception:  # noqa: BLE001
+                    pass
+                log(f"  ↪ voix {model} : {type(e).__name__} {str(e)[:140]}{raison}")
         raise RuntimeError(f"voix Gemini indisponible ({derniere})")

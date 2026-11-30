@@ -4,13 +4,11 @@ name: Crash test vidéo longue
 # « les jours off sont là pour tester et être opérationnel les jours J »).
 # Le rapport (journal masqué, chronos, appels par modèle, quotas épuisés, planche d'images, miniature, fiches des
 # agents) est commis dans essais/<date>/ pour que Claude puisse le lire sans accès aux journaux GitHub.
-# Lancement : push de commandes/essai.txt (1re ligne « longue »), bouton « Run workflow », ou la date ci-dessous.
+# Lancement : push de commandes/essai.txt (1re ligne « longue »), ou bouton « Run workflow ».
 on:
   push:
     branches: [main]
     paths: ["commandes/essai.txt"]
-  schedule:
-    - cron: "47 6 30 11 *"      # lundi 30/11/2026, 7 h 47 à Paris (avant le renouvellement des quotas Gemini à 9 h)
   workflow_dispatch:
 
 permissions:

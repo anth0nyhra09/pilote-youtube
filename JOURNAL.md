@@ -156,3 +156,25 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - Tâche programmée Claude « Crash test vidéo longue Faits Cachés » (trig_012bB8yuQboSWtNZ21DNLnpB), lundi 30/11
   9 h 37 : lit essais/2026-11-30/, corrige avant mardi 4 h, retire le cron unique, prévient Anthony (Telegram).
 - À faire après le 30/11 : retirer la ligne cron « 47 6 30 11 * » d'essai.yml (sinon elle revient chaque 30/11).
+
+## 30/11/2026 — Crash test vidéo longue : échec à l'étape 6, corrigé
+- Run 46381207178 (cron prévu 7 h 47, parti à 9 h 22 : 1 h 35 de retard GitHub). Sujet : Chicago Pile-1
+  (récit documentaire, structure mythe/réalité, 7 chapitres, 1 296 mots).
+- Étapes 1 à 5 OK en 13 min 40 (analyste 20 s, veilleur 46 s, rédaction 2 min 18, vérification 3 min 16, voix 6 min 9).
+  Voix : Gemini Charon (gemini-2.5-flash-preview-tts ×4, une reprise pour « Fermi »/« Illinois », note finale
+  10/10), 8,0 min, 86 à 89 % des mots reconnus. Cloudflare 370 neurones. 136 plans prévus.
+- Plantage étape 6 (documentaliste) : l'IA a renvoyé une LISTE au lieu de {"plans": [...]} →
+  AttributeError. Étapes 6 à 12 (médias, montage, rendu, contrôle final, miniature) jamais testées en réel.
+- Quotas : gemini-3.5-flash épuisé après 20 appels (≈ 20/jour), 3-flash-preview 12 appels ; 2.5-flash et
+  2.5-flash-lite indisponibles ; recherche Google (vérificateur) refusée sur tous les modèles → vérification sur
+  sources fournies. gemini-3.1-flash-tts-preview répond sans audio à chaque bloc (≈ 30 s perdues par bloc).
+- Corrections : `_ask` remet sous sa clé toute liste renvoyée par un agent (documentaliste, contrôle médias/image,
+  monteur, miniaturiste, veilleurs, directeur artistique) ; la simulation reproduit maintenant ce cas ; un modèle
+  de voix qui échoue 2 fois est abandonné pour le run ; `minutes_cible` 9 → 10 (8,0 min réelles, objectif 8 à 12).
+- Décision : vidéo longue fabriquée à 9 h 13 (cron 13 8 * * 2,4,6) au lieu de 5 h 23 → elle passe en PREMIER
+  dans sa fenêtre de quotas Gemini 9 h → 9 h ; le crash test de ce matin (après 9 h) ne la gêne plus. Publication
+  toujours à 17 h 30, rattrapage 11 h 53 inchangé. Cron unique du 30/11 retiré d'essai.yml.
+- Risques mardi : étapes 6 à 12 non testées en réel (temps de rendu de 136 plans inconnu, limite 170 min) ;
+  quota voix Gemini inconnu (sinon voix de secours Edge). Filet : rattrapage 11 h 53.
+- À revoir (bilan) : l'autopsie du 30/11 a ajouté au carnet « viser 35 à 45 s » (pour l'architecte) en se fondant
+  sur le Short Tunnel de 1 jour : contraire à la décision d'Anthony (Shorts ≥ 1 min) et à la règle des 72 h.

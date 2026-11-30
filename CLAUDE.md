@@ -84,8 +84,9 @@
   n'est publié, historique `type: essai_longue`). Lancement : push de `commandes/essai.txt` ou bouton. Rapport commis
   dans `essais/<date>/` (journal masqué, chronos, appels par modèle et quotas épuisés, planche toutes les 30 s,
   miniatures, fiches des agents) ; la vidéo reste 3 jours en artefact GitHub.
-- Quotas : les requêtes/jour Gemini repartent à 9 h (heure de Paris) ; Cloudflare à 1 h. Un essai fait AVANT 9 h
-  ne mange pas le quota de la vidéo longue du lendemain 5 h 23 (même fenêtre 9 h → 9 h).
+- Quotas : les requêtes/jour Gemini repartent à 9 h (heure de Paris) ; Cloudflare à 1 h. Depuis le 30/11, la vidéo
+  longue est fabriquée à 9 h 13 (1re de sa fenêtre 9 h → 9 h) : un essai la veille ne mange plus son quota.
+  gemini-3.5-flash ≈ 20 requêtes/jour ; gemini-2.5-flash et 2.5-flash-lite indisponibles (crash test 30/11).
 
 ## Automatismes
 - `pilote.yml` : vidéo longue mar/jeu/sam (17 h 30), 1 Short par jour (18 h 30), rattrapages.

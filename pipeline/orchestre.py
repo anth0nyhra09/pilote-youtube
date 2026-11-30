@@ -106,8 +106,24 @@ class Pilote:
     def _sauve(self, nom: str, data) -> None:
         (self.dossier / f"{nom}.json").write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 
+    # agents qui renvoient {"<clé>": [...]} : si l'IA renvoie directement la liste, on la remet sous sa clé
+    LISTES = {"documentaliste": "plans", "controle_medias": "choix", "controle_image": "rejets",
+              "monteur_long": "plans", "miniaturiste": "concepts", "veilleur": "idees",
+              "veilleur_long": "idees", "directeur_artistique": "images"}
+
     def _ask(self, agent: str, user: str, **kw):
-        return self.gemini.ask_json(agent, prompt(agent), user, **kw)
+        r = self.gemini.ask_json(agent, prompt(agent), user, **kw)
+        if isinstance(r, list):  # crash test 30/11 : le documentaliste a renvoyé une liste au lieu d'un objet
+            if agent in self.LISTES:
+                log(f"  ↪ {agent} : liste reçue au lieu d'un objet, remise sous « {self.LISTES[agent]} »")
+                return {self.LISTES[agent]: r}
+            if len(r) == 1 and isinstance(r[0], dict):
+                return r[0]
+            log(f"  ! {agent} : liste reçue au lieu d'un objet")
+            return {"elements": r}
+        if r is None or not isinstance(r, dict):
+            return {}
+        return r
 
     def _ctx(self, pour: str = "tous") -> str:
         """Identité de la chaîne, carnet de leçons, stratégie de la semaine et savoir accumulé."""
