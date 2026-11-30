@@ -526,7 +526,7 @@ class Pilote:
             if qa.get("ok"):
                 break
             if prise == 0:
-                direction["consigne"] = (direction.get("consigne", "") + " " + qa.get("conseil", "")).strip()
+                direction["consigne"] = (str(direction.get("consigne") or "") + " " + str(qa.get("conseil") or "")).strip()
                 log("  ↻ nouvelle prise de voix")
         wav, moteur, qa, tempo = meilleur
         final = self.dossier / "voix.wav"
@@ -691,18 +691,26 @@ class Pilote:
         return qa
 
     def textes(self, sujet: dict, script: dict, analyse: dict, credit: str) -> dict:
-        t = self._ask("community_manager", f"Format : {sujet['format']}\nSujet : {sujet.get('sujet')}\nSignal : "
-                      f"{sujet.get('signal')}\nTitre écran : {script.get('titre_ecran')}\nTexte :\n"
-                      + "\n".join(script["phrases"]) + f"\n\nLeçons de l'analyste : {analyse.get('lecons', [])}"
-                      + self._ctx("community_manager"))
-        titre = (t.get("titre") or script.get("titre_ecran", "")).strip()
+        try:  # audit n°6 : le Short est déjà rendu, il ne doit pas être perdu faute de community manager
+            t = self._ask("community_manager", f"Format : {sujet['format']}\nSujet : {sujet.get('sujet')}\nSignal : "
+                          f"{sujet.get('signal')}\nTitre écran : {script.get('titre_ecran')}\nTexte :\n"
+                          + "\n".join(script["phrases"]) + f"\n\nLeçons de l'analyste : {analyse.get('lecons', [])}"
+                          + self._ctx("community_manager"))
+        except CleRefusee:
+            raise
+        except Exception as e:  # noqa: BLE001
+            log(f"  ! community manager indisponible ({str(e)[:100]}) : textes de secours")
+            t = {}
+        t["description"] = str(t.get("description") or "")
+        t["commentaire"] = str(t.get("commentaire") or "")
+        titre = str(t.get("titre") or script.get("titre_ecran") or sujet.get("sujet") or "").strip()
         if "#shorts" not in titre.lower():
             titre = f"{titre} #Shorts"
         t["titre"] = titre[:100]
         t["description"] = (t.get("description", "").strip() + "\n\n" + (credit + "\n" if credit else "")
                             + "Vidéos : Pexels et Pixabay (licences libres). Voix et certaines images générées par IA. "
                             "Faits vérifiés.").strip()
-        t["tags"] = [str(x)[:30] for x in t.get("tags", [])][:15]
+        t["tags"] = [str(x)[:30] for x in (t.get("tags") if isinstance(t.get("tags"), list) else [])][:15]
         nom_serie = serie(self.cfg, sujet.get("format", ""), False)
         if nom_serie:
             t["description"] += f"\n\n📁 Série « {nom_serie} » — Faits Cachés, présenté par le Gardien (personnage fictif)."

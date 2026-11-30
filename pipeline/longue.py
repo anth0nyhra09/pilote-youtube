@@ -408,8 +408,8 @@ class PiloteLong(Pilote):
         dossier = self.dossier / "voix"
         dossier.mkdir(exist_ok=True)
 
-        def synthese(b: int, idx: list[int], d: dict) -> tuple[Path, str, float]:
-            sous = dossier / f"bloc_{b:02d}"
+        def synthese(b: int, idx: list[int], d: dict, suffixe: str = "") -> tuple[Path, str, float]:
+            sous = dossier / f"bloc_{b:02d}{suffixe}"  # audit n°5 : une nouvelle prise n'écrase pas l'ancienne
             sous.mkdir(exist_ok=True)
             ph = [phrases[i] for i in idx]
             dd = {**d, "texte_dit": [dit(p) for p in ph]}
@@ -443,7 +443,8 @@ class PiloteLong(Pilote):
                     log(f"  voix {moteur} : note {qa.get('note')}/10 {qa.get('problemes') or ''}")
                     if qa.get("ok", True) or prise == 1:
                         break
-                    direction["consigne"] = (direction.get("consigne", "") + " " + qa.get("conseil", "")).strip()
+                    direction["consigne"] = (str(direction.get("consigne") or "") + " "
+                                             + str(qa.get("conseil") or "")).strip()
                     log("  ↻ nouvelle prise de voix")
                     wav, moteur, tempo = synthese(b, idx, direction)
             resultats.append((wav, moteur))
@@ -462,7 +463,7 @@ class PiloteLong(Pilote):
             mots_bloc, score = voix.horodater(self.cfg, self.compteur, wav, ph, score=True)
             if 0 <= score < 0.65 and not moteur.startswith("Edge"):
                 log(f"  ✋ bloc de voix {b + 1} incomplet ou déformé : nouvelle prise")
-                wav2, moteur2, _ = synthese(b, idx, direction)
+                wav2, moteur2, _ = synthese(b, idx, direction, "_b")
                 mots2, score2 = voix.horodater(self.cfg, self.compteur, wav2, ph, score=True)
                 if score2 > score and moteur2.split()[0] == moteur.split()[0]:
                     wav, mots_bloc = wav2, mots2
@@ -532,9 +533,9 @@ class PiloteLong(Pilote):
                         src = "stock"
                     if src == "ia":
                         ia_restantes[0] -= 1
-                p.update(source=src, requete=(d.get("requete") or "").strip(),
-                         prompt_ia=(d.get("prompt_ia") or "").strip(), intention=d.get("intention", ""),
-                         secours=(d.get("secours") or secours_chapitre or plan.get("epoque_lieu") or "").strip())
+                p.update(source=src, requete=str(d.get("requete") or "").strip(),
+                         prompt_ia=str(d.get("prompt_ia") or "").strip(), intention=str(d.get("intention") or ""),
+                         secours=str(d.get("secours") or secours_chapitre or plan.get("epoque_lieu") or "").strip())
                 if src == "ia" and not p["prompt_ia"]:
                     p["source"] = "stock"
                 if p["source"] != "ia" and not p["requete"]:
@@ -890,7 +891,7 @@ class PiloteLong(Pilote):
             except Exception as e:  # noqa: BLE001
                 log(f"  ! fond de miniature {i} : {str(e)[:100]}")
                 continue
-            faites.append(montage_long.miniature(img, c.get("texte", ""), c.get("mot_couleur", ""),
+            faites.append(montage_long.miniature(img, str(c.get("texte") or ""), str(c.get("mot_couleur") or ""),
                                                  self.dossier / f"miniature_{'AB'[i]}.jpg"))
         if not faites:  # secours : la plus belle vraie image de la vidéo + le titre écran
             source = next((p for p in plans if p.get("fichier") and not p["est_video"]), None)
@@ -961,7 +962,7 @@ class PiloteLong(Pilote):
                 f"- Wikipédia — {w} : https://fr.wikipedia.org/wiki/{w.replace(' ', '_')}" for w in wiki[:4]))
         nom_serie = serie(self.cfg, sujet.get("format", ""), True)
         entete = f"📁 {nom_serie} — un dossier du Gardien des Faits Cachés\n\n" if nom_serie else ""
-        corps = t.get("description", "").strip()
+        corps = str(t.get("description") or "").strip()
         while len(corps.encode()) > 1800:  # texte du community manager : jamais au détriment des mentions
             corps = corps[: int(len(corps) * 0.9)].rsplit(" ", 1)[0] + "…"
         description = (entete + corps + "\n\n⏱ Chapitres\n" + "\n".join(lignes)
@@ -971,19 +972,19 @@ class PiloteLong(Pilote):
             description += "\nArchives (Wikimedia Commons) :"
             for c in credits_images:
                 ligne = f"\n- {c[:140]}"
-                if len((description + ligne).encode()) <= 4500:  # marge pour l'aiguilleur et le contrôle monétisation
+                if len((description + ligne).encode()) <= 4000:  # marge pour l'aiguilleur et le contrôle monétisation
                     description += ligne
                 else:
                     self.credits_reste.append(c)
             if self.credits_reste:
                 description += "\n- (suite des crédits d'archives dans le commentaire épinglé)"
         tags, longueur = [], 0
-        for x in t.get("tags", []):
+        for x in (t.get("tags") if isinstance(t.get("tags"), list) else []):
             x = str(x).strip()[:30]
             if x and longueur + len(x) + 3 < 480:
                 tags.append(x)
                 longueur += len(x) + 3
-        commentaire = t.get("commentaire", "")
+        commentaire = str(t.get("commentaire") or "")
         if self.credits_reste:
             commentaire = (commentaire + "\n\nCrédits d'archives (Wikimedia Commons) :\n"
                            + "\n".join(f"- {c[:140]}" for c in self.credits_reste))[:9000]

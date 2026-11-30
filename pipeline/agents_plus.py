@@ -56,30 +56,34 @@ def controle_monetisation(orch, sujet: dict, plan: dict, textes: list[list[str]]
     except Exception as e:  # noqa: BLE001
         log(f"  ! contrôle monétisation impossible ({str(e)[:100]}) : vidéo continue")
         return {"constats": constats}
-    note = r.get("note")
-    note = int(note) if isinstance(note, (int, float)) or str(note).isdigit() else 7
-    risques = [x for x in r.get("risques") or [] if isinstance(x, dict)]
-    titre = re.sub(r"\s+", " ", re.sub(r"#\w+", "", str(r.get("titre_corrige") or ""))).strip()
-    if titre and titre != meta.get("titre") and 40 <= len(titre) <= 70:
-        constats.append(f"titre corrigé : « {meta.get('titre')} » → « {titre} »")
-        meta["titre"] = titre
-    ajout = str(r.get("ajout_description") or "").strip()
-    if ajout and ajout not in meta.get("description", ""):
-        meta["description"] = (meta["description"].rstrip() + "\n\n" + ajout)[:4900]
-        constats.append("précision ajoutée à la description")
-    bloquer = note <= int(c.get("seuil_blocage", 3))
-    log(f"  monétisation : {note}/10, {len(risques)} risque(s)"
-        + (f" — {'; '.join(constats)}" if constats else "") + (" — ✋ BLOQUÉE" if bloquer else ""))
-    sur_disque(orch.dossier / "controle_monetisation.json").write_text(
-        json.dumps({**r, "constats": constats}, ensure_ascii=False, indent=2), encoding="utf-8")
-    graves = [x for x in risques if x.get("gravite") == "grave"]
-    if graves or bloquer:
-        from .orchestre import notifier
+    try:  # audit n°5 : une réponse mal formée ne fait jamais échouer la vidéo
+        note = r.get("note")
+        note = int(note) if isinstance(note, (int, float)) or str(note).isdigit() else 7
+        risques = [x for x in r.get("risques") or [] if isinstance(x, dict)]
+        titre = re.sub(r"\s+", " ", re.sub(r"#\w+", "", str(r.get("titre_corrige") or ""))).strip()
+        if titre and titre != meta.get("titre") and 40 <= len(titre) <= 70:
+            constats.append(f"titre corrigé : « {meta.get('titre')} » → « {titre} »")
+            meta["titre"] = titre
+        ajout = str(r.get("ajout_description") or "").strip()
+        if ajout and ajout not in meta.get("description", ""):
+            meta["description"] = (meta["description"].rstrip() + "\n\n" + ajout)[:4900]
+            constats.append("précision ajoutée à la description")
+        bloquer = note <= int(c.get("seuil_blocage", 3))
+        log(f"  monétisation : {note}/10, {len(risques)} risque(s)"
+            + (f" — {'; '.join(constats)}" if constats else "") + (" — ✋ BLOQUÉE" if bloquer else ""))
+        sur_disque(orch.dossier / "controle_monetisation.json").write_text(
+            json.dumps({**r, "constats": constats}, ensure_ascii=False, indent=2), encoding="utf-8")
+        graves = [x for x in risques if x.get("gravite") == "grave"]
+        if graves or bloquer:
+            from .orchestre import notifier
 
-        notifier("⚠️ Contrôle monétisation : " + ("vidéo BLOQUÉE" if bloquer else "risque à regarder")
-                 + f" ({note}/10)\n« {meta.get('titre')} »\n"
-                 + "\n".join(f"• {x.get('type')} : {x.get('detail', '')[:150]}" for x in (graves or risques)[:3]))
-    return {"note": note, "risques": risques, "constats": constats, "bloquer": bloquer}
+            notifier("⚠️ Contrôle monétisation : " + ("vidéo BLOQUÉE" if bloquer else "risque à regarder")
+                     + f" ({note}/10)\n« {meta.get('titre')} »\n"
+                     + "\n".join(f"• {x.get('type')} : {str(x.get('detail') or '')[:150]}" for x in (graves or risques)[:3]))
+        return {"note": note, "risques": risques, "constats": constats, "bloquer": bloquer}
+    except Exception as e:  # noqa: BLE001
+        log(f"  ! contrôle monétisation : réponse inexploitable ({str(e)[:100]}) : vidéo continue")
+        return {"constats": constats}
 
 
 # ---------------------------------------------------------------------------------------------- aiguilleur

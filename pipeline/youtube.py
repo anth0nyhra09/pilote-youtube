@@ -209,7 +209,7 @@ class YouTube:
             return
         r = requests.post(f"{API}/commentThreads", params={"part": "snippet"}, headers=self._h(), timeout=30,
                           json={"snippet": {"videoId": video_id,
-                                            "topLevelComment": {"snippet": {"textOriginal": texte[:1000]}}}})
+                                            "topLevelComment": {"snippet": {"textOriginal": texte[:9500]}}}})
         if r.status_code >= 300:
             log(f"  ! premier commentaire non posté ({r.status_code}) : {r.text[:150]}")
 

@@ -350,7 +350,7 @@ modeles:
   # Ordre = du plus performant au moins performant (Anthony, 30/11) : flash éprouvés, puis flash plus récents (souvent
   # surchargés : abandonnés après 2 échecs dans le run, ≈ 1 à 2 min perdues au pire), puis les « lite », puis Gemma.
   texte: [gemini-3.5-flash, gemini-3-flash-preview, gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash-lite, gemini-3.1-flash-lite, gemini-3.1-flash-lite-preview, gemini-flash-lite-latest]
-  recherche: [gemini-3.5-flash]
+  recherche: []  # audit n°5 : refusée en gratuit → plus tentée (vérification sur les sources fournies)
   # SECOURS (Anthony, 30/11 : « plus de marge sans dégrader la qualité ») : utilisés SEULEMENT quand tous les modèles
   # « texte » ci-dessus sont épuisés ou en panne, et jamais pour les agents qui regardent une image, un son ou une
   # vidéo. Gemma = même clé Gemini, quota séparé bien plus large ; github: = GitHub Models, jeton Actions (gratuit).

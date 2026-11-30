@@ -4,6 +4,7 @@ from __future__ import annotations
 import base64
 import io
 import re
+import threading
 import time
 import wave
 from pathlib import Path
@@ -11,6 +12,8 @@ from pathlib import Path
 import requests
 
 from .config import CleRefusee, Compteur, QuotaEpuise, extract_json, log, mock_mode, secret
+
+_VERROU_QUOTAS = threading.Lock()
 
 BASE = "https://generativelanguage.googleapis.com/v1beta/models"
 GITHUB_MODELS = "https://models.github.ai/inference/chat/completions"
@@ -60,7 +63,10 @@ class Gemini:
         try:
             dossier = self._fichier_quotas().parent
             for f in dossier.glob("*.json") if dossier.exists() else []:
-                q = json.loads(f.read_text(encoding="utf-8"))
+                try:
+                    q = json.loads(f.read_text(encoding="utf-8"))
+                except Exception:  # noqa: BLE001  (audit n°5 : un fichier abîmé n'efface pas les autres)
+                    continue
                 if q.get("fenetre") != self.quotas["fenetre"]:
                     continue
                 if f == self._fichier_quotas():
@@ -79,15 +85,16 @@ class Gemini:
         from .config import sur_disque
 
         try:
-            if self.quotas.get("fenetre") != self._fenetre():
-                self.quotas = {"fenetre": self._fenetre(), "appels": {}, "epuises": []}
-            if epuise:
-                if model not in self.quotas["epuises"]:
-                    self.quotas["epuises"].append(model)
-            else:
-                self.quotas["appels"][model] = self.quotas["appels"].get(model, 0) + 1
-            sur_disque(self._fichier_quotas()).write_text(json.dumps(self.quotas, ensure_ascii=False, indent=1),
-                                                          encoding="utf-8")
+            with _VERROU_QUOTAS:  # audit n°5 : plusieurs fils écrivent ce fichier en même temps
+                if self.quotas.get("fenetre") != self._fenetre():
+                    self.quotas = {"fenetre": self._fenetre(), "appels": {}, "epuises": []}
+                if epuise:
+                    if model not in self.quotas["epuises"]:
+                        self.quotas["epuises"].append(model)
+                else:
+                    self.quotas["appels"][model] = self.quotas["appels"].get(model, 0) + 1
+                sur_disque(self._fichier_quotas()).write_text(json.dumps(self.quotas, ensure_ascii=False, indent=1),
+                                                              encoding="utf-8")
         except Exception:  # noqa: BLE001
             pass
 
@@ -290,7 +297,8 @@ class Gemini:
               "monteur_long": "plans", "monteur": "plans", "miniaturiste": "concepts", "veilleur": "idees",
               "veilleur_long": "idees", "directeur_artistique": "images", "repondeur": "reponses",
               "coach": "tactiques", "autopsie": "regles", "stratege": "regles_apprises", "statisticien": "actions",
-              "traducteur": "langues", "programmateur_series": "episodes", "controle_monetisation": "risques"}
+              "traducteur": "langues", "programmateur_series": "episodes", "controle_monetisation": "risques",
+              "redacteur": "phrases", "scenariste": "phrases", "verificateur": "verdicts"}
 
     def ask_json(self, agent: str, system: str, user: str, **kw) -> dict:
         """Toujours un dict (jamais une liste ni None) : aucun agent ne peut faire planter le code par sa forme."""
@@ -302,7 +310,8 @@ class Gemini:
             txt = self.ask(agent, system, user + "\n\nRéponds UNIQUEMENT avec le JSON demandé.", **kw)
             r = extract_json(txt)
         if isinstance(r, list):
-            if len(r) == 1 and isinstance(r[0], dict) and agent not in self.LISTES:
+            # audit n°6 : [{"phrases": [...]}] = l'objet entier mis dans une liste → on le déballe
+            if len(r) == 1 and isinstance(r[0], dict) and (agent not in self.LISTES or self.LISTES[agent] in r[0]):
                 return r[0]
             cle = self.LISTES.get(agent, "elements")
             log(f"  ↪ {agent} : liste reçue au lieu d'un objet, remise sous « {cle} »")
