@@ -60,6 +60,8 @@ identite:
 
 # --- Objectif : le Programme Partenaire YouTube (monétisation) -----------------------------
 objectif:
+  abonnes_palier1: 500          # objectif n° 1 (CLAUDE.md) : palier 1 YPP = 500 abonnés + 3 000 h de longues sur 12 mois
+  heures_palier1: 3000
   abonnes: 1000
   heures_longues: 4000           # heures de visionnage des vidéos longues sur 365 jours (les Shorts ne comptent pas)
   heures_longues_2027: 8000      # seuil annoncé à partir du 1er février 2027

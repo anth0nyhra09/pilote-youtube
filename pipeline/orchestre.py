@@ -121,7 +121,16 @@ class Pilote:
         try:
             c = contexte_agents(self.cfg, pour)
         except Exception:  # noqa: BLE001
-            return ""
+            c = ""
+        # audit 30/11 n°2 : les actions du Statisticien (avant production) vont à l'agent qu'elles visent
+        from .identite import ALIAS
+
+        proches = {pour, "tous", *ALIAS.get(pour, ())}
+        acts = [x for x in getattr(self, "actions_stat", []) if isinstance(x, dict)
+                and (pour == "tous" or str(x.get("agent", "tous")) in proches)]
+        if acts:
+            c += "\n\nActions du Statisticien pour CETTE vidéo (chiffres du jour) :\n" + "\n".join(
+                f"- {x.get('action')} (preuve : {x.get('preuve', '')})" for x in acts[:5])
         return f"\n\n# Ligne de la chaîne, leçons et stratégie\n{c}" if c else ""
 
     @property
@@ -170,7 +179,7 @@ class Pilote:
                          "(formulaire gratuit, voir INSTALL_CLAUDE.md, étape « audit »).")
 
     def relancer_videos(self) -> None:
-        """Le Relanceur : une vidéo longue qui décolle mal après 2 jours reçoit un nouveau titre et la miniature B.
+        """Le Relanceur : une vidéo longue qui décolle mal après 72 h (jamais avant : règle d'Anthony) reçoit un nouveau titre et la miniature B.
         Une seule fois par vidéo ; la comparaison se fait en vues par heure avec les autres vidéos longues."""
         r_cfg = self.cfg.get("relance") or {}
         if not r_cfg.get("actif") or not self.yt:
@@ -238,10 +247,9 @@ class Pilote:
                 log(f"  ! statisticien : {str(e)[:150]}")
                 s = {}
             if s:
+                self.actions_stat = [x for x in s.get("actions") or [] if isinstance(x, dict)]
                 a["statisticien"] = {k: s.get(k) for k in ("constats", "actions", "experiences")}
-                a["lecons"] = list(a.get("lecons") or []) + [
-                    f"{x.get('action')} (pour {x.get('agent')} ; preuve : {x.get('preuve')})"
-                    for x in (s.get("actions") or []) if isinstance(x, dict)][:4]
+                # (les actions ne passent plus par « lecons » : _ctx les donne à l'agent qu'elles visent)
                 log(f"  statisticien : {len(s.get('actions') or [])} action(s) pour cette vidéo")
         return a
 
@@ -458,8 +466,14 @@ class Pilote:
         for tour in range(self.cfg["garde_fous"]["tours_verification"] + 1):
             script["phrases"] = [p for p in script.get("phrases") or [] if isinstance(p, str)]
             texte = "\n".join(f"{i}. {p}" for i, p in enumerate(script["phrases"], 1))
-            v = self._ask("verificateur", f"Sujet : {sujet.get('sujet')}\n\nScript :\n{texte}\n\n"
-                          f"Sources de référence :\n{contexte or '(aucune)'}", web=True)
+            try:
+                v = self._ask("verificateur", f"Sujet : {sujet.get('sujet')}\n\nScript :\n{texte}\n\n"
+                              f"Sources de référence :\n{contexte or '(aucune)'}", web=True, temperature=0.2)
+            except CleRefusee:
+                raise
+            except Exception as e:  # noqa: BLE001  (audit 30/11 n°2 : quota épuisé ≠ Short perdu)
+                log(f"  ! vérificateur indisponible ({str(e)[:100]}) : texte gardé tel quel")
+                return script
             self._sauve(f"{nom}_{tour + 1}", v)
             pb = [x for x in v.get("verdicts") or [] if isinstance(x, dict) and x.get("verdict") in ("imprecis", "faux")]
             if not pb:
@@ -604,8 +618,14 @@ class Pilote:
             attendu = "\n".join(f"{k} : phrase « {phrases[x['phrase']]} » — "
                                 + (f"vraie vidéo « {x.get('stock')} »" if x["genre"] != "ia" else x["prompt"][:160])
                                 for k, x in enumerate(imgs))
-            qa = self._ask("controle_image", f"Ce que chaque image doit montrer :\n{attendu}", fichiers=[planche])
-            rejets = [r for r in qa.get("rejets", []) if isinstance(r, dict)
+            try:
+                qa = self._ask("controle_image", f"Ce que chaque image doit montrer :\n{attendu}", fichiers=[planche])
+            except CleRefusee:
+                raise
+            except Exception as e:  # noqa: BLE001
+                log(f"  ! contrôle image impossible ({str(e)[:100]}) : images gardées")
+                break
+            rejets = [r for r in qa.get("rejets") or [] if isinstance(r, dict)
                       and str(r.get("index", "")).isdigit() and int(r["index"]) < len(imgs)]
             log(f"  contrôle image (tour {tour + 1}) : {len(rejets)} rejet(s)")
             if not rejets:
@@ -653,8 +673,14 @@ class Pilote:
                                                                   abs(inf["duree_image"] - total)) > 0.3:
             raise RuntimeError(f"vidéo hors format : {inf}")
         planche = montage.planche_video(video, total, self.dossier / "planche_video.jpg")
-        qa = self._ask("controle_final", f"Titre écran : {script.get('titre_ecran')}\nTexte :\n"
-                       + "\n".join(script["phrases"]), fichiers=[planche])
+        try:
+            qa = self._ask("controle_final", f"Titre écran : {script.get('titre_ecran')}\nTexte :\n"
+                           + "\n".join(script["phrases"]), fichiers=[planche])
+        except CleRefusee:
+            raise
+        except Exception as e:  # noqa: BLE001  (contrôles techniques déjà passés ci-dessus)
+            log(f"  ! contrôle final IA impossible ({str(e)[:100]}) : contrôles techniques seuls")
+            qa = {"publier": True, "note": None, "problemes": ["contrôle IA impossible (quota)"]}
         qa["technique"] = inf
         return qa
 

@@ -45,6 +45,12 @@ def mesures(videos: list[dict], aujourd: dt.date | None = None) -> list[dict]:
         m = {"id": v.get("id"), "titre": (v.get("titre") or "")[:70], "type": v.get("type"), "publie": v["publie"][:10],
              "age_j": age_j, "format": v.get("format"), "modele": v.get("modele"), "duree_s": v.get("duree_s"), "vues": vues,
              "vues_par_jour": round(vues / max(age_j, 1), 1)}
+        try:  # audit 30/11 n°2 : âge exact en heures (« plus de 72 h » ne doit pas compter des vidéos de 49 h)
+            pub = dt.datetime.fromisoformat(str(v["publie"]).replace("Z", "+00:00"))
+            pub = pub if pub.tzinfo else pub.replace(tzinfo=dt.timezone.utc)
+            m["age_h"] = round((dt.datetime.now(dt.timezone.utc) - pub).total_seconds() / 3600, 1)
+        except Exception:  # noqa: BLE001
+            m["age_h"] = age_j * 24
         if v.get("retention_pct") is not None:
             m["retention_pct"] = v["retention_pct"]
         if v.get("duree_moy_s") is not None:
@@ -66,7 +72,8 @@ def experiences(cfg: dict, ms: list[dict]) -> list[dict]:
     age_min, n_min = st.get("age_min_heures", 72) / 24, st.get("min_videos_par_groupe", 3)
     out = []
     for e in st.get("experiences", []):
-        groupe = [m for m in ms if m["type"] == e.get("type", "short") and m["age_j"] >= age_min]
+        groupe = [m for m in ms if m["type"] == e.get("type", "short")
+                  and m.get("age_h", m["age_j"] * 24) >= age_min * 24]
         avant = [m for m in groupe if m["publie"] < e["depuis"]]
         apres = [m for m in groupe if m["publie"] >= e["depuis"]]
         r = {"id": e["id"], "nom": e["nom"], "note": e.get("note", ""), "depuis": e["depuis"], "videos_avant": len(avant),
@@ -224,7 +231,9 @@ def lancer(cfg: dict, gem, yt=None, videos: list[dict] | None = None, prochaine:
         r = {}
     t["interpretation"] = r
     t["texte"] = texte
-    sur_disque(SORTIE).write_text(json.dumps(t, ensure_ascii=False, indent=2), encoding="utf-8")
+    # audit 30/11 n°2 : l'analyse d'avant production ne doit pas écraser celle du bilan du lundi
+    sortie = SORTIE if regles else SORTIE.with_name("avant_production.json")
+    sur_disque(sortie).write_text(json.dumps(t, ensure_ascii=False, indent=2), encoding="utf-8")
     if regles and r.get("regles"):  # le carnet n'est enrichi qu'au bilan du lundi
         from .identite import ajouter_lecons
 

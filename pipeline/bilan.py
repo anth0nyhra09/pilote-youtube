@@ -73,7 +73,8 @@ def chiffres_chaine(yt: YouTube, cfg: dict) -> dict:
         "heures_longues_365j": round(heures, 1), "heures_objectif": seuil_h,
         "heures_pct": round(100 * heures / seuil_h, 2),
         "heures_objectif_apres_2027": o["heures_longues_2027"],
-        "vues_shorts_90j": int(vues_shorts), "vues_shorts_objectif": o["vues_shorts_90j"]}
+        "vues_shorts_90j": int(vues_shorts), "vues_shorts_objectif": o["vues_shorts_90j"],
+        "abonnes_palier1": o.get("abonnes_palier1", 500), "heures_palier1": o.get("heures_palier1", 3000)}
     return r
 
 
@@ -118,7 +119,11 @@ def autopsie(g: Gemini, videos: list[dict]) -> dict:
     for t in ("short", "longue"):
         du_type = [v for v in videos if v["type"] == t and not jeune(v)]
         if len(du_type) >= 2:
-            tri = sorted(du_type, key=lambda v: -v["vues_par_jour"])
+            # audit 30/11 n°2 : Shorts jugés en abonnés pour 1 000 vues, longues en heures regardées (Anthony)
+            if t == "short":
+                tri = sorted(du_type, key=lambda v: -(1000 * (v.get("abonnes_gagnes") or 0) / max(v.get("vues") or 0, 1)))
+            else:
+                tri = sorted(du_type, key=lambda v: -((v.get("vues") or 0) * (v.get("duree_moy_s") or 0)))
             for v in (tri[0], tri[-1]):
                 a_regarder.append((f"https://www.youtube.com/watch?v={v['id']}", 0, min(v.get("duree_s") or 60, 180)))
     try:
@@ -352,7 +357,10 @@ def lancer(cfg: dict) -> int:
     sem = (ch.get("semaine") or {}) if isinstance(ch.get("semaine"), dict) else {}
     lignes = ["📊 Bilan de la semaine — Faits Cachés"]
     if mo:
-        lignes += [f"Abonnés : {mo['abonnes']} / {mo['abonnes_objectif']} ({mo['abonnes_pct']} %)",
+        p1a, p1h = mo.get("abonnes_palier1", 500), mo.get("heures_palier1", 3000)
+        lignes += [f"🎯 Palier 1 (objectif n° 1) : {mo['abonnes']} / {p1a} abonnés ({round(100 * mo['abonnes'] / p1a, 1)} %), "
+                   f"{mo['heures_longues_365j']} / {p1h} h de longues ({round(100 * mo['heures_longues_365j'] / p1h, 2)} %)",
+                   f"Abonnés : {mo['abonnes']} / {mo['abonnes_objectif']} ({mo['abonnes_pct']} %)",
                    f"Heures vidéos longues (12 mois) : {mo['heures_longues_365j']} / {mo['heures_objectif']} "
                    f"({mo['heures_pct']} %)"]
     for k, nom_t in (("longues", "Vidéos longues"), ("shorts", "Shorts")):

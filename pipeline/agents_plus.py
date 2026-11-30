@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import re
 
 from .config import DATA, log, mock_mode, prompt, sur_disque
 
@@ -51,15 +52,15 @@ def controle_monetisation(orch, sujet: dict, plan: dict, textes: list[list[str]]
                       "Voix : synthèse vocale (IA déclarée à YouTube : containsSyntheticMedia=true).\n"
                       "Présentateur : le Gardien des Faits Cachés, personnage fictif déclaré.\n\n"
                       f"Description :\n{meta.get('description', '')[:2500]}\n\nTexte complet de la voix off :\n"
-                      f"{texte[:14000]}")
+                      f"{texte[:14000]}", temperature=0.2)
     except Exception as e:  # noqa: BLE001
         log(f"  ! contrôle monétisation impossible ({str(e)[:100]}) : vidéo continue")
         return {"constats": constats}
     note = r.get("note")
     note = int(note) if isinstance(note, (int, float)) or str(note).isdigit() else 7
     risques = [x for x in r.get("risques") or [] if isinstance(x, dict)]
-    titre = str(r.get("titre_corrige") or "").strip()
-    if titre and titre != meta.get("titre") and 20 <= len(titre) <= 100:
+    titre = re.sub(r"\s+", " ", re.sub(r"#\w+", "", str(r.get("titre_corrige") or ""))).strip()
+    if titre and titre != meta.get("titre") and 40 <= len(titre) <= 70:
         constats.append(f"titre corrigé : « {meta.get('titre')} » → « {titre} »")
         meta["titre"] = titre
     ajout = str(r.get("ajout_description") or "").strip()
@@ -87,6 +88,7 @@ def derniere_longue(histo: list[dict]) -> dict | None:
     maintenant = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     for h in reversed(histo):
         if (h.get("type") == "longue" and h.get("video_id") and h.get("video_id") != "TEST_VIDEO_ID"
+                and not h.get("verrouillee")
                 and h.get("statut") in ("publiee", "programmee") and (h.get("publication") or "") <= maintenant):
             return h
     return None
@@ -112,6 +114,7 @@ def liens_longue(cfg: dict, histo: list[dict], serie_nom: str) -> str:
         maintenant = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         meme = next((x for x in reversed(histo) if x.get("type") == "longue" and x.get("serie") == serie_nom
                      and x.get("video_id") not in (None, "TEST_VIDEO_ID") and x.get("statut") in ("publiee", "programmee")
+                     and not x.get("verrouillee")
                      and (x.get("publication") or "") <= maintenant), None) or h
         lignes.append(f"▶ Le dossier précédent : {meme.get('titre', '')} https://youtu.be/{meme['video_id']}")
     try:

@@ -159,7 +159,7 @@ class YouTube:
             raise RuntimeError(f"YouTube a forcé la vidéo d'essai en « {vis} » : demander l'audit de l'API (voir INSTALL)")
         return "envoi autorisé (vidéo d'essai non répertoriée, supprimée aussitôt)"
 
-    def commenter(self, video_id: str, texte: str) -> None:
+    def _commenter_brut(self, video_id: str, texte: str) -> None:
         if mock_mode() or not texte:
             return
         r = requests.post(f"{API}/commentThreads", params={"part": "snippet"}, headers=self._h(), timeout=30,
@@ -223,7 +223,7 @@ class YouTube:
             return None
         return r.json().get("id")
 
-    def miniature(self, video_id: str, jpg: Path) -> bool:
+    def _miniature_brut(self, video_id: str, jpg: Path) -> bool:
         """Miniature personnalisée (la chaîne doit être validée par téléphone une fois)."""
         if mock_mode():
             log(f"  [test] miniature simulée : {jpg.name}")
@@ -236,7 +236,7 @@ class YouTube:
         log("  ✓ miniature en ligne")
         return True
 
-    def sous_titres(self, video_id: str, srt: Path) -> bool:
+    def _sous_titres_brut(self, video_id: str, srt: Path) -> bool:
         if mock_mode():
             log(f"  [test] sous-titres simulés : {srt.name}")
             return True
@@ -388,6 +388,34 @@ class YouTube:
             return True
         except Exception as e:  # noqa: BLE001
             log(f"  ! playlist « {serie} » : {str(e)[:150]}")
+            return False
+
+    # audit 30/11 n°2 : après l'envoi de la vidéo, un délai réseau sur ces appels secondaires ne doit pas faire croire
+    # que la vidéo n'est pas publiée (ni faire perdre playlist, traductions et commentaire épinglé)
+    def commenter(self, video_id: str, texte: str) -> None:
+        try:
+            self._commenter_brut(video_id, texte)
+        except CleRefusee:
+            raise
+        except Exception as e:  # noqa: BLE001
+            log(f"  ! premier commentaire non posté : {str(e)[:150]}")
+
+    def miniature(self, video_id: str, jpg: Path) -> bool:
+        try:
+            return self._miniature_brut(video_id, jpg)
+        except CleRefusee:
+            raise
+        except Exception as e:  # noqa: BLE001
+            log(f"  ! miniature non envoyée : {str(e)[:150]}")
+            return False
+
+    def sous_titres(self, video_id: str, srt: Path) -> bool:
+        try:
+            return self._sous_titres_brut(video_id, srt)
+        except CleRefusee:
+            raise
+        except Exception as e:  # noqa: BLE001
+            log(f"  ! sous-titres non envoyés : {str(e)[:150]}")
             return False
 
     def localiser(self, video_id: str, loc: dict[str, dict]) -> bool:

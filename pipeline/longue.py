@@ -45,6 +45,13 @@ class PiloteLong(Pilote):
         maintenant = dt.datetime.now(PARIS)
         deja = any(h.get("date") == maintenant.date().isoformat() and h.get("statut") in ("publiee", "programmee", "fabriquee")
                    for h in self.mes_videos)
+        # audit 30/11 n°2 : une vidéo bloquée par un contrôle a droit à UN nouvel essai (autre sujet) ; après deux
+        # blocages le même jour, on s'arrête pour ne pas manger les neurones et le quota du Short
+        bloquees = sum(1 for h in self.mes_videos
+                       if h.get("date") == maintenant.date().isoformat() and h.get("statut") == "bloquee")
+        if bloquees >= 2 and not self.forcer:
+            log("  2 vidéos longues bloquées aujourd'hui par les contrôles : pas de 3e essai")
+            return None
         if self.forcer:
             return 0
         if not self.L.get("actif") or deja:
@@ -100,6 +107,21 @@ class PiloteLong(Pilote):
         return sujet
 
     # ------------------------------------------------------------------ 3. plan + rédaction + vérification
+    def _teasing(self) -> str:
+        """Dernier chapitre : donner envie d'ouvrir le dossier suivant (l'API ne permet pas les écrans de fin)."""
+        t = ""
+        try:
+            from .agents_plus import episode_du_jour
+            from .identite import STRATEGIE, _lire
+
+            e = episode_du_jour(_lire(STRATEGIE, {})) or {}
+            t = e.get("teasing_suivant") or ""
+        except Exception:  # noqa: BLE001
+            pass
+        return ("Renvoi vers le dossier suivant : avant la question au public, UNE phrase qui donne envie d'ouvrir un "
+                "autre dossier de la chaîne" + (f" (annonce prévue : « {t} »)" if t else
+                                                 " (sans promettre de date ni de sujet précis)") + ".\n")
+
     def _episode(self) -> str:
         """Épisode prévu aujourd'hui par le programmateur de séries (bilan du lundi), s'il y en a un."""
         try:
@@ -155,7 +177,7 @@ class PiloteLong(Pilote):
         "montage": ("le Gardien commente son propre montage comme s'il montait la vidéo en direct (ex. : « J'arrête le "
                     "montage une seconde… », « Regarde bien ce plan. »)", None, None),
         "cloture": ("le Gardien referme le dossier (variation libre de « Dossier refermé. Mais d'autres attendent dans "
-                    "les archives. »), puis pose la question au public", None, "cloture"),
+                    "les archives. »), donne envie d'ouvrir le dossier suivant, puis pose la question au public", None, "cloture"),
     }
 
     def apparitions_gardien(self, n: int, abo: int) -> dict[int, str]:
@@ -255,6 +277,7 @@ class PiloteLong(Pilote):
                        f"Dernier chapitre : {'oui' if i == len(chapitres) - 1 else 'non'}\n"
                        f"Appel à l'abonnement à la fin de ce chapitre : {'oui' if abo == i else 'non'}\n"
                        f"Fin du chapitre précédent : {precedent}\nMots visés : {cible}\n"
+                       + (self._teasing() if i == len(chapitres) - 1 else "")
                        + self.consigne_gardien(i, len(chapitres)) + ctx)
             phrases: list[str] = []
             proposees = None
@@ -289,7 +312,7 @@ class PiloteLong(Pilote):
             try:
                 v = self._ask("verificateur", f"Sujet : {sujet.get('sujet')}\n\nScript ({len(a_verifier)} phrases) :\n"
                               f"{lignes}\n\nSources de référence :\n{contexte or '(aucune)'}\n\n"
-                              "Script long : dans « verdicts », ne liste QUE les phrases imprecis ou faux.", web=True)
+                              "Script long : dans « verdicts », ne liste QUE les phrases imprecis ou faux.", web=True, temperature=0.2)
             except Exception as e:  # noqa: BLE001
                 log(f"  ! vérification impossible ({str(e)[:100]}) : texte gardé tel quel")
                 break
@@ -327,7 +350,8 @@ class PiloteLong(Pilote):
                               "Texte (début et mots difficiles) :\n" + " ".join(phrases)[:6000])
         direction.setdefault("vitesse_edge", "+6%")
         self._sauve("direction_voix", direction)
-        prononce = {k: v for k, v in (direction.get("prononciations") or {}).items()
+        pr = direction.get("prononciations")
+        prononce = {k: v for k, v in (pr if isinstance(pr, dict) else {}).items()
                     if isinstance(k, str) and isinstance(v, str) and k.strip() and len(k) < 40}
 
         def dit(p: str) -> str:
@@ -465,7 +489,9 @@ class PiloteLong(Pilote):
                 except Exception as e:  # noqa: BLE001  (audit 30/11 : quota texte épuisé en fin de run = vidéo perdue)
                     log(f"  ! documentaliste chapitre {c} impossible ({str(e)[:100]}) : images d'archive/stock par défaut")
                     doc = {}
-            par_k = {int(d["k"]): d for d in doc.get("plans", []) if isinstance(d, dict) and str(d.get("k")).isdigit()}
+            mes_k = {p["k"] for p in mes}  # le lot du documentaliste couvre 3 chapitres : on ne garde que celui-ci
+            par_k = {int(d["k"]): d for d in doc.get("plans") or [] if isinstance(d, dict) and str(d.get("k")).isdigit()
+                     and int(d["k"]) in mes_k}
             secours_chapitre = next((d.get("secours") for d in par_k.values() if d.get("secours")), "")
             for p in mes:
                 d = par_k.get(p["k"], {})
@@ -493,19 +519,37 @@ class PiloteLong(Pilote):
                 with verrou:
                     p["candidats"] = [x for x in cands if x["id"] not in utilises][:3]
             groupes = [(str(p["k"]), p["candidats"]) for p in mes if p["candidats"]]
-            choix: dict[int, str] = {}
+            etat[c] = {"mes": mes}
             if groupes:
                 medias.apercus([x for _, g in groupes for x in g], dossier / "apercus")
-                planche = medias.planche_candidats(groupes, dossier / f"planche_ch{c:02d}.jpg")
-                lignes = "\n".join(f"{p['k']} : « {phrases[p['phrase']]} » — intention : {p.get('intention', '')}"
-                                   for p in mes if p["candidats"])
-                try:
-                    qa = self._ask("controle_medias", f"Sujet : {sujet.get('sujet')}\nÉpoque/lieu : "
-                                   f"{plan.get('epoque_lieu')}\n\nPlans :\n{lignes}", fichiers=[planche])
-                    choix = {int(x["k"]): str(x.get("choix", "a")) for x in qa.get("choix", [])
-                             if isinstance(x, dict) and str(x.get("k")).isdigit()}
-                except Exception as e:  # noqa: BLE001
-                    log(f"  ! contrôle médias chapitre {c} impossible ({str(e)[:100]}) : premier choix gardé")
+                etat[c]["planche"] = medias.planche_candidats(groupes, dossier / f"planche_ch{c:02d}.jpg")
+                etat[c]["lignes"] = "\n".join(
+                    f"{p['k']} : « {phrases[p['phrase']]} » — intention : {p.get('intention', '')}"
+                    for p in mes if p["candidats"])
+
+        # audit 30/11 n°2 : contrôle médias sur 3 chapitres par appel (3 planches dans la même requête)
+        etat: dict[int, dict] = {}
+        choix: dict[int, str] = {}
+
+        def controle(cs: list[int]) -> None:
+            cs = [c for c in cs if etat.get(c, {}).get("planche")]
+            if not cs:
+                return
+            try:
+                qa = self._ask("controle_medias", f"Sujet : {sujet.get('sujet')}\nÉpoque/lieu : "
+                               f"{plan.get('epoque_lieu')}\n{len(cs)} planche(s), dans l'ordre : chapitres {cs}.\n\n"
+                               + "\n\n".join(f"Planche {i + 1} — plans :\n{etat[c]['lignes']}" for i, c in enumerate(cs)),
+                               fichiers=[etat[c]["planche"] for c in cs])
+                with verrou:
+                    choix.update({int(x["k"]): str(x.get("choix", "a")) for x in qa.get("choix") or []
+                                  if isinstance(x, dict) and str(x.get("k")).isdigit()})
+            except CleRefusee:
+                raise
+            except Exception as e:  # noqa: BLE001
+                log(f"  ! contrôle médias chapitres {cs} impossible ({str(e)[:100]}) : premier choix gardé")
+
+        def telecharger_ch(c: int) -> None:
+            mes = (etat.get(c) or {}).get("mes") or []
             # téléchargement du choix (ou du suivant si déjà pris / en échec)
             for p in mes:
                 if p["source"] == "ia":
@@ -570,6 +614,10 @@ class PiloteLong(Pilote):
             list(ex.map(pre, [tous[i:i + 3] for i in range(0, len(tous), 3)]))
         with ThreadPoolExecutor(max_workers=2) as ex:
             list(ex.map(chapitre, tous))
+        with ThreadPoolExecutor(max_workers=2) as ex:
+            list(ex.map(controle, [tous[i:i + 3] for i in range(0, len(tous), 3)]))
+        with ThreadPoolExecutor(max_workers=2) as ex:
+            list(ex.map(telecharger_ch, tous))
 
         # images IA (reconstitutions) en parallèle
         def ia(p: dict) -> None:
