@@ -1,44 +1,43 @@
 {
-  "format_conseille": "top_classement",
-  "explorer": true,
+  "format_conseille": "recit_documentaire",
+  "explorer": false,
   "themes_qui_marchent": [],
   "themes_a_eviter": [],
-  "lecons": [
-    "Concevoir une structure narrative solide pour la première vidéo longue afin de sécuriser la rétention dès les 30 premières secondes. (pour architecte ; preuve : Meilleure rétention observée sur les formats courts : 90.2 % regardé (52 s en moyenne) sur le Short Black Friday (58 s).)",
-    "Rédiger un script engageant pour la vidéo longue en intégrant des promesses fortes dès l'introduction. (pour redacteur ; preuve : Les thématiques fortes (Tour Eiffel à 68.8 % regardé et 50 s en moyenne) captent davantage l'attention.)",
-    "Préparer le rythme de montage de la vidéo longue avec des ré-accroches visuelles régulières pour éviter la fuite au milieu de vidéo. (pour monteur_long ; preuve : Les durées moyennes regardées sur les Shorts s'échelonnent de 32 s (47.1 %) à 52 s (90.2 %).)"
-  ],
-  "resume": "Pas encore assez de vidéos mesurées : phase de test des formats.",
+  "lecons": [],
+  "resume": "Format prioritaire du bilan de la semaine.",
   "statisticien": {
     "constats": [
-      "Le Short « POV Tour Eiffel » (73 s) enregistre le plus grand volume de vues (1744 vues, 134.2/jour) et le temps d'attention le plus long (50 s en moyenne, 68.8 % regardé) avec 1.1 abonnés/1 000 vues.",
-      "Le Short « Black Friday » (58 s) détient le meilleur taux de rétention (90.2 % regardé, 52 s en moyenne), mais avec 30.5 vues/jour et 0.0 abonnés/1 000 vues.",
-      "Seuls deux Shorts sur quatre (« tour Eiffel » et « été 98 ») convertissent en abonnés avec 1.1 abonnés/1 000 vues, contre 0.0 pour « gladiateur » et « Black Friday ».",
-      "La vidéo du 2026-11-29 (« Tunnel sous la Manche », 37 s) ayant 1 j d'ancienneté (904.0 vues/jour), ses données de rétention (? %, ? s) ne sont pas encore exploitables.",
-      "Aucune vidéo longue n'est encore publiée, le compteur pour l'objectif des 3 000 heures de visionnage est à 0 h."
+      "Aucune vidéo longue publiée pour l'instant (0 heures et 0 abonnés long terme).",
+      "Deux Shorts publiés récemment mais de moins de 72 h (Tunnel sous la Manche à 1000 vues/jour et Malpasset à 6 vues/jour), donc non conclusibles.",
+      "Toutes les expériences en cours affichent 0 vidéos après de plus de 72 h, rendant l'évaluation impossible pour le moment."
     ],
     "actions": [
       {
-        "action": "Concevoir une structure narrative solide pour la première vidéo longue afin de sécuriser la rétention dès les 30 premières secondes.",
-        "agent": "architecte",
-        "preuve": "Meilleure rétention observée sur les formats courts : 90.2 % regardé (52 s en moyenne) sur le Short Black Friday (58 s)."
-      },
-      {
-        "action": "Rédiger un script engageant pour la vidéo longue en intégrant des promesses fortes dès l'introduction.",
-        "agent": "redacteur",
-        "preuve": "Les thématiques fortes (Tour Eiffel à 68.8 % regardé et 50 s en moyenne) captent davantage l'attention."
-      },
-      {
-        "action": "Préparer le rythme de montage de la vidéo longue avec des ré-accroches visuelles régulières pour éviter la fuite au milieu de vidéo.",
-        "agent": "monteur_long",
-        "preuve": "Les durées moyennes regardées sur les Shorts s'échelonnent de 32 s (47.1 %) à 52 s (90.2 %)."
+        "action": "Préparer la toute première vidéo longue en misant sur un sujet fort et structuré pour enclencher les premières heures de visionnage.",
+        "agent": "tous",
+        "preuve": "0 vidéos longues actuelles."
       }
     ],
     "experiences": [
       {
-        "id": "Shorts d'au moins 1 minute (60 à 75 s)",
+        "id": "shorts_1min",
         "verdict": "attendre",
-        "pourquoi": "L'expérience compte 4 vidéos avant et 0 après, elle est notée PAS ENCORE CONCLUABLE."
+        "pourquoi": "0 vidéos après de plus de 72 h sur 0 requises (après : 0)."
+      },
+      {
+        "id": "shorts_modele_sujet",
+        "verdict": "attendre",
+        "pourquoi": "0 vidéos après de plus de 72 h sur 0 requises (après : 0)."
+      },
+      {
+        "id": "longues_modele_sujet",
+        "verdict": "attendre",
+        "pourquoi": "0 vidéos après de plus de 72 h sur 0 requises (après : 0)."
+      },
+      {
+        "id": "horaires_publication",
+        "verdict": "attendre",
+        "pourquoi": "0 vidéos après de plus de 72 h sur 9 requises (après : 0)."
       }
     ]
   }

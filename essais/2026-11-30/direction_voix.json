@@ -1,27 +1,14 @@
 {
   "voix": "Charon",
-  "consigne": "Narrateur de documentaire captivant. Adopte un ton grave et solennel pour souligner l'aspect historique et le danger extrême de l'expérience. Le rythme doit être soutenu mais posé, avec des silences marqués avant les révélations clés (comme la mention de la hache ou de la Suicide Squad). Appuie sur les chiffres et les dates pour ancrer le récit. Varie les intonations entre mystère, tension dramatique et émerveillement scientifique, sans jamais devenir monotone.",
+  "consigne": "Narrateur de documentaire captivant, ton curieux et émerveillé, rythme soutenu mais posé, voix chaude, intonations variées, appuie sur les dates et les chiffres, courtes pauses avant les révélations, jamais monotone.",
   "prononciations": {
-    "Stagg Field": "Stague Filde",
-    "Chicago": "Chicâgo",
-    "Enrico Fermi": "Enriko Fèrmi",
-    "20e": "vingtième",
-    "Illinois": "Illinoille",
-    "Suicide Squad": "Suïssaïde Skouade",
-    "Norman Hilberry": "Normane Hilbéri",
-    "ZIP": "Zip",
-    "3,4 millions": "trois virgule quatre millions",
-    "Leo Szilard": "Léo Silard",
-    "9 h 45": "neuf heures quarante-cinq",
-    "George Weil": "Djordje Ouayle",
-    "11 h 30": "onze heures trente",
-    "14 heures": "quatorze heures",
-    "Geiger": "Guéguère",
-    "galvanomètre": "galvanomètre",
-    "15 h 25": "quinze heures vingt-cinq",
-    "28 minutes": "vingt-huit minutes",
-    "demi-watt": "demi-ouate"
+    "1802": "dix-huit cent deux",
+    "XXe": "vingtième",
+    "1880": "dix-huit cent quatre-vingt",
+    "11 septembre 1986": "onze septembre dix-neuf cent quatre-vingt-six",
+    "50": "cinquante",
+    "1990": "dix-neuf cent quatre-vingt-dix"
   },
-  "raison": "Charon est la voix signature dont le timbre grave et posé est idéal pour porter la tension dramatique et la solennité d'un tournant historique aussi périlleux.",
+  "raison": "Charon offre la voix grave, posée et parfaitement adaptée aux récits documentaires historiques et immersifs avec ce ton de coulisses.",
   "vitesse_edge": "+6%"
 }

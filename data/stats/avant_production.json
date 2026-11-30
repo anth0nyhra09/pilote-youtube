@@ -1,6 +1,6 @@
 {
   "date": "2026-11-30",
-  "releve_du": "2026-11-30 15:30",
+  "releve_du": "2026-11-30 18:26",
   "videos": [
     {
       "id": "6y2tOBizjc4",
@@ -11,10 +11,24 @@
       "format": "avant_apres",
       "modele": null,
       "duree_s": 37,
-      "vues": 995,
-      "vues_par_jour": 995.0,
-      "age_h": 26.0,
+      "vues": 1000,
+      "vues_par_jour": 1000.0,
+      "age_h": 28.9,
       "creneau": "dim 14h"
+    },
+    {
+      "id": "YEf92IGN1S0",
+      "titre": "Malpasset : le barrage cède sous tes yeux 🌊 #Shorts",
+      "type": "short",
+      "publie": "2026-11-30",
+      "age_j": 0,
+      "format": "pov_immersif",
+      "modele": "catastrophe",
+      "duree_s": 77,
+      "vues": 6,
+      "vues_par_jour": 6.0,
+      "age_h": 0.9,
+      "creneau": "lun 18h"
     }
   ],
   "experiences": [
@@ -149,52 +163,41 @@
   "longues": [],
   "interpretation": {
     "constats": [
-      "Lancement de la chaîne : 0 heure de visionnage sur les 3 000 heures requises pour la monétisation.",
-      "Le premier Short 'Tunnel sous la Manche' enregistre 995 vues en 24h, mais n'a pas encore atteint le seuil de 72h pour être analysé.",
-      "Toutes les expériences stratégiques (durée Shorts, modèles par sujet, horaires) sont à 0 vidéo de plus de 72h.",
-      "Aucune donnée de conversion (abonnés pour 1 000 vues) n'est encore disponible pour orienter la stratégie d'acquisition."
+      "Aucune vidéo longue publiée pour l'instant (0 heures et 0 abonnés long terme).",
+      "Deux Shorts publiés récemment mais de moins de 72 h (Tunnel sous la Manche à 1000 vues/jour et Malpasset à 6 vues/jour), donc non conclusibles.",
+      "Toutes les expériences en cours affichent 0 vidéos après de plus de 72 h, rendant l'évaluation impossible pour le moment."
     ],
     "experiences": [
       {
         "id": "shorts_1min",
         "verdict": "attendre",
-        "pourquoi": "0 vidéo sur les 6 de plus de 72h nécessaires pour évaluer l'impact sur la rétention et les abonnés."
+        "pourquoi": "0 vidéos après de plus de 72 h sur 0 requises (après : 0)."
       },
       {
-        "id": "shorts_modeles",
+        "id": "shorts_modele_sujet",
         "verdict": "attendre",
-        "pourquoi": "0 vidéo sur les 6 requises pour identifier quel modèle (mystère, catastrophe, etc.) convertit le mieux."
+        "pourquoi": "0 vidéos après de plus de 72 h sur 0 requises (après : 0)."
       },
       {
-        "id": "longues_modeles",
+        "id": "longues_modele_sujet",
         "verdict": "attendre",
-        "pourquoi": "Aucune vidéo longue publiée pour comparer les performances en heures de visionnage."
+        "pourquoi": "0 vidéos après de plus de 72 h sur 0 requises (après : 0)."
       },
       {
         "id": "horaires_publication",
         "verdict": "attendre",
-        "pourquoi": "0 vidéo sur les 9 nécessaires pour valider les créneaux de 17h30 (longues) et 18h30 (Shorts)."
+        "pourquoi": "0 vidéos après de plus de 72 h sur 9 requises (après : 0)."
       }
     ],
     "actions": [
       {
-        "action": "Rédiger le prochain Short avec une durée cible de 60 à 75 secondes.",
-        "agent": "redacteur",
-        "preuve": "0/6 vidéos pour l'expérience shorts_1min visant à augmenter le temps de visionnage."
-      },
-      {
-        "action": "Inclure un appel à l'abonnement clair en fin de vidéo pour maximiser le recrutement.",
-        "agent": "scenariste",
-        "preuve": "Critère n°1 des Shorts : abonnés pour 1 000 vues (actuellement non mesuré)."
-      },
-      {
-        "action": "Préparer la première vidéo longue pour lancer le compteur des 3 000 heures.",
-        "agent": "architecte",
-        "preuve": "0 heure de visionnage accumulée sur l'objectif de monétisation."
+        "action": "Préparer la toute première vidéo longue en misant sur un sujet fort et structuré pour enclencher les premières heures de visionnage.",
+        "agent": "tous",
+        "preuve": "0 vidéos longues actuelles."
       }
     ],
     "regles": [],
-    "message": "Lancement amorcé : 995 vues sur le premier Short, mais trop récent pour conclure. On passe au format 1 minute+ dès maintenant pour booster les abonnés. Priorité : sortir la première vidéo longue pour lancer le compteur d'heures."
+    "message": "Salut Anthony ! Zéro vidéo longue pour l'instant et tous nos tests affichent 0 vidéos de plus de 72 h, donc on attend. Concentrons tous nos efforts sur la sortie de notre première vidéo longue pour faire décoller les compteurs !"
   },
-  "texte": "Relevé du 2026-11-30 15:30 (chiffres exacts, calculés par le code)\n\n# Vidéos\n- [short] 2026-11-29 (1 j) MOINS DE 72 H, ne prouve rien « Tunnel sous la Manche : la fin d'un calvaire maritime #Shorts » 37 s | 995 vues, 995.0/jour | ? % regardé, ? s en moyenne | ? abonnés/1 000 vues | ? h regardées | format avant_apres | modèle ?\n\n# Expériences (médianes, vidéos de plus de 72 h)\n- Shorts d'au moins 1 minute (60 à 75 s) (depuis le 2026-11-30) : 0 vidéos avant, 0 après → PAS ENCORE CONCLUABLE : il faut 6 vidéos « après » de plus de 72 h (après : 0)\n    (30/11 : les 4 Shorts POV de l'ancien modèle sont exclus de toute analyse (Anthony). Référence « avant » = 1 seul Short (Tunnel, 37 s) : comparaison avant/après impossible. Verdict sur les Shorts d'1 min eux-mêmes (rétention, vues/jour, abonnés/1 000) dès 6 Shorts de plus de 72 h, au bilan du lundi.)\n    (pas de groupe « avant » suffisant : juge le groupe « après » sur ses propres chiffres)\n    durée de la vidéo (s) : avant None → après None\n    s regardées en moyenne : avant None → après None\n    % regardé : avant None → après None\n    abonnés pour 1 000 vues : avant None → après None\n    vues/jour : avant None → après None\n- Shorts : modèle choisi selon le sujet + appel à l'abonnement final (depuis le 2026-12-01) : 0 vidéos avant, 0 après → PAS ENCORE CONCLUABLE : il faut 6 vidéos « après » de plus de 72 h (après : 0)\n    (Anthony, 30/11 : le but des Shorts est d'apporter des abonnés (leurs vues ne comptent pas). Critère n° 1 : abonnés pour 1 000 vues.)\n    (pas de groupe « avant » suffisant : juge le groupe « après » sur ses propres chiffres)\n    abonnés pour 1 000 vues : avant None → après None\n    s regardées en moyenne : avant None → après None\n    % regardé : avant None → après None\n    vues/jour : avant None → après None\n- Vidéos longues : modèle (structure, ton, miniature) choisi selon le sujet (depuis le 2026-12-01) : 0 vidéos avant, 0 après → PAS ENCORE CONCLUABLE : il faut 6 vidéos « après » de plus de 72 h (après : 0)\n    (Anthony, 30/11 : le but des vidéos longues = abonnés + temps de visionnage. Avant = aucune vidéo longue : comparer les modèles entre eux (champ modele de l'historique).)\n    (pas de groupe « avant » suffisant : juge le groupe « après » sur ses propres chiffres)\n    heures : avant None → après None\n    s regardées en moyenne : avant None → après None\n    abonnés pour 1 000 vues : avant None → après None\n    % regardé : avant None → après None\n    vues/jour : avant None → après None\n- Horaires de publication (longues mar/jeu/sam 17 h 30, Shorts 18 h 30) à affiner (depuis le 2026-12-01) : 0 vidéos avant, 0 après → PAS ENCORE CONCLUABLE : il faut 9 vidéos « après » de plus de 72 h (après : 0)\n    (Anthony, 30/11 : horaires choisis par bon sens (1-2 h avant le pic du soir, Short 1 h après la longue pour l'aiguilleur), jamais testés. À affiner selon les retours : comparer les créneaux ; piste n° 1 = samedi 14 h-15 h (public du week-end plus tôt). Ne changer qu'avec 3 vidéos de plus de 72 h par créneau, ou avec le tableau « Quand vos spectateurs sont sur YouTube » de YouTube Studio (capture d'Anthony).)\n    (pas de groupe « avant » suffisant : juge le groupe « après » sur ses propres chiffres)\n    vues/jour : avant None → après None\n    heures : avant None → après None\n    abonnés pour 1 000 vues : avant None → après None\n    s regardées en moyenne : avant None → après None\n\n# Vidéos longues\n(aucune vidéo longue publiée pour l'instant)\n\n# Prochaine production : Short\nDonne en priorité les actions utiles pour CETTE vidéo (agents qui la fabriquent)."
+  "texte": "Relevé du 2026-11-30 18:26 (chiffres exacts, calculés par le code)\n\n# Vidéos\n- [short] 2026-11-29 (1 j) MOINS DE 72 H, ne prouve rien « Tunnel sous la Manche : la fin d'un calvaire maritime #Shorts » 37 s | 1000 vues, 1000.0/jour | ? % regardé, ? s en moyenne | ? abonnés/1 000 vues | ? h regardées | format avant_apres | modèle ?\n- [short] 2026-11-30 (0 j) MOINS DE 72 H, ne prouve rien « Malpasset : le barrage cède sous tes yeux 🌊 #Shorts » 77 s | 6 vues, 6.0/jour | ? % regardé, ? s en moyenne | ? abonnés/1 000 vues | ? h regardées | format pov_immersif | modèle catastrophe\n\n# Expériences (médianes, vidéos de plus de 72 h)\n- Shorts d'au moins 1 minute (60 à 75 s) (depuis le 2026-11-30) : 0 vidéos avant, 0 après → PAS ENCORE CONCLUABLE : il faut 6 vidéos « après » de plus de 72 h (après : 0)\n    (30/11 : les 4 Shorts POV de l'ancien modèle sont exclus de toute analyse (Anthony). Référence « avant » = 1 seul Short (Tunnel, 37 s) : comparaison avant/après impossible. Verdict sur les Shorts d'1 min eux-mêmes (rétention, vues/jour, abonnés/1 000) dès 6 Shorts de plus de 72 h, au bilan du lundi.)\n    (pas de groupe « avant » suffisant : juge le groupe « après » sur ses propres chiffres)\n    durée de la vidéo (s) : avant None → après None\n    s regardées en moyenne : avant None → après None\n    % regardé : avant None → après None\n    abonnés pour 1 000 vues : avant None → après None\n    vues/jour : avant None → après None\n- Shorts : modèle choisi selon le sujet + appel à l'abonnement final (depuis le 2026-12-01) : 0 vidéos avant, 0 après → PAS ENCORE CONCLUABLE : il faut 6 vidéos « après » de plus de 72 h (après : 0)\n    (Anthony, 30/11 : le but des Shorts est d'apporter des abonnés (leurs vues ne comptent pas). Critère n° 1 : abonnés pour 1 000 vues.)\n    (pas de groupe « avant » suffisant : juge le groupe « après » sur ses propres chiffres)\n    abonnés pour 1 000 vues : avant None → après None\n    s regardées en moyenne : avant None → après None\n    % regardé : avant None → après None\n    vues/jour : avant None → après None\n- Vidéos longues : modèle (structure, ton, miniature) choisi selon le sujet (depuis le 2026-12-01) : 0 vidéos avant, 0 après → PAS ENCORE CONCLUABLE : il faut 6 vidéos « après » de plus de 72 h (après : 0)\n    (Anthony, 30/11 : le but des vidéos longues = abonnés + temps de visionnage. Avant = aucune vidéo longue : comparer les modèles entre eux (champ modele de l'historique).)\n    (pas de groupe « avant » suffisant : juge le groupe « après » sur ses propres chiffres)\n    heures : avant None → après None\n    s regardées en moyenne : avant None → après None\n    abonnés pour 1 000 vues : avant None → après None\n    % regardé : avant None → après None\n    vues/jour : avant None → après None\n- Horaires de publication (longues mar/jeu/sam 17 h 30, Shorts 18 h 30) à affiner (depuis le 2026-12-01) : 0 vidéos avant, 0 après → PAS ENCORE CONCLUABLE : il faut 9 vidéos « après » de plus de 72 h (après : 0)\n    (Anthony, 30/11 : horaires choisis par bon sens (1-2 h avant le pic du soir, Short 1 h après la longue pour l'aiguilleur), jamais testés. À affiner selon les retours : comparer les créneaux ; piste n° 1 = samedi 14 h-15 h (public du week-end plus tôt). Ne changer qu'avec 3 vidéos de plus de 72 h par créneau, ou avec le tableau « Quand vos spectateurs sont sur YouTube » de YouTube Studio (capture d'Anthony).)\n    (pas de groupe « avant » suffisant : juge le groupe « après » sur ses propres chiffres)\n    vues/jour : avant None → après None\n    heures : avant None → après None\n    abonnés pour 1 000 vues : avant None → après None\n    s regardées en moyenne : avant None → après None\n\n# Vidéos longues\n(aucune vidéo longue publiée pour l'instant)\n\n# Prochaine production : vidéo longue\nDonne en priorité les actions utiles pour CETTE vidéo (agents qui la fabriquent)."
 }

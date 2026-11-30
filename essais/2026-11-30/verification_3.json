@@ -1,0 +1,11 @@
+{
+  "verdicts": [
+    {
+      "phrase": 1,
+      "verdict": "faux",
+      "correction": "En décembre 1990, sous la Manche, la jonction des tunneliers est réalisée.",
+      "source": "Wikipédia"
+    }
+  ],
+  "risque": "aucun"
+}

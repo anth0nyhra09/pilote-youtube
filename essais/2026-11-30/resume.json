@@ -1,26 +1,88 @@
 {
   "type": "essai_longue",
   "date": "2026-11-30",
-  "heure": "09:23",
-  "statut": "echec",
+  "heure": "19:26",
+  "statut": "essai",
   "jour_utc": "2026-11-30",
   "format": "recit_documentaire",
-  "theme": "Histoire nucléaire",
-  "sujet": "Chicago Pile-1 : l'histoire secrète du premier réacteur nucléaire construit sous les gradins d'un stade",
-  "signal": "Éphéméride du 2 décembre 1942 : anniversaire de la première réaction nucléaire en chaîne contrôlée.",
+  "theme": "Grands chantiers",
+  "sujet": "Le tunnel sous la Manche : l'incroyable défi fou de la jonction de 1990",
+  "signal": "Éphéméride du 1er décembre 1990 : jonction des tunnels de service du tunnel sous la Manche",
   "serie": "Histoires vraies",
+  "modele": "coulisses",
   "structure": "mythe_realite",
   "voix": "Gemini Charon",
   "note_voix": 10,
-  "raison": "AttributeError: 'list' object has no attribute 'get'",
-  "temps_s": 820,
-  "neurones": 370,
-  "chronos": {
-    "1/12 Analyste": 20.3,
-    "2/12 Veilleur + programmateur": 45.5,
-    "3/12 Architecte + rédacteur": 137.7,
-    "4/12 Vérificateur": 195.7,
-    "5/12 Voix off": 369.4
+  "musique": "Tenebrous Brothers Carnival - Mermaid, Cartoon Battle, Shiny Tech",
+  "duree": 380.385,
+  "plans": 112,
+  "chapitres": 6,
+  "chapitres_debuts": [
+    {
+      "t": 0,
+      "titre": "La peur bleue de l'invasion"
+    },
+    {
+      "t": 64,
+      "titre": "Le grand mensonge de la craie"
+    },
+    {
+      "t": 123,
+      "titre": "Quand l'eau a failli tout noyer"
+    },
+    {
+      "t": 195,
+      "titre": "Le duel des deux géants"
+    },
+    {
+      "t": 262,
+      "titre": "Le coup de pioche historique"
+    },
+    {
+      "t": 331,
+      "titre": "Ce que ça change aujourd'hui"
+    }
+  ],
+  "vraies_videos": 82,
+  "monetisation": {
+    "note": 10,
+    "constats": []
   },
-  "consommation": "0 € — Cloudflare whisper ×4, Gemini architecte ×1, Gemini controle_medias ×1, Gemini controle_voix ×2, Gemini directeur_voix_long ×1, Gemini documentaliste ×3, Gemini programmateur_long ×1, Gemini redacteur ×7, Gemini statisticien ×1, Gemini veilleur_long ×1, Gemini verificateur ×14, Gemini voix ×5, modèle gemini-2.5-flash-preview-tts ×4, modèle gemini-3-flash-preview ×12, modèle gemini-3.1-flash-tts-preview ×1, modèle gemini-3.5-flash ×20, quota épuisé gemini-2.5-flash ×2, quota épuisé gemini-2.5-flash-lite ×2, quota épuisé gemini-3-flash-preview ×2, quota épuisé gemini-3.1-flash-lite ×2, quota épuisé gemini-3.5-flash ×3 | Cloudflare ≈ 370/10 000 neurones du jour"
+  "titre": "tunnel sous la manche : l'enfer géologique de 1990",
+  "fiche": {
+    "promesse": "Vivre l'instant précis où les deux tunneliers français et britannique se sont enfin rencontrés sous les fonds marins au terme d'un chantier qui a failli couler.",
+    "chapitres": [
+      "La peur bleue de l'invasion",
+      "Le grand mensonge de la craie",
+      "Quand l'eau a failli tout noyer",
+      "Le duel des deux géants",
+      "Le coup de pioche historique",
+      "Ce que ça change aujourd'hui"
+    ],
+    "extraits": [
+      "Quarante mètres sous le lit de la mer, c'est l'obscurité totale et le bruit assourdissant de la roche qui craque sous la pression. La menace d'une inondation massive plane à chaque seconde sur les ouvriers enfouis sous les flots.",
+      "Tout le monde s'imagine que creuser sous la Manche ressemble à une promenade de santé. On pense naïvement que les tunneliers s'enfoncent dans un bloc de fromage tendre, parfaitement homogène et sans la moindre mauvaise surprise.",
+      "Dans mes dossiers, j'ai retrouvé les chiffres exacts de ce cauchemar souterrain. Des millions de mètres cubes d'eau salée sous haute pression menacent d'engloutir les galeries à tout instant.",
+      "Comment faire se rencontrer deux tunneliers partis de part et d'autre de la mer avec moins de quelques centimètres d'écart au milieu du néant ? C'est la question vertigineuse qui obsède les ingénieurs.",
+      "En décembre 1990, sous la Manche, la jonction des tunneliers est réalisée. Le mineur français Philippe Cozette et son homologue britannique Graham Fagg retiennent leur souffle dans l'obscurité.",
+      "Chaque lieu célèbre a ses coulisses : prends le temps de t'abonner pour découvrir le suivant. Le tunnel est percé, mais l'histoire ne s'arrête pas au milieu de la mer."
+    ]
+  },
+  "temps_s": 2161,
+  "neurones": 2059,
+  "chronos": {
+    "1/12 Analyste": 44.4,
+    "2/12 Veilleur + programmateur": 10.7,
+    "3/12 Architecte + rédacteur": 83.4,
+    "4/12 Vérificateur": 2.5,
+    "5/12 Voix off": 238.7,
+    "6/12 Documentaliste + contrôle médias": 731.2,
+    "7/12 Monteur": 5.0,
+    "8/12 Musique + rendu": 686.7,
+    "9/12 Contrôle final": 3.4,
+    "10/12 Community manager": 2.1,
+    "11/12 Miniature": 351.3,
+    "12/12 Publication YouTube": 0.0
+  },
+  "consommation": "0 € — Cloudflare image ×14, Cloudflare whisper ×3, Gemini architecte ×1, Gemini community_manager_long ×1, Gemini controle_final_long ×1, Gemini controle_image ×1, Gemini controle_medias ×2, Gemini controle_miniature ×1, Gemini controle_monetisation ×1, Gemini controle_voix ×1, Gemini directeur_voix_long ×1, Gemini documentaliste ×2, Gemini miniaturiste ×1, Gemini monteur_long ×2, Gemini programmateur_long ×1, Gemini redacteur ×11, Gemini statisticien ×1, Gemini veilleur_long ×1, Gemini verificateur ×3, Gemini voix ×3, modèle gemini-2.5-flash-preview-tts ×3, modèle gemini-3.5-flash-lite ×32, quota épuisé gemini-3.7-flash ×1, quota épuisé gemini-3.8-flash ×1 | Cloudflare ≈ 2059/10 000 neurones du jour"
 }

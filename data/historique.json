@@ -51,14 +51,14 @@
     "url": "https://youtu.be/IEdzwGe_VPs",
     "theme": "nostalgie",
     "publication": "2026-11-16T17:00:00Z",
-    "vues": 941,
+    "vues": 940,
     "likes": 21,
     "commentaires": 7,
     "visibilite": "public",
     "duree_moy_s": 32,
     "retention_pct": 47.1,
     "abonnes_gagnes": 1,
-    "stats_le": "2026-11-30T15:30+00:00",
+    "stats_le": "2026-11-30T18:26+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11"
   },
@@ -74,14 +74,14 @@
     "url": "https://youtu.be/JAjZEphyqJ8",
     "theme": "histoire",
     "publication": "2026-11-17T17:00:00Z",
-    "vues": 1745,
+    "vues": 1742,
     "likes": 28,
     "commentaires": 1,
     "visibilite": "public",
     "duree_moy_s": 50,
     "retention_pct": 68.8,
     "abonnes_gagnes": 2,
-    "stats_le": "2026-11-30T15:30+00:00",
+    "stats_le": "2026-11-30T18:26+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11"
   },
@@ -104,7 +104,7 @@
     "duree_moy_s": 37,
     "retention_pct": 50.9,
     "abonnes_gagnes": 0,
-    "stats_le": "2026-11-30T15:30+00:00",
+    "stats_le": "2026-11-30T18:26+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11"
   },
@@ -127,7 +127,7 @@
     "duree_moy_s": 52,
     "retention_pct": 90.2,
     "abonnes_gagnes": 0,
-    "stats_le": "2026-11-30T15:30+00:00",
+    "stats_le": "2026-11-30T18:26+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11"
   },
@@ -172,11 +172,11 @@
     "temps_s": 835,
     "neurones": 3466,
     "en_ligne_verifie": true,
-    "vues": 995,
-    "likes": 29,
+    "vues": 1003,
+    "likes": 30,
     "commentaires": 3,
     "visibilite": "public",
-    "stats_le": "2026-11-30T15:30+00:00"
+    "stats_le": "2026-11-30T18:26+00:00"
   },
   {
     "type": "essai_longue",
@@ -216,7 +216,7 @@
     "type": "short",
     "date": "2026-11-30",
     "heure": "16:30",
-    "statut": "programmee",
+    "statut": "publiee",
     "jour_utc": "2026-11-30",
     "format": "pov_immersif",
     "theme": "histoire, France",
@@ -237,8 +237,86 @@
     "url": "https://youtube.com/shorts/YEf92IGN1S0",
     "publication": "2026-11-30T17:30:00Z",
     "traductions": false,
-    "commentaire_en_attente": "Quel autre grand drame historique français les manuels ont-ils oublié selon vous ? Dites-le-moi en réponse !",
     "temps_s": 2261,
-    "neurones": 3761
+    "neurones": 3761,
+    "en_ligne_verifie": true,
+    "vues": 6,
+    "likes": 2,
+    "commentaires": 0,
+    "visibilite": "public",
+    "stats_le": "2026-11-30T18:26+00:00"
+  },
+  {
+    "type": "essai_longue",
+    "date": "2026-11-30",
+    "heure": "19:26",
+    "statut": "essai",
+    "jour_utc": "2026-11-30",
+    "format": "recit_documentaire",
+    "theme": "Grands chantiers",
+    "sujet": "Le tunnel sous la Manche : l'incroyable défi fou de la jonction de 1990",
+    "signal": "Éphéméride du 1er décembre 1990 : jonction des tunnels de service du tunnel sous la Manche",
+    "serie": "Histoires vraies",
+    "modele": "coulisses",
+    "structure": "mythe_realite",
+    "voix": "Gemini Charon",
+    "note_voix": 10,
+    "musique": "Tenebrous Brothers Carnival - Mermaid, Cartoon Battle, Shiny Tech",
+    "duree": 380.385,
+    "plans": 112,
+    "chapitres": 6,
+    "chapitres_debuts": [
+      {
+        "t": 0,
+        "titre": "La peur bleue de l'invasion"
+      },
+      {
+        "t": 64,
+        "titre": "Le grand mensonge de la craie"
+      },
+      {
+        "t": 123,
+        "titre": "Quand l'eau a failli tout noyer"
+      },
+      {
+        "t": 195,
+        "titre": "Le duel des deux géants"
+      },
+      {
+        "t": 262,
+        "titre": "Le coup de pioche historique"
+      },
+      {
+        "t": 331,
+        "titre": "Ce que ça change aujourd'hui"
+      }
+    ],
+    "vraies_videos": 82,
+    "monetisation": {
+      "note": 10,
+      "constats": []
+    },
+    "titre": "tunnel sous la manche : l'enfer géologique de 1990",
+    "fiche": {
+      "promesse": "Vivre l'instant précis où les deux tunneliers français et britannique se sont enfin rencontrés sous les fonds marins au terme d'un chantier qui a failli couler.",
+      "chapitres": [
+        "La peur bleue de l'invasion",
+        "Le grand mensonge de la craie",
+        "Quand l'eau a failli tout noyer",
+        "Le duel des deux géants",
+        "Le coup de pioche historique",
+        "Ce que ça change aujourd'hui"
+      ],
+      "extraits": [
+        "Quarante mètres sous le lit de la mer, c'est l'obscurité totale et le bruit assourdissant de la roche qui craque sous la pression. La menace d'une inondation massive plane à chaque seconde sur les ouvriers enfouis sous les flots.",
+        "Tout le monde s'imagine que creuser sous la Manche ressemble à une promenade de santé. On pense naïvement que les tunneliers s'enfoncent dans un bloc de fromage tendre, parfaitement homogène et sans la moindre mauvaise surprise.",
+        "Dans mes dossiers, j'ai retrouvé les chiffres exacts de ce cauchemar souterrain. Des millions de mètres cubes d'eau salée sous haute pression menacent d'engloutir les galeries à tout instant.",
+        "Comment faire se rencontrer deux tunneliers partis de part et d'autre de la mer avec moins de quelques centimètres d'écart au milieu du néant ? C'est la question vertigineuse qui obsède les ingénieurs.",
+        "En décembre 1990, sous la Manche, la jonction des tunneliers est réalisée. Le mineur français Philippe Cozette et son homologue britannique Graham Fagg retiennent leur souffle dans l'obscurité.",
+        "Chaque lieu célèbre a ses coulisses : prends le temps de t'abonner pour découvrir le suivant. Le tunnel est percé, mais l'histoire ne s'arrête pas au milieu de la mer."
+      ]
+    },
+    "temps_s": 2161,
+    "neurones": 2059
   }
 ]

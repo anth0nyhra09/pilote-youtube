@@ -1,108 +1,89 @@
 {
-  "titre_travail": "POV : Tu vis l'expérience nucléaire secrète sous un stade de Chicago en 1942",
-  "promesse": "Revivre minute par minute la tentative ultra-risquée menée sous les gradins d'un stade de Chicago qui a secrètement fait basculer l'humanité dans l'ère atomique.",
-  "epoque_lieu": "Décembre 1942, Stade Stagg Field, Université de Chicago, Illinois, États-Unis",
+  "titre_travail": "Le tunnel sous la Manche : l'incroyable défi fou de la jonction de 1990",
+  "promesse": "Vivre l'instant précis où les deux tunneliers français et britannique se sont enfin rencontrés sous les fonds marins au terme d'un chantier qui a failli couler.",
+  "epoque_lieu": "1802 à 1990, de Paris et Londres aux profondeurs de la Manche",
   "mots_cles_seo": [
-    "Chicago Pile 1",
-    "premier reacteur nucleaire",
-    "Enrico Fermi secret",
-    "Projet Manhattan histoire",
-    "expérience atomique Chicago 1942",
-    "histoire vraie bombe atomique",
-    "Stagg Field Chicago nuclear"
+    "tunnel sous la manche",
+    "jonction tunnel sous la manche 1990",
+    "histoire tunnel sous la manche",
+    "comment a ete creuse le tunnel sous la manche",
+    "catastrophe evitee tunnel sous la manche",
+    "tunneliers francais anglais"
   ],
   "chapitres": [
     {
-      "titre": "Au-dessous des gradins : la menace invisible",
-      "objectif": "Accrocher immédiatement le spectateur avec une tension physique extrême et poser le dilemme central.",
+      "titre": "La peur bleue de l'invasion",
+      "objectif": "Ouvrir à froid sur la tension claustrophobique du creusement, puis détruire l'idée reçue selon laquelle le tunnel était une évidence moderne, en révélant qu'il a été rejeté pendant des siècles pour une raison géopolitique paranoïaque.",
       "points": [
-        "Froid glacial du 2 décembre 1942 dans les sous-sols obscurs d'un terrain de squash sous le stade Stagg Field.",
-        "Un empilement monstrueux de 400 tonnes de graphite pur et 40 tonnes d'uranium sans aucun mur de protection en plomb.",
-        "Un homme armé d'une hache se tient au sommet, prêt à trancher une corde en cas d'urgence absolue.",
-        "La tension : si l'expérience échappe à Fermi, le centre-ville de Chicago risque une catastrophe radioactive dévastatrice.",
-        "L'énigme initiale : comment la plus grande avancée scientifique du XXe siècle a-t-elle pu être tentée dans des conditions aussi rudimentaires ?"
+        "Ouverture à froid : l'obscurité totale à 40 mètres sous le lit de la mer, le bruit assourdissant de la roche qui craque et la menace permanente d'une inondation.",
+        "Le mythe populaire : on pense que le tunnel est une invention du XXe siècle permise par le train moderne.",
+        "La réalité historique : dès 1802, l'ingénieur Albert Mathieu-Favier propose un projet éclairé par des lanternes à huile et des diligences traversant la Manche.",
+        "Pourquoi il a été rejeté : la terreur absolue des Britanniques d'être envahis par l'armée française via un tube souterrain secret.",
+        "Le tournant diplomatique : comment les vieilles peurs napoléoniennes ont finalement cédé face à l'alliance économique de la fin du XXe siècle."
       ],
-      "relance": "Pour comprendre le danger fou de ce jour-là, il faut d'abord détruire la première idée reçue sur cette expérience...",
-      "ambiance": "tension"
-    },
-    {
-      "titre": "Mythe n°1 : Le bunker de haute technologie",
-      "objectif": "Démonter le cliché du laboratoire militaire ultra-moderne pour révéler la précarité de l'installation.",
-      "points": [
-        "Ce que la mémoire collective imagine : un laboratoire souterrain ultra-sécurisé dans le désert avec caméras et sas blindés.",
-        "La réalité historique : un simple terrain de squash abandonné en plein cœur d'une zone urbaine peuplée de millions d'habitants.",
-        "Le général Leslie Groves tente d'acheter un terrain dans l'Iowa, mais les retards de livraison l'imposent à Chicago.",
-        "Les scientifiques travaillent en combinaison de toile couverte de poussière de graphite noire, respirant des particules toxiques.",
-        "Les détecteurs de radiations sont des instruments de fortune assemblés à la hâte."
-      ],
-      "relance": "Mais l'absence de bunker n'était rien comparée à leur seul 'système de sécurité'...",
+      "relance": "Mais si les gouvernements ont enfin dit oui, ils ignoraient qu'ils venaient de signer un contrat avec l'enfer géologique.",
       "ambiance": "mysterieux"
     },
     {
-      "titre": "Mythe n°2 : L'unité de secours « Suicide Squad »",
-      "objectif": "Exposer le système de sécurité absurde et choquant tout en plaçant l'appel à l'abonnement au sommet de la valeur.",
+      "titre": "Le grand mensonge de la craie",
+      "objectif": "Appliquer la structure mythe/réalité sur la géologie : tout le monde croit que la craie bleue sous la Manche était un long fleuve tranquille, mais la réalité des sources montre des pièges mortels cachés.",
       "points": [
-        "Ce que l'on croit : des dispositifs de coupure d'urgence automatiques et infaillibles commandés par ordinateur.",
-        "La réalité brute : la 'Suicide Squad', trois hommes juchés au sommet de la pile avec des seaux de liquide de cadmium.",
-        "Norman Hilberry posté avec son hache pour couper une corde de chanvre retenant la barre de sécurité 'ZIP'.",
-        "En cas d'emballement, ces hommes auraient été exposés à une dose de radiations mortelle en quelques secondes pour tenter d'arroser le réacteur.",
-        "Fermi ne disposait d'aucun plan d'évacuation pour la ville si le graphite prenait feu."
+        "L'idée reçue : creuser sous la Manche, c'est comme traverser un bloc de fromage tendre et homogène, sans mauvaise surprise.",
+        "La réalité des rapports d'ingénieurs : la 'craie bleue' est traversée de failles imprévisibles, de poches de sable gorgées d'eau et de galeries abandonnées datant de la tentative avortée de 1880.",
+        "Le premier choc : les carottages révèlent que la couche géologique n'est pas imperméable partout.",
+        "Le plan des deux nations : deux pays, deux méthodes de management, et une course secrète pour savoir qui avancera le plus vite."
       ],
-      "relance": "Est-ce que Fermi contrôlait vraiment l'expérience, ou jouait-il à la roulette russe atomique ?",
+      "relance": "Et cette rivalité amicale va rapidement tourner à la catastrophe industrielle lorsque l'eau commence à jaillir sous pression.",
       "ambiance": "tension"
     },
     {
-      "titre": "Mythe n°3 : La maîtrise mathématique absolue",
-      "objectif": "Montrer les zones d'ombre scientifiques et les doutes réels d'Enrico Fermi le matin du 2 décembre.",
+      "titre": "Quand l'eau a failli tout noyer",
+      "objectif": "Monter en puissance sur la crise physique majeure du chantier : les infiltrations d'eau salée et les pannes de tunneliers frôlant le naufrage collectif.",
       "points": [
-        "Idée reçue : l'équation était parfaite et le résultat garanti à 100 % avant d'allumer le réacteur.",
-        "Les carnets de Fermi révèlent des marges d'erreur floues sur la masse critique exacte nécessaire.",
-        "Le physicien Leo Szilard avait prévenu dès 1939 du risque de fission incontrôlée dégageant une chaleur de 3 000 °C.",
-        "Pas de système de refroidissement : la pile fonctionnait uniquement sur l'inertie de sa propre matière.",
-        "9 h 45 du matin : Fermi ordonne le retrait progressif de la première barre de contrôle sous les yeux de 49 témoins pétrifiés."
+        "Le chiffre fou : des millions de mètres cubes d'eau sous pression menacent d'engloutir les galeries à tout instant.",
+        "L'incident critique : une entrée d'eau massive bloque l'un des tunneliers français, stoppant net la progression.",
+        "La solution d'urgence : injecter du coulis de béton à haute pression pour colmater la brèche avant l'effondrement du plancher marin.",
+        "La tension humaine : les mineurs et ingénieurs travaillant dans l'angoisse permanente d'entendre la roche céder au-dessus de leur tête."
       ],
-      "relance": "À 11 h 30, un événement imprévu fait brusquement monter le pouls de toute la pièce...",
-      "ambiance": "dynamique"
-    },
-    {
-      "titre": "2 décembre 1942, 15 h 25 : L'étincelle critique",
-      "objectif": "Reconstituer le climax minute par minute lors du retrait final de la barre de contrôle.",
-      "points": [
-        "Interruption absurde à midi : Fermi stoppe tout pour aller déjeuner, gardant son calme légendaire.",
-        "14 h 00 : Reprise des opérations, George Weil retire la dernière barre manuelle pouce par pouce.",
-        "Les conteurs Geiger s'affolent, leur cliquetis s'accélère jusqu'à devenir un rugissement continu.",
-        "Le tracé du galvanomètre monte en flèche d'une manière exponentielle : la réaction en chaîne s'auto-entretient.",
-        "Pendant 28 minutes, la pile produit un demi-watt de puissance : l'homme vient d'apprivoiser l'énergie du noyau."
-      ],
-      "relance": "Mais un détail oublié dans les archives montre à quel point ils ont frôlé le drame sans que le public ne le sache...",
+      "relance": "Malgré ces gouffres d'eau et les pannes à répétition, la machine repart. Mais sous la mer, une autre course s'engage : la jonction millimétrique.",
       "ambiance": "epique"
     },
     {
-      "titre": "Regard propre : Le secret du coup de fil codé",
-      "objectif": "Apporter la valeur exclusive de la chaîne en analysant le câble diplomatique et les erreurs évitées de justesse.",
+      "titre": "Le duel des deux géants",
+      "objectif": "Détailler la prouesse technologique de la jonction sous-marine grâce au guidage laser, tout en plaçant l'appel à l'abonnement naturel au moment où la valeur technique est maximale.",
       "points": [
-        "Recoupement de sources : la fameuse phrase 'Le navigateur génois a débarqué dans le Nouveau Monde' transmise à Washington.",
-        "Ce que les manuels oublient : le chimiste Glenn Seaborg découvre le soir même que la poussière de plutonium générée était déjà hautement toxique.",
-        "Correction d'idée reçue : les Allemands pensaient la pile au graphite impossible car leur graphite était impur, alors que Szilard avait exigé du graphite sans bore.",
-        "Sans l'exigence maniaque de Szilard sur la pureté des matériaux, Chicago Pile-1 aurait implosé ou échoué comme le réacteur de Heisenberg à Leipzig.",
-        "Les témoins ont fêté le succès en buvant du Chianti dans des gobelets en carton... signant le même contenant comme pièce d'archive."
+        "La complexité mathématique : comment faire se rencontrer deux tunneliers partis de part et d'autre de la mer avec moins de quelques centimètres d'écart au milieu du néant ?",
+        "Le système de guidage laser ultrasophistiqué développé pour l'époque.",
+        "La communication tendue entre les équipes françaises et britanniques, partagées entre coopération et fierté nationale.",
+        "Le compte à rebours final : plus que quelques dizaines de mètres de roche à abattre."
       ],
-      "relance": "Qu'est devenu ce lieu historique aujourd'hui, et que nous enseigne cette folie ?",
-      "ambiance": "mysterieux"
+      "relance": "À ce stade, chaque lieu historique dévoile des coulisses insoupçonnées. C'est le moment idéal pour s'abonner à Faits Cachés afin de ne pas rater notre prochaine enquête.",
+      "ambiance": "dynamique"
     },
     {
-      "titre": "L'héritage d'un monstre sous la terre",
-      "objectif": "Tirer la chute du récit, montrer l'impact contemporain et engager les spectateurs.",
+      "titre": "Le coup de pioche historique",
+      "objectif": "Atteindre le climax de la vidéo : le récit heure par heure de la jonction physique du 1er décembre 1990 entre la France et l'Angleterre.",
       "points": [
-        "Le stade Stagg Field a été démoli en 1957 ; une sculpture en bronze sombre d'Henry Moore marque aujourd'hui l'emplacement exact.",
-        "Le réacteur Chicago Pile-1 a été démonté et enterré dans la forêt de Red Gate Woods, où des marqueurs d'avertissement subsistent.",
-        "Cette expérience d'une vingtaine de minutes a immédiatement ouvert la voie au projet Manhattan, à Hiroshima et à l'énergie nucléaire moderne.",
-        "Réflexion finale du Gardien : l'audace scientifique de 1942 frontière entre génie visionnaire et inconscience absolue.",
-        "Question ouverte aux spectateurs : Selon vous, Fermi a-t-il eu raison de prendre ce risque insensé au milieu d'une grande ville ?"
+        "L'éphéméride exacte : le 1er décembre 1990, le miner français Phillippe Cozette et son homologue britannique Graham Fagg se rencontrent sous la Manche.",
+        "L'instant précis du passage à travers la dernière paroi de roche.",
+        "La poignée de main historique à travers le petit trou de forage avant l'élargissement de la galerie.",
+        "La symbolique politique et humaine de cette frontière abolie sous les flots."
       ],
-      "relance": "Rejoignez l'archiviste dans les commentaires et proposez le prochain dossier secrètement gardé.",
-      "ambiance": "melancolique"
+      "relance": "Le tunnel est percé, mais l'histoire ne s'arrête pas au milieu de la mer. Qu'est-ce que ce tube de béton a réellement changé pour nos vies aujourd'hui ?",
+      "ambiance": "epique"
+    },
+    {
+      "titre": "Ce que ça change aujourd'hui",
+      "objectif": "Donner le regard propre de la chaîne : analyser ce que ce chantier pharaonique nous apprend sur les grands défis d'infrastructure actuels et refermer le dossier.",
+      "points": [
+        "Le bilan chiffré : des milliards d'euros, des années de retard, mais un succès logistique sans équivalent mondial.",
+        "L'idée reçue corrigée : contrairement aux craintes du XIXe siècle, le tunnel n'a pas servi à envahir l'Angleterre, il est devenu le pont invisible de l'Europe moderne.",
+        "Le parallèle avec les défis technologiques d'aujourd'hui (hyperloop, liaisons transcontinentales).",
+        "Le mot de la fin par le Gardien des Faits Cachés qui referme le dossier."
+      ],
+      "relance": "Et vous, seriez-vous prêt à emprunter un tunnel sous-marin encore plus long si la technologie le permettait ?",
+      "ambiance": "calme"
     }
   ],
-  "abonnement_apres_chapitre": 2
+  "abonnement_apres_chapitre": 4
 }

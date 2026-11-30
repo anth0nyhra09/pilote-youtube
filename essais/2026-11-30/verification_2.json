@@ -1,0 +1,11 @@
+{
+  "verdicts": [
+    {
+      "phrase": 1,
+      "verdict": "imprecis",
+      "correction": "En décembre 1990, à 40 mètres sous le plancher marin, le temps s'arrête.",
+      "source": "Wikipédia / Connaissances générales"
+    }
+  ],
+  "risque": "aucun"
+}

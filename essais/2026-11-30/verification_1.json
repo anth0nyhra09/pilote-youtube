@@ -1,0 +1,11 @@
+{
+  "verdicts": [
+    {
+      "phrase": 62,
+      "verdict": "imprecis",
+      "correction": "Le 1er décembre 1990, à 40 mètres sous le plancher marin, le temps s'arrête.",
+      "source": "Wikipédia - Tunnel sous la Manche (la jonction a eu lieu le 1er décembre 1990)"
+    }
+  ],
+  "risque": "aucun"
+}

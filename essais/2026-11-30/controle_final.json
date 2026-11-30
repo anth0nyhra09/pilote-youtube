@@ -1,0 +1,13 @@
+{
+  "publier": true,
+  "note": 10,
+  "problemes": [],
+  "technique": {
+    "largeur": 1920,
+    "hauteur": 1080,
+    "images": 11412,
+    "duree_image": 380.4,
+    "duree": 380.4,
+    "taille_mo": 228.1
+  }
+}

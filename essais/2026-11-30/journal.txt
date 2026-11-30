@@ -1,139 +1,123 @@
-[   0.6s] ▶ 1/12 Analyste
-[  20.9s] Relevé du 2026-11-30 08:23 (chiffres exacts, calculés par le code)
+[   0.3s]   budget images du jour : 5225 neurones déjà utilisés, 3800 disponibles
+[   0.3s]   gardien des quotas : déjà épuisés aujourd'hui → gemini-3-flash-preview, gemini-3.5-flash, gemini-3.6-flash
+[   1.4s] ▶ 1/12 Analyste
+[  44.1s]   ↪ gemini-3.8-flash : quota gratuit du jour épuisé — modèle suivant
+[  44.2s]   ↪ gemini-3.7-flash : quota gratuit du jour épuisé — modèle suivant
+[  45.8s] Relevé du 2026-11-30 18:26 (chiffres exacts, calculés par le code)
 
 # Vidéos
-- [short] 2026-11-16 (14 j) « POV : tu as 10 ans, été 98 ⚽🇫🇷 #shorts  #histoire  #pov #football » 70 s | 941 vues, 67.2/jour | 47.1 % regardé, 32 s en moyenne | 1.1 abonnés/1 000 vues | format pov_immersif
-- [short] 2026-11-17 (13 j) « POV : tu construis la tour Eiffel en 1888 🗼 #shorts  #histoire  #pov # » 73 s | 1744 vues, 134.2/jour | 68.8 % regardé, 50 s en moyenne | 1.1 abonnés/1 000 vues | format pov_immersif
-- [short] 2026-11-18 (12 j) « POV : tu te réveilles gladiateur à Rome ⚔️ #shorts  #histoire  #pov #r » 73 s | 322 vues, 26.8/jour | 50.9 % regardé, 37 s en moyenne | 0.0 abonnés/1 000 vues | format pov_immersif
-- [short] 2026-11-20 (10 j) « POV : t'es flic le Black Friday de 1961 #shorts  #histoire  #pov  #bla » 58 s | 305 vues, 30.5/jour | 90.2 % regardé, 52 s en moyenne | 0.0 abonnés/1 000 vues | format pov_immersif
-- [short] 2026-11-29 (1 j) « Tunnel sous la Manche : la fin d'un calvaire maritime #Shorts » 37 s | 904 vues, 904.0/jour | ? % regardé, ? s en moyenne | ? abonnés/1 000 vues | format avant_apres
+- [short] 2026-11-29 (1 j) MOINS DE 72 H, ne prouve rien « Tunnel sous la Manche : la fin d'un calvaire maritime #Shorts » 37 s | 1000 vues, 1000.0/jour | ? % regardé, ? s en moyenne | ? abonnés/1 000 vues | ? h regardées | format avant_apres | modèle ?
+- [short] 2026-11-30 (0 j) MOINS DE 72 H, ne prouve rien « Malpasset : le barrage cède sous tes yeux 🌊 #Shorts » 77 s | 6 vues, 6.0/jour | ? % regardé, ? s en moyenne | ? abonnés/1 000 vues | ? h regardées | format pov_immersif | modèle catastrophe
 
 # Expériences (médianes, vidéos de plus de 72 h)
-- Shorts d'au moins 1 minute (60 à 75 s) (depuis le 2026-11-30) : 4 vidéos avant, 0 après → PAS ENCORE CONCLUABLE : il faut 3 vidéos de plus de 72 h de chaque côté (avant : 4, après : 0)
-    (Référence « avant » = 4 Shorts POV faits à la main (58 à 73 s) + 1 automatique de 37 s. Question : les Shorts automatiques d'1 minute tiennent-ils les spectateurs aussi bien que les POV faits à la main ?)
-    durée de la vidéo (s) : avant 71.5 → après None
-    s regardées en moyenne : avant 43.5 → après None
-    % regardé : avant 59.8 → après None
-    abonnés pour 1 000 vues : avant 0.6 → après None
-    vues/jour : avant 48.9 → après None
+- Shorts d'au moins 1 minute (60 à 75 s) (depuis le 2026-11-30) : 0 vidéos avant, 0 après → PAS ENCORE CONCLUABLE : il faut 6 vidéos « après » de plus de 72 h (après : 0)
+    (30/11 : les 4 Shorts POV de l'ancien modèle sont exclus de toute analyse (Anthony). Référence « avant » = 1 seul Short (Tunnel, 37 s) : comparaison avant/après impossible. Verdict sur les Shorts d'1 min eux-mêmes (rétention, vues/jour, abonnés/1 000) dès 6 Shorts de plus de 72 h, au bilan du lundi.)
+    (pas de groupe « avant » suffisant : juge le groupe « après » sur ses propres chiffres)
+    durée de la vidéo (s) : avant None → après None
+    s regardées en moyenne : avant None → après None
+    % regardé : avant None → après None
+    abonnés pour 1 000 vues : avant None → après None
+    vues/jour : avant None → après None
+- Shorts : modèle choisi selon le sujet + appel à l'abonnement final (depuis le 2026-12-01) : 0 vidéos avant, 0 après → PAS ENCORE CONCLUABLE : il faut 6 vidéos « après » de plus de 72 h (après : 0)
+    (Anthony, 30/11 : le but des Shorts est d'apporter des abonnés (leurs vues ne comptent pas). Critère n° 1 : abonnés pour 1 000 vues.)
+    (pas de groupe « avant » suffisant : juge le groupe « après » sur ses propres chiffres)
+    abonnés pour 1 000 vues : avant None → après None
+    s regardées en moyenne : avant None → après None
+    % regardé : avant None → après None
+    vues/jour : avant None → après None
+- Vidéos longues : modèle (structure, ton, miniature) choisi selon le sujet (depuis le 2026-12-01) : 0 vidéos avant, 0 après → PAS ENCORE CONCLUABLE : il faut 6 vidéos « après » de plus de 72 h (après : 0)
+    (Anthony, 30/11 : le but des vidéos longues = abonnés + temps de visionnage. Avant = aucune vidéo longue : comparer les modèles entre eux (champ modele de l'historique).)
+    (pas de groupe « avant » suffisant : juge le groupe « après » sur ses propres chiffres)
+    heures : avant None → après None
+    s regardées en moyenne : avant None → après None
+    abonnés pour 1 000 vues : avant None → après None
+    % regardé : avant None → après None
+    vues/jour : avant None → après None
+- Horaires de publication (longues mar/jeu/sam 17 h 30, Shorts 18 h 30) à affiner (depuis le 2026-12-01) : 0 vidéos avant, 0 après → PAS ENCORE CONCLUABLE : il faut 9 vidéos « après » de plus de 72 h (après : 0)
+    (Anthony, 30/11 : horaires choisis par bon sens (1-2 h avant le pic du soir, Short 1 h après la longue pour l'aiguilleur), jamais testés. À affiner selon les retours : comparer les créneaux ; piste n° 1 = samedi 14 h-15 h (public du week-end plus tôt). Ne changer qu'avec 3 vidéos de plus de 72 h par créneau, ou avec le tableau « Quand vos spectateurs sont sur YouTube » de YouTube Studio (capture d'Anthony).)
+    (pas de groupe « avant » suffisant : juge le groupe « après » sur ses propres chiffres)
+    vues/jour : avant None → après None
+    heures : avant None → après None
+    abonnés pour 1 000 vues : avant None → après None
+    s regardées en moyenne : avant None → après None
 
 # Vidéos longues
 (aucune vidéo longue publiée pour l'instant)
 
 # Prochaine production : vidéo longue
 Donne en priorité les actions utiles pour CETTE vidéo (agents qui la fabriquent).
-[  20.9s]   statisticien : 3 action(s) pour cette vidéo
-[  20.9s]   → format conseillé : top_classement — Pas encore assez de vidéos mesurées : phase de test des formats.
-[  20.9s] ▶ 2/12 Veilleur + programmateur
-[  24.7s]   signaux : recherches_google_du_jour 10, titres_actualite 15, actualite_insolite_science_histoire 15, ephemerides_3_jours 18, videos_tendance_youtube_fr 29
-[  66.3s]   → [recit_documentaire] Chicago Pile-1 : l'histoire secrète du premier réacteur nucléaire construit sous les gradins d'un stade
-[  66.3s] ▶ 3/12 Architecte + rédacteur
-[  90.0s]   plan : 7 chapitres — Au-dessous des gradins : la menace invisible | Mythe n°1 : Le bunker de haute technologie | Mythe n°2 : L'unité de secours « Suicide Squad » | Mythe n°3 : La maîtrise mathématique absolue | 2 décembre 1942, 15 h 25 : L'étincelle critique | Regard propre : Le secret du coup de fil codé | L'héritage d'un monstre sous la terre
-[  99.3s]   Gardien (ouverture) : ouverture → enquete
-[  99.3s]   chapitre 0 « Au-dessous des gradins : la menace invisible » : 10 phrases, 156 mots
-[ 117.2s]   chapitre 1 « Mythe n°1 : Le bunker de haute technologie » : 13 phrases, 190 mots
-[ 129.1s]   Gardien (abonnement) : abonnement → montage
-[ 129.1s]   chapitre 2 « Mythe n°2 : L'unité de secours « Suicide Squad » » : 13 phrases, 196 mots
-[ 146.4s]   chapitre 3 « Mythe n°3 : La maîtrise mathématique absolue » : 15 phrases, 188 mots
-[ 159.3s]   Gardien (montage) : loupe → revelation
-[ 159.3s]   chapitre 4 « 2 décembre 1942, 15 h 25 : L'étincelle critique » : 12 phrases, 185 mots
-[ 176.3s]   Gardien (enquete) : ecran → carte
-[ 176.3s]   chapitre 5 « Regard propre : Le secret du coup de fil codé » : 12 phrases, 198 mots
-[ 204.0s]   Gardien (cloture) : lecture → cloture
-[ 204.0s]   chapitre 6 « L'héritage d'un monstre sous la terre » : 11 phrases, 183 mots
-[ 204.0s] ▶ 4/12 Vérificateur
-[ 205.0s]   ⏳ gemini-3.5-flash : limite par minute, pause 20s
-[ 205.0s]   ⏳ gemini-3.5-flash : limite par minute, pause 20s
-[ 225.1s]   ↪ gemini-3.5-flash : recherche Google refusée ({ "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor you) — modèle suivant
-[ 225.1s]   ↪ gemini-3.5-flash : recherche Google refusée ({ "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor you) — modèle suivant
-[ 225.2s]   ⏳ gemini-3-flash-preview : limite par minute, pause 20s
-[ 225.2s]   ⏳ gemini-3-flash-preview : limite par minute, pause 20s
-[ 245.3s]   ↪ gemini-3-flash-preview : recherche Google refusée ({ "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor you) — modèle suivant
-[ 245.3s]   ↪ gemini-3-flash-preview : recherche Google refusée ({ "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor you) — modèle suivant
-[ 245.4s]   ⏳ gemini-3.1-flash-lite : limite par minute, pause 20s
-[ 245.4s]   ⏳ gemini-3.1-flash-lite : limite par minute, pause 20s
-[ 265.5s]   ↪ gemini-3.1-flash-lite : recherche Google refusée ({ "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor you) — modèle suivant
-[ 265.5s]   ↪ gemini-3.1-flash-lite : recherche Google refusée ({ "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor you) — modèle suivant
-[ 265.6s]   ↪ gemini-2.5-flash indisponible — modèle suivant
-[ 265.6s]   ↪ gemini-2.5-flash indisponible — modèle suivant
-[ 265.7s]   ↪ gemini-2.5-flash-lite indisponible — modèle suivant
-[ 265.7s]   ↪ recherche Google indisponible, vérification sur les sources fournies
-[ 265.7s]   ↪ gemini-2.5-flash-lite indisponible — modèle suivant
-[ 265.7s]   ↪ recherche Google indisponible, vérification sur les sources fournies
-[ 292.6s]   vérificateur : 2 phrase(s) corrigée(s)
-[ 292.6s]   ↪ recherche Google indisponible, vérification sur les sources fournies
-[ 293.2s]   vérificateur : 3 phrase(s) corrigée(s)
-[ 293.2s]   ↪ recherche Google indisponible, vérification sur les sources fournies
-[ 312.7s]   ✓ faits vérifiés (tour 2)
-[ 312.8s]   ↪ recherche Google indisponible, vérification sur les sources fournies
-[ 320.7s]   vérificateur : 2 phrase(s) corrigée(s)
-[ 320.7s]   ↪ recherche Google indisponible, vérification sur les sources fournies
-[ 337.4s]   vérificateur : 2 phrase(s) corrigée(s)
-[ 337.4s]   ↪ recherche Google indisponible, vérification sur les sources fournies
-[ 339.1s]   ✓ faits vérifiés (tour 3)
-[ 339.9s]   ↪ recherche Google indisponible, vérification sur les sources fournies
-[ 356.8s]   ✓ faits vérifiés (tour 2)
-[ 356.9s]   ↪ recherche Google indisponible, vérification sur les sources fournies
-[ 360.1s]   vérificateur : 2 phrase(s) corrigée(s)
-[ 360.1s]   ↪ recherche Google indisponible, vérification sur les sources fournies
-[ 360.3s]   ↪ gemini-3.5-flash : quota gratuit du jour épuisé — modèle suivant
-[ 372.8s]   ✓ faits vérifiés (tour 2)
-[ 372.9s]   ↪ recherche Google indisponible, vérification sur les sources fournies
-[ 382.1s]   vérificateur : 3 phrase(s) corrigée(s)
-[ 382.1s]   ↪ recherche Google indisponible, vérification sur les sources fournies
-[ 389.4s]   ✓ faits vérifiés (tour 1)
-[ 389.5s]   ↪ recherche Google indisponible, vérification sur les sources fournies
-[ 389.7s]   vérificateur : 1 phrase(s) corrigée(s)
-[ 389.7s]   ↪ recherche Google indisponible, vérification sur les sources fournies
-[ 395.9s]   ✓ faits vérifiés (tour 1)
-[ 399.8s]   vérificateur : 3 phrase(s) corrigée(s)
-[ 399.8s] ▶ 5/12 Voix off
-[ 428.9s]   ↪ voix gemini-3.1-flash-tts-preview : 'content'
-[ 477.4s]   voix : 117.6s → 117.6s (débit 2.97 → 2.97 mots/s, tempo ×1.00)
-[ 484.8s]   voix Gemini Charon : note 6/10 ["Mauvaise prononciation du nom propre 'Enrico Fermi', entendu comme 'Henri-po' ou 'Enri-to' à deux reprises", "Prononciation incorrecte du nom de l'État 'Illinois', entendu comme 'Illinoé'"]
-[ 484.8s]   ↻ nouvelle prise de voix
-[ 511.5s]   ↪ voix gemini-3.1-flash-tts-preview : 'content'
-[ 559.4s]   voix : 127.2s → 127.2s (débit 2.74 → 2.74 mots/s, tempo ×1.00)
-[ 566.7s]   voix Gemini Charon : note 10/10 
-[ 594.8s]   ↪ voix gemini-3.1-flash-tts-preview : 'content'
-[ 640.7s]   voix : 132.9s → 132.9s (débit 2.87 → 2.87 mots/s, tempo ×1.00)
-[ 656.9s]   ↪ voix gemini-3.1-flash-tts-preview : 'content'
-[ 706.6s]   voix : 143.2s → 143.2s (débit 2.65 → 2.65 mots/s, tempo ×1.00)
-[ 739.0s]   voix : 82.5s → 75.0s (débit 2.22 → 2.44 mots/s, tempo ×1.10)
-[ 747.1s]   écoute automatique : 89 % des mots du texte reconnus dans la voix
-[ 755.6s]   écoute automatique : 86 % des mots du texte reconnus dans la voix
-[ 766.2s]   écoute automatique : 89 % des mots du texte reconnus dans la voix
-[ 769.1s]   écoute automatique : 88 % des mots du texte reconnus dans la voix
-[ 769.2s]   voix complète : 8.0 min, 4 bloc(s), Gemini Charon
-[ 769.2s] ▶ 6/12 Documentaliste + contrôle médias
-[ 769.2s]   le Gardien apparaît sur 16 plans
-[ 769.2s]   136 plans à illustrer (3.5 s en moyenne)
-[ 820.5s] ⏱ 1/12 20.3s | 2/12 45.5s | 3/12 137.7s | 4/12 195.7s | 5/12 369.4s | TOTAL 820s
-[ 820.5s] 💰 0 € — Cloudflare whisper ×4, Gemini architecte ×1, Gemini controle_medias ×1, Gemini controle_voix ×2, Gemini directeur_voix_long ×1, Gemini documentaliste ×3, Gemini programmateur_long ×1, Gemini redacteur ×7, Gemini statisticien ×1, Gemini veilleur_long ×1, Gemini verificateur ×14, Gemini voix ×5, modèle gemini-2.5-flash-preview-tts ×4, modèle gemini-3-flash-preview ×12, modèle gemini-3.1-flash-tts-preview ×1, modèle gemini-3.5-flash ×20, quota épuisé gemini-2.5-flash ×2, quota épuisé gemini-2.5-flash-lite ×2, quota épuisé gemini-3-flash-preview ×2, quota épuisé gemini-3.1-flash-lite ×2, quota épuisé gemini-3.5-flash ×3 | Cloudflare ≈ 370/10 000 neurones du jour
-Traceback (most recent call last):
-  File "/home/runner/work/pilote-youtube/pilote-youtube/main.py", line 48, in cmd_video
-    r = p.lancer()
-        ^^^^^^^^^^
-  File "/home/runner/work/pilote-youtube/pilote-youtube/pipeline/longue.py", line 795, in lancer
-    plans = self.visuels(sujet, plan, textes, v)
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/pilote-youtube/pilote-youtube/pipeline/longue.py", line 475, in visuels
-    list(ex.map(chapitre, sorted({p["chapitre"] for p in plans})))
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
-    yield _result_or_cancel(fs.pop())
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
-    return fut.result(timeout)
-           ^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 456, in result
-    return self.__get_result()
-           ^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
-    raise self._exception
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/thread.py", line 59, in run
-    result = self.fn(*self.args, **self.kwargs)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/pilote-youtube/pilote-youtube/pipeline/longue.py", line 400, in chapitre
-    par_k = {int(d["k"]): d for d in doc.get("plans", []) if isinstance(d, dict) and str(d.get("k")).isdigit()}
-                                     ^^^^^^^
-AttributeError: 'list' object has no attribute 'get'
+[  45.8s]   statisticien : 1 action(s) pour cette vidéo
+[  45.8s]   → format conseillé : recit_documentaire — Format prioritaire du bilan de la semaine.
+[  45.8s] ▶ 2/12 Veilleur + programmateur
+[  48.4s]   signaux : recherches_google_du_jour 10, titres_actualite 15, actualite_insolite_science_histoire 15, ephemerides_3_jours 18, videos_tendance_youtube_fr 29
+[  56.5s]   → [recit_documentaire / modèle coulisses] Le tunnel sous la Manche : l'incroyable défi fou de la jonction de 1990
+[  56.5s] ▶ 3/12 Architecte + rédacteur
+[  62.8s]   plan : 6 chapitres — La peur bleue de l'invasion | Le grand mensonge de la craie | Quand l'eau a failli tout noyer | Le duel des deux géants | Le coup de pioche historique | Ce que ça change aujourd'hui
+[  64.2s]   Gardien (ouverture) : ouverture → revelation
+[  64.2s]   chapitre 0 « La peur bleue de l'invasion » : 12 phrases, 198 mots
+[  67.5s]   chapitre 1 « Le grand mensonge de la craie » : 14 phrases, 205 mots
+[  70.8s]   chapitre 2 « Quand l'eau a failli tout noyer » : 16 phrases, 209 mots
+[  74.1s]   chapitre 3 « Le duel des deux géants » : 19 phrases, 238 mots
+[  77.1s]   Gardien (abonnement) : abonnement → montage
+[  77.1s]   chapitre 4 « Le coup de pioche historique » : 13 phrases, 193 mots
+[  77.1s]   ⏳ gemini-3.5-flash-lite : limite par minute, pause 20s
+[  97.2s]   ⏳ gemini-3.5-flash-lite : limite par minute, pause 40s
+[ 139.8s]   Gardien (cloture) : lecture → cloture
+[ 139.8s]   chapitre 5 « Ce que ça change aujourd'hui » : 12 phrases, 165 mots
+[ 139.8s] ▶ 4/12 Vérificateur
+[ 140.3s]   ↪ recherche Google indisponible, vérification sur les sources fournies
+[ 141.0s]   vérificateur : 1 phrase(s) corrigée(s) (tour 1)
+[ 141.0s]   ↪ recherche Google indisponible, vérification sur les sources fournies
+[ 141.7s]   vérificateur : 1 phrase(s) corrigée(s) (tour 2)
+[ 141.7s]   ↪ recherche Google indisponible, vérification sur les sources fournies
+[ 142.3s]   vérificateur : 1 phrase(s) corrigée(s) (tour 3)
+[ 142.3s] ▶ 5/12 Voix off
+[ 199.6s]   voix : 123.1s → 123.1s (débit 3.27 → 3.27 mots/s, tempo ×1.00)
+[ 201.8s]   voix Gemini Charon : note 10/10 
+[ 286.1s]   voix : 138.5s → 138.5s (débit 3.23 → 3.23 mots/s, tempo ×1.00)
+[ 334.2s]   voix : 117.5s → 117.5s (débit 3.03 → 3.03 mots/s, tempo ×1.00)
+[ 342.9s]   écoute automatique : 91 % des mots du texte reconnus dans la voix
+[ 357.9s]   écoute automatique : 89 % des mots du texte reconnus dans la voix
+[ 380.8s]   écoute automatique : 89 % des mots du texte reconnus dans la voix
+[ 381.0s]   voix complète : 6.3 min, 3 bloc(s), Gemini Charon
+[ 381.0s] ▶ 6/12 Documentaliste + contrôle médias
+[ 381.0s]   le Gardien apparaît sur 6 plans
+[ 381.0s]   112 plans à illustrer (3.4 s en moyenne)
+[ 441.5s]   ! téléchargement pixabay-v249589 : fichier trop lourd
+[ 444.5s]   ! téléchargement pixabay-v229001 : fichier trop lourd
+[ 568.8s]   ! image FLUX.2 : ReadTimeout HTTPSConnectionPool(host='api.cloudflare.com', port=443): Read timed out. (read timeout=120) — nouvel essai dans 3s
+[ 568.8s]   ! image FLUX.2 : ReadTimeout HTTPSConnectionPool(host='api.cloudflare.com', port=443): Read timed out. (read timeout=120) — nouvel essai dans 3s
+[ 639.4s]   ! image FLUX.2 : ReadTimeout HTTPSConnectionPool(host='api.cloudflare.com', port=443): Read timed out. (read timeout=120) — nouvel essai dans 3s
+[ 686.3s]   ! image FLUX.2 : ReadTimeout HTTPSConnectionPool(host='api.cloudflare.com', port=443): Read timed out. (read timeout=120) — nouvel essai dans 3s
+[ 691.9s]   ↪ FLUX.2 indisponible (image FLUX.2 : échec après 2 essais — HTTPSConnectionPool(host='api.cloudflare.com', port=443): Read timed out. (read ti), modèle de secours
+[ 809.4s]   ↪ FLUX.2 indisponible (image FLUX.2 : échec après 2 essais — HTTPSConnectionPool(host='api.cloudflare.com', port=443): Read timed out. (read ti), modèle de secours
+[ 820.5s]   ! image FLUX.2 : ReadTimeout HTTPSConnectionPool(host='api.cloudflare.com', port=443): Read timed out. (read timeout=120) — nouvel essai dans 3s
+[ 871.9s]   ! image FLUX.2 : ReadTimeout HTTPSConnectionPool(host='api.cloudflare.com', port=443): Read timed out. (read timeout=120) — nouvel essai dans 3s
+[ 890.7s]   ! image FLUX.2 : ReadTimeout HTTPSConnectionPool(host='api.cloudflare.com', port=443): Read timed out. (read timeout=120) — nouvel essai dans 3s
+[ 932.5s]   ! image FLUX.2 : ReadTimeout HTTPSConnectionPool(host='api.cloudflare.com', port=443): Read timed out. (read timeout=120) — nouvel essai dans 3s
+[ 943.6s]   ↪ FLUX.2 indisponible (image FLUX.2 : échec après 2 essais — HTTPSConnectionPool(host='api.cloudflare.com', port=443): Read timed out. (read ti), modèle de secours
+[ 995.0s]   ↪ FLUX.2 indisponible (image FLUX.2 : échec après 2 essais — HTTPSConnectionPool(host='api.cloudflare.com', port=443): Read timed out. (read ti), modèle de secours
+[1013.9s]   ↪ FLUX.2 indisponible (image FLUX.2 : échec après 2 essais — HTTPSConnectionPool(host='api.cloudflare.com', port=443): Read timed out. (read ti), modèle de secours
+[1055.6s]   ↪ FLUX.2 indisponible (image FLUX.2 : échec après 2 essais — HTTPSConnectionPool(host='api.cloudflare.com', port=443): Read timed out. (read ti), modèle de secours
+[1060.8s]   contrôle image : 1 image(s) IA refaite(s)
+[1112.2s]   visuels : 82 plans en vraie vidéo (73 %), 19 photos/archives, 11 images IA
+[1112.2s] ▶ 7/12 Monteur
+[1117.2s] ▶ 8/12 Musique + rendu
+[1118.2s]   musique : « Tenebrous Brothers Carnival - Mermaid » (Eerie, Intense, Mysterious, Mystical, Relaxed, Suspenseful, Unnerving)
+[1118.6s]   musique : « Cartoon Battle » (Action, Epic, Driving)
+[1119.2s]   musique : « Shiny Tech » (Driving, Action, Intense, Uplifting, Bright)
+[1123.4s]   rendu de 112 plans (82 vraies vidéos)
+[1804.0s] ▶ 9/12 Contrôle final
+[1807.4s]   contrôle final : 10/10 
+[1807.4s] ▶ 10/12 Community manager
+[1809.5s]   monétisation : 10/10, 0 risque(s)
+[1809.5s] ▶ 11/12 Miniature
+[2031.2s]   ! image FLUX.2 : ReadTimeout HTTPSConnectionPool(host='api.cloudflare.com', port=443): Read timed out. (read timeout=120) — nouvel essai dans 3s
+[2154.3s]   ↪ FLUX.2 indisponible (image FLUX.2 : échec après 2 essais — HTTPSConnectionPool(host='api.cloudflare.com', port=443): Read timed out. (read ti), modèle de secours
+[2160.8s]   miniature A retenue (8/10)
+[2160.8s] ▶ 12/12 Publication YouTube
+[2160.8s]   🧪 crash test : vidéo fabriquée, non publiée
+[2161.4s] ⏱ 1/12 44.4s | 2/12 10.7s | 3/12 83.4s | 4/12 2.5s | 5/12 238.7s | 6/12 731.2s | 7/12 5.0s | 8/12 686.7s | 9/12 3.4s | 10/12 2.1s | 11/12 351.3s | 12/12 0.0s | TOTAL 2161s
+[2161.4s] 💰 0 € — Cloudflare image ×14, Cloudflare whisper ×3, Gemini architecte ×1, Gemini community_manager_long ×1, Gemini controle_final_long ×1, Gemini controle_image ×1, Gemini controle_medias ×2, Gemini controle_miniature ×1, Gemini controle_monetisation ×1, Gemini controle_voix ×1, Gemini directeur_voix_long ×1, Gemini documentaliste ×2, Gemini miniaturiste ×1, Gemini monteur_long ×2, Gemini programmateur_long ×1, Gemini redacteur ×11, Gemini statisticien ×1, Gemini veilleur_long ×1, Gemini verificateur ×3, Gemini voix ×3, modèle gemini-2.5-flash-preview-tts ×3, modèle gemini-3.5-flash-lite ×32, quota épuisé gemini-3.7-flash ×1, quota épuisé gemini-3.8-flash ×1 | Cloudflare ≈ 2059/10 000 neurones du jour
+[2161.4s] Résultat : {"type": "essai_longue", "date": "2026-11-30", "heure": "19:26", "statut": "essai", "jour_utc": "2026-11-30", "format": "recit_documentaire", "theme": "Grands chantiers", "sujet": "Le tunnel sous la Manche : l'incroyable défi fou de la jonction de 1990", "signal": "Éphéméride du 1er décembre 1990 : jonction des tunnels de service du tunnel sous la Manche", "serie": "Histoires vraies", "modele": "coulisses", "structure": "mythe_realite", "voix": "Gemini Charon", "note_voix": 10, "musique": "Tenebrous Brothers Carnival - Mermaid, Cartoon Battle, Shiny Tech", "duree": 380.385, "plans": 112, "chapitres": 6, "chapitres_debuts": [{"t": 0, "titre": "La peur bleue de l'invasion"}, {"t": 64, "titre": "Le grand mensonge de la craie"}, {"t": 123, "titre": "Quand l'eau a failli tout noyer"}, {"t": 195, "titre": "Le duel des deux géants"}, {"t": 262, "titre": "Le coup de pioche historique"}, {"t": 331, "titre": "Ce que ça change aujourd'hui"}], "vraies_videos": 82, "monetisation": {"note": 10, "constats": []}, "titre": "tunnel sous la manche : l'enfer géologique de 1990", "fiche": {"promesse": "Vivre l'instant précis où les deux tunneliers français et britannique se sont enfin rencontrés sous les fonds marins au terme d'un chantier qui a failli couler.", "chapitres": ["La peur bleue de l'invasion", "Le grand mensonge de la craie", "Quand l'eau a failli tout noyer", "Le duel des deux géants", "Le coup de pioche historique", "Ce que ça change aujourd'hui"], "extraits": ["Quarante mètres sous le lit de la mer, c'est l'obscurité totale et le bruit assourdissant de la roche qui craque sous la pression. La menace d'une inondation massive plane à chaque seconde sur les ouvriers enfouis sous les flots.", "Tout le monde s'imagine que creuser sous la Manche ressemble à une promenade de santé. On pense naïvement que les tunneliers s'enfoncent dans un bloc de fromage tendre, parfaitement homogène et sans la moindre mauvaise surprise.", "Dans mes dossiers, j'ai retrouvé les chiffres exacts de ce cauchemar souterrain. Des millions de mètres cubes d'eau salée sous haute pression menacent d'engloutir les galeries à tout instant.", "Comment faire se rencontrer deux tunneliers partis de part et d'autre de la mer avec moins de quelques centimètres d'écart au milieu du néant ? C'est la question vertigineuse qui obsède les ingénieurs.", "En décembre 1990, sous la Manche, la jonction des tunneliers est réalisée. Le mineur français Philippe Cozette et son homologue britannique Graham Fagg retiennent leur souffle dans l'obscurité.", "Chaque lieu célèbre a ses coulisses : prends le temps de t'abonner pour découvrir le suivant. Le tunnel est percé, mais l'histoire ne s'arrête pas au milieu de la mer."]}, "temps_s": 2161, "neurones": 2059}
+durée totale du job : 36 min

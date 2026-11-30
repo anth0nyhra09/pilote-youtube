@@ -1,76 +1,76 @@
 {
   "idees": [
     {
-      "format": "top_classement",
-      "sujet": "Les 7 méthodes de chauffage les plus extrêmes et surprenantes de l'Histoire humaine",
-      "signal": "chauffage (500+ recherches) — Fin du chauffage au gaz",
-      "pourquoi_maintenant": "En pleine transition énergétique et à l'approche de l'hiver, le sujet des alternatives au chauffage urbain suscite un fort intérêt de recherche.",
-      "promesse": "Découvrir comment les civilisations ont chauffé des cités entières grâce à des prouesses d'ingénierie méconnues, des réseaux sous-terrains romains aux centrales atomiques urbaines soviétiques.",
-      "titre_provisoire": "7 Méthodes Extrêmes Utilisées Pour Chauffer des Villes",
-      "matiere": "1. Les hypocaustes romains capables d'irriguer des cités entières. 2. Le chauffage géothermique pionnier de Reykjavik en 1930. 3. Les réseaux de vapeur sous la chaussée de Manhattan (New York Steam System). 4. La centrale nucléaire d'Bilibino en Sibérie conçue spécifiquement pour le chauffage urbain par -50°C. 5. Les serres souterraines victoriennes à compost chaud.",
-      "illustrable": "Vidéos de banques de données (vapeur dans New York, ruines romaines, paysages gelés de Sibérie, centrales géothermiques) et cartes anciennes.",
-      "potentiel": 8,
-      "risque": "faible + sujet historique et scientifique purement informatif"
-    },
-    {
-      "format": "top_classement",
-      "sujet": "Les 7 plus grandes failles de sécurité bancaire qui ont façonné nos règles de protection actuelles",
-      "signal": "fraude (2000+ recherches) — Arnaques bancaires : à quelles conditions les victimes sont-elles remboursées ?",
-      "pourquoi_maintenant": "Tendance de recherche massive sur la responsabilité des banques et le remboursement des victimes de fraude.",
-      "promesse": "Comprendre les braquages invisibles et les failles logistiques historiques qui ont forcé les banques à indemniser les clients et à créer le système moderne.",
-      "titre_provisoire": "7 Failles Bancaires Légendaires Qui Ont Tout Changé",
-      "matiere": "1. L'arnaque des faux bons du Trésor d'Alves dos Reis au Portugal en 1925 qui a presque ruiné l'économie nationale. 2. L'attaque de la Banque d'Angleterre en 1836 par un ouvrier infiltré dans les égouts sous la chambre des coffres. 3. Le premier piratage de distributeur automatique par falsification de bande magnétique dans les années 1970. 4. Le bug informatique de la Security Pacific Bank en 1978. 5. La faille du réseau SWIFT à la Banque du Bangladesh en 2016.",
-      "illustrable": "Archives d'époques, photos de presse anciennes, schémas de coffres-forts, vidéos d'illustration de banques et de serveurs informatiques modernes.",
-      "potentiel": 9,
-      "risque": "faible + focus sur des affaires d'archives et des principes de sécurité bancaire"
-    },
-    {
-      "format": "top_classement",
-      "sujet": "Les 7 catastrophes et erreurs d'ingénierie sur des barrages qui ont changé l'histoire des infrastructures",
-      "signal": "02/12 1959 : à Fréjus, la rupture du barrage de Malpasset entraîne le déferlement d'une onde ravageuse",
-      "pourquoi_maintenant": "Commémoration le 2 décembre de la catastrophe de Malpasset (423 morts), tragédie majeure du génie civil français.",
-      "promesse": "Découvrir la chaîne invisible d'erreurs géologiques et humaines qui ont mené aux plus grands effondrements de barrages de l'histoire.",
-      "titre_provisoire": "7 Erreurs de Barrages Qui Ont Déchaîné l'Enfer",
-      "matiere": "1. Malpasset (1959) : la roche sous-estimée sous la culée gauche. 2. Le barrage de St. Francis (1928, Californie) et l'obstination de William Mulholland. 3. Le barrage de Banqiao (1975, Chine) terrassé par le typhon Nina. 4. La catastrophe du Vajont (1963, Italie) provoquée par le glissement de terrain du mont Toc. 5. Le barrage de Dale Dike (1864, Angleterre) au début de l'ère industrielle.",
-      "illustrable": "Vidéos de banques (barrages géants, eau déchaînée, cartes topographiques), photos d'archives en noir et blanc de Malpasset et schémas géologiques.",
-      "potentiel": 9,
-      "risque": "moyen + traite de catastrophes humaines mais sous un angle strictement technique et d'ingénierie"
+      "format": "recit_documentaire",
+      "sujet": "La nuit où le barrage de Malpasset a cédé en 1959 : l'enquête interdite sur une catastrophe évitable",
+      "signal": "Anniversaire de la catastrophe de Fréjus le 2 décembre 1959",
+      "pourquoi_maintenant": "À la date anniversaire du 2 décembre, le drame de Fréjus résonne avec les questions actuelles sur la sécurité des infrastructures vieillissantes en France.",
+      "promesse": "Découvrir la suite de faits incroyables et les négligences techniques dissimulées derrière l'une des plus grandes tragédies civiles françaises du XXe siècle.",
+      "titre_provisoire": "La nuit où ce barrage français a englouti une ville entière",
+      "matiere": "1. L'illusion technologique d'un barrage jugé indestructible par ses concepteurs. 2. Les bruits bizarres entendus par les ouvriers quelques heures avant la rupture. 3. Le mur d'eau de 50 mètres rasant tout sur son passage jusqu'à la mer. 4. Le secret des expertises géologiques étouffées pour protéger les responsables.",
+      "illustrable": "Photographies d'archives de la construction, cartes topographiques de la vallée du Reyran, images actuelles des ruines mémorielles du barrage, plans de coupe géologiques et gravures d'époque.",
+      "potentiel": 10,
+      "risque": "faible + sujet historique français solidement sourcé et déjà brièvement effleuré en format court."
     },
     {
       "format": "recit_documentaire",
-      "sujet": "Chicago Pile-1 : l'histoire secrète du premier réacteur nucléaire construit sous les gradins d'un stade",
-      "signal": "02/12 1942 : Enrico Fermi et Leó Szilárd obtiennent la première réaction nucléaire en chaîne",
-      "pourquoi_maintenant": "Éphéméride du 2 décembre 1942, marquant la naissance de l'ère atomique dans un lieu complètement improbable.",
-      "promesse": "Revivre heure par heure l'expérience ultra-risquée menée dans le centre de Chicago par une équipe de scientifiques prêts à tout.",
-      "titre_provisoire": "Le Premier Réacteur Nucléaire Était Caché Sous un Stade",
-      "matiere": "1. L'installation clandestine de blocs de graphite et d'uranium sous le terrain de squash désaffecté du Stagg Field. 2. L'absence totale de bouclier de protection et l'équipe d'urgence armée de haches et de produit neutralisant ('Suicide Squad'). 3. Le retrait manuel de la barre de contrôle par George Weil à 15h36. 4. Le message codé adressé à Washington : 'Le navigateur génois a débarqué dans le Nouveau Monde'.",
-      "illustrable": "Photos d'archives du Projet Manhattan, croquis originaux de Chicago Pile-1, vidéos libres d'universités et de laboratoires modernes.",
+      "sujet": "L'affaire Robert Boulin : les secrets inavoués de la Ve République",
+      "signal": "Actualité récurrente et mystère persistant autour de la mort de Robert Boulin après 47 ans",
+      "pourquoi_maintenant": "Le mystère demeure l'un des dossiers politico-judiciaires français les plus troublants et recherchés par les passionnés d'enquêtes non résolues.",
+      "promesse": "Comprendre les zones d'ombre de la mort suspecte d'un ministre retrouvée dans 50 centimètres d'eau.",
+      "titre_provisoire": "Le mystère du ministre retrouvé mort dans 50 cm d'eau",
+      "matiere": "1. La découverte macabre de Robert Boulin dans un étang de la forêt de Rambouillet en 1979. 2. La thèse officielle de la noyade immédiatement contredite par l'état de son corps et ses blessures au visage. 3. Les documents compromettants sur des affaires immobilières que le ministre s'apprêtait à révéler. 4. Le combat de sa fille pour faire rouvrir un dossier verrouillé.",
+      "illustrable": "Une documentation visuelle basée sur des unes de journaux d'époque, des plans fixes de la forêt de Rambouillet aujourd'hui, des archives papier et des reconstitutions graphiques minimalistes des faits.",
+      "potentiel": 9,
+      "risque": "moyen + sujet politique sensible nécessitant une stricte neutralité factuelle."
+    },
+    {
+      "format": "recit_documentaire",
+      "sujet": "La vérité cachée sur le massacre de Thiaroye en décembre 1944",
+      "signal": "Éphéméride du 1er décembre 1944 : massacre des tirailleurs sénégalais à Thiaroye",
+      "pourquoi_maintenant": "La date anniversaire du 1er décembre remet en lumière cette zone d'ombre majeure de l'histoire militaire française de la Libération.",
+      "promesse": "Savoir comment des soldats ayant combattu pour la France ont été exécutés par leur propre camp pour avoir réclamé leur dû.",
+      "titre_provisoire": "Le jour où l'armée française a tiré sur ses propres héros",
+      "matiere": "1. Le retour triomphal mais amer des tirailleurs sénégalais libérés des camps allemands. 2. Le refus du commandement militaire de verser les primes et soldes promises. 3. La nuit du 1er décembre 1944 et le déclenchement de la répression sanglante dans le camp. 4. Le lourd secret d'État gardé pendant un demi-siècle.",
+      "illustrable": "Photographies d'archives des archives nationales, portraits de tirailleurs, cartes d'époque du camp de Thiaroye au Sénégal et plans fixes de lieux de mémoire actuels.",
+      "potentiel": 9,
+      "risque": "faible + page d'histoire documentée par les historiens contemporains."
+    },
+    {
+      "format": "recit_documentaire",
+      "sujet": "Le tunnel sous la Manche : l'incroyable défi fou de la jonction de 1990",
+      "signal": "Éphéméride du 1er décembre 1990 : jonction des tunnels de service du tunnel sous la Manche",
+      "pourquoi_maintenant": "Le succès récent de notre format court sur le sujet prouve l'immense curiosité du public français pour ce mastodonte de l'ingénierie.",
+      "promesse": "Vivre l'instant précis où les deux tunneliers français et britannique se sont enfin rencontrés sous les fonds marins.",
+      "titre_provisoire": "Sous la Manche : le chantier secret qui a failli couler",
+      "matiere": "1. L'idée folle de creuser sous la mer imaginée dès le XIXe siècle et rejetée par peur de l'invasion. 2. La course technologique titanesque entre les équipes françaises et anglaises. 3. Les pannes de tunneliers et les infiltrations d'eau salée qui ont frôlé la catastrophe. 4. Le coup de pioche historique du 1er décembre 1990.",
+      "illustrable": "Plans d'archives de la construction, schémas techniques de creusement, images maritimes de la Manche et vues actuelles des terminaux de Coquelles.",
+      "potentiel": 9,
+      "risque": "faible + sujet technique grand public et hautement fédérateur."
+    },
+    {
+      "format": "et_si_scenario",
+      "sujet": "Et si le coup d'État du 2 décembre 1851 avait échoué : l'autre visage de la France",
+      "signal": "Éphéméride du 2 décembre 1851 : coup d'État de Louis-Napoléon Bonaparte",
+      "pourquoi_maintenant": "L'anniversaire du coup d'État offre l'opportunité parfaite d'une expérience de pensée historique rigoureuse ancrée dans une date clé.",
+      "promesse": "Explorer un scénario alternatif où la Seconde République survit au piège tendu par le futur Napoléon III.",
+      "titre_provisoire": "Et si ce coup d'État avait totalement détruit la France ?",
+      "matiere": "1. Le plan minutieux de Louis-Napoléon Bonaparte pour neutraliser l'Assemblée en une seule nuit. 2. La résistance improvisée des barricades parisiennes et le sanglant massacre des Grands Boulevards. 3. La bascule institutionnelle qui a enfanté le Second Empire. 4. La simulation historique des conséquences géopolitiques si la République avait tenu.",
+      "illustrable": "Tableaux et gravures d'époque du XIXe siècle, plans de Paris annotés, cartes stratégiques et visuels modernes épurés pour illustrer l'uchronie.",
       "potentiel": 8,
-      "risque": "faible + événement historique mondialement documenté"
+      "risque": "faible + uchronie pure basée sur des faits historiques avérés."
     },
     {
       "format": "enquete_mystere",
-      "sujet": "Les coulisses et découvertes secrètes du chantier sous la Manche entre 1987 et 1990",
-      "signal": "01/12 1990 : jonction des tunnels de service du tunnel sous la Manche",
-      "pourquoi_maintenant": "Anniversaire de la première jonction historique sous la mer le 1er décembre 1990 et excellent sujet de curiosité technique.",
-      "promesse": "Plonger dans les mystères et les défis géologiques imprévus rencontrés par les ouvriers à 40 mètres sous le lit de la mer.",
-      "titre_provisoire": "Ce Qu'ils Ont Vraiment Trouvé Sous la Manche en 1990",
-      "matiere": "1. La rencontre à la précision millimétrique des deux tunneliers français et britannique sous 40 mètres d'eau. 2. La découverte de failles géologiques non détectées par les sondages de surface qui ont failli tout noyer. 3. Le cimetière de tunneliers : l'abandon de machines géantes définitivement mues sous la roche. 4. La poignée de main historique de Phillippe Cozette et Graham Fagg retransmise dans le monde entier.",
-      "illustrable": "Archives d'époques de la jonction de 1990, schémas de coupe géologique de la Manche, vidéos de fonds marins et tunneliers modernes.",
+      "sujet": "L'énigme des disparus du paquebot de luxe au milieu de l'Atlantique",
+      "signal": "Tendances de recherches sur les mystères maritimes non résolus et l'histoire des grands transatlantiques",
+      "pourquoi_maintenant": "La fascination durable pour les mystères en mer sans explication rationnelle garantit une rétention d'audience maximale sur les vidéos longues.",
+      "promesse": "Percer le mystère d'un équipage et de passagers volatilisés sans laisser la moindre trace sur un navire intact.",
+      "titre_provisoire": "Le mystère du navire retrouvé vide en plein océan",
+      "matiere": "1. La découverte d'un paquebot dérivant anormalement au milieu des routes maritimes habituelles. 2. L'absence totale de lutte à bord, le café encore chaud sur les tables, mais pas une âme qui vive. 3. Les théories farfelues face à l'impossibilité scientifique d'une évacuation sans canot. 4. La conclusion glaçante de l'enquête officielle.",
+      "illustrable": "Photographies anciennes de vieux paquebots, cartes maritimes de l'Atlantique, plans de ponts de navires et images de vagues en haute mer libres de droits.",
       "potentiel": 9,
-      "risque": "faible + sujet populaire sans polémique"
-    },
-    {
-      "format": "actu_decryptee",
-      "sujet": "La stratégie secrète du Women's Political Council derrière le boycott des bus de Montgomery",
-      "signal": "01/12 1955 : arrestation de Rosa Parks à Montgomery (Alabama)",
-      "pourquoi_maintenant": "Éphéméride du 1er décembre 1955. La décision de Rosa Parks est souvent présentée comme spontanée, alors qu'elle s'inscrit dans une opération d'une précision logistique remarquable.",
-      "promesse": "Découvrir les coulisses d'une organisation clandestine qui a distribué 35 000 tracts en une nuit et géré un réseau de transport parallèle pendant 381 jours.",
-      "titre_provisoire": "La Véritable Histoire Cachée du Boycott de Montgomery",
-      "matiere": "1. Jo Ann Robinson et le Women's Political Council qui préparaient l'action depuis plusieurs mois. 2. Le rôle effacé de Claudette Colvin, 15 ans, qui avait fait le même geste 9 mois plus tôt. 3. L'impression clandestine nocturne de 35 000 prospectus à l'université d'État de l'Alabama. 4. La création d'un système complet de 300 voitures privées et taxis aux tarifs régulés pour contourner les bus.",
-      "illustrable": "Photos d'archives du mouvement des droits civiques de 1955, cartes de Montgomery, images de bus d'époque et documents de presse.",
-      "potentiel": 8,
-      "risque": "faible + sujet historique emblématique traité sous l'angle du décryptage logistique"
+      "risque": "faible + mystère maritime intemporel et captivant."
     }
   ]
 }
