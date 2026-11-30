@@ -341,3 +341,6 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   que dit le spectateur (pas de relance, pas de question ajoutée, pas de fait en plus), ton parlé et naturel, court,
   aucune formule d'IA ni tiret long, plus de « mes archives ». Prompt `repondeur` réécrit, tiret long retiré par le
   code. Effet dès le passage de 21 h 29 (Short du 30/11) et pour toutes les vidéos suivantes.
+- 30/11 (18 h 45) : Anthony : si un spectateur demande si c'est une IA (ou une vraie personne), ne jamais répondre.
+  Le répondeur classe ces commentaires en « ignorer ». Il ne prétend jamais être humain ailleurs ; l'IA reste déclarée
+  sur les vidéos (politique YouTube).
