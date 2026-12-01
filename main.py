@@ -409,7 +409,17 @@ def main() -> int:
         for c in liste:
             if c.get("fait"):
                 continue
-            if yt.corriger_textes(c["video_id"], c.get("remplacer") or []):
+            ok = yt.corriger_textes(c["video_id"], c.get("remplacer") or []) if c.get("remplacer") else True
+            if ok and c.get("statut") == "prive":  # 01/12 : mettre une vidéo en réserve (privée, rien supprimé)
+                ok = yt.mettre_en_reserve(c["video_id"])
+                if ok:  # plus de bande-annonce, de satellite ni de lien vers elle ; le sujet reste « déjà traité »
+                    fh = ROOT / "data" / "historique.json"
+                    histo = json.loads(fh.read_text(encoding="utf-8"))
+                    for h in histo:
+                        if h.get("video_id") == c["video_id"]:
+                            h["statut"], h["verrouillee"] = "reserve", True
+                    fh.write_text(json.dumps(histo, ensure_ascii=False, indent=2), encoding="utf-8")
+            if ok:
                 c["fait"] = dt.date.today().isoformat()
             else:
                 erreurs += 1

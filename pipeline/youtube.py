@@ -476,6 +476,31 @@ class YouTube:
         log(f"  ✓ {video_id} corrigée")
         return True
 
+    def mettre_en_reserve(self, video_id: str) -> bool:
+        """Passe une vidéo en privé et annule sa mise en ligne programmée (01/12 : longue béret remplacée).
+        Rien n'est supprimé : la vidéo reste dans Studio, Anthony peut la republier. True si elle est privée."""
+        r = requests.get(f"{API}/videos", params={"part": "status", "id": video_id}, headers=self._h(), timeout=30)
+        r.raise_for_status()
+        items = r.json().get("items") or []
+        if not items:
+            log(f"  ! réserve : vidéo {video_id} introuvable")
+            return False
+        st = items[0]["status"]
+        if st.get("privacyStatus") == "private" and not st.get("publishAt"):
+            log(f"  = {video_id} : déjà privée")
+            return True
+        statut = {"privacyStatus": "private"}
+        for k in ("selfDeclaredMadeForKids", "containsSyntheticMedia", "embeddable", "license", "publicStatsViewable"):
+            if k in st:
+                statut[k] = st[k]
+        r = requests.put(f"{API}/videos", params={"part": "status"}, headers=self._h(), timeout=30,
+                         json={"id": video_id, "status": statut})
+        if r.status_code >= 300:
+            log(f"  ! réserve {video_id} refusée ({r.status_code}) : {r.text[:150]}")
+            return False
+        log(f"  ✓ {video_id} passée en privé (mise en ligne programmée annulée)")
+        return True
+
     # audit 30/11 n°2 : après l'envoi de la vidéo, un délai réseau sur ces appels secondaires ne doit pas faire croire
     # que la vidéo n'est pas publiée (ni faire perdre playlist, traductions et commentaire épinglé)
     def commenter(self, video_id: str, texte: str) -> None:

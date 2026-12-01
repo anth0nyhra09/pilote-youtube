@@ -464,3 +464,11 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   dit basque », vidéo eihfCo8rTe8, programmée 17 h 30. Titre sorti sans accent (« Origine beret basque… ») → corrigé
   via data/corrections.json + outil `corriger` (« Origine du béret basque… »). Les crons du jour sont finalement
   partis vers 11 h 42 et 12 h 05 (sans rien refaire).
+- 01/12 (12 h 46) : Anthony juge le sujet béret pas assez « plébiscité » (vidIQ : « béret basque » < 750 recherches/mois
+  sur YouTube). Il demande une 2e longue avec le quota restant. Lancée : `longue forcer` (run 46639726675), consignes
+  « sujets iconiques » actives. Le béret (eihfCo8rTe8) sera mis en RÉSERVE quand la nouvelle sera prête : privé, rien
+  supprimé, historique `statut: reserve` + `verrouillee` (plus de bande-annonce ni de lien vers elle, sujet toujours
+  interdit). Nouveau : l'outil `corriger` accepte `"statut": "prive"` dans data/corrections.json
+  (`YouTube.mettre_en_reserve`). À lancer APRÈS la fin du run de la longue (les deux écrivent historique.json).
+- À faire (02/12, jour d'essai) : contrôle de popularité du sujet PAR LE CODE (fréquentation de la page Wikipédia fr +
+  suggestions de recherche), seuil calé sur nos sujets passés. Proposé à Anthony, en attente de son accord.
