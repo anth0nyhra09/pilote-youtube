@@ -467,6 +467,13 @@ statistiques:
       metriques: [abonnes_1000, duree_moy_s, retention_pct, vues_par_jour]
       seuil_apres: 6
       comparer: style
+    - id: sujets_iconiques
+      nom: "Sujets que tout Français reconnaît (tour Eiffel, tunnel sous la Manche, Coupe du monde 98…) en priorité"
+      depuis: "2026-12-02"
+      type: short
+      note: "Anthony, 01/12 : le Short Malpasset (sujet peu connu, 30/11) a fait 30 vues contre 884 en 24 h pour le Tunnel sous la Manche. Veilleurs court et long + satellites : UNIQUEMENT des sujets iconiques français (Shorts comme longues). Comparer avant/après en abonnés/1 000 vues et vues/jour ; côté longues, regarder le taux de clic quand il sera dispo."
+      metriques: [abonnes_1000, vues_par_jour, duree_moy_s, retention_pct]
+      seuil_apres: 6
     - id: horaires
       nom: "Horaires de publication (longues mar/jeu/sam 17 h 30, Shorts 18 h 30) à affiner"
       depuis: "2026-12-01"

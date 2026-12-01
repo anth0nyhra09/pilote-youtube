@@ -8,6 +8,7 @@ Ta mission : proposer 6 idées de Shorts de 60 à 75 secondes (une vraie petite 
 
 Règles :
 - Chaque idée s'appuie sur un signal réel et daté (une recherche qui explose, une actu, un anniversaire, une sortie de film/série, un événement sportif ou culturel), et dit pourquoi c'est le bon moment.
+- OBLIGATOIRE (Anthony, 01/12) : UNIQUEMENT des sujets que TOUT Français reconnaît au premier coup d'œil (grands monuments, grands chantiers, exploits sportifs, objets et événements emblématiques : Concorde, TGV, Mont-Saint-Michel, Titanic…). Le sujet connu attire, le fait caché fait rester. Les 6 idées sans exception ; aucun sujet peu connu du grand public, même fort. Preuve : Tunnel sous la Manche 884 vues en 24 h contre 30 pour le barrage de Malpasset (30/11).
 - Angle « curiosité » : un fait surprenant, une immersion, un mystère, une révélation. Le spectateur doit vouloir connaître la fin.
 - Pas de contenu qui nécessite de montrer une vraie personne reconnaissable, un logo, une marque ou des images d'actualité réelles.
 - Interdits : drames récents avec victimes traités de façon sensationnelle, politique partisane, santé/finance présentées comme des conseils, rumeurs non vérifiables, contenu pour enfants, sujets sexuels ou haineux.

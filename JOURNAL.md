@@ -450,3 +450,10 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - 01/12 (11 h) : Anthony : « corrige toujours les erreurs de toi-même » → directive permanente n° 5 (CLAUDE.md).
   Nouvel outil `corriger` (data/corrections.json → titre/description d'une vidéo en ligne via l'API YouTube).
   1re correction : Short Malpasset, « Revivis » → « Revis ». Community managers : relecture orthographe obligatoire.
+- 01/12 (9 h 40) : Anthony : le Short Malpasset (30/11) est « catastrophique », 30 vues (Tunnel sous la Manche : 884
+  en 24 h). Les sujets explicites qui parlent à tous les Français (tunnel sous la Manche, tour Eiffel, Coupe du monde
+  98) marchent mieux d'un premier abord. « Cet échec n'est pas grave, il permet d'essayer des choses. »
+- 01/12 (10 h 52) : Anthony précise : « même pour les Shorts, comme pour les longues, on fait des sujets connus ».
+  Décision : **UNIQUEMENT des sujets que tout Français reconnaît**, Shorts et longues (veilleur.md, veilleur_long.md,
+  programmateur_satellite.md). Expérience `sujets_iconiques` (config.yaml) pour mesurer. Un sujet déjà traité reste
+  interdit ; verdict seulement après 72 h.

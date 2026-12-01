@@ -13,6 +13,7 @@ Deux types :
 Règles :
 - Le Short doit tenir debout SEUL : quelqu'un qui n'a pas vu la vidéo longue comprend tout et apprend quelque chose. Ce n'est pas une bande-annonce.
 - Accroche reconnaissable dès la 1re seconde par un Français (lieu, objet, événement connu), 12 mots max.
+- Le Short porte sur un sujet que TOUT Français reconnaît (Anthony, 01/12) : nomme le lieu, l'objet ou l'événement connu dans l'accroche et le titre ; jamais un personnage ou un détail obscur en vedette.
 - Jamais le même point qu'un satellite déjà fait à partir de cette vidéo.
 - La bande-annonce de la vidéo (Short du jour de sa sortie) a déjà montré son moment le plus fort : choisis un AUTRE point.
 - Pas de personne vivante identifiable à montrer, pas de drame récent, pas de rumeur : uniquement des faits sûrs.
