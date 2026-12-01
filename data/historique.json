@@ -51,17 +51,18 @@
     "url": "https://youtu.be/IEdzwGe_VPs",
     "theme": "nostalgie",
     "publication": "2026-11-16T17:00:00Z",
-    "vues": 940,
+    "vues": 941,
     "likes": 21,
     "commentaires": 7,
     "visibilite": "public",
     "duree_moy_s": 32,
     "retention_pct": 47.1,
     "abonnes_gagnes": 1,
-    "stats_le": "2026-11-30T18:26+00:00",
+    "stats_le": "2026-12-01T09:55+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
-    "mots_cles": "Été 98, Coupe du monde 1998, Mondial 98, France 98"
+    "mots_cles": "Été 98, Coupe du monde 1998, Mondial 98, France 98",
+    "wiki": "-"
   },
   {
     "date": "2026-11-17",
@@ -75,17 +76,18 @@
     "url": "https://youtu.be/JAjZEphyqJ8",
     "theme": "histoire",
     "publication": "2026-11-17T17:00:00Z",
-    "vues": 1742,
+    "vues": 1743,
     "likes": 28,
     "commentaires": 1,
     "visibilite": "public",
     "duree_moy_s": 50,
-    "retention_pct": 68.8,
+    "retention_pct": 68.7,
     "abonnes_gagnes": 2,
-    "stats_le": "2026-11-30T18:26+00:00",
+    "stats_le": "2026-12-01T09:55+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
-    "mots_cles": "Tour Eiffel, Gustave Eiffel, Exposition universelle 1889"
+    "mots_cles": "Tour Eiffel, Gustave Eiffel, Exposition universelle 1889",
+    "wiki": "tour eiffel"
   },
   {
     "date": "2026-11-18",
@@ -106,10 +108,11 @@
     "duree_moy_s": 37,
     "retention_pct": 50.9,
     "abonnes_gagnes": 0,
-    "stats_le": "2026-11-30T18:26+00:00",
+    "stats_le": "2026-12-01T09:55+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
-    "mots_cles": "Gladiateur, Colisée, Rome antique, arène"
+    "mots_cles": "Gladiateur, Colisée, Rome antique, arène",
+    "wiki": "gladiateur"
   },
   {
     "date": "2026-11-20",
@@ -123,17 +126,18 @@
     "sujet": "POV : t'es flic le Black Friday de 1961",
     "publication": "2026-11-20T17:00:00Z",
     "note": "fait à la main avant l'automatisation",
-    "vues": 305,
+    "vues": 304,
     "likes": 9,
     "commentaires": 1,
     "visibilite": "public",
     "duree_moy_s": 52,
     "retention_pct": 90.2,
     "abonnes_gagnes": 0,
-    "stats_le": "2026-11-30T18:26+00:00",
+    "stats_le": "2026-12-01T09:55+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
-    "mots_cles": "Black Friday 1961, Philadelphie, policier"
+    "mots_cles": "Black Friday 1961, Philadelphie, policier",
+    "wiki": "black friday (1945)"
   },
   {
     "type": "outil",
@@ -176,11 +180,12 @@
     "temps_s": 835,
     "neurones": 3466,
     "en_ligne_verifie": true,
-    "vues": 1003,
-    "likes": 30,
+    "vues": 1136,
+    "likes": 32,
     "commentaires": 3,
     "visibilite": "public",
-    "stats_le": "2026-11-30T18:26+00:00"
+    "stats_le": "2026-12-01T09:55+00:00",
+    "wiki": "tunnel sous la manche"
   },
   {
     "type": "essai_longue",
@@ -244,11 +249,12 @@
     "temps_s": 2261,
     "neurones": 3761,
     "en_ligne_verifie": true,
-    "vues": 6,
-    "likes": 2,
-    "commentaires": 0,
+    "vues": 38,
+    "likes": 4,
+    "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-11-30T18:26+00:00"
+    "stats_le": "2026-12-01T09:55+00:00",
+    "wiki": "barrage de malpasset"
   },
   {
     "type": "essai_longue",
@@ -322,5 +328,108 @@
     },
     "temps_s": 2161,
     "neurones": 2059
+  },
+  {
+    "type": "longue",
+    "date": "2026-12-01",
+    "heure": "10:55",
+    "statut": "programmee",
+    "jour_utc": "2026-12-01",
+    "format": "recit_documentaire",
+    "theme": "Origine Béret",
+    "sujet": "L'origine réelle et béarnaise du béret dit « basque »",
+    "signal": "Tendance VidIQ sur les objets du quotidien français et polémique actuelle sur l'identité régionale à Biarritz.",
+    "serie": "Histoires vraies",
+    "modele": "idee_recue",
+    "wiki": "bearnaise (race bovine)",
+    "structure": "mythe_realite",
+    "voix": "Gemini Charon",
+    "note_voix": 10,
+    "musique": "Firesong",
+    "duree": 584.086,
+    "plans": 157,
+    "chapitres": 8,
+    "chapitres_debuts": [
+      {
+        "t": 0,
+        "titre": "L'Erreur Impériale de 1854"
+      },
+      {
+        "t": 64,
+        "titre": "Le Mythe de la Carte Postale"
+      },
+      {
+        "t": 144,
+        "titre": "Le Secret des Bergers Béarnais"
+      },
+      {
+        "t": 223,
+        "titre": "Le Miracle de la Laine Foulée"
+      },
+      {
+        "t": 289,
+        "titre": "L'Industrialisation d'Oloron-Sainte-Marie"
+      },
+      {
+        "t": 359,
+        "titre": "Des Tranchées aux Défilés de Mode"
+      },
+      {
+        "t": 435,
+        "titre": "Le Dernier Carré des Fabricants"
+      },
+      {
+        "t": 524,
+        "titre": "La Chute du Gardien"
+      }
+    ],
+    "vraies_videos": 106,
+    "monetisation": {
+      "note": 10,
+      "constats": []
+    },
+    "titre": "Origine beret basque : le jour où Napoléon a tout volé",
+    "fiche": {
+      "promesse": "Découvrir comment une erreur de langage de Napoléon III a volé l'identité d'un objet millénaire pour créer le plus grand mensonge du patrimoine français.",
+      "chapitres": [
+        "L'Erreur Impériale de 1854",
+        "Le Mythe de la Carte Postale",
+        "Le Secret des Bergers Béarnais",
+        "Le Miracle de la Laine Foulée",
+        "L'Industrialisation d'Oloron-Sainte-Marie",
+        "Des Tranchées aux Défilés de Mode",
+        "Le Dernier Carré des Fabricants",
+        "La Chute du Gardien"
+      ],
+      "extraits": [
+        "Sous le soleil de Biarritz, en cet été 1854, l'air marin embaume la Villa Eugénie. Napoléon III et l'impératrice Eugénie séjournent dans leur palais d'été, entourés d'une cour prestigieuse.",
+        "L’erreur de l’Empereur n'est que la première pièce de ce puzzle que je reconstitue pour toi. Très vite, le béret s'impose comme l'uniforme officiel du Français moyen dans l'imaginaire mondial.",
+        "Nous voici au cœur des Pyrénées sauvages, dans les vallées d'Ossau et d'Aspe. Oublie le surf et l'océan, le véritable berceau du béret est une terre de bergers béarnais rudes.",
+        "Regarde bien cet objet : il n'a aucune couture, aucune pièce assemblée, aucune soudure. Le secret réside dans une technique que mes archives décrivent comme une véritable alchimie textile.",
+        "Au XIXe siècle, une petite ville des Pyrénées s'apprête à conquérir le globe. Oloron-Sainte-Marie devient la capitale mondiale incontestée du béret.",
+        "Le béret n'est plus seulement une erreur impériale ou une simple coiffe de berger. En 1889, il change radicalement de dimension.",
+        "Imagine-toi marchant dans les rues pluvieuses d’Oloron-Sainte-Marie, au pied des Pyrénées. C'est ici, dans ce bastion béarnais, que bat encore le cœur du dernier carré des fabricants historiques.",
+        "Au-delà du style ou de la tradition, ce béret que tu connais n'est pas un simple accessoire de mode. C’est une archive vivante, le témoin silencieux d’une bévue commise par Napoléon III un après-midi de 1854."
+      ],
+      "points": [
+        "Sous le soleil de Biarritz, en cet été 1854, l'air marin embaume la Villa Eugénie. Napoléon III et l'impératrice Eugénie séjournent dans leur palais d'été, entourés d'une cour prestigieuse. En observant les ouvriers qui s'activent sur le chantier, l'Empereur remarque un drôle de chapeau de laine. Il est plat, souple, et semble protéger aussi bien d … l'identité d'un objet millénaire pour la donner à ses voisins. Je suis le Gardien des Faits Cachés. Ce dossier, je l'ai sorti des archives pour toi. Ouvrons-le. Tu vas découvrir comment une simple question a effacé des siècles de tradition béarnaise. Mais si ce n'est pas basque, d'où vient réellement cette pièce de laine unique au monde ?",
+        "L’erreur de l’Empereur n'est que la première pièce de ce puzzle que je reconstitue pour toi. Très vite, le béret s'impose comme l'uniforme officiel du Français moyen dans l'imaginaire mondial. Imagine l'image d'Épinal : un paysan, une baguette sous le bras et cette célèbre galette de laine sur la tête. C'est ici que le marketing entre en scène pour … 170 ans. C’est un vol d’identité culturelle réalisé sans que personne ne proteste. Alors, d'où vient ce silence assourdissant dans les vieux parchemins du Pays Basque ? C'est simple : nous avons tous cherché au mauvais endroit pendant des décennies. Pour trouver la source, il faut quitter la côte et s'enfoncer dans les montagnes du Béarn.",
+        "Nous voici au cœur des Pyrénées sauvages, dans les vallées d'Ossau et d'Aspe. Oublie le surf et l'océan, le véritable berceau du béret est une terre de bergers béarnais rudes. Dès le Moyen Âge, ces hommes affrontent une humidité constante et un froid mordant qui transperce les os. Leur secret de survie tient dans la laine de leurs propres brebis, t … ticulière des Basques. Tu réalises l'ironie ? On a attribué la gloire au voisin simplement parce qu'il était plus visible. Pourtant, sans le savoir-faire des montagnes du Béarn, ce symbole français n'existerait tout simplement pas. Ce n'est pas qu'un chapeau, c'est une prouesse technique que la science moderne peine à égaler sans couture.",
+        "Regarde bien cet objet : il n'a aucune couture, aucune pièce assemblée, aucune soudure. Le secret réside dans une technique que mes archives décrivent comme une véritable alchimie textile. Tout commence par un tricotage géant, une sorte de galette démesurée faite d'un seul fil de laine vierge. Mais l'étape cruciale, le miracle, se joue au bord des  … un vrai modèle d'Oloron. Fabriqué dans les règles de l'art, il est aussi doux qu'une caresse et thermorégulateur. Ce savoir-faire unique a permis à une petite ville de devenir le centre industriel du monde pour ce couvre-chef. On démonte une idée reçue à la fois sur cette chaîne : abonnez-vous pour ne plus laisser l'histoire vous tromper.",
+        "Au XIXe siècle, une petite ville des Pyrénées s'apprête à conquérir le globe. Oloron-Sainte-Marie devient la capitale mondiale incontestée du béret. Dans ses rues, des dizaines de manufactures tournent à plein régime pour transformer la laine. On ne parle plus d'artisanat local, mais d'une production massive de millions de pièces. Les armées du mon … 'autel du profit, et le mensonge s'installe pour les siècles à venir. Abonne-toi pour débloquer le dossier secret suivant et ne plus jamais te faire avoir. Je surveille de près ce genre de distorsions historiques lors de mon montage. Comment un simple accessoire de berger est-il devenu le symbole de la Résistance et de l'élite militaire ?",
+        "Le béret n'est plus seulement une erreur impériale ou une simple coiffe de berger. En 1889, il change radicalement de dimension. L'armée française l'adopte pour ses Chasseurs Alpins et crée le mythe du « Béret Bleu ». Cette large galette de laine devient instantanément le symbole de l'élite de la montagne. Sa souplesse permet même de glisser un pan … rigueur millimétrée pour la guerre. À l'opposé, les civils l'adoptent pour la bohème sur les podiums les plus prestigieux de la mode. Mes archives confirment que cette gloire planétaire a fini par noyer le véritable visage de l'artisan béarnais. Mais aujourd'hui, une guerre silencieuse fait rage pour sauver ce qui reste de l'authenticité.",
+        "Imagine-toi marchant dans les rues pluvieuses d’Oloron-Sainte-Marie, au pied des Pyrénées. C'est ici, dans ce bastion béarnais, que bat encore le cœur du dernier carré des fabricants historiques. La maison Laulhère y maintient un savoir-faire intact et rigoureux depuis l'année 1840. Mais ce geste ancestral est aujourd'hui menacé par une invasion in … aphique, il veut simplement acheter un morceau de mythe. Le marketing a gagné la guerre, et le Béarn est condamné à rester dans l'ombre de son propre succès. Mais attention, car la façon dont tu portes ce couvre-chef révèle bien plus que ton simple goût pour la mode. Le Gardien a une dernière révélation sur ce que votre béret dit de vous.",
+        "Au-delà du style ou de la tradition, ce béret que tu connais n'est pas un simple accessoire de mode. C’est une archive vivante, le témoin silencieux d’une bévue commise par Napoléon III un après-midi de 1854. En un seul mot mal choisi, l'Empereur a effacé des siècles de labeur acharné dans les vallées d'Ossau et d'Aspe. Rendre aux Béarnais la pater … jamais : l'histoire est souvent dictée par l'ignorance de ceux qui détiennent le pouvoir. Je range cette pièce, mais un autre mensonge national bien plus vaste attend déjà que je brise son sceau. Dossier refermé, alors dis-moi en commentaire : faut-il renommer officiellement le béret basque en béret béarnais, même si cela brise le mythe ?"
+      ]
+    },
+    "video_id": "eihfCo8rTe8",
+    "url": "https://youtu.be/eihfCo8rTe8",
+    "publication": "2026-12-01T16:30:00Z",
+    "miniature": true,
+    "sous_titres": true,
+    "traductions": false,
+    "commentaire_en_attente": "Penses-tu qu'une erreur historique commise par un chef d'état peut effacer définitivement des siècles de tradition locale ?",
+    "temps_s": 2999,
+    "neurones": 3889
   }
 ]
