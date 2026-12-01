@@ -1,0 +1,246 @@
+{
+  "date": "2026-12-01",
+  "seuils": {
+    "actif": true,
+    "seuil_vues_30j": 20000,
+    "plancher_vues_30j": 8000,
+    "suggestions_min": 8
+  },
+  "mesures": [
+    {
+      "sujet": "POV : tu as 10 ans en France en 1998",
+      "article": "1998",
+      "vues_30j": 1762,
+      "suggestions_youtube": 1,
+      "verdict": "non"
+    },
+    {
+      "sujet": "POV : tu construis la tour Eiffel en 1888",
+      "article": "Tour Eiffel",
+      "vues_30j": 29263,
+      "suggestions_youtube": 3,
+      "verdict": "ok"
+    },
+    {
+      "sujet": "POV : tu es gladiateur à Rome",
+      "article": "Rome",
+      "vues_30j": 12830,
+      "suggestions_youtube": 1,
+      "verdict": "faible"
+    },
+    {
+      "sujet": "POV : t'es flic le Black Friday de 1961",
+      "article": "Black Friday (1945)",
+      "vues_30j": 50,
+      "suggestions_youtube": 1,
+      "verdict": "non"
+    },
+    {
+      "sujet": "La traversée de la Manche avant et après le percement du Tunnel sous la Manche en 1990",
+      "article": "Tunnel sous la Manche",
+      "vues_30j": 7995,
+      "suggestions_youtube": 0,
+      "verdict": "non"
+    },
+    {
+      "sujet": "La catastrophe du barrage de Malpasset en 1959",
+      "article": "Barrage de Malpasset",
+      "vues_30j": 6676,
+      "suggestions_youtube": 3,
+      "verdict": "non"
+    },
+    {
+      "sujet": "L'origine réelle et béarnaise du béret dit « basque »",
+      "article": "Béarnaise (race bovine)",
+      "vues_30j": 230,
+      "suggestions_youtube": 1,
+      "verdict": "non"
+    },
+    {
+      "sujet": "Titanic",
+      "article": "Titanic",
+      "vues_30j": 22077,
+      "suggestions_youtube": 10,
+      "verdict": "ok"
+    },
+    {
+      "sujet": "Tour Eiffel",
+      "article": "Tour Eiffel",
+      "vues_30j": 29263,
+      "suggestions_youtube": 10,
+      "verdict": "ok"
+    },
+    {
+      "sujet": "Concorde (avion)",
+      "article": "Concorde (avion)",
+      "vues_30j": 16318,
+      "suggestions_youtube": 10,
+      "verdict": "faible"
+    },
+    {
+      "sujet": "Mont-Saint-Michel",
+      "article": "Le Mont-Saint-Michel",
+      "vues_30j": 17520,
+      "suggestions_youtube": 10,
+      "verdict": "faible"
+    },
+    {
+      "sujet": "Château de Versailles",
+      "article": "Château de Versailles",
+      "vues_30j": 10794,
+      "suggestions_youtube": 10,
+      "verdict": "faible"
+    },
+    {
+      "sujet": "Coupe du monde de football 1998",
+      "article": "Coupe du monde de football 1998",
+      "vues_30j": 5171,
+      "suggestions_youtube": 5,
+      "verdict": "non"
+    },
+    {
+      "sujet": "Napoléon Ier",
+      "article": "Napoléon Ier",
+      "vues_30j": 73697,
+      "suggestions_youtube": 4,
+      "verdict": "ok"
+    },
+    {
+      "sujet": "Notre-Dame de Paris",
+      "article": "Cathédrale Notre-Dame de Paris",
+      "vues_30j": 20113,
+      "suggestions_youtube": 10,
+      "verdict": "ok"
+    },
+    {
+      "sujet": "TGV",
+      "article": "TGV",
+      "vues_30j": 7993,
+      "suggestions_youtube": 10,
+      "verdict": "non"
+    },
+    {
+      "sujet": "Béret",
+      "article": "Béret",
+      "vues_30j": 1433,
+      "suggestions_youtube": 10,
+      "verdict": "non"
+    },
+    {
+      "sujet": "Béret basque",
+      "article": "Béret",
+      "vues_30j": 1433,
+      "suggestions_youtube": 9,
+      "verdict": "non"
+    },
+    {
+      "sujet": "Barrage de Malpasset",
+      "article": "Barrage de Malpasset",
+      "vues_30j": 6676,
+      "suggestions_youtube": 8,
+      "verdict": "non"
+    },
+    {
+      "sujet": "Tunnel sous la Manche",
+      "article": "Tunnel sous la Manche",
+      "vues_30j": 7995,
+      "suggestions_youtube": 10,
+      "verdict": "non"
+    },
+    {
+      "sujet": "Chicago Pile-1",
+      "article": "Chicago Pile-1",
+      "vues_30j": 297,
+      "suggestions_youtube": 6,
+      "verdict": "non"
+    },
+    {
+      "sujet": "Minitel",
+      "article": "Minitel",
+      "vues_30j": 5493,
+      "suggestions_youtube": 10,
+      "verdict": "non"
+    },
+    {
+      "sujet": "Catastrophe de Tchernobyl",
+      "article": "Tchernobyl",
+      "vues_30j": 3999,
+      "suggestions_youtube": 5,
+      "verdict": "non"
+    },
+    {
+      "sujet": "Louis XIV",
+      "article": "Louis XIV",
+      "vues_30j": 53079,
+      "suggestions_youtube": 10,
+      "verdict": "ok"
+    },
+    {
+      "sujet": "Jeanne d'Arc",
+      "article": "Jeanne",
+      "vues_30j": 319,
+      "suggestions_youtube": 10,
+      "verdict": "non"
+    },
+    {
+      "sujet": "Viaduc de Millau",
+      "article": "Viaduc de Millau",
+      "vues_30j": 9276,
+      "suggestions_youtube": 9,
+      "verdict": "faible"
+    },
+    {
+      "sujet": "Canal du Midi",
+      "article": "Canal du Midi",
+      "vues_30j": 5751,
+      "suggestions_youtube": 10,
+      "verdict": "non"
+    }
+  ],
+  "top": {
+    "hier": [
+      "Élections générales espagnoles de 2026 (40 187 lectures)",
+      "Le Canon français (38 476 lectures)",
+      "Robert Oppenheimer (37 021 lectures)",
+      "Chinatown (film) (33 904 lectures)",
+      "Nicolas Sarkozy (26 295 lectures)",
+      "La Comtesse de Monte-Cristo (25 585 lectures)",
+      "David Lisnard (24 567 lectures)",
+      "Pierre-Édouard Stérin (19 639 lectures)",
+      "Pedro Sánchez (19 431 lectures)",
+      "Alberto Núñez Feijóo (19 321 lectures)",
+      "Skyfall (18 659 lectures)",
+      "Eben Etzebeth (18 320 lectures)",
+      "Patrick Haemers (18 247 lectures)",
+      "Championnat des nations (17 339 lectures)",
+      "Jack Nicholson (16 842 lectures)",
+      "Teddy Riner (16 469 lectures)",
+      "Théo Attissogbe (16 336 lectures)",
+      "Iris Mittenaere (15 490 lectures)",
+      "L'Amour ouf (14 953 lectures)",
+      "Vox (parti politique) (14 343 lectures)"
+    ],
+    "mois": [
+      "David Lisnard (868 466 lectures)",
+      "Teddy Riner (552 447 lectures)",
+      "Florence Arthaud (547 823 lectures)",
+      "General Sherman (arbre) (483 971 lectures)",
+      "Affaire des disparus de Mourmelon (374 257 lectures)",
+      "La Comtesse de Monte-Cristo (349 372 lectures)",
+      "Sarah Knafo (320 107 lectures)",
+      "XXX (312 470 lectures)",
+      "Hunger Games (série de films) (310 565 lectures)",
+      "Jean-Luc Mélenchon (309 381 lectures)",
+      "Robert Pattinson (308 819 lectures)",
+      "Dominique de Villepin (303 047 lectures)",
+      "Jean Gabin (290 960 lectures)",
+      "Lionel Messi (287 356 lectures)",
+      "Grand Theft Auto VI (264 584 lectures)",
+      "Élisabeth de Wittelsbach (264 477 lectures)",
+      "Gabriel Matzneff (257 997 lectures)",
+      "Les Disparus des Argonnes (246 654 lectures)",
+      "Christine Lagarde (244 069 lectures)",
+      "Raphaël Glucksmann (242 203 lectures)"
+    ]
+  }
+}
