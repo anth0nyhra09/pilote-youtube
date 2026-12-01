@@ -1,0 +1,44 @@
+name: Réveil (horaires exacts)
+
+# Les tâches programmées de GitHub partent souvent en retard (15 min à 2 h 30, constaté du 29/11 au 01/12).
+# cron-job.org (gratuit) appelle ce workflow toutes les 15 minutes, à l'heure pile. Il regarde l'heure de Paris
+# et lance ce qui est prévu dans le quart d'heure (fenêtres de 15 min : un seul déclenchement par créneau).
+# Les anciennes tâches programmées restent en secours : arrivées en retard, elles ne refont rien.
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+concurrency:
+  group: reveil
+  cancel-in-progress: false
+
+jobs:
+  reveil:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Lancer ce qui est prévu maintenant
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPOT: ${{ github.repository }}
+        run: |
+          J=$(TZ=Europe/Paris date +%u)            # 1 = lundi … 7 = dimanche
+          M=$((10#$(TZ=Europe/Paris date +%H) * 60 + 10#$(TZ=Europe/Paris date +%M)))
+          echo "Paris : jour $J, $(TZ=Europe/Paris date +%H:%M)"
+          dans() { [ "$M" -ge $(( $1 * 60 + $2 )) ] && [ "$M" -lt $(( $1 * 60 + $2 + 15 )) ]; }
+          lancer() {
+            echo "→ $1 $2"
+            curl -sf -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/$DEPOT/actions/workflows/$1/dispatches" -d "$2" || echo "  ! échec de l'appel"
+          }
+          case "$J" in 2|4|6)                      # jours J : vidéo longue + 2 rattrapages
+            if dans 9 13 || dans 9 43 || dans 11 53; then lancer pilote.yml '{"ref":"main","inputs":{"quoi":"longue"}}'; fi ;;
+          esac
+          case "$J" in 3|5|7)                      # jour de secours (ne fait rien si la longue de la veille existe)
+            if dans 9 13; then lancer pilote.yml '{"ref":"main","inputs":{"quoi":"longue"}}'; fi ;;
+          esac
+          if dans 15 17 || dans 20 47; then lancer pilote.yml '{"ref":"main","inputs":{"quoi":"short"}}'; fi
+          if dans 10 13 || dans 21 29; then lancer commentaires.yml '{"ref":"main"}'; fi
+          echo "Fin du réveil."

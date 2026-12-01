@@ -472,3 +472,8 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   (`YouTube.mettre_en_reserve`). À lancer APRÈS la fin du run de la longue (les deux écrivent historique.json).
 - À faire (02/12, jour d'essai) : contrôle de popularité du sujet PAR LE CODE (fréquentation de la page Wikipédia fr +
   suggestions de recherche), seuil calé sur nos sujets passés. Proposé à Anthony, en attente de son accord.
+- 01/12 (13 h) : cause des tâches non lancées = retards de GitHub sur les `schedule` (15 min à 2 h 30 du 29/11 au 01/12).
+  Parade validée par Anthony : workflow `reveil.yml` appelé toutes les 15 min par cron-job.org (gratuit, jeton GitHub
+  « Actions : lecture/écriture » limité au dépôt, collé par Anthony sur cron-job.org seulement). Il lance longue
+  (mar/jeu/sam 9 h 13, 9 h 43, 11 h 53 ; secours mer/ven/dim 9 h 13), Short (15 h 17, 20 h 47) et commentaires
+  (10 h 13, 21 h 29) à l'heure. Les crons GitHub restent en secours (en retard, ils ne refont rien). Bilan : cron seul.
