@@ -32,7 +32,7 @@ _ETAT = {"hors_service": False}
 _PAS_SUJET = re.compile(r"^(Wikipédia|Spécial|Special|Portail|Aide|Fichier|Catégorie|Modèle|Accueil|Main_Page|"
                         r"Liste_|Décès_en|Saison_|\d{4}$|\d{4}_en_)", re.I)
 
-DEFAUT = {"actif": True, "seuil_vues_30j": 20000, "plancher_vues_30j": 8000, "suggestions_min": 8}
+DEFAUT = {"actif": True, "seuil_vues_30j": 5000, "plancher_vues_30j": 3000, "suggestions_min": 8}
 
 
 def conf(cfg: dict) -> dict:

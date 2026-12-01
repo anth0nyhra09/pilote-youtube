@@ -490,3 +490,10 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   - 2e longue (12 h 46, Concorde) en ÉCHEC : « chapitre 2 vide » (rédacteur lite). Ajout d'un 3e essai cadré du rédacteur.
     Concorde non publié → sujet de nouveau libre. 3e lancement `longue forcer` avec le nouveau code.
   - Tests : test-longue OK, test_doublons OK (stub mis à jour), test_algorithme OK.
+- 01/12 (13 h 25) : calibrage réel (data/popularite_calibrage.json, lectures Wikipédia fr/30 j) : Napoléon 74 k,
+  Louis XIV 53 k, tour Eiffel 29 k, Titanic 22 k, Notre-Dame 20 k, Concorde 16 k, Versailles 11 k, tunnel sous la
+  Manche 8 k, TGV 8 k, Malpasset 6,7 k, CM 98 5,2 k, béret 1,4 k (« béret basque » mal relié), Chicago Pile-1 0,3 k.
+  → seuil 20 000 trop haut (aurait refusé le tunnel, notre meilleur Short) : **seuil 5 000, plancher 3 000**. Limite
+  connue : Wikipédia écarte sûrement la niche mais classe mal « connu » vs « très connu » ; erreurs de rattachement
+  (« Jeanne d'Arc » → « Jeanne »). À affiner au bilan du lundi avec nos vrais chiffres. Le 3e lancement de la longue
+  (12 h 14 UTC) tourne encore avec l'ancien seuil 20 000.
