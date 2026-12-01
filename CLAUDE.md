@@ -64,6 +64,9 @@
    relancée dès qu'ils reviennent. Tâche « Rattrapage bilan hebdo » lun/mar/mer 14 h 37 : refait le bilan du lundi
    (procédure `BILAN_CLAUDE.md`) s'il manque la ligne « JJ/MM/AAAA (bilan hebdo Claude) » de la semaine dans JOURNAL.md,
    sinon ne fait rien. Toute action ponctuelle importante = un 2e rappel de secours quelques heures plus tard.
+5. **Corriger soi-même toute erreur vue** (Anthony, 01/12 : « corrige toujours les erreurs de toi-même ») : faute,
+   lien cassé, info fausse sur une vidéo en ligne → corriger sans demander, puis le dire. Titre/description déjà en
+   ligne : ajouter l'entrée dans `data/corrections.json` puis lancer l'outil `corriger` (commandes/outil.txt).
 
 ## Règles de travail (leçons d'erreurs passées)
 - Tests en simulation : `PILOTE_MOCK=1 python main.py test`, `test-longue`, `python tests/test_pannes.py`.

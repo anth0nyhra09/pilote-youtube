@@ -448,6 +448,34 @@ class YouTube:
             log(f"  ! playlist « {serie} » : {str(e)[:150]}")
             return False
 
+    def corriger_textes(self, video_id: str, remplacements: list) -> bool:
+        """Corrige titre et description d'une vidéo déjà en ligne (Anthony, 01/12 : corriger ses erreurs soi-même).
+        remplacements = [[ancien, nouveau], ...]. Renvoie True si la vidéo est à jour (déjà corrigée comprise)."""
+        r = requests.get(f"{API}/videos", params={"part": "snippet", "id": video_id}, headers=self._h(), timeout=30)
+        r.raise_for_status()
+        items = r.json().get("items") or []
+        if not items:
+            log(f"  ! correction : vidéo {video_id} introuvable")
+            return False
+        sn = items[0]["snippet"]
+        titre, desc = sn.get("title", ""), sn.get("description", "")
+        for ancien, nouveau in remplacements:
+            titre, desc = titre.replace(ancien, nouveau), desc.replace(ancien, nouveau)
+        if titre == sn.get("title", "") and desc == sn.get("description", ""):
+            log(f"  = {video_id} : rien à corriger (déjà fait ?)")
+            return True
+        corps = {"id": video_id, "snippet": {"title": titre[:100], "description": desc[:5000],
+                                             "categoryId": sn.get("categoryId", "27")}}
+        for k in ("tags", "defaultLanguage", "defaultAudioLanguage"):
+            if sn.get(k):
+                corps["snippet"][k] = sn[k]
+        r = requests.put(f"{API}/videos", params={"part": "snippet"}, headers=self._h(), timeout=30, json=corps)
+        if r.status_code >= 300:
+            log(f"  ! correction {video_id} refusée ({r.status_code}) : {r.text[:150]}")
+            return False
+        log(f"  ✓ {video_id} corrigée")
+        return True
+
     # audit 30/11 n°2 : après l'envoi de la vidéo, un délai réseau sur ces appels secondaires ne doit pas faire croire
     # que la vidéo n'est pas publiée (ni faire perdre playlist, traductions et commentaire épinglé)
     def commenter(self, video_id: str, texte: str) -> None:

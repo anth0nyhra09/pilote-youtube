@@ -447,3 +447,6 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - Tests : simulation Short OK (titre sans hashtag), test_pannes OK. Vidéo longue non touchée (jour J).
 - Constat : les tâches programmées GitHub partent avec 40 à 75 min de retard (Short 30/11 : 16 h 28 au lieu de
   15 h 17) ; la longue de 9 h 13 n'avait pas démarré à 10 h 05. Les rattrapages couvrent ce cas.
+- 01/12 (11 h) : Anthony : « corrige toujours les erreurs de toi-même » → directive permanente n° 5 (CLAUDE.md).
+  Nouvel outil `corriger` (data/corrections.json → titre/description d'une vidéo en ligne via l'API YouTube).
+  1re correction : Short Malpasset, « Revivis » → « Revis ». Community managers : relecture orthographe obligatoire.

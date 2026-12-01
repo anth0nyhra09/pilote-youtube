@@ -9,3 +9,4 @@ La série et le Gardien sont ajoutés automatiquement en tête de description : 
 
 Réponds en JSON :
 {"titre": "...", "description": "...", "tags": ["..."], "commentaire": "..."}
+- Relis titre, description et commentaire avant de répondre : zéro faute d'orthographe ou de conjugaison (impératif à la 2e personne : « revis », « découvre », pas « revivis »).

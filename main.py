@@ -360,6 +360,7 @@ def main() -> int:
     sub.add_parser("secours", help="teste les modèles de secours (Gemma, GitHub Models) sans toucher aux quotas Gemini")
     sub.add_parser("business", help="tableau de bord et décision du business manager (sans le bilan complet)")
     sub.add_parser("verif-youtube", help="vérifie l'autorisation YouTube (rien n'est publié)")
+    sub.add_parser("corriger", help="applique data/corrections.json (fautes dans titre/description déjà en ligne)")
     sub.add_parser("commentaires", help="répond aux commentaires des spectateurs (voix du Gardien)")
     sub.add_parser("statisticien", help="chiffres exacts, expériences avant/après, courbes de rétention")
     sub.add_parser("algorithme", help="Expert algorithme YouTube : signaux réels, diagnostic, consignes par agent")
@@ -399,6 +400,21 @@ def main() -> int:
         d = business.lancer(load_config(), Gemini(load_config(), Compteur(0)))
         log("\n".join(business.message(d)))
         return 0 if d.get("verdict") else 1
+    if a.cmd == "corriger":
+        from pipeline.youtube import YouTube
+
+        f = ROOT / "data" / "corrections.json"
+        liste = json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
+        yt, erreurs = YouTube(), 0
+        for c in liste:
+            if c.get("fait"):
+                continue
+            if yt.corriger_textes(c["video_id"], c.get("remplacer") or []):
+                c["fait"] = dt.date.today().isoformat()
+            else:
+                erreurs += 1
+        f.write_text(json.dumps(liste, ensure_ascii=False, indent=2), encoding="utf-8")
+        return 1 if erreurs else 0
     if a.cmd == "commentaires":
         from pipeline import commentaires
         from pipeline.gemini import Gemini
