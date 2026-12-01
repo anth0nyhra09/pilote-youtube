@@ -58,7 +58,7 @@
     "duree_moy_s": 32,
     "retention_pct": 47.1,
     "abonnes_gagnes": 1,
-    "stats_le": "2026-12-01T14:31+00:00",
+    "stats_le": "2026-12-01T14:52+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
     "mots_cles": "Été 98, Coupe du monde 1998, Mondial 98, France 98",
@@ -83,7 +83,7 @@
     "duree_moy_s": 50,
     "retention_pct": 68.7,
     "abonnes_gagnes": 2,
-    "stats_le": "2026-12-01T14:31+00:00",
+    "stats_le": "2026-12-01T14:52+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
     "mots_cles": "Tour Eiffel, Gustave Eiffel, Exposition universelle 1889",
@@ -108,7 +108,7 @@
     "duree_moy_s": 37,
     "retention_pct": 50.9,
     "abonnes_gagnes": 0,
-    "stats_le": "2026-12-01T14:31+00:00",
+    "stats_le": "2026-12-01T14:52+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
     "mots_cles": "Gladiateur, Colisée, Rome antique, arène",
@@ -133,7 +133,7 @@
     "duree_moy_s": 52,
     "retention_pct": 90.2,
     "abonnes_gagnes": 0,
-    "stats_le": "2026-12-01T14:31+00:00",
+    "stats_le": "2026-12-01T14:52+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
     "mots_cles": "Black Friday 1961, Philadelphie, policier",
@@ -184,7 +184,7 @@
     "likes": 32,
     "commentaires": 3,
     "visibilite": "public",
-    "stats_le": "2026-12-01T14:31+00:00",
+    "stats_le": "2026-12-01T14:52+00:00",
     "wiki": "tunnel sous la manche"
   },
   {
@@ -253,7 +253,7 @@
     "likes": 4,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-01T14:31+00:00",
+    "stats_le": "2026-12-01T14:52+00:00",
     "wiki": "barrage de malpasset"
   },
   {
@@ -435,7 +435,7 @@
     "likes": 0,
     "commentaires": 0,
     "visibilite": "private",
-    "stats_le": "2026-12-01T14:31+00:00",
+    "stats_le": "2026-12-01T14:52+00:00",
     "verrouillee": true
   },
   {
@@ -555,7 +555,7 @@
     "likes": 0,
     "commentaires": 0,
     "visibilite": "private",
-    "stats_le": "2026-12-01T14:31+00:00"
+    "stats_le": "2026-12-01T14:52+00:00"
   },
   {
     "type": "short",
@@ -573,6 +573,36 @@
     "titre_ecran": "Titanic : la faille cachée",
     "raison": "RuntimeError: trop peu d'images (3)",
     "temps_s": 47,
+    "neurones": 0
+  },
+  {
+    "type": "short",
+    "date": "2026-12-01",
+    "heure": "15:52",
+    "statut": "programmee",
+    "jour_utc": "2026-12-01",
+    "format": "teaser",
+    "theme": "catastrophe historique",
+    "sujet": "Bande-annonce : Titanic : la terrible faille qu'on vous a cachée",
+    "signal": "vidéo longue de la chaîne : Titanic : la terrible faille qu'on vous a cachée",
+    "serie": null,
+    "modele": "teaser",
+    "teaser_de": "xesjxtFBEyA",
+    "titre_ecran": "Titanic : la terrible faille cachée",
+    "voix": "Gemini Charon",
+    "note_voix": 10,
+    "images": 26,
+    "vraies_videos": 1,
+    "musique": "In a Heartbeat",
+    "duree": 75.439,
+    "plans": 37,
+    "titre": "Titanic : la terrible faille cachée 🚨",
+    "video_id": "TFE2NvNemMU",
+    "url": "https://youtube.com/shorts/TFE2NvNemMU",
+    "publication": "2026-12-01T17:30:00Z",
+    "traductions": false,
+    "commentaire_en_attente": "La vidéo complète est ici 👉 https://youtu.be/xesjxtFBEyA\nPenses-tu que ce secret aurait pu être évité si la pression financière n'avait pas été aussi forte ?",
+    "temps_s": 333,
     "neurones": 0
   }
 ]
