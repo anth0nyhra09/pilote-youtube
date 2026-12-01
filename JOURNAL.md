@@ -433,3 +433,17 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 
 - 01/12 (7 h 55) : Anthony valide les choix du 30/11 au soir (« fais ce qui marche ») : les 4 anciens Shorts restent
   des sujets interdits, satellites POV / avant-après à tour de rôle, longues orientées par l'étude vidIQ.
+
+## 01/12/2026 (10 h) — Référencement YouTube : recherche + points critiques
+- Anthony : « cherche très précisément comment fonctionne le référencement YouTube », puis « régler tous les points
+  critiques ». Fiche complète dans le projet claude.ai : `claude/referencement-youtube.md` (sources officielles).
+- Déjà en place (vérifié) : IA déclarée (`containsSyntheticMedia`), objectif YPP calé sur les règles du 01/02/2027
+  (8 000 h longues ; Shorts = abonnés), variété imposée contre le « contenu répétitif », accroche phrase 1, anti-doublon.
+- Corrigé (Shorts) : titre 25-50 caractères, sujet dans les 3 premiers mots, **plus de « #Shorts » dans le titre**
+  (`titre_short()` retire les hashtags) ; description = 1re phrase mots-clés + promesse, **5 hashtags max** regroupés
+  (#shorts compris, `description_short()`) ; liens vers la longue placés APRÈS la 1re phrase (`lien_apres_accroche()`) ;
+  tags réduits à 5-8 (variantes d'orthographe). Prompt `community_manager` réécrit en conséquence.
+- Savoir de l'Expert algorithme : +3 principes officiels (`metadonnees_shorts`, `changer_titre`, `frequence_neutre`).
+- Tests : simulation Short OK (titre sans hashtag), test_pannes OK. Vidéo longue non touchée (jour J).
+- Constat : les tâches programmées GitHub partent avec 40 à 75 min de retard (Short 30/11 : 16 h 28 au lieu de
+  15 h 17) ; la longue de 9 h 13 n'avait pas démarré à 10 h 05. Les rattrapages couvrent ce cas.

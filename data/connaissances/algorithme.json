@@ -1,5 +1,5 @@
 {
-  "maj": "2026-11-30",
+  "maj": "2026-12-01",
   "par": "Claude (recherche sur les sources officielles YouTube et Google, 30/11/2026)",
   "regle_de_lecture": "niveau « officiel » = dit ou documenté par YouTube/Google ; « constaté » = observé par des outils ou agences sérieux (vidIQ, AIR), jamais confirmé par YouTube ; « interne » = prouvé sur notre chaîne ou décidé par Anthony. Un principe « constaté » ne justifie jamais à lui seul une règle du carnet.",
   "principes": [
@@ -110,7 +110,19 @@
     {"id": "jamais_avant_72h", "domaine": "mesure", "niveau": "interne",
      "principe": "Le Short Tunnel avait 12 vues après quelques heures mais ~6 abonnés le jour même, puis 884 vues en moins de 24 h.",
      "consequence": "Aucune conclusion sur une vidéo de moins de 72 h (règle d'Anthony).",
-     "source": "JOURNAL.md, 29-30/11/2026"}
+     "source": "JOURNAL.md, 29-30/11/2026"},
+    {"id": "metadonnees_shorts", "domaine": "recherche", "niveau": "officiel",
+     "principe": "Tags « pas importants » (utiles seulement pour les fautes d'orthographe courantes) ; plus de 60 hashtags = tous ignorés ; les 3 premiers hashtags s'affichent au-dessus du titre. La recherche lit le titre, la description et ce qui est dit dans la vidéo. Constaté (vidIQ, 10 000 Shorts) : titres de Shorts les plus efficaces ≈ 4-6 mots / 20-40 caractères.",
+     "consequence": "Shorts : titre 25-50 caractères sans hashtag (le code les retire), sujet dans les 3 premiers mots ; 1re phrase de la description = mots-clés + promesse ; 5 hashtags maximum (#shorts compris, imposé par le code) ; liens après la 1re phrase.",
+     "source": "support.google.com/youtube/answer/146402, /6390658, /141805 ; vidIQ 2026 (recherche Claude 01/12/2026)"},
+    {"id": "changer_titre", "domaine": "general", "niveau": "officiel",
+     "principe": "Changer un titre ou une miniature ne relance pas l'algorithme en soi : seule la réaction des spectateurs à la nouvelle version compte. Les tests A/B (vidéos longues seulement, pas les Shorts) désignent le gagnant au temps de visionnage, pas au taux de clic.",
+     "consequence": "Ne jamais retoucher une vidéo qui marche ; ne changer le titre d'une vidéo qu'avec un vrai motif (sujet mal compris, mot-clé absent).",
+     "source": "support.google.com/youtube/answer/141805, /16391400 (01/12/2026)"},
+    {"id": "frequence_neutre", "domaine": "general", "niveau": "officiel",
+     "principe": "La fréquence de publication, les pauses et l'heure de publication (sur le long terme) n'ont pas d'effet prouvé sur la croissance ; une vidéo ratée ne pénalise pas la chaîne directement : les vues baissent quand les spectateurs cessent de regarder la plupart des vidéos qu'on leur propose.",
+     "consequence": "Mieux vaut une vidéo de plus en qualité qu'une de plus en nombre ; ne jamais supprimer une vidéo faible pour « protéger » la chaîne.",
+     "source": "support.google.com/youtube/answer/141805 (01/12/2026)"}
   ],
   "a_ne_jamais_faire": [
     "Acheter ou échanger des vues, abonnés, likes ou commentaires (sub4sub, bots) : faux signaux, risque de résiliation.",

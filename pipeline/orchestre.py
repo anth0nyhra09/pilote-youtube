@@ -869,10 +869,8 @@ class Pilote:
         t["description"] = str(t.get("description") or "")
         t["commentaire"] = str(t.get("commentaire") or "")
         titre = str(t.get("titre") or script.get("titre_ecran") or sujet.get("sujet") or "").strip()
-        if "#shorts" not in titre.lower():
-            titre = f"{titre} #Shorts"
-        t["titre"] = titre[:100]
-        t["description"] = (t.get("description", "").strip() + "\n\n" + (credit + "\n" if credit else "")
+        t["titre"] = titre_short(titre)
+        t["description"] = (description_short(t.get("description", "")) + "\n\n" + (credit + "\n" if credit else "")
                             + "Vidéos : Pexels et Pixabay (licences libres). Voix et certaines images générées par IA. "
                             "Faits vérifiés.").strip()
         t["tags"] = [str(x)[:30] for x in (t.get("tags") if isinstance(t.get("tags"), list) else [])][:15]
@@ -880,14 +878,14 @@ class Pilote:
         if nom_serie:
             t["description"] += f"\n\n📁 Série « {nom_serie} » — Faits Cachés, présenté par le Gardien (personnage fictif)."
         if sujet.get("lien"):
-            t["description"] = f"▶ La vidéo complète : {sujet['lien']}\n\n" + t["description"]
+            t["description"] = lien_apres_accroche(t["description"], f"▶ La vidéo complète : {sujet['lien']}")
             t["commentaire"] = f"La vidéo complète est ici 👉 {sujet['lien']}\n{t.get('commentaire', '')}".strip()
         else:  # aiguilleur (30/11) : chaque Short renvoie vers la dernière vidéo longue en ligne (heures de visionnage)
             from .agents_plus import lien_vers_longue
 
             lien = lien_vers_longue(self.cfg, self.histo)
             if lien:
-                t["description"] = lien + "\n\n" + t["description"]
+                t["description"] = lien_apres_accroche(t["description"], lien)
                 t["commentaire"] = (t.get("commentaire", "").strip() + "\n\n" + lien).strip()
         return t
 
@@ -1012,3 +1010,40 @@ class Pilote:
             log("⏱ " + " | ".join(f"{k.split(' ')[0]} {v}s" for k, v in self.chronos.items())
                 + f" | TOTAL {entree['temps_s']}s")
             log(f"💰 {self.compteur.resume()}")
+
+
+# --- Référencement des Shorts (recherche 01/12/2026, claude/referencement-youtube.md) ---------------------------
+# Officiel : > 60 hashtags = tous ignorés ; tags « pas importants » ; le titre et la 1re phrase de la description
+# portent la pertinence en recherche. Constaté (vidIQ) : titres de Shorts les plus efficaces ≈ 20-40 caractères.
+_HASHTAG = re.compile(r"(?<![\w&])#[\wÀ-ÿ]+", re.UNICODE)
+
+
+def titre_short(titre: str) -> str:
+    """Titre sans hashtag (YouTube reconnaît un Short à son format ; #Shorts gâchait ~8 caractères visibles)."""
+    t = re.sub(r"\s{2,}", " ", _HASHTAG.sub("", titre or "")).strip(" -–|·")
+    return (t or "Faits Cachés")[:100]
+
+
+def description_short(description: str, maxi: int = 5) -> str:
+    """Garde au plus `maxi` hashtags (dont #shorts), regroupés sur la dernière ligne, sans doublon."""
+    texte = (description or "").strip()
+    vus, tags = set(), []
+    for h in _HASHTAG.findall(texte):
+        if h.lower() not in vus:
+            vus.add(h.lower())
+            tags.append(h)
+    corps = re.sub(r"[ \t]{2,}", " ", _HASHTAG.sub("", texte))
+    corps = "\n".join(l.rstrip() for l in corps.splitlines()).strip()
+    shorts = [h for h in tags if h.lower() == "#shorts"]
+    autres = [h for h in tags if h.lower() != "#shorts"][: maxi - 1]
+    ligne = " ".join(autres + (shorts[:1] or ["#shorts"]))
+    return (corps + "\n\n" + ligne).strip()
+
+
+def lien_apres_accroche(description: str, lien: str) -> str:
+    """Le lien passe APRÈS le 1er paragraphe : la 1re ligne (mots-clés) reste celle que lit la recherche."""
+    morceaux = (description or "").split("\n\n", 1)
+    if len(morceaux) == 1:
+        return (morceaux[0] + "\n\n" + lien).strip()
+    return morceaux[0] + "\n\n" + lien + "\n\n" + morceaux[1]
+
