@@ -431,3 +431,5 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - Tests : `python tests/test_algorithme.py` (14 vérifications), bilan simulé, simulations Short et longue avec consignes
   présentes : OK ; data/ inchangé (hors savoir ajouté).
 
+- 01/12 (7 h 55) : Anthony valide les choix du 30/11 au soir (« fais ce qui marche ») : les 4 anciens Shorts restent
+  des sujets interdits, satellites POV / avant-après à tour de rôle, longues orientées par l'étude vidIQ.
