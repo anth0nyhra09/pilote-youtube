@@ -333,7 +333,7 @@
     "type": "longue",
     "date": "2026-12-01",
     "heure": "10:55",
-    "statut": "programmee",
+    "statut": "reserve",
     "jour_utc": "2026-12-01",
     "format": "recit_documentaire",
     "theme": "Origine Béret",
@@ -435,7 +435,8 @@
     "likes": 0,
     "commentaires": 0,
     "visibilite": "private",
-    "stats_le": "2026-12-01T12:14+00:00"
+    "stats_le": "2026-12-01T12:14+00:00",
+    "verrouillee": true
   },
   {
     "type": "longue",
