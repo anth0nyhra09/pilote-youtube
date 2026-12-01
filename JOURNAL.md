@@ -497,3 +497,6 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   connue : Wikipédia écarte sûrement la niche mais classe mal « connu » vs « très connu » ; erreurs de rattachement
   (« Jeanne d'Arc » → « Jeanne »). À affiner au bilan du lundi avec nos vrais chiffres. Le 3e lancement de la longue
   (12 h 14 UTC) tourne encore avec l'ancien seuil 20 000.
+- 01/12 (13 h 16) : réveil ACTIF : cronjob « Réveil Faits Cachés » sur cron-job.org (compte d'Anthony, toutes les 15 min,
+  POST dispatch de reveil.yml, jeton GitHub « reveil » Actions lecture/écriture sur pilote-youtube seul, expire le
+  30/11/2027 → à renouveler avant). Tests OK (runs du 01/12 13 h 14 et 13 h 15).
