@@ -304,6 +304,20 @@ def cmd_verif_youtube() -> int:
         r.update(ok=True, chaine=c.get("titre"), abonnes=c.get("abonnes"), vues=c.get("vues"),
                  autorisation="limitée" if yt.expire_dans else "durable (aucune date d'expiration annoncée)",
                  expire_dans_jours=round(int(yt.expire_dans) / 86400, 1) if yt.expire_dans else None)
+        # Chiffres PAR VIDÉO (API officielle) : lisibles par Claude sans ouvrir YouTube (la page web bloque les robots)
+        try:
+            h = json.loads((DATA / "historique.json").read_text(encoding="utf-8"))
+            h = h if isinstance(h, list) else h.get("videos", [])
+            ids = list(dict.fromkeys(v["video_id"] for v in h if v.get("video_id")))[-40:]
+            vid = {d["id"]: d for d in yt.details(ids)} if ids else {}
+            stt = yt.stats(ids) if ids else {}
+            r["videos"] = [{"id": v["video_id"], "type": v.get("type"), "titre": (vid.get(v["video_id"]) or {}).get("titre") or v.get("titre"),
+                            "publie": (vid.get(v["video_id"]) or {}).get("publie_iso"), "age_h": (vid.get(v["video_id"]) or {}).get("age_h"),
+                            "vues": (stt.get(v["video_id"]) or {}).get("vues"), "likes": (stt.get(v["video_id"]) or {}).get("likes"),
+                            "commentaires": (stt.get(v["video_id"]) or {}).get("commentaires"),
+                            "visibilite": (stt.get(v["video_id"]) or {}).get("visibilite")} for v in h if v.get("video_id") in ids][-15:]
+        except Exception as e:  # noqa: BLE001
+            r["videos_erreur"] = f"{type(e).__name__}: {str(e)[:150]}"
     except Exception as e:  # noqa: BLE001
         r.update(ok=False, erreur=f"{type(e).__name__}: {str(e)[:200]}")
     sur_disque(DATA / "verif_youtube.json").write_text(json.dumps(r, ensure_ascii=False, indent=2), encoding="utf-8")
