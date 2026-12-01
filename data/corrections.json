@@ -2,7 +2,12 @@
   {
     "video_id": "YEf92IGN1S0",
     "raison": "faute dans la description du Short Malpasset (vue le 01/12)",
-    "remplacer": [["Revivis la catastrophe", "Revis la catastrophe"]],
-    "fait": false
+    "remplacer": [
+      [
+        "Revivis la catastrophe",
+        "Revis la catastrophe"
+      ]
+    ],
+    "fait": "2026-12-01"
   }
 ]
