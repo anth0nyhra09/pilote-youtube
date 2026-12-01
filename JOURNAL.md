@@ -557,3 +557,8 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   Short du jour : Titanic (TFE2NvNemMU) publié 17 h 30 UTC après un 1er échec (images). Chaîne à 21 h 10 : 13 abonnés, 4 486 vues. Vues de la longue : illisibles (YouTube bloque la lecture de page) ; rien à juger avant 72 h. Piège : 3 fabrications le même jour vident Cloudflare et Gemini → pas de nouvelle longue forcée le jour J.
 - 01/12/2026 (22 h 15) : YouTube bloque la lecture des pages web (anti-bot) → l'outil `verif-youtube` donne maintenant les chiffres PAR VIDÉO (API officielle : vues, likes, commentaires, visibilité, âge) dans data/verif_youtube.json (`videos`). Première lecture : longue Titanic (xesjxtFBEyA) 2 vues, 0 like, 1 commentaire ; Short Titanic (TFE2NvNemMU) 5 vues, 1 like ; chaîne 13 abonnés, 4 486 vues. Trop tôt pour juger (< 72 h).
 - 01/12/2026 (22 h 40) : Anthony : « on garde les processus tels quels » → AUCUN palier de réaction avant 72 h (pas d'action à 24 h). Le Relanceur reste inchangé (longue qui décolle mal : nouveau titre + miniature B entre 72 h et 120 h). Titanic (xesjxtFBEyA) : prochain point le 04/12 avec `verif-youtube` (chiffres par vidéo). Rappel : ne pas lire les pages YouTube (anti-bot), passer par `verif-youtube`.
+
+- 01/12/2026 (22 h) — Suite de l'Expert algorithme : deux tâches Claude programmées pour le mercredi 02/12 (jour d'essai) :
+  « Expert algorithme : 1re analyse + heures réelles » à 10 h 47, et « Secours » à 17 h 13 (s'arrête seule si tout est fait).
+  Contenu : (a) Statisticien/analyste/relanceur/business en vues engagées + estimatedMinutesWatched ; (b) 1re analyse réelle
+  de l'outil `algorithme`. Ne pas les refaire à la main : vérifier d'abord ici qu'elles n'ont pas déjà été faites.
