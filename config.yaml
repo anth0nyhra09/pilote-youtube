@@ -294,6 +294,11 @@ popularite:
   seuil_vues_30j: 5000
   plancher_vues_30j: 3000
   suggestions_min: 8             # si Wikipédia ne répond pas : au moins 8 suggestions YouTube (sur 10)
+  # JUGE PRIORITAIRE (Anthony 01/12 : « c'est YouTube notre priorité ») : vues médianes des 10 vidéos françaises
+  # les plus pertinentes sur le sujet (API YouTube, 101 unités/mesure). Wikipédia ne tranche que si YouTube est muet.
+  seuil_youtube_mediane: 100000  # provisoire : à caler avec l'outil popularite
+  plancher_youtube_mediane: 30000
+  youtube_max_recherches: 10     # par passage du veilleur (≈ 1 000 unités sur 10 000/jour ; un envoi = 1 600)
 
 teaser:
   actif: true                    # le Short du jour J (mar/jeu/sam) est la bande-annonce de la longue du jour

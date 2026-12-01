@@ -415,12 +415,25 @@ def main() -> int:
                    "Catastrophe de Tchernobyl", "Louis XIV", "Jeanne d'Arc", "Viaduc de Millau", "Canal du Midi"]
         sujets = [h.get("sujet") or h.get("titre") for h in doublons.traites(histo)] + reperes
         c = popularite.conf(load_config())
+        # demande YouTube mesurée sur 12 repères seulement (101 unités chacun : le Short du soir garde son quota)
+        etalon = {"Titanic", "Tour Eiffel", "Concorde (avion)", "Napoléon Ier", "Tunnel sous la Manche", "TGV",
+                  "Béret", "Barrage de Malpasset", "Minitel", "Chicago Pile-1", "Viaduc de Millau", "Canal du Midi"}
+        yt = None
+        try:
+            from pipeline.youtube import YouTube
+
+            yt = YouTube()
+        except Exception as e:  # noqa: BLE001
+            log(f"YouTube indisponible pour le calibrage : {e}")
+        cy = {**c, "youtube_max_recherches": len(etalon)}
         res = []
         for s in dict.fromkeys(x for x in sujets if x):
             m = popularite.mesurer({"sujet": s})
+            if s in etalon:
+                m["youtube_mediane"] = popularite.youtube_demande(yt, s.replace(" (avion)", ""), cy)
             res.append({"sujet": s, **m, "verdict": popularite.verdict(m, c)})
             log(f"{m.get('vues_30j')!s:>9} lectures/30 j | {m.get('suggestions_youtube')!s:>2} sugg. | "
-                f"{popularite.verdict(m, c):7} | {s} → {m.get('article')}")
+                f"YT méd. {m.get('youtube_mediane')!s:>9} | {popularite.verdict(m, c):7} | {s} → {m.get('article')}")
         top = {"hier": popularite.top_wikipedia_jour(20), "mois": popularite.top_wikipedia_mois(20)}
         log("Top hier : " + " ; ".join(top["hier"][:10]))
         (ROOT / "data" / "popularite_calibrage.json").write_text(json.dumps(

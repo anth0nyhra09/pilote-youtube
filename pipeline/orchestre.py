@@ -180,7 +180,7 @@ class Pilote:
                 raise RuntimeError("le veilleur n'a proposé aucune idée")
             liste = doublons.filtrer(brutes, self.histo, log)
             refus += [str(i.get("sujet")) for i in brutes if i not in liste]
-            liste, ecartees = popularite.filtrer(liste, self.cfg, log)
+            liste, ecartees = popularite.filtrer(liste, self.cfg, log, yt=self.yt)
             peu_cherches += ecartees
             self._sauve("popularite" if not essai else f"popularite_relance{essai}",
                         {"retenues": liste, "ecartees": ecartees})
@@ -203,7 +203,7 @@ class Pilote:
         from . import popularite
 
         reecrit = str(sujet.get("sujet") or "").strip() != str(base.get("sujet") or "").strip()
-        if reecrit and not doublons.doublon_de(sujet, self.histo) and not popularite.assez_recherche(sujet, self.cfg):
+        if reecrit and not doublons.doublon_de(sujet, self.histo) and not popularite.assez_recherche(sujet, self.cfg, yt=self.yt):
             log("  ! le sujet réécrit par le programmateur est trop peu recherché → on garde l'idée du veilleur")
             sujet = {**base, **{k: sujet[k] for k in ("format", "theme", "modele") if sujet.get(k)}}
         if not reecrit:

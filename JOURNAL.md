@@ -500,3 +500,8 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - 01/12 (13 h 16) : réveil ACTIF : cronjob « Réveil Faits Cachés » sur cron-job.org (compte d'Anthony, toutes les 15 min,
   POST dispatch de reveil.yml, jeton GitHub « reveil » Actions lecture/écriture sur pilote-youtube seul, expire le
   30/11/2027 → à renouveler avant). Tests OK (runs du 01/12 13 h 14 et 13 h 15).
+- 01/12/2026 : **YouTube devient le juge prioritaire de la popularité** (Anthony : « c'est YouTube notre priorité »).
+  Pour chaque idée, le code mesure les vues médianes des 10 vidéos françaises les plus pertinentes sur le sujet
+  (API YouTube, 101 unités, 10 mesures max par passage). YouTube décide dès qu'il a mesuré (seuil provisoire 100 000
+  vues médianes, plancher 30 000) ; Wikipédia ne tranche que si YouTube est muet. Tri des idées par score YouTube.
+  Outil `popularite` : calibre aussi la médiane YouTube sur 12 repères → ajuster les seuils dans config.yaml.
