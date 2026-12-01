@@ -522,3 +522,6 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   les 3 fabrications de longues du matin (béret, échec, Titanic) et AUCUNE clé Pexels (secret absent ; Pexels a suspendu
   la délivrance de nouvelles clés API, vérifié le 01/12). Correction : en stock, Pixabay images en dernier recours
   (medias.chercher). Short relancé à la main. Leçon : refaire une longue le même jour vide le quota d'images du Short.
+- 01/12 (16 h 30) : modèle de réponse validé par Anthony le 30/11 ajouté au prompt `repondeur` comme exemple de ton
+  (« Respect pour ton service 🫡 C'est vrai que rien ne remplace une traversée en mer. ») : 1 à 2 phrases, tutoiement,
+  emoji seulement s'il reprend celui du spectateur, aucune question ni relance.
