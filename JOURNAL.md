@@ -514,3 +514,7 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   accessible à Claude seulement (pas au robot GitHub).
 - 01/12/2026 : 3e longue réussie : « Titanic : la terrible faille qu'on vous a cachée » (xesjxtFBEyA), sortie 17 h 30. Béret (eihfCo8rTe8) passé en privé (statut reserve).
 - 01/12/2026 : Anthony : « ne pas refaire, faire dès la 1re vidéo une vidéo qui suit la tendance et les recherches YouTube ». Directive 6 de CLAUDE.md réécrite : pas de vidéo refaite (béret → Titanic = exception).
+- 01/12/2026 : Anthony : « le 1er sujet doit être le bon dès le début, avec les top tendances et vues YouTube ; on
+  parle en MILLIONS ». Critère YouTube = 3e vidéo française la plus vue sur le sujet ≥ 1 000 000 vues (faible dès
+  500 000, sinon refusé ; YouTube « non » jamais racheté par Wikipédia). Veilleurs prévenus. Seuils à vérifier
+  demain 9 h 35 (outil popularite, quota YouTube neuf) avant la longue de jeudi.

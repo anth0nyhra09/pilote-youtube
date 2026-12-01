@@ -36,7 +36,8 @@ _PAS_SUJET = re.compile(r"^(Wikipédia|Spécial|Special|Portail|Aide|Fichier|Cat
                         r"Liste_|Décès_en|Saison_|\d{4}$|\d{4}_en_)", re.I)
 
 DEFAUT = {"actif": True, "seuil_vues_30j": 5000, "plancher_vues_30j": 3000, "suggestions_min": 8,
-          "seuil_youtube_mediane": 100000, "plancher_youtube_mediane": 30000, "youtube_max_recherches": 10}
+          "seuil_youtube_mediane": 100000, "plancher_youtube_mediane": 30000, "youtube_max_recherches": 10,
+          "seuil_youtube_3e": 1000000, "plancher_youtube_3e": 500000}
 
 
 def conf(cfg: dict) -> dict:
@@ -178,7 +179,8 @@ def mesurer(idee: dict, yt=None, c: dict | None = None) -> dict:
     texte = str(idee.get("sujet") or idee.get("titre") or "")
     if mock_mode():
         return {"article": "(simulation)", "vues_30j": 99999, "suggestions_youtube": 10,
-                "youtube_mediane": 500000 if yt is not None else None}
+                "youtube_mediane": 500000 if yt is not None else None,
+                "youtube_3e": 2000000 if yt is not None else None}
     t = article(texte)
     v = vues_30j(t) if t else None  # audit 01/12 : sans article trouvé, on ne sait pas (≠ 0 lecture)
     q = _requete(texte)
@@ -202,6 +204,13 @@ def _verdict_wiki(m: dict, c: dict) -> str:
 
 
 def _verdict_yt(m: dict, c: dict) -> str:
+    """Anthony, 01/12 : « on parle en millions ». Critère : la 3e vidéo française la plus vue sur le sujet
+    (au moins 3 vidéos à 1 million = vraie demande, pas un seul coup de chance). Médiane en secours."""
+    y3 = m.get("youtube_3e")
+    if y3 is not None:
+        if y3 >= c["seuil_youtube_3e"]:
+            return "ok"
+        return "faible" if y3 >= c["plancher_youtube_3e"] else "non"
     y = m.get("youtube_mediane")
     if y is None:
         return "inconnu"
@@ -216,14 +225,14 @@ def verdict(m: dict, c: dict) -> str:
     calibrage du 01/12 a montré que les vues des vidéos seules trompent (béret 118 000 vues médianes = tutos de mode,
     mais < 750 recherches/mois selon vidIQ ; tour Eiffel 44 000 vues médianes mais 47 000 recherches/mois en France) :
     - YouTube « ok » mais article Wikipédia très peu lu (« non ») → « faible » ;
-    - YouTube pas « ok » mais Wikipédia « ok » (sujet que les Français lisent) → « ok ».
+    - YouTube « faible » mais Wikipédia « ok » (sujet que les Français lisent) → « ok » ; YouTube « non » → « non ».
     Wikipédia tranche seul si YouTube est muet."""
     y, w = _verdict_yt(m, c), _verdict_wiki(m, c)
     if y == "inconnu":
         return w
     if y == "ok" and w == "non" and m.get("vues_30j") is not None:
         return "faible"
-    if y != "ok" and w == "ok" and m.get("vues_30j") is not None:
+    if y == "faible" and w == "ok" and m.get("vues_30j") is not None:  # YouTube « non » n'est jamais racheté
         return "ok"
     if y == "faible" and w == "non" and m.get("vues_30j") is not None:
         return "non"
@@ -232,6 +241,8 @@ def verdict(m: dict, c: dict) -> str:
 
 def score(m: dict, c: dict) -> float:
     """Pour trier (1,0 = pile au seuil) : YouTube d'abord ; Wikipédia seulement si YouTube n'a pas mesuré."""
+    if m.get("youtube_3e") is not None:
+        return m["youtube_3e"] / max(c["seuil_youtube_3e"], 1)
     if m.get("youtube_mediane") is not None:
         return m["youtube_mediane"] / max(c["seuil_youtube_mediane"], 1)
     return (m.get("vues_30j") or 0) / max(c["seuil_vues_30j"], 1)
@@ -253,14 +264,14 @@ def filtrer(idees: list[dict], cfg: dict, log=_log, yt=None) -> tuple[list[dict]
             m = {"article": None, "vues_30j": None, "suggestions_youtube": None, "youtube_mediane": None}
         i["popularite"] = {**m, "verdict": verdict(m, c), "score": round(score(m, c), 2)}
         tag = (f"{m.get('vues_30j')} lectures Wikipédia/30 j, {m.get('suggestions_youtube')} suggestions YouTube, "
-               f"médiane YouTube {m.get('youtube_mediane')} vues")
+               f"3e vidéo YouTube {m.get('youtube_3e')} vues")
         if i["popularite"]["verdict"] in ("ok", "inconnu"):
             gardees.append(i)
             log(f"  ✓ recherché : « {i.get('sujet')} » ({tag})")
         else:
             ecartees.append(i)
             log(f"  ✗ trop peu recherché : « {i.get('sujet')} » ({tag} ; seuils {c['seuil_vues_30j']} lectures "
-                f"ou {c['seuil_youtube_mediane']} vues médianes)")
+                f"ou 3e vidéo YouTube à {c['seuil_youtube_3e']} vues)")
     gardees.sort(key=lambda x: -(x["popularite"].get("score") or 0))
     return gardees, ecartees
 
@@ -274,10 +285,10 @@ def secours(ecartees: list[dict]) -> dict | None:
 def consigne(ecartees: list[dict], cfg: dict) -> str:
     c = conf(cfg)
     lignes = [f"- {i.get('sujet')} : {(i.get('popularite') or {}).get('vues_30j')} lectures Wikipédia/30 j, "
-              f"médiane YouTube {(i.get('popularite') or {}).get('youtube_mediane')} vues" for i in ecartees]
+              f"3e vidéo YouTube la plus vue {(i.get('popularite') or {}).get('youtube_3e')} vues" for i in ecartees]
     return (f"\n\n# REFUSÉ : TROP PEU RECHERCHÉ (mesuré par le code)\nUn sujet doit dépasser {c['seuil_vues_30j']} "
-            f"lectures de son article Wikipédia français sur 30 jours ; SURTOUT, les vidéos françaises sur ce sujet doivent "
-            f"faire au moins {c['seuil_youtube_mediane']} vues (médiane) : c'est YouTube qui juge en priorité. Tes idées refusées :\n" + "\n".join(lignes[-12:])
+            f"lectures de son article Wikipédia français sur 30 jours ; SURTOUT, au moins 3 vidéos françaises sur ce sujet doivent "
+            f"dépasser {c['seuil_youtube_3e']:,} vues (on parle en MILLIONS) : c'est YouTube qui juge en priorité. Tes idées refusées :\n" + "\n".join(lignes[-12:])
             + "\nPars des listes « les plus lus » et « recherches Google du jour » des signaux : un sujet que des "
               "centaines de milliers de Français cherchent, puis le fait caché qu'ils ignorent.")
 
