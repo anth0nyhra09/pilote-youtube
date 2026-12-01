@@ -58,7 +58,7 @@
     "duree_moy_s": 32,
     "retention_pct": 47.1,
     "abonnes_gagnes": 1,
-    "stats_le": "2026-12-01T11:47+00:00",
+    "stats_le": "2026-12-01T12:14+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
     "mots_cles": "Été 98, Coupe du monde 1998, Mondial 98, France 98",
@@ -83,7 +83,7 @@
     "duree_moy_s": 50,
     "retention_pct": 68.7,
     "abonnes_gagnes": 2,
-    "stats_le": "2026-12-01T11:47+00:00",
+    "stats_le": "2026-12-01T12:14+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
     "mots_cles": "Tour Eiffel, Gustave Eiffel, Exposition universelle 1889",
@@ -108,7 +108,7 @@
     "duree_moy_s": 37,
     "retention_pct": 50.9,
     "abonnes_gagnes": 0,
-    "stats_le": "2026-12-01T11:47+00:00",
+    "stats_le": "2026-12-01T12:14+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
     "mots_cles": "Gladiateur, Colisée, Rome antique, arène",
@@ -133,7 +133,7 @@
     "duree_moy_s": 52,
     "retention_pct": 90.2,
     "abonnes_gagnes": 0,
-    "stats_le": "2026-12-01T11:47+00:00",
+    "stats_le": "2026-12-01T12:14+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
     "mots_cles": "Black Friday 1961, Philadelphie, policier",
@@ -180,11 +180,11 @@
     "temps_s": 835,
     "neurones": 3466,
     "en_ligne_verifie": true,
-    "vues": 1137,
+    "vues": 1136,
     "likes": 32,
     "commentaires": 3,
     "visibilite": "public",
-    "stats_le": "2026-12-01T11:47+00:00",
+    "stats_le": "2026-12-01T12:14+00:00",
     "wiki": "tunnel sous la manche"
   },
   {
@@ -253,7 +253,7 @@
     "likes": 4,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-01T11:47+00:00",
+    "stats_le": "2026-12-01T12:14+00:00",
     "wiki": "barrage de malpasset"
   },
   {
@@ -435,7 +435,7 @@
     "likes": 0,
     "commentaires": 0,
     "visibilite": "private",
-    "stats_le": "2026-12-01T11:47+00:00"
+    "stats_le": "2026-12-01T12:14+00:00"
   },
   {
     "type": "longue",
@@ -453,6 +453,102 @@
     "structure": "compte_a_rebours",
     "raison": "RuntimeError: chapitre 2 vide",
     "temps_s": 530,
+    "neurones": 0
+  },
+  {
+    "type": "longue",
+    "date": "2026-12-01",
+    "heure": "13:14",
+    "statut": "programmee",
+    "jour_utc": "2026-12-01",
+    "format": "recit_documentaire",
+    "theme": "catastrophe historique",
+    "sujet": "Titanic",
+    "signal": "Hunger Games et films cultes dans les tendances de recherche du mois",
+    "serie": "Histoires vraies",
+    "modele": "catastrophe",
+    "wiki": "titanic",
+    "structure": "thriller_chronologique",
+    "voix": "Gemini Charon",
+    "note_voix": 10,
+    "musique": "Dentaneosuchus Hunt, Curse of the Scarab, Guzheng City",
+    "duree": 515.506,
+    "plans": 139,
+    "chapitres": 7,
+    "chapitres_debuts": [
+      {
+        "t": 0,
+        "titre": "L'agonie de l'insubmersible"
+      },
+      {
+        "t": 43,
+        "titre": "La course aux records"
+      },
+      {
+        "t": 117,
+        "titre": "Le piège des rivets"
+      },
+      {
+        "t": 194,
+        "titre": "Les messages ignorés"
+      },
+      {
+        "t": 287,
+        "titre": "Les cloisons mortelles"
+      },
+      {
+        "t": 392,
+        "titre": "Le silence des experts"
+      },
+      {
+        "t": 460,
+        "titre": "Le monde d'après"
+      }
+    ],
+    "vraies_videos": 93,
+    "monetisation": {
+      "note": 9,
+      "constats": []
+    },
+    "titre": "Titanic : la terrible faille qu'on vous a cachée",
+    "fiche": {
+      "promesse": "Découvrir la véritable erreur de conception et le secret du métal du Titanic que l'on vous a cachés.",
+      "chapitres": [
+        "L'agonie de l'insubmersible",
+        "La course aux records",
+        "Le piège des rivets",
+        "Les messages ignorés",
+        "Les cloisons mortelles",
+        "Le silence des experts",
+        "Le monde d'après"
+      ],
+      "extraits": [
+        "Il est exactement 2h20 du matin ce 15 avril 1912. L'eau glacée de l'Atlantique Nord envahit déjà les ponts inférieurs du paquebot.",
+        "Nous sommes au début du 20e siècle, dans les chantiers navals de Belfast. Ici, la lutte pour la suprématie maritime ne tolère aucun retard.",
+        "La rentabilité financière et la gloire commerciale priment désormais sur la sécurité des futurs passagers. Pour tenir les délais, il a fallu faire des choix sur les matériaux.",
+        "Nous sommes le 14 avril 1912, en plein cœur de l'Atlantique Nord. Dans la cabine de pilotage, l'ambiance est faussement sereine.",
+        "Le navire file à tombeau ouvert vers sa propre tombe de glace. À cette vitesse, le choc est inévitable.",
+        "En 1912, les commissions d'enquête britanniques et américaines se réunissent dans l'urgence la plus totale pour établir les responsabilités du naufrage. Leur objectif principal n'est pas de faire éclater la vérité au grand jour, mais de protéger la réputation de la compagnie maritime et de ses riches actionnaires.",
+        "La catastrophe du Titanic change à jamais les règles de la navigation mondiale. Dès 1914, les nations maritimes se réunissent à Londres pour signer une convention historique."
+      ],
+      "points": [
+        "Il est exactement 2h20 du matin ce 15 avril 1912. L'eau glacée de l'Atlantique Nord envahit déjà les ponts inférieurs du paquebot. Le grand escalier commence à disparaître sous les flots sombres. Un bruit sourd et métallique résonne dans la nuit. C'est la coque en acier qui se déchire sous une pression anormale. Près de 1 500 personnes se retrouven … on officielle parle d'un simple choc contre un iceberg invisible. Sauf que les analyses modernes des tôles et des rivets racontent une histoire totalement différente. Je suis le Gardien des Faits Cachés. Ce dossier, je l'ai sorti des archives pour toi. Et si le géant des mers était condamné avant même de toucher l'eau? Ouvrons le dossier.",
+        "Nous sommes au début du 20e siècle, dans les chantiers navals de Belfast. Ici, la lutte pour la suprématie maritime ne tolère aucun retard. D'un côté, la Cunard Line domine les mers avec ses deux nouveaux monstres d'acier, le Lusitania et le Mauretania. De l'autre, la White Star Line encaisse le choc et refuse de perdre sa couronne. Bruce Ismay, le … nt les tôles d'acier à un rythme infernal. Mais dans cette course effrénée vers les superlatifs, une règle absolue est piétinée. La rentabilité financière et la gloire commerciale priment désormais sur la sécurité des futurs passagers. Pour tenir les délais, il a fallu faire des choix sur les matériaux. Des choix invisibles, mais mortels.",
+        "La rentabilité financière et la gloire commerciale priment désormais sur la sécurité des futurs passagers. Pour tenir les délais, il a fallu faire des choix sur les matériaux. Des choix invisibles, mais mortels. Plongeons dans les archives des chantiers navals Harland and Wolff à Belfast. Ici, les registres de 1911 révèlent une tension insoupçonnée … ant zéro degré, ce fer perd toute résilience. Il devient cassant comme du verre. Au moment du choc contre l'amas de glace, les rivets ne plient pas. Ils sautent net, les uns après les autres, ouvrant des failles béantes dans la tôle. Mais un métal fragile n'est qu'une pièce du puzzle. La nuit du drame, les signaux d'alerte se multiplient.",
+        "Nous sommes le 14 avril 1912, en plein cœur de l'Atlantique Nord. Dans la cabine de pilotage, l'ambiance est faussement sereine. Pourtant, les télégrammes s'accumulent et les avertissements se multiplient. Dès le matin, les opérateurs reçoivent des rapports précis sur des champs de glaces massifs. Mais à bord, une autre urgence monopolise toutes le … ans le nid-de-pie n'ont même pas de jumelles pour percer l'obscurité. Ils scrutent une mer d'huile qui ne reflète aucune écume blanche autour des icebergs. Le navire file à tombeau ouvert vers sa propre tombe de glace. À cette vitesse, le choc est inévitable. Mais ce qui se passe sous la ligne de flottaison va sceller le destin du navire.",
+        "Le navire file à tombeau ouvert vers sa propre tombe de glace. À cette vitesse, le choc est inévitable. Mais ce qui se passe sous la ligne de flottaison va sceller le destin du navire. Concentrons-nous maintenant sur les cloisons étanches du Titanic. Sur le papier, le paquebot dispose de 16 compartiments séparés par des cloisons d'acier. Thomas And … importe l'angle du choc ou la bravoure de l'équipage. Les simulations informatiques modernes le prouvent sans la moindre ambiguïté. Avec cette configuration des cloisons, le Titanic était condamné à sombrer dès le premier impact latéral. Une question demeure : comment un tel navire a-t-il pu obtenir toutes ses certifications de sécurité ?",
+        "En 1912, les commissions d'enquête britanniques et américaines se réunissent dans l'urgence la plus totale pour établir les responsabilités du naufrage. Leur objectif principal n'est pas de faire éclater la vérité au grand jour, mais de protéger la réputation de la compagnie maritime et de ses riches actionnaires. Les rapports officiels concluent r … quebot prendre la mer. J'arrête mon montage une fraction de seconde pour glisser un mot entre deux archives. Chaque jour, une histoire vraie que les manuels ont oubliée : abonnez-vous pour ouvrir le prochain dossier. Dis-moi dans les commentaires si tu penses que la justice de 1912 aurait pu condamner les dirigeants de la White Star Line.",
+        "La catastrophe du Titanic change à jamais les règles de la navigation mondiale. Dès 1914, les nations maritimes se réunissent à Londres pour signer une convention historique. La patrouille internationale des glaces voit le jour pour surveiller les icebergs de l'Atlantique Nord. L'Organisation Maritime Internationale impose une règle absolue pour ch … vigue aujourd'hui porte en lui cet héritage invisible forgé dans le drame. Je referme ce dossier, mais d'autres vérités dorment encore au fond de mes archives. D'autres mystères industriels t'attendent déjà dans la bibliothèque secrète de la chaîne. Et vous, pensez-vous que nos industries modernes ont vraiment tiré les leçons du Titanic ?"
+      ]
+    },
+    "video_id": "xesjxtFBEyA",
+    "url": "https://youtu.be/xesjxtFBEyA",
+    "publication": "2026-12-01T16:30:00Z",
+    "miniature": true,
+    "sous_titres": true,
+    "traductions": false,
+    "commentaire_en_attente": "Selon toi, est-ce la négligence des concepteurs ou la vitesse excessive qui a scellé le destin du Titanic ?",
+    "temps_s": 1207,
     "neurones": 0
   }
 ]
