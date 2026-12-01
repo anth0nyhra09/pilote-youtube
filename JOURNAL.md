@@ -551,3 +551,7 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - Titanic (xesjxtFBEyA, en ligne) : titre laissé tel quel (la vidéo défend vraiment cette thèse ; le contrôle l'avait noté
   9/10). La nouvelle règle s'applique dès la longue de jeudi 03/12.
 - À faire 14/12 (bilan) : juger le cap des sujets et `qualite_longues`, proposer à Anthony de prolonger ou d'ajuster.
+
+- 01/12/2026 (21 h 20) — 1re vidéo longue : le jour J a eu 3 fabrications (béret eihfCo8rTe8 → privé ; 1 échec « chapitre 2 vide » ; Titanic OK). Longue en ligne : « Titanic : la terrible faille qu'on vous a cachée » (xesjxtFBEyA), recit_documentaire / Histoires vraies, 515 s, publiée 17 h 30. Fabrication (run 46644120895, 1207 s) : étapes 1 à 12 = 3,4 / 12,5 / 50,1 / 2,7 / 217,5 / 102,5 / 5,8 / 796,5 / 3,3 / 2,1 / 1,6 / 8,7 s (l'étape 8, images/montage, pèse 66 %).
+  Gemini : gemini-3.5-flash-lite ×34 + TTS ×4 (rédacteur ×14, documentaliste ×3, contrôle_médias ×3 …) ; modèles 3-flash-preview, 3.5/3.6/3.7/3.8-flash déjà épuisés au départ. Cloudflare : quota images et transcription atteints (calage proportionnel, 9 plans en secours, 2 fonds de miniature manquants, traducteur sauté).
+  Short du jour : Titanic (TFE2NvNemMU) publié 17 h 30 UTC après un 1er échec (images). Chaîne à 21 h 10 : 13 abonnés, 4 486 vues. Vues de la longue : illisibles (YouTube bloque la lecture de page) ; rien à juger avant 72 h. Piège : 3 fabrications le même jour vident Cloudflare et Gemini → pas de nouvelle longue forcée le jour J.
