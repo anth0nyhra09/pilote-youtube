@@ -68,13 +68,11 @@
    lien cassé, info fausse sur une vidéo en ligne → corriger sans demander, puis le dire. Titre/description déjà en
    ligne : ajouter l'entrée dans `data/corrections.json` puis lancer l'outil `corriger` (commandes/outil.txt).
 
-6. **Remplacer une vidéo dont le sujet n'est pas assez recherché** (Anthony, 01/12 : « garde bien ce genre de processus
-   en tête », cas béret → Titanic) : (a) relancer une vidéo (`commandes/lancer.txt` → `longue forcer`) avec le quota
-   restant, sujet choisi par le contrôle de popularité (YouTube d'abord) ; (b) programmer des rappels de contrôle du
-   run (+ un rappel de secours) ; (c) SEULEMENT si la nouvelle est `programmee` avec un video_id : ajouter
-   `{"video_id": ..., "raison": ..., "statut": "prive"}` à `data/corrections.json` + outil `corriger` → l'ancienne
-   passe en privé (statut `reserve`) ; vérifier `fait` ; (d) si échec : ne JAMAIS toucher l'ancienne, dire pourquoi,
-   proposer une suite ; (e) ligne dans JOURNAL.md + compte rendu court (sujet, titre, heure, ancienne en privé).
+6. **Le bon sujet dès la 1re vidéo, jamais de vidéo refaite** (Anthony, 01/12 : « ne pas refaire, tu fais dès la
+   première vidéo une vidéo qui suit la tendance et les recherches YouTube ») : le sujet part des tendances et des
+   recherches YouTube du moment ; le contrôle de popularité (`pipeline/popularite.py`, YouTube juge d'abord) le
+   valide AVANT toute fabrication. Refaire une vidéo et passer l'ancienne en privé (cas béret → Titanic du 01/12)
+   n'est PAS une procédure normale : seulement si Anthony le demande.
 
 ## Règles de travail (leçons d'erreurs passées)
 - Tests en simulation : `PILOTE_MOCK=1 python main.py test`, `test-longue`, `python tests/test_pannes.py`.
