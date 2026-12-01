@@ -116,6 +116,7 @@
 - Ne jamais dépendre du navigateur ou de l'ordinateur d'Anthony. Si `gh` refuse (jeton invalide), utiliser
   `commandes/` (voir commandes/LISEZMOI.md) : 1re ligne de `commandes/outil.txt` = action d'Outils,
   `commandes/lancer.txt` = `short` / `longue` (+ `forcer`), puis commit + `git pull --rebase` + push sur main.
+  Chiffres par vidéo : outil `verif-youtube` → data/verif_youtube.json (`videos`) ; ne PAS lire les pages YouTube (bloquées).
   Suivi : `curl -s "https://api.github.com/repos/anth0nyhra09/pilote-youtube/actions/runs?per_page=20"`.
 - Lancer une vidéo à la main seulement si une vidéo prévue a échoué, jamais pour publier en masse.
 - Autorisation YouTube : outil `verif-youtube` → `data/verif_youtube.json`. Si ok=false ou expire_dans_jours
