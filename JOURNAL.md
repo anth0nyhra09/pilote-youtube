@@ -512,3 +512,4 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   (YouTube ok + article très peu lu → faible ; Wikipédia ok → ok). On enregistre aussi la 3e vidéo la plus vue
   (`youtube_3e`) pour recalibrer demain 9 h (quota YouTube neuf). Le vrai volume de recherche YouTube = vidIQ,
   accessible à Claude seulement (pas au robot GitHub).
+- 01/12/2026 : 3e longue réussie : « Titanic : la terrible faille qu'on vous a cachée » (xesjxtFBEyA), sortie 17 h 30. Béret (eihfCo8rTe8) passé en privé (statut reserve).
