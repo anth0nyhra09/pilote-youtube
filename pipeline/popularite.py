@@ -158,8 +158,9 @@ def youtube_demande(yt, requete: str, c: dict | None = None) -> int | None:
         items = yt._get("search", part="id", q=q, type="video", order="relevance", regionCode="FR",
                         relevanceLanguage="fr", maxResults=10).get("items", [])
         ids = [it["id"]["videoId"] for it in items if it.get("id", {}).get("videoId")]
-        vues = [d["vues"] for d in (yt.stats(ids) or {}).values()]
+        vues = sorted((d["vues"] for d in (yt.stats(ids) or {}).values()), reverse=True)
         med = _mediane(vues)
+        _CACHE["haut:" + q.lower()] = vues[2] if len(vues) >= 3 else (vues[-1] if vues else None)
     except Exception:  # noqa: BLE001  (quota épuisé, réseau : on ne sait pas, on ne bloque pas)
         med = None
     _CACHE[cle] = med
@@ -185,6 +186,7 @@ def mesurer(idee: dict, yt=None, c: dict | None = None) -> dict:
          "youtube_mediane": None}
     if yt is not None and q:  # Anthony 01/12 : YouTube est le juge prioritaire → toujours mesuré
         m["youtube_mediane"] = youtube_demande(yt, q, c)
+        m["youtube_3e"] = _CACHE.get("haut:" + q[:80].strip().lower())  # 3e vidéo la plus vue (calibrage à venir)
     return m
 
 
@@ -210,10 +212,22 @@ def _verdict_yt(m: dict, c: dict) -> str:
 
 def verdict(m: dict, c: dict) -> str:
     """'ok' (assez recherché), 'faible' (entre plancher et seuil), 'non' (trop peu), 'inconnu' (sources muettes).
-    Anthony, 01/12 : « c'est YouTube notre priorité ». YouTube (vues médianes des vidéos françaises sur le sujet)
-    décide dès qu'il a mesuré ; Wikipédia ne juge que si YouTube est muet (plafond atteint, quota, panne)."""
-    y = _verdict_yt(m, c)
-    return y if y != "inconnu" else _verdict_wiki(m, c)
+    Anthony, 01/12 : « c'est YouTube notre priorité ». YouTube juge d'abord ; Wikipédia sert de garde-fou, car le
+    calibrage du 01/12 a montré que les vues des vidéos seules trompent (béret 118 000 vues médianes = tutos de mode,
+    mais < 750 recherches/mois selon vidIQ ; tour Eiffel 44 000 vues médianes mais 47 000 recherches/mois en France) :
+    - YouTube « ok » mais article Wikipédia très peu lu (« non ») → « faible » ;
+    - YouTube pas « ok » mais Wikipédia « ok » (sujet que les Français lisent) → « ok ».
+    Wikipédia tranche seul si YouTube est muet."""
+    y, w = _verdict_yt(m, c), _verdict_wiki(m, c)
+    if y == "inconnu":
+        return w
+    if y == "ok" and w == "non" and m.get("vues_30j") is not None:
+        return "faible"
+    if y != "ok" and w == "ok" and m.get("vues_30j") is not None:
+        return "ok"
+    if y == "faible" and w == "non" and m.get("vues_30j") is not None:
+        return "non"
+    return y
 
 
 def score(m: dict, c: dict) -> float:

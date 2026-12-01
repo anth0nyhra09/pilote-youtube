@@ -505,3 +505,10 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   (API YouTube, 101 unités, 10 mesures max par passage). YouTube décide dès qu'il a mesuré (seuil provisoire 100 000
   vues médianes, plancher 30 000) ; Wikipédia ne tranche que si YouTube est muet. Tri des idées par score YouTube.
   Outil `popularite` : calibre aussi la médiane YouTube sur 12 repères → ajuster les seuils dans config.yaml.
+- 01/12/2026 : calibrage YouTube (vues médianes FR) : Titanic 423 k, Concorde 335 k, Napoléon 256 k, TGV 132 k,
+  Tunnel Manche 123 k, **Béret 118 k**, Malpasset 114 k, Viaduc Millau 44 k, **Tour Eiffel 44 k**, Canal du Midi 40 k,
+  Chicago Pile-1 35 k, Minitel 31 k. Les vues des vidéos seules trompent (béret = tutos de mode ; vidIQ : béret
+  < 750 recherches/mois, tour Eiffel 47 000/mois en France). Décision : YouTube juge d'abord, Wikipédia garde-fou
+  (YouTube ok + article très peu lu → faible ; Wikipédia ok → ok). On enregistre aussi la 3e vidéo la plus vue
+  (`youtube_3e`) pour recalibrer demain 9 h (quota YouTube neuf). Le vrai volume de recherche YouTube = vidIQ,
+  accessible à Claude seulement (pas au robot GitHub).

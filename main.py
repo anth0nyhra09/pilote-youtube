@@ -430,7 +430,9 @@ def main() -> int:
         for s in dict.fromkeys(x for x in sujets if x):
             m = popularite.mesurer({"sujet": s})
             if s in etalon:
-                m["youtube_mediane"] = popularite.youtube_demande(yt, s.replace(" (avion)", ""), cy)
+                q = s.replace(" (avion)", "")
+                m["youtube_mediane"] = popularite.youtube_demande(yt, q, cy)
+                m["youtube_3e"] = popularite._CACHE.get("haut:" + q.lower())
             res.append({"sujet": s, **m, "verdict": popularite.verdict(m, c)})
             log(f"{m.get('vues_30j')!s:>9} lectures/30 j | {m.get('suggestions_youtube')!s:>2} sugg. | "
                 f"YT méd. {m.get('youtube_mediane')!s:>9} | {popularite.verdict(m, c):7} | {s} → {m.get('article')}")
