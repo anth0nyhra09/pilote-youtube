@@ -281,6 +281,17 @@ modeles_sujet:
     accroche_short: "le sujet du jour reconnaissable tout de suite + ce que personne ne dit"
     appel: "chaque actu a son histoire cachée : s'abonner pour la prochaine"
 
+# Popularité des sujets mesurée par le CODE (Anthony, 01/12 : « se baser sur les top recherches du moment » ;
+# « un béret avec 750 recherches par mois, plus jamais »). pipeline/popularite.py : lectures de l'article Wikipédia fr
+# sur 30 jours + suggestions de la recherche YouTube. Sous le seuil → idée écartée, veilleur relancé (2 fois) avec la
+# raison ; en dernier recours la plus recherchée des idées entre plancher et seuil ; sous le plancher, jamais.
+# Seuils À CALER sur l'outil « popularite » (calibrage 01/12) : repère ≈ 670 lectures/jour.
+popularite:
+  actif: true
+  seuil_vues_30j: 20000
+  plancher_vues_30j: 8000
+  suggestions_min: 8             # si Wikipédia ne répond pas : au moins 8 suggestions YouTube (sur 10)
+
 teaser:
   actif: true                    # le Short du jour J (mar/jeu/sam) est la bande-annonce de la longue du jour
   description: "Bande-annonce d'une vidéo longue de la chaîne : le moment le plus fort, sans tout révéler, puis renvoi vers la vidéo complète"

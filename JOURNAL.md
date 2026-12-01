@@ -477,3 +477,16 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   « Actions : lecture/écriture » limité au dépôt, collé par Anthony sur cron-job.org seulement). Il lance longue
   (mar/jeu/sam 9 h 13, 9 h 43, 11 h 53 ; secours mer/ven/dim 9 h 13), Short (15 h 17, 20 h 47) et commentaires
   (10 h 13, 21 h 29) à l'heure. Les crons GitHub restent en secours (en retard, ils ne refont rien). Bilan : cron seul.
+- 01/12 (13 h 15) : **PRIORITÉ (Anthony, 12 h 51) : les sujets partent des TOP RECHERCHES du moment** ; « un béret avec
+  750 recherches par mois, plus jamais ». Fait :
+  - `pipeline/popularite.py` : signaux « articles Wikipédia fr les plus lus » (hier + mois dernier) en plus de Google
+    Tendances ; chaque idée mesurée par le CODE (lectures de son article Wikipédia fr sur 30 j ; filet : suggestions
+    de la recherche YouTube). Sous `seuil_vues_30j` (20 000) → écartée, veilleur relancé (2 fois) avec la raison ;
+    dernier recours : la plus lue des idées entre plancher (8 000) et seuil ; sous le plancher, jamais. Source muette =
+    on ne bloque pas. Sujet réécrit par le programmateur remesuré. Programmateur : voit les lectures de chaque idée.
+    Veilleurs court et long : « PRIORITÉ N° 1 : partir des top recherches ». Config `popularite` (config.yaml).
+  - Outil `popularite` (calibrage sur nos sujets passés + repères) → data/popularite_calibrage.json. **Seuils à caler.**
+  - Audit (sous-agent) : 1 critique (sujet à article « large » compté à 0 → refusé à tort) + 5 importants, corrigés.
+  - 2e longue (12 h 46, Concorde) en ÉCHEC : « chapitre 2 vide » (rédacteur lite). Ajout d'un 3e essai cadré du rédacteur.
+    Concorde non publié → sujet de nouveau libre. 3e lancement `longue forcer` avec le nouveau code.
+  - Tests : test-longue OK, test_doublons OK (stub mis à jour), test_algorithme OK.

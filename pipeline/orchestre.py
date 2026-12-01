@@ -160,26 +160,39 @@ class Pilote:
     def _idees_sans_doublon(self, agent: str, demande: str) -> list[dict]:
         """Anti-doublon par le CODE (Anthony, 30/11) : les idées qui reprennent un sujet déjà traité sont écartées ;
         si toutes le sont, le veilleur est relancé (2 fois au plus) avec la liste des sujets interdits."""
+        from . import popularite
+
         refus: list[str] = []
+        peu_cherches: list[dict] = []  # Anthony, 01/12 : sujets trop peu recherchés écartés par le CODE
         for essai in range(3):
             extra = ""
             if refus:
                 extra = ("\n\n# INTERDIT (déjà traités sur la chaîne, en Short ou en vidéo longue, même avec un autre "
                          "angle)\n" + doublons.liste_interdits(self.histo)
-                         + "\nTes idées précédentes étaient TOUTES des doublons : " + " ; ".join(refus[-12:])
+                         + "\nCes idées précédentes étaient des doublons : " + " ; ".join(refus[-12:])
                          + "\nPropose des sujets complètement différents.")
+            if peu_cherches:
+                extra += popularite.consigne(peu_cherches, self.cfg)
             idees = self._ask(agent, demande + extra)
             self._sauve("idees" if not essai else f"idees_relance{essai}", idees)
             brutes = [i for i in (idees.get("idees") or []) if isinstance(i, dict)]
             if not brutes:
                 raise RuntimeError("le veilleur n'a proposé aucune idée")
             liste = doublons.filtrer(brutes, self.histo, log)
+            refus += [str(i.get("sujet")) for i in brutes if i not in liste]
+            liste, ecartees = popularite.filtrer(liste, self.cfg, log)
+            peu_cherches += ecartees
+            self._sauve("popularite" if not essai else f"popularite_relance{essai}",
+                        {"retenues": liste, "ecartees": ecartees})
             if liste:
                 return liste
-            refus += [str(i.get("sujet")) for i in brutes]
             if essai < 2:
-                log(f"  ! toutes les idées étaient des doublons → veilleur relancé ({essai + 1}/2)")
-        raise RuntimeError("le veilleur ne propose que des sujets déjà traités")
+                log(f"  ! aucune idée neuve ET assez recherchée → veilleur relancé ({essai + 1}/2)")
+        meilleure = popularite.secours(peu_cherches)
+        if meilleure and not doublons.doublon_de(meilleure, self.histo):
+            log(f"  ! dernier recours : « {meilleure.get('sujet')} » (la plus recherchée des idées refusées)")
+            return [meilleure]
+        raise RuntimeError("le veilleur ne propose aucun sujet neuf et assez recherché")
 
     def _verifier_choix(self, sujet: dict, liste: list[dict], base: dict) -> dict:
         """Le programmateur peut réécrire le sujet : on revérifie le sujet final."""
@@ -187,6 +200,14 @@ class Pilote:
         sujet.pop("wiki", None)  # jamais une clé venue de l'IA ; celle de l'idée seulement si le texte est le même
         if base.get("wiki") and str(sujet.get("sujet") or "").strip() == str(base.get("sujet") or "").strip():
             sujet["wiki"] = base["wiki"]
+        from . import popularite
+
+        reecrit = str(sujet.get("sujet") or "").strip() != str(base.get("sujet") or "").strip()
+        if reecrit and not doublons.doublon_de(sujet, self.histo) and not popularite.assez_recherche(sujet, self.cfg):
+            log("  ! le sujet réécrit par le programmateur est trop peu recherché → on garde l'idée du veilleur")
+            sujet = {**base, **{k: sujet[k] for k in ("format", "theme", "modele") if sujet.get(k)}}
+        if not reecrit:
+            sujet["popularite"] = base.get("popularite")  # mesure du code, jamais une valeur recopiée par l'IA
         if not doublons.doublon_de(sujet, self.histo):
             return sujet
         log("  ! le sujet réécrit par le programmateur est un doublon → on garde l'idée du veilleur")

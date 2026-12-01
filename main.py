@@ -360,6 +360,7 @@ def main() -> int:
     sub.add_parser("secours", help="teste les modèles de secours (Gemma, GitHub Models) sans toucher aux quotas Gemini")
     sub.add_parser("business", help="tableau de bord et décision du business manager (sans le bilan complet)")
     sub.add_parser("verif-youtube", help="vérifie l'autorisation YouTube (rien n'est publié)")
+    sub.add_parser("popularite", help="calibrage : popularité mesurée de nos sujets passés et de sujets repères")
     sub.add_parser("corriger", help="applique data/corrections.json (fautes dans titre/description déjà en ligne)")
     sub.add_parser("commentaires", help="répond aux commentaires des spectateurs (voix du Gardien)")
     sub.add_parser("statisticien", help="chiffres exacts, expériences avant/après, courbes de rétention")
@@ -400,6 +401,32 @@ def main() -> int:
         d = business.lancer(load_config(), Gemini(load_config(), Compteur(0)))
         log("\n".join(business.message(d)))
         return 0 if d.get("verdict") else 1
+    if a.cmd == "popularite":  # 01/12 : caler les seuils de config.yaml → popularite sur des cas réels
+        from pipeline import doublons, popularite
+        from pipeline.config import mock_mode
+
+        if mock_mode():
+            log("simulation : outil popularite non lancé (il écrirait dans data/)")
+            return 0
+        histo = json.loads((ROOT / "data" / "historique.json").read_text(encoding="utf-8"))
+        reperes = ["Titanic", "Tour Eiffel", "Concorde (avion)", "Mont-Saint-Michel", "Château de Versailles",
+                   "Coupe du monde de football 1998", "Napoléon Ier", "Notre-Dame de Paris", "TGV", "Béret",
+                   "Béret basque", "Barrage de Malpasset", "Tunnel sous la Manche", "Chicago Pile-1", "Minitel",
+                   "Catastrophe de Tchernobyl", "Louis XIV", "Jeanne d'Arc", "Viaduc de Millau", "Canal du Midi"]
+        sujets = [h.get("sujet") or h.get("titre") for h in doublons.traites(histo)] + reperes
+        c = popularite.conf(load_config())
+        res = []
+        for s in dict.fromkeys(x for x in sujets if x):
+            m = popularite.mesurer({"sujet": s})
+            res.append({"sujet": s, **m, "verdict": popularite.verdict(m, c)})
+            log(f"{m.get('vues_30j')!s:>9} lectures/30 j | {m.get('suggestions_youtube')!s:>2} sugg. | "
+                f"{popularite.verdict(m, c):7} | {s} → {m.get('article')}")
+        top = {"hier": popularite.top_wikipedia_jour(20), "mois": popularite.top_wikipedia_mois(20)}
+        log("Top hier : " + " ; ".join(top["hier"][:10]))
+        (ROOT / "data" / "popularite_calibrage.json").write_text(json.dumps(
+            {"date": dt.date.today().isoformat(), "seuils": c, "mesures": res, "top": top},
+            ensure_ascii=False, indent=2), encoding="utf-8")
+        return 0
     if a.cmd == "corriger":
         from pipeline.youtube import YouTube
 

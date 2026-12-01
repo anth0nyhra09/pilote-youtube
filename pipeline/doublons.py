@@ -355,7 +355,13 @@ def filtrer(idees: list[dict], histo: list[dict], log=_log) -> list[dict]:
 
 def sans_cle(idees: list[dict]) -> list[dict]:
     """Idées à montrer à l'IA : sans la clé Wikipédia interne (bruit, et l'IA pourrait la recopier)."""
-    return [{k: v for k, v in i.items() if k != "wiki"} for i in idees]
+    out = []
+    for i in idees:
+        x = {k: v for k, v in i.items() if k not in ("wiki", "popularite")}
+        if isinstance(i.get("popularite"), dict) and i["popularite"].get("vues_30j") is not None:
+            x["lectures_wikipedia_30j"] = i["popularite"]["vues_30j"]  # 01/12 : aide le programmateur à choisir
+        out.append(x)
+    return out
 
 
 def liste_interdits(histo: list[dict]) -> str:

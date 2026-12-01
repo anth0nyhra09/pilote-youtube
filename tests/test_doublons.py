@@ -68,6 +68,7 @@ class Faux:
 
     def __init__(self, reponses):
         self.histo, self.reponses, self.demandes = HISTO, list(reponses), []
+        self.cfg = {"popularite": {"actif": False}}  # popularité testée à part (01/12)
 
     def _ask(self, agent, demande):
         self.demandes.append(demande)

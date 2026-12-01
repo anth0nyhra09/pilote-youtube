@@ -75,7 +75,11 @@ def collecter(youtube=None) -> dict:
         from .mock import fake_tendances
 
         return fake_tendances()
+    from . import popularite  # Anthony, 01/12 : partir des TOP recherches du moment
+
     sources = {
+        "les_plus_lus_wikipedia_fr_hier": popularite.top_wikipedia_jour,
+        "les_plus_lus_wikipedia_fr_mois_dernier": popularite.top_wikipedia_mois,
         "recherches_google_du_jour": google_trends,
         "titres_actualite": lambda: google_actus(),
         "actualite_insolite_science_histoire": lambda: google_actus(

@@ -321,6 +321,18 @@ class PiloteLong(Pilote):
                 phrases = ph
                 if 0.85 * cible <= sum(nb_mots(p) for p in ph) <= 1.35 * cible:
                     break
+            if meilleur is None or len(meilleur[1]) < 3:  # 01/12 : « chapitre 2 vide » (modèle lite) → 3e essai cadré
+                try:
+                    r = self._ask("redacteur", demande + "\n\nATTENTION : ta réponse précédente était vide ou illisible. "
+                                  f"Réponds UNIQUEMENT en JSON avec la clé \"phrases\" : une liste d'au moins 10 phrases "
+                                  f"(≈ {cible} mots au total).")
+                    ph = [p.strip() for p in r.get("phrases") or [] if isinstance(p, str) and nb_mots(p) >= 2]
+                    if len(ph) >= 3:
+                        meilleur = (abs(sum(nb_mots(p) for p in ph) - cible), ph, r.get("gardien_poses"))
+                except CleRefusee:
+                    raise
+                except Exception as e:  # noqa: BLE001
+                    log(f"  ! rédacteur, essai de secours impossible ({str(e)[:80]})")
             phrases, proposees = (meilleur[1], meilleur[2]) if meilleur else ([], None)
             if len(phrases) < 3:
                 raise RuntimeError(f"chapitre {i} vide")
