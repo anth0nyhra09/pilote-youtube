@@ -460,3 +460,7 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - 01/12 (10 h 56) : à 10 h 55 aucune tâche programmée du jour n'avait été déclenchée par GitHub (ni longue 9 h 13 /
   9 h 43, ni commentaires 10 h 13). Longue lancée à la main (commandes/lancer.txt = « longue », run 46621291465).
   Prête avant 19 h → publiée à 17 h 30. Le rattrapage de 11 h 53, s'il part, ne refera rien (vidéo déjà là).
+- 01/12 (12 h 25) : longue du jour fabriquée (run manuel 46621291465, succès) : « L'origine réelle et béarnaise du béret
+  dit basque », vidéo eihfCo8rTe8, programmée 17 h 30. Titre sorti sans accent (« Origine beret basque… ») → corrigé
+  via data/corrections.json + outil `corriger` (« Origine du béret basque… »). Les crons du jour sont finalement
+  partis vers 11 h 42 et 12 h 05 (sans rien refaire).

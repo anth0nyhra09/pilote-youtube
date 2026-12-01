@@ -9,5 +9,23 @@
       ]
     ],
     "fait": "2026-12-01"
+  },
+  {
+    "video_id": "eihfCo8rTe8",
+    "raison": "accent manquant « beret » dans le titre de la longue du 01/12 (vu le 01/12)",
+    "remplacer": [
+      [
+        "Origine beret basque",
+        "Origine du béret basque"
+      ],
+      [
+        "beret basque",
+        "béret basque"
+      ],
+      [
+        "Beret basque",
+        "Béret basque"
+      ]
+    ]
   }
 ]
