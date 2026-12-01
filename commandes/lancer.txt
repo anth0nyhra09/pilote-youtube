@@ -1,2 +1,2 @@
-longue forcer
-01/12/2026 13h16 : 3e essai (Concorde en échec, chapitre vide) avec contrôle de popularité
+short
+01/12 15 h 50 : relance du Short (échec 15 h 30 : Cloudflare épuisé, pas de clé Pexels)

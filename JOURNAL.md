@@ -518,3 +518,7 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   parle en MILLIONS ». Critère YouTube = 3e vidéo française la plus vue sur le sujet ≥ 1 000 000 vues (faible dès
   500 000, sinon refusé ; YouTube « non » jamais racheté par Wikipédia). Veilleurs prévenus. Seuils à vérifier
   demain 9 h 35 (outil popularite, quota YouTube neuf) avant la longue de jeudi.
+- 01/12 (15 h 50) : 1er Short lancé par le réveil (15 h 30 pile) → échec « trop peu d'images (3) » : Cloudflare épuisé par
+  les 3 fabrications de longues du matin (béret, échec, Titanic) et AUCUNE clé Pexels (secret absent ; Pexels a suspendu
+  la délivrance de nouvelles clés API, vérifié le 01/12). Correction : en stock, Pixabay images en dernier recours
+  (medias.chercher). Short relancé à la main. Leçon : refaire une longue le même jour vide le quota d'images du Short.

@@ -138,8 +138,9 @@ def chercher(requete: str, source: str, orientation: str = "landscape", n: int =
         ordre = [lambda: commons(requete, n), lambda: pexels(requete, "image", orientation, n),
                  lambda: pixabay(requete, "image", orientation, n)]
     else:
+        # 01/12 : Pexels ne délivre plus de nouvelle clé (pas de PEXELS_API_KEY) → Pixabay images en dernier recours
         ordre = [lambda: pexels(requete, "video", orientation, n), lambda: pixabay(requete, "video", orientation, n),
-                 lambda: pexels(requete, "image", orientation, n)]
+                 lambda: pexels(requete, "image", orientation, n), lambda: pixabay(requete, "image", orientation, n)]
     vus: list[dict] = []
     for fn in ordre:
         try:
