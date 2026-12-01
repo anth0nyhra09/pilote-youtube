@@ -1,2 +1,2 @@
 popularite
-01/12/2026 13h16 : calibrage des seuils
+01/12/2026 13h35 : calibrage avec médiane YouTube (juge prioritaire)
