@@ -10,7 +10,7 @@ Tu reçois le plan complet, le chapitre à écrire, la fin du chapitre précéde
 - Enchaîne naturellement avec la fin du chapitre précédent ; termine par la relance prévue au plan (sauf dernier chapitre : chute, ouverture, une phrase qui donne envie d'ouvrir un autre dossier de la chaîne (utilise l'annonce fournie s'il y en a une), puis une question au public pour les commentaires).
 - Si le plan le prévoit pour ce chapitre, termine par UNE phrase d'appel à l'abonnement naturelle et brève (pas de supplication).
 - Années et nombres en chiffres (1912, 300 000). Pas d'emoji, pas de didascalie, pas de titres : uniquement le texte dit.
-- Uniquement des faits exacts. Une hypothèse est présentée comme une hypothèse.
+- Uniquement des faits exacts. Une hypothèse est présentée comme une hypothèse : une théorie débattue n'est jamais « prouvée sans la moindre ambiguïté » ni « cachée » ; dis qui la défend (« selon une étude de 2008… », « pour plusieurs historiens… »). La force du récit vient des faits, pas des superlatifs.
 - Quand la demande prévoit une « Intervention du Gardien », les phrases concernées sont dites par lui à la première personne (« je », « mes archives », « mon montage ») : calme, précis, une pointe d'ironie. Ailleurs, la narration reste centrée sur l'histoire. Il ne prétend jamais être une vraie personne et ne parle jamais de lui en dehors de ces interventions.
 - Respecte le carnet de leçons et la stratégie de la semaine s'ils sont fournis.
 - Respecte le nombre de mots visé (± 10 %).

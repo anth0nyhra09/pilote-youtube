@@ -26,6 +26,16 @@ def _conf(cfg: dict) -> dict:
 
 
 # ---------------------------------------------------------------------------------------------- monétisation
+_PROMESSE = re.compile(r"(on vous (l'|les |la |le )?a cach\w*|qu'on vous cache|ce qu'(?:il|elle|ils|elles|on) (?:nous |vous )?cach\w*|\bcach(?:é|ée|és|ées|ee|ees)\b|\bsecrets?\b|"
+                       r"jamais r[ée]v[ée]l[ée]\w*|interdit\w*|la v[ée]rit[ée] sur|personne ne (vous )?dit)", re.I)
+
+
+def mot_de_promesse(titre: str) -> str:
+    """Mot du titre qui promet une révélation (« caché », « secret »…) ; vide s'il n'y en a pas."""
+    m = _PROMESSE.search(re.sub(r"faits cach[ée]s", "", titre or "", flags=re.I))  # le nom de la chaîne ne compte pas
+    return m.group(0) if m else ""
+
+
 def controle_monetisation(orch, sujet: dict, plan: dict, textes: list[list[str]], meta: dict,
                           plans: list[dict]) -> dict:
     """Relit titre, description et texte avec les règles de monétisation. Corrige ce qui peut l'être
@@ -44,9 +54,14 @@ def controle_monetisation(orch, sujet: dict, plan: dict, textes: list[list[str]]
         constats.append("mention IA ajoutée à la description")
     texte = "\n".join(f"[{plan['chapitres'][i]['titre'] if i < len(plan.get('chapitres', [])) else i}] "
                       + " ".join(ch) for i, ch in enumerate(textes))
+    # 01/12 (Anthony : promesse tenue) : un « mot de promesse » dans le titre doit être prouvé par la voix off
+    promesse = mot_de_promesse(meta.get("titre", ""))
     try:
         r = orch._ask("controle_monetisation",
-                      f"Titre : {meta.get('titre')}\nSujet : {sujet.get('sujet')}\nFormat : {sujet.get('format')}\n"
+                      f"Titre : {meta.get('titre')}\n"
+                      + (f"MOT DE PROMESSE dans le titre : « {promesse} » → preuve_promesse obligatoire, "
+                         "sinon titre_corrige obligatoire.\n" if promesse else "")
+                      + f"Sujet : {sujet.get('sujet')}\nFormat : {sujet.get('format')}\n"
                       f"Visuels : {n_vrais} plans dont {n_ia} images générées par IA ({100 * n_ia // n_vrais} %), "
                       "le reste en vraies vidéos et archives libres (Pexels, Pixabay, Wikimedia), crédités.\n"
                       "Voix : synthèse vocale (IA déclarée à YouTube : containsSyntheticMedia=true).\n"
@@ -64,6 +79,11 @@ def controle_monetisation(orch, sujet: dict, plan: dict, textes: list[list[str]]
         if titre and titre != meta.get("titre") and 40 <= len(titre) <= 70:
             constats.append(f"titre corrigé : « {meta.get('titre')} » → « {titre} »")
             meta["titre"] = titre
+        elif promesse and not str(r.get("preuve_promesse") or "").strip():
+            # promesse non prouvée et aucun titre de remplacement valable : on prévient Anthony (Telegram)
+            risques.append({"type": "titre_trompeur", "gravite": "grave",
+                            "detail": f"« {promesse} » dans le titre sans preuve dans la voix off, titre non corrigé"})
+            constats.append(f"promesse « {promesse} » non prouvée")
         ajout = str(r.get("ajout_description") or "").strip()
         if ajout and ajout not in meta.get("description", ""):
             # audit n°7 : avant les chapitres et crédits, sinon la coupe à 4 900 octets pourrait la faire disparaître

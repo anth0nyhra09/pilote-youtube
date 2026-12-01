@@ -14,16 +14,15 @@
     "Intégrer une silhouette humaine pour l'échelle."
   ],
   "sujets_porteurs": [
-    "Grands chantiers historiques avec risque physique.",
-    "Mystères non résolus de la science ou de l'histoire.",
-    "Enquêtes sur des scandales ou faits cachés récents.",
-    "Expériences de pensée (ex: 'Et si...').",
-    "Évolution de dangers (du plus petit au plus mortel)."
+    "Sujets que TOUT Français connaît : monuments (tour Eiffel, Versailles, Notre-Dame…), grands événements (Titanic, Coupe du monde 98, Concorde…), objets et marques du quotidien, grandes catastrophes et affaires françaises célèbres, figures historiques célèbres (Napoléon, Louis XIV…).",
+    "Parmi eux, les plus recherchés du moment sur YouTube (contrôle de popularité).",
+    "Un angle vrai et peu connu sur un sujet très connu : la vraie histoire, le détail oublié, l'erreur qui a tout changé."
   ],
   "a_eviter": [
-    "Sujets encyclopédiques sans angle émotionnel.",
-    "Vidéos longues sans promesse claire après l'ouverture à froid (intro + 6 à 8 chapitres).",
-    "Accroches passives ou trop académiques."
+    "Les niches et sujets peu connus (béret basque, Chicago Pile-1, barrage de Malpasset) : pas de diversification avant une décision d'Anthony.",
+    "Les « mystères » ou théories présentés comme des secrets prouvés ; tout titre qui promet plus que la vidéo.",
+    "Les expériences de pensée et les faits étrangers obscurs.",
+    "Changer de cap sur une vidéo de moins de 72 h."
   ],
   "formats_prioritaires_longue": [
     "recit_documentaire"
@@ -59,7 +58,9 @@
     "Hypothèse à tester : d'abord la France (monuments, événements, souvenirs communs) montrés dès la 1re image ; pas d'Antiquité ni de faits étrangers obscurs en Short.",
     "Les Shorts de mardi, jeudi et samedi sont la bande-annonce de la vidéo longue du jour (dernière phrase + commentaire épinglé) ; les autres jours, un Short satellite de la dernière longue : seules les heures des longues comptent pour la monétisation.",
     "Aucune règle ni changement de format sur une vidéo de moins de 72 h : on note l'hypothèse, on attend.",
-    "Titres des SHORTS : sujet nommé dans les 3 premiers mots + une tension concrète (« Tu… » pour le style POV, « avant / après » visible pour ce style) ; pas de titre encyclopédique. (Vidéos longues : voir le community manager long.)"
+    "Titres des SHORTS : sujet nommé dans les 3 premiers mots + une tension concrète (« Tu… » pour le style POV, « avant / après » visible pour ce style) ; pas de titre encyclopédique. (Vidéos longues : voir le community manager long.)",
+    "Cap figé jusqu'au bilan du 14/12 (Anthony, 01/12) : uniquement des sujets très connus de tous les Français, parmi les plus recherchés du moment ; pas de niche au début (diversification plus tard, sur décision d'Anthony). Rythme inchangé : 3 longues/semaine + 1 Short/jour, jamais de publication en masse.",
+    "Titres : promesse toujours tenue (Anthony, 01/12). « Caché », « secret », « jamais révélé » seulement si la vidéo révèle un fait vraiment peu connu ; une théorie débattue est présentée comme une hypothèse."
   ],
   "priorites_business": [
     "Architecte + rédacteur : accroche de la vidéo longue en 15 secondes, basée sur une tension physique immédiate.",

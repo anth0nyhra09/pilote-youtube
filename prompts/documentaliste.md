@@ -8,12 +8,14 @@ For each shot choose ONE source:
 - "ia": AI-generated photorealistic still, ONLY for scenes no real footage can show (a precise historical scene, a reconstruction, a POV), within the allowed count. Give a full English prompt (40-70 words): subject, action, setting, era-accurate details, camera, light, "35mm film still, natural light, film grain"; 16:9 composition; no text, no logos, no famous person's likeness.
 
 Rules:
-- Every shot illustrates ITS sentence literally or symbolically, in a smart way (an idea of loneliness → "empty road fog"; a number of victims → "candles memorial dark", never gore).
+- Every shot illustrates ITS sentence literally or with an OBVIOUS symbol (a number of victims → "candles memorial dark", never gore; a storm → "stormy sea night"). A viewer must instantly see the link with what is being said or with the subject of the video.
+- Stay ON SUBJECT: each stock query names something tied to the video's subject, place, era or the sentence itself ("English Channel white cliffs aerial", "ocean liner at sea", "tunnel construction workers"). NEVER generic everyday objects or scenes unrelated to the subject (coffee beans, wheat field, modern office, keyboard, smartphone, kitchen…): on a Channel Tunnel video they were rejected as off-topic (crash test 30/11).
 - Vary shot types and subjects: wide/aerial, medium, close-up details, textures. Never the same query twice in the chapter.
-- Always give "secours": a broader stock query that will surely find something relevant.
+- Always give "secours": a broader stock query that STAYS tied to the subject, place or era (e.g. "English Channel sea aerial", "Atlantic ocean night waves"), never a generic filler like "cinematic landscape".
+- Always give "ancre" (once, at the top level): 2 to 4 English words naming the subject for an archive search on Wikimedia Commons ("Channel Tunnel", "RMS Titanic", "Eiffel Tower 1889"). It is used to replace any shot rejected as off-topic.
 - Forbidden: brands, logos, readable modern text, recognizable living celebrities, gore, nudity, children as main subject.
 
 You may receive SEVERAL chapters at once (« ## Chapter »): answer for EVERY shot of every chapter, with its own number k.
 
 Answer in JSON:
-{"plans": [{"k": <shot number>, "source": "stock|archive|ia", "requete": "<english query, or empty for ia>", "prompt_ia": "<english prompt if ia, else empty>", "secours": "<broader english stock query>", "intention": "<5-10 words: what the viewer should see>"}]}
+{"ancre": "<2-4 english words naming the subject>", "plans": [{"k": <shot number>, "source": "stock|archive|ia", "requete": "<english query, or empty for ia>", "prompt_ia": "<english prompt if ia, else empty>", "secours": "<broader english stock query, still on subject>", "intention": "<5-10 words: what the viewer should see>"}]}

@@ -74,6 +74,18 @@
    valide AVANT toute fabrication. Refaire une vidéo et passer l'ancienne en privé (cas béret → Titanic du 01/12)
    n'est PAS une procédure normale : seulement si Anthony le demande.
 
+7. **Cap des sujets figé jusqu'au bilan du 14/12, rythme inchangé** (Anthony, 01/12 : « des sujets très, très communs
+   au début pour attirer un maximum de monde ; on évite les niches ; on garde ce rythme pour pas se faire striker ») :
+   uniquement des sujets que tout Français connaît, parmi les plus recherchés ; diversification plus tard, sur décision
+   d'Anthony seulement. Rythme : 3 longues/semaine + 1 Short/jour, jamais de publication en masse ni de longue refaite.
+   `config.yaml → gel_sujets` : le CODE refuse toute règle automatique sur le choix des sujets et le bilan garde
+   sujets_porteurs / a_eviter. Le 14/12, juger sur ~6 longues de plus de 72 h, puis proposer à Anthony de prolonger
+   ou d'ajuster (changer `jusqu_au`).
+8. **Anti « contenu IA de masse »** (Anthony, 01/12) : chaque longue doit avoir un vrai apport (angle, archives
+   réelles, analyse) ; aucun plan hors sujet (un plan refusé → archive du sujet, reconstitution IA contrôlée ou
+   reprise d'un plan validé) ; titre à promesse tenue (« caché », « secret » prouvés par la voix off, contrôle
+   monétisation) ; théorie débattue = hypothèse. Expérience `qualite_longues`.
+
 ## Règles de travail (leçons d'erreurs passées)
 - Tests en simulation : `PILOTE_MOCK=1 python main.py test`, `test-longue`, `python tests/test_pannes.py`.
   **Une seule exécution à la fois** (deux en parallèle se marchent dessus). La simulation n'écrit jamais dans `data/`

@@ -445,8 +445,24 @@ algorithme:
 quotas:
   facultatifs: [traducteur, relanceur, coach, decortiqueur, programmateur_series]
 
+# --- Cap des sujets FIGÉ (Anthony, 01/12) -------------------------------------------------------------
+# Jusqu'au bilan du lundi 14/12 inclus : aucune règle automatique (stratège, autopsie, expert…) ne change le choix des
+# sujets, et le bilan garde sujets_porteurs / a_eviter ci-dessous. Le 14/12, Claude juge sur ~6 longues de plus de 72 h
+# et propose à Anthony de prolonger ou d'ajuster. Rythme inchangé (3 longues/semaine + 1 Short/jour).
+gel_sujets:
+  jusqu_au: "2026-12-14"
+  sujets_porteurs:
+    - "Sujets que TOUT Français connaît : monuments (tour Eiffel, Versailles, Notre-Dame…), grands événements (Titanic, Coupe du monde 98, Concorde…), objets et marques du quotidien, grandes catastrophes et affaires françaises célèbres, figures historiques célèbres (Napoléon, Louis XIV…)."
+    - "Parmi eux, les plus recherchés du moment sur YouTube (contrôle de popularité)."
+    - "Un angle vrai et peu connu sur un sujet très connu : la vraie histoire, le détail oublié, l'erreur qui a tout changé."
+  a_eviter:
+    - "Les niches et sujets peu connus (béret basque, Chicago Pile-1, barrage de Malpasset) : pas de diversification avant une décision d'Anthony."
+    - "Les « mystères » ou théories présentés comme des secrets prouvés ; tout titre qui promet plus que la vidéo."
+    - "Les expériences de pensée et les faits étrangers obscurs."
+    - "Changer de cap sur une vidéo de moins de 72 h."
+
 statistiques:
-  age_min_heures: 72             # une vidéo plus jeune ne compte pas dans les comparaisons
+  age_min_heures: 72            # une vidéo plus jeune ne compte pas dans les comparaisons
   min_videos_par_groupe: 3       # en dessous : verdict « attendre »
   avant_production: true         # chiffres relus juste avant chaque Short et chaque vidéo longue (Anthony, 29/11)
   experiences:                   # chaque changement important est suivi ici jusqu'au verdict
@@ -495,6 +511,13 @@ statistiques:
       type: short
       note: "Anthony, 01/12 : le Short Malpasset (sujet peu connu, 30/11) a fait 30 vues contre 884 en 24 h pour le Tunnel sous la Manche. Veilleurs court et long + satellites : UNIQUEMENT des sujets iconiques français (Shorts comme longues). Comparer avant/après en abonnés/1 000 vues et vues/jour ; côté longues, regarder le taux de clic quand il sera dispo."
       metriques: [abonnes_1000, vues_par_jour, duree_moy_s, retention_pct]
+      seuil_apres: 6
+    - id: qualite_longues
+      nom: "Vidéos longues : contrôle strict des plans hors sujet + titres à promesse tenue"
+      depuis: "2026-12-03"
+      type: longue
+      note: "Anthony, 01/12 (après l'étude de 99 vidéos « monétisé en X jours ») : un plan refusé est remplacé par une archive du sujet, une reconstitution IA contrôlée ou un plan déjà validé, plus jamais par un plan de stock générique ; « caché / secret » dans un titre seulement si la voix off le prouve. Avant = Titanic (01/12). Juger sur le % regardé et la durée moyenne regardée (le décrochage vient des plans hors sujet et des promesses non tenues), puis heures et abonnés."
+      metriques: [retention_pct, duree_moy_s, heures, abonnes_1000]
       seuil_apres: 6
     - id: horaires
       nom: "Horaires de publication (longues mar/jeu/sam 17 h 30, Shorts 18 h 30) à affiner"

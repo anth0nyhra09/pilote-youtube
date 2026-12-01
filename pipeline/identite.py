@@ -84,6 +84,38 @@ def lecons_texte(pour: str = "tous") -> str:
             + "\n- ".join(r["regle"] for r in regles[-25:]))[:3000]
 
 
+AGENTS_SUJETS = {"veilleur", "veilleur_long", "programmateur", "programmateur_long", "programmateur_satellite",
+                 "programmateur_series"}
+
+
+def gel_sujets(cfg: dict | None = None) -> dict:
+    """Cap des sujets figé (Anthony, 01/12 : sujets très connus des Français, pas de niche au début).
+    Renvoie la section gel_sujets de config.yaml tant qu'elle est active (jusqu_au inclus), sinon {}."""
+    import datetime as dt
+
+    try:
+        if cfg is None:
+            from .config import load_config
+
+            cfg = load_config()
+        g = cfg.get("gel_sujets") or {}
+        fin = dt.date.fromisoformat(str(g.get("jusqu_au")))
+    except Exception:  # noqa: BLE001
+        return {}
+    return g if dt.date.today() <= fin else {}
+
+
+def regle_de_sujet(r: dict) -> bool:
+    """Vrai si la règle change le CHOIX des sujets (agent de sujets visé, ou « privilégier / éviter … sujets »)."""
+    if str(r.get("pour", "")) in AGENTS_SUJETS:
+        return True
+    t = str(r.get("regle", "")).lower()
+    return bool(re.search(r"(choi\w*|privil[ée]gi\w*|[ée]vit\w*|priorit\w*|favoris\w*|mise?r? sur|cibl\w*)"
+                          r"[^.]{0,50}\b(sujets?|th[èe]mes?|niches?|th[ée]matiques?)\b", t)
+                or re.search(r"\b(sujets?|th[èe]mes?|niches?)\b[^.]{0,30}(à privilégier|à éviter|porteurs?|"
+                             r"qui marchent)", t))
+
+
 def ajouter_lecons(regles: list, source: str) -> int:
     """Ajoute des règles au carnet (sans doublon). Renvoie le nombre de règles nouvelles."""
     import datetime as dt
@@ -107,10 +139,17 @@ def ajouter_lecons(regles: list, source: str) -> int:
         return any(10 <= int(x) < 60 for x in re.findall(r"\b(\d{2})\s*(?:s\b|sec|secondes?)", t))
 
     n = 0
+    humain = any(x in source.lower() for x in ("claude", "anthony"))
+    gel = {} if humain else gel_sujets()
     for r in regles or []:
         if isinstance(r, str):
             r = {"regle": r}
         if not isinstance(r, dict) or not r.get("regle") or deja(r["regle"]):
+            continue
+        # Anthony, 01/12 : cap des sujets figé jusqu'au bilan du 14/12 (sujets très connus, pas de niche) ;
+        # seuls Claude ou Anthony peuvent le changer pendant ce temps
+        if gel and regle_de_sujet(r):
+            log(f"  ↪ règle refusée (choix des sujets figé jusqu'au {gel.get('jusqu_au')}) : {r['regle'][:90]}")
             continue
         # Anthony, 30/11 : « pour le moment on teste 1 min ou plus, après le Statisticien fera ses choix »
         # → seul le Statisticien (verdict sur 3 vidéos de plus de 72 h de chaque côté), Claude ou Anthony décident.

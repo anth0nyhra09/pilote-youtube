@@ -171,7 +171,7 @@ def fake_llm(agent: str, user: str) -> str:
                           "prompt_ia": f"medieval builders lifting stones, shot {k}" if src == "ia" else "",
                           "secours": "old stone cathedral", "intention": f"plan {k}"})
         # crash test 30/11 : la vraie IA renvoie parfois la liste seule → on simule ce cas au chapitre 1
-        r = plans if "Chapter 1:" in user else {"plans": plans}
+        r = plans if "Chapter 1:" in user else {"ancre": "Notre-Dame de Paris", "plans": plans}
     elif agent == "controle_medias":
         r = {"choix": [{"k": k, "choix": "aucun" if k % 11 == 5 else ("b" if k % 3 == 1 else "a"), "raison": "test"}
                        for k in _lignes(user, r"^(\d+) : «")]}

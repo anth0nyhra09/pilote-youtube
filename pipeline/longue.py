@@ -542,7 +542,12 @@ class PiloteLong(Pilote):
             par_k = {int(d["k"]): d for d in doc.get("plans") or [] if isinstance(d, dict) and str(d.get("k")).isdigit()
                      and int(d["k"]) in mes_k}
             secours_chapitre = next((d.get("secours") for d in par_k.values() if d.get("secours")), "")
+            # 01/12 : « ancre » = le sujet en mots d'archive (Wikimedia) pour remplacer un plan refusé hors sujet
+            ancre = str((doc.get("ancre") if isinstance(doc, dict) else "") or "").strip() or next(
+                (str(d.get("requete")).strip() for d in par_k.values()
+                 if d.get("source") == "archive" and str(d.get("requete") or "").strip()), "")
             for p in mes:
+                p["ancre"] = ancre or str(sujet.get("sujet") or plan.get("epoque_lieu") or "").strip()
                 d = par_k.get(p["k"], {})
                 src = d.get("source") if d.get("source") in ("stock", "archive", "ia") else "stock"
                 with verrou:
@@ -608,8 +613,12 @@ class PiloteLong(Pilote):
                 if lettre in ("a", "b", "c") and "abc".index(lettre) < len(ordre):
                     ordre.insert(0, ordre.pop("abc".index(lettre)))
                 elif lettre == "aucun":
-                    ordre = [x for x in medias.chercher(p["secours"], "stock", "landscape", 4)
-                             if x["id"] not in {y["id"] for y in p["candidats"]}]
+                    # 01/12 (avis Claude validé par Anthony) : plus jamais de plan de stock générique non contrôlé
+                    # à la place d'un plan refusé (grains de café sur le tunnel sous la Manche) → archive du SUJET
+                    # (ancre du documentaliste) ; sinon reconstitution IA (contrôlée), sinon reprise d'un plan validé
+                    refuses = {y["id"] for y in p["candidats"]}
+                    ordre = [x for x in medias.chercher(p.get("ancre") or p["secours"], "archive", "landscape", 6)
+                             if x["id"] not in refuses]
                 for cand in ordre:
                     with verrou:
                         if cand["id"] in utilises:

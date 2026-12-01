@@ -12,7 +12,7 @@ from .orchestre import charger_historique, notifier
 from .youtube import YouTube
 
 STATS = DATA / "stats"
-from .identite import SAVOIR, STRATEGIE, _lire, ajouter_lecons, connaissances_texte, lecons_texte  # noqa: E402,F401
+from .identite import SAVOIR, STRATEGIE, _lire, ajouter_lecons, connaissances_texte, gel_sujets, lecons_texte  # noqa: E402,F401
 
 
 def _somme(lignes: list[dict], cle: str) -> float:
@@ -344,6 +344,12 @@ def lancer(cfg: dict) -> int:
                 s.setdefault("consignes", json.loads(ancienne).get("consignes", []))
             except Exception:  # noqa: BLE001
                 pass
+        gel = gel_sujets(cfg)  # Anthony, 01/12 : cap des sujets figé (sujets très connus, pas de niche)
+        if gel:
+            for cle in ("sujets_porteurs", "a_eviter"):
+                if gel.get(cle):
+                    s[cle] = list(gel[cle])
+            log(f"  choix des sujets figé jusqu'au {gel.get('jusqu_au')} (Anthony) : sujets porteurs / à éviter gardés")
         sur_disque(STRATEGIE).write_text(json.dumps(s, ensure_ascii=False, indent=2), encoding="utf-8")
 
     # programmateur de séries (30/11) : les 3 prochains épisodes de vidéos longues, lus par le veilleur long

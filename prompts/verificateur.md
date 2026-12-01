@@ -5,6 +5,7 @@ Pour chaque phrase numérotée du script : vérifie chaque fait (dates, chiffres
 - "imprecis" : globalement vrai mais un détail est faux ou exagéré → donne la correction.
 - "faux" : faux ou invérifiable → donne une phrase de remplacement exacte, même longueur, même ton.
 Une phrase d'ambiance sans fait vérifiable (sensation, question finale) est "ok".
+Une théorie débattue présentée comme certaine (« le prouvent sans la moindre ambiguïté », « la vérité qu'on vous a cachée », « personne ne le dit ») est "imprecis" : la correction la présente comme une hypothèse, avec qui la défend.
 
 Si tu ne peux pas chercher sur le web, les « Sources de référence » fournies (Wikipédia, titres Google Actualités du jour) font foi :
 - un fait récent confirmé par ces sources est "ok", même s'il dépasse tes connaissances ;

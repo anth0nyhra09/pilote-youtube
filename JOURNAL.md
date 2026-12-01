@@ -525,3 +525,29 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - 01/12 (16 h 30) : modèle de réponse validé par Anthony le 30/11 ajouté au prompt `repondeur` comme exemple de ton
   (« Respect pour ton service 🫡 C'est vrai que rien ne remplace une traversée en mer. ») : 1 à 2 phrases, tutoiement,
   emoji seulement s'il reprend celui du spectateur, aucune question ni relance.
+
+## 01/12/2026 (17 h 45) — Étude des vidéos « monétisé en X jours » ; anti « contenu IA de masse » ; cap des sujets figé
+- Étude (99 vidéos EN/FR sur la monétisation rapide, 7 transcriptions) : 32 des 34 vidéos « promesse » vendent une
+  formation ou des liens affiliés ; « en X jours » = chaînes triées sur le volet ; le seul test transparent (30 jours) :
+  103 abonnés, 94 $. YouTube : politique « contenu non authentique » (13/07/2026), 16 chaînes IA fermées en janvier 2026,
+  seuils doublés au 01/02/2027 (palier 1 inchangé). Verdict Claude : la chaîne peut grossir et viser le palier 1, en
+  mois et pas en jours, à condition de ne pas ressembler à du contenu IA de masse.
+- Anthony : « mets tout en place » + « sujets très, très communs au début, on évite les niches, on garde ce rythme pour
+  pas se faire striker ». Fait :
+  - Plans hors sujet : prompt `controle_medias` durci (lien évident avec la phrase ou le sujet, sinon « aucun » ; exemple
+    réel du crash test : grains de café, champ de blé, bureau moderne sur le tunnel sous la Manche). `documentaliste` :
+    requêtes et « secours » toujours liés au sujet, nouveau champ `ancre` (sujet en mots d'archive). Code (`longue.py`) :
+    un plan refusé n'est plus remplacé par un plan de stock générique NON contrôlé, mais par une archive du sujet
+    (Wikimedia, `ancre`), sinon une reconstitution IA (contrôle image), sinon la reprise d'un plan validé du chapitre.
+  - Titres : promesse tenue (community managers court et long). Contrôle monétisation : un « mot de promesse » (caché,
+    secret, jamais révélé, interdit, la vérité sur…) détecté par le code (`mot_de_promesse`, nom de la chaîne exclu) doit
+    être prouvé par une phrase de la voix off (`preuve_promesse`), sinon titre corrigé obligatoire, sinon alerte Telegram.
+    Rédacteur + vérificateur : une théorie débattue est une hypothèse (jamais « prouvé sans la moindre ambiguïté »).
+  - Cap des sujets figé jusqu'au bilan du 14/12 (`config.yaml → gel_sujets`, directive 7 de CLAUDE.md) : le code refuse
+    toute règle automatique sur le choix des sujets (`regle_de_sujet`), le bilan garde sujets_porteurs / a_eviter ;
+    strategie.json aligné (les « sujets porteurs » du stratège parlaient de mystères scientifiques et d'expériences de
+    pensée, contraires au cap). Rythme inchangé.
+  - Expérience `qualite_longues` (depuis la longue du 03/12) ; directive 8 de CLAUDE.md.
+- Titanic (xesjxtFBEyA, en ligne) : titre laissé tel quel (la vidéo défend vraiment cette thèse ; le contrôle l'avait noté
+  9/10). La nouvelle règle s'applique dès la longue de jeudi 03/12.
+- À faire 14/12 (bilan) : juger le cap des sujets et `qualite_longues`, proposer à Anthony de prolonger ou d'ajuster.
