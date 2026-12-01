@@ -2,9 +2,12 @@
   "date": "2026-12-01",
   "seuils": {
     "actif": true,
-    "seuil_vues_30j": 20000,
-    "plancher_vues_30j": 8000,
-    "suggestions_min": 8
+    "seuil_vues_30j": 5000,
+    "plancher_vues_30j": 3000,
+    "suggestions_min": 8,
+    "seuil_youtube_mediane": 100000,
+    "plancher_youtube_mediane": 30000,
+    "youtube_max_recherches": 10
   },
   "mesures": [
     {
@@ -12,6 +15,7 @@
       "article": "1998",
       "vues_30j": 1762,
       "suggestions_youtube": 1,
+      "youtube_mediane": null,
       "verdict": "non"
     },
     {
@@ -19,6 +23,7 @@
       "article": "Tour Eiffel",
       "vues_30j": 29263,
       "suggestions_youtube": 3,
+      "youtube_mediane": null,
       "verdict": "ok"
     },
     {
@@ -26,13 +31,15 @@
       "article": "Rome",
       "vues_30j": 12830,
       "suggestions_youtube": 1,
-      "verdict": "faible"
+      "youtube_mediane": null,
+      "verdict": "ok"
     },
     {
       "sujet": "POV : t'es flic le Black Friday de 1961",
       "article": "Black Friday (1945)",
       "vues_30j": 50,
       "suggestions_youtube": 1,
+      "youtube_mediane": null,
       "verdict": "non"
     },
     {
@@ -40,20 +47,23 @@
       "article": "Tunnel sous la Manche",
       "vues_30j": 7995,
       "suggestions_youtube": 0,
-      "verdict": "non"
+      "youtube_mediane": null,
+      "verdict": "ok"
     },
     {
       "sujet": "La catastrophe du barrage de Malpasset en 1959",
       "article": "Barrage de Malpasset",
       "vues_30j": 6676,
       "suggestions_youtube": 3,
-      "verdict": "non"
+      "youtube_mediane": null,
+      "verdict": "ok"
     },
     {
       "sujet": "L'origine réelle et béarnaise du béret dit « basque »",
       "article": "Béarnaise (race bovine)",
       "vues_30j": 230,
       "suggestions_youtube": 1,
+      "youtube_mediane": null,
       "verdict": "non"
     },
     {
@@ -61,6 +71,7 @@
       "article": "Titanic",
       "vues_30j": 22077,
       "suggestions_youtube": 10,
+      "youtube_mediane": 423510,
       "verdict": "ok"
     },
     {
@@ -68,41 +79,47 @@
       "article": "Tour Eiffel",
       "vues_30j": 29263,
       "suggestions_youtube": 10,
-      "verdict": "ok"
+      "youtube_mediane": 43786,
+      "verdict": "faible"
     },
     {
       "sujet": "Concorde (avion)",
       "article": "Concorde (avion)",
       "vues_30j": 16318,
       "suggestions_youtube": 10,
-      "verdict": "faible"
+      "youtube_mediane": 334811,
+      "verdict": "ok"
     },
     {
       "sujet": "Mont-Saint-Michel",
       "article": "Le Mont-Saint-Michel",
       "vues_30j": 17520,
       "suggestions_youtube": 10,
-      "verdict": "faible"
+      "youtube_mediane": null,
+      "verdict": "ok"
     },
     {
       "sujet": "Château de Versailles",
       "article": "Château de Versailles",
       "vues_30j": 10794,
       "suggestions_youtube": 10,
-      "verdict": "faible"
+      "youtube_mediane": null,
+      "verdict": "ok"
     },
     {
       "sujet": "Coupe du monde de football 1998",
       "article": "Coupe du monde de football 1998",
       "vues_30j": 5171,
       "suggestions_youtube": 5,
-      "verdict": "non"
+      "youtube_mediane": null,
+      "verdict": "ok"
     },
     {
       "sujet": "Napoléon Ier",
       "article": "Napoléon Ier",
       "vues_30j": 73697,
       "suggestions_youtube": 4,
+      "youtube_mediane": 256490,
       "verdict": "ok"
     },
     {
@@ -110,6 +127,7 @@
       "article": "Cathédrale Notre-Dame de Paris",
       "vues_30j": 20113,
       "suggestions_youtube": 10,
+      "youtube_mediane": null,
       "verdict": "ok"
     },
     {
@@ -117,20 +135,23 @@
       "article": "TGV",
       "vues_30j": 7993,
       "suggestions_youtube": 10,
-      "verdict": "non"
+      "youtube_mediane": 132434,
+      "verdict": "ok"
     },
     {
       "sujet": "Béret",
       "article": "Béret",
       "vues_30j": 1433,
       "suggestions_youtube": 10,
-      "verdict": "non"
+      "youtube_mediane": 118325,
+      "verdict": "ok"
     },
     {
       "sujet": "Béret basque",
       "article": "Béret",
       "vues_30j": 1433,
       "suggestions_youtube": 9,
+      "youtube_mediane": null,
       "verdict": "non"
     },
     {
@@ -138,41 +159,47 @@
       "article": "Barrage de Malpasset",
       "vues_30j": 6676,
       "suggestions_youtube": 8,
-      "verdict": "non"
+      "youtube_mediane": 114085,
+      "verdict": "ok"
     },
     {
       "sujet": "Tunnel sous la Manche",
       "article": "Tunnel sous la Manche",
       "vues_30j": 7995,
       "suggestions_youtube": 10,
-      "verdict": "non"
+      "youtube_mediane": 123282,
+      "verdict": "ok"
     },
     {
       "sujet": "Chicago Pile-1",
       "article": "Chicago Pile-1",
       "vues_30j": 297,
       "suggestions_youtube": 6,
-      "verdict": "non"
+      "youtube_mediane": 35401,
+      "verdict": "faible"
     },
     {
       "sujet": "Minitel",
       "article": "Minitel",
       "vues_30j": 5493,
       "suggestions_youtube": 10,
-      "verdict": "non"
+      "youtube_mediane": 30547,
+      "verdict": "faible"
     },
     {
       "sujet": "Catastrophe de Tchernobyl",
       "article": "Tchernobyl",
       "vues_30j": 3999,
       "suggestions_youtube": 5,
-      "verdict": "non"
+      "youtube_mediane": null,
+      "verdict": "faible"
     },
     {
       "sujet": "Louis XIV",
       "article": "Louis XIV",
       "vues_30j": 53079,
       "suggestions_youtube": 10,
+      "youtube_mediane": null,
       "verdict": "ok"
     },
     {
@@ -180,6 +207,7 @@
       "article": "Jeanne",
       "vues_30j": 319,
       "suggestions_youtube": 10,
+      "youtube_mediane": null,
       "verdict": "non"
     },
     {
@@ -187,6 +215,7 @@
       "article": "Viaduc de Millau",
       "vues_30j": 9276,
       "suggestions_youtube": 9,
+      "youtube_mediane": 43832,
       "verdict": "faible"
     },
     {
@@ -194,7 +223,8 @@
       "article": "Canal du Midi",
       "vues_30j": 5751,
       "suggestions_youtube": 10,
-      "verdict": "non"
+      "youtube_mediane": 39894,
+      "verdict": "faible"
     }
   ],
   "top": {
