@@ -1,17 +1,9 @@
 {
- "fenetre": "2026-12-01",
+ "fenetre": "2026-12-02",
  "appels": {
-  "gemini-3-flash-preview": 19,
-  "gemini-2.5-flash-preview-tts": 11,
-  "gemini-3.6-flash": 1,
-  "gemini-3.5-flash-lite": 76,
-  "gemini-3.5-flash": 1
+  "gemini-3-flash-preview": 10,
+  "gemini-3.5-flash": 4,
+  "gemini-2.5-flash-preview-tts": 1
  },
- "epuises": [
-  "gemini-3-flash-preview",
-  "gemini-3.7-flash",
-  "gemini-3.6-flash",
-  "gemini-3.5-flash",
-  "gemini-3.8-flash"
- ]
+ "epuises": []
 }
