@@ -13,17 +13,13 @@ PHRASES = [
     "Tu as 14 ans et tu portes des pierres de 200 kilos.",
     "Nous sommes en 1163, sur une petite île au milieu de Paris.",
     "Autour de toi, des centaines d'ouvriers taillent, hissent et chantent pour tenir le rythme.",
-    "Ici, pas de grue moderne : une roue géante actionnée par des hommes qui marchent dedans.",
+    "Ici, pas de grue : une roue géante actionnée par des hommes qui marchent dedans.",
     "Chaque pierre porte la marque secrète de son tailleur, pour être payé à la pièce.",
-    "Mais un jour, le maître d'œuvre disparaît, et personne ne sait qui reprendra le plan.",
     "Chaque hiver, le chantier s'arrête : le gel ferait éclater le mortier encore frais.",
-    "Le soir, tu dors sur la paille, les mains en sang et couvertes de poussière.",
     "Le chantier va durer près de 200 ans, bien plus que ta propre vie.",
-    "Les tours de la façade ne seront terminées qu'en 1250, presque un siècle après toi.",
     "Tu ne verras jamais la cathédrale terminée, et pourtant tu y laisses ta trace.",
-    "Huit siècles plus tard, des millions de visiteurs passeront sous les voûtes que tu as bâties.",
     "Toi, tu aurais accepté de bâtir un monument que tu ne verrais jamais fini ?",
-]
+]  # 9 phrases, ~120 mots : le format Short de ~40 s (config.yaml → format)
 CHAPITRES = [
     ("Le chantier impossible", [
         "Paris, 1163 : un évêque décide de bâtir la plus grande église jamais vue.",
@@ -248,7 +244,7 @@ def fake_llm(agent: str, user: str) -> str:
              "demandes_anthony": [{"demande": "Activer l'API YouTube Reporting", "pourquoi": "test", "temps": "1 min"}],
              "message": "Algorithme de test."}
     elif agent == "statisticien":
-        r = {"constats": ["test"], "experiences": [{"id": "shorts_1min", "verdict": "attendre", "pourquoi": "test"}],
+        r = {"constats": ["test"], "experiences": [{"id": "shorts_duree", "verdict": "attendre", "pourquoi": "test"}],
              "actions": [{"action": "test", "agent": "scenariste", "preuve": "test"}], "regles": [],
              "message": "Statistiques de test."}
     elif agent == "repondeur":

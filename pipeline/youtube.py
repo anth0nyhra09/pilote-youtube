@@ -108,7 +108,11 @@ class YouTube:
                 s = v["statistics"]
                 out[v["id"]] = {"vues": int(s.get("viewCount", 0)), "likes": int(s.get("likeCount", 0)),
                                 "commentaires": int(s.get("commentCount", 0)),
-                                "visibilite": v["status"].get("privacyStatus")}
+                                "visibilite": v["status"].get("privacyStatus"),
+                                # réglages vus par YouTube (02/12) : de quoi vérifier « YouTube nous bride-t-il ? »
+                                "synthetique": v["status"].get("containsSyntheticMedia"),
+                                "pour_enfants": v["status"].get("madeForKids"),
+                                "envoi": v["status"].get("uploadStatus"), "rejet": v["status"].get("rejectionReason")}
         return out
 
     # ------------------------------------------------------------------ publication
@@ -415,14 +419,15 @@ class YouTube:
             for v in self._get("videos", part="snippet,statistics,contentDetails", id=",".join(ids[k:k + 50]))["items"]:
                 sn, st = v["snippet"], v.get("statistics", {})
                 pub = dt.datetime.fromisoformat(sn["publishedAt"].replace("Z", "+00:00"))
-                jours = max((maintenant - pub).total_seconds() / 86400, 0.5)
+                ecoule_h = max((maintenant - pub).total_seconds() / 3600, 0.0)  # âge RÉEL (02/12 : arrondi à 12 h avant)
+                jours = max(ecoule_h / 24, 0.5)  # seulement pour vues_par_jour (pas de taux fou sur une vidéo de 20 min)
                 vues = int(st.get("viewCount", 0))
                 out.append({"id": v["id"], "titre": sn["title"], "chaine": sn["channelTitle"],
                             "chaine_id": sn["channelId"], "publie": sn["publishedAt"][:10],
                             "publie_iso": sn["publishedAt"],
                             "duree_s": self._duree_iso(v["contentDetails"].get("duration", "")), "vues": vues,
                             "likes": int(st.get("likeCount", 0)), "commentaires": int(st.get("commentCount", 0)),
-                            "vues_par_jour": round(vues / max(jours, 1)), "age_h": round(jours * 24),
+                            "vues_par_jour": round(vues / max(jours, 1)), "age_h": max(round(ecoule_h, 1), 0.1),  # jamais 0 : une vidéo neuve reste « jeune »
                             "url": f"https://youtu.be/{v['id']}"})
         return out
 

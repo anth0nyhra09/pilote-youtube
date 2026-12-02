@@ -29,6 +29,7 @@ from difflib import SequenceMatcher
 import requests
 
 from .config import DATA, ids_ignores, log, mock_mode, prompt, sur_disque
+from .statisticien import age_min_h
 
 DOSSIER = DATA / "algorithme"
 SAVOIR = DATA / "connaissances" / "algorithme.json"
@@ -340,7 +341,7 @@ def diagnostics(videos: list[dict], public: dict, disp: dict, semblables: list[d
     """Constats de code (indices, pas preuves) que l'Expert IA doit lire en premier."""
     d = []
     for v in videos:
-        if (v.get("age_h") or 0) < 72:
+        if (v.get("age_h") or 0) < age_min_h(v.get("type")):  # Shorts 24 h, longues 72 h (Anthony, 02/12)
             continue
         nom = f"« {str(v.get('titre'))[:50]} »"
         src = v.get("sources_pct") or {}
@@ -418,7 +419,9 @@ def signaux(cfg: dict, yt, videos: list[dict] | None, histo: list[dict]) -> dict
         minutes = _num(m.get("estimatedMinutesWatched")) if m else None
         duree_moy = _num(m.get("averageViewDuration")) if m else _num(v.get("duree_moy_s"))
         abos = _num(m.get("subscribersGained")) - _num(m.get("subscribersLost")) if m else _num(v.get("abonnes_gagnes"))
-        base = vues if eng is None else eng  # audit 02/12 : 0 vue engagée ne retombe plus en silence sur les vues publiques
+        # vues ENGAGÉES seulement (audit 02/12) : sans elles (relevé absent ou 0), pas de chiffre « pour 1 000 »
+        # plutôt qu'un chiffre sur les vues publiques étiqueté « engagées » (bases mélangées dans un même tableau)
+        base = eng
         x = {"id": v["id"], "titre": v.get("titre"), "type": v.get("type") or ("short" if (v.get("duree_s") or 0) <= 180 else "longue"),
              "publie": str(v.get("publie"))[:10], "age_h": age_h, "age_j": round((age_h or 0) / 24, 1),
              "duree_s": v.get("duree_s"), "format": h.get("format") or v.get("format"),
@@ -484,7 +487,7 @@ def savoir_texte() -> str:
 
 def _ligne(x: dict) -> str:
     l = (f"- [{x['type']}] « {x.get('titre')} » | {x.get('publie')} ({x.get('age_h')} h)"
-         + (" | MOINS DE 72 H : ne prouve rien" if (x.get("age_h") or 0) < 72 else "")
+         + (f" | MOINS DE {age_min_h(x.get('type')):g} H : ne prouve rien" if (x.get("age_h") or 0) < age_min_h(x.get("type")) else "")
          + f" | {x.get('duree_s')} s | modèle {x.get('modele') or '?'}, format {x.get('format') or '?'}, structure "
          f"{x.get('structure') or '-'}\n    vues publiques {x.get('vues_publiques')}, engagées {x.get('vues_engagees')}"
          f" ({x.get('engagees_sur_vues_pct')} %) | heures réelles {x.get('heures_reelles')} | durée moyenne "

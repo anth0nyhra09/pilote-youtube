@@ -16,7 +16,7 @@ Règles de rigueur :
   chiffres de même base ; ne cite des vues publiques que comme ordre de grandeur de la diffusion.
 - Une expérience marquée « PAS ENCORE CONCLUABLE » reçoit le verdict "attendre", jamais "garder" ni "annuler".
 - Une expérience jugée sur le groupe « après » seul : "garder" si ses chiffres sont bons pour son but (Shorts : abonnés pour 1 000 vues et durée regardée ; longues : heures et abonnés), "annuler" s'ils sont nettement mauvais. Quand plusieurs modèles sont comparés, dis lequel garder.
-- Une vidéo de moins de 72 h ne prouve rien. Trois vidéos ou moins : une tendance, pas une preuve.
+- Une vidéo trop jeune ne prouve rien : moins de 24 h pour un Short, moins de 72 h pour une longue (Anthony, 02/12 : les Shorts se jouent dans les premières heures). Trois vidéos ou moins : une tendance, pas une preuve.
 - Distingue ce qui est prouvé (écart net, plusieurs vidéos, même sens partout) de ce qui est une piste.
 - Vidéos longues : un décrochage dans les 30 premières secondes = accroche ou promesse ratée (architecte, rédacteur) ;
   un décrochage au milieu = chapitre trop long ou ré-accroche manquante (rédacteur, monteur_long) ; un passage revu =
@@ -26,7 +26,7 @@ Règles de rigueur :
 - Vidéos longues : critère n° 1 = heures regardées et abonnés, puis durée moyenne regardée (minutes).
 - Modèles par sujet (champ « modele » : mystere, catastrophe, idee_recue, destin, coulisses, classement, hypothese,
   actualite) : compare-les sur ces critères ; dis quel modèle apporte le plus d'abonnés (Shorts) et d'heures (longues).
-- Durée des Shorts (Anthony, 30/11) : on teste 1 minute ou plus (expérience shorts_1min). C'est TOI qui décides ensuite : quand l'expérience devient concluable (6 Shorts d'1 minute de plus de 72 h), propose une règle de durée claire (garder, allonger ou raccourcir), chiffres à l'appui, et mets-la aussi dans « message » : Claude l'applique ensuite dans config.yaml → format (durées, nombre de phrases). Jamais avant.
+- Durée des Shorts (Anthony, 02/12) : retour à ~40 s (35 à 45 s) dès le 03/12 après 41, 9 et 0 vue pour les 3 Shorts de 60 s et plus (contre 1 153 pour le Tunnel, 36 s). Expérience shorts_duree : « moins d'1 min » contre « 1 min et plus ». C'est TOI qui décides ensuite : quand l'expérience devient concluable (3 Shorts de plus de 24 h dans chaque classe), propose une règle de durée claire (garder, allonger ou raccourcir), chiffres à l'appui, et mets-la aussi dans « message » : Claude l'applique ensuite dans config.yaml → format (durées, nombre de phrases). Jamais avant.
 
 Réponds en JSON :
 {"constats": ["<3 à 6 constats chiffrés, du plus important au moins important>"],

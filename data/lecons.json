@@ -21,7 +21,7 @@
       "source": "bilan Claude du 29/11, corrigée le 30/11"
     },
     {
-      "regle": "Ne jamais conclure sur une vidéo de moins de 72 h : comparer à âge égal (vues par jour, % regardé, abonnés pour 1 000 vues).",
+      "regle": "Ne jamais conclure sur une vidéo trop jeune : moins de 24 h pour un Short, moins de 72 h pour une longue (Anthony, 02/12 : « 72 h est trop long » pour les Shorts, qui se jouent dans les premières heures). Comparer à âge égal (vues par jour, % regardé, abonnés pour 1 000 vues engagées).",
       "pour": "tous",
       "preuve": "Short Tunnel sous la Manche jugé « 12 vues, échec » 1 h après sa sortie ; il a apporté environ 6 abonnés le jour même (Anthony, 29/11).",
       "depuis": "2026-11-29",
@@ -35,11 +35,11 @@
       "source": "autopsie du 30/11, corrigée par le bilan Claude"
     },
     {
-      "regle": "Durée des Shorts : 60 à 75 s pour l'instant (test d'Anthony, expérience shorts_1min). Personne ne la change avant le verdict du Statisticien ; ensuite, c'est lui qui choisit la durée.",
+      "regle": "Durée des Shorts : ~40 s (35 à 45 s, 8 à 10 phrases) depuis le Short du 03/12 (décision d'Anthony, 02/12). Personne ne la change avant le verdict du Statisticien (expérience shorts_duree : « moins d'1 min » contre « 1 min et plus »).",
       "pour": "tous",
-      "preuve": "Décision d'Anthony 29/11 ; une règle « 35-45 s » tirée le 30/11 d'un seul Short de moins de 24 h a été retirée.",
-      "depuis": "2026-11-30",
-      "source": "bilan Claude"
+      "preuve": "Les 3 Shorts de 60 s et plus (Malpasset 77 s : 41 vues, annonce Titanic 75 s : 9, Short du 02/12 60 s : 0) contre 1 153 vues pour le Tunnel (36 s). Indice (1 contre 3), pas une preuve ; une règle « 35-45 s » tirée le 30/11 d'un seul Short de moins de 24 h avait été retirée.",
+      "depuis": "2026-12-02",
+      "source": "Anthony (décision du 02/12)"
     }
   ]
 }

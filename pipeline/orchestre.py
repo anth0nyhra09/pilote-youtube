@@ -386,7 +386,8 @@ class Pilote:
                 heures = statisticien.heures_reelles(h)
                 if heures is not None:
                     ret += f" | {heures:.1f} h regardées"
-            jeune = " | MOINS DE 72 H : ne prouve rien" if age < 72 else ""
+            seuil_age = statisticien.age_min_h(h.get("type"))  # Shorts 24 h, longues 72 h (Anthony, 02/12)
+            jeune = f" | MOINS DE {seuil_age:g} H : ne prouve rien" if age < seuil_age else ""
             fmt = h.get("format")
             if fmt == "satellite":
                 fmt = f"{h.get('style') or '?'} (satellite {h.get('satellite_type') or '?'})"
@@ -431,7 +432,7 @@ class Pilote:
             fiche = h.get("fiche") or {}
             log(f"  → Short bande-annonce de : {h.get('titre')}")
             return {"format": "teaser", "theme": h.get("theme"), "sujet": f"Bande-annonce : {h.get('titre')}",
-                    "angle": "Le moment le plus fort de la vidéo longue, raconté en 60 à 75 s sans dévoiler la chute",
+                    "angle": "Le moment le plus fort de la vidéo longue, raconté en 35 à 45 s sans dévoiler la chute",
                     "signal": f"vidéo longue de la chaîne : {h.get('titre')}", "accroche": "", "titre_ecran": "",
                     "teaser_de": h["video_id"], "lien": h.get("url"), "modele": "teaser",
                     "contexte": json.dumps(fiche, ensure_ascii=False)[:3000]}
@@ -563,11 +564,40 @@ class Pilote:
         return sujet
 
     # ------------------------------------------------------------------ 4-5. script + vérification
+    def _raccourcir(self, script: dict) -> dict:
+        """Audit 02/12 : plus aucun contrôle ne bloquait un Short trop long après les 2 tours de corrections (ancien
+        réflexe de 12-15 phrases → plus de 45 s, voire plus de 60 s, ce qui fausserait l'expérience shorts_duree).
+        On retire alors, parmi les phrases du MILIEU (l'accroche et les 2 dernières, chute + appel, restent), la plus
+        longue, jusqu'à rentrer dans le format. Retirer une phrase déjà vérifiée n'ajoute aucun fait faux."""
+        f = self.cfg["format"]
+        debit = self.cfg["voix"]["debit_cible"]
+        maxi = int(debit * f["duree_max"] * 0.95)
+        mini = int(debit * f.get("duree_min", 30) * 0.97)
+        ph = list(script.get("phrases") or [])
+        total = sum(nb_mots(p) for p in ph)
+        avant = (len(ph), total)
+        while (len(ph) > f["phrases_max"] or total > maxi) and len(ph) > 4:
+            milieu = range(1, len(ph) - 2)
+            i = max(milieu, key=lambda k: nb_mots(ph[k]))
+            reste = total - nb_mots(ph[i])
+            if len(ph) - 1 < f["phrases_min"] or reste < mini:
+                break  # on préfère un Short un peu long à un Short trop court
+            total = reste
+            del ph[i]
+        if (len(ph), total) != avant:
+            log(f"  ! texte trop long après vérification ({avant[0]} phrases, {avant[1]} mots) → {len(ph)} phrases, "
+                f"{total} mots (phrases du milieu retirées)")
+            script["phrases"] = ph
+        return script
+
     def completer(self, sujet: dict, script: dict) -> dict:
-        """Audit 30/11 : le vérificateur peut retirer des phrases fausses → le Short repasserait sous 1 minute.
-        Dans ce cas seulement (1 requête de plus), le scénariste complète sans toucher aux phrases vérifiées."""
+        """Audit 30/11 : le vérificateur peut retirer des phrases fausses → le Short repasserait sous la durée minimale.
+        Dans ce cas seulement (1 requête de plus), le scénariste complète sans toucher aux phrases vérifiées.
+        Audit 02/12 : et s'il est trop long (plus de phrases_max ou de mots que la durée maximale n'en permet),
+        on retire les phrases les plus longues du milieu (`_raccourcir`)."""
         f = self.cfg["format"]
         mini = int(self.cfg["voix"]["debit_cible"] * f.get("duree_min", 30) * 0.97)
+        script = self._raccourcir(script)
         ph = script.get("phrases") or []
         total = sum(nb_mots(p) for p in ph)
         if total >= mini and len(ph) >= f["phrases_min"]:
@@ -584,7 +614,7 @@ class Pilote:
                 script["phrases"] = nouv
                 log(f"  script complété : {sum(nb_mots(p) for p in nouv)} mots, {len(nouv)} phrases")
         except Exception as e:  # noqa: BLE001
-            log(f"  ! complément impossible ({str(e)[:100]}) : la voix ralentira moins pour tenir la minute")
+            log(f"  ! complément impossible ({str(e)[:100]}) : la voix ira moins vite pour tenir la durée minimale")
         return script
 
     def _defauts(self, s: dict) -> list[str]:

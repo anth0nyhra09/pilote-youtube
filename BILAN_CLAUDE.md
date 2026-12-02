@@ -22,7 +22,7 @@ d'Anthony** en tête de CLAUDE.md (priorité des quotas, audit au moindre doute,
 4. Analyse (sans les 4 Shorts « ignorer ») : Shorts jugés en abonnés/1 000 vues ENGAGÉES ; longues en heures RÉELLES
    (estimatedMinutesWatched, jamais vues × durée moyenne : corrigé le 02/12/2026),
    abonnés, durée moyenne, rétention (30 s, mi-vidéo, fin, décrochages par chapitre), sources. Aucune conclusion sur
-   une vidéo de moins de 72 h. Règles prouvées → data/lecons.json « regles » ({regle, pour, preuve, depuis,
+   un Short de moins de 24 h ni une longue de moins de 72 h. Règles prouvées → data/lecons.json « regles » ({regle, pour, preuve, depuis,
    source: "bilan Claude"}, 60 max, jamais contraire à une décision d'Anthony). 3 à 6 `consignes` dans
    data/strategie.json. Changement important → expérience dans config.yaml → statistiques.experiences (dont
    l'expérience `horaires` : créneaux de publication à affiner).

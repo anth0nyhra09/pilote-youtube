@@ -28,10 +28,13 @@
   data/historique.json ; le code les filtre (`ids_ignores()` : bilan, statisticien, autopsie, analyste, expériences).
   Ils ne comptent que dans les totaux de la chaîne (abonnés, vues). Aucune règle ne doit s'appuyer sur eux.
 - Le Short « avant/après » Tunnel : 12 vues après quelques heures mais ~6 abonnés le jour même → ne jamais juger une
-  vidéo avant 72 h. Aucun format n'est encore prouvé avec le pilote actuel (POV et avant/après en test).
+  vidéo trop jeune (Shorts 24 h, longues 72 h depuis le 02/12). Aucun format n'est encore prouvé avec le pilote actuel.
 - Bilan 30/11 : le Short Tunnel (avant/après) a fait 884 vues en < 24 h (meilleur départ) ; l'autopsie n'a plus le droit
   de tirer une règle d'une vidéo de moins de 72 h (code + prompt), après 3 règles fausses ajoutées le 30/11.
-- Shorts d'au moins 1 minute depuis le 29/11 (Anthony) : 60 à 75 s, relance vers 30 s (`config.yaml` → `format`).
+- **Shorts de ~40 s (35 à 45 s, 8 à 10 phrases) depuis le Short du 03/12** (Anthony, 02/12 : les 3 Shorts de 60 s et plus ont fait
+  41, 9 et 0 vue contre 1 153 pour le Tunnel de 36 s ; l'« au moins 1 minute » du 29/11 est abandonné). `config.yaml` → `format`,
+  expérience `shorts_duree` (court contre 1 min et plus). **Âge minimal pour juger : Shorts 24 h, longues 72 h** (Anthony, 02/12 :
+  « plutôt à 24 h » ; `statistiques.age_min_heures_short`, `statisticien.age_min_h()`).
 - Hypothèse à vérifier (sa preuve venait des Shorts exclus) : le fil des Shorts se joue dans la 1re seconde → sujet
   reconnaissable instantanément par un Français.
 - **Objectifs par type (Anthony, 30/11)** : Shorts = ABONNÉS (leurs vues ne comptent pas) → jugés en abonnés/1 000 vues ;
@@ -125,8 +128,8 @@
 ## Statisticien (Anthony, 29/11 : « bien faire attention aux stats »)
 - `pipeline/statisticien.py` + `prompts/statisticien.md` → `data/stats/analyse.json`. Chiffres calculés par le CODE
   (vues/jour, % regardé, s regardées, abonnés/1 000 vues, heures) ; l'IA interprète sans recalculer.
-- Expériences avant/après : `config.yaml` → `statistiques.experiences` (verdict seulement avec 3 vidéos de plus de
-  72 h de chaque côté). **Tout changement important = une expérience ajoutée là.**
+- Expériences avant/après : `config.yaml` → `statistiques.experiences` (verdict seulement avec 3 vidéos assez âgées de
+  chaque côté : Shorts 24 h, longues 72 h). **Tout changement important = une expérience ajoutée là.**
 - Vidéos longues : courbe de rétention (encore là à 30 s, mi-vidéo, fin, décrochages au chapitre près grâce à
   `chapitres_debuts` dans l'historique) + sources des vues. Lancé dans le bilan du lundi ou seul (outil `statisticien`).
 - **Aussi juste avant chaque production** (Anthony, 29/11) : étape 1 de chaque Short et vidéo longue, chiffres relus

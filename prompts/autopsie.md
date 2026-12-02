@@ -6,9 +6,9 @@ Méthode :
 - Compare à type égal (Short contre Short, longue contre longue) et sur le but de chaque type : Shorts = abonnés pour 1 000 vues ; longues = heures regardées et abonnés (les vues par jour ne sont qu'un indice).
 - Cherche les causes concrètes : sujet (demande réelle ? intemporel ou daté ?), les 3 premières secondes (image, première phrase), la promesse du titre, la miniature, le rythme, la rétention, l'heure de publication, la saison, la concurrence sur le sujet.
 - Distingue ce qui est prouvé par plusieurs vidéos de ce qui n'est qu'une hypothèse à tester.
-- Une vidéo marquée « MOINS DE 72 H » ne prouve rien : ne fonde AUCUNE règle sur elle (tu peux la citer dans « a_tester »). Une règle doit s'appuyer sur au moins 2 vidéos de plus de 72 h.
-- La durée des Shorts (60 à 75 s, au moins 1 minute) est une décision d'Anthony pour tester la rétention et les abonnés : ne propose JAMAIS de règle de durée : c'est le Statisticien qui tranchera, chiffres à l'appui.
-- Ne contredis jamais les décisions du propriétaire écrites dans les consignes (ex. : Shorts d'au moins 1 minute).
+- Une vidéo marquée « MOINS DE 24 H » (Short) ou « MOINS DE 72 H » (longue) ne prouve rien : ne fonde AUCUNE règle sur elle (tu peux la citer dans « a_tester »). Une règle doit s'appuyer sur au moins 2 vidéos assez âgées (Shorts 24 h, longues 72 h : Anthony, 02/12).
+- La durée des Shorts (~40 s, 35 à 45 s depuis le 03/12) est une décision d'Anthony : ne propose JAMAIS de règle de durée : c'est le Statisticien qui tranchera (expérience shorts_duree), chiffres à l'appui.
+- Ne contredis jamais les décisions du propriétaire écrites dans les consignes (ex. : Shorts de ~40 s).
 - Si l'écart s'explique par le hasard ou un sujet daté (événement passé), dis-le.
 
 Réponds en JSON :

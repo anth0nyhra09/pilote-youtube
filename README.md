@@ -19,7 +19,7 @@ Tout tourne sur GitHub Actions (gratuit pour un dépôt public). Coût : **0 €
   portraits officiels dans `assets/gardien/`, choisies selon ce qu'il dit, jamais deux fois la même à la suite.
 - **Séries** (une playlist chacune, remplie automatiquement) : Histoires vraies, Dossiers non résolus,
   Derrière l'actu, Le Top des archives, Et si… ?, Les Coulisses ; côté Shorts : POV : tu y es, Le fait caché du
-  jour, Mystères en 1 minute…
+  jour, Mystères en 40 secondes…
 - **6 structures de récit** qui tournent (enquête à indices, compte à rebours, mythe/réalité, destins croisés,
   thriller chronologique, trois questions) + un chapitre d'analyse originale dans chaque vidéo.
 - Visuels de la chaîne (photo, bannière, filigrane) : `assets/chaine/`.

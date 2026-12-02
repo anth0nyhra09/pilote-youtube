@@ -116,6 +116,24 @@ def regle_de_sujet(r: dict) -> bool:
                              r"qui marchent)", t))
 
 
+def regle_duree_short(texte: str) -> bool:
+    """Vrai si la règle fixe une DURÉE de Short. Anthony décide de cette durée (29/11 : 1 minute ; 02/12 : retour à ~40 s
+    après 41, 9 et 0 vue pour les 3 Shorts de 60 s et plus) : un agent ne peut pas l'écrire au carnet (l'autopsie du
+    30/11 avait ajouté « viser 35 à 45 s » à partir d'un seul Short de moins de 24 h). Seul le Statisticien tranche, sur
+    l'expérience shorts_duree, ou Claude / Anthony (source humaine : filtre non appliqué). Audit 02/12 : « durer » et
+    « 1 min » passaient ; une règle sur les vidéos LONGUES (« ne pas dépasser 90 s d'introduction ») est bloquée à tort."""
+    t = texte.lower()
+    if "longue" in t and "short" not in t:
+        return False
+    secondes = [int(x) for x in re.findall(r"\b(\d{2})\s*(?:s\b|sec)", t)]
+    minutes = bool(re.search(r"\b\d+\s*min(?:ute)?s?\b|\bune minute\b", t))
+    parle_short = "short" in t
+    parle_duree = bool(re.search(r"dur[ée]e|\bdur(?:e|er|ent|ant)\b|maximum|\bmax\b|dépasser|entre \d", t))
+    if minutes and parle_short:
+        return True
+    return (parle_duree and any(10 <= x <= 99 for x in secondes)) or (parle_short and any(20 <= x <= 99 for x in secondes))
+
+
 def ajouter_lecons(regles: list, source: str) -> int:
     """Ajoute des règles au carnet (sans doublon). Renvoie le nombre de règles nouvelles."""
     import datetime as dt
@@ -128,15 +146,6 @@ def ajouter_lecons(regles: list, source: str) -> int:
     def deja(texte: str) -> bool:  # même règle reformulée à peine (ex. « … 3 premières secondes. » en double)
         t = texte.strip().lower()
         return any(t == c or SequenceMatcher(None, t, c).ratio() >= 0.85 for c in connues)
-
-    def duree_courte(texte: str) -> bool:
-        # Anthony, 29/11 et 30/11 : Shorts d'au moins 1 minute pour tester la rétention et les abonnés.
-        # L'autopsie et le stratège ne peuvent pas écrire au carnet une durée de moins de 60 s (l'autopsie du 30/11
-        # avait ajouté « viser 35 à 45 s » à partir d'un seul Short de moins de 24 h).
-        t = texte.lower()
-        if not re.search(r"dur[ée]e|\bdure\b|maximum|\bmax\b|dépasser|entre \d{2}", t):
-            return False
-        return any(10 <= int(x) < 60 for x in re.findall(r"\b(\d{2})\s*(?:s\b|sec|secondes?)", t))
 
     n = 0
     humain = any(x in source.lower() for x in ("claude", "anthony"))
@@ -152,9 +161,9 @@ def ajouter_lecons(regles: list, source: str) -> int:
             log(f"  ↪ règle refusée (choix des sujets figé jusqu'au {gel.get('jusqu_au')}) : {r['regle'][:90]}")
             continue
         # Anthony, 30/11 : « pour le moment on teste 1 min ou plus, après le Statisticien fera ses choix »
-        # → seul le Statisticien (verdict sur 3 vidéos de plus de 72 h de chaque côté), Claude ou Anthony décident.
-        if not any(x in source.lower() for x in ("statisticien", "claude", "anthony")) and duree_courte(r["regle"]):
-            log(f"  ↪ règle refusée (Shorts d'au moins 1 min, décision d'Anthony) : {r['regle'][:90]}")
+        # → seul le Statisticien (verdict sur 3 vidéos assez âgées de chaque côté), Claude ou Anthony décident.
+        if not any(x in source.lower() for x in ("statisticien", "claude", "anthony")) and regle_duree_short(r["regle"]):
+            log(f"  ↪ règle refusée (durée des Shorts : décision d'Anthony, ~40 s depuis le 02/12) : {r['regle'][:90]}")
             continue
         r.setdefault("pour", "tous")
         r.update(depuis=dt.date.today().isoformat(), source=source)

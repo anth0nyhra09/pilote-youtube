@@ -140,4 +140,78 @@ txt = S._texte(t)
 verifier("vues publiques (400 engagées)" in txt and "calculés sur les vues engagées" in txt and "10.0 h regardées" in txt,
          "texte du Statisticien : vues publiques / engagées / heures réelles")
 
+# 7. (02/12, Anthony) Shorts jugés dès 24 h, longues à 72 h ; durée courte contre 1 minute et plus
+verifier(S.age_min_h("short") == 24 and S.age_min_h("longue") == 72 and S.age_min_h(None) == 72,
+         "âge minimal : Shorts 24 h, longues 72 h")
+verifier(S.age_min_h("short", {"statistiques": {"age_min_heures_short": 12}}) == 12, "âge minimal des Shorts réglable dans config.yaml")
+cfg_d = {"statistiques": {"min_videos_par_groupe": 3, "experiences": [
+    {"id": "d", "nom": "durée", "depuis": "2026-11-29", "type": "short", "comparer": "duree_classe", "seuil_apres": 6,
+     "metriques": ["abonnes_1000"]}]}}
+
+
+def court(i: int, duree: int, jour: str, vues: int = 100) -> dict:
+    return {"id": f"S{i}", "titre": "s", "type": "short", "publie": jour, "duree_s": duree, "vues": vues,
+            "vues_engagees": vues // 2, "duree_moy_s": 20, "retention_pct": 50.0, "abonnes_gagnes": 1}
+
+
+shorts = [court(i, 36, "2026-11-29") for i in range(3)] + [court(i + 3, 70, "2026-11-30") for i in range(3)]
+ms = S.mesures(shorts, dt.date(2026, 12, 2))
+verifier({m["duree_classe"] for m in ms} == {"moins d'1 min", "1 min et plus"}, "classe de durée : court / 1 min et plus")
+e = S.experiences(cfg_d, ms)[0]
+verifier(e["concluable"] and set(e["par_modele"]) == {"moins d'1 min", "1 min et plus"},
+         "expérience shorts_duree : 2 classes de 3 Shorts de plus de 24 h comparées")
+# un Short de 30 h compte, un Short de 20 h non (24 h pour les Shorts) ; une longue de 30 h ne compte pas (72 h)
+vieux = [{**court(0, 36, "2026-12-01"), "publie_iso": (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=30)).isoformat()},
+         {**court(1, 36, "2026-12-01"), "publie_iso": (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=20)).isoformat()},
+         {**court(2, 36, "2026-12-01"), "type": "longue",
+          "publie_iso": (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=30)).isoformat()}]
+res = {x["id"]: x for x in S.experiences({"statistiques": {"experiences": [
+    {"id": "u", "nom": "u", "depuis": "2026-12-05", "type": "short"},
+    {"id": "l", "nom": "l", "depuis": "2026-12-05", "type": "longue"}]}}, S.mesures(vieux, dt.date.today()))}
+verifier(res["u"]["videos_avant"] == 1 and res["l"]["videos_avant"] == 0,
+         "âge : Short de 30 h compté, Short de 20 h exclu, longue de 30 h exclue")
+t_txt = S._texte({"releve_du": "x", "base_abonnes_1000": "vues engagées", "videos": S.mesures(vieux, dt.date.today()),
+                  "experiences": [], "longues": []})
+verifier("MOINS DE 24 H" in t_txt and "MOINS DE 72 H" in t_txt, "texte du Statisticien : seuil 24 h pour un Short, 72 h pour une longue")
+
+# 8. (audit 02/12) garde de durée, Short trop long raccourci, Short sans relevé Analytics ni jugé ni compté
+from pipeline.config import load_config, nb_mots  # noqa: E402
+from pipeline.identite import regle_duree_short  # noqa: E402
+from pipeline.orchestre import Pilote  # noqa: E402
+
+for texte, attendu in [("Les Shorts doivent durer au moins 1 minute", True), ("Viser des Shorts de 60 à 75 s", True),
+                       ("Un Short de 1 min retient mieux", True), ("Shorts de 35 à 45 s : meilleure rétention", True),
+                       ("Ne pas dépasser 90 s d'introduction dans une longue", False),
+                       ("Dans un Short, relancer toutes les 10 s", False), ("Terminer par une question", False)]:
+    verifier(regle_duree_short(texte) is attendu, f"durée de Short écrite par un agent : « {texte[:45]} » → {'refusée' if attendu else 'permise'}")
+
+p8 = Pilote.__new__(Pilote)
+p8.cfg = load_config()
+f8 = p8.cfg["format"]
+maxi8 = int(p8.cfg["voix"]["debit_cible"] * f8["duree_max"] * 0.95)
+long_ = ["Tu as 14 ans et tu portes des pierres de 200 kilos aujourd'hui."] + \
+        [f"Phrase {i} " + "mot " * (i + 8) + "fin du développement." for i in range(1, 11)] + \
+        ["La chute arrive ici, simple et nette pour finir.", "Abonne-toi pour ne rien rater de la suite."]
+avant8 = len(long_)
+res8 = p8._raccourcir({"phrases": list(long_)})["phrases"]
+verifier(avant8 > f8["phrases_max"] and f8["phrases_min"] <= len(res8) <= f8["phrases_max"]
+         and sum(nb_mots(x) for x in res8) <= maxi8, "Short trop long (12 phrases) : raccourci dans le format (≤ 10 phrases, mots max)")
+verifier(res8[0] == long_[0] and res8[-2:] == long_[-2:], "raccourcir garde l'accroche, la chute et l'appel (milieu seulement)")
+ok8 = ["Une accroche courte de test ici.", "Deuxième phrase assez longue pour compter quelques mots utiles ici.",
+       "Troisième phrase assez longue pour compter quelques mots utiles ici encore.",
+       "Quatrième phrase assez longue pour compter quelques mots utiles ici.", "Cinquième phrase qui développe le sujet proprement.",
+       "Sixième phrase qui développe le sujet proprement aussi.", "Septième phrase qui prépare la chute finale du Short.",
+       "La chute est ici, simple et nette.", "Abonne-toi pour ne rien rater."]
+verifier(p8._raccourcir({"phrases": list(ok8)})["phrases"] == ok8, "Short dans le format : rien n'est retiré")
+
+# Short de 30 h SANS relevé Analytics (retard de 1 à 2 jours) : ni compté dans l'expérience ni jugé
+sans_an = {**court(0, 36, "2026-12-01"), "publie_iso": (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=30)).isoformat()}
+for k in ("vues_engagees", "duree_moy_s", "retention_pct", "abonnes_gagnes"):
+    sans_an.pop(k)
+verifier(S.sans_releve(sans_an) and not S.sans_releve(court(1, 36, "2026-12-01")), "sans_releve : vrai sans aucun chiffre Analytics")
+res8 = S.experiences({"statistiques": {"experiences": [{"id": "u", "nom": "u", "depuis": "2026-12-05", "type": "short",
+                                                        "metriques": ["abonnes_1000", "duree_moy_s"]}]}},
+                     S.mesures([sans_an, vieux[0]], dt.date.today()))[0]
+verifier(res8["videos_avant"] == 1, "expérience : un Short de 30 h sans relevé Analytics n'est pas compté (1 sur 2)")
+
 print(f"\n{ok} vérifications OK")

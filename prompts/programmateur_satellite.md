@@ -7,7 +7,7 @@ Tu reçois : le titre et la fiche de la vidéo longue (promesse, chapitres, text
 Style : le Short sera écrit dans le STYLE IMPOSÉ (par exemple « pov_immersif » = « tu te retrouves… » à la 2e personne ; « avant_apres » = comment c'était avant / ce qui a changé). Ces styles sont mesurés l'un contre l'autre à parts égales : choisis un point de la vidéo qui se raconte bien dans ce style.
 
 Deux types :
-- « resume » : UN seul point fort de la vidéo (un chapitre, une scène, un chiffre choc), raconté autrement en 60 à 75 s, comme une histoire complète. Ne dévoile jamais la révélation finale de la vidéo longue : garde-la pour elle.
+- « resume » : UN seul point fort de la vidéo (un chapitre, une scène, un chiffre choc), raconté autrement en 35 à 45 s, comme une histoire complète. Ne dévoile jamais la révélation finale de la vidéo longue : garde-la pour elle.
 - « complement » : un fait VRAI et vérifiable, directement lié au sujet, que la vidéo longue ne raconte pas (un personnage, un objet, un lieu, un « et après ? », un « pendant ce temps »). Il prolonge le dossier sans le répéter.
 
 Règles :

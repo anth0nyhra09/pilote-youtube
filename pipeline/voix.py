@@ -86,7 +86,7 @@ def preparer(cfg: dict, brut: Path, phrases: list[str], dest: Path, reglages: di
     debit = mots / max(d, 0.1)
     tempo = r["debit_cible"] / debit if debit else 1.0
     tempo = max(1.0, min(tempo, r["tempo_max"]))
-    if r.get("duree_min") and d / tempo < r["duree_min"]:  # on accélère moins plutôt que de passer sous la minute
+    if r.get("duree_min") and d / tempo < r["duree_min"]:  # on accélère moins plutôt que de passer sous la durée minimale
         tempo = max(1.0, min(tempo, d / r["duree_min"]))
     if d / tempo > r["duree_max"]:
         tempo = min(max(tempo, d / r["duree_max"]), r["tempo_max"] + 0.05)

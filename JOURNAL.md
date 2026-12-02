@@ -622,3 +622,20 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   d'activer l'API une fois la portée hors `api_desactivee`) ; prompt `expert_algorithme` (chaque consigne cite un id de principe
   ou des chiffres, aucun seuil inventé, ne contredit pas les prompts des agents, 1 vidéo = hypothèse priorité 3 au plus).
   À regarder au 04/12 : impressions et taux de clic de la longue Titanic (titre/miniature ou contenu ?), 1er point des Shorts > 72 h.
+
+- 02/12/2026 (22 h) — **Décisions d'Anthony : Shorts à ~40 s dès le Short du 03/12 (18 h 30) ; un Short se juge dès 24 h (longues : 72 h).**
+  Preuve : les 3 Shorts de 60 s et plus (Malpasset 77 s = 41 vues à 49 h, teaser Titanic 75 s = 9 à 26 h, satellite du 02/12 60 s) contre
+  1 153 vues pour le Tunnel (36 s). **Correction d'une erreur de mesure** : le « 0 vue » du satellite du 02/12 datait d'environ 1 h (`details()`
+  arrondissait l'âge à 12 h minimum) ; à 2 h 24 il avait déjà 34 vues → seuls 2 Shorts longs (41 et 9) sont des preuves, 1 est en cours. D'où
+  l'expérience `shorts_duree` (court contre 1 min et plus, `seuil_apres` 6) : c'est elle qui tranchera, pas 3 Shorts.
+  Appliqué : `config.yaml` → `format` (8-10 phrases, 35-45 s), `statistiques.age_min_heures_short: 24` ; prompts (scénariste, veilleur,
+  programmateur_satellite, autopsie, stratège, statisticien, analyste, expert) ; `data/lecons.json` (règle de durée = décision d'Anthony) ;
+  `data/strategie.json` (consigne « 60 à 75 s » périmée remplacée) ; séries « en 1 minute » renommées « en 40 secondes » (jamais utilisées).
+  **Audit lecture seule (directive 2), 7 problèmes réels corrigés** : (1) consigne « 60 à 75 s » encore active dans strategie.json ;
+  (2) séries/description « 1 minute » ; (3) retard d'Analytics (1 à 2 jours) : un Short de 24 h sans chiffres valait 0 abonné et devenait le
+  « moins bon Short » → `statisticien.sans_releve()` : ni jugé (autopsie) ni compté (expériences) tant que YouTube n'a rien rendu ;
+  (4) aucun contrôle ne bloquait un Short TROP long → `orchestre._raccourcir()` (retire les phrases les plus longues du milieu, garde
+  l'accroche, la chute et l'appel) ; (5) garde `regle_duree_short()` (« durer », « 1 min », « 60 à 75 s » passaient ; une règle sur les
+  longues était bloquée à tort) ; (7) `algorithme.py` : abonnés/1 000 vues sur vues engagées SEULEMENT (plus de base mélangée) ;
+  (8) `age_min_h()` relisait config.yaml 100 fois → mise en cache. Tests : `test_heures` 35 contrôles ; simulations Short, longue, bilan OK.
+  `verif-youtube` : âge réel en heures, plus `synthetique`, `pour_enfants`, `envoi`, `rejet`, `duree_s` par vidéo (pour vérifier ce que YouTube voit).

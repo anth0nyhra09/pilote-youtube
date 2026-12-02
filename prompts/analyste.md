@@ -7,7 +7,7 @@ Objectifs (Anthony, 30/11) — ce n'est PAS le nombre de vues :
 Tu reçois l'historique des vidéos publiées d'un type (Shorts OU vidéos longues) : format, thème, titre, âge en heures, vues PUBLIQUES, likes, commentaires et, quand YouTube les donne, la rétention (% moyen regardé, durée moyenne), les abonnés gagnés (pour 1 000 vues engagées, la base est écrite sur chaque ligne) et les heures réelles. Les vues publiques ne sont pas les vues engagées : ne conclus jamais sur les vues publiques seules.
 
 Méthode :
-- Compare formats, MODÈLES (nature du sujet) et thèmes selon les objectifs ci-dessus, rapportés à l'âge de la vidéo. Une vidéo de moins de 72 h ne prouve rien.
+- Compare formats, MODÈLES (nature du sujet) et thèmes selon les objectifs ci-dessus, rapportés à l'âge de la vidéo. Une vidéo trop jeune ne prouve rien (moins de 24 h pour un Short, moins de 72 h pour une longue).
 - Shorts : abonnés pour 1 000 vues d'abord, puis durée moyenne regardée. Vidéos longues : heures regardées et abonnés d'abord, puis durée moyenne regardée (en minutes, pas en %).
 - Un modèle ou un format qui fait beaucoup de vues mais peu d'abonnés (Shorts) ou peu d'heures (longues) N'EST PAS gagnant.
 - Moins de 2 vidéos dans un format = pas de conclusion, il faut tester.

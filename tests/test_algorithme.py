@@ -115,7 +115,7 @@ vid = [{"id": "a", "titre": "Un Short", "type": "short", "age_h": 100, "engagees
 d = A.diagnostics(vid, {"non_abonnes_pct": 90.0}, {"videos": 10, "modeles": list("abcde"), "formats": list("xyz")}, [],
                   {"etat": "api_desactivee"})
 texte = "\n".join(d)
-verifier("accroche" in texte and "boucle" in texte and "Trop jeune" not in texte, "Shorts : accroche et boucle, < 72 h ignoré")
+verifier("accroche" in texte and "boucle" in texte and "Trop jeune" not in texte, "Shorts : accroche et boucle, trop jeune ignoré")
 verifier("Accueil et des Suggestions" in texte and "0 vue venue des Shorts" in texte, "longue : peu poussée, sans passerelle")
 verifier("surestime" in texte and "Dispersion" in texte and "Reporting" in texte, "heures surestimées, dispersion, API Reporting")
 

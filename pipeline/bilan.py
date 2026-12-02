@@ -9,7 +9,7 @@ import traceback
 from .config import DATA, Compteur, ids_ignores, log, mock_mode, prompt, sur_disque
 from .gemini import Gemini
 from .orchestre import charger_historique, notifier
-from .statisticien import abonnes_pour_1000, base_engagee, heures_reelles
+from .statisticien import abonnes_pour_1000, age_min_h, base_engagee, heures_reelles, sans_releve
 from .youtube import YouTube
 
 STATS = DATA / "stats"
@@ -125,15 +125,20 @@ def autopsie(g: Gemini, videos: list[dict]) -> dict:
     # Leçon du 29/11 : jamais de conclusion sur une vidéo de moins de 72 h (le Short Tunnel avait été jugé
     # « échec » à 12 vues, puis « 1 222 vues/jour » le lendemain : deux règles fausses).
     def jeune(v: dict) -> bool:
-        return (v.get("age_h") or 999) < 72
+        return (v.get("age_h") or 999) < age_min_h(v.get("type"))  # Shorts 24 h, longues 72 h (Anthony, 02/12)
+
+    def a_juger(v: dict) -> bool:  # assez âgée ET chiffres Analytics arrivés (retard de 1 à 2 jours, audit 02/12)
+        return not jeune(v) and not sans_releve(v)
 
     lignes = "\n".join(f"{v['type']} | {_ligne_video(v)} | publiée le {v.get('publie')} "
                         f"{v.get('heure_publication') or ''}"
-                        + (" | MOINS DE 72 H : aucune règle à tirer de cette vidéo" if jeune(v) else "")
+                        + (f" | MOINS DE {age_min_h(v.get('type')):g} H : aucune règle à tirer de cette vidéo" if jeune(v)
+                           else " | chiffres Analytics pas encore arrivés : aucune règle à tirer de cette vidéo"
+                           if sans_releve(v) else "")
                         for v in videos)
     a_regarder = []
     for t in ("short", "longue"):
-        du_type = [v for v in videos if v["type"] == t and not jeune(v)]
+        du_type = [v for v in videos if v["type"] == t and a_juger(v)]
         if len(du_type) >= 2:
             # audit 30/11 n°2 : Shorts jugés en abonnés pour 1 000 vues, longues en heures regardées (Anthony)
             if t == "short":  # abonnés pour 1 000 vues ENGAGÉES (même base pour tous les Shorts, 02/12)
@@ -324,7 +329,8 @@ def lancer(cfg: dict) -> int:
                                                                    "sources_trafic_28j")}, ensure_ascii=False)
                + "\n\n# Nos vidéos (type | titre | série | durée | vues | âge)\n" + "\n".join(
                    f"{v.get('type', '?')} | {_ligne_video(v)} | {round(v.get('age_h') or 0)} h"
-                   + (" | MOINS DE 72 H : aucune règle à tirer" if (v.get("age_h") or 999) < 72 else "")
+                   + (f" | MOINS DE {age_min_h(v.get('type')):g} H : aucune règle à tirer"
+                      if (v.get("age_h") or 999) < age_min_h(v.get("type")) else "")
                    for v in rapport.get("videos", [])[-40:])
                + "\n\n# Formats possibles\nLongues : " + ", ".join(f["id"] for f in cfg["longue"]["formats"])
                + "\nShorts : " + ", ".join(f["id"] for f in cfg["strategie"]["formats"])

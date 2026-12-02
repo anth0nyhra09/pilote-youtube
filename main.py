@@ -315,7 +315,12 @@ def cmd_verif_youtube() -> int:
                             "publie": (vid.get(v["video_id"]) or {}).get("publie_iso"), "age_h": (vid.get(v["video_id"]) or {}).get("age_h"),
                             "vues": (stt.get(v["video_id"]) or {}).get("vues"), "likes": (stt.get(v["video_id"]) or {}).get("likes"),
                             "commentaires": (stt.get(v["video_id"]) or {}).get("commentaires"),
-                            "visibilite": (stt.get(v["video_id"]) or {}).get("visibilite")} for v in h if v.get("video_id") in ids][-15:]
+                            "visibilite": (stt.get(v["video_id"]) or {}).get("visibilite"),
+                            "synthetique": (stt.get(v["video_id"]) or {}).get("synthetique"),
+                            "pour_enfants": (stt.get(v["video_id"]) or {}).get("pour_enfants"),
+                            "envoi": (stt.get(v["video_id"]) or {}).get("envoi"),
+                            "rejet": (stt.get(v["video_id"]) or {}).get("rejet"),
+                            "duree_s": (vid.get(v["video_id"]) or {}).get("duree_s")} for v in h if v.get("video_id") in ids][-15:]
         except Exception as e:  # noqa: BLE001
             r["videos_erreur"] = f"{type(e).__name__}: {str(e)[:150]}"
     except Exception as e:  # noqa: BLE001
