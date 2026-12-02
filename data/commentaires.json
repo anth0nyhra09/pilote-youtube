@@ -30,6 +30,15 @@
    "raison": "Partage de souvenir personnel, relance par une question précise",
    "texte": "Ces retransmissions collectives ont marqué tout le pays. Te souviens-tu de la réaction de la foule au moment du troisième but d'Emmanuel Petit ?",
    "reponse_id": "UgxW1kq8xyZlzM7-IgZ4AaABAg.AdJI_rHAR8zAdoHjiy7LLL"
+  },
+  "UgwfnHcVK6Jb0stIGc54AaABAg": {
+   "date": "2026-12-02T22:18:22+00:00",
+   "action": "repondre",
+   "video": "xesjxtFBEyA",
+   "commentaire": "Bon alors, en juste 2 min de video, c'est deja enervant.\nVoix IA insupportable qui changent tout le temps, les noms qui sont prononcés n'importe comment, des images qui n'ont aucun foutu rapport.\n\nL'operateur radio depend de la compagnie Marconi, il ne depend pas de la White Star.\nIl n'a pas de micr",
+   "raison": "Reconnaissance sobre des erreurs historiques relevées par le spectateur.",
+   "texte": "Bien vu pour Marconi et l'usage du morse, merci pour le rappel.",
+   "reponse_id": "UgwfnHcVK6Jb0stIGc54AaABAg.Adw09KVfwGgAdw7T7YgBb6"
   }
  },
  "journal": [
@@ -59,6 +68,15 @@
    "raison": "Partage de souvenir personnel, relance par une question précise",
    "texte": "Ces retransmissions collectives ont marqué tout le pays. Te souviens-tu de la réaction de la foule au moment du troisième but d'Emmanuel Petit ?",
    "lien": "https://www.youtube.com/watch?v=IEdzwGe_VPs&lc=UgxW1kq8xyZlzM7-IgZ4AaABAg"
+  },
+  {
+   "date": "2026-12-02T22:18:22+00:00",
+   "action": "repondre",
+   "video": "xesjxtFBEyA",
+   "commentaire": "Bon alors, en juste 2 min de video, c'est deja enervant.\nVoix IA insupportable qui changent tout le temps, les noms qui sont prononcés n'importe comment, des images qui n'ont aucun foutu rapport.\n\nL'operateur radio depend de la compagnie Marconi, il ne depend pas de la White Star.\nIl n'a pas de micr",
+   "raison": "Reconnaissance sobre des erreurs historiques relevées par le spectateur.",
+   "texte": "Bien vu pour Marconi et l'usage du morse, merci pour le rappel.",
+   "lien": "https://www.youtube.com/watch?v=xesjxtFBEyA&lc=UgwfnHcVK6Jb0stIGc54AaABAg"
   }
  ]
 }
