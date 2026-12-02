@@ -2,11 +2,12 @@
 from __future__ import annotations
 
 import datetime as dt
+import json
 import xml.etree.ElementTree as ET
 
 import requests
 
-from .config import log, mock_mode
+from .config import ROOT, log, mock_mode
 
 UA = {"User-Agent": "PiloteYouTube/2.1 (https://github.com/anth0nyhra09/pilote-youtube; contact via GitHub issues)"}
 HT = "{https://trends.google.com/trending/rss}"
@@ -77,7 +78,14 @@ def collecter(youtube=None) -> dict:
         return fake_tendances()
     from . import popularite  # Anthony, 01/12 : partir des TOP recherches du moment
 
+    def vidiq():  # analyse faite par Claude (vidIQ) avant la production, data/vidiq_sujets.json
+        d = json.loads((ROOT / "data" / "vidiq_sujets.json").read_text(encoding="utf-8"))
+        if (dt.date.today() - dt.date.fromisoformat(d["date"])).days > 4:
+            return []
+        return [f"{e['sujet']} ({e.get('volume_mensuel_fr')} recherches/mois en France)" for e in d.get("sujets", [])]
+
     sources = {
+        "recherches_youtube_france_vidiq": vidiq,
         "les_plus_lus_wikipedia_fr_hier": popularite.top_wikipedia_jour,
         "les_plus_lus_wikipedia_fr_mois_dernier": popularite.top_wikipedia_mois,
         "recherches_google_du_jour": google_trends,

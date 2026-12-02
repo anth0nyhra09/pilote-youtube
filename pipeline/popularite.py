@@ -22,6 +22,7 @@ from urllib.parse import quote
 import requests
 
 from . import doublons
+from .config import ROOT
 from .config import log as _log
 from .config import mock_mode
 
@@ -37,7 +38,8 @@ _PAS_SUJET = re.compile(r"^(Wikipédia|Spécial|Special|Portail|Aide|Fichier|Cat
 
 DEFAUT = {"actif": True, "seuil_vues_30j": 5000, "plancher_vues_30j": 3000, "suggestions_min": 8,
           "seuil_youtube_mediane": 100000, "plancher_youtube_mediane": 30000, "youtube_max_recherches": 10,
-          "seuil_youtube_3e": 1000000, "plancher_youtube_3e": 500000}
+          "seuil_youtube_3e": 1000000, "plancher_youtube_3e": 500000,
+          "vidiq_ok": 20000, "vidiq_faible": 5000}
 
 
 def conf(cfg: dict) -> dict:
@@ -172,6 +174,29 @@ def _requete(texte: str) -> str:
     return re.sub(r"^(POV|Bande-annonce)\s*:\s*", "", texte, flags=re.I).strip()
 
 
+def _sans_accents(t: str) -> str:
+    import unicodedata
+
+    return "".join(c for c in unicodedata.normalize("NFD", str(t).lower()) if unicodedata.category(c) != "Mn")
+
+
+def vidiq_volume(texte: str) -> int | None:
+    """Volume mensuel de recherche YouTube France (vidIQ) si Claude a analysé ce sujet AVANT production
+    (data/vidiq_sujets.json, valable 4 jours). None = sujet non analysé."""
+    try:
+        d = json.loads((ROOT / "data" / "vidiq_sujets.json").read_text(encoding="utf-8"))
+        if (dt.date.today() - dt.date.fromisoformat(d["date"])).days > 4:
+            return None
+        mots = {w for w in re.findall(r"\w{4,}", _sans_accents(texte))}
+        for e in d.get("sujets", []):
+            cle = {w for w in re.findall(r"\w{4,}", _sans_accents(e["sujet"]))}
+            if cle and cle <= mots and e.get("volume_mensuel_fr") is not None:
+                return int(e["volume_mensuel_fr"])
+    except Exception:  # noqa: BLE001
+        return None
+    return None
+
+
 def mesurer(idee: dict, yt=None, c: dict | None = None) -> dict:
     """{'article', 'vues_30j', 'suggestions_youtube', 'youtube_mediane'} ; None = source muette (on ne sait pas).
     La demande YouTube est toujours mesurée quand l'accès existe (juge prioritaire, plafond par passage)."""
@@ -181,11 +206,12 @@ def mesurer(idee: dict, yt=None, c: dict | None = None) -> dict:
         return {"article": "(simulation)", "vues_30j": 99999, "suggestions_youtube": 10,
                 "youtube_mediane": 500000 if yt is not None else None,
                 "youtube_3e": 2000000 if yt is not None else None}
+    vq = vidiq_volume(texte)
     t = article(texte)
     v = vues_30j(t) if t else None  # audit 01/12 : sans article trouvé, on ne sait pas (≠ 0 lecture)
     q = _requete(texte)
     m = {"article": t, "vues_30j": v, "suggestions_youtube": suggestions(q[:80]) if q else None,
-         "youtube_mediane": None}
+         "youtube_mediane": None, "vidiq_volume": vq}
     if yt is not None and q:  # Anthony 01/12 : YouTube est le juge prioritaire → toujours mesuré
         m["youtube_mediane"] = youtube_demande(yt, q, c)
         m["youtube_3e"] = _CACHE.get("haut:" + q[:80].strip().lower())  # 3e vidéo la plus vue (calibrage à venir)
@@ -227,6 +253,9 @@ def verdict(m: dict, c: dict) -> str:
     - YouTube « ok » mais article Wikipédia très peu lu (« non ») → « faible » ;
     - YouTube « faible » mais Wikipédia « ok » (sujet que les Français lisent) → « ok » ; (calibrage 02/12 : la recherche YouTube ramène des vidéos hors sujet, ex. tour Eiffel « non », béret 35 M ; elle ne peut plus à elle seule refuser un sujet que les Français lisent beaucoup).
     Wikipédia tranche seul si YouTube est muet."""
+    vq = m.get("vidiq_volume")  # analyse vidIQ faite avant production : la plus fiable, elle tranche
+    if vq is not None:
+        return "ok" if vq >= c["vidiq_ok"] else ("faible" if vq >= c["vidiq_faible"] else "non")
     y, w = _verdict_yt(m, c), _verdict_wiki(m, c)
     if y == "inconnu":
         return w

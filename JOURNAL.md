@@ -566,3 +566,9 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   Titanic 39,9 M ok, Tour Eiffel 0,26 M « non », Tunnel Manche 0,33 M « non », Béret 35 M « ok » (!). Correction : un
   article Wikipédia très lu (≥ seuil) sauve un sujet jugé faible/non par YouTube ; béret et Chicago Pile-1 restent
   refusés/faibles (Wikipédia bas). Pour du vrai volume de recherche : vidIQ (Claude seulement). À recalibrer.
+- 02/12/2026 : Anthony : « avoir l'analyse vidIQ AVANT la production pour savoir quoi faire ». Tâche Claude
+  mar/jeu/sam 8 h 20 (avant la fabrication de 9 h 13) : vidIQ (pays FR) → `data/vidiq_sujets.json` (date + liste
+  {sujet, volume_mensuel_fr}) commité avant 9 h. Le pilote le lit : signal « recherches_youtube_france_vidiq » pour les
+  veilleurs, et `popularite.vidiq_volume` TRANCHE le verdict (≥ 20 000/mois ok, ≥ 5 000 faible, sinon non) ; fichier
+  absent ou vieux de plus de 4 jours = ancien système (YouTube + Wikipédia). Seuils `vidiq_ok` / `vidiq_faible` dans
+  popularite.DEFAUT.
