@@ -626,7 +626,7 @@
     "type": "short",
     "date": "2026-12-02",
     "heure": "15:31",
-    "statut": "programmee",
+    "statut": "publiee",
     "jour_utc": "2026-12-02",
     "format": "satellite",
     "theme": "Clé des jumelles",
@@ -651,8 +651,8 @@
     "url": "https://youtube.com/shorts/pgJk-6DlQBM",
     "publication": "2026-12-02T17:30:00Z",
     "traductions": false,
-    "commentaire_en_attente": "La vidéo complète est ici 👉 https://youtu.be/xesjxtFBEyA\nSi tu avais été à la place de l'officier Blair, aurais-tu remarqué cet oubli avant de quitter le navire ? Dis-le moi en commentaire et regarde l'enquête complète sur la chaîne.",
     "temps_s": 1030,
-    "neurones": 4110
+    "neurones": 4110,
+    "en_ligne_verifie": true
   }
 ]
