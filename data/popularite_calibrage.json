@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "seuils": {
     "actif": true,
     "seuil_vues_30j": 5000,
@@ -7,13 +7,15 @@
     "suggestions_min": 8,
     "seuil_youtube_mediane": 100000,
     "plancher_youtube_mediane": 30000,
-    "youtube_max_recherches": 10
+    "youtube_max_recherches": 10,
+    "seuil_youtube_3e": 1000000,
+    "plancher_youtube_3e": 500000
   },
   "mesures": [
     {
       "sujet": "POV : tu as 10 ans en France en 1998",
       "article": "1998",
-      "vues_30j": 1762,
+      "vues_30j": 1755,
       "suggestions_youtube": 1,
       "youtube_mediane": null,
       "verdict": "non"
@@ -21,7 +23,7 @@
     {
       "sujet": "POV : tu construis la tour Eiffel en 1888",
       "article": "Tour Eiffel",
-      "vues_30j": 29263,
+      "vues_30j": 28886,
       "suggestions_youtube": 3,
       "youtube_mediane": null,
       "verdict": "ok"
@@ -29,7 +31,7 @@
     {
       "sujet": "POV : tu es gladiateur à Rome",
       "article": "Rome",
-      "vues_30j": 12830,
+      "vues_30j": 12617,
       "suggestions_youtube": 1,
       "youtube_mediane": null,
       "verdict": "ok"
@@ -37,15 +39,15 @@
     {
       "sujet": "POV : t'es flic le Black Friday de 1961",
       "article": "Black Friday (1945)",
-      "vues_30j": 50,
-      "suggestions_youtube": 1,
+      "vues_30j": 51,
+      "suggestions_youtube": 0,
       "youtube_mediane": null,
       "verdict": "non"
     },
     {
       "sujet": "La traversée de la Manche avant et après le percement du Tunnel sous la Manche en 1990",
       "article": "Tunnel sous la Manche",
-      "vues_30j": 7995,
+      "vues_30j": 8196,
       "suggestions_youtube": 0,
       "youtube_mediane": null,
       "verdict": "ok"
@@ -53,7 +55,7 @@
     {
       "sujet": "La catastrophe du barrage de Malpasset en 1959",
       "article": "Barrage de Malpasset",
-      "vues_30j": 6676,
+      "vues_30j": 6743,
       "suggestions_youtube": 3,
       "youtube_mediane": null,
       "verdict": "ok"
@@ -62,38 +64,41 @@
       "sujet": "L'origine réelle et béarnaise du béret dit « basque »",
       "article": "Béarnaise (race bovine)",
       "vues_30j": 230,
-      "suggestions_youtube": 1,
+      "suggestions_youtube": 0,
       "youtube_mediane": null,
       "verdict": "non"
     },
     {
       "sujet": "Titanic",
       "article": "Titanic",
-      "vues_30j": 22077,
+      "vues_30j": 21954,
       "suggestions_youtube": 10,
-      "youtube_mediane": 423510,
+      "youtube_mediane": 1030861,
+      "youtube_3e": 39862537,
       "verdict": "ok"
     },
     {
       "sujet": "Tour Eiffel",
       "article": "Tour Eiffel",
-      "vues_30j": 29263,
+      "vues_30j": 28886,
       "suggestions_youtube": 10,
-      "youtube_mediane": 43786,
-      "verdict": "faible"
+      "youtube_mediane": 57157,
+      "youtube_3e": 260008,
+      "verdict": "non"
     },
     {
       "sujet": "Concorde (avion)",
       "article": "Concorde (avion)",
-      "vues_30j": 16318,
+      "vues_30j": 16485,
       "suggestions_youtube": 10,
-      "youtube_mediane": 334811,
+      "youtube_mediane": 455592,
+      "youtube_3e": 774635,
       "verdict": "ok"
     },
     {
       "sujet": "Mont-Saint-Michel",
       "article": "Le Mont-Saint-Michel",
-      "vues_30j": 17520,
+      "vues_30j": 17450,
       "suggestions_youtube": 10,
       "youtube_mediane": null,
       "verdict": "ok"
@@ -101,7 +106,7 @@
     {
       "sujet": "Château de Versailles",
       "article": "Château de Versailles",
-      "vues_30j": 10794,
+      "vues_30j": 10659,
       "suggestions_youtube": 10,
       "youtube_mediane": null,
       "verdict": "ok"
@@ -109,7 +114,7 @@
     {
       "sujet": "Coupe du monde de football 1998",
       "article": "Coupe du monde de football 1998",
-      "vues_30j": 5171,
+      "vues_30j": 5151,
       "suggestions_youtube": 5,
       "youtube_mediane": null,
       "verdict": "ok"
@@ -117,15 +122,16 @@
     {
       "sujet": "Napoléon Ier",
       "article": "Napoléon Ier",
-      "vues_30j": 73697,
+      "vues_30j": 73354,
       "suggestions_youtube": 4,
-      "youtube_mediane": 256490,
+      "youtube_mediane": 245349,
+      "youtube_3e": 930114,
       "verdict": "ok"
     },
     {
       "sujet": "Notre-Dame de Paris",
       "article": "Cathédrale Notre-Dame de Paris",
-      "vues_30j": 20113,
+      "vues_30j": 20110,
       "suggestions_youtube": 10,
       "youtube_mediane": null,
       "verdict": "ok"
@@ -133,63 +139,69 @@
     {
       "sujet": "TGV",
       "article": "TGV",
-      "vues_30j": 7993,
+      "vues_30j": 7925,
       "suggestions_youtube": 10,
-      "youtube_mediane": 132434,
-      "verdict": "ok"
+      "youtube_mediane": 111350,
+      "youtube_3e": 170689,
+      "verdict": "non"
     },
     {
       "sujet": "Béret",
       "article": "Béret",
-      "vues_30j": 1433,
+      "vues_30j": 1482,
       "suggestions_youtube": 10,
-      "youtube_mediane": 118325,
-      "verdict": "ok"
+      "youtube_mediane": 4301288,
+      "youtube_3e": 35160910,
+      "verdict": "faible"
     },
     {
       "sujet": "Béret basque",
       "article": "Béret",
-      "vues_30j": 1433,
-      "suggestions_youtube": 9,
+      "vues_30j": 1482,
+      "suggestions_youtube": 10,
       "youtube_mediane": null,
       "verdict": "non"
     },
     {
       "sujet": "Barrage de Malpasset",
       "article": "Barrage de Malpasset",
-      "vues_30j": 6676,
+      "vues_30j": 6743,
       "suggestions_youtube": 8,
-      "youtube_mediane": 114085,
-      "verdict": "ok"
+      "youtube_mediane": 114135,
+      "youtube_3e": 294723,
+      "verdict": "non"
     },
     {
       "sujet": "Tunnel sous la Manche",
       "article": "Tunnel sous la Manche",
-      "vues_30j": 7995,
+      "vues_30j": 8196,
       "suggestions_youtube": 10,
-      "youtube_mediane": 123282,
-      "verdict": "ok"
+      "youtube_mediane": 125757,
+      "youtube_3e": 334804,
+      "verdict": "non"
     },
     {
       "sujet": "Chicago Pile-1",
       "article": "Chicago Pile-1",
-      "vues_30j": 297,
+      "vues_30j": 317,
       "suggestions_youtube": 6,
-      "youtube_mediane": 35401,
-      "verdict": "faible"
+      "youtube_mediane": 35414,
+      "youtube_3e": 81339,
+      "verdict": "non"
     },
     {
       "sujet": "Minitel",
       "article": "Minitel",
-      "vues_30j": 5493,
+      "vues_30j": 5470,
       "suggestions_youtube": 10,
-      "youtube_mediane": 30547,
-      "verdict": "faible"
+      "youtube_mediane": 30573,
+      "youtube_3e": 173696,
+      "verdict": "non"
     },
     {
       "sujet": "Catastrophe de Tchernobyl",
       "article": "Tchernobyl",
-      "vues_30j": 3999,
+      "vues_30j": 4000,
       "suggestions_youtube": 5,
       "youtube_mediane": null,
       "verdict": "faible"
@@ -197,7 +209,7 @@
     {
       "sujet": "Louis XIV",
       "article": "Louis XIV",
-      "vues_30j": 53079,
+      "vues_30j": 52499,
       "suggestions_youtube": 10,
       "youtube_mediane": null,
       "verdict": "ok"
@@ -205,7 +217,7 @@
     {
       "sujet": "Jeanne d'Arc",
       "article": "Jeanne",
-      "vues_30j": 319,
+      "vues_30j": 315,
       "suggestions_youtube": 10,
       "youtube_mediane": null,
       "verdict": "non"
@@ -213,42 +225,44 @@
     {
       "sujet": "Viaduc de Millau",
       "article": "Viaduc de Millau",
-      "vues_30j": 9276,
+      "vues_30j": 9045,
       "suggestions_youtube": 9,
-      "youtube_mediane": 43832,
-      "verdict": "faible"
+      "youtube_mediane": 56649,
+      "youtube_3e": 149362,
+      "verdict": "non"
     },
     {
       "sujet": "Canal du Midi",
       "article": "Canal du Midi",
-      "vues_30j": 5751,
+      "vues_30j": 6207,
       "suggestions_youtube": 10,
-      "youtube_mediane": 39894,
-      "verdict": "faible"
+      "youtube_mediane": 39912,
+      "youtube_3e": 97972,
+      "verdict": "non"
     }
   ],
   "top": {
     "hier": [
-      "Élections générales espagnoles de 2026 (40 187 lectures)",
-      "Le Canon français (38 476 lectures)",
-      "Robert Oppenheimer (37 021 lectures)",
-      "Chinatown (film) (33 904 lectures)",
-      "Nicolas Sarkozy (26 295 lectures)",
-      "La Comtesse de Monte-Cristo (25 585 lectures)",
-      "David Lisnard (24 567 lectures)",
-      "Pierre-Édouard Stérin (19 639 lectures)",
-      "Pedro Sánchez (19 431 lectures)",
-      "Alberto Núñez Feijóo (19 321 lectures)",
-      "Skyfall (18 659 lectures)",
-      "Eben Etzebeth (18 320 lectures)",
-      "Patrick Haemers (18 247 lectures)",
-      "Championnat des nations (17 339 lectures)",
-      "Jack Nicholson (16 842 lectures)",
-      "Teddy Riner (16 469 lectures)",
-      "Théo Attissogbe (16 336 lectures)",
-      "Iris Mittenaere (15 490 lectures)",
-      "L'Amour ouf (14 953 lectures)",
-      "Vox (parti politique) (14 343 lectures)"
+      "Michael Caine (179 093 lectures)",
+      "David Lisnard (35 251 lectures)",
+      "Leïla Bekhti (24 359 lectures)",
+      "Edward Snowden (22 719 lectures)",
+      "General Sherman (arbre) (22 450 lectures)",
+      "Shakira Caine (19 968 lectures)",
+      "Robert Ménard (18 247 lectures)",
+      "Le Canon français (12 996 lectures)",
+      "La Comtesse de Monte-Cristo (12 634 lectures)",
+      "Jack Mimoun et les Secrets de Val Verde (11 620 lectures)",
+      "Joséphine Japy (11 231 lectures)",
+      "Iris Mittenaere (10 838 lectures)",
+      "Olivier Goy (10 696 lectures)",
+      "Teddy Riner (10 597 lectures)",
+      "Warren Buffett (10 536 lectures)",
+      "Robert Oppenheimer (10 122 lectures)",
+      "Michel-Ange (10 012 lectures)",
+      "Antoine Dupont (9 912 lectures)",
+      "Pierre-Édouard Stérin (9 853 lectures)",
+      "Nicolas Sarkozy (9 710 lectures)"
     ],
     "mois": [
       "David Lisnard (868 466 lectures)",
