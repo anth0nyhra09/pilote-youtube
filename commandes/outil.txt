@@ -1,2 +1,2 @@
 algorithme
-02/12/2026 20h40 Paris : Anthony a active YouTube Reporting API, verification de la portee
+02/12/2026 20h50 Paris : nouvel essai apres activation API Reporting par Anthony
