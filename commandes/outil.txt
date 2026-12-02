@@ -1,2 +1,2 @@
-verif-youtube
-02/12/2026 19h40 Paris : relevé demandé par Anthony (0 vue extérieure Titanic longue + Short)
+algorithme
+02/12/2026 20h40 Paris : Anthony a active YouTube Reporting API, verification de la portee
