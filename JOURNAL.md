@@ -589,3 +589,22 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   - 2 audits (sous-agent, lecture seule) : 1er = 2 bugs mineurs (repli sur toute erreur HTTP, `null` devenu 0) corrigés + ancien
     `vues_engagees` écrasé à chaque relevé + `algorithme.py` (`eng or vues`) ; 2e = 0 problème. Simulations OK (test, test-longue,
     bilan), `data/` inchangé. Les relevés actuels n'ont pas encore `minutes_regardees` : « heures » apparaît au prochain relevé.
+
+- 02/12/2026 (12 h) — **1re analyse réelle de l'Expert algorithme** (outil `algorithme`, run 46858464941, portée `api_desactivee`).
+  Diagnostic : toutes les vidéos ont moins de 72 h (la plus ancienne, le Short Tunnel, 68,6 h) → l'algorithme débute ses tests,
+  aucune conclusion ; le vrai blocage est l'absence d'impressions et de taux de clic (API YouTube Reporting désactivée).
+  Chiffres réels : Tunnel = 960 vues publiques, 418 engagées (43,5 %), 3,82 h RÉELLES (l'ancien calcul donnait 7,73 h : ×2),
+  96,1 % des vues venues du fil Shorts ; public 28 j : 99,4 % de non-abonnés, 80,7 % France, 28,4 % de 65 ans et plus.
+  Sortie brute : 3 consignes (community_manager 1, veilleur 1, community_manager_long 1), 1 risque grave, 1 expérience, 2 demandes.
+  **Contrôle par Claude** : 2 consignes retirées de analyse.json, la 3e gardée (traces dans `corrections_claude`) :
+  - veilleur « viser le public d'histoire » : contraire au cap des sujets figé (directive 7), public lu sur < 72 h ;
+  - community_manager_long « retitrer Titanic » + risque « moule 79 % » + expérience : la paire Short bande-annonce / longue
+    est voulue (exception d'Anthony) ; le retitrage appartient au Relanceur (72-120 h, inchangé) ;
+  - gardée : community_manager Shorts (titre 25-50 caractères, mot-clé dans les 3 premiers mots), principe officiel
+    `metadonnees_shorts` ; demande « vidéo associée Titanic » non retenue (gain non prouvé) ; demande Reporting = lien du code.
+  Corrigé à la source : `titres_semblables()` exclut les paires bande-annonce/satellite ↔ longue (`paires_voulues`) ;
+  `_nettoyer()` supprime toute consigne de choix des sujets pendant le gel ; prompt `expert_algorithme` (gel, paires voulues,
+  pas de consigne conditionnelle sur une vidéo précise, public lu sur < 72 h = indicatif) ; savoir `nouvelle_chaine_un_public`
+  aligné sur le cap (plus de « faits méconnus »). Tests : `test_algorithme` 18 contrôles, `test_heures` 17.
+  **Reste à faire par Anthony (1 min)** : activer « YouTube Reporting API » : https://console.cloud.google.com/apis/library/youtubereporting.googleapis.com?project=pilote-youtube-516212
+  (compte Google de la chaîne, « Activer », gratuit). Ensuite les rapports arrivent sous ~48 h (état « en_attente » = normal).

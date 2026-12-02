@@ -1,5 +1,5 @@
 {
-  "diagnostic": "L'algorithme teste actuellement le contenu sur un public encore très dispersé et non stabilisé. Toutes les vidéos du relevé ayant moins de 72 h (la plus ancienne cumule 68.6 h), aucune tendance définitive ne peut être conclue. Le blocage majeur vient de l'absence de données de portée (API Reporting désactivée) et de la ressemblance trop forte des titres entre Shorts et longues, ce qui expose la chaîne à un risque algorithmique et de monétisation.",
+  "diagnostic": "L'algorithme teste actuellement le contenu sur un public encore très dispersé et non stabilisé. Toutes les vidéos du relevé ayant moins de 72 h (la plus ancienne cumule 68.6 h), aucune tendance définitive ne peut être conclue. Le blocage majeur vient de l'absence de données de portée (API Reporting désactivée) : impossible de savoir si une longue qui démarre mal souffre de son titre/miniature ou de son contenu.",
   "lecture_surfaces": [
     "Shorts : Le fil Shorts est la surface ultra-dominante sur le Short 'Tunnel sous la Manche' (96.1 % des vues). Il enregistre 418 vues engagées sur 960 vues publiques (43.5 %), 3.82 heures réelles et 11 abonnés nets (26.32 pour 1 000 vues engagées).",
     "Longues : Les vidéos longues ('Titanic' et 'Béret basque') cumulent 2 et 0 vues publiques en moins de 24 h. Leurs surfaces d'origine ne sont pas encore établies par l'algorithme.",
@@ -50,11 +50,6 @@
   ],
   "risques": [
     {
-      "risque": "Trames et titres au même moule (79 % de ressemblance sur Titanic entre Short et longue).",
-      "gravite": "grave",
-      "parade": "Varier impérativement les formulations et angles pour ne pas subir la sanction 'contenu générique ou répétitif' [officiel|monetisation|contenu_repetitif]."
-    },
-    {
       "risque": "Dispersion du public cible sur des requêtes non historiques.",
       "gravite": "moyenne",
       "parade": "Insérer les mots-clés historiques précis dès les premiers mots du titre et la 1re ligne de description [officiel|recherche|recherche]."
@@ -67,31 +62,9 @@
       "consigne": "Maintenir les titres de Shorts entre 25 et 50 caractères avec le mot-clé principal dans les 3 premiers mots.",
       "pourquoi": "[officiel|recherche|metadonnees_shorts]",
       "priorite": 3
-    },
-    {
-      "agent": "veilleur",
-      "type": "tous",
-      "consigne": "Proposer des sujets ciblant strictement le public d'histoire francophone (80.7 % FR, 28.4 % 65+) sans s'éparpiller.",
-      "pourquoi": "[officiel|general|nouvelle_chaine_un_public]",
-      "priorite": 2
-    },
-    {
-      "agent": "community_manager_long",
-      "type": "longue",
-      "consigne": "Reformuler le titre de la vidéo longue Titanic si l'algorithme ne la pousse pas après 72 h, pour rompre la ressemblance à 79 % avec le Short.",
-      "pourquoi": "[officiel|monetisation|contenu_repetitif]",
-      "priorite": 1
     }
   ],
-  "experiences": [
-    {
-      "id": "variation_titres_moule",
-      "nom": "Titres sans moule répétitif",
-      "hypothese": "Différencier nettement les titres des Shorts et des longues évite le filtrage 'contenu répétitif' et clarifie l'intention du spectateur.",
-      "mesure": "Score de ressemblance entre titres sous 0.50",
-      "duree": "5"
-    }
-  ],
+  "experiences": [],
   "mots_cles": [
     "tunnel sous la manche",
     "histoire de france",
@@ -100,17 +73,24 @@
   ],
   "demandes_anthony": [
     {
-      "demande": "Activer la 'YouTube Reporting API' dans la console Google Cloud (projet 350980841613).",
-      "pourquoi": "Permettre la collecte des impressions et du taux de clic par l'API pour piloter l'efficacité des miniatures.",
-      "temps": "1 min"
-    },
-    {
-      "demande": "Lier la longue 'Titanic' comme 'vidéo associée' sur le Short 'Titanic' dans YouTube Studio.",
-      "pourquoi": "Créer la passerelle explicite nécessaire pour convertir les vues Short en heures d'écoute longue qualifiées.",
+      "demande": "Ouvrir https://console.cloud.google.com/apis/library/youtubereporting.googleapis.com?project=pilote-youtube-516212 avec le compte Google de la chaîne, puis « Activer » (gratuit)",
+      "pourquoi": "débloque les impressions et le taux de clic des miniatures (titre/miniature ou contenu ?)",
       "temps": "1 min"
     }
   ],
   "message": "Toutes les vidéos ont moins de 72 h : l'algorithme débute à peine ses tests. Le Short Tunnel convertit bien (11 abonnés pour 418 vues engagées). Active l'API Reporting dans Google Cloud en 1 min pour qu'on sorte de l'aveugle sur les clics !",
   "date": "2026-12-02",
-  "portee": "api_desactivee"
+  "portee": "api_desactivee",
+  "corrections_claude": {
+    "le": "2026-12-02",
+    "retire": [
+      "consigne veilleur « public d'histoire francophone » : contraire au cap des sujets figé jusqu'au 14/12 (directive 7 d'Anthony), et public tiré de quelques centaines de vues de vidéos de moins de 72 h",
+      "consigne community_manager_long « reformuler le titre de Titanic » : repose sur une paire bande-annonce/longue (79 %) voulue par conception (exception d'Anthony), vidéo de moins de 72 h, et le retitrage appartient au Relanceur (72-120 h, inchangé)",
+      "risque « titres au même moule 79 % » (grave) : même paire bande-annonce/longue voulue, faux risque",
+      "expérience variation_titres_moule : repose sur le même faux risque",
+      "demande « lier la longue Titanic au Short Titanic dans Studio » : gain non prouvé (Short de 17 h, 8 vues ; l'étude vidIQ du 30/11 montre que ce lien envoie peu de monde), et la demande Reporting remplacée par la version du code avec le bon lien (projet pilote-youtube-516212)"
+    ],
+    "gardee": "consigne community_manager Shorts (titre 25-50 caractères, mot-clé dans les 3 premiers mots) : fondée sur le principe officiel metadonnees_shorts",
+    "code_corrige": "titres_semblables exclut les paires bande-annonce/satellite ↔ longue ; _nettoyer supprime les consignes de choix des sujets pendant le gel"
+  }
 }

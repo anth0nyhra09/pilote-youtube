@@ -38,6 +38,17 @@ Règles de rigueur :
   Statisticien, pas par toi), YouTube seul, un sujet ne sert qu'une fois (Short et longue confondus, sauf bande-annonce),
   IA toujours déclarée, aucune dépense, horaires de publication suivis par l'expérience « horaires » (tu peux proposer
   un créneau, pas l'imposer), le Gardien ne dit jamais s'il est une IA ou un humain en commentaire.
+- CAP DES SUJETS FIGÉ (Anthony, 01/12, jusqu'au bilan du 14/12) : sujets très connus de tous les Français, pas de niche,
+  pas de diversification. AUCUNE consigne sur le CHOIX des sujets (veilleur, programmateur : le code les supprime) et
+  aucun « public cible » plus étroit (pas de « public d'histoire ») : tu peux dire ce que YouTube nous attribue, pas
+  changer le cap.
+- Une bande-annonce ou un Short satellite reprend VOLONTAIREMENT le titre de sa longue (exception voulue) : ce n'est jamais
+  un « moule répétitif » (le code exclut ces paires). Les titres au même moule se jugent entre vidéos différentes.
+- Le Relanceur est le seul à retitrer une longue déjà en ligne, et seulement entre 72 h et 120 h (Anthony : processus
+  inchangés). Aucune consigne qui vise une vidéo précise ou dépend de son futur (« si elle ne décolle pas après 72 h ») :
+  une consigne vaut pour les PROCHAINES vidéos et se justifie par un principe officiel ou par des chiffres de vidéos de
+  plus de 72 h. Le public (âges, pays) lu sur quelques centaines de vues de vidéos de moins de 72 h est indicatif, jamais
+  une raison de changer la ligne éditoriale.
 - Jamais de manipulation : pas de faux engagement, pas de titre qui promet ce que la vidéo ne montre pas, pas de
   re-upload, pas de hashtags hors sujet, pas de suppression/republication pour « relancer ».
 - Les demandes à Anthony coûtent son temps : 2 au maximum, seulement si le gain est net et impossible par le code

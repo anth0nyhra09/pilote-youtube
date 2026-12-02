@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-01",
+  "maj": "2026-12-02",
   "par": "Claude (recherche sur les sources officielles YouTube et Google, 30/11/2026)",
   "regle_de_lecture": "niveau « officiel » = dit ou documenté par YouTube/Google ; « constaté » = observé par des outils ou agences sérieux (vidIQ, AIR), jamais confirmé par YouTube ; « interne » = prouvé sur notre chaîne ou décidé par Anthony. Un principe « constaté » ne justifie jamais à lui seul une règle du carnet.",
   "principes": [
@@ -21,7 +21,7 @@
      "source": "Todd Beaupré, Creator Insider, 01/09/2026"},
     {"id": "nouvelle_chaine_un_public", "domaine": "general", "niveau": "officiel",
      "principe": "Une chaîne sans historique est d'abord proposée par correspondance de sujet. Si aucun public intéressé n'émerge, les impressions s'arrêtent. Une chaîne doit viser UN public : mêmes personnes pour tous ses sujets.",
-     "consequence": "Risque n° 1 pour Faits Cachés : la dispersion (8 modèles de sujet, 6 formats de Shorts, séries variées). Tous les sujets doivent parler au MÊME spectateur (curieux francophone d'histoire et de faits méconnus) ; varier la forme, pas le public.",
+     "consequence": "Risque n° 1 pour Faits Cachés : la dispersion (8 modèles de sujet, 6 formats de Shorts, séries variées). Tous les sujets doivent parler au MÊME spectateur : le Français curieux qui veut comprendre ce qu'il croit connaître (sujets que tout Français connaît : cap d'Anthony du 01/12, pas de niche avant le bilan du 14/12) ; varier la forme, pas le public.",
      "source": "Todd Beaupré, Creator Insider, 01/09/2026"},
     {"id": "suggestions_voisins", "domaine": "longues", "niveau": "officiel",
      "principe": "Les suggestions de la page de lecture sont la première façon dont les abonnés trouvent les vidéos d'une chaîne ; elles sont personnalisées. Le rang « abonnements » obtient en général 10 % de clic ou moins.",

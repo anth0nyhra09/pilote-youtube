@@ -304,9 +304,11 @@ def dispersion(histo: list[dict], n: int = 10) -> dict:
             "series": sorted({h.get("serie") for h in der if h.get("serie")})}
 
 
-def titres_semblables(titres: list[str], seuil: float = 0.62) -> list[dict]:
+def titres_semblables(titres: list[str], seuil: float = 0.62, exclure: set | None = None) -> list[dict]:
     """Paires de titres au même moule (politique « contenu générique ou répétitif ») : même squelette une fois les
-    noms propres et les nombres retirés."""
+    noms propres et les nombres retirés. `exclure` : paires voulues (frozenset de 2 titres), ex. la bande-annonce ou le
+    satellite d'une longue, qui reprend volontairement son titre (exception d'Anthony, 30/11 ; audit 02/12 : la paire
+    Titanic Short/longue avait été comptée comme « moule répétitif » grave)."""
     def squelette(t: str) -> str:
         t = re.sub(r"#\w+", "", t or "")
         t = re.sub(r"\b[A-ZÉÈÀÂÎÔÛ][\wéèêàâîôûç'-]+", "X", t)
@@ -316,10 +318,22 @@ def titres_semblables(titres: list[str], seuil: float = 0.62) -> list[dict]:
     out = []
     for i in range(len(sq)):
         for j in range(i + 1, len(sq)):
+            if exclure and frozenset((sq[i][0], sq[j][0])) in exclure:
+                continue
             r = SequenceMatcher(None, sq[i][1], sq[j][1]).ratio()
             if r >= seuil:
                 out.append({"a": sq[i][0], "b": sq[j][0], "ressemblance": round(r, 2)})
     return sorted(out, key=lambda x: -x["ressemblance"])[:5]
+
+
+def paires_voulues(titre_de: dict[str, str], meta: dict[str, dict]) -> set:
+    """Paires {titre d'une bande-annonce ou d'un satellite, titre de sa longue} : titres proches par conception."""
+    out = set()
+    for vid, h in meta.items():
+        cible = h.get("teaser_de") or h.get("satellite_de")
+        if cible and vid in titre_de and cible in titre_de:
+            out.add(frozenset((titre_de[vid], titre_de[cible])))
+    return out
 
 
 def diagnostics(videos: list[dict], public: dict, disp: dict, semblables: list[dict], portee_d: dict) -> list[str]:
@@ -444,7 +458,8 @@ def signaux(cfg: dict, yt, videos: list[dict] | None, histo: list[dict]) -> dict
                                     if s.get("impressions", 0) >= 50}
     disp = dispersion(histo, int(c.get("dispersion_n", 10)))
     sem = titres_semblables([x["titre"] for x in out_v if x["type"] == "longue"][-10:]
-                            + [x["titre"] for x in out_v if x["type"] == "short"][-10:])
+                            + [x["titre"] for x in out_v if x["type"] == "short"][-10:],
+                            exclure=paires_voulues({x["id"]: x["titre"] for x in out_v}, meta))
     longues = [x for x in out_v if x["type"] == "longue" and (x.get("age_h") or 0) >= 72]
     return {"date": fin, "videos": out_v, "recherche_28j": recherche[:15],
             "voisins_suggestions_28j": _voisins(yt, sugg, nos)[:12], "public_28j": pub,
@@ -514,6 +529,9 @@ def texte_signaux(s: dict, stats_chaine: dict | None = None) -> str:
 
 
 def _nettoyer(r: dict) -> dict:
+    from .identite import gel_sujets, regle_de_sujet
+
+    gel = gel_sujets()  # cap des sujets figé (Anthony, 01/12) : aucune consigne ne change le CHOIX des sujets
     cons = []
     for x in r.get("consignes") or []:
         if not isinstance(x, dict) or not str(x.get("consigne") or "").strip():
@@ -521,6 +539,9 @@ def _nettoyer(r: dict) -> dict:
         agent = str(x.get("agent") or "tous").strip().lower()
         agent = RENVOIS.get(agent, agent)
         x["agent"] = agent if agent in AGENTS else "tous"
+        if gel and regle_de_sujet({"pour": x["agent"], "regle": x["consigne"]}):
+            log(f"  ↪ consigne refusée (choix des sujets figé jusqu'au {gel.get('jusqu_au')}) : {str(x['consigne'])[:90]}")
+            continue
         x["type"] = x.get("type") if x.get("type") in ("short", "longue", "tous") else "tous"
         try:
             x["priorite"] = max(1, min(5, int(x.get("priorite") or 3)))

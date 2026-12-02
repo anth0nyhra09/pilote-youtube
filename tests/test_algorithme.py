@@ -52,6 +52,29 @@ sem = A.titres_semblables(["Tunnel sous la Manche : le secret que personne ne co
                            "Titanic : le secret que personne ne connaît", "Pourquoi les pyramides ont 4 faces"])
 verifier(len(sem) == 1 and "Titanic" in sem[0]["b"], "titres semblables : moule commun détecté, pas de faux positif")
 
+# 3 bis (audit 02/12) : la bande-annonce / le satellite d'une longue reprend son titre VOLONTAIREMENT : pas un « moule »
+t_long, t_teaser = "Titanic : la terrible faille qu'on vous a cachée", "Titanic : la terrible faille cachée 🚨"
+verifier(len(A.titres_semblables([t_long, t_teaser])) == 1, "titres : la paire longue/bande-annonce ressemble (79 %)")
+voulues = A.paires_voulues({"L": t_long, "S": t_teaser, "X": "Autre"}, {"S": {"teaser_de": "L"}, "L": {}, "X": {"satellite_de": "absent"}})
+verifier(voulues == {frozenset((t_long, t_teaser))} and not A.titres_semblables([t_long, t_teaser], exclure=voulues),
+         "titres : paire bande-annonce/longue exclue, satellite d'une vidéo absente ignoré")
+
+# 3 ter (audit 02/12) : cap des sujets figé : aucune consigne de l'Expert ne change le CHOIX des sujets
+import pipeline.identite as _I  # noqa: E402
+
+_gel_avant = _I.gel_sujets
+_I.gel_sujets = lambda cfg=None: {"jusqu_au": "2099-01-01"}
+try:
+    r = A._nettoyer({"consignes": [{"agent": "veilleur", "consigne": "Cibler le public d'histoire", "priorite": 2},
+                                   {"agent": "tous", "consigne": "Privilégier les sujets sur les monuments", "priorite": 2},
+                                   {"agent": "community_manager", "consigne": "Mot-clé dans les 3 premiers mots", "priorite": 3}]})
+    verifier([x["agent"] for x in r["consignes"]] == ["community_manager"], "gel des sujets : consignes de sujets supprimées")
+    _I.gel_sujets = lambda cfg=None: {}
+    r = A._nettoyer({"consignes": [{"agent": "veilleur", "consigne": "Cibler le public d'histoire", "priorite": 2}]})
+    verifier(len(r["consignes"]) == 1, "gel levé (après le 14/12) : consigne du veilleur de nouveau transmise")
+finally:
+    _I.gel_sujets = _gel_avant
+
 # 4. nettoyage des consignes : agents renvoyés vers ceux qui reçoivent le contexte, priorités bornées
 r = A._nettoyer({"consignes": [{"agent": "relanceur", "consigne": "a", "priorite": "4"},
                                {"agent": "inconnu", "consigne": "b", "priorite": 9, "type": "x"},

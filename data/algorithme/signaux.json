@@ -277,13 +277,7 @@
       "POV : tu y es"
     ]
   },
-  "titres_semblables": [
-    {
-      "a": "Titanic : la terrible faille qu'on vous a cachée",
-      "b": "Titanic : la terrible faille cachée 🚨",
-      "ressemblance": 0.79
-    }
-  ],
+  "titres_semblables": [],
   "medianes_longues": {
     "heures_reelles": 0,
     "videos": 0
@@ -291,8 +285,8 @@
   "diagnostics": [
     "1 vidéo(s) où « vues × durée moyenne » surestime les heures de plus de 15 % (vues comptées dès la 1re image depuis le 24/08/2026) : ne juger qu'avec les heures réelles (estimatedMinutesWatched).",
     "99.4 % des vues (28 j) viennent de NON-abonnés.",
-    "Titres au même moule (79 %) : « Titanic : la terrible faille qu'on vous a cac » / « Titanic : la terrible faille cachée 🚨 » → risque « contenu répétitif ».",
     "Impressions et taux de clic indisponibles : l'API « YouTube Reporting » n'est pas activée dans le projet Google Cloud (demande à Anthony, 1 clic, gratuit)."
   ],
-  "manques": []
+  "manques": [],
+  "corrections_claude": "02/12 : paire Titanic bande-annonce/longue (79 %) retirée (voulue par conception) ; corrigé dans titres_semblables()"
 }

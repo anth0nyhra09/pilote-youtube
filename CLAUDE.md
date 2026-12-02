@@ -143,7 +143,9 @@
   subtilités, consignes PAR AGENT (arrivent dans le contexte de l'agent visé via `identite.contexte_agents`, périmées
   après 14 jours), risques, expériences proposées, 2 demandes à Anthony au plus. Ne bloque jamais une vidéo.
 - **Pièges de mesure à connaître** (vérifiés le 30/11) : depuis le 24/08/2026 les vues publiques comptent dès la 1re
-  image ; durée moyenne, rétention, clic et YPP sont en vues ENGAGÉES → « vues × durée moyenne » SURESTIME les heures.
+  image ; durée moyenne, rétention, clic et YPP sont en vues ENGAGÉES → « vues × durée moyenne » SURESTIME les heures. **Corrigé le 02/12/2026** : Statisticien, Analyste, Autopsie utilisent les minutes réellement regardées
+  (`estimatedMinutesWatched`) et les abonnés/1 000 vues ENGAGÉES (`vues_engagees`, `minutes_regardees`, une seule base par
+  tableau) ; le Relanceur reste en vues publiques (décision d'Anthony).
   Source « SUBSCRIBER » de l'API = Accueil + fil Abonnements, PAS les abonnés. subscribersGained par vidéo = abonnements
   pris sur sa page de lecture seulement. Lien « vidéo associée » d'un Short : Studio seulement (pas d'API).
 - Si `portee = api_desactivee` : Anthony doit activer « YouTube Reporting API » dans le projet Google Cloud
