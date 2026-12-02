@@ -1,2 +1,2 @@
-verif-youtube
-2026-12-01 22h (chiffres par vidéo)
+popularite
+02/12/2026 09h40 : calibrage 3e video (millions)
