@@ -33,17 +33,10 @@
   ],
   "consignes": [
     {
-      "agent": "miniaturiste",
-      "type": "longue",
-      "consigne": "Composer la miniature autour d'un sujet unique détouré et d'un texte de 3 mots maximum lisible sur petit écran.",
-      "pourquoi": "Assure un taux de clic optimal lors des tests d'impressions sur la page d'accueil et les suggestions.",
-      "priorite": 3
-    },
-    {
       "agent": "community_manager",
       "type": "short",
-      "consigne": "Garder les titres de Shorts sous 45 caractères avec le nom de l'événement historique immédiatement visible dans les trois premiers mots.",
-      "pourquoi": "Principe officiel sur les métadonnées de Shorts et lisibilité optimale sur écran mobile.",
+      "consigne": "Garder les titres de Shorts entre 25 et 50 caractères avec le nom de l'événement historique dans les 3 premiers mots.",
+      "pourquoi": "[officiel|recherche|metadonnees_shorts]",
       "priorite": 2
     },
     {
@@ -56,9 +49,9 @@
     {
       "agent": "scenariste",
       "type": "short",
-      "consigne": "Supprimer toute introduction lente et placer une affirmation choc ou un visuel de rupture dès l'image 0 pour franchir les 60 % de vues engagées.",
+      "consigne": "Hypothèse à tester : supprimer toute introduction lente et placer une affirmation choc ou un visuel de rupture dès l'image 0 (le Short Tunnel, seul Short de plus de 72 h, a 43,5 % de vues engagées sur ses vues publiques).",
       "pourquoi": "Le Short Tunnel sous la Manche obtient 43.5 % de vues engagées, signe d'une accroche initiale ratée malgré une bonne rétention ultérieure.",
-      "priorite": 1
+      "priorite": 3
     }
   ],
   "risques": [
@@ -77,8 +70,8 @@
     {
       "id": "exp_accroche_shorts",
       "nom": "Test d'accroche immédiate sur les Shorts",
-      "hypothese": "Placer une phrase choc et un visuel marquant dès la première seconde fera passer le taux de vues engagées au-dessus de 60 %.",
-      "mesure": "Part des vues engagées par rapport aux vues globales sur un échantillon de 5 Shorts.",
+      "hypothese": "Une affirmation choc ou un visuel de rupture dès la 1re seconde fera monter la part de vues engagées sur les vues publiques.",
+      "mesure": "Part des vues engagées sur les vues publiques de 5 Shorts de plus de 72 h, comparée au Short Tunnel (43,5 %).",
       "duree": "5 vidéos"
     }
   ],
@@ -91,19 +84,20 @@
     "histoire",
     "faits historiques"
   ],
-  "demandes_anthony": [
-    {
-      "demande": "Activer l'API YouTube Reporting dans le projet Google Cloud pour récupérer les rapports de portée (impressions et taux de clic).",
-      "pourquoi": "Permet de mesurer précisément si les vidéos longues souffrent d'un problème de miniature ou de contenu.",
-      "temps": "2 min"
-    },
-    {
-      "demande": "Associer manuellement le lien de la vidéo longue Titanic dans son Short satellite depuis YouTube Studio.",
-      "pourquoi": "Crée la passerelle indispensable entre le trafic du fil Shorts et les heures de visionnage des vidéos longues.",
-      "temps": "1 min"
-    }
-  ],
-  "message": "Bonjour Anthony. L'algorithme teste nos premiers contenus mais la conversion sur les Shorts doit s'améliorer dès la première seconde. Nous maintenons le cap des sujets universels sans dévier. Pense à activer l'API Reporting et à lier le Short Titanic à sa longue dans Studio.",
+  "demandes_anthony": [],
+  "message": "API Reporting activée : les rapports d'impressions et de taux de clic arrivent sous ~48 h. Tout est encore trop jeune (moins de 72 h) pour juger, sauf le Short Tunnel (960 vues publiques, 418 engagées). Le cap des sujets très connus reste inchangé.",
   "date": "2026-12-02",
-  "portee": "en_attente"
+  "portee": "en_attente",
+  "corrections_claude": {
+    "le": "2026-12-02 (soir)",
+    "retire_ou_corrige": [
+      "miniaturiste « 3 mots maximum, sujet détouré » : aucun chiffre ni principe (aucune impression/clic disponible) et contredit le prompt miniaturiste (2 à 4 mots)",
+      "community_manager Shorts : « sous 45 caractères » corrigé en 25-50 (chiffre du savoir metadonnees_shorts)",
+      "scénariste Shorts : seuil inventé « 60 % » retiré, priorité 1 → 3 (une seule vidéo de plus de 72 h = hypothèse, pas une loi)",
+      "expérience exp_accroche_shorts : seuil inventé « 60 % » retiré, comparaison au Tunnel (43,5 %)",
+      "2 demandes à Anthony retirées : activer l'API Reporting (faite, portée en_attente, tâches channel_reach_basic_a1 et channel_reach_combined_a1 créées) ; lier Titanic dans Studio (Short de 26 h, gain non prouvé)"
+    ],
+    "diagnostic": "lecture partielle : « blocage = accroche des Shorts » repose sur un seul Short de plus de 72 h (Tunnel) ; les Shorts récents ont très peu de vues (Malpasset 41, Titanic 9), à juger au 04/12",
+    "gardees_telles_quelles": "community_manager_long (nom du fait en tête de titre et de description, principe officiel recherche)"
+  }
 }

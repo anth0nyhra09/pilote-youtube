@@ -554,6 +554,14 @@ def _nettoyer(r: dict) -> dict:
     return r
 
 
+def filtrer_demandes(demandes: list, etat_portee: str | None) -> list:
+    """Audit 02/12 : une fois l'API YouTube Reporting activée (portée en_attente, ok…), l'Expert ne redemande plus à
+    Anthony de l'activer (la 2e analyse du soir le faisait encore, après son clic)."""
+    if etat_portee == "api_desactivee":
+        return demandes
+    return [d for d in demandes if "reporting" not in str(d).lower()]
+
+
 def lancer(cfg: dict, gem, yt, videos: list[dict] | None = None, histo: list[dict] | None = None,
            stats_chaine: dict | None = None) -> dict:
     """Signaux (code) + lecture de l'Expert (1 requête). Écrit data/algorithme/signaux.json et analyse.json."""
@@ -579,6 +587,7 @@ def lancer(cfg: dict, gem, yt, videos: list[dict] | None = None, histo: list[dic
         log(f"  ! expert algorithme indisponible ({str(e)[:150]}) : consignes de la dernière fois gardées")
         return {"signaux": s}
     r = _nettoyer(r if isinstance(r, dict) else {})
+    r["demandes_anthony"] = filtrer_demandes(r["demandes_anthony"], s["portee"].get("etat"))
     r.update(date=s["date"], portee=s["portee"].get("etat"))
     if s["portee"].get("etat") == "api_desactivee" and not any("Reporting" in str(d) for d in r["demandes_anthony"]):
         r["demandes_anthony"].insert(0, {  # demande sûre, posée par le code (pas laissée au bon vouloir de l'IA)

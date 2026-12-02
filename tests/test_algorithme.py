@@ -75,6 +75,13 @@ try:
 finally:
     _I.gel_sujets = _gel_avant
 
+# 3 quater (audit 02/12) : API Reporting déjà activée → plus de demande « activer l'API » à Anthony
+dem = [{"demande": "Activer l'API YouTube Reporting dans Google Cloud"}, {"demande": "Autre chose"}]
+verifier(A.filtrer_demandes(dem, "en_attente") == [dem[1]] and A.filtrer_demandes(dem, "ok") == [dem[1]],
+         "demandes : API Reporting déjà activée, la demande disparaît")
+verifier(A.filtrer_demandes(dem, "api_desactivee") == dem and A.filtrer_demandes(dem, None) == [dem[1]],
+         "demandes : API désactivée, la demande reste")
+
 # 4. nettoyage des consignes : agents renvoyés vers ceux qui reçoivent le contexte, priorités bornées
 r = A._nettoyer({"consignes": [{"agent": "relanceur", "consigne": "a", "priorite": "4"},
                                {"agent": "inconnu", "consigne": "b", "priorite": 9, "type": "x"},

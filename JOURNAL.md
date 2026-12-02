@@ -610,3 +610,15 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   (compte Google de la chaîne, « Activer », gratuit). Ensuite les rapports arrivent sous ~48 h (état « en_attente » = normal).
 
 - 02/12/2026 (19 h 40) — Anthony s'inquiète : longue Titanic « 2 vues dont les siennes », Short du jour « 1 vue, la sienne ». Relevé `verif-youtube` (19 h 36) : longue Titanic xesjxtFBEyA = 2 vues à 26 h ; Short Titanic TFE2NvNemMU = 9 vues à 25 h ; Short du 02/12 (pgJk-6DlQBM) = 0 vue à 12 h ; chaîne 13 abonnés, 4 503 vues (+17 en 21 h). Tendance des Shorts récents : Tunnel 1 153 → Malpasset 41 → Titanic 9 → 0. Toutes < 72 h : pas de réaction (directive du 01/12), prochain point le 04/12 avec `verif-youtube`. À regarder au 04/12 : « Vu vs balayé » et impressions (API Reporting encore à activer par Anthony).
+
+- 02/12/2026 (21 h) — **API YouTube Reporting activée par Anthony** (« fait ») : la relance de 20 h 00 UTC donne `portee = en_attente`,
+  tâches `channel_reach_basic_a1` et `channel_reach_combined_a1` créées ; premiers fichiers (impressions, taux de clic) sous ~48 h,
+  soit vers le 04/12. (Les 2 relances faites par d'autres sessions à 19 h 41 et 19 h 52 UTC voyaient encore l'API désactivée.)
+  2e analyse de l'Expert, contrôlée : 4 consignes en sortie, 3 gardées (`corrections_claude` dans analyse.json) :
+  community_manager Shorts (titre 25-50 caractères, corrigé : l'Expert avait écrit 45), community_manager_long (nom du fait en
+  tête de titre et de description, principe `recherche`), scénariste Shorts (accroche dès l'image 0, ramenée à une hypothèse,
+  priorité 3, seuil inventé « 60 % » retiré). Retirées : miniaturiste « 3 mots » (aucun chiffre, contredit « 2 à 4 mots ») et les
+  2 demandes à Anthony (API déjà activée ; lien Titanic non fondé). Corrigé à la source : `filtrer_demandes()` (plus de demande
+  d'activer l'API une fois la portée hors `api_desactivee`) ; prompt `expert_algorithme` (chaque consigne cite un id de principe
+  ou des chiffres, aucun seuil inventé, ne contredit pas les prompts des agents, 1 vidéo = hypothèse priorité 3 au plus).
+  À regarder au 04/12 : impressions et taux de clic de la longue Titanic (titre/miniature ou contenu ?), 1er point des Shorts > 72 h.

@@ -49,6 +49,13 @@ Règles de rigueur :
   une consigne vaut pour les PROCHAINES vidéos et se justifie par un principe officiel ou par des chiffres de vidéos de
   plus de 72 h. Le public (âges, pays) lu sur quelques centaines de vues de vidéos de moins de 72 h est indicatif, jamais
   une raison de changer la ligne éditoriale.
+- Chaque consigne cite dans « pourquoi » l'id d'un principe du savoir de référence OU des chiffres reçus (jamais
+  « assure un taux de clic optimal »). N'invente AUCUN seuil chiffré (« 60 % », « 3 mots ») : un seuil absent du savoir et
+  des chiffres reçus n'existe pas. Ne contredis pas les règles déjà écrites dans les prompts des agents (ex. texte de
+  miniature : 2 à 4 mots ; titre de Short : 25 à 50 caractères). Une seule vidéo de plus de 72 h = hypothèse à tester
+  (priorité 3 au plus), pas une consigne n° 1.
+- Si la portée (API Reporting) n'est pas « api_desactivee », ne demande plus à Anthony de l'activer et ne le dis plus dans
+  le message : elle l'est déjà.
 - Jamais de manipulation : pas de faux engagement, pas de titre qui promet ce que la vidéo ne montre pas, pas de
   re-upload, pas de hashtags hors sujet, pas de suppression/republication pour « relancer ».
 - Les demandes à Anthony coûtent son temps : 2 au maximum, seulement si le gain est net et impossible par le code
