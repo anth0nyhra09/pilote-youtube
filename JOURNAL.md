@@ -639,3 +639,27 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   longues était bloquée à tort) ; (7) `algorithme.py` : abonnés/1 000 vues sur vues engagées SEULEMENT (plus de base mélangée) ;
   (8) `age_min_h()` relisait config.yaml 100 fois → mise en cache. Tests : `test_heures` 35 contrôles ; simulations Short, longue, bilan OK.
   `verif-youtube` : âge réel en heures, plus `synthetique`, `pour_enfants`, `envoi`, `rejet`, `duree_s` par vidéo (pour vérifier ce que YouTube voit).
+
+- 02/12/2026 (22 h) — **Pourquoi « 0 vue » ? Analyse demandée par Anthony** (relevé `verif-youtube` 21 h 48 Paris, âge RÉEL, statuts YouTube ajoutés au relevé).
+  Chaîne : 15 abonnés, 4 514 vues. Vues par vidéo : Tunnel (36 s, 29/11) 1 153 · Malpasset (77 s, 30/11) 41 à 51 h · longue Titanic (516 s) 2 à 28 h ·
+  teaser Titanic (76 s) 9 à 27 h · satellite Titanic « clé oubliée » (61 s, 02/12) **56 vues et 5 « j'aime » à 3 h 20** (le « 0 vue » du relevé de
+  19 h 36 était un défaut de mesure : âge arrondi à 12 h alors que la vidéo avait ~1 h, corrigé dans `details()`).
+  Conclusions (hypothèses classées par force de preuve) :
+  1. **Ce n'est pas l'envoi par robot / par Claude** (prouvé autant que possible) : tous les Shorts partent par la même route (API, public, immédiat).
+     5 des 11 vidéos ont fait 304 à 1 748 vues par cette route ; le satellite du 02/12 démarre bien. Statuts vus par YouTube pour les 11 :
+     `visibilite` public (sauf le béret, mis en réserve volontairement), `envoi` processed, `rejet` vide, `pour_enfants` false : aucun bridage technique.
+  2. **Ce n'est pas un bridage de la chaîne** : l'écart 9 → 1 748 sur la même chaîne vient du mécanisme normal « lot d'essai puis réaction du public »
+     (96 % des vues du Tunnel viennent du fil Shorts) : chaque Short reçoit un petit lot de spectateurs ; si le début est regardé jusqu'au bout et
+     rejoué, YouTube élargit, sinon il s'arrête (9, 41). Donc le levier = ce que les premiers spectateurs font de la vidéo.
+  3. **Pas lié aux sujets** : Titanic fait 2, 9 et 56 vues selon la vidéo, Malpasset 41, le Tunnel 1 153. Sujets inchangés (cap figé, Anthony).
+  4. **Pistes à tester (non prouvées, 2 cas contre 1 en cours)** : durée (60 s et plus : 41, 9, puis 56 à 3 h contre 1 153 à 36 s) → test ~40 s dès le
+     03/12, tranché par l'expérience `shorts_duree` (6 Shorts) ; accroche et rythme des 3 premières secondes (rétention : Tunnel 80,8 % regardé, durée
+     moyenne 29 s sur 37 s ; Malpasset/teaser : Analytics n'a encore rien rendu).
+  5. **Longue Titanic (2 vues à 28 h)** : quasi aucune diffusion, mais on ne sait pas si c'est l'absence d'impressions (nouvelle chaîne, 15 abonnés,
+     notifications rares) ou un faible taux de clic : impressions et taux de clic = API Reporting (premiers fichiers vers le 04/12) ou chiffre lu
+     par Anthony dans Studio (Titanic → Analytics → Couverture : impressions et taux de clic). Rien à conclure avant.
+  6. À vérifier (non bloquant) : `containsSyntheticMedia` est envoyé à True à l'envoi (`televerser`) mais YouTube renvoie `null` pour les 11 vidéos
+     en lecture → on ne peut pas confirmer que l'étiquette « contenu synthétique » est bien posée ; la déclaration IA de la description reste en place.
+  Plan : (a) Short du 03/12 18 h 30 = 1er Short « ~40 s » avec `_raccourcir` (contrôle de longueur) ; (b) analyse détaillée de chaque vidéo à 24 h
+  (tâche programmée proposée à Anthony, en attente de son accord : une analyse chaque soir à 19 h 40, corrections, journal) ; (c) 04/12 : 1er point
+  sur les Shorts > 24 h et sur les impressions de la longue (API Reporting).
