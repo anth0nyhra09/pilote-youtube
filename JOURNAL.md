@@ -562,3 +562,7 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   « Expert algorithme : 1re analyse + heures réelles » à 10 h 47, et « Secours » à 17 h 13 (s'arrête seule si tout est fait).
   Contenu : (a) Statisticien/analyste/relanceur/business en vues engagées + estimatedMinutesWatched ; (b) 1re analyse réelle
   de l'outil `algorithme`. Ne pas les refaire à la main : vérifier d'abord ici qu'elles n'ont pas déjà été faites.
+- 02/12/2026 : calibrage « 3e vidéo FR ≥ 1 M » : trop bruité (la recherche YouTube ramène des vidéos hors sujet) :
+  Titanic 39,9 M ok, Tour Eiffel 0,26 M « non », Tunnel Manche 0,33 M « non », Béret 35 M « ok » (!). Correction : un
+  article Wikipédia très lu (≥ seuil) sauve un sujet jugé faible/non par YouTube ; béret et Chicago Pile-1 restent
+  refusés/faibles (Wikipédia bas). Pour du vrai volume de recherche : vidIQ (Claude seulement). À recalibrer.

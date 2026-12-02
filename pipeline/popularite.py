@@ -225,14 +225,14 @@ def verdict(m: dict, c: dict) -> str:
     calibrage du 01/12 a montré que les vues des vidéos seules trompent (béret 118 000 vues médianes = tutos de mode,
     mais < 750 recherches/mois selon vidIQ ; tour Eiffel 44 000 vues médianes mais 47 000 recherches/mois en France) :
     - YouTube « ok » mais article Wikipédia très peu lu (« non ») → « faible » ;
-    - YouTube « faible » mais Wikipédia « ok » (sujet que les Français lisent) → « ok » ; YouTube « non » → « non ».
+    - YouTube « faible » mais Wikipédia « ok » (sujet que les Français lisent) → « ok » ; (calibrage 02/12 : la recherche YouTube ramène des vidéos hors sujet, ex. tour Eiffel « non », béret 35 M ; elle ne peut plus à elle seule refuser un sujet que les Français lisent beaucoup).
     Wikipédia tranche seul si YouTube est muet."""
     y, w = _verdict_yt(m, c), _verdict_wiki(m, c)
     if y == "inconnu":
         return w
     if y == "ok" and w == "non" and m.get("vues_30j") is not None:
         return "faible"
-    if y == "faible" and w == "ok" and m.get("vues_30j") is not None:  # YouTube « non » n'est jamais racheté
+    if y in ("faible", "non") and w == "ok" and m.get("vues_30j") is not None:  # calibrage 02/12 : recherche YouTube trop bruitée
         return "ok"
     if y == "faible" and w == "non" and m.get("vues_30j") is not None:
         return "non"
