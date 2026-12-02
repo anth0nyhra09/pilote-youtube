@@ -1,0 +1,298 @@
+{
+  "date": "2026-12-02",
+  "videos": [
+    {
+      "id": "6y2tOBizjc4",
+      "titre": "Tunnel sous la Manche : la fin d'un calvaire maritime #Shorts",
+      "type": "short",
+      "publie": "2026-11-29",
+      "age_h": 68.6,
+      "age_j": 2.9,
+      "duree_s": 37,
+      "format": "avant_apres",
+      "modele": null,
+      "serie": null,
+      "structure": null,
+      "vues_publiques": 960,
+      "vues_engagees": 418,
+      "engagees_sur_vues_pct": 43.5,
+      "heures_reelles": 3.82,
+      "heures_calcul_vues": 7.73,
+      "duree_moy_s": 29,
+      "pct_regarde": 80.8,
+      "abonnes_nets": 11,
+      "abonnes_1000_engagees": 26.32,
+      "likes_1000": 69.4,
+      "commentaires_1000": 4.8,
+      "partages_1000": 0.0,
+      "sources_pct": {
+        "SHORTS": 96.1,
+        "YT_SEARCH": 1.8,
+        "YT_OTHER_PAGE": 1.2,
+        "YT_CHANNEL": 0.8,
+        "NO_LINK_OTHER": 0.0
+      },
+      "vitesse": {
+        "total": 418,
+        "jours_suivis": 1,
+        "pic_le": "2026-11-29",
+        "pic_jour_n": 1,
+        "pic_part_pct": 100.0,
+        "part_3_derniers_jours_pct": 100.0,
+        "deuxieme_vague": false
+      }
+    },
+    {
+      "id": "YEf92IGN1S0",
+      "titre": "Malpasset : le barrage cède sous tes yeux 🌊 #Shorts",
+      "type": "short",
+      "publie": "2026-11-30",
+      "age_h": 40.7,
+      "age_j": 1.7,
+      "duree_s": 77,
+      "format": "pov_immersif",
+      "modele": "catastrophe",
+      "serie": "POV : tu y es",
+      "structure": null,
+      "vues_publiques": 41,
+      "vues_engagees": null,
+      "engagees_sur_vues_pct": null,
+      "heures_reelles": null,
+      "heures_calcul_vues": null,
+      "duree_moy_s": null,
+      "pct_regarde": null,
+      "abonnes_nets": 0,
+      "abonnes_1000_engagees": 0.0,
+      "likes_1000": null,
+      "commentaires_1000": null,
+      "partages_1000": null,
+      "sources_pct": {},
+      "vitesse": {}
+    },
+    {
+      "id": "TFE2NvNemMU",
+      "titre": "Titanic : la terrible faille cachée 🚨",
+      "type": "short",
+      "publie": "2026-12-01",
+      "age_h": 16.7,
+      "age_j": 0.7,
+      "duree_s": 76,
+      "format": "teaser",
+      "modele": "teaser",
+      "serie": null,
+      "structure": null,
+      "vues_publiques": 8,
+      "vues_engagees": null,
+      "engagees_sur_vues_pct": null,
+      "heures_reelles": null,
+      "heures_calcul_vues": null,
+      "duree_moy_s": null,
+      "pct_regarde": null,
+      "abonnes_nets": 0,
+      "abonnes_1000_engagees": 0.0,
+      "likes_1000": null,
+      "commentaires_1000": null,
+      "partages_1000": null,
+      "sources_pct": {},
+      "vitesse": {}
+    },
+    {
+      "id": "xesjxtFBEyA",
+      "titre": "Titanic : la terrible faille qu'on vous a cachée",
+      "type": "longue",
+      "publie": "2026-12-01",
+      "age_h": 17.7,
+      "age_j": 0.7,
+      "duree_s": 516,
+      "format": "recit_documentaire",
+      "modele": "catastrophe",
+      "serie": "Histoires vraies",
+      "structure": "thriller_chronologique",
+      "vues_publiques": 2,
+      "vues_engagees": null,
+      "engagees_sur_vues_pct": null,
+      "heures_reelles": null,
+      "heures_calcul_vues": null,
+      "duree_moy_s": null,
+      "pct_regarde": null,
+      "abonnes_nets": 0,
+      "abonnes_1000_engagees": 0.0,
+      "likes_1000": null,
+      "commentaires_1000": null,
+      "partages_1000": null,
+      "sources_pct": {},
+      "vitesse": {}
+    },
+    {
+      "id": "eihfCo8rTe8",
+      "titre": "Origine du béret basque : le jour où Napoléon a tout volé",
+      "type": "longue",
+      "publie": "2026-12-01",
+      "age_h": 23.4,
+      "age_j": 1.0,
+      "duree_s": 585,
+      "format": "recit_documentaire",
+      "modele": "idee_recue",
+      "serie": "Histoires vraies",
+      "structure": "mythe_realite",
+      "vues_publiques": 0,
+      "vues_engagees": null,
+      "engagees_sur_vues_pct": null,
+      "heures_reelles": null,
+      "heures_calcul_vues": null,
+      "duree_moy_s": null,
+      "pct_regarde": null,
+      "abonnes_nets": 0,
+      "abonnes_1000_engagees": null,
+      "likes_1000": null,
+      "commentaires_1000": null,
+      "partages_1000": null,
+      "sources_pct": {},
+      "vitesse": {}
+    }
+  ],
+  "recherche_28j": [
+    {
+      "detail": "musiala vs bellingham",
+      "vues": 10,
+      "minutes": 0
+    },
+    {
+      "detail": "sonic en français",
+      "vues": 3,
+      "minutes": 0
+    },
+    {
+      "detail": "boza senegal espagne",
+      "vues": 2,
+      "minutes": 1
+    },
+    {
+      "detail": "eboue",
+      "vues": 2,
+      "minutes": 0
+    },
+    {
+      "detail": "العزاوي فاميلي",
+      "vues": 2,
+      "minutes": 0
+    },
+    {
+      "detail": "arthur hennes",
+      "vues": 1,
+      "minutes": 1
+    },
+    {
+      "detail": "chasse au cerf",
+      "vues": 1,
+      "minutes": 0
+    },
+    {
+      "detail": "coven academy",
+      "vues": 1,
+      "minutes": 0
+    },
+    {
+      "detail": "doors vs garten of banban",
+      "vues": 1,
+      "minutes": 0
+    },
+    {
+      "detail": "filme complet en français",
+      "vues": 1,
+      "minutes": 0
+    },
+    {
+      "detail": "films pour enfants",
+      "vues": 1,
+      "minutes": 0
+    },
+    {
+      "detail": "foot",
+      "vues": 1,
+      "minutes": 0
+    },
+    {
+      "detail": "gerra abbe pierre",
+      "vues": 1,
+      "minutes": 0
+    },
+    {
+      "detail": "helluva boss fizzarolli x asmodeus comic dub",
+      "vues": 1,
+      "minutes": 0
+    },
+    {
+      "detail": "histoire",
+      "vues": 1,
+      "minutes": 0
+    }
+  ],
+  "voisins_suggestions_28j": [
+    {
+      "vues_apportees": 1,
+      "titre": "Paris City Tours | AI Satire",
+      "chaine": "Wytse Koetse",
+      "chaine_id": "UC8cP97HnL7k4ipeqYEHqFHQ",
+      "duree_s": 79,
+      "vues": 2316502
+    }
+  ],
+  "public_28j": {
+    "non_abonnes_pct": 99.4,
+    "ages_pct": {
+      "65-": 28.4,
+      "35-44": 22.4,
+      "45-54": 16.6,
+      "55-64": 15.5
+    },
+    "pays_pct": {
+      "FR": 80.7,
+      "DZ": 6.3,
+      "CI": 4.8,
+      "SN": 3.5,
+      "BE": 3.2,
+      "CD": 1.5
+    }
+  },
+  "portee": {
+    "etat": "api_desactivee",
+    "detail": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"YouTube Reporting API has not been used in project 350980841613 before or it is disabled. Enable it by visiting https://console.developers.google.com/ap"
+  },
+  "dispersion": {
+    "videos": 5,
+    "modeles": [
+      "catastrophe",
+      "idee_recue",
+      "teaser"
+    ],
+    "formats": [
+      "avant_apres",
+      "pov_immersif",
+      "recit_documentaire",
+      "teaser"
+    ],
+    "series": [
+      "Histoires vraies",
+      "POV : tu y es"
+    ]
+  },
+  "titres_semblables": [
+    {
+      "a": "Titanic : la terrible faille qu'on vous a cachée",
+      "b": "Titanic : la terrible faille cachée 🚨",
+      "ressemblance": 0.79
+    }
+  ],
+  "medianes_longues": {
+    "heures_reelles": 0,
+    "videos": 0
+  },
+  "diagnostics": [
+    "1 vidéo(s) où « vues × durée moyenne » surestime les heures de plus de 15 % (vues comptées dès la 1re image depuis le 24/08/2026) : ne juger qu'avec les heures réelles (estimatedMinutesWatched).",
+    "99.4 % des vues (28 j) viennent de NON-abonnés.",
+    "Titres au même moule (79 %) : « Titanic : la terrible faille qu'on vous a cac » / « Titanic : la terrible faille cachée 🚨 » → risque « contenu répétitif ».",
+    "Impressions et taux de clic indisponibles : l'API « YouTube Reporting » n'est pas activée dans le projet Google Cloud (demande à Anthony, 1 clic, gratuit)."
+  ],
+  "manques": []
+}
