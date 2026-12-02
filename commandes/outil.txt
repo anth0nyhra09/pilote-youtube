@@ -1,2 +1,2 @@
-algorithme
-02/12/2026 20h52 Paris : 2e analyse, API YouTube Reporting activée par Anthony (création de la tâche de rapport)
+verif-youtube
+02/12/2026 22h Paris : chiffres frais par vidéo (âge réel, statut synthétique/enfants/envoi) pour l'analyse des 0 vue
