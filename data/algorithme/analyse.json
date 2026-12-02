@@ -1,130 +1,130 @@
 {
-  "diagnostic": "L'algorithme commence à tester la chaîne sur le fil Shorts, où la vidéo « Tunnel sous la Manche » a généré 96.1 % de ses vues. La rétention (80.8 %) et la conversion (11 abonnements pour 418 vues engagées) sont très bonnes, mais l'accroche initiale (43.5 % de vues engagées) a freiné l'élan. Les 5 autres vidéos ayant moins de 72 h, elles ne permettent pas encore d'établir de conclusions. Le principal blocage est l'absence de données de portée (impressions et taux de clic) dues à l'API Reporting non activée.",
+  "diagnostic": "L'algorithme teste la chaîne presque exclusivement via le fil Shorts sans avoir encore cerné son audience naturelle, comme le prouve un trafic de recherche totalement dispersé et 99.4 % de spectateurs non-abonnés. La seule vidéo mature de plus de 72 h (le Short sur le Tunnel sous la Manche) a été testée massivement sur son premier jour mais s'est arrêtée après une faible rétention initiale à 43.5 % de vues engagées. Les vidéos longues n'enregistrent encore aucune traction algorithmique (0 à 2 vues), privées de relais et d'historique. Le blocage majeur reste l'absence de données de taux de clic faute d'activation de l'API Reporting et une accroche de départ trop perméable au balayage sur les formats courts.",
   "lecture_surfaces": [
-    "Shorts : La seule vidéo de plus de 72 h (« Tunnel sous la Manche ») tire 96.1 % de ses vues du fil Shorts. Seules 43.5 % des lectures deviennent des vues engagées (418 engagées sur 960 publiques), signal que la 1re seconde a manqué d'impact.",
-    "Vidéos longues : Toutes les vidéos longues récentes ont moins de 72 h (« Titanic » à 27.2 h et « Béret basque » à 32.9 h). Leurs métriques de surface ne sont pas encore stabilisées (0 à 2 vues publiques)."
+    "Shorts : 96.1 % des vues du Short mature proviennent du fil Shorts, confirmant que l'algorithme teste activement ce format auprès d'une graine d'utilisateurs ; toutefois, le taux de conversion en vues engagées reste faible (43.5 %).",
+    "Longues : surfaces algorithmiques (Accueil / Suggestions) quasi inexistantes pour le moment (0 à 2 vues publiques sur les vidéos de moins de 72 h), aucune passerelle Short vers longue n'ayant encore converti de façon mesurable."
   ],
   "videos": [
     {
-      "id": "tunnel_manche_short",
-      "titre": "Tunnel sous la Manche : la fin d'un calvaire maritime #Shorts",
+      "id": "tunnel_manche",
+      "titre": "Tunnel sous la Manche",
       "etat": "calee",
-      "lecture": "Testé sur le fil Shorts (96.1 % des vues). Accroche trop faible (43.5 % de vues engagées), mais très bonne rétention (80.8 %, 29 s) et forte conversion (11 abonnés, 26.32 / 1 000 vues engagées). La diffusion a calé après le pic du jour 1.",
-      "levier": "Renforcer la tension visuelle et auditive dès la 1re seconde sur les prochains Shorts."
+      "lecture": "960 vues publiques mais seulement 418 engagées (43.5 %), 3.82 h réelles et 11 abonnés nets. Pic à 100.0 % au jour 1 via 96.1 % de fil Shorts puis arrêt : l'algorithme a interrompu la diffusion après le palier initial en raison de l'accroche balayée.",
+      "levier": "Conserver la vidéo telle quelle (règle des vidéos qui ont fonctionné) et appliquer une première seconde plus percutante aux prochains Shorts."
     },
     {
-      "id": "malpasset_short",
-      "titre": "Malpasset : le barrage cède sous tes yeux 🌊 #Shorts",
+      "id": "malpasset",
+      "titre": "Malpasset : le barrage",
       "etat": "trop_jeune",
-      "lecture": "Vidéo publiée depuis 50.2 h (moins de 72 h). Aucune conclusion possible.",
-      "levier": "Attendre le cap des 72 h."
+      "lecture": "41 vues publiques à 50.3 h. Moins de 72 h d'existence : aucune conclusion algorithmique possible.",
+      "levier": "Attendre le palier des 72 h avant toute analyse."
     },
     {
-      "id": "titanic_faille_short",
-      "titre": "Titanic : la terrible faille cachée 🚨",
+      "id": "titanic_teaser",
+      "titre": "Titanic : la terrible faille (Short)",
       "etat": "trop_jeune",
-      "lecture": "Vidéo publiée depuis 26.2 h (moins de 72 h). Aucune conclusion possible.",
-      "levier": "Attendre le cap des 72 h."
+      "lecture": "9 vues publiques à 26.3 h. Moins de 72 h : métriques en cours de consolidation.",
+      "levier": "Laisser le cycle de distribution initiale opérer."
     },
     {
-      "id": "titanic_faille_longue",
-      "titre": "Titanic : la terrible faille qu'on vous a cachée",
+      "id": "titanic_longue",
+      "titre": "Titanic : la terrible faille",
       "etat": "trop_jeune",
-      "lecture": "Vidéo publiée depuis 27.2 h (moins de 72 h). Aucune conclusion possible.",
-      "levier": "Laisser l'algorithme identifier le premier cercle d'audience jusqu'à 72 h."
+      "lecture": "2 vues publiques à 27.3 h. Moins de 72 h : pas d'historique ni de verdict d'exposition.",
+      "levier": "Vérifier l'alignement promesse-contenu sans modifier avant 72 h."
     },
     {
-      "id": "beret_basque_longue",
-      "titre": "Origine du béret basque : le jour où Napoléon a tout volé",
+      "id": "beret_basque",
+      "titre": "Origine du béret basque",
       "etat": "trop_jeune",
-      "lecture": "Vidéo publiée depuis 32.9 h (moins de 72 h). Aucune conclusion possible.",
-      "levier": "Attendre 72 h à 120 h pour observer la prise de relais par les Suggestions ou l'Accueil."
+      "lecture": "0 vue publique à 33.1 h. Moins de 72 h : non significatif selon le principe de tirage par session.",
+      "levier": "Attendre le délai d'indexation et d'exposition minimal de 72 h."
     },
     {
-      "id": "titanic_cle_short",
-      "titre": "Titanic : le calvaire de la clé oubliée",
+      "id": "titanic_cle",
+      "titre": "Titanic : clé oubliée",
       "etat": "trop_jeune",
-      "lecture": "Vidéo publiée depuis 2.2 h (moins de 72 h). Aucune conclusion possible.",
-      "levier": "Attendre le cap des 72 h."
+      "lecture": "32 vues publiques à 2.3 h. Moins de 72 h : démarrage immédiat.",
+      "levier": "Laisser la graine de diffusion se développer."
     }
   ],
   "subtilites": [
-    "Écart vues publiques / engagées : Sur le Short Tunnel, 960 vues publiques génèrent seulement 418 vues engagées (43.5 %). Raisonner en vues publiques masquerait la vraie performance de l'accroche.",
-    "Conversion élevée du Gardien : 11 abonnés pour 418 vues engagées (26.32 / 1 000) démontre la valeur du concept dès que le spectateur dépasse les 2 premières secondes.",
-    "Absence d'impressions / CTR : L'erreur 403 sur l'API Reporting empêche d'analyser le taux de clic des vidéos longues, ce qui rend impossible le diagnostic précis miniature/titre.",
-    "Recherche marginale et dispersée : Les termes de recherche reçus (ex. « musiala vs bellingham », 10 requêtes) n'ont aucun rapport avec notre ligne éditoriale."
+    "Sur le Short Tunnel sous la Manche, 'vues x durée moyenne' (960 x 29 s = 7.73 h) surestime lourdement les heures réelles enregistrées (3.82 h), confirmant le biais introduit par le comptage des vues dès la première image depuis le 24/08/2026.",
+    "Le ratio de 11 abonnés pour 418 vues engagées (26.32 pour 1 000) prouve que le sujet et la fin convertissent très bien une fois le spectateur capté, le seul goulot d'étranglement étant le balayage dans la première seconde.",
+    "Les termes de recherche récents ('musiala vs bellingham', 'sonic en français') traduisent des requêtes parasites externes sans rapport avec la thématique, signe que l'autorité sémantique sur l'histoire reste à construire."
   ],
   "consignes": [
     {
       "agent": "miniaturiste",
       "type": "longue",
-      "consigne": "Rendre l'élément central de la miniature immédiatement lisible sur écran de téléphone.",
-      "pourquoi": "Maximiser le taux de clic lors des premiers tests en Accueil et Suggestions [officiel|longues|ctr_relatif].",
+      "consigne": "Composer la miniature autour d'un sujet unique détouré et d'un texte de 3 mots maximum lisible sur petit écran de smartphone.",
+      "pourquoi": "[officiel|longues|ctr_relatif] et [officiel|general|poids_variables] pour maximiser le clic sur les impressions mobiles.",
+      "priorite": 3
+    },
+    {
+      "agent": "community_manager_long",
+      "type": "longue",
+      "consigne": "Intégrer le nom exact du fait historique en début de titre et en première ligne de description pour capter les requêtes naturelles.",
+      "pourquoi": "[officiel|recherche|recherche] pour amorcer le référencement naturel hors suggestions.",
       "priorite": 3
     },
     {
       "agent": "community_manager",
       "type": "short",
-      "consigne": "Maintenir les titres de Shorts entre 25 et 50 caractères avec le sujet historique dans les 3 premiers mots.",
-      "pourquoi": "Optimisation de la lisibilité et de la recherche Shorts [officiel|recherche|metadonnees_shorts].",
+      "consigne": "Garder les titres de Shorts sous 45 caractères avec le nom de l'événement historique immédiatement visible dans les trois premiers mots.",
+      "pourquoi": "[officiel|recherche|metadonnees_shorts] pour faciliter l'identification immédiate lors du survol ou de l'affichage en recherche.",
       "priorite": 2
     },
     {
       "agent": "architecte",
       "type": "longue",
-      "consigne": "Entrer directement dans le sujet et honorer la promesse du titre dès la première minute.",
-      "pourquoi": "La satisfaction du spectateur et la rétention à long terme l'exigent [officiel|general|valeur_long_terme].",
+      "consigne": "Valider la promesse exacte du titre dans les 45 premières secondes du script avant de lancer le développement chronologique.",
+      "pourquoi": "[officiel|general|valeur_long_terme] afin d'éviter la déperdition d'audience précoce lors des tests sur l'Accueil.",
       "priorite": 2
     },
     {
       "agent": "scenariste",
       "type": "short",
-      "consigne": "Poser une tension ou un mystère dès la 1re seconde sans aucune phrase d'introduction lente.",
-      "pourquoi": "Sur le Short Tunnel, 43.5 % seulement des lectures sont devenues des vues engagées [officiel|shorts|shorts_regarde_ou_balaye].",
+      "consigne": "Supprimer toute amorce narrative ou question introductive et placer une affirmation choc ou un visuel de rupture dès l'image 0 pour porter le ratio vues engagées / vues au-dessus de 60 %.",
+      "pourquoi": "[officiel|shorts|shorts_regarde_ou_balaye] et constat de 43.5 % de vues engagées sur le Short Tunnel sous la Manche.",
       "priorite": 1
     }
   ],
   "risques": [
     {
-      "risque": "Perte de clarté de l'algorithme sur l'attribution du public due aux variations de formats (4 modèles, 5 formats sur 6 vidéos).",
-      "gravite": "moyenne",
-      "parade": "Garder des trames narratives claires axées sur le même spectateur curieux d'histoire sans dévier du cap fixés par Anthony."
+      "risque": "Rejet par YouTube pour contenu générique ou répétitif lors de la demande de monétisation en cas de multiplication de modèles automatisés sans patte narrative singulière.",
+      "gravite": "grave",
+      "parade": "Renforcer la contextualisation et les conclusions analytiques portées par la voix du Gardien dans chaque vidéo longue."
     },
     {
-      "risque": "Incapacité à corriger les miniatures/titres des vidéos longues par manque de données CTR.",
-      "gravite": "faible",
-      "parade": "Activer la fonction YouTube Reporting API dans Google Cloud."
+      "risque": "Stagnation des vidéos longues faute de conversion du trafic issu des Shorts.",
+      "gravite": "moyenne",
+      "parade": "Insérer systématiquement un commentaire épinglé incitatif et lier la vidéo longue associée dans YouTube Studio dès qu'un Short perce."
     }
   ],
   "experiences": [
     {
-      "id": "accroche_short_tension_immediate",
-      "nom": "Test d'accroche Short sans introduction",
-      "hypothese": "Supprimer toute formule d'introduction et démarrer par un visuel choc + phrase choc fera monter les vues engagées au-dessus de 60 %.",
-      "mesure": "Part de vues engagées / vues publiques > 60 %",
-      "duree": "3 Shorts de plus de 72 h"
+      "id": "accroche_directe_sans_contexte",
+      "nom": "Accroche immédiate sans transition sur les Shorts",
+      "hypothese": "Commencer le texte par un fait brut sans formule de salutation ni contextualisation fera monter le ratio vues engagées / vues au-dessus de 55 %.",
+      "mesure": "Part des vues engagées (engagedViews / vues) > 55 %",
+      "duree": "3 vidéos de plus de 72 h"
     }
   ],
   "mots_cles": [
-    "Titanic",
     "Tunnel sous la Manche",
-    "Malpasset",
-    "Napoléon",
-    "Histoire de France"
+    "Titanic mystère",
+    "catastrophe historique",
+    "histoire vraie"
   ],
   "demandes_anthony": [
     {
-      "demande": "Activer l'API YouTube Reporting dans la console Google Cloud (console.developers.google.com).",
-      "pourquoi": "Obtenir les impressions et le taux de clic (CTR) indispensables pour analyser la portée des vidéos longues.",
-      "temps": "1 min"
-    },
-    {
-      "demande": "Ajouter le lien « vidéo associée » dans YouTube Studio sur le Short Titanic pour le lier à la vidéo longue Titanic.",
-      "pourquoi": "Créer une passerelle directe pour convertir les vues Shorts en heures de visionnage sur la vidéo longue.",
+      "demande": "Activer la 'YouTube Reporting API' dans la console Google Cloud du projet 350980841613.",
+      "pourquoi": "Débloquer l'accès aux impressions et au taux de clic indispensables pour savoir si un échec vient de la miniature ou du contenu.",
       "temps": "1 min"
     }
   ],
-  "message": "L'algorithme valide la rétention (80.8 %) et la conversion (11 abonnés) sur le Short Tunnel, mais l'accroche initiale doit être renforcée.\nLes 5 autres vidéos ayant moins de 72 h, nous attendons leur stabilisation pour décider.\nMerci d'activer l'API YouTube Reporting dans Google Cloud (1 min) pour récupérer les taux de clic.\nPensez également à lier le Short Titanic à sa vidéo longue dans Studio.",
+  "message": "Le Short du Tunnel prouve que l'algorithme teste nos contenus (960 vues, 11 abonnés), mais plus de la moitié des spectateurs zappent à la 1re seconde. Les longues ont besoin de temps (moins de 72 h) pour être indexées. Anthony doit juste activer l'API Reporting dans Google Cloud en 1 clic pour nous donner les taux de clic.",
   "date": "2026-12-02",
   "portee": "api_desactivee"
 }
