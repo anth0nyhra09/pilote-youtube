@@ -9,6 +9,7 @@ import traceback
 from .config import DATA, Compteur, ids_ignores, log, mock_mode, prompt, sur_disque
 from .gemini import Gemini
 from .orchestre import charger_historique, notifier
+from .statisticien import abonnes_pour_1000, base_engagee, heures_reelles
 from .youtube import YouTube
 
 STATS = DATA / "stats"
@@ -49,7 +50,15 @@ def chiffres_chaine(yt: YouTube, cfg: dict) -> dict:
     essai("28_jours", lambda: _par_type(yt.analytics(d28.isoformat(), fin, m, "creatorContentType")))
     essai("365_jours", lambda: _par_type(yt.analytics(d365.isoformat(), fin, "views,estimatedMinutesWatched",
                                                        "creatorContentType")))
-    essai("90_jours", lambda: _par_type(yt.analytics(d90.isoformat(), fin, "views", "creatorContentType")))
+    # 02/12 : le seuil « vues Shorts » du YPP se compte en vues ENGAGÉES (repli sur les vues publiques si l'API refuse)
+    def _90j() -> dict:
+        try:
+            return _par_type(yt.analytics(d90.isoformat(), fin, "views,engagedViews", "creatorContentType"))
+        except Exception as e:  # noqa: BLE001
+            log(f"  (vues engagées 90 j indisponibles, vues publiques : {str(e)[:100]})")
+            return _par_type(yt.analytics(d90.isoformat(), fin, "views", "creatorContentType"))
+
+    essai("90_jours", _90j)
     essai("sources_trafic_28j", lambda: {x["insightTrafficSourceType"]: int(x["views"]) for x in yt.analytics(
         d28.isoformat(), fin, "views", "insightTrafficSourceType", sort="-views")})
     ignores = ids_ignores()
@@ -64,9 +73,13 @@ def chiffres_chaine(yt: YouTube, cfg: dict) -> dict:
     except Exception:  # noqa: BLE001
         heures = 0.0
     try:
-        vues_shorts = r["90_jours"]["shorts"].get("views", 0)
+        s90 = r["90_jours"]["shorts"]
+        vues_shorts_pub = s90.get("views", 0)
+        engagees_90 = "engagedViews" in s90
+        vues_shorts = s90["engagedViews"] if engagees_90 else vues_shorts_pub
     except Exception:  # noqa: BLE001
-        vues_shorts = 0
+        vues_shorts = vues_shorts_pub = 0
+        engagees_90 = False
     abonnes = int(r["chaine"].get("abonnes") or 0)
     r["monetisation"] = {
         "abonnes": abonnes, "abonnes_objectif": o["abonnes"], "abonnes_pct": round(100 * abonnes / o["abonnes"], 1),
@@ -74,6 +87,8 @@ def chiffres_chaine(yt: YouTube, cfg: dict) -> dict:
         "heures_pct": round(100 * heures / seuil_h, 2),
         "heures_objectif_apres_2027": o["heures_longues_2027"],
         "vues_shorts_90j": int(vues_shorts), "vues_shorts_objectif": o["vues_shorts_90j"],
+        "vues_shorts_90j_base": "engagées" if engagees_90 else "publiques",
+        "vues_shorts_90j_publiques": int(vues_shorts_pub),
         "abonnes_palier1": o.get("abonnes_palier1", 500), "heures_palier1": o.get("heures_palier1", 3000)}
     return r
 
@@ -121,10 +136,11 @@ def autopsie(g: Gemini, videos: list[dict]) -> dict:
         du_type = [v for v in videos if v["type"] == t and not jeune(v)]
         if len(du_type) >= 2:
             # audit 30/11 n°2 : Shorts jugés en abonnés pour 1 000 vues, longues en heures regardées (Anthony)
-            if t == "short":
-                tri = sorted(du_type, key=lambda v: -(1000 * (v.get("abonnes_gagnes") or 0) / max(v.get("vues") or 0, 1)))
-            else:
-                tri = sorted(du_type, key=lambda v: -((v.get("vues") or 0) * (v.get("duree_moy_s") or 0)))
+            if t == "short":  # abonnés pour 1 000 vues ENGAGÉES (même base pour tous les Shorts, 02/12)
+                eng = base_engagee(du_type)
+                tri = sorted(du_type, key=lambda v: -(abonnes_pour_1000(v, eng) or 0))
+            else:  # heures RÉELLES (estimatedMinutesWatched), plus « vues × durée moyenne » (surestimé, 02/12)
+                tri = sorted(du_type, key=lambda v: -(v.get("minutes_regardees") or 0))
             for v in (tri[0], tri[-1]):
                 a_regarder.append((f"https://www.youtube.com/watch?v={v['id']}", 0, min(v.get("duree_s") or 60, 180)))
     try:
@@ -238,8 +254,11 @@ def decortiquer(g: Gemini, conc: dict, n: int = 3) -> list[dict]:
 def _ligne_video(v: dict) -> str:
     d = f"{v['duree_s'] // 60} min" if v.get("duree_s", 0) >= 90 else f"{v.get('duree_s', 0)} s"
     ret = f" | {v['retention_pct']} % regardé, +{v.get('abonnes_gagnes', 0)} abonnés" if "retention_pct" in v else ""
+    h = heures_reelles(v)  # heures réelles (YouTube), jamais « vues × durée moyenne » (02/12)
+    ret += f", {h} h regardées" if "retention_pct" in v and h is not None else ""
+    eng = f" dont {v['vues_engagees']} engagées" if v.get("vues_engagees") is not None else ""
     return (f"{v.get('titre')} | {v.get('chaine', v.get('serie') or v.get('format') or '')} | {d} | "
-            f"{v.get('vues', 0)} vues ({v.get('vues_par_jour', 0)}/jour){ret}")
+            f"{v.get('vues', 0)} vues publiques{eng} ({v.get('vues_par_jour', 0)}/jour){ret}")
 
 
 def lancer(cfg: dict) -> int:

@@ -19,7 +19,8 @@ d'Anthony** en tête de CLAUDE.md (priorité des quotas, audit au moindre doute,
    `PILOTE_MOCK=1 python main.py test`, `PILOTE_MOCK=1 python main.py test-longue`, puis
    `PILOTE_MOCK=1 python tests/test_pannes.py` (en arrière-plan avec nohup : plus de 10 min). `git status` : data/
    inchangé. Jamais `adopter-gardien` en simulation.
-4. Analyse (sans les 4 Shorts « ignorer ») : Shorts jugés en abonnés/1 000 vues ; longues en heures regardées,
+4. Analyse (sans les 4 Shorts « ignorer ») : Shorts jugés en abonnés/1 000 vues ENGAGÉES ; longues en heures RÉELLES
+   (estimatedMinutesWatched, jamais vues × durée moyenne : corrigé le 02/12/2026),
    abonnés, durée moyenne, rétention (30 s, mi-vidéo, fin, décrochages par chapitre), sources. Aucune conclusion sur
    une vidéo de moins de 72 h. Règles prouvées → data/lecons.json « regles » ({regle, pour, preuve, depuis,
    source: "bilan Claude"}, 60 max, jamais contraire à une décision d'Anthony). 3 à 6 `consignes` dans

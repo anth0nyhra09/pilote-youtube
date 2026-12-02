@@ -256,7 +256,10 @@ class Pilote:
 
     def relancer_videos(self) -> None:
         """Le Relanceur : une vidéo longue qui décolle mal après 72 h (jamais avant : règle d'Anthony) reçoit un nouveau titre et la miniature B.
-        Une seule fois par vidéo ; la comparaison se fait en vues par heure avec les autres vidéos longues."""
+        Une seule fois par vidéo ; la comparaison se fait en vues par heure avec les autres vidéos longues.
+        02/12 : ce sont des vues PUBLIQUES des deux côtés (même mesure, donc comparaison juste) ; on ne passe pas aux
+        vues engagées ici : l'API Analytics a 1 à 2 jours de retard, la vidéo cible (72-120 h) serait sous-comptée
+        face à des vidéos plus anciennes complètes, et Anthony veut le Relanceur inchangé (01/12)."""
         r_cfg = self.cfg.get("relance") or {}
         if not r_cfg.get("actif") or not self.yt:
             return
@@ -283,7 +286,7 @@ class Pilote:
             seuil = r_cfg.get("ratio", 0.6) * reference if reference else r_cfg.get("vues_min_48h", 150) / 48
             if vph >= seuil:
                 continue
-            log(f"  Relanceur : « {h.get('titre')} » décolle mal ({vph:.1f} vues/h, seuil {seuil:.1f})")
+            log(f"  Relanceur : « {h.get('titre')} » décolle mal ({vph:.1f} vues publiques/h, seuil {seuil:.1f})")
             r = self._ask("relanceur", f"Ancien titre : {h.get('titre')}\nSujet : {h.get('sujet')}\nFiche : "
                           f"{json.dumps(h.get('fiche') or {}, ensure_ascii=False)[:1500]}\nStatistiques : "
                           f"{vues[h['video_id']]} vues en {age_h(h):.0f} h" + self._ctx("community_manager"))
@@ -338,7 +341,12 @@ class Pilote:
                 for h in self.histo:
                     if h.get("video_id") in stats:
                         h.update(stats[h["video_id"]])
-                        h.update(retention.get(h["video_id"], {}))
+                        frais = retention.get(h["video_id"])
+                        if frais:  # audit 02/12 : jamais un ancien « vues_engagees » avec des abonnés tout frais
+                            for k in ("duree_moy_s", "retention_pct", "abonnes_gagnes", "vues_engagees",
+                                      "minutes_regardees"):
+                                h.pop(k, None)
+                            h.update(frais)
                         h["stats_le"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")
             except Exception as e:  # noqa: BLE001
                 log(f"  ! statistiques YouTube indisponibles : {str(e)[:120]}")
@@ -361,26 +369,34 @@ class Pilote:
                     "lecons": [], "resume": "Pas encore assez de vidéos mesurées : phase de test des formats."}
         maintenant = dt.datetime.now(dt.timezone.utc)
         lignes = []
+        # 02/12 : heures = minutes réellement regardées ; abonnés pour 1 000 vues = vues ENGAGÉES (une seule base pour
+        # toutes les lignes, comme le Statisticien) ; « vues × durée moyenne » surestimait les heures.
+        from . import statisticien
+
+        engagees = statisticien.base_engagee([h for h in mesures[-40:] if "retention_pct" in h])
         for h in mesures[-40:]:
             age = max((maintenant - dt.datetime.fromisoformat(h["publication"].replace("Z", "+00:00"))).total_seconds()
                       / 3600, 1)
             ret = ""
             if "retention_pct" in h:
                 abos = h.get("abonnes_gagnes", 0) or 0
+                p1000 = statisticien.abonnes_pour_1000(h, engagees)
                 ret = (f" | rétention {h['retention_pct']} % ({h.get('duree_moy_s')} s) | +{abos} abonnés "
-                       f"({1000 * abos / max(h['vues'], 1):.1f} pour 1 000 vues)")
-                if h.get("duree_moy_s") is not None:
-                    ret += f" | {h['vues'] * h['duree_moy_s'] / 3600:.1f} h regardées"
+                       f"({p1000 if p1000 is not None else '?'} pour 1 000 {'vues engagées' if engagees else 'vues publiques'})")
+                heures = statisticien.heures_reelles(h)
+                if heures is not None:
+                    ret += f" | {heures:.1f} h regardées"
             jeune = " | MOINS DE 72 H : ne prouve rien" if age < 72 else ""
             fmt = h.get("format")
             if fmt == "satellite":
                 fmt = f"{h.get('style') or '?'} (satellite {h.get('satellite_type') or '?'})"
             lignes.append(f"{fmt} | modèle {h.get('modele') or '?'} | {h.get('theme')} | {h.get('titre')} | "
-                          f"{age:.0f} h | {h['vues']} vues ({h['vues'] / age:.1f}/h) | {h.get('likes', 0)} likes | "
+                          f"{age:.0f} h | {h['vues']} vues publiques ({h['vues'] / age:.1f}/h) | {h.get('likes', 0)} likes | "
                           f"{h.get('commentaires', 0)} comm.{ret}{jeune}")
         a = self._ask("analyste", f"Type : {'vidéos longues' if self.type_video == 'longue' else 'Shorts'}\n"
                       "Formats : " + ", ".join(ids_formats) + "\n\nVidéos (format | modèle | thème | titre | âge | "
-                      "vues | likes | commentaires | rétention | abonnés | heures) :\n" + "\n".join(lignes)
+                      "vues publiques | likes | commentaires | rétention | abonnés | heures réelles) :\n"
+                      + "\n".join(lignes)
                       + f"\n\nCe tour-ci est un tour d'{'EXPLORATION' if explorer else 'EXPLOITATION'}." + self._ctx())
         if a.get("format_conseille") not in ids_formats:
             a["format_conseille"] = random.choice(ids_formats)

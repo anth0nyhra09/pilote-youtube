@@ -49,7 +49,9 @@ def releves() -> list[dict]:
             if mo:
                 pts[f.stem] = {"date": f.stem, "abonnes": int(mo.get("abonnes") or 0),
                                "heures": float(mo.get("heures_longues_365j") or 0),
-                               "vues_shorts_90j": int(mo.get("vues_shorts_90j") or 0)}
+                               "vues_shorts_90j": int(mo.get("vues_shorts_90j") or 0),
+                               # 02/12 : le YPP compte les vues ENGAGÉES ; les relevés d'avant sont en vues publiques
+                               "vues_shorts_90j_base": mo.get("vues_shorts_90j_base") or "publiques"}
     return [pts[k] for k in sorted(pts)]
 
 
@@ -159,7 +161,8 @@ def _texte_tableau(t: dict) -> str:
     a, rs = t["actuel"], t["rythme_par_semaine"]
     lignes = [f"Relevés disponibles : {t['releves']} (date {t['date']})",
               f"Abonnés : {a['abonnes']} (+{rs['abonnes']}/semaine) | heures longues 12 mois : {a['heures']:g} "
-              f"(+{rs['heures_longues']}/semaine) | vues Shorts 90 j : {a['vues_shorts_90j']}"]
+              f"(+{rs['heures_longues']}/semaine) | vues Shorts 90 j ({a.get('vues_shorts_90j_base', 'publiques')}) : "
+              f"{a['vues_shorts_90j']}"]
     for palier, nom in (("palier1", "Palier 1 YouTube"), ("complet", "Monétisation complète")):
         s, p = t["seuils"][palier], t["previsions"][palier]
         vues = f"{s['vues_shorts_90j']:,}".replace(",", " ")

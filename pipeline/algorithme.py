@@ -404,7 +404,7 @@ def signaux(cfg: dict, yt, videos: list[dict] | None, histo: list[dict]) -> dict
         minutes = _num(m.get("estimatedMinutesWatched")) if m else None
         duree_moy = _num(m.get("averageViewDuration")) if m else _num(v.get("duree_moy_s"))
         abos = _num(m.get("subscribersGained")) - _num(m.get("subscribersLost")) if m else _num(v.get("abonnes_gagnes"))
-        base = eng or vues
+        base = vues if eng is None else eng  # audit 02/12 : 0 vue engagée ne retombe plus en silence sur les vues publiques
         x = {"id": v["id"], "titre": v.get("titre"), "type": v.get("type") or ("short" if (v.get("duree_s") or 0) <= 180 else "longue"),
              "publie": str(v.get("publie"))[:10], "age_h": age_h, "age_j": round((age_h or 0) / 24, 1),
              "duree_s": v.get("duree_s"), "format": h.get("format") or v.get("format"),

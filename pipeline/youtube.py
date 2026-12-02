@@ -311,25 +311,65 @@ class YouTube:
         log("  ✓ sous-titres en ligne")
         return True
 
+    # Variantes demandées à l'API Analytics, de la plus complète à la plus ancienne (02/12) : depuis le 24/08/2026 les
+    # vues PUBLIQUES (« views ») comptent dès la 1re image, alors que durée moyenne, % regardé, abonnés gagnés et YPP
+    # sont en vues ENGAGÉES (« engagedViews »). Si l'API refuse une métrique, on retombe sur la variante suivante.
+    METRIQUES_RETENTION = (
+        "views,engagedViews,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,subscribersGained",
+        "views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,subscribersGained",
+        "views,averageViewDuration,averageViewPercentage,subscribersGained",
+    )
+
+    @staticmethod
+    def ligne_retention(r: dict) -> dict:
+        """Une ligne du rapport (colonne → valeur) devient les champs stockés pour la vidéo.
+        vues_engagees / minutes_regardees n'existent que si l'API les a données (jamais inventées)."""
+        out = {}
+        if r.get("averageViewDuration") is not None:  # audit 02/12 : une valeur absente n'est jamais transformée en 0
+            out["duree_moy_s"] = round(float(r["averageViewDuration"]))
+        if r.get("averageViewPercentage") is not None:
+            out["retention_pct"] = round(float(r["averageViewPercentage"]), 1)
+        if r.get("subscribersGained") is not None:
+            out["abonnes_gagnes"] = int(float(r["subscribersGained"]))
+        if r.get("engagedViews") is not None:
+            out["vues_engagees"] = int(float(r["engagedViews"]))
+        if r.get("estimatedMinutesWatched") is not None:
+            out["minutes_regardees"] = round(float(r["estimatedMinutesWatched"]), 1)
+        return out
+
     def retention(self, ids: list[str]) -> dict[str, dict]:
-        """Durée moyenne regardée et % moyen regardé (YouTube Analytics). Vide si l'autorisation manque."""
+        """Durée moyenne regardée, % moyen regardé, abonnés gagnés, VUES ENGAGÉES et MINUTES réellement regardées
+        (YouTube Analytics). Vide si l'autorisation manque."""
         if mock_mode() or not ids:
             return {}
         out = {}
         try:
             for k in range(0, len(ids), 40):
-                r = requests.get("https://youtubeanalytics.googleapis.com/v2/reports", headers=self._h(), timeout=30,
-                                 params={"ids": "channel==MINE", "startDate": "2025-01-01",
-                                         "endDate": dt.date.today().isoformat(),
-                                         "metrics": "views,averageViewDuration,averageViewPercentage,subscribersGained",
-                                         "dimensions": "video", "filters": "video==" + ",".join(ids[k:k + 40]),
-                                         "maxResults": 200})
-                if r.status_code != 200:
-                    log(f"  (rétention indisponible : HTTP {r.status_code})")
+                lignes, dernier = None, ""
+                for metrics in self.METRIQUES_RETENTION:
+                    r = requests.get("https://youtubeanalytics.googleapis.com/v2/reports", headers=self._h(),
+                                     timeout=30,
+                                     params={"ids": "channel==MINE", "startDate": "2025-01-01",
+                                             "endDate": dt.date.today().isoformat(), "metrics": metrics,
+                                             "dimensions": "video", "filters": "video==" + ",".join(ids[k:k + 40]),
+                                             "maxResults": 200})
+                    if r.status_code == 200:
+                        j = r.json()
+                        noms = [c["name"] for c in j.get("columnHeaders", [])]
+                        lignes = [dict(zip(noms, ligne)) for ligne in j.get("rows") or []]
+                        break
+                    dernier = f"HTTP {r.status_code}"
+                    # audit 02/12 : on ne change de variante que si l'API REFUSE une métrique (400) ; une autorisation
+                    # absente (401/403), un quota (429) ou une panne (5xx) ne se règlent pas en demandant moins.
+                    if r.status_code != 400:
+                        break
+                    log(f"  (rétention : variante refusée, repli : {r.text[:100]})")
+                if lignes is None:
+                    log(f"  (rétention indisponible : {dernier})")
                     return out
-                for vid, _v, duree, pct, abos in r.json().get("rows") or []:
-                    out[vid] = {"duree_moy_s": round(float(duree)), "retention_pct": round(float(pct), 1),
-                                "abonnes_gagnes": int(abos)}
+                for x in lignes:
+                    if x.get("video"):
+                        out[x["video"]] = self.ligne_retention(x)
         except Exception as e:  # noqa: BLE001
             log(f"  (rétention indisponible : {str(e)[:100]})")
         return out

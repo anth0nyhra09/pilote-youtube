@@ -572,3 +572,20 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   veilleurs, et `popularite.vidiq_volume` TRANCHE le verdict (≥ 20 000/mois ok, ≥ 5 000 faible, sinon non) ; fichier
   absent ou vieux de plus de 4 jours = ancien système (YouTube + Wikipédia). Seuils `vidiq_ok` / `vidiq_faible` dans
   popularite.DEFAUT.
+
+- 02/12/2026 (11 h) — **Heures réelles et vues engagées** (tâche programmée « Expert algorithme : 1re analyse + heures réelles »).
+  Piège corrigé : depuis le 24/08/2026 les vues publiques comptent dès la 1re image, mais durée moyenne, % regardé, abonnés
+  et YPP sont en vues engagées → `heures = vues × durée moyenne` SURESTIMAIT et « abonnés/1 000 vues » SOUS-ESTIMAIT.
+  - `youtube.retention()` demande `engagedViews` + `estimatedMinutesWatched` (3 variantes ; repli seulement sur HTTP 400),
+    stocke `vues_engagees` et `minutes_regardees` (jamais de valeur inventée, `ligne_retention()`).
+  - `statisticien.py` : heures = minutes / 60 ; abonnés/1 000 sur vues engagées ; « vues publiques » gardées ; UNE base par
+    tableau (si une vidéo n'a pas ses vues engagées, toutes retombent sur les vues publiques → avant/après jamais mélangés).
+    Même correction dans l'Analyste (`orchestre._analyste_formats`), l'Autopsie (tri), `_ligne_video`, et vues Shorts 90 j du
+    bilan en `engagedViews` (clés `vues_shorts_90j_base` / `_publiques`, affichées par le business manager).
+  - Inchangés volontairement : Relanceur (vues publiques des deux côtés ; Analytics a 1-2 j de retard, Anthony 01/12 : « inchangé »),
+    `business.py` (heures longues déjà en `estimatedMinutesWatched`), `mock.py` (rétention vide en simulation, test dédié).
+  - Pas d'expérience `heures_reelles` : correction de mesure, les deux groupes sont recalculés pareil (note dans config.yaml).
+  - Prompts `analyste` et `statisticien` + BILAN_CLAUDE.md mis à jour. Nouveau test `tests/test_heures.py` (17 contrôles).
+  - 2 audits (sous-agent, lecture seule) : 1er = 2 bugs mineurs (repli sur toute erreur HTTP, `null` devenu 0) corrigés + ancien
+    `vues_engagees` écrasé à chaque relevé + `algorithme.py` (`eng or vues`) ; 2e = 0 problème. Simulations OK (test, test-longue,
+    bilan), `data/` inchangé. Les relevés actuels n'ont pas encore `minutes_regardees` : « heures » apparaît au prochain relevé.

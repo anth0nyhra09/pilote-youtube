@@ -1,6 +1,8 @@
 """Statisticien : les chiffres exacts de la chaîne, calculés par le code (jamais par l'IA), puis interprétés.
 
-- Par vidéo : âge, vues par jour, % regardé, durée moyenne regardée, abonnés pour 1 000 vues, heures regardées.
+- Par vidéo : âge, vues publiques par jour, % regardé, durée moyenne regardée, abonnés pour 1 000 vues ENGAGÉES,
+  heures réellement regardées (estimatedMinutesWatched / 60, jamais « vues × durée moyenne » : surestimé depuis le
+  24/08/2026, voir mesures()).
 - Expériences (config.yaml → statistiques.experiences) : comparaison AVANT / APRÈS un changement (ex. Shorts
   d'au moins 1 minute depuis le 30/11), en médianes, seulement sur des vidéos de plus de 72 h.
 - Vidéos longues : courbe de rétention (où les spectateurs décrochent, à la seconde et au chapitre près),
@@ -16,8 +18,9 @@ import statistics
 from .config import DATA, ids_ignores, log, prompt, sur_disque
 
 SORTIE = DATA / "stats" / "analyse.json"
-METRIQUES = {"vues_par_jour": "vues/jour", "retention_pct": "% regardé", "duree_moy_s": "s regardées en moyenne",
-             "abonnes_1000": "abonnés pour 1 000 vues", "duree_s": "durée de la vidéo (s)"}
+METRIQUES = {"vues_par_jour": "vues publiques/jour", "retention_pct": "% regardé", "duree_moy_s": "s regardées en moyenne",
+             "abonnes_1000": "abonnés pour 1 000 vues", "duree_s": "durée de la vidéo (s)",
+             "heures": "heures regardées (réelles)"}
 
 
 def _lire(f, defaut):
@@ -32,9 +35,35 @@ def _mmss(s: float) -> str:
     return f"{s // 60}:{s % 60:02d}"
 
 
+# --- Mesures corrigées le 02/12/2026 -----------------------------------------------------------------------
+# Depuis le 24/08/2026, les vues PUBLIQUES (« vues ») comptent dès la 1re image ; durée moyenne, % regardé, abonnés
+# gagnés et YPP sont mesurés sur les vues ENGAGÉES. Donc : « vues × durée moyenne » SURESTIME les heures, et
+# « abonnés / vues publiques » SOUS-ESTIME la conversion. On utilise les minutes réellement regardées (YouTube) et
+# les vues engagées. Une seule base pour TOUTES les vidéos d'un même tableau (jamais un mélange ancien / nouveau).
+def base_engagee(videos: list[dict]) -> bool:
+    """Vrai si toutes les vidéos qui ont un relevé Analytics donnent leurs vues engagées ; sinon on garde les vues
+    publiques pour toutes (relevé ancien ou API qui refuse « engagedViews »)."""
+    avec = [v for v in videos if v.get("abonnes_gagnes") is not None or v.get("duree_moy_s") is not None]
+    return bool(avec) and all(v.get("vues_engagees") is not None for v in avec)
+
+
+def heures_reelles(v: dict) -> float | None:
+    """Heures réellement regardées (estimatedMinutesWatched / 60) ; None si YouTube ne les a pas données."""
+    m = v.get("minutes_regardees")
+    return round(float(m) / 60, 2) if m is not None else None
+
+
+def abonnes_pour_1000(v: dict, engagees: bool) -> float | None:
+    """Abonnés gagnés pour 1 000 vues (engagées si `engagees`, sinon publiques)."""
+    abos = v.get("abonnes_gagnes")
+    vues = v.get("vues_engagees") if engagees else v.get("vues")
+    return round(1000 * abos / vues, 1) if abos is not None and vues else None
+
+
 def mesures(videos: list[dict], aujourd: dt.date | None = None) -> list[dict]:
     """Indicateurs calculés pour chaque vidéo (dernier relevé de data/stats)."""
     aujourd = aujourd or dt.date.today()
+    engagees = base_engagee(videos)
     out = []
     for v in videos:
         try:
@@ -67,11 +96,18 @@ def mesures(videos: list[dict], aujourd: dt.date | None = None) -> list[dict]:
             m["age_h"] = max(age_j - 1, 0) * 24
         if v.get("retention_pct") is not None:
             m["retention_pct"] = v["retention_pct"]
+        m["vues_publiques"] = vues
+        if v.get("vues_engagees") is not None:
+            m["vues_engagees"] = v["vues_engagees"]
         if v.get("duree_moy_s") is not None:
             m["duree_moy_s"] = v["duree_moy_s"]
-            m["heures"] = round(vues * v["duree_moy_s"] / 3600, 2)
-        if v.get("abonnes_gagnes") is not None and vues:
-            m["abonnes_1000"] = round(1000 * v["abonnes_gagnes"] / vues, 1)
+        h = heures_reelles(v)
+        if h is not None:
+            m["heures"] = h
+        ab = abonnes_pour_1000(v, engagees)
+        if ab is not None:
+            m["abonnes_1000"] = ab
+            m["abonnes_1000_base"] = "vues engagées" if engagees else "vues publiques"
         out.append(m)
     return out
 
@@ -198,16 +234,24 @@ def tableau(cfg: dict, yt=None, videos: list[dict] | None = None) -> dict:
                     log(f"  ! statisticien, {cle} de {v.get('id')} : {str(e)[:120]}")
         longues.append(d)
     return {"date": dt.date.today().isoformat(), "releve_du": rel.get("date"), "videos": ms,
+            "base_abonnes_1000": "vues engagées" if base_engagee(videos) else "vues publiques",
             "experiences": experiences(cfg, ms), "longues": longues}
 
 
 def _texte(t: dict) -> str:
-    l = [f"Relevé du {t.get('releve_du')} (chiffres exacts, calculés par le code)", "", "# Vidéos"]
+    base = t.get("base_abonnes_1000") or "vues publiques"
+    l = [f"Relevé du {t.get('releve_du')} (chiffres exacts, calculés par le code)",
+         "Mesures : « vues publiques » comptent dès la 1re image (depuis le 24/08/2026) ; les « vues engagées », la "
+         "durée moyenne, le % regardé et les abonnés gagnés sont mesurés sur les vues engagées. Heures = minutes "
+         f"réellement regardées (YouTube). Abonnés pour 1 000 vues = calculés sur les {base}"
+         + ("" if base == "vues engagées" else " (relevé sans vues engagées : base identique pour toutes les vidéos)")
+         + ".", "", "# Vidéos"]
     for m in t["videos"][-25:]:
+        eng = f" ({m['vues_engagees']} engagées)" if m.get("vues_engagees") is not None else ""
         l.append(f"- [{m['type']}] {m['publie']} ({m['age_j']} j)"
                  + (" MOINS DE 72 H, ne prouve rien" if m.get("age_h", 999) < 72 else "")
                  + f" « {m['titre']} » {m.get('duree_s')} s | "
-                 f"{m['vues']} vues, {m['vues_par_jour']}/jour | {m.get('retention_pct', '?')} % regardé, "
+                 f"{m['vues']} vues publiques{eng}, {m['vues_par_jour']}/jour | {m.get('retention_pct', '?')} % regardé, "
                  f"{m.get('duree_moy_s', '?')} s en moyenne | {m.get('abonnes_1000', '?')} abonnés/1 000 vues | "
                  f"{m.get('heures', '?')} h regardées | format {m.get('format') or '?'}"
                  + (f" (style {m['style']})" if m.get("style") and m.get("style") != m.get("format") else "")
@@ -229,7 +273,7 @@ def _texte(t: dict) -> str:
     l += ["", "# Vidéos longues"]
     for d in t["longues"] or []:
         c = d.get("courbe") or {}
-        l.append(f"- « {d.get('titre')} » ({d.get('age_j')} j) : {d.get('vues')} vues, {d.get('heures', '?')} h "
+        l.append(f"- « {d.get('titre')} » ({d.get('age_j')} j) : {d.get('vues')} vues publiques, {d.get('heures', '?')} h "
                  f"regardées, {d.get('retention_pct', '?')} % regardé")
         if c:
             l.append(f"    encore là à 30 s : {c['restent_30s_pct']} % ; à mi-vidéo : {c['restent_mi_video_pct']} % ; "
