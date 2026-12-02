@@ -608,3 +608,5 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   aligné sur le cap (plus de « faits méconnus »). Tests : `test_algorithme` 18 contrôles, `test_heures` 17.
   **Reste à faire par Anthony (1 min)** : activer « YouTube Reporting API » : https://console.cloud.google.com/apis/library/youtubereporting.googleapis.com?project=pilote-youtube-516212
   (compte Google de la chaîne, « Activer », gratuit). Ensuite les rapports arrivent sous ~48 h (état « en_attente » = normal).
+
+- 02/12/2026 (19 h 40) — Anthony s'inquiète : longue Titanic « 2 vues dont les siennes », Short du jour « 1 vue, la sienne ». Relevé `verif-youtube` (19 h 36) : longue Titanic xesjxtFBEyA = 2 vues à 26 h ; Short Titanic TFE2NvNemMU = 9 vues à 25 h ; Short du 02/12 (pgJk-6DlQBM) = 0 vue à 12 h ; chaîne 13 abonnés, 4 503 vues (+17 en 21 h). Tendance des Shorts récents : Tunnel 1 153 → Malpasset 41 → Titanic 9 → 0. Toutes < 72 h : pas de réaction (directive du 01/12), prochain point le 04/12 avec `verif-youtube`. À regarder au 04/12 : « Vu vs balayé » et impressions (API Reporting encore à activer par Anthony).
