@@ -816,7 +816,7 @@
     "type": "short",
     "date": "2026-12-03",
     "heure": "15:31",
-    "statut": "programmee",
+    "statut": "publiee",
     "jour_utc": "2026-12-03",
     "format": "teaser",
     "theme": "Mont-Saint-Michel secret",
@@ -838,7 +838,6 @@
     "url": "https://youtube.com/shorts/nGcZnL3WSIY",
     "publication": "2026-12-03T17:30:00Z",
     "traductions": false,
-    "commentaire_en_attente": "La vidéo complète est ici 👉 https://youtu.be/7nRPgXbfI3s\nSavais-tu que Victor Hugo s'était mis dans une colère noire en découvrant cet endroit ? Dis-le-moi en commentaire !",
     "temps_s": 396,
     "neurones": 2689
   }
