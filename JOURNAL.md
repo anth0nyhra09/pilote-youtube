@@ -663,3 +663,8 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   Plan : (a) Short du 03/12 18 h 30 = 1er Short « ~40 s » avec `_raccourcir` (contrôle de longueur) ; (b) analyse détaillée de chaque vidéo à 24 h
   (tâche programmée proposée à Anthony, en attente de son accord : une analyse chaque soir à 19 h 40, corrections, journal) ; (c) 04/12 : 1er point
   sur les Shorts > 24 h et sur les impressions de la longue (API Reporting).
+
+- 03/12/2026 (8 h 30) — Analyse vidIQ avant production : **crédits vidIQ épuisés (0/150, retour le 13/12 vers 18 h)**.
+  data/vidiq_sujets.json : 2 volumes mesurés (Seconde Guerre mondiale 47 476, Préhistoire 12 625 ; `countryVolume` FR) ;
+  9 autres sujets très connus à `null` (choisis par Claude, non mesurés : le code les juge par YouTube + Wikipédia).
+  « tendance: stable » par défaut (mode rising sans données). Jusqu'au 13/12, pas de nouvelle mesure vidIQ possible.
