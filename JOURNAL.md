@@ -673,3 +673,24 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   commentaire en attente jusqu'au prochain lancement d'une production (Short de 18 h 30 → vers 20 h 47). De plus un envoi
   refusé était perdu. Corrigé : workflow `premier_commentaire.yml` (commande `main.py premier-commentaire`) lancé par
   `reveil.yml` à 17 h 45, 18 h 45 et 19 h 15 ; refus = retenté pendant 48 h puis alerte Telegram. Pas d'épinglage.
+
+## 03/12/2026 (19 h 50) — Revue des tâches programmées Claude + bilan 72 h du Short du 30/11
+- Anthony : vérifier doublons, tâches inutiles, précision → « ok pour tout, au boulot ». Aucun doublon.
+- **Analyse vidIQ : le mardi seulement** (8 h 20), 5 recherches au plus (gratuit = 150 crédits/mois). 0 crédit jusqu'au
+  13/12 vers 18 h → 1re analyse utile le 15/12. Fichier du 03/12 valable jusqu'au 07/12, puis YouTube + Wikipédia.
+- **BILAN_CLAUDE.md = procédure unique** du bilan du lundi ET du rattrapage (l'ancienne consigne du lundi jugeait tout
+  à 72 h et ignorait des décisions récentes). Ajouts : bilan.yml bien parti, commentaires et premier commentaire,
+  Expert algorithme, expériences, critiques des spectateurs, gel jusqu'au 14/12, clé cron-job.org.
+- Rattrapage du bilan remis sur lun/mar/mer 14 h 37 comme prévu par la directive 4 (il n'était plus que le mardi).
+- Les tâches liées au dépôt préviennent Anthony si l'accès est refusé (refusé 2 fois le 03/12 vers 19 h).
+- Rappel créé : 15/11/2027, renouveler la clé « reveil » de cron-job.org. Les 16 tâches terminées sont conservées.
+- **Bilan 72 h Malpasset** (la tâche prévue le 03/12 à 19 h n'est jamais partie : conversation d'origine disparue) :
+  41 vues à 73 h, 16 vues engagées, 63,8 % regardé (49 s sur 77), 0 abonné, 4 « j'aime ». Repère Tunnel (37 s) :
+  1 162 vues à 101 h, 520 engagées, 76,3 % regardé, ~11 abonnés. Engagement relevé à 14 h 34, vues à 19 h 43.
+  Pas de nouvelle règle (1 vidéo) : `shorts_duree` tranchera. Réponses aux commentaires depuis la nouvelle consigne :
+  1 seule (Titanic, 02/12), courte et naturelle.
+- Chaîne à 19 h 43 : 14 abonnés, 4 609 vues.
+- À traiter au bilan du 07/12 : spectateur critique la longue Titanic (voix qui change, noms mal prononcés, images sans
+  rapport, opérateur radio salarié de Marconi et non de la White Star).
+- En attente d'Anthony : point du 04/12 (impressions Titanic, Shorts de 24 h) non programmé (création refusée par le
+  contrôle d'autorisations) ; analyse quotidienne à 19 h 40 proposée le 02/12, jamais créée.

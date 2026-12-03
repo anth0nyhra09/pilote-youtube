@@ -49,7 +49,7 @@
   « satellites » (résumé d'UN point fort / complément inédit, 2 par longue au plus, `config.yaml → satellites`,
   prompt `programmateur_satellite`), style imposé à tour de rôle (POV / avant-après, expérience `styles_short`) ;
   Short « tendance » seulement sans longue récente. Étude vidIQ des longues :
-  `data/connaissances/tendances_longues.md` (à refaire au bilan du lundi).
+  `data/connaissances/tendances_longues.md` (refaite seulement si le quota vidIQ le permet, voir BILAN_CLAUDE.md).
 - Le Gardien des Faits Cachés (fictif, déclaré) présente les vidéos longues ; il est aussi l'avatar, la bannière et
   le filigrane de la chaîne. Politique YouTube 2026 : structures variées, un apport original par vidéo, IA déclarée.
 
@@ -175,4 +175,9 @@
   L'API ne permet ni « j'aime » ni cœur sur un commentaire : c'est Anthony, dans l'appli YouTube Studio.
 - `bilan.yml` : bilan le lundi 6 h 41 (stats, Statisticien, Autopsie, Coach, Décortiqueur, Expert algorithme, Stratège → Telegram) ; un push de
   `data/bilan/message.md` envoie ce message sur Telegram.
-- Tâche programmée Claude « Bilan hebdo chaîne Faits Cachés » : lundi 10 h 23, relit tout, corrige, ajuste, rend compte.
+- `reveil.yml` (appelé toutes les 15 min par cron-job.org) lance les créneaux à l'heure ; `premier_commentaire.yml` poste
+  le premier commentaire juste après la sortie.
+- Tâches programmées Claude : « Bilan hebdo chaîne Faits Cachés » (lundi 10 h 23) et son rattrapage (lun/mar/mer
+  14 h 37), **procédure unique dans `BILAN_CLAUDE.md`** ; « Analyse vidIQ du mardi » (mardi 8 h 20, 5 recherches au
+  plus : vidIQ gratuit = 150 crédits/mois). Toute tâche qui n'accède pas au dépôt doit prévenir Anthony, jamais finir
+  en silence.
