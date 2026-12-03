@@ -668,3 +668,8 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   data/vidiq_sujets.json : 2 volumes mesurés (Seconde Guerre mondiale 47 476, Préhistoire 12 625 ; `countryVolume` FR) ;
   9 autres sujets très connus à `null` (choisis par Claude, non mesurés : le code les juge par YouTube + Wikipédia).
   « tendance: stable » par défaut (mode rising sans données). Jusqu'au 13/12, pas de nouvelle mesure vidIQ possible.
+
+- 03/12/2026 (19 h 15) — **Premier commentaire en retard** (signalé par Anthony). Cause : une vidéo programmée gardait son
+  commentaire en attente jusqu'au prochain lancement d'une production (Short de 18 h 30 → vers 20 h 47). De plus un envoi
+  refusé était perdu. Corrigé : workflow `premier_commentaire.yml` (commande `main.py premier-commentaire`) lancé par
+  `reveil.yml` à 17 h 45, 18 h 45 et 19 h 15 ; refus = retenté pendant 48 h puis alerte Telegram. Pas d'épinglage.

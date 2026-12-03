@@ -1132,10 +1132,8 @@ class PiloteLong(Pilote):
                                                 f"Les dossiers « {entree['serie']} » du Gardien des Faits Cachés.")
                     entree["sous_titres"] = self.yt.sous_titres(vid, srt)
                     entree["traductions"] = traduire(self, vid, meta, longue=True)
-                    if quand:
+                    if quand or not self.yt.commenter(vid, meta.get("commentaire")):
                         entree["commentaire_en_attente"] = meta.get("commentaire")
-                    else:
-                        self.yt.commenter(vid, meta.get("commentaire"))
                     if mock_mode():
                         entree["statut"] = "test"
             entree["temps_s"] = round(time.time() - t0)

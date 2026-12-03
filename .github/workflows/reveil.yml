@@ -41,4 +41,6 @@ jobs:
           esac
           if dans 15 17 || dans 20 47; then lancer pilote.yml '{"ref":"main","inputs":{"quoi":"short"}}'; fi
           if dans 10 13 || dans 21 29; then lancer commentaires.yml '{"ref":"main"}'; fi
+          # 1er commentaire : 15 min après les sorties (17 h 30, 18 h 30), puis un passage de secours à 19 h 15
+          if dans 17 45 || dans 18 45 || dans 19 15; then lancer premier_commentaire.yml '{"ref":"main"}'; fi
           echo "Fin du réveil."

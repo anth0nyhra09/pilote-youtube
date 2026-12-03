@@ -220,14 +220,15 @@ class YouTube:
             raise RuntimeError(f"YouTube a forcé la vidéo d'essai en « {vis} » : demander l'audit de l'API (voir INSTALL)")
         return "envoi autorisé (vidéo d'essai non répertoriée, supprimée aussitôt)"
 
-    def _commenter_brut(self, video_id: str, texte: str) -> None:
+    def _commenter_brut(self, video_id: str, texte: str) -> bool:
         if mock_mode() or not texte:
-            return
+            return True  # rien à poster : ne pas garder en attente
         r = requests.post(f"{API}/commentThreads", params={"part": "snippet"}, headers=self._h(), timeout=30,
                           json={"snippet": {"videoId": video_id,
                                             "topLevelComment": {"snippet": {"textOriginal": texte[:9500]}}}})
         if r.status_code >= 300:
             log(f"  ! premier commentaire non posté ({r.status_code}) : {r.text[:150]}")
+        return r.status_code < 300
 
     # ------------------------------------------------------------------ commentaires des spectateurs
     @staticmethod
@@ -548,13 +549,14 @@ class YouTube:
 
     # audit 30/11 n°2 : après l'envoi de la vidéo, un délai réseau sur ces appels secondaires ne doit pas faire croire
     # que la vidéo n'est pas publiée (ni faire perdre playlist, traductions et commentaire épinglé)
-    def commenter(self, video_id: str, texte: str) -> None:
+    def commenter(self, video_id: str, texte: str) -> bool:
         try:
-            self._commenter_brut(video_id, texte)
+            return self._commenter_brut(video_id, texte)
         except CleRefusee:
             raise
         except Exception as e:  # noqa: BLE001
             log(f"  ! premier commentaire non posté : {str(e)[:150]}")
+            return False
 
     def miniature(self, video_id: str, jpg: Path) -> bool:
         try:

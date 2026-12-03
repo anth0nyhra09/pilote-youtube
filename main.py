@@ -382,6 +382,7 @@ def main() -> int:
     sub.add_parser("popularite", help="calibrage : popularité mesurée de nos sujets passés et de sujets repères")
     sub.add_parser("corriger", help="applique data/corrections.json (fautes dans titre/description déjà en ligne)")
     sub.add_parser("commentaires", help="répond aux commentaires des spectateurs (voix du Gardien)")
+    sub.add_parser("premier-commentaire", help="poste le 1er commentaire des vidéos qui viennent de sortir")
     sub.add_parser("statisticien", help="chiffres exacts, expériences avant/après, courbes de rétention")
     sub.add_parser("algorithme", help="Expert algorithme YouTube : signaux réels, diagnostic, consignes par agent")
     sub.add_parser("bilan")
@@ -492,6 +493,18 @@ def main() -> int:
 
         cfg = load_config()
         commentaires.lancer(cfg, Gemini(cfg, Compteur(0)))
+        return 0
+    if a.cmd == "premier-commentaire":
+        from pipeline.config import mock_mode
+        from pipeline.orchestre import charger_historique, poster_commentaires, sauver_historique
+        from pipeline.youtube import YouTube
+
+        if mock_mode():
+            log("simulation : rien à poster")
+            return 0
+        histo = charger_historique()
+        log(f"{poster_commentaires(YouTube(), histo)} commentaire(s) posté(s)")
+        sauver_historique(histo)
         return 0
     if a.cmd == "statisticien":
         from pipeline import statisticien

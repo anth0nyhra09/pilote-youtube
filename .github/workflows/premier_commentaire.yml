@@ -1,0 +1,52 @@
+name: Premier commentaire
+
+# Poste le commentaire de la chaîne juste après la sortie de chaque vidéo (lancé par reveil.yml).
+# À la demande : modifier commandes/commentaire.txt et pousser sur main.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["commandes/commentaire.txt"]
+
+permissions:
+  contents: write
+
+# même groupe que le pilote : ils écrivent tous les deux dans l'historique
+concurrency:
+  group: pilote
+  cancel-in-progress: false
+
+jobs:
+  commenter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Outils
+        run: pip install -q -r requirements.txt
+
+      - name: Poster le premier commentaire
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python main.py premier-commentaire
+
+      - name: Mémoriser
+        if: always()
+        run: |
+          git config user.name "pilote-youtube"
+          git config user.email "pilote-youtube@users.noreply.github.com"
+          git add data/historique.json
+          git diff --cached --quiet || git commit -q -m "Premier commentaire $(date -u +%F_%H%M)"
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push -q && break; git rebase --abort 2>/dev/null; sleep $((i * 5)); done

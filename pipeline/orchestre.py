@@ -75,6 +75,28 @@ def _fiche_satellite(fiche: dict, total: int = 6000) -> str:
     return json.dumps(court, ensure_ascii=False)[:total]
 
 
+def poster_commentaires(yt, histo: list, maintenant: dt.datetime | None = None) -> int:
+    """Poste le 1er commentaire des vidéos dont l'heure de publication est passée (workflow premier_commentaire.yml,
+    et en secours à chaque production). Un envoi refusé reste en attente et est retenté pendant 48 h."""
+    maintenant = maintenant or dt.datetime.now(dt.timezone.utc)
+    postes = 0
+    for h in histo:
+        if not (h.get("commentaire_en_attente") and h.get("video_id") and h.get("publication")):
+            continue
+        pub = dt.datetime.fromisoformat(h["publication"].replace("Z", "+00:00"))
+        if pub > maintenant or h.get("statut") == "reserve":
+            continue
+        h["statut"] = "publiee"
+        if yt.commenter(h["video_id"], h["commentaire_en_attente"]):
+            del h["commentaire_en_attente"]
+            postes += 1
+            log(f"  ✓ premier commentaire posté : {h.get('titre')}")
+        elif maintenant - pub > dt.timedelta(hours=48):
+            del h["commentaire_en_attente"]
+            notifier(f"⚠️ Premier commentaire jamais posté : {h.get('titre')} ({h.get('url')})")
+    return postes
+
+
 class Pilote:
     """Équipe des Shorts (la classe PiloteLong, dans longue.py, en hérite pour les vidéos longues)."""
     type_video = "short"
@@ -222,15 +244,13 @@ class Pilote:
             return
         maintenant = dt.datetime.now(dt.timezone.utc)
         a_verifier = []
+        poster_commentaires(self.yt, self.histo, maintenant)
         for h in self.histo:
             if not (h.get("video_id") and h.get("publication")):
                 continue
             pub = dt.datetime.fromisoformat(h["publication"].replace("Z", "+00:00"))
             if pub > maintenant:
                 continue
-            if h.get("commentaire_en_attente"):
-                self.yt.commenter(h["video_id"], h.pop("commentaire_en_attente"))
-                h["statut"] = "publiee"
             if not h.get("en_ligne_verifie") and maintenant - pub > dt.timedelta(minutes=20) \
                     and maintenant - pub < dt.timedelta(days=3):
                 a_verifier.append(h)
@@ -1053,10 +1073,8 @@ class Pilote:
                     from .agents_plus import traduire
 
                     entree["traductions"] = traduire(self, vid, meta, longue=False)
-                    if quand:
+                    if quand or not self.yt.commenter(vid, meta.get("commentaire")):
                         entree["commentaire_en_attente"] = meta.get("commentaire")
-                    else:
-                        self.yt.commenter(vid, meta.get("commentaire"))
                     if mock_mode():
                         entree["statut"] = "test"
             entree["temps_s"] = round(time.time() - t0)
