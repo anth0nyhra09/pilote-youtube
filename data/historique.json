@@ -55,11 +55,15 @@
     "likes": 21,
     "commentaires": 7,
     "visibilite": "public",
-    "stats_le": "2026-12-02T14:31+00:00",
+    "stats_le": "2026-12-03T08:16+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
     "mots_cles": "Été 98, Coupe du monde 1998, Mondial 98, France 98",
     "wiki": "-",
+    "synthetique": null,
+    "pour_enfants": false,
+    "envoi": "processed",
+    "rejet": null,
     "duree_moy_s": 32,
     "retention_pct": 47.0,
     "abonnes_gagnes": 1,
@@ -82,16 +86,20 @@
     "likes": 28,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-02T14:31+00:00",
+    "stats_le": "2026-12-03T08:16+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
     "mots_cles": "Tour Eiffel, Gustave Eiffel, Exposition universelle 1889",
     "wiki": "tour eiffel",
+    "synthetique": null,
+    "pour_enfants": false,
+    "envoi": "processed",
+    "rejet": null,
     "duree_moy_s": 50,
     "retention_pct": 68.6,
     "abonnes_gagnes": 2,
-    "vues_engagees": 987,
-    "minutes_regardees": 859.0
+    "vues_engagees": 989,
+    "minutes_regardees": 861.0
   },
   {
     "date": "2026-11-18",
@@ -109,11 +117,15 @@
     "likes": 7,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-02T14:31+00:00",
+    "stats_le": "2026-12-03T08:16+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
     "mots_cles": "Gladiateur, Colisée, Rome antique, arène",
     "wiki": "gladiateur",
+    "synthetique": null,
+    "pour_enfants": false,
+    "envoi": "processed",
+    "rejet": null,
     "duree_moy_s": 37,
     "retention_pct": 50.9,
     "abonnes_gagnes": 0,
@@ -136,11 +148,15 @@
     "likes": 9,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-02T14:31+00:00",
+    "stats_le": "2026-12-03T08:16+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
     "mots_cles": "Black Friday 1961, Philadelphie, policier",
     "wiki": "black friday (1945)",
+    "synthetique": null,
+    "pour_enfants": false,
+    "envoi": "processed",
+    "rejet": null,
     "duree_moy_s": 52,
     "retention_pct": 89.7,
     "abonnes_gagnes": 0,
@@ -188,17 +204,21 @@
     "temps_s": 835,
     "neurones": 3466,
     "en_ligne_verifie": true,
-    "vues": 1149,
+    "vues": 1159,
     "likes": 32,
     "commentaires": 3,
     "visibilite": "public",
-    "stats_le": "2026-12-02T14:31+00:00",
+    "stats_le": "2026-12-03T08:16+00:00",
     "wiki": "tunnel sous la manche",
-    "duree_moy_s": 29,
-    "retention_pct": 80.8,
+    "synthetique": null,
+    "pour_enfants": false,
+    "envoi": "processed",
+    "rejet": null,
+    "duree_moy_s": 28,
+    "retention_pct": 76.3,
     "abonnes_gagnes": 11,
-    "vues_engagees": 418,
-    "minutes_regardees": 229.0
+    "vues_engagees": 520,
+    "minutes_regardees": 269.0
   },
   {
     "type": "essai_longue",
@@ -266,8 +286,17 @@
     "likes": 4,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-02T14:31+00:00",
-    "wiki": "barrage de malpasset"
+    "stats_le": "2026-12-03T08:16+00:00",
+    "wiki": "barrage de malpasset",
+    "synthetique": null,
+    "pour_enfants": false,
+    "envoi": "processed",
+    "rejet": null,
+    "duree_moy_s": 49,
+    "retention_pct": 63.8,
+    "abonnes_gagnes": 0,
+    "vues_engagees": 16,
+    "minutes_regardees": 13.0
   },
   {
     "type": "essai_longue",
@@ -447,8 +476,12 @@
     "likes": 0,
     "commentaires": 0,
     "visibilite": "private",
-    "stats_le": "2026-12-02T14:31+00:00",
-    "verrouillee": true
+    "stats_le": "2026-12-03T08:16+00:00",
+    "verrouillee": true,
+    "synthetique": null,
+    "pour_enfants": false,
+    "envoi": "processed",
+    "rejet": null
   },
   {
     "type": "longue",
@@ -562,12 +595,16 @@
     "traductions": false,
     "temps_s": 1207,
     "neurones": 0,
-    "vues": 2,
+    "vues": 8,
     "likes": 0,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-02T14:31+00:00",
-    "en_ligne_verifie": true
+    "stats_le": "2026-12-03T08:16+00:00",
+    "en_ligne_verifie": true,
+    "synthetique": null,
+    "pour_enfants": false,
+    "envoi": "processed",
+    "rejet": null
   },
   {
     "type": "short",
@@ -620,7 +657,11 @@
     "likes": 1,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-02T14:31+00:00"
+    "stats_le": "2026-12-03T08:16+00:00",
+    "synthetique": null,
+    "pour_enfants": false,
+    "envoi": "processed",
+    "rejet": null
   },
   {
     "type": "short",
@@ -653,6 +694,114 @@
     "traductions": false,
     "temps_s": 1030,
     "neurones": 4110,
-    "en_ligne_verifie": true
+    "en_ligne_verifie": true,
+    "vues": 82,
+    "likes": 5,
+    "commentaires": 1,
+    "visibilite": "public",
+    "synthetique": null,
+    "pour_enfants": false,
+    "envoi": "processed",
+    "rejet": null,
+    "stats_le": "2026-12-03T08:16+00:00"
+  },
+  {
+    "type": "longue",
+    "date": "2026-12-03",
+    "heure": "09:16",
+    "statut": "programmee",
+    "jour_utc": "2026-12-03",
+    "format": "recit_documentaire",
+    "theme": "Mont-Saint-Michel secret",
+    "sujet": "Mont-Saint-Michel",
+    "signal": "Monument français ultra-iconique (vidIQ) dont l'histoire carcérale est un signal fort de curiosité durable.",
+    "serie": "Histoires vraies",
+    "modele": "coulisses",
+    "wiki": "le mont-saint-michel",
+    "structure": "enquete_indices",
+    "voix": "Gemini Charon",
+    "note_voix": 10,
+    "musique": "Mystic Force, Stormfront, Clenched Teeth",
+    "duree": 598.67,
+    "plans": 157,
+    "chapitres": 7,
+    "chapitres_debuts": [
+      {
+        "t": 0,
+        "titre": "Le cri sous la brume"
+      },
+      {
+        "t": 63,
+        "titre": "L'indice des autels brisés"
+      },
+      {
+        "t": 142,
+        "titre": "Le secret de la cage de fer"
+      },
+      {
+        "t": 258,
+        "titre": "Le geôlier aux milles bras"
+      },
+      {
+        "t": 345,
+        "titre": "Le moulin à broyer les âmes"
+      },
+      {
+        "t": 440,
+        "titre": "L'indice de la plume noire"
+      },
+      {
+        "t": 532,
+        "titre": "Le prix de la liberté"
+      }
+    ],
+    "vraies_videos": 112,
+    "monetisation": {
+      "note": 10,
+      "constats": [
+        "précision ajoutée à la description"
+      ]
+    },
+    "titre": "Mont-Saint-Michel : quand la Bastille des Mers terrifiait la France",
+    "fiche": {
+      "promesse": "Découvrir comment l'icône mondiale du patrimoine français a été l'un des pénitenciers les plus redoutés d'Europe, où la nature servait de bourreau.",
+      "chapitres": [
+        "Le cri sous la brume",
+        "L'indice des autels brisés",
+        "Le secret de la cage de fer",
+        "Le geôlier aux milles bras",
+        "Le moulin à broyer les âmes",
+        "L'indice de la plume noire",
+        "Le prix de la liberté"
+      ],
+      "extraits": [
+        "Écoutez ce grondement sourd qui s'élève de la baie de Normandie. Ce n'est pas seulement la marée qui monte à la vitesse d'un cheval au galop.",
+        "En 1793, le vent glacial de la Révolution siffle sur la baie. Les derniers moines sont chassés sans ménagement de leur rocher séculaire.",
+        "Au milieu de ces dortoirs improvisés se cache une relique bien plus ancienne et terrifiante. C'est l'héritage de Louis XI, le roi que l'on surnommait l'universelle araignée.",
+        "S'échapper de la cage n'était que le début du suicide, car le vrai geôlier entourait l'île. Ce gardien naturel ne dort jamais et déploie mille bras d'eau et de vase pour briser toute fuite.",
+        "Imagine un tambour de bois géant, haut de plusieurs mètres, niché au cœur de l'abbaye. À l'intérieur, des condamnés marchent sans fin, comme des bêtes de somme dans une cage.",
+        "Tout bascule en 1836, quand une silhouette célèbre franchit les remparts sous un ciel de plomb. Victor Hugo découvre l'abbaye-prison et son choc esthétique se transforme immédiatement en une colère noire.",
+        "En 1863, l'empereur Napoléon III signe enfin le décret qui libère définitivement le rocher de ses chaînes. Les derniers condamnés quittent les cellules, laissant la place aux architectes menés par Édouard Corroyer puis Viollet-le-Duc."
+      ],
+      "points": [
+        "Écoutez ce grondement sourd qui s'élève de la baie de Normandie. Ce n'est pas seulement la marée qui monte à la vitesse d'un cheval au galop. Sous la brume épaisse, un autre son résonnait autrefois : le fracas métallique des chaînes sur le granit froid. Aujourd'hui, 3 000 000 de touristes s'émerveillent chaque année devant cette icône mondiale. Pou … nez des cellules de 2 mètres carrés installées au cœur même des chapelles millénaires. Je suis le Gardien des Faits Cachés et j'ai ouvert ce dossier pour vous. Dans mon montage, vous allez découvrir une souffrance que les guides ne mentionnent jamais. Mais pour comprendre l'horreur, il faut regarder ce que la Révolution a fait des autels.",
+        "En 1793, le vent glacial de la Révolution siffle sur la baie. Les derniers moines sont chassés sans ménagement de leur rocher séculaire. Les révolutionnaires s'acharnent sur les symboles et les statues sont décapitées à coups de masse. Tu peux encore imaginer aujourd'hui la fureur des marteaux brisant les visages de pierre. Le silence millénaire de … ul mot transforme le joyau du royaume en une froide machine pénitentiaire. Le sacré s'efface devant les verrous, les chaînes et le désespoir des hommes oubliés. Les registres montrent que cette mutation architecturale n'était que le début du véritable cauchemar. Au cœur de cette structure, un dispositif de torture médiéval a été réactivé.",
+        "Au milieu de ces dortoirs improvisés se cache une relique bien plus ancienne et terrifiante. C'est l'héritage de Louis XI, le roi que l'on surnommait l'universelle araignée. Mes archives conservent les plans d'un dispositif qui a hanté le Mont pendant des siècles : la Cage de Fer. Installée en 1472, elle n'est pas faite de barreaux métalliques comm … estent des années, perdant la notion du temps et de leur propre nom. Le record de détention dans ce placard de bois dépasse l'entendement humain. Pourtant, malgré la surveillance, certains ont tenté l'impossible pour sortir de ce cauchemar de bois. S'échapper de la cage n'était que le début du suicide, car le vrai geôlier entourait l'île.",
+        "S'échapper de la cage n'était que le début du suicide, car le vrai geôlier entourait l'île. Ce gardien naturel ne dort jamais et déploie mille bras d'eau et de vase pour briser toute fuite. Imagine que tu franchisses enfin les remparts de granit, le cœur battant, face à l'immensité grise de la baie. Devant toi, le désert de sable semble solide et a … sur un îlot rocheux battu par les vents. Il a préféré la chaîne de fer au baiser mortel de la baie de Saint-Michel. Chaque lieu célèbre cache un enfer et mes dossiers sont là pour vous les montrer. Abonnez-vous pour ne plus jamais regarder nos monuments de la même façon. Si la nature ne vous tuait pas, le 'moulin à hommes' s'en chargeait.",
+        "Imagine un tambour de bois géant, haut de plusieurs mètres, niché au cœur de l'abbaye. À l'intérieur, des condamnés marchent sans fin, comme des bêtes de somme dans une cage. C'est la grande roue du Mont, surnommée le « moulin à hommes » par ceux qui y agonisent. À chaque tour, les prisonniers soulèvent deux tonnes de vivres depuis le pied du roche …  inaccessibles, on trouve encore leurs noms gravés. Ce sont les seuls vestiges de leur existence avant d'être effacés par l'oubli. J'examine ce registre de 1840 sous ma loupe et le taux de mortalité est effrayant. Mon enquête confirme que le Mont était en train de mourir avec ses prisonniers, jusqu'à ce qu'un cri d'alarme vienne de Paris.",
+        "Tout bascule en 1836, quand une silhouette célèbre franchit les remparts sous un ciel de plomb. Victor Hugo découvre l'abbaye-prison et son choc esthétique se transforme immédiatement en une colère noire. Il ne voit pas une forteresse, il voit un « crapaud dans un reliquaire ». Pour l'écrivain, entasser des misérables dans ce joyau gothique est une …  des barreaux, mais un trésor qu'il faut arracher aux geôliers. Mes dossiers prouvent que l'État a réellement chiffré le coût de la démolition complète des structures hautes. C'est un miracle si le pic de l'abbaye pointe encore vers le ciel dans mon montage aujourd'hui. En 1863, le verdict tombe, mais le sauvetage sera une autre bataille.",
+        "En 1863, l'empereur Napoléon III signe enfin le décret qui libère définitivement le rocher de ses chaînes. Les derniers condamnés quittent les cellules, laissant la place aux architectes menés par Édouard Corroyer puis Viollet-le-Duc. Leur mission est colossale : effacer la honte de la prison pour ressusciter une abbaye médiévale fantasmée. On démo … monument n'est pas devenu une prison dorée, enfermée dans le carcan du tourisme mondial. Ce dossier rejoint mes étagères, mais la prochaine icône que vous visiterez cache peut-être un secret tout aussi noir. Dites-moi en commentaire : auriez-vous préféré que l'on laisse le Mont tel qu'il était en 1860 pour honorer la mémoire des détenus ?"
+      ]
+    },
+    "video_id": "7nRPgXbfI3s",
+    "url": "https://youtu.be/7nRPgXbfI3s",
+    "publication": "2026-12-03T16:30:00Z",
+    "miniature": true,
+    "miniature_b": "data/miniatures/7nRPgXbfI3s_B.jpg",
+    "sous_titres": true,
+    "traductions": false,
+    "commentaire_en_attente": "Selon vous, comment un tel monument a-t-il pu être transformé en bagne sans que personne ne s'y oppose à l'époque ?",
+    "temps_s": 4394,
+    "neurones": 3547
   }
 ]
