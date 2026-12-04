@@ -430,7 +430,7 @@
       "note": 10,
       "constats": []
     },
-    "titre": "Origine beret basque : le jour où Napoléon a tout volé",
+    "titre": "Béret basque : d'où vient le plus grand mensonge français ?",
     "fiche": {
       "promesse": "Découvrir comment une erreur de langage de Napoléon III a volé l'identité d'un objet millénaire pour créer le plus grand mensonge du patrimoine français.",
       "chapitres": [
@@ -481,7 +481,15 @@
     "synthetique": null,
     "pour_enfants": false,
     "envoi": "processed",
-    "rejet": null
+    "rejet": null,
+    "relancee": {
+      "le": "2026-12-04T20:01+00:00",
+      "ancien_titre": "Origine beret basque : le jour où Napoléon a tout volé",
+      "vues_avant": 0,
+      "fait": [
+        "titre"
+      ]
+    }
   },
   {
     "type": "longue",
@@ -556,7 +564,7 @@
       "note": 9,
       "constats": []
     },
-    "titre": "Titanic : la terrible faille qu'on vous a cachée",
+    "titre": "Titanic : l'économie secrète qui a causé 1 500 morts",
     "fiche": {
       "promesse": "Découvrir la véritable erreur de conception et le secret du métal du Titanic que l'on vous a cachés.",
       "chapitres": [
@@ -609,7 +617,15 @@
     "retention_pct": 57.5,
     "abonnes_gagnes": 0,
     "vues_engagees": 2,
-    "minutes_regardees": 9.0
+    "minutes_regardees": 9.0,
+    "relancee": {
+      "le": "2026-12-04T20:01+00:00",
+      "ancien_titre": "Titanic : la terrible faille qu'on vous a cachée",
+      "vues_avant": 12,
+      "fait": [
+        "titre"
+      ]
+    }
   },
   {
     "type": "short",
@@ -892,6 +908,7 @@
     "publication": "2026-12-04T17:30:00Z",
     "traductions": false,
     "temps_s": 272,
-    "neurones": 1910
+    "neurones": 1910,
+    "en_ligne_verifie": true
   }
 ]
