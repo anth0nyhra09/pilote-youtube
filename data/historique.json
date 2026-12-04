@@ -866,7 +866,7 @@
     "type": "short",
     "date": "2026-12-04",
     "heure": "15:31",
-    "statut": "programmee",
+    "statut": "publiee",
     "jour_utc": "2026-12-04",
     "format": "satellite",
     "theme": "Abbaye transformée",
@@ -891,7 +891,6 @@
     "url": "https://youtube.com/shorts/8oW_VTPi1_s",
     "publication": "2026-12-04T17:30:00Z",
     "traductions": false,
-    "commentaire_en_attente": "La vidéo complète est ici 👉 https://youtu.be/7nRPgXbfI3s\nSaviez-vous que le Mont-Saint-Michel avait servi de prison terrifiante, ou l'imaginiez-vous uniquement comme un sanctuaire sacré ?",
     "temps_s": 272,
     "neurones": 1910
   }
