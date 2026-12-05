@@ -55,7 +55,7 @@
     "likes": 21,
     "commentaires": 7,
     "visibilite": "public",
-    "stats_le": "2026-12-04T14:31+00:00",
+    "stats_le": "2026-12-05T08:16+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
     "mots_cles": "Été 98, Coupe du monde 1998, Mondial 98, France 98",
@@ -86,7 +86,7 @@
     "likes": 28,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-04T14:31+00:00",
+    "stats_le": "2026-12-05T08:16+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
     "mots_cles": "Tour Eiffel, Gustave Eiffel, Exposition universelle 1889",
@@ -98,7 +98,7 @@
     "duree_moy_s": 50,
     "retention_pct": 68.7,
     "abonnes_gagnes": 2,
-    "vues_engagees": 988,
+    "vues_engagees": 989,
     "minutes_regardees": 863.0
   },
   {
@@ -117,7 +117,7 @@
     "likes": 7,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-04T14:31+00:00",
+    "stats_le": "2026-12-05T08:16+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
     "mots_cles": "Gladiateur, Colisée, Rome antique, arène",
@@ -144,11 +144,11 @@
     "sujet": "POV : t'es flic le Black Friday de 1961",
     "publication": "2026-11-20T17:00:00Z",
     "note": "fait à la main avant l'automatisation",
-    "vues": 304,
+    "vues": 305,
     "likes": 9,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-04T14:31+00:00",
+    "stats_le": "2026-12-05T08:16+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
     "mots_cles": "Black Friday 1961, Philadelphie, policier",
@@ -208,17 +208,17 @@
     "likes": 32,
     "commentaires": 3,
     "visibilite": "public",
-    "stats_le": "2026-12-04T14:31+00:00",
+    "stats_le": "2026-12-05T08:16+00:00",
     "wiki": "tunnel sous la manche",
     "synthetique": null,
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
     "duree_moy_s": 28,
-    "retention_pct": 76.1,
+    "retention_pct": 75.7,
     "abonnes_gagnes": 11,
-    "vues_engagees": 519,
-    "minutes_regardees": 267.0
+    "vues_engagees": 525,
+    "minutes_regardees": 269.0
   },
   {
     "type": "essai_longue",
@@ -282,11 +282,11 @@
     "temps_s": 2261,
     "neurones": 3761,
     "en_ligne_verifie": true,
-    "vues": 42,
+    "vues": 44,
     "likes": 4,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-04T14:31+00:00",
+    "stats_le": "2026-12-05T08:16+00:00",
     "wiki": "barrage de malpasset",
     "synthetique": null,
     "pour_enfants": false,
@@ -476,7 +476,7 @@
     "likes": 0,
     "commentaires": 0,
     "visibilite": "private",
-    "stats_le": "2026-12-04T14:31+00:00",
+    "stats_le": "2026-12-05T08:16+00:00",
     "verrouillee": true,
     "synthetique": null,
     "pour_enfants": false,
@@ -603,21 +603,16 @@
     "traductions": false,
     "temps_s": 1207,
     "neurones": 0,
-    "vues": 12,
+    "vues": 14,
     "likes": 0,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-04T14:31+00:00",
+    "stats_le": "2026-12-05T08:16+00:00",
     "en_ligne_verifie": true,
     "synthetique": null,
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "duree_moy_s": 296,
-    "retention_pct": 57.5,
-    "abonnes_gagnes": 0,
-    "vues_engagees": 2,
-    "minutes_regardees": 9.0,
     "relancee": {
       "le": "2026-12-04T20:01+00:00",
       "ancien_titre": "Titanic : la terrible faille qu'on vous a cachée",
@@ -625,7 +620,12 @@
       "fait": [
         "titre"
       ]
-    }
+    },
+    "duree_moy_s": 137,
+    "retention_pct": 26.6,
+    "abonnes_gagnes": 0,
+    "vues_engagees": 8,
+    "minutes_regardees": 18.0
   },
   {
     "type": "short",
@@ -678,15 +678,15 @@
     "likes": 1,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-04T14:31+00:00",
+    "stats_le": "2026-12-05T08:16+00:00",
     "synthetique": null,
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "duree_moy_s": 1487,
-    "retention_pct": 1957.7,
+    "duree_moy_s": 1118,
+    "retention_pct": 1471.4,
     "abonnes_gagnes": 0,
-    "vues_engagees": 3,
+    "vues_engagees": 4,
     "minutes_regardees": 74.0
   },
   {
@@ -721,7 +721,7 @@
     "temps_s": 1030,
     "neurones": 4110,
     "en_ligne_verifie": true,
-    "vues": 103,
+    "vues": 101,
     "likes": 5,
     "commentaires": 1,
     "visibilite": "public",
@@ -729,7 +729,12 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-04T14:31+00:00"
+    "stats_le": "2026-12-05T08:16+00:00",
+    "duree_moy_s": 22,
+    "retention_pct": 37.5,
+    "abonnes_gagnes": 2,
+    "vues_engagees": 43,
+    "minutes_regardees": 18.0
   },
   {
     "type": "longue",
@@ -828,7 +833,7 @@
     "traductions": false,
     "temps_s": 4394,
     "neurones": 3547,
-    "vues": 15,
+    "vues": 17,
     "likes": 0,
     "commentaires": 1,
     "visibilite": "public",
@@ -836,7 +841,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-04T14:31+00:00",
+    "stats_le": "2026-12-05T08:16+00:00",
     "en_ligne_verifie": true
   },
   {
@@ -868,7 +873,7 @@
     "temps_s": 396,
     "neurones": 2689,
     "en_ligne_verifie": true,
-    "vues": 236,
+    "vues": 265,
     "likes": 6,
     "commentaires": 1,
     "visibilite": "public",
@@ -876,7 +881,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-04T14:31+00:00"
+    "stats_le": "2026-12-05T08:16+00:00"
   },
   {
     "type": "short",
@@ -909,6 +914,114 @@
     "traductions": false,
     "temps_s": 272,
     "neurones": 1910,
-    "en_ligne_verifie": true
+    "en_ligne_verifie": true,
+    "vues": 395,
+    "likes": 10,
+    "commentaires": 1,
+    "visibilite": "public",
+    "synthetique": null,
+    "pour_enfants": false,
+    "envoi": "processed",
+    "rejet": null,
+    "stats_le": "2026-12-05T08:16+00:00"
+  },
+  {
+    "type": "longue",
+    "date": "2026-12-05",
+    "heure": "09:16",
+    "statut": "programmee",
+    "jour_utc": "2026-12-05",
+    "format": "recit_documentaire",
+    "theme": "Monument historique",
+    "sujet": "Notre-Dame de Paris",
+    "signal": "Éphéméride du 7 décembre (anniversaire de la réouverture) et top recherches YouTube France.",
+    "serie": "Histoires vraies",
+    "modele": "catastrophe",
+    "wiki": "cathedrale notre-dame de paris",
+    "structure": "compte_a_rebours",
+    "voix": "Gemini Charon",
+    "note_voix": 10,
+    "musique": "Spellbound, Stormfront, Guzheng City",
+    "duree": 498.784,
+    "plans": 134,
+    "chapitres": 7,
+    "chapitres_debuts": [
+      {
+        "t": 0,
+        "titre": "40 mètres au-dessus de l'enfer"
+      },
+      {
+        "t": 58,
+        "titre": "H-4 : L'ombre du Taube"
+      },
+      {
+        "t": 141,
+        "titre": "H-1 : L'impact sur la Forêt"
+      },
+      {
+        "t": 216,
+        "titre": "00:00 : Les charpentiers du vertige"
+      },
+      {
+        "t": 273,
+        "titre": "+1H : Le bouclier de pierre"
+      },
+      {
+        "t": 377,
+        "titre": "+3H : 1914 contre 2019"
+      },
+      {
+        "t": 452,
+        "titre": "L'héritage des flammes"
+      }
+    ],
+    "vraies_videos": 64,
+    "monetisation": {
+      "note": 10,
+      "constats": [
+        "titre corrigé : « Notre-Dame de Paris : le miracle oublié de l'incendie de 1914 » → « Notre-Dame de Paris : l'incendie de 1914 que l'histoire a oublié »",
+        "précision ajoutée à la description"
+      ]
+    },
+    "titre": "Notre-Dame de Paris : l'incendie de 1914 que l'histoire a oublié",
+    "fiche": {
+      "promesse": "Découvrir comment Notre-Dame a failli disparaître sous des bombes incendiaires en 1914 et le secret d'ingénierie qui a sauvé la cathédrale d'un effondrement total.",
+      "chapitres": [
+        "40 mètres au-dessus de l'enfer",
+        "H-4 : L'ombre du Taube",
+        "H-1 : L'impact sur la Forêt",
+        "00:00 : Les charpentiers du vertige",
+        "+1H : Le bouclier de pierre",
+        "+3H : 1914 contre 2019",
+        "L'héritage des flammes"
+      ],
+      "extraits": [
+        "11 octobre 1914, 16h30 : une détonation sourde ébranle brutalement le sommet de Notre-Dame de Paris. À 40 mètres de hauteur, l'enfer vient de s'inviter au-dessus de la nef silencieuse.",
+        "Début octobre 1914, la guerre de mouvement s'épuise lors de la Course à la mer. Sur le front, les armées s'enterrent, mais dans le ciel, une menace inédite apparaît.",
+        "Il est exactement 16h30 quand le piège se referme. La bombe de 10 kilos traverse la couverture de plomb du transept nord comme une lame dans du beurre.",
+        "Équipés de simples lanternes et de haches, une escouade de pompiers et de charpentiers civils s'élance dans l'obscurité des tours. Ils gravissent les 387 marches en colimaçon, étouffés par une fumée noire qui descend déjà des combles.",
+        "Les charpentiers luttent au sommet, mais le véritable miracle s'est joué 50 ans plus tôt. Au sol, la foule retient son souffle en observant le sommet du transept nord enveloppé de fumée.",
+        "En 1914, l'incendie est provoqué par un impact ciblé à 16h30 précise sur le transept nord. Les charpentiers montent au péril de leur vie et circonscrivent les flammes à une surface très réduite.",
+        "Le bilan du raid aérien du 11 octobre 1914 reste un véritable miracle. La bombe allemande de 10 kilos a ravagé une partie du toit, mais la charpente n'a pas tout emporté."
+      ],
+      "points": [
+        "11 octobre 1914, 16h30 : une détonation sourde ébranle brutalement le sommet de Notre-Dame de Paris. À 40 mètres de hauteur, l'enfer vient de s'inviter au-dessus de la nef silencieuse. Une bombe incendiaire allemande de 10 kg perce la lourde couverture de plomb. Le projectile s'enfonce au cœur de La Forêt, cette charpente séculaire en chêne, sèche  … ira le chœur. Mais alors que tout devait brûler, pourquoi la cathédrale est-elle encore debout aujourd'hui ? Je suis le Gardien des Faits Cachés, et ce dossier, je l'ai extrait de mes archives pour toi. Pour comprendre la menace, il faut remonter quelques heures avant l'impact, quand le premier prédateur aérien de l'histoire visait Paris.",
+        "Début octobre 1914, la guerre de mouvement s'épuise lors de la Course à la mer. Sur le front, les armées s'enterrent, mais dans le ciel, une menace inédite apparaît. La France découvre la guerre aérienne. Ce jour-là, des aviateurs allemands s'installent aux commandes de leurs monoplans Taube. Cet avion de reconnaissance léger ressemble à un oiseau, … ersonne ne sait comment arrêter cet engin qui vole à 1 200 mètres d'altitude. Les agents de police tirent au fusil depuis les toits, mais leurs balles se perdent dans le vide. Le pilote allemand repère le fil de la Seine et descend lentement vers son objectif. À 16h15, le Taube survole l'Île de la Cité. Sa cible est désormais verrouillée.",
+        "Il est exactement 16h30 quand le piège se referme. La bombe de 10 kilos traverse la couverture de plomb du transept nord comme une lame dans du beurre. Un fracas de métal déchire le silence du sommet de Notre-Dame. En s'enfonçant dans la structure, le projectile incandescent atteint le cœur de La Forêt. C'est le nom donné à cette charpente mythique … es des voûtes risquent d'éclater sous l'impact, engloutissant le chœur et la nef dans un brasier total. À cet instant précis, Paris retient son souffle devant la ruine imminente de son symbole. Mais au sol, personne n'attend les secours officiels pour agir. Sans hésiter, un groupe d'hommes décide d'escalader la cathédrale sous les bombes.",
+        "Équipés de simples lanternes et de haches, une escouade de pompiers et de charpentiers civils s'élance dans l'obscurité des tours. Ils gravissent les 387 marches en colimaçon, étouffés par une fumée noire qui descend déjà des combles. Arrivés à 40 mètres de hauteur, un obstacle majeur stoppe net leur progression. La pression d'eau dans les tuyaux e … olu. Ces hommes repoussent les limites du possible pour isoler le foyer principal. Mais le travail humain ne suffit pas : la chaleur atteint un point critique. C'est là que le secret de la pierre entre en jeu. Dans mes archives, l'héroïsme de ces hommes reste gravé à jamais. Abonne-toi dès maintenant pour découvrir mes prochains dossiers.",
+        "Les charpentiers luttent au sommet, mais le véritable miracle s'est joué 50 ans plus tôt. Au sol, la foule retient son souffle en observant le sommet du transept nord enveloppé de fumée. Dès le Moyen Âge, les bâtisseurs de la cathédrale anticipent déjà la possibilité d'un incendie majeur. Entre 1844 et 1864, il restaure la cathédrale avec une obses … vient de sauver 800 ans d'histoire en moins de deux heures. Regarde attentivement ce plan de coupe original extrait de mes registres de 1860. Viollet-le-Duc y avait dessiné ce bouclier de pierre au millimètre près pour contrer l'impensable. Une question brûlante subsiste : pourquoi ce bouclier qui a sauvé 1914 n'a-t-il pas suffi en 2019 ?",
+        "En 1914, l'incendie est provoqué par un impact ciblé à 16h30 précise sur le transept nord. Les charpentiers montent au péril de leur vie et circonscrivent les flammes à une surface très réduite. En 2019, le 15 avril à 18h50, la catastrophe prend une tout autre dimension. Le brasier ravage l'intégralité de la charpente séculaire avant même l'arrivée …  la loupe ces registres de 1915 dans mes archives, je retrouve les croquis précis qui ont guidé les experts modernes. Mes enquêtes démontrent que ce drame oublié contenait déjà les réponses pour sauver la cathédrale une seconde fois. Aujourd'hui, alors que Notre-Dame a réouvert ses portes au public, que reste-t-il de cette leçon oubliée ?",
+        "Le bilan du raid aérien du 11 octobre 1914 reste un véritable miracle. La bombe allemande de 10 kilos a ravagé une partie du toit, mais la charpente n'a pas tout emporté. Au sol, les dégâts matériels sont mesurés et le trésor de la cathédrale est sauvé des flammes. Pourtant, cet affrontement victorieux contre le feu tombe rapidement dans un oubli q … n'aurait pas suffi. En 1914 comme en 2019, la cathédrale a frôlé la mort avant de renaître de ses cendres. Je referme les registres de ce drame oublié, mais un autre dossier brûlant attend déjà dans mes archives. Selon vous, les monuments anciens doivent-ils être reconstruits à l'identique ou modernisés pour résister aux menaces futures ?"
+      ]
+    },
+    "video_id": "uncTDv-BVeM",
+    "url": "https://youtu.be/uncTDv-BVeM",
+    "publication": "2026-12-05T16:30:00Z",
+    "miniature": true,
+    "sous_titres": true,
+    "traductions": true,
+    "commentaire_en_attente": "Selon vous, quel est le plus grand miracle de l'histoire de Notre-Dame : sa survie face aux bombes de 1914 ou sa renaissance après le brasier de 2019 ?\n\nCrédits d'archives (Wikimedia Commons) :\n- Félix Nadar 1820-1910 portraits Eugène Viollet le Duc — Nadar (Public domain), Wikimedia Commons\n- Mairie Paris 4e - Monument aux morts 1914-1918, relief blason (oct 202 — Sebleouf (CC BY-SA 4.0), Wikimedia Commons\n- Paris - Parvis Notre Dame — Unknown, S.F. Electrographie (Public domain), Wikimedia Commons\n- Coupe.voutes.cathedrale.Paris — auteur inconnu (Public domain), Wikimedia Commons\n- German soldiers in a railroad car on the way to the front during early — Unknown German war photographer (Public domain), Wikimedia Commons\n- Sketch from the book Aasar us Sanadeed, depicting Bagh e Naazir as it  — Tarunpant (Public domain), Wikimedia Commons",
+    "temps_s": 2344,
+    "neurones": 4292
   }
 ]
