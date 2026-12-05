@@ -1036,7 +1036,7 @@
     "type": "short",
     "date": "2026-12-05",
     "heure": "15:31",
-    "statut": "programmee",
+    "statut": "publiee",
     "jour_utc": "2026-12-05",
     "format": "teaser",
     "theme": "Monument historique",
@@ -1058,7 +1058,6 @@
     "url": "https://youtube.com/shorts/0-LEeu2unok",
     "publication": "2026-12-05T17:30:00Z",
     "traductions": false,
-    "commentaire_en_attente": "La vidéo complète est ici 👉 https://youtu.be/uncTDv-BVeM\nSavais-tu que Notre-Dame de Paris avait déjà failli disparaître dans les flammes bien avant 2019 ?",
     "temps_s": 1975,
     "neurones": 2532
   }
