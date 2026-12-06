@@ -3,7 +3,8 @@ name: Bilan de la semaine
 # Dimanche soir (Anthony, 06/12 : tous les bilans le dimanche soir, après le Short) : statistiques de la chaîne,
 # progression vers la monétisation, succès des concurrents, nouvelle stratégie pour les agents
 # (data/strategie.json) et message Telegram.
-# Lancé à 21 h 15 par reveil.yml (cron-job.org, heure exacte, après le créneau de secours du Short de 20 h 47).
+# Lancé À L'ISSUE DU SHORT du dimanche (Anthony, 06/12 : « toujours lancé à l'issue du short ») par reveil.yml
+# (cron-job.org) : dès que le Short du jour est en ligne depuis 15 min, une seule fois par jour ; filet à 21 h 15.
 # Pas de cron GitHub : en retard, il referait le bilan une 2e fois. Secours : l'étape 2 de BILAN_CLAUDE.md le lance.
 # Quand le bilan Claude du dimanche soir pousse data/bilan/message.md, ce message part aussi sur Telegram.
 on:

@@ -51,7 +51,7 @@ directeur_artistique → controle_image → monteur → controle_final → commu
 
 - **Relanceur** (après chaque vidéo longue, 48 à 120 h) : si elle démarre moins bien que les autres, nouveau
   titre et miniature B.
-- **Bilan du dimanche soir** (`bilan.yml`, 21 h 15) : statistiques réelles (vues, heures, rétention, sources de trafic,
+- **Bilan du dimanche soir** (`bilan.yml`, lancé à l'issue du Short du dimanche) : statistiques réelles (vues, heures, rétention, sources de trafic,
   progression vers la monétisation) → **Autopsie** (regarde la meilleure et la moins bonne vidéo) → **Coach**
   (étudie les vidéos qui expliquent comment faire grandir une chaîne) → **Décortiqueur** (regarde les débuts des
   vidéos concurrentes qui cartonnent) → **Stratège** (stratégie de la semaine + règles apprises) → Telegram.

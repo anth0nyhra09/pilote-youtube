@@ -14,7 +14,7 @@ toute analyse. Tout reste 100 % gratuit.
 
 ## Étapes
 1. Lire CLAUDE.md puis la fin de JOURNAL.md (décisions récentes, « À faire », points promis à une date).
-2. Vérifier que le bilan automatique GitHub (`bilan.yml`, dimanche 21 h 15, lancé par `reveil.yml`) a tourné ce soir.
+2. Vérifier que le bilan automatique GitHub (`bilan.yml`, lancé par `reveil.yml` à l'issue du Short du dimanche, vers 18 h 45 ; filet 21 h 15) a tourné ce soir.
    En cours → attendre. Pas parti → le lancer
    (`commandes/outil.txt` = `bilan`) et attendre. Puis lire data/lecons.json (ne jamais refaire une erreur qui y
    figure), data/stats/dernier.json, data/bilan/stats.md, data/stats/analyse.json, data/strategie.json,

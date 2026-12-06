@@ -99,8 +99,9 @@
    qu'Anthony ne le demande pas ; reste dans le cadre des directives 7 et 8 (cap des sujets, jamais de publication en
    masse ni de hors-sujet).
 10. **Tous les bilans le dimanche soir, après le Short** (Anthony, 06/12 : « fais tous les rapports le dimanche soir »,
-   « décale le bilan le dimanche soir après le Short ») : `bilan.yml` lancé par `reveil.yml` le dimanche à 21 h 15
-   (après le Short du jour et son créneau de secours de 20 h 47 : directive 1) ; tâche Claude « Bilan hebdo chaîne Faits
+   « décale le bilan le dimanche soir après le Short ») : `bilan.yml` lancé par `reveil.yml` À L'ISSUE DU SHORT du dimanche
+   (Anthony, 06/12 : « toujours lancé à l'issue du short » : dès que le Short du jour est en ligne depuis 15 min, soit vers 18 h 45 ;
+   s'il passe par le créneau de secours de 20 h 47, le bilan le suit ; filet à 21 h 15 ; une seule fois par jour ; directive 1) ; tâche Claude « Bilan hebdo chaîne Faits
    Cachés » le dimanche à 21 h 47, la même tâche rattrape lun/mar/mer 21 h 47 si la ligne de bilan manque (silencieuse sinon). Marqueur :
    `JJ/MM/AAAA (bilan hebdo Claude)` datée du dernier dimanche ou après. Verdict du cap des sujets au bilan du dimanche
    13/12. L'analyse vidIQ du mardi 8 h 20 reste (mesure avant la production de la longue de 9 h 13, pas un rapport).
@@ -196,7 +197,7 @@
 - `commentaires.yml` : le Gardien répond aux commentaires 2 fois par jour (10 h 13, 21 h 29), 15 réponses/jour
   au plus, spam ignoré, cas délicats signalés à Anthony sur Telegram (`data/commentaires.json`, prompt `repondeur`).
   L'API ne permet ni « j'aime » ni cœur sur un commentaire : c'est Anthony, dans l'appli YouTube Studio.
-- `bilan.yml` : bilan le dimanche 21 h 15, lancé par `reveil.yml` (stats, Statisticien, Autopsie, Coach, Décortiqueur, Expert algorithme, Stratège → Telegram) ; un push de
+- `bilan.yml` : bilan du dimanche, lancé par `reveil.yml` à l'issue du Short (vers 18 h 45, filet 21 h 15) (stats, Statisticien, Autopsie, Coach, Décortiqueur, Expert algorithme, Stratège → Telegram) ; un push de
   `data/bilan/message.md` envoie ce message sur Telegram.
 - `reveil.yml` (appelé toutes les 15 min par cron-job.org) lance les créneaux à l'heure ; `premier_commentaire.yml` poste
   le premier commentaire juste après la sortie.

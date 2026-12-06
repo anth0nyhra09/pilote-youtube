@@ -737,3 +737,12 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - Gardées : « Analyse vidIQ du mardi » (8 h 20, doit précéder la fabrication de 9 h 13 : pas regroupable), rappel de la clé
   cron-job.org (15/11/2027), « Récap cours DSCG du matin » (projet d'études d'Anthony, sans rapport avec la chaîne).
 - Docs mises à jour : CLAUDE.md (directives 4 et 10, Automatismes), BILAN_CLAUDE.md, repères ci-dessus.
+
+## 06/12/2026 (19 h 10) — Le bilan part à l'issue du Short du dimanche (décision d'Anthony)
+- Anthony : « je veux que le bilan soit toujours lancé à l'issue du short du dimanche soir ».
+- Fait : `reveil.yml` ne lance plus `bilan.yml` à 21 h 15 fixe. Chaque dimanche, dès 18 h 45, au 1er passage (toutes les 15 min)
+  où le Short du jour est en ligne depuis 15 min (`data/historique.json` : publication passée), il lance le bilan, une seule fois
+  par jour (contrôle des lancements du jour). Short de secours (20 h 47) : le bilan le suit. Filet : à 21 h 15 il part quand même.
+  Simulé (dimanche 18 h 30 : rien ; 18 h 50, 19 h 20, 21 h 20 : lancement). Ce soir : lancement attendu au passage de 19 h 15.
+- Inchangé : la tâche Claude « Bilan hebdo » reste à 21 h 47 (marge après le bilan GitHub, y compris après un Short de secours).
+- Docs : CLAUDE.md (directive 10, Automatismes), BILAN_CLAUDE.md, README, commentaire de `bilan.yml`.
