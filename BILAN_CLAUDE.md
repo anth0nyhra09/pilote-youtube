@@ -1,8 +1,9 @@
 # Bilan hebdo Claude — procédure unique
 
-**Seule source des consignes** des deux tâches programmées Claude : « Bilan hebdo chaîne Faits Cachés » (dimanche
-21 h 47) et « Rattrapage bilan hebdo » (lun/mar/mer 14 h 37, seulement si le bilan manque). Toute modification de la
-procédure se fait ICI, pas dans les tâches.
+**Seule source des consignes** de la tâche programmée Claude « Bilan hebdo chaîne Faits Cachés » : dimanche 21 h 47,
+et le même créneau lun/mar/mer 21 h 47 en rattrapage (silencieuse si le bilan de la semaine est déjà fait ; depuis le
+06/12, l'ancienne tâche « Rattrapage bilan hebdo » est fusionnée ici). Toute modification de la procédure se fait ICI,
+pas dans la tâche.
 Marqueur de bilan fait : une ligne `JJ/MM/AAAA (bilan hebdo Claude)` en bas de JOURNAL.md, datée du dernier dimanche ou après (le bilan
 se fait le dimanche soir, après le Short ; semaine = du lundi au dimanche).
 

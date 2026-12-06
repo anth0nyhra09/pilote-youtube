@@ -11,7 +11,7 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 | Dépôt | github.com/anth0nyhra09/pilote-youtube (public, GitHub Actions gratuit) |
 | Telegram | bot @FaitsCachesPiloteBot (alertes, bilans du dimanche soir) |
 | Guide d'installation | doc Claude « POV Histoire — Installer le pilote automatique » : https://claude.ai/artifact/7JyvMdUv1HTz6PEJESLj4z |
-| Tâche programmée | « Bilan hebdo chaîne Faits Cachés », dimanche 21 h 47 (Paris, depuis le 06/12), id `trig_013et8tFkr8w6k1wTH2NHrQg` |
+| Tâche programmée | « Bilan hebdo chaîne Faits Cachés », dimanche + rattrapage lun/mar/mer, 21 h 47 (Paris, depuis le 06/12), id `trig_013et8tFkr8w6k1wTH2NHrQg` |
 | Secrets GitHub | GEMINI_API_KEY, CF_ACCOUNT_ID, CF_API_TOKEN, PEXELS_API_KEY, PIXABAY_API_KEY, YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID (valeurs jamais écrites ailleurs) |
 
 ## Ce qu'Anthony veut (ses mots, résumés)
@@ -725,3 +725,15 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   mesure avant la production de la longue de 9 h 13, pas un rapport.
 - Non modifié : les commentaires et docstrings de `pipeline/*.py` qui disent « bilan du lundi » (sans effet).
 - Premier bilan du dimanche soir : 06/12 (impressions et taux de clic via l'outil `algorithme` du bilan, API Reporting).
+
+## 06/12/2026 (18 h 50) — Audit des tâches programmées Claude : regroupement (demande d'Anthony)
+- Anthony : « fais l'audit de toutes les tâches programmées, supprime les doublons et regroupe ce qui est regroupable ».
+- Avant : 6 tâches actives + 16 tâches ponctuelles terminées (masquées, gardées pour la trace). Après : 4 tâches actives.
+- Supprimé : le rappel ponctuel de 19 h 10 (« relever impressions et taux de clic », doublon du bilan de ce soir : l'outil
+  `algorithme` tourne dans le bilan de 21 h 15).
+- Regroupé : « Rattrapage bilan hebdo » (lun/mar/mer 14 h 37) fusionné dans « Bilan hebdo chaîne Faits Cachés », désormais
+  dim./lun./mar./mer. à 21 h 47 (silencieuse si la ligne « JJ/MM/AAAA (bilan hebdo Claude) » de la semaine existe). Contrepartie :
+  un bilan raté le dimanche est refait le lundi à 21 h 47 (24 h après, au lieu de 14 h 37), toujours avant la longue du mardi 9 h 13.
+- Gardées : « Analyse vidIQ du mardi » (8 h 20, doit précéder la fabrication de 9 h 13 : pas regroupable), rappel de la clé
+  cron-job.org (15/11/2027), « Récap cours DSCG du matin » (projet d'études d'Anthony, sans rapport avec la chaîne).
+- Docs mises à jour : CLAUDE.md (directives 4 et 10, Automatismes), BILAN_CLAUDE.md, repères ci-dessus.
