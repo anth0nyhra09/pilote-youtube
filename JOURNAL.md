@@ -704,3 +704,11 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - Réserve notée par Claude : ×2 par semaine part d'une base minuscule et ne peut pas durer longtemps ; c'est une cible
   de travail, les jalons business (config.yaml) restent les planchers go/no-go. Les leviers sont le référencement, le
   clic, l'accroche et la conversion en abonnés, pas la quantité (directives 7 et 8).
+
+## 06/12/2026 (18 h) — Règle : Anthony n'a jamais à intervenir pour les chiffres (décision d'Anthony)
+- Anthony : « tu dois pouvoir récupérer ça sans mon intervention, sans que j'ouvre Chrome » (impressions et taux de clic de
+  la longue Titanic), puis « enregistre bien le fait de ne pas avoir besoin de moi en passant par le pilote ».
+- Erreur de Claude corrigée : il avait d'abord demandé une capture de Studio (Chrome injoignable depuis le téléphone, vidIQ
+  à 0 crédit jusqu'au 13/12). Inscrit dans CLAUDE.md, section « Sans PC ni Chrome » : tout relevé passe par le pilote.
+- Relevé prévu le 06/12 vers 19 h 10 : outil `algorithme` (portée = API YouTube Reporting, « en attente » depuis le 02/12),
+  lancé APRÈS le Short de 18 h 30 pour ne pas rogner les quotas (directive 1). Le résultat est consigné ici dès qu'il arrive.

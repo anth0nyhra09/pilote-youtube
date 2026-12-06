@@ -131,6 +131,13 @@
   `commandes/lancer.txt` = `short` / `longue` (+ `forcer`), puis commit + `git pull --rebase` + push sur main.
   Chiffres par vidéo : outil `verif-youtube` → data/verif_youtube.json (`videos`) ; ne PAS lire les pages YouTube (bloquées).
   Suivi : `curl -s "https://api.github.com/repos/anth0nyhra09/pilote-youtube/actions/runs?per_page=20"`.
+- **Aucune intervention d'Anthony pour relever des chiffres** (Anthony, 06/12 : « tu dois pouvoir récupérer ça sans mon
+  intervention, sans que j'ouvre Chrome » ; « enregistre bien le fait de ne pas avoir besoin de moi en passant par le
+  pilote »). Impressions, taux de clic, chiffres par vidéo, sources, rétention : TOUJOURS via le pilote (API YouTube
+  Analytics et Reporting, workflows GitHub, outils `verif-youtube`, `statisticien`, `algorithme` : impressions et
+  `ctr_pct` dans data/algorithme/signaux.json). Ne jamais lui demander une capture d'écran, d'ouvrir Studio ou Chrome.
+  Donnée absente → lancer l'outil qui la produit (ordre des quotas de la directive 1) ; si l'API ne la donne pas, le
+  dire clairement dans le bilan, sans la lui demander.
 - Lancer une vidéo à la main seulement si une vidéo prévue a échoué, jamais pour publier en masse.
 - Autorisation YouTube : outil `verif-youtube` → `data/verif_youtube.json`. Si ok=false ou expire_dans_jours
   rempli, le dire EN TÊTE du bilan (Anthony doit refaire le jeton). Le pilote alerte aussi sur Telegram.
