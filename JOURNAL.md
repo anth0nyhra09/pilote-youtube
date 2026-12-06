@@ -771,3 +771,22 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - Plan : mardi 08/12 sujet par contrôle de popularité (Tour Eiffel exclue), jeudi 10/12 Masque de Fer, samedi 12/12 Joconde 1911. Bilan du 13/12 :
   relever les abonnés (cible 36) et verdict sur le cap des sujets. Demande facultative à Anthony : lien « vidéo associée » dans Studio sur les 3 Shorts
   bande-annonce (≈ 3 min/semaine, effet non prouvé). vidIQ : 0 crédit jusqu'au 13/12, étape 9 ignorée (pas une panne).
+
+## 06/12/2026 (21 h 15) — Longues plus vives et flash d'abonnement du Gardien (décision d'Anthony : « on teste »)
+- Anthony : vidéos « pas assez dynamiques » pour la rétention ; « caler une annonce flash, claire et concise, faite par le Gardien (2 ou 3 s) avant le
+  départ massif des spectateurs ». Constat de base : −36,4 pts à 0:36 sur le Mont-Saint-Michel (11 vues engagées : à confirmer) ; l'appel à
+  l'abonnement des longues venait après le chapitre le plus fort (25-40 %, soit 2 min 30 à 4 min), donc après la chute.
+- Déjà en place (relu dans le code) : un plan toutes les 2,2 à 5 s, transitions variées, textes à l'écran, bruitages. Le levier restant = la 1re minute.
+- Fait (longues seulement) : (1) `longue.flash_abonnement` (config.yaml) : le CODE insère une phrase du Gardien de 6 à 8 mots dans l'introduction
+  vers 25 s (`PiloteLong.inserer_flash`, après le vérificateur ; 4 variantes en rotation ; jamais dans les 2 dernières phrases de l'intro, réservées à
+  l'ouverture du Gardien) ; le rappel visuel + bruitage « pop » existants se calent dessus ; le rédacteur et l'architecte n'écrivent plus d'appel ;
+  l'ancienne apparition « abonnement » du Gardien devient « enquête » (pas de second appel). (2) `longue.plan_intro` : plans de 1,8 à 3,4 s pendant la
+  1re minute (avant 2,2 à 5 s ; `montage_long.decouper(..., intro=)`). (3) prompts `redacteur.md` (phrases de 6 à 14 mots dans l'intro, un fait fort
+  toutes les 2 phrases) et `architecte.md`.
+- Mesure : expérience `flash_abonnement_longues` (depuis le 08/12, verdict à 3 longues assez âgées de chaque côté) ; l'instant du flash est dans
+  data/historique.json (`flash_abonnement_s`) pour lire la courbe de rétention à cette seconde. Limite assumée : même date que `reaccroche_longues`,
+  donc effets séparables seulement par la courbe seconde par seconde.
+- Pas touché : les Shorts (l'expérience `accroche_shorts` démarre le 07/12 ; flash testé sur les Shorts la semaine suivante pour ne pas mélanger).
+- Tests : `tests/test_flash_abonnement.py` (17 vérifications), simulations `test-longue` et `test` OK, `test_algorithme`, `test_doublons` OK ; test de pannes lancé.
+- À faire au bilan du 13/12 : décider du flash sur les Shorts (semaine du 14/12) ; âge séparé Shorts / longues et âge des abonnés (question d'Anthony du 06/12
+  sur un public à 30 % de 65 ans et plus) ; lire la courbe de rétention des longues du 08, 10 et 12/12 à la seconde du flash.

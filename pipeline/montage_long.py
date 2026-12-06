@@ -32,26 +32,31 @@ def phrases_debuts(mots: list[dict], n_phrases: int) -> list[float]:
     return out
 
 
-def decouper(mots: list[dict], n_phrases: int, total: float, pmin: float, pmax: float) -> list[dict]:
-    """Chaque phrase reçoit 1 à 4 plans de durée proche de (pmin+pmax)/2, coupés sur des débuts de mots."""
+def decouper(mots: list[dict], n_phrases: int, total: float, pmin: float, pmax: float,
+             intro: dict | None = None) -> list[dict]:
+    """Chaque phrase reçoit 1 à 4 plans de durée proche de (pmin+pmax)/2, coupés sur des débuts de mots.
+    `intro` ({secondes, plan_min, plan_max}) : plans plus courts pendant la 1re minute (rythme de l'accroche)."""
     debuts = phrases_debuts(mots, n_phrases) + [total]
-    cible = (pmin + pmax) / 2
     plans = []
     for i in range(n_phrases):
         a, b = debuts[i], debuts[i + 1]
         if b - a < 0.05:
             continue
+        pmin_i, pmax_i = (pmin, pmax)
+        if intro and a < float(intro.get("secondes", 0)):
+            pmin_i, pmax_i = float(intro.get("plan_min", pmin)), float(intro.get("plan_max", pmax))
+        cible = (pmin_i + pmax_i) / 2
         n = max(1, min(4, round((b - a) / cible)))
-        while n > 1 and (b - a) / n < pmin:
+        while n > 1 and (b - a) / n < pmin_i:
             n -= 1
-        while (b - a) / n > pmax * 1.35 and n < 4:
+        while (b - a) / n > pmax_i * 1.35 and n < 4:
             n += 1
         dedans = [m["debut"] for m in mots if m["phrase"] == i and a + 0.5 < m["debut"] < b - 0.5]
         coupes = [a]
         for j in range(1, n):
             t = a + j * (b - a) / n
             proche = min(dedans, key=lambda x: abs(x - t)) if dedans else t
-            if proche - coupes[-1] >= min(pmin, 1.2) and b - proche >= min(pmin, 1.2):
+            if proche - coupes[-1] >= min(pmin_i, 1.2) and b - proche >= min(pmin_i, 1.2):
                 coupes.append(proche)
         coupes.append(b)
         for j in range(len(coupes) - 1):

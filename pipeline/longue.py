@@ -199,7 +199,7 @@ class PiloteLong(Pilote):
                     "les archives. »), donne envie d'ouvrir le dossier suivant, puis pose la question au public", None, "cloture"),
     }
 
-    def apparitions_gardien(self, n: int, abo: int) -> dict[int, str]:
+    def apparitions_gardien(self, n: int, abo: int, flash: bool = False) -> dict[int, str]:
         """Chapitre → moment d'intervention du Gardien à la fin de ce chapitre (il « présente et monte » la vidéo)."""
         if not (self.cfg.get("identite", {}).get("gardien", {}).get("apparitions_longue")):
             return {}
@@ -207,12 +207,14 @@ class PiloteLong(Pilote):
 
         if not gardien.image("ouverture", True):
             return {}
-        a = {0: "ouverture", abo: "abonnement", n - 1: "cloture"}
+        # 06/12 : si l'appel à l'abonnement est un flash dans l'introduction, le Gardien du chapitre « abonnement »
+        # fait le point de l'enquête (il reste une apparition à mi-parcours, sans second appel)
+        a = {0: "ouverture", abo: "enquete" if flash else "abonnement", n - 1: "cloture"}
         milieu = max(abo + 1, round(n * 0.65))
         if milieu < n - 1:
-            a[milieu] = "enquete"
+            a[milieu] = "montage" if flash else "enquete"
         if abo + 1 < milieu:
-            a[abo + 1 + (milieu - abo - 1) // 2] = "montage"
+            a[abo + 1 + (milieu - abo - 1) // 2] = "enquete" if flash else "montage"
         return a
 
     def consigne_gardien(self, i: int, n: int) -> str:
@@ -279,7 +281,8 @@ class PiloteLong(Pilote):
         if not isinstance(abo, int) or not 1 <= abo < len(chapitres) - 1:
             abo = max(1, round(len(chapitres) * 0.35))
             plan["abonnement_apres_chapitre"] = abo
-        self.apparitions = self.apparitions_gardien(len(chapitres), abo)
+        flash = bool((self.L.get("flash_abonnement") or {}).get("actif") and (self.L.get("flash_abonnement") or {}).get("phrases"))
+        self.apparitions = self.apparitions_gardien(len(chapitres), abo, flash)
         self.poses_gardien: dict[int, list[str]] = {}
         self.poses_utilisees: set[str] = set()
         ctx = self._ctx("redacteur")
@@ -295,10 +298,10 @@ class PiloteLong(Pilote):
                        f"{' (INTRODUCTION)' if i == 0 else ''}\nObjectif : {ch.get('objectif', '')}\n"
                        f"Points : {ch.get('points', [])}\nRelance de fin : {ch.get('relance', '')}\n"
                        f"Dernier chapitre : {'oui' if i == len(chapitres) - 1 else 'non'}\n"
-                       f"Appel à l'abonnement à la fin de ce chapitre : {'oui' if abo == i else 'non'}\n"
+                       f"Appel à l'abonnement à la fin de ce chapitre : {'oui' if abo == i and not flash else 'non'}\n"
                        f"Fin du chapitre précédent : {precedent}\nMots visés : {cible}\n"
                        + (self._teasing() if i == len(chapitres) - 1 else "")
-                       + self._consigne_modele(abo == i)
+                       + self._consigne_modele(abo == i and not flash)
                        + self.consigne_gardien(i, len(chapitres)) + ctx)
             phrases: list[str] = []
             proposees = None
@@ -344,6 +347,32 @@ class PiloteLong(Pilote):
                 log(f"  Gardien ({self.apparitions[i]}) : {' → '.join(self.poses_gardien[i])}")
             log(f"  chapitre {i} « {ch['titre']} » : {len(phrases)} phrases, {sum(nb_mots(p) for p in phrases)} mots")
         return textes
+
+    def inserer_flash(self, textes: list[list[str]]) -> list[list[str]]:
+        """06/12 (Anthony : « une annonce flash du Gardien, 2 ou 3 s, avant le départ massif des spectateurs »).
+        L'appel à l'abonnement n'est plus au milieu de la vidéo (vers 25-40 %, donc après la chute de 0:36 constatée
+        sur le Mont-Saint-Michel) mais une phrase brève du Gardien insérée par le CODE dans l'introduction, vers
+        0:25 : jamais oubliée ni rallongée par l'IA, une seule fois par vidéo, variée d'une vidéo à l'autre."""
+        cfg = self.L.get("flash_abonnement") or {}
+        self.flash_phrase = None
+        if not cfg.get("actif") or not cfg.get("phrases") or not textes or len(textes[0]) < 4:
+            return textes
+        phrase = cfg["phrases"][len(self.mes_videos) % len(cfg["phrases"])]
+        intro = list(textes[0])
+        debit = float(self.L.get("debit_reel", self.L["debit_cible"]))
+        cible_mots, cumul, pos = float(cfg.get("vers_s", 25)) * debit, 0, None
+        for k, p in enumerate(intro):
+            cumul += nb_mots(p)
+            if cumul >= cible_mots:
+                pos = k + 1
+                break
+        if pos is None:
+            pos = len(intro) - 2
+        pos = max(2, min(pos, len(intro) - 2))  # 2 phrases d'accroche avant ; les 2 dernières restent à l'ouverture du Gardien
+        intro.insert(pos, phrase)
+        self.flash_phrase = phrase
+        log(f"  flash d'abonnement inséré après la phrase {pos} de l'introduction (≈ {sum(nb_mots(x) for x in intro[:pos]) / debit:.0f} s) : « {phrase} »")
+        return [intro] + [list(c) for c in textes[1:]]
 
     def verifier_tout(self, sujet: dict, textes: list[list[str]]) -> list[list[str]]:
         """Audit 30/11 : UN appel pour tout le script (au lieu d'un par chapitre et par tour : 14 appels au crash test),
@@ -507,7 +536,8 @@ class PiloteLong(Pilote):
         phrases = v["phrases"]
         chap_de = [c for c, ch in enumerate(textes) for _ in ch]
         total = v["duree"] + 0.6
-        plans = montage_long.decouper(v["mots"], len(phrases), total, self.L["plan_min"], self.L["plan_max"])
+        plans = montage_long.decouper(v["mots"], len(phrases), total, self.L["plan_min"], self.L["plan_max"],
+                                      intro=self.L.get("plan_intro"))
         for k, p in enumerate(plans):
             p["k"], p["chapitre"] = k, chap_de[p["phrase"]]
         self.placer_gardien(plans, textes)
@@ -847,7 +877,10 @@ class PiloteLong(Pilote):
         invite = re.compile(r"abonne[-\s]?toi|abonnez|t'abonner|vous abonner|abonnement", re.I)
         zone = range(premiere[abo], premiere[abo] + len(textes[abo])) \
             if isinstance(abo, int) and 0 <= abo < len(textes) else range(len(phrases))
-        i_abo = next((i for i in zone if i < len(phrases) and invite.search(phrases[i])), None)
+        flash = getattr(self, "flash_phrase", None)
+        i_abo = next((i for i, ph in enumerate(phrases) if flash and ph.strip() == flash.strip()), None)
+        if i_abo is None:
+            i_abo = next((i for i in zone if i < len(phrases) and invite.search(phrases[i])), None)
         if i_abo is None:
             i_abo = next((i for i, ph in enumerate(phrases) if invite.search(ph)), None)
         if i_abo is None and isinstance(abo, int) and 0 <= abo < len(textes):
@@ -857,6 +890,7 @@ class PiloteLong(Pilote):
         fin_abo = min(t_abo + 3.8, (suivants[0] - 0.3) if suivants else total - 0.5)
         if fin_abo - t_abo < 1.8:
             t_abo = max(0.0, fin_abo - 3.0)
+        self.t_abonnement = t_abo
         sous_titres = montage_long.segments_sous_titres(v["mots"], total)
         srt = montage_long.ecrire_srt(sous_titres, self.dossier / "sous_titres.srt")
         ass = montage_long.ecrire_ass(chapitres, callouts, (t_abo, fin_abo), total,
@@ -1049,6 +1083,7 @@ class PiloteLong(Pilote):
                 textes = self.rediger(plan)
             with self.etape("4/12 Vérificateur"):
                 textes = self.verifier_tout(sujet, textes)
+                textes = self.inserer_flash(textes)
                 self._sauve("script", {"chapitres": [{"titre": c["titre"], "phrases": t}
                                                      for c, t in zip(plan["chapitres"], textes)]})
             with self.etape("5/12 Voix off"):
@@ -1066,7 +1101,8 @@ class PiloteLong(Pilote):
                 pistes, credits = self.musiques(plan, [0.0] + [debuts_ph[i] for i in premiere[1:]], total0)
                 entree["musique"] = ", ".join(c.split("«")[1].split("»")[0].strip() for c in credits if "«" in c) or None
                 video, total, chapitres, srt = self.rendu(plan, plans, callouts, v, textes, pistes)
-                entree.update(duree=total, plans=len(plans), chapitres=len(chapitres),
+                entree.update(flash_abonnement_s=round(self.t_abonnement, 1) if getattr(self, "flash_phrase", None) else None,
+                              duree=total, plans=len(plans), chapitres=len(chapitres),
                               chapitres_debuts=[{"t": round(c["debut"]), "titre": c["titre"]} for c in chapitres],
                               vraies_videos=sum(1 for p in plans if p["est_video"]))
             with self.etape("9/12 Contrôle final"):

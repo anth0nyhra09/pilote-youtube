@@ -50,6 +50,9 @@
   prompt `programmateur_satellite`), style imposé à tour de rôle (POV / avant-après, expérience `styles_short`) ;
   Short « tendance » seulement sans longue récente. Étude vidIQ des longues :
   `data/connaissances/tendances_longues.md` (refaite seulement si le quota vidIQ le permet, voir BILAN_CLAUDE.md).
+- **Longues : annonce flash d'abonnement du Gardien (2-3 s) vers 0:25 de l'introduction, insérée par le code** (Anthony, 06/12 : « avant le
+  départ massif des spectateurs ») ; plus d'appel au milieu de la vidéo ; plans de 1,8 à 3,4 s pendant la 1re minute (`config.yaml → longue.flash_abonnement`,
+  `plan_intro` ; expérience `flash_abonnement_longues`). Shorts : appel inchangé (dernière phrase).
 - Le Gardien des Faits Cachés (fictif, déclaré) présente les vidéos longues ; il est aussi l'avatar, la bannière et
   le filigrane de la chaîne. Politique YouTube 2026 : structures variées, un apport original par vidéo, IA déclarée.
 

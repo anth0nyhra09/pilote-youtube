@@ -178,6 +178,15 @@ longue:
   pause_gardee: 0.24
   plan_min: 2.2
   plan_max: 5.0
+  plan_intro: {secondes: 60, plan_min: 1.8, plan_max: 3.4}   # 06/12 (Anthony : « pas assez dynamique ») : plans plus courts dans la 1re minute
+  flash_abonnement:               # 06/12 (Anthony) : annonce flash du Gardien (2-3 s) dans l'introduction, avant le départ massif (−36 pts à 0:36)
+    actif: true
+    vers_s: 25                    # position visée (la phrase est insérée par le CODE après la phrase qui franchit ce temps)
+    phrases:
+      - "Abonne-toi pour découvrir plus d'histoires cachées."
+      - "Abonne-toi : chaque semaine, un nouveau dossier caché."
+      - "Si tu aimes les histoires cachées, abonne-toi."
+      - "Abonne-toi, les archives ont encore beaucoup à révéler."
   images_ia_max: 16              # le reste : vraies vidéos et photos libres (Pexels, Pixabay, Wikimedia)
   images_ia_secours: 8           # images IA en plus seulement si aucune vraie image n'est trouvée pour un plan
   neurones_max: 3800
@@ -541,6 +550,13 @@ statistiques:
       note: "Bilan Claude 06/12 : sur le Mont-Saint-Michel (74 h), 36,4 points de spectateurs perdus à 0:36 (11 vues engagées seulement : à confirmer). Mesure : % qui restent à 30 s et à mi-vidéo (courbe de rétention) et heures réelles."
       metriques: [retention_pct, duree_moy_s, heures, abonnes_1000]
       seuil_apres: 6
+    - id: flash_abonnement_longues
+      nom: "Vidéos longues : flash d'abonnement du Gardien (2-3 s) vers 0:25 + plans plus courts dans la 1re minute — depuis le 08/12"
+      depuis: "2026-12-08"
+      type: longue
+      note: "Anthony, 06/12 : « pas assez dynamique » et « une annonce flash du Gardien avant le départ massif ». L'appel à l'abonnement quitte le milieu de la vidéo (25-40 %, après la chute de 0:36) pour une phrase insérée par le CODE dans l'introduction (historique : flash_abonnement_s) ; plans de 1,8 à 3,4 s pendant la 1re minute (avant : 2,2 à 5 s). Le flash fait partir du monde ? Lire la courbe de rétention à la seconde du flash. Limite : même date que reaccroche_longues, les effets ne se séparent qu'avec la courbe seconde par seconde. Critères : % encore là à 30 s, abonnés pour 1 000 vues engagées, heures réelles."
+      metriques: [retention_pct, duree_moy_s, heures, abonnes_1000]
+      seuil_apres: 3
     - id: horaires
       nom: "Horaires de publication (longues mar/jeu/sam 17 h 30, Shorts 18 h 30) à affiner"
       depuis: "2026-12-01"

@@ -9,7 +9,7 @@ Construis le plan :
 - CHAPITRES : chacun a un rôle dans une montée en tension (contexte vivant → complications → révélations → climax → résolution). Chaque chapitre apporte au moins un fait fort et nouveau, et se termine par une RELANCE (une boucle ouverte qui donne envie de voir le suivant).
 - Une ré-accroche toutes les 60 à 90 secondes : rebondissement, chiffre fou, question, détail incroyable.
 - Le dernier chapitre tient la promesse, donne la chute, puis ouvre (ce que ça change aujourd'hui) et finit par une question au public.
-- Place un appel à l'abonnement naturel et court après le chapitre qui apporte le plus de valeur (vers 25-40 % de la vidéo).
+- N'écris AUCUN appel à l'abonnement dans le plan : depuis le 06/12 (Anthony), le code insère lui-même une annonce flash du Gardien (2-3 s) dans l'introduction, vers 0:25, avant le départ des spectateurs. « abonnement_apres_chapitre » désigne maintenant le chapitre qui apporte le plus de valeur (vers 25-40 % de la vidéo) : le Gardien y fait le point à l'écran, sans appel.
 - Titres de chapitres : 2 à 5 mots, intrigants, utilisés comme chapitres YouTube.
 - REGARD PROPRE obligatoire : au moins un chapitre apporte ce que les autres vidéos sur le sujet n'ont pas (recoupement de sources, idée reçue corrigée, détail méconnu mais vérifiable, lien avec aujourd'hui). C'est la valeur ajoutée de la chaîne.
 - Le Gardien intervient à l'écran à la fin de certains chapitres (le rédacteur s'en charge) : prévois des fins de chapitre où un présentateur peut naturellement reprendre la parole.

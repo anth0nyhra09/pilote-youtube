@@ -88,6 +88,10 @@ remplacerait celui de 9 h 13.
   (3 longues/semaine + 1 Short/jour). Le gel ne bloque pas les autres corrections et enrichissements.
 - **Bilan du dimanche 13/12** : juger le cap des sujets et `qualite_longues` sur les longues de plus de 72 h, puis
   PROPOSER à Anthony de prolonger ou d'ajuster (`jusqu_au`, le gel court jusqu'au 14/12). Ne pas décider seul.
+- **Bilan du dimanche 13/12 (suite des décisions du 06/12)** : (a) courbe de rétention des longues du 08, 10 et 12/12 à la seconde du flash
+  d'abonnement (`flash_abonnement_s` dans data/historique.json) : le flash fait-il partir du monde ? ; (b) proposer à Anthony le flash sur
+  les Shorts pour la semaine du 14/12 ; (c) âge du public séparé Shorts / longues et âge des abonnés (API Analytics), pour sa question
+  sur les 30 % de 65 ans et plus.
 - **Objectif ×2 (directive 9, Anthony 06/12)** : base = abonnés du bilan du dimanche 06/12 (N) ; cibles 13/12 = 2N, 20/12 = 4N,
   27/12 = 8N… Chaque bilan applique l'étape 4 bis.
 - **À partir du 01/11/2027** : tant que JOURNAL.md ne note pas son renouvellement, rappeler à Anthony en tête de

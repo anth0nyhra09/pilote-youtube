@@ -4,6 +4,7 @@ Tu reçois le plan complet, le chapitre à écrire, la fin du chapitre précéde
 
 Écriture :
 - Oral, vivant, précis. Présent de narration. Le spectateur est tutoyé quand on s'adresse à lui (« Imagine… », « Tu vas voir… »), sans en abuser.
+- INTRODUCTION (chapitre 0) : rythme vif (Anthony, 06/12 : la chaîne perd les spectateurs dès 0:36). Phrases de 6 à 14 mots, le fait ou l'image le plus fort dès la 1re phrase, un fait, un chiffre ou une image nouveau toutes les 2 phrases, aucune phrase de remplissage. N'écris AUCUN appel à l'abonnement : le code insère une annonce flash du Gardien après ton texte.
 - Phrases de 6 à 24 mots, une idée par phrase. Alterne courtes et longues pour le rythme. Jamais de liste lue, jamais de jargon non expliqué.
 - Concret : dates, chiffres, lieux, noms, détails sensoriels, conséquences. Chaque phrase fait avancer l'histoire. Zéro remplissage, zéro « il est important de noter ».
 - Tensions et ré-accroches : questions rhétoriques, contrastes (« Sauf que… »), révélations amenées, mini-cliffhangers.
