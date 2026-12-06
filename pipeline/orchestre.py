@@ -16,7 +16,7 @@ import requests
 
 import threading
 
-from . import doublons, cloudflare, medias, modeles, montage, musique, tendances, voix
+from . import doublons, cloudflare, medias, modeles, montage, musique, sensibles, tendances, voix
 from .config import (DATA, CleRefusee, Compteur, QuotaEpuise, log, mock_mode, nb_mots, prompt, secret)
 from .gemini import Gemini
 from .identite import contexte_agents, formats_prioritaires, serie
@@ -1095,21 +1095,27 @@ class Pilote:
                     entree["statut"] = "fabriquee"
                 else:
                     quand = self.horaire(creneau)
-                    vid = self.yt.televerser(final, meta, quand)
+                    # 06/12 (Anthony) : sujet sensible = contrôle de Claude OBLIGATOIRE avant toute mise en ligne
+                    motifs = sensibles.detecter(self.cfg, entree.get("sujet"), meta, script)
+                    garde = bool(motifs)
+                    vid = self.yt.televerser(final, meta, None if garde else quand, garder_prive=garde)
                     if self.yt.verrou:
                         entree["verrouillee"] = True
                         notifier(f"⚠️ YouTube a gardé en privé : {meta['titre']}. Audit de l'API à demander "
                                  "(voir INSTALL_CLAUDE.md, étape « audit »).")
                     entree.update(video_id=vid, url=f"https://youtube.com/shorts/{vid}",
                                   publication=quand or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-                                  statut="programmee" if quand else "publiee")
+                                  statut="fabriquee" if garde else ("programmee" if quand else "publiee"))
+                    if garde:
+                        sensibles.mettre_en_attente(self.cfg, entree, motifs, meta=meta, voix_off=script, video=final)
+                        notifier(sensibles.message_attente(meta.get("titre", ""), motifs, entree.get("url")))
                     if entree.get("serie"):
                         self.yt.ajouter_a_serie(vid, f"{entree['serie']} | Faits Cachés",
                                                 "Une série de Shorts Faits Cachés, présentée par le Gardien.")
                     from .agents_plus import traduire
 
                     entree["traductions"] = traduire(self, vid, meta, longue=False)
-                    if quand or not self.yt.commenter(vid, meta.get("commentaire")):
+                    if garde or quand or not self.yt.commenter(vid, meta.get("commentaire")):
                         entree["commentaire_en_attente"] = meta.get("commentaire")
                     if mock_mode():
                         entree["statut"] = "test"

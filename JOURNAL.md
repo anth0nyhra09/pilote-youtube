@@ -828,3 +828,29 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   (7) teaser/satellite ne passent pas par `securite` (sujets dérivés d'une longue déjà contrôlée) ; (8) titre « l'incendie de 1914 » de la longue Notre-Dame : source lue
   contradictoire (raid aérien du 11/10/1914), à relire.
 - Tests : `test_securite`, `test_doublons`, `test_secours`, `test_algorithme`, `test_heures`, `test_flash_abonnement` OK ; simulations `test-longue`, `test` et `tests/test_pannes.py` : exit 0 (23 h 24, 23 h 25, 23 h 41), relancés après fusion avec les correctifs parallèles du crash test (commit e18bbd1 : `commons_seul`, verdicts « sans », re-demande des plans oubliés ; `historique` = `commons_seul` + 2e essai raccourci) : exit 0 (23 h 49, 23 h 50, 00 h 06), `tests/test_controle_medias.py` OK, `git status` : seuls les fichiers voulus modifiés (rien écrit dans `data/` par les simulations).
+
+## 06/12/2026 (23 h 30) — Sujets sensibles : contrôle de Claude OBLIGATOIRE avant toute publication (décision d'Anthony)
+- Question d'Anthony : un sujet comme Hitler pourrait-il sortir en tête des tendances à l'approche de Noël ? Réponse de Claude : aucune règle
+  du pilote ne l'en empêchait (critères = top recherches + connu de tous ; seul un « interdit » dans les prompts du veilleur : haineux, politique
+  partisane, drames récents). Vérification des tendances : impossible ce soir (vidIQ à 0 crédit, Google Trends lu = copie de fin octobre) ; rien
+  ne montre que ce soit un sujet de Noël. Anthony : « à voir si c'est un flop, on se cantonera au top tendance », puis « il faut faire super
+  attention avant ce genre de vidéos ! Un contrôle par toi avant chaque publication est obligatoire ! » et il a donné l'accès au dépôt.
+- Risque rappelé à Anthony : pas le flop, mais la limitation des pubs ou un strike pour TOUTE la chaîne (irréversible, contrairement à un flop).
+  Test limité conseillé et accepté : un seul Short d'abord, angle factuel, pas de symboles nazis, retour au top tendance si les chiffres sont
+  mauvais ou si YouTube limite les pubs.
+- Fait (directive 12 de CLAUDE.md, qui complète la directive 11 « sécurité des sujets et des images ») : `pipeline/sensibles.py` + `config.yaml → controle_sensible`. Le CODE compare sujet, titre, description, tags et
+  voix off à une liste large de mots (nazisme et dictateurs, génocides, terrorisme, extrémisme, politique d'actualité, sujets à risque
+  pour les annonceurs ; accents et majuscules ignorés, « SS » cherché en majuscules). Mot trouvé → la vidéo est envoyée en PRIVÉ SANS date de
+  sortie (`YouTube.televerser(..., garder_prive=True)`), statut `fabriquee` + `controle_claude.etat = "en_attente"`, jamais de `publication` (donc ni
+  bande-annonce, ni satellite, ni relance, ni premier commentaire), exclue des analyses (`ids_ignores`), dossier de relecture
+  `data/controle_claude/<video_id>/` (fiche, voix off, miniature, planche de 6 images), alerte Telegram. Branché dans le Short (`orchestre.py`)
+  et la longue (`longue.py`).
+- Feu vert : Claude relit, écrit `{video_id, decision: valider|refuser, publier_a, note}` dans `data/controle_claude/decisions.json`, met
+  `controle-claude` dans `commandes/outil.txt` ; l'outil (`main.py controle-claude`, `YouTube.mettre_en_ligne`) publie tout de suite ou à l'heure
+  donnée, ou garde la vidéo en réserve (privée). Workflow `outils.yml` mis à jour (action + commit de `data/`).
+- Limites assumées : (1) une vidéo en attente compte comme « faite du jour » (pas de vidéo de secours) : si Claude la refuse, relancer un Short
+  à la main ; (2) Claude ne relit que quand une session s'ouvre (Anthony écrit « contrôle ») ou à un bilan : une vidéo sensible peut donc attendre
+  plusieurs heures en privé, sans jamais sortir seule ; (3) liste de mots volontairement large (faux positifs = une relecture), modifiable par
+  `mots_en_plus`. Option non créée (Anthony veut peu de tâches programmées) : une tâche Claude qui relit à heure fixe les vidéos en attente.
+- Tests : `tests/test_sensibles.py` (détection, mise en attente, décisions, Short et longue de bout en bout en simulation), `main.py test`,
+  `test-longue`, `test_doublons`, `test_algorithme`, `test_flash_abonnement`, `test_heures` OK ; test de pannes lancé avant le push.

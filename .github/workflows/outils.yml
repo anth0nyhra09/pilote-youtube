@@ -10,6 +10,8 @@ name: Outils (diagnostic / tests)
 # secours       = teste Gemma et GitHub Models (modèles de secours) → data/modeles_secours.json
 # verif-youtube = vérifie l'autorisation YouTube (durable ou limitée à 7 jours) → data/verif_youtube.json
 # algorithme    = Expert algorithme YouTube : signaux réels, diagnostic, consignes par agent → data/algorithme/
+# controle-claude = applique data/controle_claude/decisions.json : feu vert ou refus de Claude pour les vidéos à sujet
+#                 sensible gardées en privé (Anthony, 06/12 : contrôle de Claude obligatoire avant publication)
 # Sans Chrome ni PC : écrire le nom de l'action sur la 1re ligne de commandes/outil.txt et pousser sur main.
 on:
   push:
@@ -20,7 +22,7 @@ on:
       action:
         description: "Que lancer ?"
         type: choice
-        options: [diagnostic, corriger, popularite, modeles, secours, verif-youtube, business, algorithme, telegram, test, test-longue, test-pannes, gardien, gardien-postures, gardien-vertical, bilan, message]
+        options: [diagnostic, corriger, controle-claude, popularite, modeles, secours, verif-youtube, business, algorithme, telegram, test, test-longue, test-pannes, gardien, gardien-postures, gardien-vertical, bilan, message]
         default: diagnostic
 
 permissions:
@@ -57,7 +59,7 @@ jobs:
           A="$CHOIX"
           if [ -z "$A" ]; then A=$(head -n 1 commandes/outil.txt | tr -cd 'a-z-'); fi
           case "$A" in
-            diagnostic|corriger|popularite|modeles|secours|verif-youtube|business|commentaires|statisticien|algorithme|telegram|test|test-longue|test-pannes|gardien|gardien-postures|gardien-vertical|bilan|message) ;;
+            diagnostic|corriger|controle-claude|popularite|modeles|secours|verif-youtube|business|commentaires|statisticien|algorithme|telegram|test|test-longue|test-pannes|gardien|gardien-postures|gardien-vertical|bilan|message) ;;
             *) echo "Action inconnue : $A"; exit 1 ;;
           esac
           echo "ACTION=$A" >> "$GITHUB_ENV"
@@ -84,7 +86,7 @@ jobs:
           esac
 
       - name: Mémoriser (portraits, bilan, historique)
-        if: always() && (startsWith(env.ACTION, 'gardien') || env.ACTION == 'bilan' || env.ACTION == 'verif-youtube' || env.ACTION == 'modeles' || env.ACTION == 'secours' || env.ACTION == 'business' || env.ACTION == 'commentaires' || env.ACTION == 'corriger' || env.ACTION == 'popularite' || env.ACTION == 'statisticien' || env.ACTION == 'algorithme')
+        if: always() && (startsWith(env.ACTION, 'gardien') || env.ACTION == 'bilan' || env.ACTION == 'verif-youtube' || env.ACTION == 'modeles' || env.ACTION == 'secours' || env.ACTION == 'business' || env.ACTION == 'commentaires' || env.ACTION == 'corriger' || env.ACTION == 'controle-claude' || env.ACTION == 'popularite' || env.ACTION == 'statisticien' || env.ACTION == 'algorithme')
         run: |
           git config user.name "pilote-youtube"
           git config user.email "pilote-youtube@users.noreply.github.com"

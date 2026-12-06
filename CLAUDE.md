@@ -110,7 +110,6 @@
    13/12. L'analyse vidIQ du mardi 8 h 20 reste (mesure avant la production de la longue de 9 h 13, pas un rapport).
    **Restitution du bilan Claude en PDF** (Anthony, 06/12 : « sur PDF afin qu'il soit compréhensible et facilement lisible ») :
    `scripts/bilan_pdf.py` + `data/bilan/rapports/AAAA-MM-JJ.json/.pdf` (BILAN_CLAUDE.md, étape 14 bis), envoyé avec SendUserFile.
-
 11. **Sécurité des sujets et des images** (Anthony, 06/12 : « Hitler, les armes, la drogue etc. ne sont pas admis sur YouTube ! Corrige tout pour
    que cela ne se reproduise jamais, puis un audit complet »). **Fait vérifié** : le crash test du 06/12 (longue « Débarquement 1944 ») n'a PAS été bloqué à
    cause du sujet (contrôle monétisation 9/10, 0 risque ; YouTube admet l'histoire de la guerre dans un cadre éducatif ou documentaire, exception EDSA)
@@ -128,6 +127,30 @@
    sur les photos Pexels/Pixabay, qui faisaient 32 des 49 plans « archive » du crash test) ; le cadre éducatif (`securite.texte_cadre`) est aussi donné à l'architecte, au
    rédacteur, au miniaturiste et au scénariste, et un sujet à cadre est bloqué à une note monétisation ≤ 4 (et non ≤ 3) ; Shorts : plus de stock pour une scène datée
    (`branche_images`) ; contrôles d'images à température 0,1 ; apostrophes courbes, faux positifs et faux négatifs des mots de risque corrigés (tests).
+12. **Sujets sensibles : contrôle de CLAUDE obligatoire avant toute publication** (Anthony, 06/12 : « il faut faire super
+   attention avant ce genre de vidéos ! Un contrôle par toi avant chaque publication est obligatoire ! »). Contexte : Anthony
+   n'a pas exclu un sujet comme Hitler s'il est dans les tendances (« à voir si c'est un flop, on se cantonera au top
+   tendance »), mais veut ce garde-fou ; le risque réel n'est pas le flop mais la limitation des pubs ou un strike pour TOUTE la
+   chaîne. Complète la directive 11 : `securite.py` écarte les sujets non monétisables et garde les sujets « à cadre » (Hitler, guerre…) avec un cadre éducatif ; ici, tout sujet qui contient un mot sensible, « à cadre » compris, est retenu en privé pour mon contrôle avant publication. Mécanisme (`pipeline/sensibles.py`, `config.yaml → controle_sensible`, tests `tests/test_sensibles.py`) :
+   le CODE compare sujet, titre, description, tags et voix off à une liste large de mots (nazisme et dictateurs, génocides,
+   terrorisme, extrémisme, politique d'actualité, sujets à risque pour les annonceurs ; un faux positif ne coûte qu'une
+   relecture). Un mot trouvé → la vidéo est envoyée en **PRIVÉ, SANS date de sortie** (`televerser(..., garder_prive=True)`),
+   statut `fabriquee` + `controle_claude.etat = "en_attente"`, jamais de `publication`, premier commentaire gardé, vidéo exclue
+   de toute analyse (`ids_ignores`), dossier de relecture `data/controle_claude/<video_id>/` (`fiche.json`, `voix_off.txt`,
+   `miniature.jpg`, `planche.jpg`), alerte Telegram à Anthony. Une vidéo en attente compte comme « faite du jour » (pas de
+   2e vidéo de secours) : si Claude la refuse, relancer à la main (`commandes/lancer.txt` : `short forcer`).
+   **Procédure de Claude** (quand Anthony écrit « contrôle », ou à chaque bilan / session : chercher les entrées de
+   `data/historique.json` avec `controle_claude.etat == "en_attente"`) : (1) `git pull` ; (2) lire `fiche.json` (motifs,
+   passages sensibles, liste `a_verifier`), `voix_off.txt`, regarder `miniature.jpg` et `planche.jpg` ; (3) vérifier : factuel et
+   pédagogique, aucune glorification ni propos haineux, aucun symbole interdit (croix gammée…) dans les images / la miniature /
+   le titre, aucune image IA présentée comme authentique, titre qui tient sa promesse, rien de choquant pour les annonceurs ;
+   (4) décider : ajouter `{"video_id", "decision": "valider" | "refuser", "publier_a": null ou ISO UTC, "note"}` à
+   `data/controle_claude/decisions.json`, mettre `controle-claude` en 1re ligne de `commandes/outil.txt` (+ 2e ligne datée),
+   commit, `git pull --rebase`, push ; l'outil applique la décision (valider = public tout de suite ou à `publier_a`,
+   refuser = reste privée en réserve) et prévient Anthony ; (5) dire à Anthony le verdict et pourquoi, en 3 lignes. Au moindre
+   doute : REFUSER ou demander des corrections, jamais valider. Test limité (avec l'accord d'Anthony) : un seul Short
+   d'abord, angle factuel, pas de symboles, retour au top tendance si les chiffres sont mauvais ou si YouTube limite les pubs.
+   Ne jamais désactiver `controle_sensible` ni contourner l'attente sans l'accord explicite d'Anthony.
 
 ## Règles de travail (leçons d'erreurs passées)
 - Tests en simulation : `PILOTE_MOCK=1 python main.py test`, `test-longue`, `python tests/test_pannes.py`.

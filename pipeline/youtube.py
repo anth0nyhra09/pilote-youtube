@@ -116,13 +116,18 @@ class YouTube:
         return out
 
     # ------------------------------------------------------------------ publication
-    def televerser(self, mp4: Path, meta: dict, publier_a: str | None) -> str:
+    def televerser(self, mp4: Path, meta: dict, publier_a: str | None, garder_prive: bool = False) -> str:
+        """garder_prive (06/12) : sujet sensible → vidéo PRIVÉE sans date de sortie, jusqu'au feu vert de Claude
+        (pipeline/sensibles.py, outil controle-claude)."""
         if mock_mode():
-            log(f"  [test] envoi YouTube simulé : « {meta['titre']} » ({publier_a or 'immédiat'})")
+            log(f"  [test] envoi YouTube simulé : « {meta['titre']} » "
+                f"({'privé, en attente de Claude' if garder_prive else publier_a or 'immédiat'})")
             return "TEST_VIDEO_ID"
         status = {"selfDeclaredMadeForKids": False, "containsSyntheticMedia": True,
                   "embeddable": True, "license": "youtube"}
-        if publier_a:
+        if garder_prive:
+            status["privacyStatus"] = "private"  # pas de publishAt : elle ne sortira jamais seule
+        elif publier_a:
             status.update(privacyStatus="private", publishAt=publier_a)
         else:
             status["privacyStatus"] = "public"
@@ -184,7 +189,10 @@ class YouTube:
             raise RuntimeError("envoi YouTube inachevé après 4 reprises")
         vid = res["id"]
         st = res.get("status", {})
-        self.verrou = bool((publier_a and not st.get("publishAt")) or (not publier_a and st.get("privacyStatus") != "public"))
+        if garder_prive:  # attendu : privée et SANS date de sortie
+            self.verrou = bool(st.get("privacyStatus") != "private" or st.get("publishAt"))
+        else:
+            self.verrou = bool((publier_a and not st.get("publishAt")) or (not publier_a and st.get("privacyStatus") != "public"))
         if self.verrou:
             log(f"  ⚠️ YouTube a gardé la vidéo en privé ({st}) : envoi par programme non autorisé (audit requis)")
         log(f"  ✓ YouTube : https://youtu.be/{vid}")
@@ -545,6 +553,28 @@ class YouTube:
             log(f"  ! réserve {video_id} refusée ({r.status_code}) : {r.text[:150]}")
             return False
         log(f"  ✓ {video_id} passée en privé (mise en ligne programmée annulée)")
+        return True
+
+    def mettre_en_ligne(self, video_id: str, publier_a: str | None = None) -> bool:
+        """Feu vert de Claude (06/12) : une vidéo gardée en privé sort tout de suite (publier_a vide) ou à l'heure donnée
+        (ISO UTC, « 2026-12-09T16:30:00Z »). True si YouTube a accepté."""
+        r = requests.get(f"{API}/videos", params={"part": "status", "id": video_id}, headers=self._h(), timeout=30)
+        r.raise_for_status()
+        items = r.json().get("items") or []
+        if not items:
+            log(f"  ! mise en ligne : vidéo {video_id} introuvable")
+            return False
+        st = items[0]["status"]
+        statut = {"privacyStatus": "private", "publishAt": publier_a} if publier_a else {"privacyStatus": "public"}
+        for k in ("selfDeclaredMadeForKids", "containsSyntheticMedia", "embeddable", "license", "publicStatsViewable"):
+            if k in st:
+                statut[k] = st[k]
+        r = requests.put(f"{API}/videos", params={"part": "status"}, headers=self._h(), timeout=30,
+                         json={"id": video_id, "status": statut})
+        if r.status_code >= 300:
+            log(f"  ! mise en ligne {video_id} refusée ({r.status_code}) : {r.text[:150]}")
+            return False
+        log(f"  ✓ {video_id} : {'programmée ' + publier_a if publier_a else 'publiée maintenant'}")
         return True
 
     # audit 30/11 n°2 : après l'envoi de la vidéo, un délai réseau sur ces appels secondaires ne doit pas faire croire

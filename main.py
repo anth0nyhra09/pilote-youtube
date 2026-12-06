@@ -330,6 +330,35 @@ def cmd_verif_youtube() -> int:
     return 0 if r["ok"] else 1
 
 
+def cmd_controle_claude() -> int:
+    """Feu vert ou refus de Claude pour les vidéos à sujet sensible gardées en privé (pipeline/sensibles.py).
+    Décisions : data/controle_claude/decisions.json = [{"video_id": "…", "decision": "valider" ou "refuser",
+    "publier_a": null ou "2026-12-09T16:30:00Z", "note": "…"}] ; une décision appliquée porte « fait »."""
+    from pipeline import sensibles
+    from pipeline.config import DATA, mock_mode, sur_disque
+    from pipeline.orchestre import charger_historique, notifier, sauver_historique
+
+    f = DATA / "controle_claude" / "decisions.json"
+    if not f.exists():
+        log("aucune décision de contrôle à appliquer")
+        return 0
+    decisions = json.loads(f.read_text(encoding="utf-8"))
+    histo = charger_historique()
+    yt = None
+    if not mock_mode():
+        from pipeline.youtube import YouTube
+
+        yt = YouTube()
+    faites, erreurs, messages = sensibles.appliquer_decisions(histo, decisions, yt)
+    sur_disque(f).write_text(json.dumps(decisions, ensure_ascii=False, indent=2), encoding="utf-8")
+    sauver_historique(histo)
+    for m in messages:
+        log(m)
+        notifier(m)
+    log(f"contrôle de Claude : {faites} décision(s) appliquée(s), {erreurs} erreur(s)")
+    return 1 if erreurs else 0
+
+
 def cmd_gardien(vertical: bool, nouvelles: bool = False) -> int:
     from pipeline import gardien
 
@@ -383,6 +412,7 @@ def main() -> int:
     sub.add_parser("corriger", help="applique data/corrections.json (fautes dans titre/description déjà en ligne)")
     sub.add_parser("commentaires", help="répond aux commentaires des spectateurs (voix du Gardien)")
     sub.add_parser("premier-commentaire", help="poste le 1er commentaire des vidéos qui viennent de sortir")
+    sub.add_parser("controle-claude", help="applique data/controle_claude/decisions.json (feu vert ou refus de Claude)")
     sub.add_parser("statisticien", help="chiffres exacts, expériences avant/après, courbes de rétention")
     sub.add_parser("algorithme", help="Expert algorithme YouTube : signaux réels, diagnostic, consignes par agent")
     sub.add_parser("bilan")
@@ -408,6 +438,8 @@ def main() -> int:
         return 0 if faits else 1
     if a.cmd == "message":
         return cmd_message()
+    if a.cmd == "controle-claude":
+        return cmd_controle_claude()
     if a.cmd == "verif-youtube":
         return cmd_verif_youtube()
     if a.cmd == "modeles":

@@ -12,7 +12,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from . import cloudflare, doublons, medias, modeles, montage, montage_long, musique, securite, tendances, voix
+from . import cloudflare, doublons, medias, modeles, montage, montage_long, musique, securite, sensibles, tendances, voix
 from .config import DATA, CleRefusee, casse_titre, log, mock_mode, nb_mots
 from .identite import serie
 from .orchestre import PARIS, Pilote, notifier, sauver_historique
@@ -1208,14 +1208,24 @@ class PiloteLong(Pilote):
                     entree["statut"] = "fabriquee"
                 else:
                     quand = self.horaire(0)
-                    vid = self.yt.televerser(final, meta, quand)
+                    # 06/12 (Anthony) : sujet sensible = contrôle de Claude OBLIGATOIRE avant toute mise en ligne
+                    motifs = sensibles.detecter(self.cfg, sujet, entree.get("sujet"), meta, plan, textes)
+                    garde = bool(motifs)
+                    vid = self.yt.televerser(final, meta, None if garde else quand, garder_prive=garde)
                     if self.yt.verrou:
                         entree["verrouillee"] = True
                         notifier(f"⚠️ YouTube a gardé en privé : {meta['titre']}. Audit de l'API à demander "
                                  "(voir INSTALL_CLAUDE.md, étape « audit »).")
                     entree.update(video_id=vid, url=f"https://youtu.be/{vid}",
                                   publication=quand or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-                                  statut="programmee" if quand else "publiee")
+                                  statut="fabriquee" if garde else ("programmee" if quand else "publiee"))
+                    if garde:
+                        sensibles.mettre_en_attente(
+                            self.cfg, entree, motifs, meta=meta, video=final, miniature=mini,
+                            voix_off={"promesse": plan.get("promesse"),
+                                      "chapitres": [{"titre": c.get("titre"), "texte": " ".join(t)}
+                                                    for c, t in zip(plan.get("chapitres") or [], textes)]})
+                        notifier(sensibles.message_attente(meta.get("titre", ""), motifs, entree.get("url")))
                     if mini:
                         entree["miniature"] = self.yt.miniature(vid, mini)
                     if getattr(self, "miniature_b", None) and vid != "TEST_VIDEO_ID":
@@ -1227,7 +1237,7 @@ class PiloteLong(Pilote):
                                                 f"Les dossiers « {entree['serie']} » du Gardien des Faits Cachés.")
                     entree["sous_titres"] = self.yt.sous_titres(vid, srt)
                     entree["traductions"] = traduire(self, vid, meta, longue=True)
-                    if quand or not self.yt.commenter(vid, meta.get("commentaire")):
+                    if garde or quand or not self.yt.commenter(vid, meta.get("commentaire")):
                         entree["commentaire_en_attente"] = meta.get("commentaire")
                     if mock_mode():
                         entree["statut"] = "test"

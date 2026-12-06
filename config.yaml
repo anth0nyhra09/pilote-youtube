@@ -457,6 +457,16 @@ algorithme:
 quotas:
   facultatifs: [traducteur, relanceur, coach, decortiqueur, programmateur_series]
 
+# --- Contrôle OBLIGATOIRE de Claude pour les sujets sensibles (Anthony, 06/12/2026) -----------------------
+# « Il faut faire super attention avant ce genre de vidéos ! Un contrôle par toi avant chaque publication est
+# obligatoire ! » Le CODE (pipeline/sensibles.py) compare le sujet, le titre, la description, les tags et la voix off à une liste
+# de mots (nazisme et dictateurs, génocides, terrorisme, extrémisme, politique d'actualité, sujets à risque pour les
+# annonceurs). Un mot trouvé = vidéo envoyée en PRIVÉ, sans date de sortie, jusqu'au feu vert de Claude (outil
+# controle-claude + data/controle_claude/decisions.json). Telegram prévient Anthony. Ne PAS désactiver sans lui.
+controle_sensible:
+  actif: true
+  mots_en_plus: []               # mots à ajouter à la liste du code (sans accent ; « mot* » = tout mot qui commence ainsi)
+
 # --- Cap des sujets FIGÉ (Anthony, 01/12) -------------------------------------------------------------
 # Jusqu'au 14/12 inclus : aucune règle automatique (stratège, autopsie, expert…) ne change le choix des
 # sujets, et le bilan garde sujets_porteurs / a_eviter ci-dessous. Au bilan du dimanche 13/12, Claude juge sur les longues de plus de 72 h
