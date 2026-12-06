@@ -1,3 +1,36 @@
 {
-  "autopsies": []
+  "autopsies": [
+    {
+      "meilleure": "Mont-Saint-Michel : La prison des mers 🌊",
+      "moins_bonne": "Titanic : le calvaire de la clé oubliée",
+      "pourquoi_meilleure": [
+        "Accroche percutante basée sur un contraste dramatique dès les 3 premières secondes ('Tu penses connaître... mais sa face cachée va te terrifier').",
+        "Sujet captivant révélant la transformation méconnue d'un monument mondialement célèbre en prison impitoyable.",
+        "Rythme visuel et vocal soutenu permettant de maintenir une rétention élevée (63,6 %)."
+      ],
+      "pourquoi_moins_bonne": [
+        "Plan visuel d'introduction (0-3 s) montrant un ciel étoilé générique sans lien visuel direct avec le Titanic.",
+        "Chute de la rétention (39,0 %) due à un récit centré sur un détail anecdotique (la clé des jumelles) générant moins de tension.",
+        "Appel à l'action final coupant la dynamique de rebouclage du Short."
+      ],
+      "regles": [
+        {
+          "regle": "Amorcer le récit par la déconstruction d'une certitude sur un lieu ou événement célèbre ('Tu penses connaître X...').",
+          "pour": "scenariste",
+          "preuve": "Mont-Saint-Michel (63,6 % rétention, 272 vues) et Tunnel sous la Manche (75,7 % rétention, 1 164 vues) devancent nettement les anecdotes Titanic (39,0 % rétention, 100 vues)."
+        },
+        {
+          "regle": "Bannir les plans visuels d'introduction abstraits ou neutres au profit d'images d'action ou de sujets explicites dès la première seconde.",
+          "pour": "architecte",
+          "preuve": "Titanic Clé Oubliée démarre sur un plan de ciel étoilé et tombe à 39,0 % de rétention, contre 63,6 % pour Mont-Saint-Michel qui montre le site immédiatement."
+        }
+      ],
+      "a_tester": [
+        "Tester l'intégration d'un chiffre choc dès le hook (ex. '3 000 000 de touristes l'ignorent') pour mesurer l'impact sur le maintien des 3 premières secondes.",
+        "Comparer la réactivité de l'audience entre le patrimoine historique français et les catastrophes maritimes internationales."
+      ],
+      "message": "Les vidéos révélant la face cachée de monuments extrêmement connus fonctionnent très bien quand l'accroche remet en cause ce que le spectateur croit savoir. Attention aux premières secondes : les visuels génériques (comme des ciels étoilés) font décrocher l'audience immédiatement. En gardant un visuel explicite dès 0:00 et une promesse forte, la rétention reste supérieure à 60 %.",
+      "le": "2026-12-06"
+    }
+  ]
 }

@@ -1,17 +1,21 @@
 {
   "constats": [
-    "Le Short 'Tunnel sous la Manche' confirme l'efficacité du contraste 'Avant/Après' (884 vues en moins de 24 h) — à confirmer après 72 h.",
-    "Zéro heure de visionnage sur les vidéos longues : blocage total de la monétisation.",
-    "Les 4 premiers Shorts (ancien modèle, jusqu'au Black Friday) sont exclus des analyses (Anthony 30/11) : un seul Short du pilote actuel est mesuré (Tunnel), donc aucun format n'est encore prouvé."
+    "Le Short 'Tunnel sous la Manche' est notre moteur de croissance avec +11 abonnés et 75,7 % de rétention.",
+    "Les vidéos longues stagnent à 0,6h de visionnage (0,01 % de l'objectif) à cause d'un CTR trop faible (1,1 %).",
+    "Décrochage massif de 36 points de rétention à 0:36 sur la vidéo longue du Mont-Saint-Michel.",
+    "L'audience est majoritairement senior (46,5 % de +55 ans), validant les sujets patrimoniaux et historiques.",
+    "Les Shorts de ~40s convertissent mieux en abonnés que ceux dépassant 60s (21/1k vues vs 0)."
   ],
   "lecons_titres": [
-    "Intégrer un adjectif de souffrance ou de miracle dans les 2 premières secondes.",
-    "Laisser une boucle ouverte (question ou mystère) dans le titre."
+    "Déconstruire une certitude : 'Tu penses connaître [Sujet]... mais...'",
+    "Promesse de preuve visuelle : 'L'image que l'histoire a oublié' ou 'La preuve par l'image'",
+    "Ancrage temporel ou chiffré : 'L'incendie secret de 1914', '1 500 morts'",
+    "Utiliser des verbes d'action dramatiques : 'Terrifiait', 'Cède', 'S'effondre'"
   ],
   "lecons_miniatures": [
-    "Afficher un plan subjectif vertigineux ou extrême.",
-    "Utiliser un contraste visuel fort (ex: ombre/lumière).",
-    "Intégrer une silhouette humaine pour l'échelle."
+    "Utiliser des visuels d'archives avec un élément de mystère entouré ou pointé (cercle/flèche).",
+    "Intégrer une silhouette humaine pour donner l'échelle face à un monument ou une catastrophe.",
+    "Contraste visuel fort entre une image d'époque et une menace (ex: feu, fissure)."
   ],
   "sujets_porteurs": [
     "Sujets que TOUT Français connaît : monuments (tour Eiffel, Versailles, Notre-Dame…), grands événements (Titanic, Coupe du monde 98, Concorde…), objets et marques du quotidien, grandes catastrophes et affaires françaises célèbres, figures historiques célèbres (Napoléon, Louis XIV…).",
@@ -28,30 +32,51 @@
     "recit_documentaire"
   ],
   "formats_prioritaires_short": [
-    "pov_immersif",
-    "avant_apres"
+    "avant_apres",
+    "fait_choc"
   ],
   "chaines_a_suivre": [
     {
       "id": "UCNxmsWPUrh9w3VSqgJnOyew",
       "nom": "Enquête Choc",
-      "pourquoi": "Maîtrise de la tension narrative et du rythme."
+      "pourquoi": "Maîtrise du rythme et des accroches sur des faits de société."
     },
     {
       "id": "UCoFxU7v0xVzmWFmhE_SDF8Q",
       "nom": "SNIR",
-      "pourquoi": "Expertise dans la résolution de mystères et le maintien de la curiosité."
+      "pourquoi": "Utilisation efficace des boucles ouvertes pour maintenir la curiosité."
+    },
+    {
+      "id": "UCd4Bn4Bdfr97_TRU9fuDgqw",
+      "nom": "Un soir, Un conte Africain",
+      "pourquoi": "Excellente narration immersive qui captive l'audience."
     }
   ],
   "regles_apprises": [
     {
-      "regle": "Privilégier le contraste 'Avant/Après' ou 'Problème/Solution' pour capter l'attention en Short.",
+      "regle": "Amorcer le récit par la déconstruction d'une certitude sur un lieu ou événement célèbre ('Tu penses connaître X...').",
       "pour": "scenariste"
+    },
+    {
+      "regle": "Bannir les plans visuels d'introduction abstraits au profit d'images d'action ou du sujet explicite dès la première seconde.",
+      "pour": "architecte"
+    },
+    {
+      "regle": "Insérer un relancement visuel ou sonore (pattern interrupt) précisément toutes les 40 secondes en vidéo longue.",
+      "pour": "redacteur",
+      "depuis": "2026-12-06",
+      "source": "stratège (bilan du lundi)"
+    },
+    {
+      "regle": "Placer les mots-clés exacts du sujet dans les 3 premiers mots du titre pour contrer la pollution du SEO.",
+      "pour": "community_manager",
+      "depuis": "2026-12-06",
+      "source": "stratège (bilan du lundi)"
     }
   ],
-  "objectif_semaine": "Publier la première vidéo longue de 8-10 minutes en 7 à 9 chapitres (intro + 6 à 8) pour lancer le compteur d'heures.",
-  "message": "Anthony, priorité de la semaine : lancer les vidéos longues (seules leurs heures comptent pour le palier 1 : 500 abonnés + 3 000 h). Première vidéo longue mardi : ouverture à froid puis promesse claire, une relance toutes les 60 à 90 s, renvoi vers le dossier suivant à la fin. Les Shorts (~40 s depuis le 03/12) servent à gagner des abonnés et renvoient vers la dernière vidéo longue. Rien n'est encore prouvé sur les Shorts du nouveau pilote : on mesure après 24 h (Shorts) ou 72 h (longues).",
-  "semaine": "2026-11-30",
+  "objectif_semaine": "Atteindre 50 abonnés et 5 heures de visionnage en liant chaque Short à une vidéo longue associée.",
+  "message": "On tient quelque chose avec le patrimoine français (Tunnel, Mont-Saint-Michel). Notre audience est plus âgée que prévu, ce qui est une excellente nouvelle pour la fidélité. Le gros point noir, c'est la chute de rétention à 36 secondes sur les formats longs : le rédacteur doit absolument ré-accrocher le spectateur avant chaque changement de chapitre. On arrête les sujets trop 'niche' comme le béret basque et on se concentre sur les icônes que tout le monde connaît pour faire grimper le CTR.",
+  "semaine": "2026-12-06",
   "consignes": [
     "Priorité n° 1 : réussir la 1re vraie vidéo longue mardi 1/12 (fabriquée 9 h 13, publiée 17 h 30). Sujet français reconnaissable, 8 à 12 min, ouverture à froid (scène forte), puis le Gardien annonce la promesse et le chemin du dossier ; chapitres YouTube dans la description.",
     "Shorts : ~40 s (35 à 45 s, 8 à 10 phrases) dès le Short du 03/12 (décision d'Anthony, 02/12 : les 3 Shorts de 60 s et plus ont fait 41, 9 et 0 vue contre 1 153 pour le Tunnel de 36 s ; expérience shorts_duree). Ils tournent autour des vidéos longues (bande-annonce le jour J, puis satellites résumé / complément) ; chaque satellite est écrit en POV « tu… » ou en « avant/après », à parts égales, pour mesurer les deux styles (expérience styles_short ; les 4 Shorts de l'ancien modèle ne comptent plus ; verdict au 3e Short de plus de 24 h de chaque style).",
@@ -62,10 +87,44 @@
     "Cap figé jusqu'au bilan du 14/12 (Anthony, 01/12) : uniquement des sujets très connus de tous les Français, parmi les plus recherchés du moment ; pas de niche au début (diversification plus tard, sur décision d'Anthony). Rythme inchangé : 3 longues/semaine + 1 Short/jour, jamais de publication en masse.",
     "Titres : promesse toujours tenue (Anthony, 01/12). « Caché », « secret », « jamais révélé » seulement si la vidéo révèle un fait vraiment peu connu ; une théorie débattue est présentée comme une hypothèse."
   ],
+  "calendrier_series": {
+    "episodes": [
+      {
+        "serie": "Histoires vraies",
+        "format": "recit_documentaire",
+        "sujet": "La Tour Eiffel",
+        "angle": "Comment la Dame de Fer a failli finir à la décharge : le plan secret pour la démonter en 1909.",
+        "pourquoi": "Sujet monument iconique validé par la stratégie, parfait pour l'audience senior et le besoin de CTR élevé.",
+        "teasing_suivant": "Si vous pensez que sauver une tour de 300 mètres était difficile, imaginez cacher l'identité d'un homme sous un masque de fer pendant 34 ans.",
+        "date": "2026-12-08",
+        "jour": "mardi"
+      },
+      {
+        "serie": "Dossiers non résolus",
+        "format": "enquete_mystere",
+        "sujet": "L'Homme au Masque de Fer",
+        "angle": "Louis XIV et son prisonnier sans visage : ce que les dernières archives révèlent sur son identité.",
+        "pourquoi": "Nouveauté de la semaine testant le format mystère sur une figure historique majeure que tout Français connaît.",
+        "teasing_suivant": "Le secret était bien gardé à la Bastille, mais saviez-vous qu'un simple ouvrier a réussi à sortir du Louvre avec le plus grand trésor du monde sous son manteau ?",
+        "date": "2026-12-10",
+        "jour": "jeudi"
+      },
+      {
+        "serie": "Histoires vraies",
+        "format": "recit_documentaire",
+        "sujet": "Le vol de la Joconde en 1911",
+        "angle": "L'incroyable faille de sécurité qui a permis à un vitrier de voler Mona Lisa en plein jour.",
+        "pourquoi": "Récit documentaire haletant sur un événement mondial lié au Louvre, garantissant une forte rétention.",
+        "teasing_suivant": "La semaine prochaine, nous découvrirons comment un autre symbole français a survécu à une menace bien plus moderne.",
+        "date": "2026-12-12",
+        "jour": "samedi"
+      }
+    ],
+    "fil_rouge": "Les légendes et les secrets incroyables qui se cachent derrière les symboles et les mystères les plus célèbres de l'Histoire de France."
+  },
   "priorites_business": [
-    "Architecte + rédacteur : accroche de la vidéo longue en 15 secondes, basée sur une tension physique immédiate.",
-    "Miniaturiste : miniature à fort contraste (avant/après), texte de moins de 4 mots.",
-    "Aiguilleur (code) : chaque Short renvoie vers la dernière vidéo longue (description + commentaire épinglé) — fait automatiquement depuis le 30/11.",
-    "Veilleur : 3 sujets historiques français iconiques pour les Shorts « tendance » (ceux des jours sans vidéo longue récente ; les autres Shorts sont les satellites des longues)."
+    "architecte et redacteur : restructurer les 60 premières secondes des vidéos longues avec une scène d'action immédiate et supprimer toute introduction abstraite pour stopper la perte de rétention à 0:36.",
+    "miniaturiste et community_manager_long : concevoir des miniatures à fort contraste avant/après et placer les mots-clés du sujet dans les 3 premiers mots du titre pour remonter le CTR au-delà de 4 %.",
+    "scenariste et community_manager : produire des Shorts de 35 à 45 secondes servant explicitement de bande-annonce à la vidéo longue, avec renvoi systématique dans la chute et en commentaire épinglé."
   ]
 }

@@ -5,7 +5,10 @@
     "6UE5oE3_rzo",
     "fD8rMSw017U",
     "nyTxdtP9ncs",
-    "0eo3hlf3WQU"
+    "0eo3hlf3WQU",
+    "-9C3FC41o2w",
+    "vLUsv7YDQbk",
+    "BB4iaMCpzYQ"
   ],
   "analyses": [
     {
@@ -111,6 +114,59 @@
       "chaine": "The Vintage Fame",
       "url": "https://youtu.be/0eo3hlf3WQU",
       "le": "2026-11-30"
+    },
+    {
+      "accroche": "L'experte décrit avec un calme glaçant l'explosion d'une bombe nucléaire, évoquant une chaleur cinq fois supérieure au cœur du soleil. Cette description sensorielle et technique immédiate crée un choc visuel mental sans même montrer d'images.",
+      "question_centrale": "Quelles sont les conséquences physiques et humaines réelles, documentées par le Pentagone, d'une attaque nucléaire sur le sol américain ?",
+      "rythme": "Un rythme lent et pesant, accentué par des silences dramatiques et des gros plans sur le visage de l'experte. La musique est quasi absente, laissant toute la place à la gravité du récit.",
+      "principes": [
+        "Utiliser des chiffres extrêmes et des comparaisons frappantes (ex: 5x la température du soleil) pour marquer l'esprit.",
+        "Détailler les effets physiques concrets et horrifiques (peau arrachée, bâtiments rasés) pour susciter l'effroi.",
+        "Citer des sources officielles ou des documents déclassifiés (ex: Army Pamphlet 50-9) pour renforcer la crédibilité.",
+        "Créer une atmosphère de 'vérité interdite' ou de scénario catastrophe imminent.",
+        "Alterner entre des faits techniques précis et des conséquences humaines émotionnelles."
+      ],
+      "titre": "Il pose une question directe sur une peur universelle (la guerre nucléaire) en ciblant un lieu précis, ce qui génère une curiosité morbide immédiate.",
+      "a_eviter": "Le format interview statique qui est trop long pour notre audience ; nous devons dynamiser le récit avec nos visuels et l'intervention du Gardien.",
+      "video": "What Happens If a Nuclear Bomb Hits America?",
+      "chaine": "Shawn Ryan Clips",
+      "url": "https://youtu.be/-9C3FC41o2w",
+      "le": "2026-12-06"
+    },
+    {
+      "accroche": "Elle commence par une statistique frappante (7 chances sur 10) et casse immédiatement une idée reçue : l'océan n'amortit pas le choc. Le visuel montre l'impact immédiat, créant un sentiment d'urgence et de curiosité scientifique.",
+      "question_centrale": "Quelle taille doit faire un astéroïde pour qu'une onde traverse tout l'océan et que se passe-t-il exactement à la première seconde de l'impact ?",
+      "rythme": "Très soutenu avec des changements de plans toutes les 2 à 3 secondes. Utilisation de texte à l'écran pour souligner les chiffres clés, musique de tension crescendo et voix off grave et posée.",
+      "principes": [
+        "Utiliser des échelles de comparaison visuelles (10m, 300m, 1km) pour rendre l'abstrait concret.",
+        "Poser plusieurs 'boucles ouvertes' (questions successives) dès l'introduction pour retenir l'audience.",
+        "Ancrer la théorie dans le réel avec des dates et des lieux précis (66 millions d'années, 2018, Mer de Bering).",
+        "Intégrer des données chiffrées dynamiques qui s'incrémentent à l'écran pour illustrer la puissance."
+      ],
+      "titre": "Il utilise une question hypothétique universelle ('Et si...') associée à une peur ancestrale (astéroïde) et un lieu spécifique (océan).",
+      "a_eviter": "Les animations 3D complexes de l'astéroïde qui demandent trop de ressources ; nous devons privilégier nos images d'archives et les interventions du Gardien pour l'immersion.",
+      "video": "O que aconteceria se um ASTEROIDE caísse no oceano?",
+      "chaine": "O Mundo e Tudo ao Redor",
+      "url": "https://youtu.be/vLUsv7YDQbk",
+      "le": "2026-12-06"
+    },
+    {
+      "accroche": "La vidéo s'ouvre sur un avertissement solennel suivi de gros plans intimes sur le visage d'une témoin, créant une tension immédiate. En moins de 30 secondes, elle montre des images d'archives inédites qui semblent confirmer les accusations, captivant l'audience par la promesse d'une preuve irréfutable.",
+      "question_centrale": "Existe-t-il une preuve visuelle incontestable des agressions sexuelles reprochées à Gérard Depardieu ?",
+      "rythme": "Alternance de plans très serrés (émotion) et d'images d'archives (action). La musique est sourde et dramatique, avec des bruitages de projecteur et de rembobinage pour souligner l'aspect 'enquête' et 'preuve'.",
+      "principes": [
+        "Le contraste 'Dénégation vs Réalité' : opposer les paroles de l'accusé aux images factuelles.",
+        "L'utilisation de l'arrêt sur image et du zoom pour diriger l'attention sur un détail 'caché'.",
+        "La mise en scène du témoin dans un environnement calme pour renforcer la crédibilité du récit.",
+        "L'ancrage temporel précis (dates, lieux) pour donner une dimension documentaire et sérieuse.",
+        "La promesse d'une révélation visuelle dès le titre ('la preuve par l'image')."
+      ],
+      "titre": "Il utilise un nom célèbre associé à un scandale majeur et promet une 'preuve' visuelle, ce qui active la curiosité morbide et le besoin de vérité.",
+      "a_eviter": "Le rythme parfois trop lent des interviews posées qui pourrait faire décrocher notre audience habituée à plus de dynamisme visuel.",
+      "video": "Gérard Depardieu accusé d’agression sexuelle : la preuve par l’image",
+      "chaine": "Mediapart",
+      "url": "https://youtu.be/BB4iaMCpzYQ",
+      "le": "2026-12-06"
     }
   ]
 }

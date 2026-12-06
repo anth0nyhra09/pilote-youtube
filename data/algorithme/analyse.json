@@ -1,103 +1,96 @@
 {
-  "diagnostic": "L'algorithme teste nos premiers contenus mais peine à cerner un public unique en raison de la dispersion des formats et de termes de recherche hétérogènes. La vidéo longue « Titanic » et ses formats satellites montrent l'amorce d'une stratégie thématique qu'il faut consolider. Le blocage principal réside dans l'accroche des Shorts, avec un taux de vues engagées insuffisant qui limite la portée initiale.",
+  "diagnostic": "L'algorithme a validé notre voisinage (Histoire et Documentaires) et commence à tester nos vidéos longues en Suggestions (906 impressions pour le Mont-Saint-Michel). Le blocage majeur est l'accroche des Shorts (souvent < 50 % de vues engagées) et l'absence totale de conversion vers les vidéos longues malgré les sujets communs.",
   "lecture_surfaces": [
-    "Short « Tunnel sous la Manche » : surface dominante fil Shorts à 96.1 %, confirmant un test actif de l'algorithme. Le ratio de vues engagées de 43.5 % indique une accroche de première seconde trop faible malgré une bonne rétention finale (80.8 %).",
-    "Vidéos de moins de 72 h (Malpasset, Titanic, béret basque) : surfaces non significatives à ce stade, les données d'impressions et de trafic étant en cours de constitution par les rapports de portée."
+    "Shorts : Fil Shorts dominant (91-98 %), mais l'accroche échoue (40-50 % de vues engagées seulement). Le Short Titanic (faille) montre un signal de boucle exceptionnel (1471 %) mais sur un échantillon trop faible.",
+    "Longues : Poussée réelle en 'Suggestions' (73.3 % pour Mont-Saint-Michel) et 'Accueil' (60 % pour Titanic), prouvant que YouTube cherche un public. Le CTR de 1.1 % sur 906 impressions indique un rejet de la miniature ou du titre par le public élargi."
   ],
   "videos": [
     {
-      "id": "tunnel_sous_la_manche",
-      "titre": "Tunnel sous la Manche",
-      "etat": "testee",
-      "lecture": "Le Short a atteint 960 vues publiques et 418 vues engagées avec une excellente durée moyenne de 29 s pour 37 s de vidéo, mais le taux de conversion en vues engagées reste bas à 43.5 %.",
-      "levier": "Soigner l'image 0 et la première phrase parlée pour transformer plus de spectateurs du fil Shorts dès la première seconde."
+      "id": "Tunnel sous la Manche",
+      "titre": "Tunnel sous la Manche : la fin d'un calvaire",
+      "etat": "poussee",
+      "lecture": "Seul Short avec un volume significatif (525 vues engagées). 21 abonnés pour 1 000 vues engagées : excellente conversion.",
+      "levier": "Maintenir ce format 'Avant/Après' qui génère l'abonnement."
     },
     {
-      "id": "titanic_longue",
-      "titre": "Titanic : la terrible faille qu'on vous a cachée",
-      "etat": "trop_jeune",
-      "lecture": "Moins de 72 heures de diffusion, aucune donnée consolidée de surface ni de clic disponible pour le moment.",
-      "levier": "Laisser l'algorithme analyser les premières sessions de visionnage sans modifier le contenu."
+      "id": "Mont-Saint-Michel (longue)",
+      "titre": "Mont-Saint-Michel : quand la Bastille des Mers",
+      "etat": "poussee",
+      "lecture": "906 impressions en 72h, principalement via Suggestions (73.3 %). L'algorithme a trouvé un public mais le CTR de 1.1 % est trop bas.",
+      "levier": "Augmenter le contraste et la promesse de la miniature."
     },
     {
-      "id": "beret_basque_longue",
-      "titre": "Origine du béret basque : le jour où Napoléon a tout volé",
-      "etat": "trop_jeune",
-      "lecture": "Moins de 72 heures, aucune vue enregistrée publiquement pour l'instant.",
-      "levier": "Attendre le délai de 72 h minimum avant toute évaluation des suggestions et du trafic."
+      "id": "Titanic (Short faille)",
+      "titre": "Titanic : la terrible faille cachée",
+      "etat": "calee",
+      "lecture": "Signal de boucle massif (1471 %) mais seulement 4 vues engagées. L'accroche (40 %) a tué la diffusion avant que la boucle ne soit prise en compte.",
+      "levier": "Refaire l'accroche (1re seconde) pour valider le potentiel de boucle."
     }
   ],
   "subtilites": [
-    "La source SUBSCRIBER n'indique pas le nombre d'abonnés mais le trafic issu de la page d'accueil et des abonnements, confirmant que 99.4 % des vues proviennent de non-abonnés.",
-    "Les termes de recherche saisis par les utilisateurs montrent une dispersion totale (football, dessins animés, histoire), ce qui complique l'association d'un public cible cohérent par l'algorithme."
+    "Le public est majoritairement senior (30 % de 65+ et 16.5 % de 55-64), ce qui explique la bonne réception des sujets patrimoniaux (Mont-Saint-Michel, Titanic).",
+    "Les termes de recherche sont pollués (foot, jeux vidéo), signe que l'algorithme teste encore à l'aveugle faute de SEO assez puissant dans les scripts.",
+    "Zéro vue longue venant des Shorts : la stratégie 'satellite' sans lien manuel 'vidéo associée' est inefficace pour l'instant."
   ],
   "consignes": [
     {
       "agent": "community_manager",
       "type": "short",
-      "consigne": "Garder les titres de Shorts entre 25 et 50 caractères avec le nom de l'événement historique dans les 3 premiers mots.",
-      "pourquoi": "[officiel|recherche|metadonnees_shorts]",
-      "priorite": 2
+      "consigne": "Placer les mots-clés exacts du sujet (ex: 'Titanic', 'Notre-Dame') dans les 3 premiers mots du titre et de la description.",
+      "pourquoi": "Pollution des termes de recherche actuels (musiala, bellingham) [officiel|recherche|recherche].",
+      "priorite": 3
     },
     {
-      "agent": "community_manager_long",
+      "agent": "miniaturiste",
       "type": "longue",
-      "consigne": "Intégrer le nom exact du fait historique en début de titre et en première ligne de description.",
-      "pourquoi": "Permet à l'algorithme de associer la requête de recherche textuelle à la bonne thématique.",
+      "consigne": "Utiliser des visuels d'archives avec un élément de mystère entouré ou pointé (flèche/cercle discret) pour augmenter le CTR en Suggestions.",
+      "pourquoi": "CTR de 1.1 % sur 906 impressions pour le Mont-Saint-Michel [officiel|longues|ctr_relatif].",
       "priorite": 2
     },
     {
       "agent": "scenariste",
       "type": "short",
-      "consigne": "Hypothèse à tester : supprimer toute introduction lente et placer une affirmation choc ou un visuel de rupture dès l'image 0 (le Short Tunnel, seul Short de plus de 72 h, a 43,5 % de vues engagées sur ses vues publiques).",
-      "pourquoi": "Le Short Tunnel sous la Manche obtient 43.5 % de vues engagées, signe d'une accroche initiale ratée malgré une bonne rétention ultérieure.",
-      "priorite": 3
+      "consigne": "Supprimer toute introduction et poser une question choc ou un bruit de rupture (explosion, alarme) dès la frame 0.",
+      "pourquoi": "Moins de 50 % de vues engagées sur 4 Shorts récents [officiel|shorts|shorts_regarde_ou_balaye].",
+      "priorite": 1
     }
   ],
   "risques": [
     {
-      "risque": "Dispersion de la ligne éditoriale entre trop de modèles et de formats différents risquant d'empêcher l'algorithme d'identifier un public fidèle.",
+      "risque": "Contenu répétitif (monétisation)",
       "gravite": "moyenne",
-      "parade": "Se concentrer strictement sur les sujets intemporels connus de tous les Français conformément au cap d'Anthony."
+      "parade": "Varier les structures de récit (ne pas utiliser 'compte à rebours' pour toutes les catastrophes)."
     },
     {
-      "risque": "Non-respect de la promesse du titre ou de la miniature entraînant un départ rapide des spectateurs et des signaux de satisfaction négatifs.",
+      "risque": "Échec de la passerelle Shorts -> Longues",
       "gravite": "grave",
-      "parade": "Valider la promesse exacte du titre dans les 45 premières secondes du script des vidéos longues."
+      "parade": "Utiliser systématiquement le lien 'vidéo associée' dans Studio."
     }
   ],
   "experiences": [
     {
-      "id": "exp_accroche_shorts",
-      "nom": "Test d'accroche immédiate sur les Shorts",
-      "hypothese": "Une affirmation choc ou un visuel de rupture dès la 1re seconde fera monter la part de vues engagées sur les vues publiques.",
-      "mesure": "Part des vues engagées sur les vues publiques de 5 Shorts de plus de 72 h, comparée au Short Tunnel (43,5 %).",
-      "duree": "5 vidéos"
+      "id": "passerelle_manuelle",
+      "nom": "Test Lien Vidéo Associée",
+      "hypothese": "Le lien manuel 'vidéo associée' générera plus de 5 % des vues des longues.",
+      "mesure": "Vues provenant de 'liens depuis un Short' > 5 %",
+      "duree": "3 vidéos longues"
     }
   ],
   "mots_cles": [
     "Titanic",
-    "Tunnel sous la Manche",
-    "Napoléon",
-    "béret basque",
-    "Malpasset",
-    "histoire",
-    "faits historiques"
+    "Mont-Saint-Michel",
+    "Notre-Dame de Paris",
+    "Documentaire Histoire",
+    "Mystères de France"
   ],
-  "demandes_anthony": [],
-  "message": "API Reporting activée : les rapports d'impressions et de taux de clic arrivent sous ~48 h. Tout est encore trop jeune (moins de 72 h) pour juger, sauf le Short Tunnel (960 vues publiques, 418 engagées). Le cap des sujets très connus reste inchangé.",
-  "date": "2026-12-02",
-  "portee": "en_attente",
-  "corrections_claude": {
-    "le": "2026-12-02 (soir)",
-    "retire_ou_corrige": [
-      "miniaturiste « 3 mots maximum, sujet détouré » : aucun chiffre ni principe (aucune impression/clic disponible) et contredit le prompt miniaturiste (2 à 4 mots)",
-      "community_manager Shorts : « sous 45 caractères » corrigé en 25-50 (chiffre du savoir metadonnees_shorts)",
-      "scénariste Shorts : seuil inventé « 60 % » retiré, priorité 1 → 3 (une seule vidéo de plus de 72 h = hypothèse, pas une loi)",
-      "expérience exp_accroche_shorts : seuil inventé « 60 % » retiré, comparaison au Tunnel (43,5 %)",
-      "2 demandes à Anthony retirées : activer l'API Reporting (faite, portée en_attente, tâches channel_reach_basic_a1 et channel_reach_combined_a1 créées) ; lier Titanic dans Studio (Short de 26 h, gain non prouvé)"
-    ],
-    "diagnostic": "lecture partielle : « blocage = accroche des Shorts » repose sur un seul Short de plus de 72 h (Tunnel) ; les Shorts récents ont très peu de vues (Malpasset 41, Titanic 9), à juger au 04/12",
-    "gardees_telles_quelles": "community_manager_long (nom du fait en tête de titre et de description, principe officiel recherche)"
-  }
+  "demandes_anthony": [
+    {
+      "demande": "Activer manuellement le lien 'vidéo associée' dans YouTube Studio pour chaque Short satellite pointant vers sa longue.",
+      "pourquoi": "Zéro conversion actuelle entre Shorts et Longues [officiel|shorts|lien_video_associee].",
+      "temps": "1 min par vidéo"
+    }
+  ],
+  "message": "L'algorithme nous a trouvé un public (Seniors/Histoire) et nous pousse en suggestions ! Le problème est l'accroche des Shorts qui fait fuir 1 spectateur sur 2 et le manque de clics sur nos miniatures longues. On doit être plus percutant dès la première seconde.",
+  "date": "2026-12-06",
+  "portee": "ok"
 }

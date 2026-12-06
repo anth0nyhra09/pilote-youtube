@@ -40,6 +40,32 @@
       "preuve": "Les 3 Shorts de 60 s et plus (Malpasset 77 s : 41 vues, annonce Titanic 75 s : 9, Short du 02/12 60 s : 0) contre 1 153 vues pour le Tunnel (36 s). Indice (1 contre 3), pas une preuve ; une règle « 35-45 s » tirée le 30/11 d'un seul Short de moins de 24 h avait été retirée.",
       "depuis": "2026-12-02",
       "source": "Anthony (décision du 02/12)"
+    },
+    {
+      "regle": "Amorcer le récit par la déconstruction d'une certitude sur un lieu ou événement célèbre ('Tu penses connaître X...').",
+      "pour": "scenariste",
+      "preuve": "Mont-Saint-Michel (63,6 % rétention, 272 vues) et Tunnel sous la Manche (75,7 % rétention, 1 164 vues) devancent nettement les anecdotes Titanic (39,0 % rétention, 100 vues).",
+      "depuis": "2026-12-06",
+      "source": "autopsie (meilleure contre moins bonne vidéo)"
+    },
+    {
+      "regle": "Bannir les plans visuels d'introduction abstraits ou neutres au profit d'images d'action ou de sujets explicites dès la première seconde.",
+      "pour": "architecte",
+      "preuve": "Titanic Clé Oubliée démarre sur un plan de ciel étoilé et tombe à 39,0 % de rétention, contre 63,6 % pour Mont-Saint-Michel qui montre le site immédiatement.",
+      "depuis": "2026-12-06",
+      "source": "autopsie (meilleure contre moins bonne vidéo)"
+    },
+    {
+      "regle": "Insérer un relancement visuel ou sonore (pattern interrupt) précisément toutes les 40 secondes en vidéo longue.",
+      "pour": "redacteur",
+      "depuis": "2026-12-06",
+      "source": "stratège (bilan du lundi)"
+    },
+    {
+      "regle": "Placer les mots-clés exacts du sujet dans les 3 premiers mots du titre pour contrer la pollution du SEO.",
+      "pour": "community_manager",
+      "depuis": "2026-12-06",
+      "source": "stratège (bilan du lundi)"
     }
   ]
 }
