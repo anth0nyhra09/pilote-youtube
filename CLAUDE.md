@@ -88,6 +88,16 @@
    réelles, analyse) ; aucun plan hors sujet (un plan refusé → archive du sujet, reconstitution IA contrôlée ou
    reprise d'un plan validé) ; titre à promesse tenue (« caché », « secret » prouvés par la voix off, contrôle
    monétisation) ; théorie débattue = hypothèse. Expérience `qualite_longues`.
+9. **Objectif de croissance : abonnés ×2 chaque semaine** (Anthony, 06/12 : « si on est à 20, lundi prochain il faut
+   être à 40 minimum, puis 80, 160… ; sinon tu ne t'y prends pas de la bonne manière » ; « mieux gérer le référencement
+   YouTube et l'algorithme pour mettre en avant nos vidéos »). Le bilan sert d'abord à ENRICHIR Claude (apprendre ce
+   qui marche, corriger ce qui ne marche pas). Base = abonnés relevés au bilan du lundi 07/12 (N) ; cibles : 14/12 = 2N,
+   21/12 = 4N, 28/12 = 8N…, en abonnés nets comparés d'un lundi à l'autre. Chaque bilan donne cible / réel / écart
+   (BILAN_CLAUDE.md, étape 4 bis). Cible manquée = cause principale chiffrée (diffusion, clic, rétention des premières
+   secondes, conversion vue → abonné) + au moins 3 changements concrets (référencement, accroche, miniature, appel à
+   l'abonnement, horaires, passage Shorts → longues). Ne remplace pas les jalons business de `config.yaml` tant
+   qu'Anthony ne le demande pas ; reste dans le cadre des directives 7 et 8 (cap des sujets, jamais de publication en
+   masse ni de hors-sujet).
 
 ## Règles de travail (leçons d'erreurs passées)
 - Tests en simulation : `PILOTE_MOCK=1 python main.py test`, `test-longue`, `python tests/test_pannes.py`.

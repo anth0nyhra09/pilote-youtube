@@ -7,7 +7,7 @@ Marqueur de bilan fait : une ligne `JJ/MM/AAAA (bilan hebdo Claude)` en bas de J
 cours (lundi ou après).
 
 Réponses en français, courtes, lisibles sur téléphone, décisions nettes. Appliquer sans demander **toutes les
-directives permanentes d'Anthony** (1 à 8) en tête de CLAUDE.md. Objectif : chaîne monétisable (jalons dans CLAUDE.md).
+directives permanentes d'Anthony** (1 à 9) en tête de CLAUDE.md. Objectif : chaîne monétisable (jalons dans CLAUDE.md).
 Shorts = abonnés ; vidéos longues (priorité) = abonnés + heures. Les 4 premiers Shorts (`"ignorer": true`) sont hors de
 toute analyse. Tout reste 100 % gratuit.
 
@@ -35,6 +35,14 @@ toute analyse. Tout reste 100 % gratuit.
    longue de moins de 72 h.** Règles prouvées → data/lecons.json « regles » ({regle, pour, preuve, depuis, source:
    "bilan Claude"}, 60 max, sans doublon, jamais contraire à une décision d'Anthony). 3 à 6 `consignes` dans
    data/strategie.json. Changement important → expérience dans config.yaml → statistiques.experiences.
+4 bis. **Objectif ×2 (directive 9)** : relever les abonnés réels (data/stats/dernier.json, à défaut verif_youtube) et les
+   comparer à la cible du jour (2 × les abonnés du lundi précédent ; la base est celle du bilan du 07/12). Écrire
+   cible / réel / écart dans le message et le journal. Cible manquée : (a) cause principale CHIFFRÉE parmi diffusion
+   (impressions), clic (taux de clic, titre, miniature), rétention des 3 premières secondes et de la 1re minute,
+   conversion vue → abonné (appel à l'abonnement, premier commentaire, Gardien) ; (b) au moins 3 changements concrets
+   pour la semaine (référencement : titre, description, mots-clés, chapitres ; accroche ; miniature ; horaires ;
+   Shorts → longues), appliqués dans les prompts et consignes comme à l'étape 8 ; (c) rester dans les directives 7 et 8.
+   Jamais de conclusion sur une vidéo trop jeune (24 h / 72 h). Cible atteinte : dire ce qui a marché et le garder.
 5. Expériences en cours (config.yaml → statistiques.experiences) : où en est chacune, dont `shorts_duree` (~40 s),
    `qualite_longues`, `sujets_iconiques`, `styles_short`, `shorts_satellites`, `horaires` (créneaux à affiner).
 6. Expert algorithme : contrôler data/algorithme/analyse.json et retirer toute consigne fausse, contraire à une
@@ -59,11 +67,11 @@ toute analyse. Tout reste 100 % gratuit.
     planche, `python main.py adopter-gardien 7 --seulement a,b` (ajouter --vertical pour le 9:16).
 12. Autorisation YouTube : data/verif_youtube.json (relancer `verif-youtube` s'il a plus de 7 jours). Problème → en
     tête du message.
-13. data/bilan/message.md (≤ 1 500 caractères) : monétisation (abonnés, heures longues, % palier 1 et jalons), ce qui
+13. data/bilan/message.md (≤ 1 500 caractères) : objectif ×2 (cible, réel, écart), monétisation (abonnés, heures longues, % palier 1 et jalons), ce qui
     a marché ou non et pourquoi, corrections, enrichissements, plan de la semaine. Poussé sur main = Telegram.
 14. Bas de JOURNAL.md : `JJ/MM/AAAA (bilan hebdo Claude)` + chiffres, pannes, corrections, enrichissements,
     décisions. Mettre à jour CLAUDE.md si une règle durable a changé. `git pull --rebase`, commit en français, push.
-15. Résumé de 3 à 5 lignes en français (SendUserMessage).
+15. Résumé de 3 à 5 lignes en français (SendUserMessage), avec la cible ×2 et le réel.
 
 Ne jamais pousser dans `commandes/` un matin de jour J (mar/jeu/sam avant 12 h) : un lancement en attente
 remplacerait celui de 9 h 13.
@@ -73,6 +81,8 @@ remplacerait celui de 9 h 13.
   (3 longues/semaine + 1 Short/jour). Le gel ne bloque pas les autres corrections et enrichissements.
 - **Bilan du 14/12** : juger le cap des sujets et `qualite_longues` sur ~6 longues de plus de 72 h, puis PROPOSER à
   Anthony de prolonger ou d'ajuster (`jusqu_au`). Ne pas décider seul.
+- **Objectif ×2 (directive 9, Anthony 06/12)** : base = abonnés du bilan du 07/12 (N) ; cibles 14/12 = 2N, 21/12 = 4N,
+  28/12 = 8N… Chaque bilan applique l'étape 4 bis.
 - **À partir du 01/11/2027** : tant que JOURNAL.md ne note pas son renouvellement, rappeler à Anthony en tête de
   message que la clé GitHub « reveil » de cron-job.org expire le 30/11/2027.
 

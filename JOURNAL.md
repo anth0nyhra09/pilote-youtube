@@ -694,3 +694,13 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   rapport, opérateur radio salarié de Marconi et non de la White Star).
 - En attente d'Anthony : point du 04/12 (impressions Titanic, Shorts de 24 h) non programmé (création refusée par le
   contrôle d'autorisations) ; analyse quotidienne à 19 h 40 proposée le 02/12, jamais créée.
+
+## 06/12/2026 (17 h 40) — Objectif de croissance : abonnés ×2 chaque semaine (décision d'Anthony)
+- Anthony : le bilan sert d'abord à enrichir Claude pour qu'il apprenne et développe mieux la chaîne. Objectif : « si on
+  est à 20, lundi prochain il faut être à 40 minimum, puis 80, 160… » ; sinon la méthode n'est pas la bonne ; il faut
+  « mieux gérer le référencement YouTube et l'algorithme pour mettre en avant nos vidéos ».
+- Inscrit : directive 9 (CLAUDE.md), étape 4 bis + rendez-vous daté (BILAN_CLAUDE.md). Base = abonnés du bilan du 07/12
+  (14 au dernier relevé, le 03/12).
+- Réserve notée par Claude : ×2 par semaine part d'une base minuscule et ne peut pas durer longtemps ; c'est une cible
+  de travail, les jalons business (config.yaml) restent les planchers go/no-go. Les leviers sont le référencement, le
+  clic, l'accroche et la conversion en abonnés, pas la quantité (directives 7 et 8).
