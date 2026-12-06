@@ -108,7 +108,9 @@ verifier("Expert" not in contexte_agents({"identite": {}, "algorithme": {"actif"
 
 # 6. constats de code
 vid = [{"id": "a", "titre": "Un Short", "type": "short", "age_h": 100, "engagees_sur_vues_pct": 30, "pct_regarde": 120,
-        "sources_pct": {"SHORTS": 95}},
+        "vues_engagees": 200, "sources_pct": {"SHORTS": 95}},
+       {"id": "d", "titre": "Petit echantillon", "type": "short", "age_h": 100, "pct_regarde": 1471.4,
+        "vues_engagees": 4, "sources_pct": {"SHORTS": 50}},
        {"id": "b", "titre": "Une longue", "type": "longue", "age_h": 100, "sources_pct": {"YT_SEARCH": 90, "SUBSCRIBER": 5},
         "heures_reelles": 1.0, "heures_calcul_vues": 2.0},
        {"id": "c", "titre": "Trop jeune", "type": "short", "age_h": 10, "engagees_sur_vues_pct": 10}]
@@ -116,6 +118,8 @@ d = A.diagnostics(vid, {"non_abonnes_pct": 90.0}, {"videos": 10, "modeles": list
                   {"etat": "api_desactivee"})
 texte = "\n".join(d)
 verifier("accroche" in texte and "boucle" in texte and "Trop jeune" not in texte, "Shorts : accroche et boucle, trop jeune ignoré")
+verifier("échantillon trop petit" in texte and "Petit echantillon » : 1471.4 % regardé (> 100 %) → revu" not in texte,
+         "plus de 100 % regardé sur 4 vues engagées : pas un signal (bilan 06/12)")
 verifier("Accueil et des Suggestions" in texte and "0 vue venue des Shorts" in texte, "longue : peu poussée, sans passerelle")
 verifier("surestime" in texte and "Dispersion" in texte and "Reporting" in texte, "heures surestimées, dispersion, API Reporting")
 

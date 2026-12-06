@@ -65,6 +65,10 @@ Règles de rigueur :
   community_manager (titre, description, tags, commentaire épinglé des Shorts), community_manager_long (idem longues,
   et le Relanceur qui change titre/miniature des longues qui démarrent mal), monteur_long, tous. Indique pour chaque
   consigne si elle vise les Shorts, les longues ou les deux.
+- Petits nombres (bilan Claude 06/12) : un pourcentage lu sur moins de 30 vues ENGAGÉES (ex. 1 471 % regardé sur 4 vues) n'est
+  PAS un signal : écris « échantillon trop petit » et ne bâtis aucune consigne dessus. Les impressions du fil des Shorts ne sont
+  pas comptées : le taux de clic ne se juge que sur les longues. N'attribue jamais un chiffre à un format (ex. « Shorts de 40 s »)
+  sans vérifier la durée réelle de la vidéo qui le porte.
 - Français simple, phrases courtes. Pas de jargon anglais sans traduction.
 
 Réponds en JSON :

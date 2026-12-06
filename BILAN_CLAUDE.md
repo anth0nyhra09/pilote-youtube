@@ -1,7 +1,7 @@
 # Bilan hebdo Claude — procédure unique
 
-**Seule source des consignes** de la tâche programmée Claude « Bilan hebdo chaîne Faits Cachés » : dimanche 21 h 47,
-et le même créneau lun/mar/mer 21 h 47 en rattrapage (silencieuse si le bilan de la semaine est déjà fait ; depuis le
+**Seule source des consignes** de la tâche programmée Claude « Bilan hebdo chaîne Faits Cachés » : dimanche 19 h 47
+(juste après le bilan GitHub chaîné au Short, Anthony 06/12 : « dès que le Short est posté »), et le même créneau lun/mar/mer 19 h 47 en rattrapage (silencieuse si le bilan de la semaine est déjà fait ; depuis le
 06/12, l'ancienne tâche « Rattrapage bilan hebdo » est fusionnée ici). Toute modification de la procédure se fait ICI,
 pas dans la tâche.
 Marqueur de bilan fait : une ligne `JJ/MM/AAAA (bilan hebdo Claude)` en bas de JOURNAL.md, datée du dernier dimanche ou après (le bilan
@@ -15,7 +15,7 @@ toute analyse. Tout reste 100 % gratuit.
 ## Étapes
 1. Lire CLAUDE.md puis la fin de JOURNAL.md (décisions récentes, « À faire », points promis à une date).
 2. Vérifier que le bilan automatique GitHub (`bilan.yml`, lancé par `reveil.yml` à l'issue du Short du dimanche, vers 18 h 45 ; filet 21 h 15) a tourné ce soir.
-   En cours → attendre. Pas parti → le lancer
+   En cours → attendre. Short du jour pas encore en ligne (créneau de secours 20 h 47) → attendre sa sortie : le bilan GitHub le suit (filet 21 h 15). Pas parti → le lancer
    (`commandes/outil.txt` = `bilan`) et attendre. Puis lire data/lecons.json (ne jamais refaire une erreur qui y
    figure), data/stats/dernier.json, data/bilan/stats.md, data/stats/analyse.json, data/strategie.json,
    data/connaissances/*.json, data/algorithme/analyse.json et signaux.json, data/historique.json,
@@ -72,6 +72,12 @@ toute analyse. Tout reste 100 % gratuit.
     a marché ou non et pourquoi, corrections, enrichissements, plan de la semaine. Poussé sur main = Telegram.
 14. Bas de JOURNAL.md : `JJ/MM/AAAA (bilan hebdo Claude)` + chiffres, pannes, corrections, enrichissements,
     décisions. Mettre à jour CLAUDE.md si une règle durable a changé. `git pull --rebase`, commit en français, push.
+14 bis. **Restitution en PDF** (Anthony, 06/12 : « sur PDF afin qu'il soit compréhensible et facilement lisible ») : écrire
+    `data/bilan/rapports/AAAA-MM-JJ.json` (même structure que `2026-12-06.json` : cartes, verdict, 7 sections : objectif ×2,
+    ce qui a marché / pas marché, longues, monétisation et jalons, changements de la semaine, erreurs corrigées, plan),
+    puis `python scripts/bilan_pdf.py data/bilan/rapports/AAAA-MM-JJ.json` (PDF étroit, lisible sur téléphone), regarder
+    les pages (`pdftoppm -r 60 -png`), l'envoyer avec SendUserFile (display render) et commiter JSON + PDF. Chaque chiffre vient
+    de data/ (jamais de mémoire) ; un petit échantillon (moins de 30 vues engagées) est dit tel quel.
 15. Résumé de 3 à 5 lignes en français (SendUserMessage), avec la cible ×2 et le réel.
 
 Ne jamais pousser dans `commandes/` un matin de jour J (mar/jeu/sam avant 12 h) : un lancement en attente

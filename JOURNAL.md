@@ -746,3 +746,28 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   Simulé (dimanche 18 h 30 : rien ; 18 h 50, 19 h 20, 21 h 20 : lancement). Ce soir : lancement attendu au passage de 19 h 15.
 - Inchangé : la tâche Claude « Bilan hebdo » reste à 21 h 47 (marge après le bilan GitHub, y compris après un Short de secours).
 - Docs : CLAUDE.md (directive 10, Automatismes), BILAN_CLAUDE.md, README, commentaire de `bilan.yml`.
+
+## 06/12/2026 (bilan hebdo Claude) — premier bilan du dimanche soir, restitution en PDF
+- Anthony : « le tien dès que le Short du dimanche est posté, tu peux le faire maintenant ; restitution sur PDF ou similaire, compréhensible et lisible ».
+- Chiffres : 18 abonnés (base de l'objectif ×2 : cible 13/12 = 36, 20/12 = 72, 27/12 = 144) ; +13 gagnés, 4 perdus sur la semaine, dont 11 gagnés
+  par le seul Short Tunnel (37 s). Shorts 7 j : 1 581 vues, 7,4 h. Longues : 0,6 h sur 12 mois (0,02 % des 3 000 h), 20 vues sur 7 j.
+  Mont-Saint-Michel (longue) : 906 impressions, clic 1,1 %, 23,7 % regardé, −36,4 pts à 0:36 (11 vues engagées : à confirmer).
+  Palier 1 : 3,6 % des abonnés. Jalon 31/12 (50 abonnés + 25 h) : en retard, surtout les heures.
+- Cause principale de l'objectif ×2 (hypothèse à tester) : accroche des Shorts (40 à 48 % de vues engagées). Pour 36 : environ 2 700 vues de
+  Shorts au taux de la semaine (8,2 abonnés / 1 000 vues) si 4 abonnés se perdent encore.
+- Erreurs du bilan automatique corrigées : « 42,6 abonnés/1 000 vues sur les Shorts de ~40 s » (c'était un Short de 61 s, 2 abonnés sur 47 vues
+  engagées) ; Tour Eiffel planifiée mardi alors que le sujet est déjà traité (retirée) ; règle « toutes les 40 s » inventée et règle SEO sans preuve
+  retirées ; règles de 1 seul cas requalifiées en hypothèses ; 1 471 % regardé sur 4 vues pris pour un signal ; « échec de la passerelle »
+  trop affirmatif ; message contradictoire (« aucune intervention requise »). Ma propre ligne « 0 abonné sur 3 Shorts de 60 s et plus » était
+  fausse (2) : corrigée dans data/strategie.json.
+- Code et prompts : `programmer_series` passe le calendrier par `doublons.filtrer` (test `tests/test_doublons.py`) ; l'Expert algorithme exige
+  30 vues engagées avant de conclure sur un % regardé (> 100 %), `tests/test_algorithme.py` ; garde-fous ajoutés à `prompts/statisticien.md` et
+  `prompts/expert_algorithme.md` (petits nombres, impressions du fil Shorts non comptées, durée réelle avant d'attribuer un chiffre).
+- Enrichissements mesurables (config.yaml → statistiques.experiences) : `accroche_shorts` (dès le 07/12 : sujet ou action dès la 1re image) et
+  `reaccroche_longues` (dès le 08/12 : ré-accroche avant 0:35), verdict à 6 vidéos assez âgées. Toutes les expériences en cours : attendre.
+- Décisions : (1) restitution du bilan en PDF (`scripts/bilan_pdf.py`, `data/bilan/rapports/`, étape 14 bis de BILAN_CLAUDE.md) ;
+  (2) tâche Claude « Bilan hebdo » recalée à 19 h 47 (dim. à mer.) pour suivre le bilan GitHub chaîné au Short (cron ne peut pas suivre
+  l'événement lui-même ; si le Short passe par le secours de 20 h 47, la tâche attend sa sortie, étape 2).
+- Plan : mardi 08/12 sujet par contrôle de popularité (Tour Eiffel exclue), jeudi 10/12 Masque de Fer, samedi 12/12 Joconde 1911. Bilan du 13/12 :
+  relever les abonnés (cible 36) et verdict sur le cap des sujets. Demande facultative à Anthony : lien « vidéo associée » dans Studio sur les 3 Shorts
+  bande-annonce (≈ 3 min/semaine, effet non prouvé). vidIQ : 0 crédit jusqu'au 13/12, étape 9 ignorée (pas une panne).

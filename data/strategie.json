@@ -1,10 +1,10 @@
 {
   "constats": [
     "Le Short 'Tunnel sous la Manche' est notre moteur de croissance avec +11 abonnés et 75,7 % de rétention.",
-    "Les vidéos longues stagnent à 0,6h de visionnage (0,01 % de l'objectif) à cause d'un CTR trop faible (1,1 %).",
+    "Vidéos longues : 0,6 h en 12 mois (0,01 %). Mont-Saint-Michel : 1,1 % de clic sur 906 impressions et 36 points de spectateurs perdus à 0:36 (11 vues engagées, à confirmer).",
     "Décrochage massif de 36 points de rétention à 0:36 sur la vidéo longue du Mont-Saint-Michel.",
     "L'audience est majoritairement senior (46,5 % de +55 ans), validant les sujets patrimoniaux et historiques.",
-    "Les Shorts de ~40s convertissent mieux en abonnés que ceux dépassant 60s (21/1k vues vs 0)."
+    "Shorts de ~40 s contre 60 s et plus : 11 abonnés sur le Tunnel (37 s) contre 2 en tout sur 3 Shorts de 60 s et plus (Malpasset 0, Titanic teaser 0, Titanic « clé oubliée » 2) ; 1 Short contre 3, expérience shorts_duree non concluable."
   ],
   "lecons_titres": [
     "Déconstruire une certitude : 'Tu penses connaître [Sujet]... mais...'",
@@ -54,27 +54,21 @@
   ],
   "regles_apprises": [
     {
-      "regle": "Amorcer le récit par la déconstruction d'une certitude sur un lieu ou événement célèbre ('Tu penses connaître X...').",
+      "regle": "Hypothèse à tester : amorcer le récit par la déconstruction d'une certitude sur un lieu ou événement célèbre ('Tu penses connaître X...').",
       "pour": "scenariste"
     },
     {
-      "regle": "Bannir les plans visuels d'introduction abstraits au profit d'images d'action ou du sujet explicite dès la première seconde.",
+      "regle": "Hypothèse à tester : bannir les plans visuels d'introduction abstraits au profit d'images d'action ou du sujet explicite dès la première seconde.",
       "pour": "architecte"
     },
     {
-      "regle": "Insérer un relancement visuel ou sonore (pattern interrupt) précisément toutes les 40 secondes en vidéo longue.",
+      "regle": "Hypothèse à tester : en vidéo longue, ré-accrocher avant le premier changement de chapitre (vers 0:35).",
       "pour": "redacteur",
       "depuis": "2026-12-06",
-      "source": "stratège (bilan du lundi)"
-    },
-    {
-      "regle": "Placer les mots-clés exacts du sujet dans les 3 premiers mots du titre pour contrer la pollution du SEO.",
-      "pour": "community_manager",
-      "depuis": "2026-12-06",
-      "source": "stratège (bilan du lundi)"
+      "source": "bilan Claude du 06/12"
     }
   ],
-  "objectif_semaine": "Atteindre 50 abonnés et 5 heures de visionnage en liant chaque Short à une vidéo longue associée.",
+  "objectif_semaine": "Objectif ×2 (directive 9) : 36 abonnés au bilan du dimanche 13/12 (18 aujourd'hui). Jalon business 31/12 : 50 abonnés + 25 h de longues. Priorité : accroche des 3 premières secondes des Shorts, clic et rétention des longues.",
   "message": "On tient quelque chose avec le patrimoine français (Tunnel, Mont-Saint-Michel). Notre audience est plus âgée que prévu, ce qui est une excellente nouvelle pour la fidélité. Le gros point noir, c'est la chute de rétention à 36 secondes sur les formats longs : le rédacteur doit absolument ré-accrocher le spectateur avant chaque changement de chapitre. On arrête les sujets trop 'niche' comme le béret basque et on se concentre sur les icônes que tout le monde connaît pour faire grimper le CTR.",
   "semaine": "2026-12-06",
   "consignes": [
@@ -89,16 +83,6 @@
   ],
   "calendrier_series": {
     "episodes": [
-      {
-        "serie": "Histoires vraies",
-        "format": "recit_documentaire",
-        "sujet": "La Tour Eiffel",
-        "angle": "Comment la Dame de Fer a failli finir à la décharge : le plan secret pour la démonter en 1909.",
-        "pourquoi": "Sujet monument iconique validé par la stratégie, parfait pour l'audience senior et le besoin de CTR élevé.",
-        "teasing_suivant": "Si vous pensez que sauver une tour de 300 mètres était difficile, imaginez cacher l'identité d'un homme sous un masque de fer pendant 34 ans.",
-        "date": "2026-12-08",
-        "jour": "mardi"
-      },
       {
         "serie": "Dossiers non résolus",
         "format": "enquete_mystere",
@@ -124,7 +108,7 @@
   },
   "priorites_business": [
     "architecte et redacteur : restructurer les 60 premières secondes des vidéos longues avec une scène d'action immédiate et supprimer toute introduction abstraite pour stopper la perte de rétention à 0:36.",
-    "miniaturiste et community_manager_long : concevoir des miniatures à fort contraste avant/après et placer les mots-clés du sujet dans les 3 premiers mots du titre pour remonter le CTR au-delà de 4 %.",
+    "miniaturiste et community_manager_long : miniatures à fort contraste (un seul élément de mystère visible, texte de moins de 4 mots) ; titre qui promet ce que la vidéo tient (directive 8). Cible : dépasser 1,1 % de clic sur les longues, mesuré sur au moins 500 impressions.",
     "scenariste et community_manager : produire des Shorts de 35 à 45 secondes servant explicitement de bande-annonce à la vidéo longue, avec renvoi systématique dans la chute et en commentaire épinglé."
   ]
 }

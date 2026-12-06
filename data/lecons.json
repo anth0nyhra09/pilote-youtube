@@ -42,30 +42,32 @@
       "source": "Anthony (décision du 02/12)"
     },
     {
-      "regle": "Amorcer le récit par la déconstruction d'une certitude sur un lieu ou événement célèbre ('Tu penses connaître X...').",
+      "regle": "Hypothèse à tester (pas prouvée) : amorcer le récit par la déconstruction d'une certitude sur un lieu ou événement célèbre (« Tu penses connaître X… »).",
       "pour": "scenariste",
-      "preuve": "Mont-Saint-Michel (63,6 % rétention, 272 vues) et Tunnel sous la Manche (75,7 % rétention, 1 164 vues) devancent nettement les anecdotes Titanic (39,0 % rétention, 100 vues).",
+      "preuve": "3 Shorts seulement, de durées différentes : Tunnel 37 s (75,7 % regardé, 1 164 vues) et Mont-Saint-Michel 42 s (63,6 %, 272 vues) contre Titanic « clé oubliée » 61 s (39,0 %, 100 vues). La durée explique peut-être l'écart (expérience shorts_duree, non concluable).",
       "depuis": "2026-12-06",
-      "source": "autopsie (meilleure contre moins bonne vidéo)"
+      "source": "autopsie du 06/12, requalifiée en hypothèse par le bilan Claude du 06/12"
     },
     {
-      "regle": "Bannir les plans visuels d'introduction abstraits ou neutres au profit d'images d'action ou de sujets explicites dès la première seconde.",
+      "regle": "Hypothèse à tester (pas prouvée) : pas de plan d'introduction abstrait ou neutre (ciel étoilé) ; montrer dès la 1re seconde le sujet ou une action explicite.",
       "pour": "architecte",
-      "preuve": "Titanic Clé Oubliée démarre sur un plan de ciel étoilé et tombe à 39,0 % de rétention, contre 63,6 % pour Mont-Saint-Michel qui montre le site immédiatement.",
+      "preuve": "Un seul cas : Titanic « clé oubliée » (61 s) démarre sur un ciel étoilé et fait 39,0 % regardé, contre 63,6 % pour le Mont-Saint-Michel (42 s) qui montre le site tout de suite. Durées différentes : à confirmer.",
       "depuis": "2026-12-06",
-      "source": "autopsie (meilleure contre moins bonne vidéo)"
+      "source": "autopsie du 06/12, requalifiée en hypothèse par le bilan Claude du 06/12"
     },
     {
-      "regle": "Insérer un relancement visuel ou sonore (pattern interrupt) précisément toutes les 40 secondes en vidéo longue.",
+      "regle": "Hypothèse à tester (pas prouvée) : en vidéo longue, ré-accrocher le spectateur AVANT le premier changement de chapitre (vers 0:35) par un fait nouveau ou une image forte.",
       "pour": "redacteur",
+      "preuve": "Un seul cas : Mont-Saint-Michel (longue, 74 h) perd 36,4 points de spectateurs à 0:36 (chapitre « Le cri sous la brume »), 18,2 % restent à mi-vidéo ; 11 vues engagées seulement. À confirmer sur les prochaines longues.",
       "depuis": "2026-12-06",
-      "source": "stratège (bilan du lundi)"
+      "source": "bilan Claude du 06/12 (remplace « toutes les 40 secondes », seuil sans preuve)"
     },
     {
-      "regle": "Placer les mots-clés exacts du sujet dans les 3 premiers mots du titre pour contrer la pollution du SEO.",
-      "pour": "community_manager",
+      "regle": "Mesure : les impressions et le taux de clic de l'API ne comptent pas le fil Shorts ; ne juger le clic que sur les vidéos longues.",
+      "pour": "tous",
+      "preuve": "Tunnel sous la Manche : 110 impressions pour 1 162 vues (97 % des vues viennent du fil Shorts).",
       "depuis": "2026-12-06",
-      "source": "stratège (bilan du lundi)"
+      "source": "bilan Claude du 06/12"
     }
   ]
 }

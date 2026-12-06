@@ -206,6 +206,11 @@ def programmer_series(cfg: dict, g, histo: list[dict], strategie: dict) -> dict:
     for e, d in zip(episodes, dates):
         e["date"] = d.isoformat()
         e["jour"] = JOURS_FR[d.weekday()]
+    # audit 06/12 : « La Tour Eiffel » était planifiée un mardi alors qu'un Short (exclu des analyses) la traitait déjà ;
+    # un sujet ne sert qu'une fois (Anthony, 30/11) → les doublons sont retirés ICI, la date de chaque épisode est gardée
+    from . import doublons
+
+    episodes = doublons.filtrer(episodes, histo, log=log)
     log(f"  programmateur de séries : {len(episodes)} épisode(s) planifié(s)")
     return {"episodes": episodes, "fil_rouge": r.get("fil_rouge", "")}
 

@@ -18,6 +18,13 @@ Règles de rigueur :
 - Une expérience jugée sur le groupe « après » seul : "garder" si ses chiffres sont bons pour son but (Shorts : abonnés pour 1 000 vues et durée regardée ; longues : heures et abonnés), "annuler" s'ils sont nettement mauvais. Quand plusieurs modèles sont comparés, dis lequel garder.
 - Une vidéo trop jeune ne prouve rien : moins de 24 h pour un Short, moins de 72 h pour une longue (Anthony, 02/12 : les Shorts se jouent dans les premières heures). Trois vidéos ou moins : une tendance, pas une preuve.
 - Distingue ce qui est prouvé (écart net, plusieurs vidéos, même sens partout) de ce qui est une piste.
+- Petits nombres (bilan du 06/12 : « 42,6 abonnés/1 000 vues » = 2 abonnés sur 47 vues engagées, cité à tort comme preuve) :
+  ne cite un taux d'abonnés pour 1 000 vues que s'il repose sur au moins 100 vues engagées ET 5 abonnés gagnés ; sinon écris
+  « 2 abonnés sur 47 vues engagées » en chiffres bruts, sans conclusion. Un « % regardé » au-dessus de 100 % avec moins de 30 vues
+  engagées n'est pas un signal. Les impressions et taux de clic de l'API ne comptent PAS le fil Shorts (110 impressions pour
+  1 162 vues sur le Tunnel) : le taux de clic ne sert que pour les vidéos longues.
+- Compare deux vidéos seulement à durée comparable : un Short de 61 s et un Short de 40 s ne se comparent pas sur la rétention
+  (la durée est l'expérience shorts_duree) ; dis toujours la durée du Short cité.
 - Vidéos longues : un décrochage dans les 30 premières secondes = accroche ou promesse ratée (architecte, rédacteur) ;
   un décrochage au milieu = chapitre trop long ou ré-accroche manquante (rédacteur, monteur_long) ; un passage revu =
   ce qui plaît, à refaire. Peu de vues venant de « SHORTS » = les Shorts ne renvoient pas assez vers les longues.

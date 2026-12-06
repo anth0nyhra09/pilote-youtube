@@ -64,7 +64,7 @@
    consignes plus précises, exemples réussis, erreurs à éviter, contrôles en plus. Chaque enrichissement important
    = une ligne dans JOURNAL.md, et une expérience dans `config.yaml → statistiques.experiences` si mesurable.
 4. **Jamais une semaine perdue** (Anthony, 30/11) : si les quotas Claude manquent quand une action est prévue, elle est
-   relancée dès qu'ils reviennent. La tâche « Bilan hebdo » (dim./lun./mar./mer. 21 h 47, regroupée le 06/12 avec l'ancien rattrapage) refait le bilan du dimanche soir
+   relancée dès qu'ils reviennent. La tâche « Bilan hebdo » (dim./lun./mar./mer. 19 h 47, regroupée le 06/12 avec l'ancien rattrapage) refait le bilan du dimanche soir
    (procédure `BILAN_CLAUDE.md`) s'il manque la ligne « JJ/MM/AAAA (bilan hebdo Claude) » de la semaine (datée du dernier dimanche ou après) dans JOURNAL.md,
    sinon ne fait rien. Toute action ponctuelle importante = un 2e rappel de secours quelques heures plus tard.
 5. **Corriger soi-même toute erreur vue** (Anthony, 01/12 : « corrige toujours les erreurs de toi-même ») : faute,
@@ -102,9 +102,11 @@
    « décale le bilan le dimanche soir après le Short ») : `bilan.yml` lancé par `reveil.yml` À L'ISSUE DU SHORT du dimanche
    (Anthony, 06/12 : « toujours lancé à l'issue du short » : dès que le Short du jour est en ligne depuis 15 min, soit vers 18 h 45 ;
    s'il passe par le créneau de secours de 20 h 47, le bilan le suit ; filet à 21 h 15 ; une seule fois par jour ; directive 1) ; tâche Claude « Bilan hebdo chaîne Faits
-   Cachés » le dimanche à 21 h 47, la même tâche rattrape lun/mar/mer 21 h 47 si la ligne de bilan manque (silencieuse sinon). Marqueur :
+   Cachés » le dimanche à 19 h 47 (juste après le bilan GitHub chaîné au Short ; Anthony, 06/12 : « dès que le Short est posté »), la même tâche rattrape lun/mar/mer 19 h 47 si la ligne de bilan manque (silencieuse sinon). Marqueur :
    `JJ/MM/AAAA (bilan hebdo Claude)` datée du dernier dimanche ou après. Verdict du cap des sujets au bilan du dimanche
    13/12. L'analyse vidIQ du mardi 8 h 20 reste (mesure avant la production de la longue de 9 h 13, pas un rapport).
+   **Restitution du bilan Claude en PDF** (Anthony, 06/12 : « sur PDF afin qu'il soit compréhensible et facilement lisible ») :
+   `scripts/bilan_pdf.py` + `data/bilan/rapports/AAAA-MM-JJ.json/.pdf` (BILAN_CLAUDE.md, étape 14 bis), envoyé avec SendUserFile.
 
 ## Règles de travail (leçons d'erreurs passées)
 - Tests en simulation : `PILOTE_MOCK=1 python main.py test`, `test-longue`, `python tests/test_pannes.py`.
@@ -201,7 +203,7 @@
   `data/bilan/message.md` envoie ce message sur Telegram.
 - `reveil.yml` (appelé toutes les 15 min par cron-job.org) lance les créneaux à l'heure ; `premier_commentaire.yml` poste
   le premier commentaire juste après la sortie.
-- Tâches programmées Claude : « Bilan hebdo chaîne Faits Cachés » (dimanche 21 h 47 ; la même tâche sert de rattrapage
-  lun/mar/mer 21 h 47, silencieuse si le bilan est fait), **procédure unique dans `BILAN_CLAUDE.md`** ; « Analyse vidIQ du mardi » (mardi 8 h 20, 5 recherches au
+- Tâches programmées Claude : « Bilan hebdo chaîne Faits Cachés » (dimanche 19 h 47 ; la même tâche sert de rattrapage
+  lun/mar/mer 19 h 47, silencieuse si le bilan est fait), **procédure unique dans `BILAN_CLAUDE.md`** ; « Analyse vidIQ du mardi » (mardi 8 h 20, 5 recherches au
   plus : vidIQ gratuit = 150 crédits/mois). Toute tâche qui n'accède pas au dépôt doit prévenir Anthony, jamais finir
   en silence.

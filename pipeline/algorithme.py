@@ -350,7 +350,11 @@ def diagnostics(videos: list[dict], public: dict, disp: dict, semblables: list[d
                 d.append(f"Short {nom} : seulement {v['engagees_sur_vues_pct']} % des lectures deviennent des vues "
                          "engagées → accroche (1re seconde) à revoir.")
             if (v.get("pct_regarde") or 0) > 100:
-                d.append(f"Short {nom} : {v['pct_regarde']} % regardé (> 100 %) → revu en boucle, excellent signal.")
+                if (v.get("vues_engagees") or 0) >= 30:
+                    d.append(f"Short {nom} : {v['pct_regarde']} % regardé (> 100 %) → revu en boucle, excellent signal.")
+                else:  # bilan 06/12 : 1 471 % sur 4 vues engagées = quelques spectateurs qui rejouent, pas un signal
+                    d.append(f"Short {nom} : {v['pct_regarde']} % regardé (> 100 %) mais seulement "
+                             f"{v.get('vues_engagees') or 0} vues engagées → échantillon trop petit, rien à conclure.")
         else:
             algo = sum(src.get(s, 0) for s in ALGO)
             if src and algo < 20:

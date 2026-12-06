@@ -22,24 +22,16 @@
     {
       "id": "Titanic (Short faille)",
       "titre": "Titanic : la terrible faille cachée",
-      "etat": "calee",
-      "lecture": "Signal de boucle massif (1471 %) mais seulement 4 vues engagées. L'accroche (40 %) a tué la diffusion avant que la boucle ne soit prise en compte.",
+      "etat": "trop_petit",
+      "lecture": "4 vues engagées seulement : le 1 471 % regardé vient de quelques spectateurs qui rejouent, aucun signal exploitable.",
       "levier": "Refaire l'accroche (1re seconde) pour valider le potentiel de boucle."
     }
   ],
   "subtilites": [
     "Le public est majoritairement senior (30 % de 65+ et 16.5 % de 55-64), ce qui explique la bonne réception des sujets patrimoniaux (Mont-Saint-Michel, Titanic).",
-    "Les termes de recherche sont pollués (foot, jeux vidéo), signe que l'algorithme teste encore à l'aveugle faute de SEO assez puissant dans les scripts.",
     "Zéro vue longue venant des Shorts : la stratégie 'satellite' sans lien manuel 'vidéo associée' est inefficace pour l'instant."
   ],
   "consignes": [
-    {
-      "agent": "community_manager",
-      "type": "short",
-      "consigne": "Placer les mots-clés exacts du sujet (ex: 'Titanic', 'Notre-Dame') dans les 3 premiers mots du titre et de la description.",
-      "pourquoi": "Pollution des termes de recherche actuels (musiala, bellingham) [officiel|recherche|recherche].",
-      "priorite": 3
-    },
     {
       "agent": "miniaturiste",
       "type": "longue",
@@ -62,9 +54,9 @@
       "parade": "Varier les structures de récit (ne pas utiliser 'compte à rebours' pour toutes les catastrophes)."
     },
     {
-      "risque": "Échec de la passerelle Shorts -> Longues",
-      "gravite": "grave",
-      "parade": "Utiliser systématiquement le lien 'vidéo associée' dans Studio."
+      "risque": "Passerelle Shorts → longues non prouvée (0 vue de longue attribuée aux Shorts, mais la source « Shorts » ne mesure peut-être pas ce clic)",
+      "gravite": "moyenne",
+      "parade": "Lien « vidéo associée » dans Studio sur les Shorts bande-annonce (mar/jeu/sam) ; description et commentaire épinglé déjà automatiques."
     }
   ],
   "experiences": [
@@ -92,5 +84,10 @@
   ],
   "message": "L'algorithme nous a trouvé un public (Seniors/Histoire) et nous pousse en suggestions ! Le problème est l'accroche des Shorts qui fait fuir 1 spectateur sur 2 et le manque de clics sur nos miniatures longues. On doit être plus percutant dès la première seconde.",
   "date": "2026-12-06",
-  "portee": "ok"
+  "portee": "ok",
+  "corrections_claude": [
+    "06/12 : consigne « mots-clés exacts dans les 3 premiers mots » retirée (tous nos titres commencent déjà par le sujet ; le lien avec des termes de recherche foot/jeux vidéo n'est pas établi, 10 vues au plus).",
+    "06/12 : « signal de boucle exceptionnel 1 471 % » retiré (4 vues engagées).",
+    "06/12 : « échec de la passerelle » ramené à « non prouvée » (mesure peu fiable, gravité grave → moyenne)."
+  ]
 }

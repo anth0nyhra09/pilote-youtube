@@ -177,6 +177,34 @@ def tester_satellite() -> None:
     assert f.satellite() is None and not f.demandes
 
 
+def tester_calendrier() -> None:
+    """Bilan 06/12 : « La Tour Eiffel » était planifiée un mardi alors qu'un Short (exclu des analyses) la traitait déjà.
+    Le programmateur de séries retire les doublons et garde la date de chaque épisode restant."""
+    import datetime as dt
+
+    from pipeline import agents_plus
+
+    class G:
+        def ask_json(self, *a, **k):
+            return {"episodes": [{"sujet": "La Tour Eiffel", "serie": "s", "format": "recit_documentaire"},
+                                 {"sujet": "L'Homme au Masque de Fer", "serie": "s", "format": "recit_documentaire"},
+                                 {"sujet": "La prise de la Bastille en 1789", "serie": "s", "format": "recit_documentaire"}],
+                    "fil_rouge": "x"}
+
+    cfg = {"longue": {"jours": [0, 1, 2, 3, 4, 5, 6], "formats": [{"id": "recit_documentaire", "serie": "s", "description": "d"}]}}
+    histo = HISTO + [{"type": "short", "video_id": "eiffel", "sujet": "POV : tu construis la tour Eiffel en 1888", "ignorer": True}]
+    orig = doublons.cle_wiki
+    doublons.cle_wiki = lambda t: doublons.AUCUN
+    try:
+        cal = agents_plus.programmer_series(cfg, G(), histo, {})
+    finally:
+        doublons.cle_wiki = orig
+    sujets = [e["sujet"] for e in cal["episodes"]]
+    assert "La Tour Eiffel" not in sujets and len(sujets) == 2, sujets
+    demain = dt.date.today() + dt.timedelta(days=1)
+    assert cal["episodes"][0]["date"] == (demain + dt.timedelta(days=1)).isoformat()  # la date du 2e créneau, pas celle du 1er
+
+
 def main() -> None:
     for s in DOUBLONS:
         assert doublons.doublon_de({"sujet": s}, HISTO), f"doublon non vu : {s}"
@@ -231,6 +259,7 @@ def main() -> None:
     base = {"sujet": LIBRES[1], "format": "recit_documentaire"}
     s = f._verifier_choix({"sujet": DOUBLONS[0], "format": "recit_documentaire"}, [base], base)
     assert s["sujet"] == LIBRES[1]
+    tester_calendrier()
     print("TEST DOUBLONS RÉUSSI")
 
 

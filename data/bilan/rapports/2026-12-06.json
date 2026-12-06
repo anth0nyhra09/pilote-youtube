@@ -1,0 +1,115 @@
+{
+  "titre": "Bilan hebdo — Faits Cachés",
+  "sous_titre": "Dimanche 06/12/2026, après le Short du jour",
+  "kpis": [
+    {"label": "Abonnés", "valeur": "18", "detail": "Cible ×2 : 36 dimanche 13/12"},
+    {"label": "Palier 1 monétisation", "valeur": "3,6 %", "detail": "18 / 500 abonnés"},
+    {"label": "Heures de longues", "valeur": "0,6 h", "detail": "sur 3 000 h (12 mois)"},
+    {"label": "Shorts, 7 jours", "valeur": "1 581 vues", "detail": "+13 abonnés gagnés, 4 perdus"}
+  ],
+  "verdict": "<b>Verdict :</b> on part de 18, la cible ×2 est 36. Cette semaine : 13 abonnés gagnés, dont <b>11 grâce à un seul Short</b> (Tunnel). Le ×2 n'est atteignable que si un Short « prend » encore. Tout est donc mis sur l'<b>accroche de la 1re seconde</b> des Shorts, et sur le clic et la rétention des longues (elles seules donnent les heures).",
+  "sections": [
+    {
+      "titre": "1. Objectif ×2 par semaine",
+      "blocs": [
+        {"type": "tableau", "entetes": ["Dimanche", "Cible", "Réel"], "largeurs": [0.4, 0.3, 0.3],
+         "lignes": [["06/12 (base)", "—", "<b>18</b>"], ["13/12", "36", "à relever"], ["20/12", "72", ""], ["27/12", "144", ""]]},
+        {"type": "p", "texte": "<b>Ce qu'il faut pour 36 :</b> +18 abonnés nets. Cette semaine, 13 abonnés gagnés pour 1 581 vues de Shorts, soit 8,2 pour 1 000 vues. En en perdant encore 4, il faudrait environ 22 gagnés, donc <b>≈ 2 700 vues de Shorts</b> (contre 1 581), au même taux de conversion."},
+        {"type": "p", "texte": "<b>Cause principale chiffrée (hypothèse à tester) :</b> l'accroche des Shorts. Seulement 45 % (Tunnel), 48 % (Malpasset), 40 % (Titanic teaser) et 47 % (Titanic clé) des vues deviennent des vues engagées : plus d'une vue sur deux est zappée tout de suite. La diffusion, elle, est là : 95 % des vues de Shorts (4 635 sur 4 886 en 28 j) viennent du fil Shorts."},
+        {"type": "p", "texte": "<b>Cause secondaire :</b> les longues (clic 1,1 %, rétention 23,7 %) ne produisent presque aucune heure."}
+      ]
+    },
+    {
+      "titre": "2. Ce qui a marché, ce qui n'a pas marché",
+      "blocs": [
+        {"type": "tableau", "entetes": ["Short", "Durée", "Vues", "Abo.", "% vu"], "largeurs": [0.40, 0.14, 0.16, 0.14, 0.16],
+         "lignes": [
+          ["Tunnel (avant/après)", "37 s", "1 164", "11", "75,7 %"],
+          ["Mont-Saint-Michel (teaser)", "42 s", "272", "0", "63,6 %"],
+          ["Titanic clé oubliée", "61 s", "100", "2", "39,0 %"],
+          ["Malpasset (POV)", "77 s", "44", "0", "55,5 %"],
+          ["Titanic teaser", "76 s", "10", "0", "—"]
+         ]},
+        {"type": "liste", "items": [
+          "<b>Marché :</b> le Tunnel (1 164 vues, 11 abonnés) reste le seul vrai succès, avec 75,7 % regardé sur 37 s.",
+          "<b>Départs prometteurs, à juger au prochain bilan :</b> Notre-Dame teaser (41 s, 659 vues en 25 h) et Mont-Saint-Michel satellite (46 s, 490 vues en 49 h). Leurs abonnés et leur rétention ne sont pas encore remontés.",
+          "<b>Pas marché :</b> les Shorts de 60 s et plus (100, 44 et 10 vues). Mais 1 Short court contre 3 longs ne prouve rien : l'expérience « durée » reste non concluante.",
+          "<b>Titanic teaser :</b> « 1 471 % regardé » vient de 4 vues engagées. Ce n'est pas un signal, ignoré."
+        ]}
+      ]
+    },
+    {
+      "titre": "3. Vidéos longues",
+      "blocs": [
+        {"type": "tableau", "entetes": ["Longue", "Vues", "% vu", "Note"], "largeurs": [0.38, 0.12, 0.14, 0.36],
+         "lignes": [
+          ["Mont-Saint-Michel (10 min)", "37", "23,7 %", "906 impressions, clic 1,1 %"],
+          ["Titanic (8 min 36)", "9", "38,5 %", "40 impressions : trop peu"],
+          ["Béret basque (9 min 45)", "0", "—", "sujet de niche"],
+          ["Notre-Dame (8 min 19)", "4", "—", "25 h : trop jeune pour juger"]
+         ]},
+        {"type": "liste", "items": [
+          "<b>Heures réelles : 0,6 h</b> (36 min) sur 12 mois. Sur 3 000 h attendues, c'est le vrai retard.",
+          "<b>Rétention :</b> le Mont-Saint-Michel perd 36,4 points de spectateurs à 0:36 (au 1er changement de chapitre). Seulement 11 vues engagées : à confirmer sur les prochaines longues.",
+          "<b>Clic :</b> 1,1 % sur 906 impressions, soit une dizaine de clics. Les impressions du fil Shorts ne sont pas comptées : le clic ne se juge que sur les longues.",
+          "<b>Passerelle Shorts → longues :</b> 0 vue de longue attribuée aux Shorts. Non prouvé : la source « Shorts » ne mesure peut-être pas ce clic."
+        ]},
+        {"type": "p", "texte": "<b>Public (indicatif, quelques centaines de vues) :</b> 98,9 % de non-abonnés, 82 % en France, 30 % de 65 ans et plus, 21,5 % de 35-44 ans, 16,5 % de 55-64 ans. Cela ne change pas le cap des sujets (décision du 01/12)."}
+      ]
+    },
+    {
+      "titre": "4. Monétisation et jalons",
+      "blocs": [
+        {"type": "barre", "label": "Abonnés, palier 1", "pct": 3.6, "detail": "18 / 500"},
+        {"type": "barre", "label": "Heures de longues, palier 1", "pct": 0.02, "detail": "0,6 / 3 000 h"},
+        {"type": "tableau", "entetes": ["Jalon 31/12", "Objectif", "Réel"], "largeurs": [0.4, 0.3, 0.3],
+         "lignes": [["Abonnés", "50", "18"], ["Heures de longues", "25 h", "0,6 h"]]},
+        {"type": "alerte", "texte": "<b>Jalon du 31/12 : en retard.</b> Les 50 abonnés restent à portée si un Short repart. Les 25 h sont très difficiles : 0,6 h en 12 mois. Verdict du business manager : <b>continuer</b>. Revenus 0 €, coûts 0 €."},
+        {"type": "p", "texte": "Palier 1 visé le 31/05/2027 (dernier délai 31/08/2027). Pubs : 30/11/2027."}
+      ]
+    },
+    {
+      "titre": "5. Ce qui change cette semaine",
+      "blocs": [
+        {"type": "p", "texte": "Directive 9 : cible manquée possible, donc 3 changements concrets, chacun mesuré par une expérience."},
+        {"type": "liste", "items": [
+          "<b>Accroche des Shorts :</b> le sujet ou une action explicite dès la 1re image, aucun plan d'ouverture abstrait (ciel étoilé). Expérience <i>accroche_shorts</i> dès le 07/12. Critère : abonnés pour 1 000 vues engagées.",
+          "<b>Longues, ré-accrocher avant 0:35 :</b> scène d'action dans les 60 premières secondes et nouveau fait avant le 1er chapitre. Expérience <i>reaccroche_longues</i> dès le 08/12.",
+          "<b>Miniatures et titres des longues :</b> contraste fort, un seul élément de mystère, moins de 4 mots, promesse tenue. Cible : dépasser 1,1 % de clic, jugé sur au moins 500 impressions.",
+          "<b>Shorts bande-annonce</b> (mar., jeu., sam.) : renvoi explicite vers la longue dans la chute et en commentaire épinglé."
+        ]},
+        {"type": "alerte", "texte": "Ces règles sont des <b>hypothèses</b>, pas des preuves : chacune repose sur un seul cas. Aucun verdict avant 6 vidéos assez âgées (Shorts 24 h, longues 72 h)."}
+      ]
+    },
+    {
+      "titre": "6. Erreurs de mon bilan automatique, corrigées",
+      "blocs": [
+        {"type": "liste", "items": [
+          "<b>« 42,6 abonnés / 1 000 vues sur les Shorts de ~40 s » : faux.</b> C'est le Titanic « clé oubliée », 61 s : 2 abonnés sur 47 vues engagées. Échantillon trop petit.",
+          "<b>Tour Eiffel prévue mardi :</b> sujet déjà traité (Short du 17/11). Retirée du calendrier ; le code filtre maintenant les doublons du calendrier (<i>doublons.filtrer</i>) ; test ajouté.",
+          "<b>« Pattern interrupt toutes les 40 s » :</b> seuil inventé. Remplacé par l'hypothèse « ré-accrocher avant 0:35 ».",
+          "<b>Règle SEO « mots-clés dans les 3 premiers mots » :</b> aucune preuve. Supprimée.",
+          "<b>1 471 % regardé</b> lu comme « excellent signal » sur 4 vues. Le code exige maintenant 30 vues engagées au moins.",
+          "<b>« Échec de la passerelle » :</b> trop affirmatif. Non prouvé.",
+          "<b>Message contradictoire</b> (« aucune intervention requise » alors qu'une action t'était demandée) : corrigé.",
+          "<b>Règles présentées comme prouvées</b> (déconstruction, 1re seconde) : requalifiées en hypothèses.",
+          "<b>Ma propre ligne « 0 abonné sur 3 Shorts de 60 s et plus »</b> était fausse : 2 (Titanic clé). Corrigée."
+        ]}
+      ]
+    },
+    {
+      "titre": "7. Plan de la semaine",
+      "blocs": [
+        {"type": "tableau", "entetes": ["Jour", "Longue"], "largeurs": [0.3, 0.7],
+         "lignes": [
+          ["Mar. 08/12", "Sujet très connu choisi par le contrôle de popularité (la Tour Eiffel est déjà traitée)"],
+          ["Jeu. 10/12", "L'Homme au Masque de Fer"],
+          ["Sam. 12/12", "Le vol de la Joconde en 1911"]
+         ]},
+        {"type": "p", "texte": "1 Short par jour, rythme inchangé, aucune publication en masse. Toutes les expériences en cours restent en « attendre » (pas assez de vidéos assez âgées)."},
+        {"type": "p", "texte": "<b>Dimanche 13/12 :</b> relevé des abonnés (cible 36), puis verdict sur le cap des sujets (gelé jusqu'au 14/12) : prolonger ou ajuster."},
+        {"type": "alerte", "texte": "<b>Décision facultative pour toi :</b> activer le lien « vidéo associée » dans Studio sur les 3 Shorts bande-annonce de la semaine (environ 3 min au total). Effet non prouvé, et l'API ne permet pas de le faire. À toi de voir."}
+      ]
+    }
+  ]
+}

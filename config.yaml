@@ -527,6 +527,20 @@ statistiques:
       note: "Anthony, 01/12 (après l'étude de 99 vidéos « monétisé en X jours ») : un plan refusé est remplacé par une archive du sujet, une reconstitution IA contrôlée ou un plan déjà validé, plus jamais par un plan de stock générique ; « caché / secret » dans un titre seulement si la voix off le prouve. Avant = Titanic (01/12). Juger sur le % regardé et la durée moyenne regardée (le décrochage vient des plans hors sujet et des promesses non tenues), puis heures et abonnés."
       metriques: [retention_pct, duree_moy_s, heures, abonnes_1000]
       seuil_apres: 6
+    - id: accroche_shorts
+      nom: "Shorts : accroche dès la 1re image (pas d'introduction, question choc ou image forte) — depuis le 07/12"
+      depuis: "2026-12-07"
+      type: short
+      note: "Bilan Claude 06/12 : moins de 50 % des vues des Shorts deviennent des vues engagées (Tunnel 45 %, Malpasset 48 %, Titanic 40 % et 47 %). Hypothèse, pas une preuve : une accroche immédiate fait monter cette part. Critère n° 1 : abonnés pour 1 000 vues engagées (au moins 100 vues engagées et 5 abonnés pour le citer), puis % regardé à durée comparable (~40 s)."
+      metriques: [retention_pct, duree_moy_s, abonnes_1000, vues_par_jour]
+      seuil_apres: 6
+    - id: reaccroche_longues
+      nom: "Vidéos longues : ré-accroche avant le 1er changement de chapitre (vers 0:35) — depuis le 08/12"
+      depuis: "2026-12-08"
+      type: longue
+      note: "Bilan Claude 06/12 : sur le Mont-Saint-Michel (74 h), 36,4 points de spectateurs perdus à 0:36 (11 vues engagées seulement : à confirmer). Mesure : % qui restent à 30 s et à mi-vidéo (courbe de rétention) et heures réelles."
+      metriques: [retention_pct, duree_moy_s, heures, abonnes_1000]
+      seuil_apres: 6
     - id: horaires
       nom: "Horaires de publication (longues mar/jeu/sam 17 h 30, Shorts 18 h 30) à affiner"
       depuis: "2026-12-01"
