@@ -807,3 +807,24 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   (cas réel 06/12 ajouté).
 - Limite connue : le crash test s'est fait avec des quotas épuisés (modèles « lite ») ; la longue du 08/12 à 9 h 13 aura les quotas frais. Si le contrôle
   final bloque encore une longue, l'ancien garde-fou (un seul nouvel essai, autre sujet) s'applique ; à surveiller dans le journal du 08/12.
+
+## 06/12/2026 (23 h 30) — Crash test « Débarquement 1944 » bloqué : vraie cause, correctifs, audit (demande d'Anthony)
+- Anthony (22 h 43) : pense que le sujet (Hitler, armes, drogue) est interdit sur YouTube ; demande de tout corriger « pour que cela ne se reproduise jamais »,
+  puis un audit complet. **Constat vérifié dans `essais/2026-12-06/`** : la longue (9,2 min, 65 min de fabrication, 0 €) a été bloquée par le CONTRÔLE FINAL (3/10),
+  pas à cause du sujet : monétisation 9/10, 0 risque ; YouTube admet l'histoire de la guerre en cadre éducatif/documentaire (exception EDSA). Cause : 117 plans sur 162 en vidéos
+  de stock Pixabay génériques (grande roue de Noël pour « Londres 1944 », char jouet dans la neige, tampon « BEST QUALITY », champ de blé), 71 requêtes de stock « datées »
+  (vintage, WWII, military tank…) que la banque ne peut pas servir ; Pixabay en « 429 » ; contrôle des images probablement tourné sur un modèle de repli (quotas 3.6/3.7/3.8 épuisés, estimation de l'audit) ;
+  le contrôleur monétisation ne voyait que des compteurs. Anthony informé que Hitler n'est PAS interdit (sujets très recherchés), les sujets à point focal non monétisable le sont.
+- Fait : `pipeline/securite.py` (+ `tests/test_securite.py`, 84 vérifications) : filtre de sujets à risque (Shorts et longues), cadre éducatif pour guerre/nazisme, scènes
+  d'époque jamais en stock (archive Wikimedia seule), mots-clés suspects des images de banque écartés, Pixabay à 1 requête/0,7 s, contrôle monétisation qui voit la part de banque
+  d'images, prompts (documentaliste, controle_medias, controle_final(_long), controle_monetisation, miniaturiste, veilleurs, programmateurs, directeur_artistique), leçon au carnet,
+  directive 11 de CLAUDE.md. Détail dans CLAUDE.md directive 11.
+- Audit (sous-agent lecture seule) : corrigé tout de suite = repli Pexels/Pixabay de l'archive (bloquant), apostrophes courbes, faux positifs/négatifs des regex, époque mal détectée,
+  cadre éducatif absent à l'écriture, seuil de blocage 3 contre « note 4 » du prompt, Shorts d'époque, température 0,1 des contrôles d'images.
+- **Non corrigé, à décider avec Anthony** : (1) contrôle final « fail-open » (panne ou clé `publier` absente = la vidéo sort) : choix du 30/11 pour ne pas perdre une vidéo faute de quota ;
+  (2) plafond de banque d'images (≤ 40 %) en porte de code avant le rendu : les 4 longues en ligne ont 48 à 71 % de plans de banque (risque « contenu inauthentique ») ;
+  (3) réponses aux commentaires : ne jamais répondre à « es-tu une IA ? » = risque de pratique trompeuse ; (4) « Faits vérifiés » et « Pexels et Pixabay » ajoutés sans condition aux
+  descriptions ; (5) disjoncteur ReadTimeout Gemini + points de reprise (script, voix) ; (6) workflows : groupe de concurrence séparé pour `premier_commentaire`, échec du push signalé ;
+  (7) teaser/satellite ne passent pas par `securite` (sujets dérivés d'une longue déjà contrôlée) ; (8) titre « l'incendie de 1914 » de la longue Notre-Dame : source lue
+  contradictoire (raid aérien du 11/10/1914), à relire.
+- Tests : `test_securite`, `test_doublons`, `test_secours`, `test_algorithme`, `test_heures`, `test_flash_abonnement` OK ; simulations `test-longue`, `test` et `tests/test_pannes.py` : exit 0 (23 h 24, 23 h 25, 23 h 41), `git status` : seuls les fichiers voulus modifiés (rien écrit dans `data/` par les simulations).

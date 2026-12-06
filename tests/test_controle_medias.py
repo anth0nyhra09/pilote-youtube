@@ -65,9 +65,9 @@ def llm_etourdi(agent: str, user: str) -> str:
     return json.dumps(d)
 
 
-def chercher_espion(requete, source, orientation="landscape", n=3, commons_seul=False):
+def chercher_espion(requete, source, orientation="landscape", n=3, commons_seul=False, historique=False):
     appels_chercher.append((source, commons_seul))
-    return vrai_chercher(requete, source, orientation, n, commons_seul=commons_seul)
+    return vrai_chercher(requete, source, orientation, n, commons_seul=commons_seul, historique=historique)
 
 
 mock.fake_llm = llm_etourdi

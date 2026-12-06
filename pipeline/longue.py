@@ -12,7 +12,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from . import cloudflare, doublons, medias, modeles, montage, montage_long, musique, tendances, voix
+from . import cloudflare, doublons, medias, modeles, montage, montage_long, musique, securite, tendances, voix
 from .config import DATA, CleRefusee, casse_titre, log, mock_mode, nb_mots
 from .identite import serie
 from .orchestre import PARIS, Pilote, notifier, sauver_historique
@@ -171,7 +171,9 @@ class PiloteLong(Pilote):
                    f"Chapitres : une introduction (chapitre 0) puis {n_min} à {n_max} chapitres\n"
                    f"Structure de récit imposée : {self.structure_choisie['id']} — {self.structure_choisie['description']}\n"
                    f"Leçons de l'analyste : {analyse.get('lecons', [])}"
-                   + modeles.consigne(getattr(self, "modele", {"id": "libre"}), True) + self._ctx("architecte"))
+                   + modeles.consigne(getattr(self, "modele", {"id": "libre"}), True) + self._ctx("architecte")
+                   + securite.texte_cadre(sujet))
+        self.cadre_txt = securite.texte_cadre(sujet)  # donné aussi au rédacteur et au miniaturiste (audit 06/12)
         plan = self._ask("architecte", demande)
         for _ in range(2):
             ch = [c for c in plan.get("chapitres", []) if isinstance(c, dict) and c.get("titre")]
@@ -302,7 +304,7 @@ class PiloteLong(Pilote):
                        f"Fin du chapitre précédent : {precedent}\nMots visés : {cible}\n"
                        + (self._teasing() if i == len(chapitres) - 1 else "")
                        + self._consigne_modele(abo == i and not flash)
-                       + self.consigne_gardien(i, len(chapitres)) + ctx)
+                       + self.consigne_gardien(i, len(chapitres)) + ctx + getattr(self, "cadre_txt", ""))
             phrases: list[str] = []
             proposees = None
             meilleur: tuple | None = None  # audit 30/11 n°3 : on garde la version la plus proche de la cible
@@ -549,6 +551,11 @@ class PiloteLong(Pilote):
         secours_ia = [self.L.get("images_ia_secours", 8)]  # en plus, si aucune vraie image n'est trouvée
         utilises: set[str] = set()
         verrou = threading.Lock()
+        # 06/12 (crash test Débarquement 1944, bloqué à 3/10) : sur un sujet d'époque, jamais de vidéo de stock pour une
+        # scène datée (banque = moderne, jouets, décors de Noël) ; un plan non contrôlé n'est pas gardé
+        historique = securite.est_historique(sujet.get("sujet"), sujet.get("angle"), plan.get("epoque_lieu"))
+        if historique:
+            log("  sujet historique : scènes d'époque en archive ou reconstitution, jamais en vidéo de stock")
         dossier = self.dossier / "medias"
         dossier.mkdir(exist_ok=True)
 
@@ -595,13 +602,18 @@ class PiloteLong(Pilote):
                     p["source"] = "stock"
                 if p["source"] != "ia" and not p["requete"]:
                     p["requete"] = p["secours"] or "cinematic landscape"
+            securite.forcer_archive(mes, historique)
             # recherche des candidats
             for p in mes:
                 if p["source"] == "ia":
                     p["candidats"] = []
                     continue
-                cands = medias.chercher(p["requete"], p["source"], "landscape", 3)
-                if len(cands) < 2 and p["secours"]:
+                cands = medias.chercher(p["requete"], p["source"], "landscape", 3, historique=historique)
+                if len(cands) < 2 and historique:
+                    # sujet d'époque : le renfort vient de l'archive du SUJET (Wikimedia seul), jamais d'un plan de stock
+                    cands += medias.chercher(p.get("ancre") or p["secours"], "archive", "landscape", 3 - len(cands),
+                                             historique=True)
+                elif len(cands) < 2 and p["secours"]:
                     cands += medias.chercher(p["secours"], "stock", "landscape", 3 - len(cands))
                 with verrou:
                     p["candidats"] = [x for x in cands if x["id"] not in utilises][:3]
@@ -624,7 +636,7 @@ class PiloteLong(Pilote):
             qa = self._ask("controle_medias", f"Sujet : {sujet.get('sujet')}\nÉpoque/lieu : "
                            f"{plan.get('epoque_lieu')}\n{len(cs)} planche(s), dans l'ordre : chapitres {cs}.\n\n"
                            + "\n\n".join(f"Planche {i + 1} — plans :\n{etat[c]['lignes']}" for i, c in enumerate(cs))
-                           + suite, fichiers=[etat[c]["planche"] for c in cs])
+                           + suite, fichiers=[etat[c]["planche"] for c in cs], temperature=0.1)
             with verrou:
                 choix.update({int(x["k"]): str(x.get("choix", "a")) for x in qa.get("choix") or []
                               if isinstance(x, dict) and str(x.get("k")).isdigit()})
@@ -638,7 +650,9 @@ class PiloteLong(Pilote):
             except CleRefusee:
                 raise
             except Exception as e:  # noqa: BLE001
-                log(f"  ! contrôle médias chapitres {cs} impossible ({str(e)[:100]}) : premier choix gardé")
+                log(f"  ! contrôle médias chapitres {cs} impossible ({str(e)[:100]}) : "
+                    + ("plans de stock non contrôlés remplacés par l'archive du sujet" if historique
+                       else "premier choix gardé"))
                 return
             # 06/12 : un plan sans verdict était accepté tel quel (premier choix, jamais regardé) → UN nouvel appel par
             # chapitre qui en a, avec la liste des plans oubliés
@@ -662,6 +676,10 @@ class PiloteLong(Pilote):
                     continue
                 lettre = choix.get(p["k"], "a")
                 p["verdict"] = lettre if p["k"] in choix else "sans"
+                # sujet d'époque : un plan de stock que le contrôle n'a pas validé (contrôle en panne, ou plan oublié
+                # dans sa réponse) est traité comme refusé
+                if historique and p["k"] not in choix and p["source"] == "stock" and p["candidats"]:
+                    lettre = "aucun"
                 ordre = list(p["candidats"])
                 if lettre in ("a", "b", "c") and "abc".index(lettre) < len(ordre):
                     ordre.insert(0, ordre.pop("abc".index(lettre)))
@@ -960,7 +978,8 @@ class PiloteLong(Pilote):
         planche = montage_long.planche(video, total, self.dossier / "planche_video.jpg")
         try:
             qa = self._ask("controle_final_long", f"Titre : {titre}\nChapitres : "
-                           + " | ".join(f"{_mmss(c['debut'])} {c['titre']}" for c in chapitres), fichiers=[planche])
+                           + " | ".join(f"{_mmss(c['debut'])} {c['titre']}" for c in chapitres), fichiers=[planche],
+                           temperature=0.1)
         except CleRefusee:
             raise
         except Exception as e:  # noqa: BLE001  (audit 30/11 : ne pas perdre une vidéo finie faute de quota)
@@ -976,7 +995,7 @@ class PiloteLong(Pilote):
             r = self._ask("miniaturiste", f"Titre : {titre}\nPromesse : {plan.get('promesse')}\nÉpoque/lieu : "
                           f"{plan.get('epoque_lieu')}\nStyle de miniature du modèle « {getattr(self, 'modele', {}).get('id', 'libre')} » : "
                           f"{getattr(self, 'modele', {}).get('miniature', 'libre')}\nRésumé : "
-                          + " ".join(textes[0])[:1500] + self._ctx("miniaturiste"))
+                          + " ".join(textes[0])[:1500] + self._ctx("miniaturiste") + getattr(self, "cadre_txt", ""))
         except Exception as e:  # noqa: BLE001
             log(f"  ! miniaturiste : {str(e)[:100]}")
             r = {}

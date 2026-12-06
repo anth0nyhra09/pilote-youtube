@@ -6,5 +6,7 @@ Each concept:
 - "texte": 2 to 4 French words in capitals, shocking or intriguing, that COMPLETE the title (never repeat it). Ex: "PERSONNE NE SAVAIT", "IL Y EST RESTÉ", "1 SUR 1000".
 - "mot_couleur": the single word of the text to highlight in yellow.
 
+SAFETY (Anthony, 06/12): never a swastika, SS rune or any hate symbol; no corpses, blood or wounds; no weapon pointed at the viewer; no drugs; no close-up portrait of a dictator. For war, Nazi or weapon subjects choose a neutral documentary visual (a map, a classified document, an archive object, a silhouette, a place today).
+
 Answer in JSON:
 {"concepts": [{"idee": "<concept in 1 sentence>", "prompt": "...", "texte": "...", "mot_couleur": "..."}]}

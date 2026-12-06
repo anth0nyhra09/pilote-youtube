@@ -16,6 +16,7 @@ import datetime as dt
 import json
 import re
 
+from . import securite
 from .config import DATA, log, mock_mode, prompt, sur_disque
 
 JOURS_FR = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
@@ -46,6 +47,9 @@ def controle_monetisation(orch, sujet: dict, plan: dict, textes: list[list[str]]
         return {}
     n_ia = sum(1 for p in plans if p.get("source") == "ia" and p.get("fichier"))
     n_vrais = sum(1 for p in plans if p.get("fichier")) or 1
+    # 06/12 : le contrôleur voit la part de banque d'images générique (crash test 1944 : 117 plans sur 162, noté 9/10)
+    n_banque = sum(1 for p in plans if str(p.get("media") or "").startswith(("pixabay", "pexels")))
+    sens = sujet.get("sensibilite") or {}
     # contrôles de code (gratuits) d'abord
     constats = []
     if "IA" not in meta.get("description", ""):
@@ -62,8 +66,12 @@ def controle_monetisation(orch, sujet: dict, plan: dict, textes: list[list[str]]
                       + (f"MOT DE PROMESSE dans le titre : « {promesse} » → preuve_promesse obligatoire, "
                          "sinon titre_corrige obligatoire.\n" if promesse else "")
                       + f"Sujet : {sujet.get('sujet')}\nFormat : {sujet.get('format')}\n"
-                      f"Visuels : {n_vrais} plans dont {n_ia} images générées par IA ({100 * n_ia // n_vrais} %), "
-                      "le reste en vraies vidéos et archives libres (Pexels, Pixabay, Wikimedia), crédités.\n"
+                      + (f"SUJET SENSIBLE ({', '.join(sens.get('categories') or [])}) : {securite.CONSIGNE_CADRE} "
+                         "Note 4 ou moins si ce cadre n'est pas tenu dans le titre, l'introduction ou le texte.\n"
+                         if sens else "")
+                      + f"Visuels : {n_vrais} plans dont {n_ia} images générées par IA ({100 * n_ia // n_vrais} %), "
+                      f"{n_banque} plans de banque d'images générique (Pixabay/Pexels : {100 * n_banque // n_vrais} %), "
+                      "le reste en archives libres (Wikimedia) et plans du Gardien, crédités.\n"
                       "Voix : synthèse vocale (IA déclarée à YouTube : containsSyntheticMedia=true).\n"
                       "Présentateur : le Gardien des Faits Cachés, personnage fictif déclaré.\n\n"
                       f"Description :\n{meta.get('description', '')[:2500]}\n\nTexte complet de la voix off :\n"
@@ -93,7 +101,10 @@ def controle_monetisation(orch, sujet: dict, plan: dict, textes: list[list[str]]
             else:
                 meta["description"] = (meta["description"].rstrip() + "\n\n" + ajout)[:4900]
             constats.append("précision ajoutée à la description")
-        bloquer = note <= int(c.get("seuil_blocage", 3))
+        seuil = int(c.get("seuil_blocage", 3))
+        if sens:  # audit 06/12 : « note 4 ou moins » est le seuil du prompt pour un sujet sensible, pas 3
+            seuil = max(seuil, 4)
+        bloquer = note <= seuil
         log(f"  monétisation : {note}/10, {len(risques)} risque(s)"
             + (f" — {'; '.join(constats)}" if constats else "") + (" — ✋ BLOQUÉE" if bloquer else ""))
         sur_disque(orch.dossier / "controle_monetisation.json").write_text(

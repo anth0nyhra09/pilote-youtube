@@ -111,6 +111,24 @@
    **Restitution du bilan Claude en PDF** (Anthony, 06/12 : « sur PDF afin qu'il soit compréhensible et facilement lisible ») :
    `scripts/bilan_pdf.py` + `data/bilan/rapports/AAAA-MM-JJ.json/.pdf` (BILAN_CLAUDE.md, étape 14 bis), envoyé avec SendUserFile.
 
+11. **Sécurité des sujets et des images** (Anthony, 06/12 : « Hitler, les armes, la drogue etc. ne sont pas admis sur YouTube ! Corrige tout pour
+   que cela ne se reproduise jamais, puis un audit complet »). **Fait vérifié** : le crash test du 06/12 (longue « Débarquement 1944 ») n'a PAS été bloqué à
+   cause du sujet (contrôle monétisation 9/10, 0 risque ; YouTube admet l'histoire de la guerre dans un cadre éducatif ou documentaire, exception EDSA)
+   mais par le contrôle final (3/10) : 117 plans sur 162 en vidéos de stock Pixabay génériques (grande roue de Noël, char jouet, tampon « BEST QUALITY »).
+   Barrières de CODE gratuites (`pipeline/securite.py`, `tests/test_securite.py`) : (1) sujets au point focal non monétisable (fabrication ou usage d'armes,
+   drogue, terrorisme, suicide, sexe, torture, négationnisme) écartés AVANT le choix, Shorts et longues (`_idees_sans_doublon`, `_verifier_choix`), veilleur relancé ;
+   (2) sujets « à cadre » (Hitler, nazisme, guerre, génocide, armes dans l'histoire) GARDÉS : on n'interdit pas les sujets les plus recherchés, mais le contrôle
+   monétisation reçoit la consigne de cadre éducatif (pas de glorification, pas de symbole haineux, pas de cadavre ; note ≤ 4 sinon) ; (3) sujet d'époque
+   (avant 1990) : une scène datée n'est JAMAIS une vidéo de stock, elle passe en archive Wikimedia (`forcer_archive`), un plan de stock non validé par le contrôle
+   médias est refusé, le renfort vient de l'archive du sujet ; (4) images de banque aux mots-clés saisonniers, jouet, tampon, logo, animation écartées à la source
+   (`suspect`) ; (5) Pixabay limité à une requête toutes les 0,7 s (les « 429 » du crash test réduisaient les candidats) ; (6) le contrôle monétisation voit la part
+   de banque d'images (plus de la moitié = risque « contenu réutilisé »). Prompts mis à jour : documentaliste, controle_medias, controle_final(_long), miniaturiste,
+   veilleurs, programmateurs. Tout nouveau mot de risque ou d'époque s'ajoute dans `securite.py` + un cas dans `tests/test_securite.py`.
+   Corrections de l'audit du 06/12 (sous-agent, lecture seule) : l'archive d'un sujet d'époque vient de Wikimedia SEUL (`medias.chercher(..., historique=True)` : plus de repli
+   sur les photos Pexels/Pixabay, qui faisaient 32 des 49 plans « archive » du crash test) ; le cadre éducatif (`securite.texte_cadre`) est aussi donné à l'architecte, au
+   rédacteur, au miniaturiste et au scénariste, et un sujet à cadre est bloqué à une note monétisation ≤ 4 (et non ≤ 3) ; Shorts : plus de stock pour une scène datée
+   (`branche_images`) ; contrôles d'images à température 0,1 ; apostrophes courbes, faux positifs et faux négatifs des mots de risque corrigés (tests).
+
 ## Règles de travail (leçons d'erreurs passées)
 - Tests en simulation : `PILOTE_MOCK=1 python main.py test`, `test-longue`, `python tests/test_pannes.py`.
   **Une seule exécution à la fois** (deux en parallèle se marchent dessus). La simulation n'écrit jamais dans `data/`

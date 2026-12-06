@@ -357,7 +357,7 @@ def sans_cle(idees: list[dict]) -> list[dict]:
     """Idées à montrer à l'IA : sans la clé Wikipédia interne (bruit, et l'IA pourrait la recopier)."""
     out = []
     for i in idees:
-        x = {k: v for k, v in i.items() if k not in ("wiki", "popularite")}
+        x = {k: v for k, v in i.items() if k not in ("wiki", "popularite", "sensibilite")}
         if isinstance(i.get("popularite"), dict) and i["popularite"].get("vues_30j") is not None:
             x["lectures_wikipedia_30j"] = i["popularite"]["vues_30j"]  # 01/12 : aide le programmateur à choisir
         out.append(x)

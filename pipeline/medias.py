@@ -4,21 +4,39 @@ from __future__ import annotations
 
 import html
 import re
+import threading
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import requests
 
+from . import securite
 from .config import FONTS, log, mock_mode, panne, secret
 
 UA = {"User-Agent": "PiloteYouTube/2.1 (https://github.com/anth0nyhra09/pilote-youtube; contact via GitHub issues)"}
 LICENCES_OK = ("public domain", "pd", "cc0", "cc by", "cc-by", "attribution")
 
+# 06/12 (crash test Débarquement 1944) : Pixabay répondait « 429 » (limite : 100 requêtes par minute) → peu de
+# candidats → plans génériques. Cadence minimale entre deux requêtes Pixabay, tous threads confondus.
+_PIX_VERROU = threading.Lock()
+_PIX_DERNIERE = [0.0]
+PIX_INTERVALLE_S = 0.7
+
+
+def _cadence_pixabay() -> None:
+    with _PIX_VERROU:
+        attente = _PIX_DERNIERE[0] + PIX_INTERVALLE_S - time.monotonic()
+        if attente > 0:
+            time.sleep(attente)
+        _PIX_DERNIERE[0] = time.monotonic()
+
 
 def _get(url: str, **kw) -> dict:
     """GET JSON ; en cas de limitation (429/503), attend comme demandé puis réessaie (3 fois max)."""
-    import time
     for essai in range(4):
+        if "pixabay.com" in url:
+            _cadence_pixabay()
         r = requests.get(url, timeout=25, **kw)
         if r.status_code == 429 and "pexels.com" in url and not r.headers.get("Retry-After"):
             break  # audit n°9 : quota horaire Pexels (200/h) atteint → banque suivante tout de suite, sans attendre
@@ -52,14 +70,16 @@ def pexels(requete: str, genre: str, orientation: str, n: int = 4) -> list[dict]
                                                                                          reverse=True)
             if bons and v.get("duration", 0) >= 3:
                 out.append({"id": f"pexels-v{v['id']}", "genre": "video", "apercu": v.get("image"),
-                            "url": bons[0]["link"], "duree": v.get("duration", 0), "credit": None})
+                            "url": bons[0]["link"], "duree": v.get("duration", 0), "credit": None,
+                            "tags": str(v.get("url") or "").rstrip("/").rsplit("/", 1)[-1].replace("-", " ")})
     else:
         j = _get("https://api.pexels.com/v1/search", headers=h, params={
             "query": requete, "orientation": orientation, "per_page": n + 2})
         for p in j.get("photos", []):
             out.append({"id": f"pexels-p{p['id']}", "genre": "image", "apercu": p["src"].get("medium"),
-                        "url": p["src"].get("large2x") or p["src"].get("original"), "credit": None})
-    return out[:n]
+                        "url": p["src"].get("large2x") or p["src"].get("original"), "credit": None,
+                        "tags": p.get("alt") or ""})
+    return [c for c in out if not securite.suspect(c)][:n]
 
 
 def pixabay(requete: str, genre: str, orientation: str, n: int = 4) -> list[dict]:
@@ -69,7 +89,7 @@ def pixabay(requete: str, genre: str, orientation: str, n: int = 4) -> list[dict
     out = []
     if genre == "video":
         j = _get("https://pixabay.com/api/videos/", headers=UA, params={
-            "key": cle, "q": requete[:100], "per_page": max(3, n + 2), "safesearch": "true"})
+            "key": cle, "q": requete[:100], "per_page": max(3, n + 8), "safesearch": "true"})
         for v in j.get("hits", []):
             fichiers = v.get("videos", {})
             # 4K inutile (plus lourd à télécharger et à décoder) : « large » seulement s'il ne dépasse pas la HD
@@ -83,15 +103,15 @@ def pixabay(requete: str, genre: str, orientation: str, n: int = 4) -> list[dict
                 continue
             out.append({"id": f"pixabay-v{v['id']}", "genre": "video",
                         "apercu": (fichiers.get("medium") or {}).get("thumbnail") or f.get("thumbnail"),
-                        "url": f["url"], "duree": v.get("duration", 0), "credit": None})
+                        "url": f["url"], "duree": v.get("duration", 0), "credit": None, "tags": v.get("tags") or ""})
     else:
         j = _get("https://pixabay.com/api/", headers=UA, params={
-            "key": cle, "q": requete[:100], "image_type": "photo", "per_page": max(3, n + 2), "safesearch": "true",
+            "key": cle, "q": requete[:100], "image_type": "photo", "per_page": max(3, n + 8), "safesearch": "true",
             "orientation": "horizontal" if orientation == "landscape" else "vertical"})
         for p in j.get("hits", []):
             out.append({"id": f"pixabay-p{p['id']}", "genre": "image", "apercu": p.get("webformatURL"),
-                        "url": p.get("largeImageURL"), "credit": None})
-    return [c for c in out if c.get("apercu")][:n]
+                        "url": p.get("largeImageURL"), "credit": None, "tags": p.get("tags") or ""})
+    return [c for c in out if c.get("apercu") and not securite.suspect(c)][:n]
 
 
 def _nettoie(s: str) -> str:
@@ -127,21 +147,25 @@ def commons(requete: str, n: int = 4) -> list[dict]:
 
 
 def chercher(requete: str, source: str, orientation: str = "landscape", n: int = 3,
-             commons_seul: bool = False) -> list[dict]:
+             commons_seul: bool = False, historique: bool = False) -> list[dict]:
     """source = stock (vidéos d'abord) ou archive (Wikimedia d'abord). Renvoie jusqu'à n candidats.
     commons_seul (06/12) : archive = Wikimedia Commons UNIQUEMENT, jamais les photos de banque d'images (Pixabay)
     qui remplissaient la liste avec des images hors sujet (crash test du 06/12 : London Eye de Noël, tampon
-    « BEST QUALITY », char jouet dans la neige sur une vidéo du Débarquement)."""
+    « BEST QUALITY », char jouet dans la neige sur une vidéo du Débarquement).
+    historique (sujet d'époque, pipeline/securite.py) : même effet que commons_seul, avec en plus un 2e essai sur la
+    requête raccourcie (audit 06/12 : le repli sur Pexels/Pixabay mettait des photos MODERNES à la place des archives)."""
     if mock_mode():
         from .mock import fake_candidats
 
         if panne("medias"):
             return []
         return fake_candidats(requete, source, n, orientation)
-    if source == "archive":
-        ordre = [lambda: commons(requete, n)] if commons_seul else [
-            lambda: commons(requete, n), lambda: pexels(requete, "image", orientation, n),
-            lambda: pixabay(requete, "image", orientation, n)]
+    if source == "archive" and (commons_seul or historique):
+        mots = requete.split()
+        ordre = [lambda: commons(requete, n)] + ([lambda: commons(" ".join(mots[:3]), n)] if len(mots) > 3 else [])
+    elif source == "archive":
+        ordre = [lambda: commons(requete, n), lambda: pexels(requete, "image", orientation, n),
+                 lambda: pixabay(requete, "image", orientation, n)]
     else:
         # 01/12 : Pexels ne délivre plus de nouvelle clé (pas de PEXELS_API_KEY) → Pixabay images en dernier recours
         ordre = [lambda: pexels(requete, "video", orientation, n), lambda: pixabay(requete, "video", orientation, n),

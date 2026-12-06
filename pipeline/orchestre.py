@@ -182,9 +182,10 @@ class Pilote:
     def _idees_sans_doublon(self, agent: str, demande: str) -> list[dict]:
         """Anti-doublon par le CODE (Anthony, 30/11) : les idées qui reprennent un sujet déjà traité sont écartées ;
         si toutes le sont, le veilleur est relancé (2 fois au plus) avec la liste des sujets interdits."""
-        from . import popularite
+        from . import popularite, securite
 
         refus: list[str] = []
+        a_risque: list[str] = []  # Anthony, 06/12 : sujets au point focal non monétisable, écartés par le CODE
         peu_cherches: list[dict] = []  # Anthony, 01/12 : sujets trop peu recherchés écartés par le CODE
         for essai in range(3):
             extra = ""
@@ -193,6 +194,8 @@ class Pilote:
                          "angle)\n" + doublons.liste_interdits(self.histo)
                          + "\nCes idées précédentes étaient des doublons : " + " ; ".join(refus[-12:])
                          + "\nPropose des sujets complètement différents.")
+            if a_risque:
+                extra += securite.consigne_interdits(a_risque)
             if peu_cherches:
                 extra += popularite.consigne(peu_cherches, self.cfg)
             idees = self._ask(agent, demande + extra)
@@ -202,22 +205,45 @@ class Pilote:
                 raise RuntimeError("le veilleur n'a proposé aucune idée")
             liste = doublons.filtrer(brutes, self.histo, log)
             refus += [str(i.get("sujet")) for i in brutes if i not in liste]
-            liste, ecartees = popularite.filtrer(liste, self.cfg, log, yt=self.yt)
+            liste, risquees = securite.filtrer_sujets(liste, log)
+            a_risque += [str(i.get("sujet")) for i in risquees]
+            ecartees: list[dict] = []
+            if liste:
+                liste, ecartees = popularite.filtrer(liste, self.cfg, log, yt=self.yt)
             peu_cherches += ecartees
             self._sauve("popularite" if not essai else f"popularite_relance{essai}",
                         {"retenues": liste, "ecartees": ecartees})
             if liste:
                 return liste
             if essai < 2:
-                log(f"  ! aucune idée neuve ET assez recherchée → veilleur relancé ({essai + 1}/2)")
+                log(f"  ! aucune idée neuve, sûre ET assez recherchée → veilleur relancé ({essai + 1}/2)")
         meilleure = popularite.secours(peu_cherches)
         if meilleure and not doublons.doublon_de(meilleure, self.histo):
             log(f"  ! dernier recours : « {meilleure.get('sujet')} » (la plus recherchée des idées refusées)")
             return [meilleure]
-        raise RuntimeError("le veilleur ne propose aucun sujet neuf et assez recherché")
+        raise RuntimeError("le veilleur ne propose aucun sujet neuf, sûr et assez recherché")
 
     def _verifier_choix(self, sujet: dict, liste: list[dict], base: dict) -> dict:
-        """Le programmateur peut réécrire le sujet : on revérifie le sujet final."""
+        """Le programmateur peut réécrire le sujet : on revérifie le sujet final (doublon, popularité, sécurité YouTube)."""
+        from . import securite
+
+        sujet = Pilote._verifier_doublon(self, sujet, liste, base)  # appel de classe : fonctionne aussi avec un faux pilote de test
+        r = securite.risque_sujet(sujet)
+        if r["niveau"] == "bloque":
+            log(f"  ! le sujet choisi est à risque YouTube ({', '.join(r['categories'])}) → on garde une idée sûre du veilleur")
+            for i in [base] + [x for x in liste if x is not base]:
+                if securite.risque_sujet(i)["niveau"] != "bloque" and not doublons.doublon_de(i, self.histo):
+                    sujet = {**i, **{k: sujet[k] for k in ("format", "theme", "modele") if sujet.get(k)}}
+                    r = securite.risque_sujet(sujet)
+                    break
+            else:
+                raise RuntimeError("aucun sujet sûr disponible")
+        sujet.pop("sensibilite", None)
+        if r["niveau"] == "cadre":
+            sujet["sensibilite"] = r  # consigne de cadre éducatif donnée au contrôle monétisation
+        return sujet
+
+    def _verifier_doublon(self, sujet: dict, liste: list[dict], base: dict) -> dict:
         sujet = dict(sujet)
         sujet.pop("wiki", None)  # jamais une clé venue de l'IA ; celle de l'idée seulement si le texte est le même
         if base.get("wiki") and str(sujet.get("sujet") or "").strip() == str(base.get("sujet") or "").strip():
@@ -671,6 +697,9 @@ class Pilote:
                    f"{sujet.get('angle', '')}\nSignal d'actualité : {sujet.get('signal', '')}\nAccroche proposée : "
                    f"{sujet.get('accroche', '')}\nTitre écran proposé : {sujet.get('titre_ecran', '')}\n"
                    f"Leçons de l'analyste : {analyse.get('lecons', [])}" + self._ctx("scenariste"))
+        from . import securite
+
+        demande += securite.texte_cadre(sujet)  # sujet de guerre / nazisme : cadre éducatif (audit 06/12)
         if sujet["format"] != "teaser":
             demande += modeles.consigne(modeles.choisir(self.cfg, sujet), False)
         if sujet["format"] == "teaser":
@@ -846,8 +875,14 @@ class Pilote:
                     return True
             return False
 
+        from . import securite
+
+        # audit 06/12 : sujet d'époque = jamais de vidéo de stock pour une scène datée (la banque est moderne)
+        historique = securite.est_historique(sujet.get("sujet"), script.get("epoque_lieu"))
+
         def gen(x: dict) -> dict:
-            if (x.get("stock") or "").strip() and not x.get("forcer_ia"):
+            if (x.get("stock") or "").strip() and not x.get("forcer_ia") and not (
+                    historique and securite.requete_datee(x["stock"])):
                 try:
                     if stock(x, x["stock"].strip()):
                         return x
@@ -876,7 +911,8 @@ class Pilote:
                                 + (f"vraie vidéo « {x.get('stock')} »" if x["genre"] != "ia" else x["prompt"][:160])
                                 for k, x in enumerate(imgs))
             try:
-                qa = self._ask("controle_image", f"Ce que chaque image doit montrer :\n{attendu}", fichiers=[planche])
+                qa = self._ask("controle_image", f"Ce que chaque image doit montrer :\n{attendu}", fichiers=[planche],
+                               temperature=0.1)
             except CleRefusee:
                 raise
             except Exception as e:  # noqa: BLE001

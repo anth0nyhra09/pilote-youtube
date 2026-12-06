@@ -1,0 +1,199 @@
+"""Sécurité des sujets et des images (Anthony, 06/12/2026 : « corrige tout pour que cela ne se reproduise jamais »).
+
+Crash test du 06/12 (longue « Débarquement 1944 : la vraie raison du piège d'Hitler ») : bloquée par le contrôle final
+(3/10). Le SUJET n'était pas en cause : le contrôle monétisation donnait 9/10 sans aucun risque, et YouTube admet
+l'histoire de la guerre dans un cadre éducatif ou documentaire. La vraie cause : 117 plans sur 162 venaient de vidéos de
+banque d'images Pixabay trop génériques pour une scène de 1944 (grande roue de Noël pour « Londres 1940 », char jouet dans
+la neige, tampon « BEST QUALITY », champ de blé) et le contrôle IA des images les avait laissées passer.
+
+Trois barrières de CODE (gratuites, sans IA), en plus de celles de l'IA :
+1. suspect() : écarte à la source les vidéos/photos de banque dont les mots-clés sont saisonniers, jouets, tampons, logos…
+2. forcer_archive() : pour un sujet historique, une scène d'époque ne vient JAMAIS d'une vidéo de stock (moderne) :
+   archive Wikimedia (puis reconstitution IA contrôlée), jamais un plan de banque générique.
+3. risque_sujet() / filtrer_sujets() : les sujets dont le point focal n'est pas monétisable (fabrication d'armes, drogue,
+   terrorisme, suicide, sexe, torture, négationnisme) sont écartés AVANT le choix ; les sujets « à cadre » (guerre,
+   nazisme, génocide, armes dans l'histoire) sont gardés, avec une consigne de cadre éducatif/documentaire.
+   On n'interdit PAS Hitler ni la Seconde Guerre mondiale : ce sont des sujets très recherchés et admis en documentaire.
+"""
+from __future__ import annotations
+
+import re
+import unicodedata
+
+from .config import log as _log
+
+
+def _norm(*textes) -> str:
+    t = " ".join(str(x or "") for x in textes)
+    t = t.replace("\u2019", "'").replace("\u2018", "'").replace("\u02bc", "'")  # audit 06/12 : « d’otages » (apostrophe courbe)
+    t = unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"\s+", " ", t)
+
+
+# ---------------------------------------------------------------------------------------------- sujets
+# Point focal non monétisable : le sujet est écarté avant le choix (le veilleur est relancé avec la liste).
+BLOQUES: dict[str, re.Pattern] = {
+    "armes_mode_emploi": re.compile(
+        r"\b(?:comment (?:faire|fabriquer|construire|assembler|synthetiser)|tutoriel|tuto|mode d'emploi|recette|"
+        r"synthese)\b.{0,40}\b(bombes?|explosifs?|armes?|pistolets?|fusils?|grenades?|poisons?|napalm|"
+        r"methamphetamine|drogues?)\b|\b(?:fabriquer|fabrication|construire)\b.{0,25}\b(?:bombes?|explosifs?|"
+        r"armes?|pistolets?|grenades?)\s+(?:artisanal\w*|improvis\w*|maison)\b|"
+        r"\b(bombes?|explosifs?|armes?)\s+(?:artisanal\w*|improvis\w*|maison)\b"),
+    "drogue": re.compile(
+        r"\b(drogues?|narcotrafic\w*|narcos?|cocaine|heroine|fentanyl|methamphetamine|meth|ecstasy|mdma|lsd|"
+        r"overdoses?|dealers?|stupefiants?|cartel de (?:medellin|cali|sinaloa|la drogue))\b"),
+    "terrorisme": re.compile(
+        r"\b(terroristes?|terrorisme|daech|etat islamique|al[- ]?qaida|ben laden|jihad\w*|bataclan|charlie hebdo|"
+        r"11 septembre 2001|attentats? du 11 septembre|prises? d'otages?)\b"),
+    "suicide": re.compile(r"\b(suicid\w*|automutilation|se donner la mort)\b"),
+    "sexuel": re.compile(r"\b(porno\w*|pedophil\w*|viols?|violeurs?|inceste|prostitu\w*|esclavage sexuel)\b"),
+    "violence_graphique": re.compile(
+        r"\b(torture\w*|tortionnaires?|mutilation\w*|snuff|decapit\w*|cannibal\w*|tueurs? en serie|serial killers?|"
+        r"ted bundy)\b"),
+    "haine": re.compile(r"\b(negationnis\w*|revisionnis\w*|apologie du|supremacis\w*|ku klux klan|neonazis?)\b"),
+}
+
+# « attentat » : bloqué seulement pour un sujet RÉCENT (un attentat contre Hitler en 1944 ou contre de Gaulle en 1962 est de l'histoire).
+BLOQUES_RECENTS: dict[str, re.Pattern] = {
+    "attentat_recent": re.compile(r"\battentats?\b"),
+}
+
+# Sujet admis en documentaire, gardé AVEC un cadre éducatif imposé (consigne donnée au contrôle monétisation).
+CADRES: dict[str, re.Pattern] = {
+    "guerre_nazisme": re.compile(
+        r"\b(hitler|mein kampf|nazi\w*|iiie reich|troisieme reich|reich|ss|gestapo|wehrmacht|luftwaffe|holocauste|shoah|"
+        r"genocides?|camps? de concentration|camps? d'extermination|auschwitz|petain|vichy)\b"),
+    "guerre_armes": re.compile(
+        r"\b(guerres?|batailles?|debarquement|bombardements?|bombe atomique|hiroshima|nagasaki|fusils?|canons?|"
+        r"chars? d'assaut|tranchees|gaz moutarde|armes? chimiques?|massacres?|dictateurs?|staline|mussolini|pol pot)\b"),
+}
+
+CONSIGNE_CADRE = (
+    "cadre éducatif et documentaire dès les 30 premières secondes (on explique, on ne glorifie jamais) ; aucun symbole "
+    "haineux en vedette (croix gammée, runes SS), titre et miniature compris ; aucun cadavre, sang ni blessure à "
+    "l'image ; aucune arme braquée vers le spectateur ; ton factuel, sources d'archive, pas de musique triomphale sur "
+    "des violences.")
+
+
+def _texte_idee(i) -> tuple[str, str]:
+    """(texte pour les sujets bloqués, texte pour les cadres). Pour une idée : sujet, titre, promesse, angle, thème
+    d'un côté ; la matière (faits forts) seulement pour les cadres, qui ne bloquent rien."""
+    if isinstance(i, dict):
+        focal = _norm(i.get("sujet"), i.get("titre_provisoire"), i.get("titre"), i.get("promesse"), i.get("angle"),
+                      i.get("theme"))
+        return focal, _norm(focal, i.get("matiere"), i.get("signal"))
+    t = _norm(i)
+    return t, t
+
+
+def risque_sujet(idee) -> dict:
+    """{"niveau": "ok" | "cadre" | "bloque", "categories": [...]}. Pur code, 0 requête."""
+    focal, large = _texte_idee(idee)
+    bloques = [k for k, rx in BLOQUES.items() if rx.search(focal)]
+    if not est_historique(focal):
+        bloques += [k for k, rx in BLOQUES_RECENTS.items() if rx.search(focal)]
+    if bloques:
+        return {"niveau": "bloque", "categories": bloques}
+    cadres = [k for k, rx in CADRES.items() if rx.search(large)]
+    if cadres:
+        return {"niveau": "cadre", "categories": cadres, "consigne": CONSIGNE_CADRE}
+    return {"niveau": "ok", "categories": []}
+
+
+def filtrer_sujets(idees: list[dict], log=_log) -> tuple[list[dict], list[dict]]:
+    """Écarte les idées au point focal non monétisable ; marque les idées « à cadre » (clé `sensibilite`)."""
+    gardees: list[dict] = []
+    ecartees: list[dict] = []
+    for i in idees:
+        r = risque_sujet(i)
+        if r["niveau"] == "bloque":
+            log(f"  ✗ sujet écarté (risque YouTube : {', '.join(r['categories'])}) : {i.get('sujet')}")
+            ecartees.append(i)
+            continue
+        if r["niveau"] == "cadre":
+            i["sensibilite"] = r
+        gardees.append(i)
+    return gardees, ecartees
+
+
+def consigne_interdits(sujets: list[str]) -> str:
+    return ("\n\n# INTERDIT (point focal non monétisable sur YouTube : fabrication ou usage d'armes, drogue, terrorisme, "
+            "suicide, sexe, torture, négationnisme). Idées écartées : " + " ; ".join(sujets[-12:])
+            + "\nPropose uniquement des sujets sûrs. (L'histoire de la guerre et du nazisme reste admise dans un cadre "
+              "documentaire : explique, ne glorifie pas.)")
+
+
+# ---------------------------------------------------------------------------------------------- époque
+# une année (1000-1989) ne compte pas quand elle quantifie : « 1500 morts », « 1200 ouvriers » (audit 06/12)
+_ANNEE = re.compile(r"(?<![\d,.])(1[0-9]{3})\b(?!\s*(?:morts?|ouvriers?|soldats?|personnes?|euros?|francs?|km|metres?|"
+                    r"m\b|tonnes?|victimes?|hommes|habitants|blesses|disparus|prisonniers|navires|avions|chars|"
+                    r"kilos?|litres?|marches|pieds|dollars?))")
+_EPOQUE = re.compile(
+    r"\b(antiquite|antique|moyen age|medieval\w*|renaissance|romains?|rome antique|pharaons?|egypte|grece|vikings?|"
+    r"templiers?|croisades?|gaulois|pompei|prehistoire|napoleon\w*|revolution francaise|ancien regime|belle epoque|"
+    r"guerres? mondiales?|guerre froide|mur de berlin|ww1|ww2|wwii|grande guerre|seconde guerre|premiere guerre|"
+    r"louis x\w+|(?:x|xi|xii|xiii|xiv|xv|xvi|xvii|xviii|xix|xx)e siecle|annees (?:20|30|40|50|60|70|80))\b")
+
+
+def est_historique(*textes) -> bool:
+    """Sujet d'une époque où une vidéo de stock (moderne) ne peut pas montrer la scène : année ≤ 1989 ou mot d'époque."""
+    t = _norm(*textes)
+    if any(int(a) <= 1989 for a in _ANNEE.findall(t)):
+        return True
+    return bool(_EPOQUE.search(t))
+
+
+# Mots de requête de stock qui désignent une scène d'ÉPOQUE : la banque ne montre que du moderne, des jouets, des
+# figurants ou des décors de Noël (crash test du 06/12 : « vintage london street », « military tanks parked »).
+_STOCK_DATE = re.compile(
+    r"\b(ww1|ww2|wwii|world war\w*|19[0-8]\d|1[0-8]\d\d|\d{4}s|vintage|retro|soldiers?|troops?|army|armies|military|"
+    r"tanks?|panzers?|german\w*|nazi\w*|hitler|berghof|abwehr|enigma|battles?|battlefield|trenches|bombers?|"
+    r"warplanes?|fighter planes?|infantry|paratroop\w*|commando\w*|uniforms?|wartime|war|wars|allied|allies|d-?day|"
+    r"invasion|landing craft|occupation|resistance|spy|spies|espionage|portrait|archival|digital|smartphone|laptop|"
+    r"computer|keyboard|monitor|screen|medieval|knights?|ancient|"
+    r"roman|legion\w*|gladiators?|historical|reenact\w*|period costume|old (?:town|city|street|village|photograph))\b",
+    re.I)
+
+
+def texte_cadre(sujet) -> str:
+    """Consigne de cadre éducatif à donner aux agents qui ÉCRIVENT (architecte, rédacteur, scénariste), pour un sujet
+    « à cadre » ; vide sinon. Audit 06/12 : elle n'arrivait qu'au contrôleur final, après 60 minutes de fabrication."""
+    s = sujet.get("sensibilite") if isinstance(sujet, dict) else None
+    if not s:
+        s = risque_sujet(sujet)
+    if s.get("niveau") != "cadre":
+        return ""
+    return f"\n\n# SUJET SENSIBLE ({', '.join(s.get('categories') or [])}) : {CONSIGNE_CADRE}\n"
+
+
+def requete_datee(requete: str) -> bool:
+    return bool(_STOCK_DATE.search(requete or ""))
+
+
+def forcer_archive(plans: list[dict], historique: bool, log=_log) -> int:
+    """Sujet historique : un plan « stock » dont la requête décrit une scène d'époque passe en « archive » (Wikimedia),
+    jamais en vidéo de banque. Renvoie le nombre de plans changés."""
+    if not historique:
+        return 0
+    n = 0
+    for p in plans:
+        if p.get("source") == "stock" and requete_datee(p.get("requete", "")):
+            p["source"] = "archive"
+            n += 1
+    if n:
+        log(f"  sujet historique : {n} plans d'époque passés de la vidéo de stock à l'archive (Wikimedia)")
+    return n
+
+
+# ---------------------------------------------------------------------------------------------- images de banque
+# Mots-clés (tags Pixabay, texte des photos Pexels) qui disqualifient un plan documentaire, quel que soit le sujet.
+_SUSPECTS = re.compile(
+    r"\b(christmas|xmas|noel|santa|snow ?globe|new year|toys?|lego|figurines?|miniatures?|diorama|models?|stamps?|"
+    r"stamped|labels?|badges?|stickers?|quality|guarantee|sale|discount|promo\w*|logo|watermark|template|"
+    r"green ?screen|motion graphics?|animation|animated|cartoon|3d|render\w*|clipart|vector|illustration|wallpaper|"
+    r"loop|intro|countdown|ferris wheel|carnival|fireworks)\b", re.I)
+
+
+def suspect(c: dict) -> bool:
+    """Candidat de banque d'images à écarter d'après ses mots-clés (saisonnier, jouet, tampon, logo, animation…)."""
+    return bool(_SUSPECTS.search(str(c.get("tags") or "")))

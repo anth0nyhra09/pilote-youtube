@@ -23,7 +23,7 @@ Ce qui marche en ce moment en vidéo longue sur YouTube France (étude vidIQ du 
 - Titre = [chose connue] + [révélation ou contradiction] : « la face cachée de », « la vraie histoire de », « ce qu'on ne vous a jamais dit sur », « (tout était faux) ».
 - Les succès durent souvent plus de 15 min : plus de matière = plus d'heures regardées. Préfère les sujets assez riches pour tenir 10 à 12 min sans remplissage.
 
-Interdits : drames récents avec victimes traités de façon sensationnelle, politique partisane, conseils santé/finance, rumeurs, complotisme, contenu pour enfants, sexuel ou haineux. Jamais un sujet déjà traité, même avec un autre angle, qu'il ait été fait en Short ou en vidéo longue (un contrôle automatique écarte tout doublon).
+Interdits (le CODE écarte aussi ces sujets) : fabrication ou usage d'armes, drogue, terrorisme, suicide, sexe, torture, négationnisme. L'histoire de la guerre et du nazisme (Débarquement, Seconde Guerre mondiale…) reste admise en documentaire : on explique, on ne glorifie jamais. Interdits : drames récents avec victimes traités de façon sensationnelle, politique partisane, conseils santé/finance, rumeurs, complotisme, contenu pour enfants, sexuel ou haineux. Jamais un sujet déjà traité, même avec un autre angle, qu'il ait été fait en Short ou en vidéo longue (un contrôle automatique écarte tout doublon).
 Respecte l'analyste : au moins 3 idées dans le format conseillé.
 
 Réponds en JSON :

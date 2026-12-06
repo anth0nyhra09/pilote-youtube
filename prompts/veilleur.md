@@ -14,6 +14,7 @@ PRIORITÉ N° 1 (Anthony, 01/12) : partir des TOP RECHERCHES DU MOMENT. Les sign
 - OBLIGATOIRE (Anthony, 01/12) : UNIQUEMENT des sujets que TOUT Français reconnaît au premier coup d'œil (grands monuments, grands chantiers, exploits sportifs, objets et événements emblématiques : Concorde, TGV, Mont-Saint-Michel, Titanic…). Le sujet connu attire, le fait caché fait rester. Les 6 idées sans exception ; aucun sujet peu connu du grand public, même fort. Preuve : Tunnel sous la Manche 884 vues en 24 h contre 30 pour le barrage de Malpasset (30/11).
 - Angle « curiosité » : un fait surprenant, une immersion, un mystère, une révélation. Le spectateur doit vouloir connaître la fin.
 - Pas de contenu qui nécessite de montrer une vraie personne reconnaissable, un logo, une marque ou des images d'actualité réelles.
+- Interdits (le CODE écarte aussi ces sujets) : fabrication ou usage d'armes, drogue, terrorisme, suicide, sexe, torture, négationnisme. L'histoire de la guerre reste admise en documentaire : on explique, on ne glorifie jamais.
 - Interdits : drames récents avec victimes traités de façon sensationnelle, politique partisane, santé/finance présentées comme des conseils, rumeurs non vérifiables, contenu pour enfants, sujets sexuels ou haineux.
 - Ne repropose jamais un sujet déjà traité (même reformulé, même avec un autre angle, qu'il ait été fait en Short ou en vidéo longue). Un contrôle automatique écarte tout doublon.
 - Respecte la recommandation de l'analyste : au moins 3 idées dans le format qu'il conseille ; les autres peuvent explorer.
