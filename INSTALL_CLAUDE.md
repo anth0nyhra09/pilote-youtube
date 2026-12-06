@@ -89,7 +89,7 @@ En attendant la réponse (quelques jours à quelques semaines), le pilote contin
   `python main.py adopter-gardien 7 --seulement …` après avoir regardé `assets/gardien/candidats/planche_*.jpg`.
 
 ## Entretien (rien à faire normalement)
-- Chaque lundi, le bilan automatique envoie les chiffres sur Telegram (progression vers la monétisation).
+- Chaque dimanche soir, le bilan automatique envoie les chiffres sur Telegram (progression vers la monétisation).
 - GitHub désactive les tâches programmées d'un dépôt public sans activité pendant 60 jours :
   l'historique est commité à chaque vidéo, ce qui suffit.
 - Si une clé est révoquée, l'alerte Telegram le signale : refaire l'étape concernée puis la 9.1.

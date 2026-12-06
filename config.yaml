@@ -68,7 +68,7 @@ objectif:
   date_2027: "2027-02-01"
   vues_shorts_90j: 10000000      # autre voie : vues Shorts sur 90 jours
 
-# --- Business : la chaîne est gérée comme une entreprise (bilan du lundi, agent business_manager) ---------
+# --- Business : la chaîne est gérée comme une entreprise (bilan du dimanche soir, agent business_manager) ---------
 # Pas de profit = fin du projet. Coûts monétaires = 0 € (tout est gratuit) : chaque euro gagné est du profit.
 business:
   debut: "2026-11-13"            # premières vidéos de la chaîne
@@ -148,14 +148,14 @@ business:
       condition: "≈ 10 000 abonnés ou vidéos longues régulières à plus de 5 000 vues"
       statut: plus_tard
 
-# --- Veille concurrence (bilan du lundi) : ce qui marche sur les autres chaînes françaises ---------
+# --- Veille concurrence (bilan du dimanche soir) : ce qui marche sur les autres chaînes françaises ---------
 concurrence:
   jours: 30
   requetes: ["histoire vraie incroyable", "mystère jamais résolu", "ce qu'on ne vous a jamais dit",
              "secrets de l'histoire", "enquête documentaire", "que se passerait-il si"]
   chaines: []                    # identifiants UC… de chaînes de référence (ajoutés par le bilan hebdomadaire)
 
-# --- Coach croissance (bilan du lundi) : il regarde des vidéos qui expliquent comment faire grandir une chaîne ----
+# --- Coach croissance (bilan du dimanche soir) : il regarde des vidéos qui expliquent comment faire grandir une chaîne ----
 coach:
   videos_par_semaine: 2
   requetes: ["comment percer sur youtube", "algorithme youtube conseils", "how to grow a youtube channel",
@@ -427,12 +427,12 @@ agents_plus:
     actif: true
     shorts: false                # Shorts : non (quota Gemini) ; vidéos longues : oui
     langues: [en, es]
-  series:                        # Programmateur de séries : calendrier des 3 prochains épisodes au bilan du lundi
+  series:                        # Programmateur de séries : calendrier des 3 prochains épisodes au bilan du dimanche soir
     actif: true
 # Expert algorithme YouTube (30/11, Anthony : « un agent expert en algorithme qui aide tous les autres agents ») :
 # signaux réels lus par le code (vues ENGAGÉES, heures réelles, surfaces, recherche, voisinage, vitesse, public,
 # impressions/clic si l'API YouTube Reporting est activée), savoir officiel (data/connaissances/algorithme.json),
-# puis 1 requête Gemini au bilan du lundi → consignes par agent (data/algorithme/analyse.json), lues par chaque agent.
+# puis 1 requête Gemini au bilan du dimanche soir → consignes par agent (data/algorithme/analyse.json), lues par chaque agent.
 algorithme:
   actif: true
   consignes_aux_agents: true     # les consignes arrivent dans le contexte de l'agent visé (0 requête de plus par vidéo)
@@ -448,8 +448,8 @@ quotas:
   facultatifs: [traducteur, relanceur, coach, decortiqueur, programmateur_series]
 
 # --- Cap des sujets FIGÉ (Anthony, 01/12) -------------------------------------------------------------
-# Jusqu'au bilan du lundi 14/12 inclus : aucune règle automatique (stratège, autopsie, expert…) ne change le choix des
-# sujets, et le bilan garde sujets_porteurs / a_eviter ci-dessous. Le 14/12, Claude juge sur ~6 longues de plus de 72 h
+# Jusqu'au 14/12 inclus : aucune règle automatique (stratège, autopsie, expert…) ne change le choix des
+# sujets, et le bilan garde sujets_porteurs / a_eviter ci-dessous. Au bilan du dimanche 13/12, Claude juge sur les longues de plus de 72 h
 # et propose à Anthony de prolonger ou d'ajuster. Rythme inchangé (3 longues/semaine + 1 Short/jour).
 gel_sujets:
   jusqu_au: "2026-12-14"

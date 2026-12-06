@@ -1,11 +1,12 @@
 name: Bilan de la semaine
 
-# Lundi tôt : statistiques de la chaîne, progression vers la monétisation, succès des concurrents,
-# nouvelle stratégie pour les agents (data/strategie.json) et message Telegram.
-# Quand le bilan Claude du lundi pousse data/bilan/message.md, ce message part aussi sur Telegram.
+# Dimanche soir (Anthony, 06/12 : tous les bilans le dimanche soir, après le Short) : statistiques de la chaîne,
+# progression vers la monétisation, succès des concurrents, nouvelle stratégie pour les agents
+# (data/strategie.json) et message Telegram.
+# Lancé à 21 h 15 par reveil.yml (cron-job.org, heure exacte, après le créneau de secours du Short de 20 h 47).
+# Pas de cron GitHub : en retard, il referait le bilan une 2e fois. Secours : l'étape 2 de BILAN_CLAUDE.md le lance.
+# Quand le bilan Claude du dimanche soir pousse data/bilan/message.md, ce message part aussi sur Telegram.
 on:
-  schedule:
-    - cron: "41 5 * * 1"        # lundi 6 h 41 (heure de Paris en hiver)
   workflow_dispatch:
   push:
     branches: [main]

@@ -43,4 +43,6 @@ jobs:
           if dans 10 13 || dans 21 29; then lancer commentaires.yml '{"ref":"main"}'; fi
           # 1er commentaire : 15 min après les sorties (17 h 30, 18 h 30), puis un passage de secours à 19 h 15
           if dans 17 45 || dans 18 45 || dans 19 15; then lancer premier_commentaire.yml '{"ref":"main"}'; fi
+          # Bilan de la semaine : dimanche 21 h 15, après le Short et son créneau de secours de 20 h 47 (Anthony, 06/12)
+          case "$J" in 7) if dans 21 15; then lancer bilan.yml '{"ref":"main"}'; fi ;; esac
           echo "Fin du réveil."

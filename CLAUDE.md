@@ -14,7 +14,7 @@
 
 ## Où est la mémoire du projet
 - `data/lecons.json` : carnet de leçons (règles prouvées, erreurs corrigées). **Le lire avant de changer quoi que ce soit.**
-- `data/strategie.json` : stratégie de la semaine (bilan du lundi) + `consignes` écrites par Claude.
+- `data/strategie.json` : stratégie de la semaine (bilan du dimanche soir) + `consignes` écrites par Claude.
 - `data/stats/dernier.json`, `data/bilan/stats.md` : derniers chiffres réels ; `data/connaissances/` : autopsies,
   techniques des concurrents, tactiques de croissance ; `data/historique.json` : toutes les vidéos (ID, format, série).
 - `config.yaml` : rythme, formats, séries, identité et postures du Gardien, budgets. `prompts/` : les agents.
@@ -59,13 +59,13 @@
    le Short du jour, sur la fenêtre de quotas qui finit à 9 h). Jamais l'inverse.
 2. **Au moindre doute → audit complet + corrections, sans attendre Anthony** : audit (sous-agent, lecture seule) →
    corriger → simulations une par une → nouvel audit, jusqu'à 0 problème. Puis un compte rendu court.
-3. **Les agents s'améliorent en continu** : à chaque session (et chaque bilan du lundi), Claude enrichit les prompts
+3. **Les agents s'améliorent en continu** : à chaque session (et chaque bilan du dimanche soir), Claude enrichit les prompts
    (`prompts/`) et le code des agents à partir des chiffres réels (stats, rétention, autopsies, concurrents, leçons) :
    consignes plus précises, exemples réussis, erreurs à éviter, contrôles en plus. Chaque enrichissement important
    = une ligne dans JOURNAL.md, et une expérience dans `config.yaml → statistiques.experiences` si mesurable.
 4. **Jamais une semaine perdue** (Anthony, 30/11) : si les quotas Claude manquent quand une action est prévue, elle est
-   relancée dès qu'ils reviennent. Tâche « Rattrapage bilan hebdo » lun/mar/mer 14 h 37 : refait le bilan du lundi
-   (procédure `BILAN_CLAUDE.md`) s'il manque la ligne « JJ/MM/AAAA (bilan hebdo Claude) » de la semaine dans JOURNAL.md,
+   relancée dès qu'ils reviennent. Tâche « Rattrapage bilan hebdo » lun/mar/mer 14 h 37 : refait le bilan du dimanche soir
+   (procédure `BILAN_CLAUDE.md`) s'il manque la ligne « JJ/MM/AAAA (bilan hebdo Claude) » de la semaine (datée du dernier dimanche ou après) dans JOURNAL.md,
    sinon ne fait rien. Toute action ponctuelle importante = un 2e rappel de secours quelques heures plus tard.
 5. **Corriger soi-même toute erreur vue** (Anthony, 01/12 : « corrige toujours les erreurs de toi-même ») : faute,
    lien cassé, info fausse sur une vidéo en ligne → corriger sans demander, puis le dire. Titre/description déjà en
@@ -77,12 +77,12 @@
    valide AVANT toute fabrication. Refaire une vidéo et passer l'ancienne en privé (cas béret → Titanic du 01/12)
    n'est PAS une procédure normale : seulement si Anthony le demande.
 
-7. **Cap des sujets figé jusqu'au bilan du 14/12, rythme inchangé** (Anthony, 01/12 : « des sujets très, très communs
+7. **Cap des sujets figé jusqu'au 14/12 inclus, rythme inchangé** (Anthony, 01/12 : « des sujets très, très communs
    au début pour attirer un maximum de monde ; on évite les niches ; on garde ce rythme pour pas se faire striker ») :
    uniquement des sujets que tout Français connaît, parmi les plus recherchés ; diversification plus tard, sur décision
    d'Anthony seulement. Rythme : 3 longues/semaine + 1 Short/jour, jamais de publication en masse ni de longue refaite.
    `config.yaml → gel_sujets` : le CODE refuse toute règle automatique sur le choix des sujets et le bilan garde
-   sujets_porteurs / a_eviter. Le 14/12, juger sur ~6 longues de plus de 72 h, puis proposer à Anthony de prolonger
+   sujets_porteurs / a_eviter. Au bilan du dimanche 13/12, juger sur les longues de plus de 72 h, puis proposer à Anthony de prolonger
    ou d'ajuster (changer `jusqu_au`).
 8. **Anti « contenu IA de masse »** (Anthony, 01/12) : chaque longue doit avoir un vrai apport (angle, archives
    réelles, analyse) ; aucun plan hors sujet (un plan refusé → archive du sujet, reconstitution IA contrôlée ou
@@ -91,13 +91,19 @@
 9. **Objectif de croissance : abonnés ×2 chaque semaine** (Anthony, 06/12 : « si on est à 20, lundi prochain il faut
    être à 40 minimum, puis 80, 160… ; sinon tu ne t'y prends pas de la bonne manière » ; « mieux gérer le référencement
    YouTube et l'algorithme pour mettre en avant nos vidéos »). Le bilan sert d'abord à ENRICHIR Claude (apprendre ce
-   qui marche, corriger ce qui ne marche pas). Base = abonnés relevés au bilan du lundi 07/12 (N) ; cibles : 14/12 = 2N,
-   21/12 = 4N, 28/12 = 8N…, en abonnés nets comparés d'un lundi à l'autre. Chaque bilan donne cible / réel / écart
+   qui marche, corriger ce qui ne marche pas). Base = abonnés relevés au bilan du dimanche soir 06/12 (N) ; cibles : 13/12 = 2N,
+   20/12 = 4N, 27/12 = 8N…, en abonnés nets comparés d'un dimanche soir à l'autre. Chaque bilan donne cible / réel / écart
    (BILAN_CLAUDE.md, étape 4 bis). Cible manquée = cause principale chiffrée (diffusion, clic, rétention des premières
    secondes, conversion vue → abonné) + au moins 3 changements concrets (référencement, accroche, miniature, appel à
    l'abonnement, horaires, passage Shorts → longues). Ne remplace pas les jalons business de `config.yaml` tant
    qu'Anthony ne le demande pas ; reste dans le cadre des directives 7 et 8 (cap des sujets, jamais de publication en
    masse ni de hors-sujet).
+10. **Tous les bilans le dimanche soir, après le Short** (Anthony, 06/12 : « fais tous les rapports le dimanche soir »,
+   « décale le bilan le dimanche soir après le Short ») : `bilan.yml` lancé par `reveil.yml` le dimanche à 21 h 15
+   (après le Short du jour et son créneau de secours de 20 h 47 : directive 1) ; tâche Claude « Bilan hebdo chaîne Faits
+   Cachés » le dimanche à 21 h 47 ; rattrapage lun/mar/mer 14 h 37 si la ligne de bilan manque. Marqueur :
+   `JJ/MM/AAAA (bilan hebdo Claude)` datée du dernier dimanche ou après. Verdict du cap des sujets au bilan du dimanche
+   13/12. L'analyse vidIQ du mardi 8 h 20 reste (mesure avant la production de la longue de 9 h 13, pas un rapport).
 
 ## Règles de travail (leçons d'erreurs passées)
 - Tests en simulation : `PILOTE_MOCK=1 python main.py test`, `test-longue`, `python tests/test_pannes.py`.
@@ -112,7 +118,7 @@
 
 ## Business (exigence d'Anthony, 29/11) : la chaîne est une entreprise
 - Finalité : le PROFIT. Pas de profit = fin du projet. Coûts = 0 € (tout gratuit), donc tout euro gagné est du profit.
-- Agent `business_manager` (pipeline/business.py, prompts/business_manager.md), lancé dans le bilan du lundi ou
+- Agent `business_manager` (pipeline/business.py, prompts/business_manager.md), lancé dans le bilan du dimanche soir ou
   seul (`python main.py business`, outil `business`) : tableau de bord, prévisions, jalons go/no-go, verdict
   (accélérer / continuer / pivoter / arrêter), priorités → `data/strategie.json` (`priorites_business`), demandes
   à Anthony → Telegram. Données : `data/business/` (tableau.json, decisions.json, revenus.json saisis par Claude).
@@ -148,10 +154,10 @@
 - Expériences avant/après : `config.yaml` → `statistiques.experiences` (verdict seulement avec 3 vidéos assez âgées de
   chaque côté : Shorts 24 h, longues 72 h). **Tout changement important = une expérience ajoutée là.**
 - Vidéos longues : courbe de rétention (encore là à 30 s, mi-vidéo, fin, décrochages au chapitre près grâce à
-  `chapitres_debuts` dans l'historique) + sources des vues. Lancé dans le bilan du lundi ou seul (outil `statisticien`).
+  `chapitres_debuts` dans l'historique) + sources des vues. Lancé dans le bilan du dimanche soir ou seul (outil `statisticien`).
 - **Aussi juste avant chaque production** (Anthony, 29/11) : étape 1 de chaque Short et vidéo longue, chiffres relus
   à l'instant sur YouTube, ses actions passent aux agents de la vidéo (`statistiques.avant_production`). Il n'ajoute
-  des règles au carnet qu'au bilan du lundi.
+  des règles au carnet qu'au bilan du dimanche soir.
 
 ## Expert algorithme YouTube (Anthony, 30/11 : « un expert qui aide tous les autres agents à faire les bons choix »)
 - `pipeline/algorithme.py` + `prompts/expert_algorithme.md` + savoir `data/connaissances/algorithme.json` (principes
@@ -159,7 +165,7 @@
 - Code (0 requête) : vues ENGAGÉES vs publiques, heures réelles (estimatedMinutesWatched), surfaces par vidéo, mots tapés
   en recherche, vidéos voisines (Suggestions), vitesse jour par jour (2e vague), public, dispersion de la ligne, titres
   au même moule, impressions + taux de clic (API YouTube Reporting, rapports « Reach »). → `data/algorithme/signaux.json`.
-- IA (1 requête, bilan du lundi avant le Stratège, ou outil `algorithme`) → `data/algorithme/analyse.json` : diagnostic,
+- IA (1 requête, bilan du dimanche soir avant le Stratège, ou outil `algorithme`) → `data/algorithme/analyse.json` : diagnostic,
   subtilités, consignes PAR AGENT (arrivent dans le contexte de l'agent visé via `identite.contexte_agents`, périmées
   après 14 jours), risques, expériences proposées, 2 demandes à Anthony au plus. Ne bloque jamais une vidéo.
 - **Pièges de mesure à connaître** (vérifiés le 30/11) : depuis le 24/08/2026 les vues publiques comptent dès la 1re
@@ -190,11 +196,11 @@
 - `commentaires.yml` : le Gardien répond aux commentaires 2 fois par jour (10 h 13, 21 h 29), 15 réponses/jour
   au plus, spam ignoré, cas délicats signalés à Anthony sur Telegram (`data/commentaires.json`, prompt `repondeur`).
   L'API ne permet ni « j'aime » ni cœur sur un commentaire : c'est Anthony, dans l'appli YouTube Studio.
-- `bilan.yml` : bilan le lundi 6 h 41 (stats, Statisticien, Autopsie, Coach, Décortiqueur, Expert algorithme, Stratège → Telegram) ; un push de
+- `bilan.yml` : bilan le dimanche 21 h 15, lancé par `reveil.yml` (stats, Statisticien, Autopsie, Coach, Décortiqueur, Expert algorithme, Stratège → Telegram) ; un push de
   `data/bilan/message.md` envoie ce message sur Telegram.
 - `reveil.yml` (appelé toutes les 15 min par cron-job.org) lance les créneaux à l'heure ; `premier_commentaire.yml` poste
   le premier commentaire juste après la sortie.
-- Tâches programmées Claude : « Bilan hebdo chaîne Faits Cachés » (lundi 10 h 23) et son rattrapage (lun/mar/mer
+- Tâches programmées Claude : « Bilan hebdo chaîne Faits Cachés » (dimanche 21 h 47) et son rattrapage (lun/mar/mer
   14 h 37), **procédure unique dans `BILAN_CLAUDE.md`** ; « Analyse vidIQ du mardi » (mardi 8 h 20, 5 recherches au
   plus : vidIQ gratuit = 150 crédits/mois). Toute tâche qui n'accède pas au dépôt doit prévenir Anthony, jamais finir
   en silence.

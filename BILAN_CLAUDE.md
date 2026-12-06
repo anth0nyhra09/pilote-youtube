@@ -1,10 +1,10 @@
 # Bilan hebdo Claude — procédure unique
 
-**Seule source des consignes** des deux tâches programmées Claude : « Bilan hebdo chaîne Faits Cachés » (lundi
-10 h 23) et « Rattrapage bilan hebdo » (lun/mar/mer 14 h 37, seulement si le bilan manque). Toute modification de la
+**Seule source des consignes** des deux tâches programmées Claude : « Bilan hebdo chaîne Faits Cachés » (dimanche
+21 h 47) et « Rattrapage bilan hebdo » (lun/mar/mer 14 h 37, seulement si le bilan manque). Toute modification de la
 procédure se fait ICI, pas dans les tâches.
-Marqueur de bilan fait : une ligne `JJ/MM/AAAA (bilan hebdo Claude)` en bas de JOURNAL.md, datée de la semaine en
-cours (lundi ou après).
+Marqueur de bilan fait : une ligne `JJ/MM/AAAA (bilan hebdo Claude)` en bas de JOURNAL.md, datée du dernier dimanche ou après (le bilan
+se fait le dimanche soir, après le Short ; semaine = du lundi au dimanche).
 
 Réponses en français, courtes, lisibles sur téléphone, décisions nettes. Appliquer sans demander **toutes les
 directives permanentes d'Anthony** (1 à 9) en tête de CLAUDE.md. Objectif : chaîne monétisable (jalons dans CLAUDE.md).
@@ -13,8 +13,8 @@ toute analyse. Tout reste 100 % gratuit.
 
 ## Étapes
 1. Lire CLAUDE.md puis la fin de JOURNAL.md (décisions récentes, « À faire », points promis à une date).
-2. Vérifier que le bilan automatique GitHub (`bilan.yml`, lundi 6 h 41) a tourné cette semaine (les crons GitHub
-   partent parfois en retard et `reveil.yml` ne le relance pas). En cours → attendre. Pas parti → le lancer
+2. Vérifier que le bilan automatique GitHub (`bilan.yml`, dimanche 21 h 15, lancé par `reveil.yml`) a tourné ce soir.
+   En cours → attendre. Pas parti → le lancer
    (`commandes/outil.txt` = `bilan`) et attendre. Puis lire data/lecons.json (ne jamais refaire une erreur qui y
    figure), data/stats/dernier.json, data/bilan/stats.md, data/stats/analyse.json, data/strategie.json,
    data/connaissances/*.json, data/algorithme/analyse.json et signaux.json, data/historique.json,
@@ -36,7 +36,7 @@ toute analyse. Tout reste 100 % gratuit.
    "bilan Claude"}, 60 max, sans doublon, jamais contraire à une décision d'Anthony). 3 à 6 `consignes` dans
    data/strategie.json. Changement important → expérience dans config.yaml → statistiques.experiences.
 4 bis. **Objectif ×2 (directive 9)** : relever les abonnés réels (data/stats/dernier.json, à défaut verif_youtube) et les
-   comparer à la cible du jour (2 × les abonnés du lundi précédent ; la base est celle du bilan du 07/12). Écrire
+   comparer à la cible du jour (2 × les abonnés du dimanche soir précédent ; la base est celle du bilan du 06/12). Écrire
    cible / réel / écart dans le message et le journal. Cible manquée : (a) cause principale CHIFFRÉE parmi diffusion
    (impressions), clic (taux de clic, titre, miniature), rétention des 3 premières secondes et de la 1re minute,
    conversion vue → abonné (appel à l'abonnement, premier commentaire, Gardien) ; (b) au moins 3 changements concrets
@@ -77,12 +77,12 @@ Ne jamais pousser dans `commandes/` un matin de jour J (mar/jeu/sam avant 12 h) 
 remplacerait celui de 9 h 13.
 
 ## Rendez-vous datés
-- **Jusqu'au bilan du 14/12** : choix des sujets figé (directive 7, `config.yaml → gel_sujets`) et rythme inchangé
+- **Jusqu'au 14/12 inclus** : choix des sujets figé (directive 7, `config.yaml → gel_sujets`) et rythme inchangé
   (3 longues/semaine + 1 Short/jour). Le gel ne bloque pas les autres corrections et enrichissements.
-- **Bilan du 14/12** : juger le cap des sujets et `qualite_longues` sur ~6 longues de plus de 72 h, puis PROPOSER à
-  Anthony de prolonger ou d'ajuster (`jusqu_au`). Ne pas décider seul.
-- **Objectif ×2 (directive 9, Anthony 06/12)** : base = abonnés du bilan du 07/12 (N) ; cibles 14/12 = 2N, 21/12 = 4N,
-  28/12 = 8N… Chaque bilan applique l'étape 4 bis.
+- **Bilan du dimanche 13/12** : juger le cap des sujets et `qualite_longues` sur les longues de plus de 72 h, puis
+  PROPOSER à Anthony de prolonger ou d'ajuster (`jusqu_au`, le gel court jusqu'au 14/12). Ne pas décider seul.
+- **Objectif ×2 (directive 9, Anthony 06/12)** : base = abonnés du bilan du dimanche 06/12 (N) ; cibles 13/12 = 2N, 20/12 = 4N,
+  27/12 = 8N… Chaque bilan applique l'étape 4 bis.
 - **À partir du 01/11/2027** : tant que JOURNAL.md ne note pas son renouvellement, rappeler à Anthony en tête de
   message que la clé GitHub « reveil » de cron-job.org expire le 30/11/2027.
 

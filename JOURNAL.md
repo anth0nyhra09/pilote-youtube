@@ -9,9 +9,9 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 |---|---|
 | Chaîne | « Faits Cachés », @faits.caches, ID `UCOWGwdi0pCDClfHvHmMwDpw` (ex-« POV Histoire ») |
 | Dépôt | github.com/anth0nyhra09/pilote-youtube (public, GitHub Actions gratuit) |
-| Telegram | bot @FaitsCachesPiloteBot (alertes, bilans du lundi) |
+| Telegram | bot @FaitsCachesPiloteBot (alertes, bilans du dimanche soir) |
 | Guide d'installation | doc Claude « POV Histoire — Installer le pilote automatique » : https://claude.ai/artifact/7JyvMdUv1HTz6PEJESLj4z |
-| Tâche programmée | « Bilan hebdo chaîne Faits Cachés », lundi 10 h 23 (Paris), id `trig_013et8tFkr8w6k1wTH2NHrQg` |
+| Tâche programmée | « Bilan hebdo chaîne Faits Cachés », dimanche 21 h 47 (Paris, depuis le 06/12), id `trig_013et8tFkr8w6k1wTH2NHrQg` |
 | Secrets GitHub | GEMINI_API_KEY, CF_ACCOUNT_ID, CF_API_TOKEN, PEXELS_API_KEY, PIXABAY_API_KEY, YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID (valeurs jamais écrites ailleurs) |
 
 ## Ce qu'Anthony veut (ses mots, résumés)
@@ -712,3 +712,16 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   à 0 crédit jusqu'au 13/12). Inscrit dans CLAUDE.md, section « Sans PC ni Chrome » : tout relevé passe par le pilote.
 - Relevé prévu le 06/12 vers 19 h 10 : outil `algorithme` (portée = API YouTube Reporting, « en attente » depuis le 02/12),
   lancé APRÈS le Short de 18 h 30 pour ne pas rogner les quotas (directive 1). Le résultat est consigné ici dès qu'il arrive.
+
+## 06/12/2026 (18 h 40) — Tous les bilans passent au dimanche soir, après le Short (décision d'Anthony)
+- Anthony : « fais tous les rapports le dimanche soir ; décale le bilan le dimanche soir après le Short ; l'analyse de la
+  chaîne, etc. » (compris : le bilan hebdo, qui contient l'analyse de la chaîne).
+- Fait : `bilan.yml` n'a plus de cron GitHub (en retard ou en double) ; `reveil.yml` (cron-job.org, heure exacte) le lance le
+  dimanche à 21 h 15, après le Short du jour et son créneau de secours de 20 h 47 (directive 1). Tâche Claude « Bilan hebdo
+  chaîne Faits Cachés » : dimanche 21 h 47 ; rattrapage inchangé (lun/mar/mer 14 h 37) mais il cherche la ligne de bilan
+  datée du dernier dimanche ou après. Directive 10 (CLAUDE.md), BILAN_CLAUDE.md, README et INSTALL mis à jour.
+- Conséquences : base ×2 = abonnés du bilan du dimanche 06/12 (N) ; cibles 13/12 = 2N, 20/12 = 4N, 27/12 = 8N. Verdict du cap
+  des sujets au bilan du dimanche 13/12 (gel toujours jusqu'au 14/12 inclus). « Analyse vidIQ » du mardi 8 h 20 inchangée :
+  mesure avant la production de la longue de 9 h 13, pas un rapport.
+- Non modifié : les commentaires et docstrings de `pipeline/*.py` qui disent « bilan du lundi » (sans effet).
+- Premier bilan du dimanche soir : 06/12 (impressions et taux de clic via l'outil `algorithme` du bilan, API Reporting).
