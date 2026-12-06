@@ -55,7 +55,7 @@
     "likes": 21,
     "commentaires": 7,
     "visibilite": "public",
-    "stats_le": "2026-12-06T14:31+00:00",
+    "stats_le": "2026-12-06T20:32+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
     "mots_cles": "Été 98, Coupe du monde 1998, Mondial 98, France 98",
@@ -82,11 +82,11 @@
     "url": "https://youtu.be/JAjZEphyqJ8",
     "theme": "histoire",
     "publication": "2026-11-17T17:00:00Z",
-    "vues": 1752,
+    "vues": 1753,
     "likes": 28,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-06T14:31+00:00",
+    "stats_le": "2026-12-06T20:32+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
     "mots_cles": "Tour Eiffel, Gustave Eiffel, Exposition universelle 1889",
@@ -117,7 +117,7 @@
     "likes": 7,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-06T14:31+00:00",
+    "stats_le": "2026-12-06T20:32+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
     "mots_cles": "Gladiateur, Colisée, Rome antique, arène",
@@ -148,7 +148,7 @@
     "likes": 9,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-06T14:31+00:00",
+    "stats_le": "2026-12-06T20:32+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
     "mots_cles": "Black Friday 1961, Philadelphie, policier",
@@ -157,10 +157,10 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "duree_moy_s": 52,
-    "retention_pct": 89.7,
+    "duree_moy_s": 51,
+    "retention_pct": 89.2,
     "abonnes_gagnes": 0,
-    "vues_engagees": 152,
+    "vues_engagees": 153,
     "minutes_regardees": 136.0
   },
   {
@@ -204,11 +204,11 @@
     "temps_s": 835,
     "neurones": 3466,
     "en_ligne_verifie": true,
-    "vues": 1162,
+    "vues": 1164,
     "likes": 32,
     "commentaires": 3,
     "visibilite": "public",
-    "stats_le": "2026-12-06T14:31+00:00",
+    "stats_le": "2026-12-06T20:32+00:00",
     "wiki": "tunnel sous la manche",
     "synthetique": null,
     "pour_enfants": false,
@@ -286,17 +286,17 @@
     "likes": 4,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-06T14:31+00:00",
+    "stats_le": "2026-12-06T20:32+00:00",
     "wiki": "barrage de malpasset",
     "synthetique": null,
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
     "duree_moy_s": 42,
-    "retention_pct": 55.5,
+    "retention_pct": 54.9,
     "abonnes_gagnes": 0,
-    "vues_engagees": 20,
-    "minutes_regardees": 14.0
+    "vues_engagees": 21,
+    "minutes_regardees": 15.0
   },
   {
     "type": "essai_longue",
@@ -476,7 +476,7 @@
     "likes": 0,
     "commentaires": 0,
     "visibilite": "private",
-    "stats_le": "2026-12-06T14:31+00:00",
+    "stats_le": "2026-12-06T20:32+00:00",
     "verrouillee": true,
     "synthetique": null,
     "pour_enfants": false,
@@ -607,7 +607,7 @@
     "likes": 0,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-06T14:31+00:00",
+    "stats_le": "2026-12-06T20:32+00:00",
     "en_ligne_verifie": true,
     "synthetique": null,
     "pour_enfants": false,
@@ -621,10 +621,10 @@
         "titre"
       ]
     },
-    "duree_moy_s": 198,
-    "retention_pct": 38.5,
+    "duree_moy_s": 150,
+    "retention_pct": 29.2,
     "abonnes_gagnes": 0,
-    "vues_engagees": 9,
+    "vues_engagees": 10,
     "minutes_regardees": 18.0
   },
   {
@@ -678,7 +678,7 @@
     "likes": 1,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-06T14:31+00:00",
+    "stats_le": "2026-12-06T20:32+00:00",
     "synthetique": null,
     "pour_enfants": false,
     "envoi": "processed",
@@ -729,7 +729,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-06T14:31+00:00",
+    "stats_le": "2026-12-06T20:32+00:00",
     "duree_moy_s": 23,
     "retention_pct": 39.0,
     "abonnes_gagnes": 2,
@@ -833,7 +833,7 @@
     "traductions": false,
     "temps_s": 4394,
     "neurones": 3547,
-    "vues": 36,
+    "vues": 37,
     "likes": 0,
     "commentaires": 1,
     "visibilite": "public",
@@ -841,7 +841,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-06T14:31+00:00",
+    "stats_le": "2026-12-06T20:32+00:00",
     "en_ligne_verifie": true,
     "duree_moy_s": 142,
     "retention_pct": 23.7,
@@ -878,7 +878,7 @@
     "temps_s": 396,
     "neurones": 2689,
     "en_ligne_verifie": true,
-    "vues": 271,
+    "vues": 276,
     "likes": 6,
     "commentaires": 1,
     "visibilite": "public",
@@ -886,12 +886,12 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-06T14:31+00:00",
+    "stats_le": "2026-12-06T20:32+00:00",
     "duree_moy_s": 26,
-    "retention_pct": 63.6,
+    "retention_pct": 62.6,
     "abonnes_gagnes": 0,
-    "vues_engagees": 117,
-    "minutes_regardees": 54.0
+    "vues_engagees": 130,
+    "minutes_regardees": 60.0
   },
   {
     "type": "short",
@@ -925,15 +925,20 @@
     "temps_s": 272,
     "neurones": 1910,
     "en_ligne_verifie": true,
-    "vues": 475,
-    "likes": 15,
+    "vues": 499,
+    "likes": 16,
     "commentaires": 1,
     "visibilite": "public",
     "synthetique": null,
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-06T14:31+00:00"
+    "stats_le": "2026-12-06T20:32+00:00",
+    "duree_moy_s": 27,
+    "retention_pct": 60.4,
+    "abonnes_gagnes": 2,
+    "vues_engagees": 210,
+    "minutes_regardees": 103.0
   },
   {
     "type": "longue",
@@ -1040,7 +1045,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-06T14:31+00:00",
+    "stats_le": "2026-12-06T20:32+00:00",
     "en_ligne_verifie": true
   },
   {
@@ -1072,15 +1077,15 @@
     "temps_s": 1975,
     "neurones": 2532,
     "en_ligne_verifie": true,
-    "vues": 647,
-    "likes": 22,
+    "vues": 665,
+    "likes": 23,
     "commentaires": 1,
     "visibilite": "public",
     "synthetique": null,
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-06T14:31+00:00"
+    "stats_le": "2026-12-06T20:32+00:00"
   },
   {
     "type": "short",
@@ -1113,6 +1118,106 @@
     "traductions": false,
     "temps_s": 1908,
     "neurones": 2998,
-    "en_ligne_verifie": true
+    "en_ligne_verifie": true,
+    "vues": 269,
+    "likes": 8,
+    "commentaires": 1,
+    "visibilite": "public",
+    "synthetique": null,
+    "pour_enfants": false,
+    "envoi": "processed",
+    "rejet": null,
+    "stats_le": "2026-12-06T20:32+00:00"
+  },
+  {
+    "type": "essai_longue",
+    "date": "2026-12-06",
+    "heure": "21:32",
+    "statut": "bloquee",
+    "jour_utc": "2026-12-06",
+    "format": "recit_documentaire",
+    "theme": "Seconde Guerre mondiale",
+    "sujet": "L'opération Fortitude et le Débarquement de Normandie",
+    "signal": "Seconde Guerre mondiale en tête absolue sur VidIQ France (47 476 recherches/mois) et potentiel maximal validé.",
+    "serie": "Histoires vraies",
+    "modele": "coulisses",
+    "wiki": "debarquement de normandie",
+    "structure": "mythe_realite",
+    "voix": "Gemini Charon",
+    "note_voix": 10,
+    "musique": "Controlled Chaos - no percussion, Lightless Dawn, Black Vortex",
+    "flash_abonnement_s": 34.7,
+    "duree": 554.096,
+    "plans": 162,
+    "chapitres": 7,
+    "chapitres_debuts": [
+      {
+        "t": 0,
+        "titre": "Le matin où personne n'a tiré"
+      },
+      {
+        "t": 59,
+        "titre": "Le mythe du choc frontal"
+      },
+      {
+        "t": 148,
+        "titre": "L'armée de baudruche de Patton"
+      },
+      {
+        "t": 226,
+        "titre": "L'espion qui inventait tout"
+      },
+      {
+        "t": 326,
+        "titre": "La nuit du piège parfait"
+      },
+      {
+        "t": 428,
+        "titre": "L'illusion de sept semaines"
+      },
+      {
+        "t": 489,
+        "titre": "Le prix des ombres"
+      }
+    ],
+    "vraies_videos": 82,
+    "monetisation": {
+      "note": 9,
+      "constats": []
+    },
+    "titre": "Débarquement 1944 : la vraie raison du piège d'Hitler",
+    "fiche": {
+      "promesse": "Découvrir comment une armée de baudruche et un agent double ont dupé Hitler pour faire triompher le Débarquement de Normandie.",
+      "chapitres": [
+        "Le matin où personne n'a tiré",
+        "Le mythe du choc frontal",
+        "L'armée de baudruche de Patton",
+        "L'espion qui inventait tout",
+        "La nuit du piège parfait",
+        "L'illusion de sept semaines",
+        "Le prix des ombres"
+      ],
+      "extraits": [
+        "6 juin 1944, 06 heures 30. Sur la plage d'Omaha, les soldats alliés affrontent de violents combats sous le feu ennemi.",
+        "On nous a souvent raconté une histoire militaire simple et rassurante. Celle d'une victoire programmée, portée par une écrasante supériorité numérique et industrielle face à des lignes allemandes déjà condamnées.",
+        "Pour rendre cette menace irrésistible aux yeux de Berlin, il fallait une armée gigantesque... ...mais entièrement faite de vent.",
+        "Pendant que les Alliés assemblent cette armée de contreplaqué, un homme s'installe à Lisbonne. Il s'appelle Juan Pujol García, un Espagnol sans la moindre formation militaire qui voue une haine absolue au fascisme.",
+        "Pendant des décennies, une légende a fait florès dans les livres d'histoire. Le débarquement aurait réussi simplement parce que les généraux nazis n'osaient pas réveiller Adolf Hitler endormi à Berchtesgaden.",
+        "Une ruse militaire s'évanouit rarement au premier coup de canon. Mais l'opération Fortitude défie toutes les logiques de guerre habituelles.",
+        "Selon certaines estimations, l'opération Fortitude et le réseau de Juan Pujol García ont grandement contribué au succès de l'opération en évitant des pertes plus importantes. Le destin de ce double agent espagnol prend ensuite une tournure romanesque quand il simule sa propre mort et disparaît au Venezuela."
+      ],
+      "points": [
+        "6 juin 1944, 06 heures 30. Sur la plage d'Omaha, les soldats alliés affrontent de violents combats sous le feu ennemi. Mais à plusieurs dizaines de kilomètres de là, des forces allemandes restent stationnées. Ils attendent un ordre qui ne viendra jamais. Regarde bien ce document officiel. Dans ce télégramme déclassifié du haut commandement nazi, la … indés allemands sur place, mais l'une des plus colossales machinations de l'Histoire militaire. Je suis le Gardien des Faits Cachés. Ce dossier de l'opération Fortitude, je l'ai sorti des archives pour toi. Comment les états-majors alliés ont-ils convaincu le dictateur le plus paranoïaque du siècle de regarder dans la mauvaise direction ?",
+        "On nous a souvent raconté une histoire militaire simple et rassurante. Celle d'une victoire programmée, portée par une écrasante supériorité numérique et industrielle face à des lignes allemandes déjà condamnées. Pourtant, dans les archives secrètes de 1944, l'ambiance n'a rien d'un triomphe annoncé. Dwight Eisenhower et Winston Churchill partagent … ilitaire. Leur coup de génie défie la logique : ne pas dissimuler l'invasion, mais en inventer une fausse, encore plus redoutable. Une menace si crédible et monstrueuse que Berlin refusera d'en détourner le regard. Pour rendre cette menace irrésistible aux yeux de Berlin, il fallait une armée gigantesque... mais entièrement faite de vent.",
+        "Pour rendre cette menace irrésistible aux yeux de Berlin, il fallait une armée gigantesque... ...mais entièrement faite de vent. Sur le papier, les Alliés créent le First United States Army Group, un corps fictif d'un million de soldats. À sa tête, ils placent le général George Patton. C'est le chef que les généraux nazis redoutent le plus au monde … , les disputes d'officiers et les mouvements de troupes de tout un corps d'armée. Ces messages sont spécialement émis pour être interceptés par les stations d'écoute allemandes. Pourtant, des décors de théâtre ne suffisent pas à tromper les espions ennemis sur le sol anglais... ...à moins que le chef de ces espions ne travaille pour vous.",
+        "Pendant que les Alliés assemblent cette armée de contreplaqué, un homme s'installe à Lisbonne. Il s'appelle Juan Pujol García, un Espagnol sans la moindre formation militaire qui voue une haine absolue au fascisme. Il contacte les services secrets britanniques pour proposer ses services, mais ses premières offres sont d'abord déclinées. Qu'à cela n … es lui attribuent secrètement une haute distinction pour services rendus. Dans mes archives, le dossier de Garbo montre une machination si parfaite que même ses ennemis jurés l'ont décoré sans s'apercevoir de la supercherie. Regarde bien ce plan : le 6 juin 1944 à 3 heures du matin, Garbo s'apprête à jouer sa partition la plus périlleuse.",
+        "Pendant des décennies, une légende a fait florès dans les livres d'histoire. Le débarquement aurait réussi simplement parce que les généraux nazis n'osaient pas réveiller Adolf Hitler endormi à Berchtesgaden. Les archives militaires racontent une histoire radicalement différente. À 3 heures du matin ce 6 juin 1944, Hitler et le maréchal von Rundste … ce mensonge a tenu. Dans mes archives, j'ai épluché le journal de marche de ces divisions fantômes. Ce n'est pas un simple concours de circonstances, c'est une manipulation psychologique menée au millimètre. Suis-moi dans le dossier suivant pour comprendre comment cette armée de papier a tenu Hitler en échec pendant sept longues semaines.",
+        "Une ruse militaire s'évanouit rarement au premier coup de canon. Mais l'opération Fortitude défie toutes les logiques de guerre habituelles. Pendant sept longues semaines après le 6 juin 1944, l'histoire prend une tournure inattendue. Hitler maintient la puissante 15e armée solidement retranchée dans le Pas-de-Calais. Près de 150 000 soldats d'élit … e une seconde pour regarder ces rapports d'interception du MI5. C'est tout simplement fascinant de voir comment un simple agent double a pu hypnotiser l'état-major allemand pendant plus d'un mois et demi. Que reste-t-il aujourd'hui de cette guerre où l'illusion a coûté moins cher que l'acier mais a sauvé des dizaines de milliers de vies ?",
+        "Selon certaines estimations, l'opération Fortitude et le réseau de Juan Pujol García ont grandement contribué au succès de l'opération en évitant des pertes plus importantes. Le destin de ce double agent espagnol prend ensuite une tournure romanesque quand il simule sa propre mort et disparaît au Venezuela. Il faut attendre le début des années 1980 … irectement des méthodes de Patton. Dossier refermé, mais d'autres secrets dorment encore dans mes cartons. Ouvre le dossier suivant de notre chaîne pour découvrir une autre faille majeure de l'Histoire moderne. À la place du commandement nazi en 1944, auriez-vous deviné que l'ennemi le plus terrifiant n'était fait que d'air et de papier ?"
+      ]
+    },
+    "raison": "Présence d'un filigrane ou texte parasite 'BEST QUALITY' sur l'image en bas à gauche.; L'image du milieu montre une grande roue illuminée avec des décorations de Noël modernes, ce qui ne correspond pas au contexte historique de 1944.; L'image au milieu à gauche montre un avion de chasse avec un marq",
+    "temps_s": 3934,
+    "neurones": 2771
   }
 ]

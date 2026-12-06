@@ -1,0 +1,22 @@
+{
+  "voix": "Charon",
+  "consigne": "Narrateur de documentaire captivant, curieux et émerveillé, rythme soutenu mais posé, voix chaude, intonations variées alternant mystère et clarté, appuie sur les dates, les chiffres et les détails concrets, courtes pauses avant les révélations, jamais monotone.",
+  "prononciations": {
+    "Fortitude": "Fortitioud",
+    "Berghof": "Berghof",
+    "Dwight Eisenhower": "Douaït Aïzenauer",
+    "Winston Churchill": "Winston Tchortchill",
+    "Luftwaffe": "Louftvaffe",
+    "London Controlling Section": "Londeur Controline Sèchane",
+    "First United States Army Group": "Furst Iounited Steïts Army Groute",
+    "George Patton": "Djordj Patoune",
+    "Sherman": "Chermane",
+    "Juan Pujol García": "ouane poujole gartcia",
+    "Abwehr": "Apveur",
+    "Arabel": "Arabèl",
+    "MI5": "Ème-Aï-Cinq",
+    "Garbo": "Garbo"
+  },
+  "raison": "Charon est la voix signature idéale pour porter ce récit documentaire historique avec la gravité, la chaleur et le mystère nécessaires, tout en valorisant les révélations factuelles.",
+  "vitesse_edge": "+6%"
+}

@@ -1,0 +1,106 @@
+{
+  "format_conseille": "recit_documentaire",
+  "explorer": false,
+  "themes_qui_marchent": [
+    "Monuments historiques français célèbres et secrets méconnus",
+    "Grandes catastrophes historiques avec angle économique ou humain"
+  ],
+  "themes_a_eviter": [
+    "Objets du folklore ou traditions régionales sans enjeu dramatique (ex: béret basque)",
+    "Sujets de niche sans reconnaissance nationale immédiate"
+  ],
+  "lecons": [
+    "Scénario : Insérer une preuve visuelle ou une révélation choc avant 0:35 pour stopper net le décrochage d'audience observé sur les documentaires.",
+    "Miniature : Utiliser une archive d'époque contrastée avec un élément mystère entouré ou pointé pour faire monter le taux de clic au-dessus de 1,1 %.",
+    "Titre : Combiner un monument ultra-reconnu à un verbe ou mot d'action dramatique ancré dans l'Histoire (ex: 'terrifiait', 'secret', chiffres de victimes)."
+  ],
+  "resume": "Les récits sur le Mont-Saint-Michel et le Titanic cumulent l'essentiel des heures de visionnage (0,7 h au total), confirmant la force des monuments et drames connus face aux sujets de niche comme le béret. Pour accélérer vers la monétisation, l'effort doit porter sur la rétention critique avant 0:35 et sur des miniatures à fort contraste afin d'augmenter le taux de clic.",
+  "statisticien": {
+    "constats": [
+      "Les Shorts de moins d'une minute (~40 s) dominent nettement ceux d'une minute et plus : 166.3 vues publiques/jour, 62.6 % regardé et 9.5 abonnés/1 000 vues, contre 7.3 vues publiques/jour, 54.9 % regardé et 0.0 abonné pour les Shorts de 60 à 77 s.",
+      "Prioriser les sujets iconiques français multiplie la diffusion : passage de 7.3 à 92.0 vues publiques/jour et de 0.0 à 9.5 abonnés pour 1 000 vues engagées.",
+      "Sur la vidéo longue du Mont-Saint-Michel, une violente chute de rétention intervient dès la transition du premier chapitre à 0:36 (−36.4 points de spectateurs, tombant de 72.7 % à 30 s à 18.2 % à mi-vidéo).",
+      "Aucune vue des vidéos longues ne provient des Shorts (0 % dans les sources du Titanic et du Mont-Saint-Michel) : le renvoi d'audience vers les longues reste totalement inopérant.",
+      "Le taux d'abonnés de 42.6/1 000 vues sur le Short de la clé du Titanic ne repose que sur 2 abonnés pour 47 vues engagées (seuil minimal non atteint : 100 vues engagées et 5 abonnés), ce qui constitue un artefact statistique non concluant."
+    ],
+    "actions": [
+      {
+        "action": "Insérer une relance narrative ou question énigmatique à 0:30 avant la transition du chapitre 1 pour stopper la fuite de l'audience.",
+        "agent": "redacteur",
+        "preuve": "Chute de 36.4 points à 0:36 sur le Mont-Saint-Michel (décrochage au chapitre 'Le cri sous la brume')."
+      },
+      {
+        "action": "Accélérer le rythme visuel dans les 45 premières secondes avec des plans sous 3 secondes et sans illustration générique abstraite.",
+        "agent": "monteur_long",
+        "preuve": "La rétention passe de 72.7 % à 30 s à 18.2 % à mi-vidéo sur la longue Mont-Saint-Michel."
+      },
+      {
+        "action": "Valider uniquement des sujets à très forte notoriété auprès du grand public français.",
+        "agent": "veilleur",
+        "preuve": "Les sujets iconiques génèrent 92.0 vues publiques/jour contre 7.3 pour les sujets obscurs comme Malpasset."
+      },
+      {
+        "action": "Structurer le script en intégrant des révélations progressives calquées sur les passages revus (indices et mystères concrets).",
+        "agent": "architecte",
+        "preuve": "Pics d'intérêt et passages revus identifiés à 1:00, 1:54 et 2:48 sur le Mont-Saint-Michel."
+      }
+    ],
+    "experiences": [
+      {
+        "id": "Durée des Shorts : ~40 s contre 1 minute et plus",
+        "verdict": "garder",
+        "pourquoi": "Avec 3 vidéos de plus de 24 h par groupe, les Shorts de moins d'1 min surpassent largement les longs : 166.3 vues/jour et 9.5 abonnés/1 000 vues contre 7.3 vues/jour et 0.0 abonné."
+      },
+      {
+        "id": "Sujets que tout Français reconnaît en priorité",
+        "verdict": "garder",
+        "pourquoi": "L'orientation vers des sujets populaires fait progresser les vues publiques journalières de 7.3 à 92.0 et le taux d'abonnés de 0.0 à 9.5 pour 1 000 vues."
+      },
+      {
+        "id": "Shorts : modèle choisi selon le sujet + appel à l'abonnement final",
+        "verdict": "attendre",
+        "pourquoi": "Seulement 4 vidéos de plus de 24 h sur les 6 requises dans le groupe après."
+      },
+      {
+        "id": "Vidéos longues : modèle choisi selon le sujet",
+        "verdict": "attendre",
+        "pourquoi": "Seulement 2 vidéos de plus de 72 h sur les 6 requises dans le groupe après."
+      },
+      {
+        "id": "Shorts satellites des longues contre Shorts tendance",
+        "verdict": "attendre",
+        "pourquoi": "Seulement 4 vidéos de plus de 24 h sur les 6 requises dans le groupe après."
+      },
+      {
+        "id": "Style des Shorts : POV contre avant/après",
+        "verdict": "attendre",
+        "pourquoi": "Seulement 4 vidéos de plus de 24 h sur les 6 requises dans le groupe après."
+      },
+      {
+        "id": "Vidéos longues : contrôle strict des plans hors sujet + titres à promesse tenue",
+        "verdict": "attendre",
+        "pourquoi": "Seulement 1 vidéo de plus de 72 h sur les 6 requises dans le groupe après."
+      },
+      {
+        "id": "Shorts : accroche dès la 1re image",
+        "verdict": "attendre",
+        "pourquoi": "0 vidéo de plus de 24 h dans le groupe après."
+      },
+      {
+        "id": "Vidéos longues : ré-accroche avant le 1er changement de chapitre (vers 0:35)",
+        "verdict": "attendre",
+        "pourquoi": "0 vidéo de plus de 72 h dans le groupe après."
+      },
+      {
+        "id": "Vidéos longues : flash d'abonnement du Gardien vers 0:25 + plans plus courts",
+        "verdict": "attendre",
+        "pourquoi": "0 vidéo de plus de 72 h dans le groupe après."
+      },
+      {
+        "id": "Horaires de publication à affiner",
+        "verdict": "attendre",
+        "pourquoi": "Seulement 2 vidéos de plus de 72 h sur les 9 requises."
+      }
+    ]
+  }
+}

@@ -1,0 +1,216 @@
+[   0.3s]   budget images du jour : 2998 neurones déjà utilisés, 3800 disponibles
+[   0.3s]   gardien des quotas : déjà épuisés aujourd'hui → gemini-3-flash-preview, gemini-3.5-flash
+[   0.6s] ▶ 1/12 Analyste
+[ 282.1s]   ! réseau Gemini (ReadTimeout), nouvel essai
+[ 547.9s]   ! réseau Gemini (ReadTimeout), nouvel essai
+[ 702.0s]   ! réseau Gemini (ReadTimeout), nouvel essai
+[ 860.1s]   ! réseau Gemini (ReadTimeout), nouvel essai
+[ 948.4s] Relevé du 2026-12-06 20:38 (chiffres exacts, calculés par le code)
+Mesures : « vues publiques » comptent dès la 1re image (depuis le 24/08/2026) ; les « vues engagées », la durée moyenne, le % regardé et les abonnés gagnés sont mesurés sur les vues engagées. Heures = minutes réellement regardées (YouTube). Abonnés pour 1 000 vues = calculés sur les vues engagées.
+
+# Vidéos
+- [short] 2026-11-29 (7 j) « Tunnel sous la Manche : la fin d'un calvaire maritime #Shorts » 37 s | 1164 vues publiques (525 engagées), 166.3/jour | 75.7 % regardé, 28 s en moyenne | 21.0 abonnés/1 000 vues | 4.48 h regardées | format avant_apres | modèle ?
+- [short] 2026-11-30 (6 j) « Malpasset : le barrage cède sous tes yeux 🌊 #Shorts » 77 s | 44 vues publiques (21 engagées), 7.3/jour | 54.9 % regardé, 42 s en moyenne | 0.0 abonnés/1 000 vues | 0.25 h regardées | format pov_immersif | modèle catastrophe
+- [short] 2026-12-01 (5 j) « Titanic : la terrible faille cachée 🚨 » 76 s | 10 vues publiques (4 engagées), 2.0/jour | 1471.4 % regardé, 1118 s en moyenne | 0.0 abonnés/1 000 vues | 1.23 h regardées | format teaser | modèle teaser
+- [longue] 2026-12-01 (5 j) « Titanic : l'économie secrète qui a causé 1 500 morts » 516 s | 9 vues publiques (10 engagées), 1.8/jour | 29.2 % regardé, 150 s en moyenne | 0.0 abonnés/1 000 vues | 0.3 h regardées | format recit_documentaire | modèle catastrophe
+- [longue] 2026-12-01 (5 j) « Béret basque : d'où vient le plus grand mensonge français ? » 585 s | 0 vues publiques, 0.0/jour | ? % regardé, ? s en moyenne | ? abonnés/1 000 vues | ? h regardées | format recit_documentaire | modèle idee_recue
+- [short] 2026-12-02 (4 j) « Titanic : le calvaire de la clé oubliée » 61 s | 100 vues publiques (47 engagées), 25.0/jour | 39.0 % regardé, 23 s en moyenne | 42.6 abonnés/1 000 vues | 0.33 h regardées | format satellite (style pov_immersif) (satellite complement) | modèle coulisses
+- [short] 2026-12-03 (3 j) « Mont-Saint-Michel : La prison des mers 🌊 » 42 s | 276 vues publiques (130 engagées), 92.0/jour | 62.6 % regardé, 26 s en moyenne | 0.0 abonnés/1 000 vues | 1.0 h regardées | format teaser | modèle teaser
+- [longue] 2026-12-03 (3 j) « Mont-Saint-Michel : quand la Bastille des Mers terrifiait la France » 599 s | 37 vues publiques (11 engagées), 12.3/jour | 23.7 % regardé, 142 s en moyenne | 0.0 abonnés/1 000 vues | 0.43 h regardées | format recit_documentaire | modèle coulisses
+- [short] 2026-12-04 (2 j) « Mont-Saint-Michel : de l'abbaye au bagne ⛓️ » 46 s | 499 vues publiques (210 engagées), 249.5/jour | 60.4 % regardé, 27 s en moyenne | 9.5 abonnés/1 000 vues | 1.72 h regardées | format satellite (style avant_apres) (satellite resume) | modèle idee_recue
+- [short] 2026-12-05 (1 j) « Notre-Dame : l'incendie secret de 1914 💣 » 41 s | 665 vues publiques, 665.0/jour | ? % regardé, ? s en moyenne | ? abonnés/1 000 vues | ? h regardées | format teaser | modèle teaser
+- [longue] 2026-12-05 (1 j) MOINS DE 72 H, ne prouve rien « Notre-Dame de Paris : l'incendie de 1914 que l'histoire a oublié » 499 s | 4 vues publiques, 4.0/jour | ? % regardé, ? s en moyenne | ? abonnés/1 000 vues | ? h regardées | format recit_documentaire | modèle catastrophe
+- [short] 2026-12-06 (0 j) MOINS DE 24 H, ne prouve rien « Notre-Dame 1914 : le drapeau secret 🚩 » 38 s | 288 vues publiques, 288.0/jour | ? % regardé, ? s en moyenne | ? abonnés/1 000 vues | ? h regardées | format satellite (style pov_immersif) (satellite complement) | modèle catastrophe
+
+# Expériences (médianes ; vidéos assez âgées : Shorts 24 h, longues 72 h)
+- Durée des Shorts : ~40 s (35 à 45 s, depuis le 03/12) contre 1 minute et plus (60 à 77 s, du 30/11 au 02/12) (depuis le 2026-11-29) : 0 vidéos avant, 6 après
+    (Anthony, 02/12 : les 3 Shorts d'1 minute et plus (Malpasset 77 s : 41 vues, annonce Titanic 75 s : 9, Short du 02/12 60 s : 0) contre 1 153 pour le Tunnel (36 s) ; retour à ~40 s dès le Short du 03/12. Les 4 Shorts de l'ancien modèle restent exclus. Le groupe « moins d'1 min » commence avec le seul Tunnel : verdict dès 3 Shorts de chaque classe de plus de 24 h. Critère n° 1 : abonnés pour 1 000 vues ENGAGÉES, puis vues publiques/jour et % regardé.)
+    (pas de groupe « avant » suffisant : juge le groupe « après » sur ses propres chiffres)
+    durée de la vidéo (s) : avant None → après 53.5
+    s regardées en moyenne : avant None → après 27.5
+    % regardé : avant None → après 61.5
+    abonnés pour 1 000 vues : avant None → après 4.8
+    vues publiques/jour : avant None → après 58.5
+    modèle moins d'1 min (3 vidéos) : durée de la vidéo (s) 42, s regardées en moyenne 27, % regardé 62.6, abonnés pour 1 000 vues 9.5, vues publiques/jour 166.3
+    modèle 1 min et plus (3 vidéos) : durée de la vidéo (s) 76, s regardées en moyenne 42, % regardé 54.9, abonnés pour 1 000 vues 0.0, vues publiques/jour 7.3
+- Shorts : modèle choisi selon le sujet + appel à l'abonnement final (depuis le 2026-12-01) : 2 vidéos avant, 4 après → PAS ENCORE CONCLUABLE : il faut 6 vidéos « après » de plus de 24 h (après : 4)
+    (Anthony, 30/11 : le but des Shorts est d'apporter des abonnés (leurs vues ne comptent pas). Critère n° 1 : abonnés pour 1 000 vues.)
+    (pas de groupe « avant » suffisant : juge le groupe « après » sur ses propres chiffres)
+    abonnés pour 1 000 vues : avant 10.5 → après 4.8
+    s regardées en moyenne : avant 35.0 → après 26.5
+    % regardé : avant 65.3 → après 61.5
+    vues publiques/jour : avant 86.8 → après 58.5
+    modèle teaser (2 vidéos) : abonnés pour 1 000 vues 0.0, s regardées en moyenne 572.0, % regardé 767.0, vues publiques/jour 47.0
+    modèle coulisses (1 vidéos) : abonnés pour 1 000 vues 42.6, s regardées en moyenne 23, % regardé 39.0, vues publiques/jour 25.0
+    modèle idee_recue (1 vidéos) : abonnés pour 1 000 vues 9.5, s regardées en moyenne 27, % regardé 60.4, vues publiques/jour 249.5
+- Vidéos longues : modèle (structure, ton, miniature) choisi selon le sujet (depuis le 2026-12-01) : 0 vidéos avant, 2 après → PAS ENCORE CONCLUABLE : il faut 6 vidéos « après » de plus de 72 h (après : 2)
+    (Anthony, 30/11 : le but des vidéos longues = abonnés + temps de visionnage. Avant = aucune vidéo longue : comparer les modèles entre eux (champ modele de l'historique).)
+    (pas de groupe « avant » suffisant : juge le groupe « après » sur ses propres chiffres)
+    heures regardées (réelles) : avant None → après 0.4
+    s regardées en moyenne : avant None → après 146.0
+    abonnés pour 1 000 vues : avant None → après 0.0
+    % regardé : avant None → après 26.4
+    vues publiques/jour : avant None → après 7.1
+    modèle catastrophe (1 vidéos) : heures regardées (réelles) 0.3, s regardées en moyenne 150, abonnés pour 1 000 vues 0.0, % regardé 29.2, vues publiques/jour 1.8
+    modèle coulisses (1 vidéos) : heures regardées (réelles) 0.4, s regardées en moyenne 142, abonnés pour 1 000 vues 0.0, % regardé 23.7, vues publiques/jour 12.3
+- Shorts satellites des longues (résumé / complément) contre Shorts tendance (depuis le 2026-12-01) : 2 vidéos avant, 4 après → PAS ENCORE CONCLUABLE : il faut 6 vidéos « après » de plus de 24 h (après : 4)
+    (Anthony, 30/11 : les Shorts tournent autour des vidéos longues. Comparer les formats (satellite, teaser, Shorts tendance) en abonnés/1 000 vues d'abord ; côté longues, regarder la part des vues venues des Shorts (sources des vues). Étude vidIQ du 30/11 : le lien d'un Short envoie peu de monde vers la longue ; son vrai rôle = abonnés + tester les sujets.)
+    (pas de groupe « avant » suffisant : juge le groupe « après » sur ses propres chiffres)
+    abonnés pour 1 000 vues : avant 10.5 → après 4.8
+    s regardées en moyenne : avant 35.0 → après 26.5
+    % regardé : avant 65.3 → après 61.5
+    vues publiques/jour : avant 86.8 → après 58.5
+    modèle teaser (2 vidéos) : abonnés pour 1 000 vues 0.0, s regardées en moyenne 572.0, % regardé 767.0, vues publiques/jour 47.0
+    modèle satellite (2 vidéos) : abonnés pour 1 000 vues 26.1, s regardées en moyenne 25.0, % regardé 49.7, vues publiques/jour 137.2
+- Style des Shorts : POV « tu… » contre avant/après (satellites compris) (depuis le 2026-12-01) : 2 vidéos avant, 4 après → PAS ENCORE CONCLUABLE : il faut 6 vidéos « après » de plus de 24 h (après : 4)
+    (Audit 30/11 : presque tous les Shorts deviennent des satellites des longues ; chaque satellite est écrit dans un style imposé à tour de rôle par le code (formats prioritaires du bilan : POV / avant-après ; champ style de l'historique), pour que le test continue. Verdict seulement avec 2 styles d'au moins 3 Shorts de plus de 24 h chacun (bandes-annonces exclues). Critère n° 1 : abonnés pour 1 000 vues.)
+    (pas de groupe « avant » suffisant : juge le groupe « après » sur ses propres chiffres)
+    abonnés pour 1 000 vues : avant 10.5 → après 4.8
+    s regardées en moyenne : avant 35.0 → après 26.5
+    % regardé : avant 65.3 → après 61.5
+    vues publiques/jour : avant 86.8 → après 58.5
+    modèle teaser (2 vidéos) : abonnés pour 1 000 vues 0.0, s regardées en moyenne 572.0, % regardé 767.0, vues publiques/jour 47.0
+    modèle pov_immersif (1 vidéos) : abonnés pour 1 000 vues 42.6, s regardées en moyenne 23, % regardé 39.0, vues publiques/jour 25.0
+    modèle avant_apres (1 vidéos) : abonnés pour 1 000 vues 9.5, s regardées en moyenne 27, % regardé 60.4, vues publiques/jour 249.5
+- Sujets que tout Français reconnaît (tour Eiffel, tunnel sous la Manche, Coupe du monde 98…) en priorité (depuis le 2026-12-02) : 3 vidéos avant, 3 après
+    (Anthony, 01/12 : le Short Malpasset (sujet peu connu, 30/11) a fait 30 vues contre 884 en 24 h pour le Tunnel sous la Manche. Veilleurs court et long + satellites : UNIQUEMENT des sujets iconiques français (Shorts comme longues). Comparer avant/après en abonnés/1 000 vues et vues/jour ; côté longues, regarder le taux de clic quand il sera dispo.)
+    abonnés pour 1 000 vues : avant 0.0 → après 9.5
+    vues publiques/jour : avant 7.3 → après 92.0
+    s regardées en moyenne : avant 42 → après 26
+    % regardé : avant 75.7 → après 60.4
+- Vidéos longues : contrôle strict des plans hors sujet + titres à promesse tenue (depuis le 2026-12-03) : 1 vidéos avant, 1 après → PAS ENCORE CONCLUABLE : il faut 6 vidéos « après » de plus de 72 h (après : 1)
+    (Anthony, 01/12 (après l'étude de 99 vidéos « monétisé en X jours ») : un plan refusé est remplacé par une archive du sujet, une reconstitution IA contrôlée ou un plan déjà validé, plus jamais par un plan de stock générique ; « caché / secret » dans un titre seulement si la voix off le prouve. Avant = Titanic (01/12). Juger sur le % regardé et la durée moyenne regardée (le décrochage vient des plans hors sujet et des promesses non tenues), puis heures et abonnés.)
+    (pas de groupe « avant » suffisant : juge le groupe « après » sur ses propres chiffres)
+    % regardé : avant 29.2 → après 23.7
+    s regardées en moyenne : avant 150 → après 142
+    heures regardées (réelles) : avant 0.3 → après 0.4
+    abonnés pour 1 000 vues : avant 0.0 → après 0.0
+- Shorts : accroche dès la 1re image (pas d'introduction, question choc ou image forte) — depuis le 07/12 (depuis le 2026-12-07) : 6 vidéos avant, 0 après → PAS ENCORE CONCLUABLE : il faut 3 vidéos de plus de 24 h de chaque côté (avant : 6, après : 0)
+    (Bilan Claude 06/12 : moins de 50 % des vues des Shorts deviennent des vues engagées (Tunnel 45 %, Malpasset 48 %, Titanic 40 % et 47 %). Hypothèse, pas une preuve : une accroche immédiate fait monter cette part. Critère n° 1 : abonnés pour 1 000 vues engagées (au moins 100 vues engagées et 5 abonnés pour le citer), puis % regardé à durée comparable (~40 s).)
+    % regardé : avant 61.5 → après None
+    s regardées en moyenne : avant 27.5 → après None
+    abonnés pour 1 000 vues : avant 4.8 → après None
+    vues publiques/jour : avant 58.5 → après None
+- Vidéos longues : ré-accroche avant le 1er changement de chapitre (vers 0:35) — depuis le 08/12 (depuis le 2026-12-08) : 2 vidéos avant, 0 après → PAS ENCORE CONCLUABLE : il faut 6 vidéos « après » de plus de 72 h (après : 0)
+    (Bilan Claude 06/12 : sur le Mont-Saint-Michel (74 h), 36,4 points de spectateurs perdus à 0:36 (11 vues engagées seulement : à confirmer). Mesure : % qui restent à 30 s et à mi-vidéo (courbe de rétention) et heures réelles.)
+    (pas de groupe « avant » suffisant : juge le groupe « après » sur ses propres chiffres)
+    % regardé : avant 26.4 → après None
+    s regardées en moyenne : avant 146.0 → après None
+    heures regardées (réelles) : avant 0.4 → après None
+    abonnés pour 1 000 vues : avant 0.0 → après None
+- Vidéos longues : flash d'abonnement du Gardien (2-3 s) vers 0:25 + plans plus courts dans la 1re minute — depuis le 08/12 (depuis le 2026-12-08) : 2 vidéos avant, 0 après → PAS ENCORE CONCLUABLE : il faut 3 vidéos « après » de plus de 72 h (après : 0)
+    (Anthony, 06/12 : « pas assez dynamique » et « une annonce flash du Gardien avant le départ massif ». L'appel à l'abonnement quitte le milieu de la vidéo (25-40 %, après la chute de 0:36) pour une phrase insérée par le CODE dans l'introduction (historique : flash_abonnement_s) ; plans de 1,8 à 3,4 s pendant la 1re minute (avant : 2,2 à 5 s). Le flash fait partir du monde ? Lire la courbe de rétention à la seconde du flash. Limite : même date que reaccroche_longues, les effets ne se séparent qu'avec la courbe seconde par seconde. Critères : % encore là à 30 s, abonnés pour 1 000 vues engagées, heures réelles.)
+    (pas de groupe « avant » suffisant : juge le groupe « après » sur ses propres chiffres)
+    % regardé : avant 26.4 → après None
+    s regardées en moyenne : avant 146.0 → après None
+    heures regardées (réelles) : avant 0.4 → après None
+    abonnés pour 1 000 vues : avant 0.0 → après None
+- Horaires de publication (longues mar/jeu/sam 17 h 30, Shorts 18 h 30) à affiner (depuis le 2026-12-01) : 0 vidéos avant, 2 après → PAS ENCORE CONCLUABLE : il faut 9 vidéos « après » de plus de 72 h (après : 2)
+    (Anthony, 30/11 : horaires choisis par bon sens (1-2 h avant le pic du soir, Short 1 h après la longue pour l'aiguilleur), jamais testés. À affiner selon les retours : comparer les créneaux ; piste n° 1 = samedi 14 h-15 h (public du week-end plus tôt). Ne changer qu'avec 3 vidéos de plus de 72 h par créneau, ou avec le tableau « Quand vos spectateurs sont sur YouTube » de YouTube Studio (capture d'Anthony).)
+    (pas de groupe « avant » suffisant : juge le groupe « après » sur ses propres chiffres)
+    vues publiques/jour : avant None → après 7.1
+    heures regardées (réelles) : avant None → après 0.4
+    abonnés pour 1 000 vues : avant None → après 0.0
+    s regardées en moyenne : avant None → après 146.0
+    modèle mar 17h (1 vidéos) : vues publiques/jour 1.8, heures regardées (réelles) 0.3, abonnés pour 1 000 vues 0.0, s regardées en moyenne 150
+    modèle jeu 17h (1 vidéos) : vues publiques/jour 12.3, heures regardées (réelles) 0.4, abonnés pour 1 000 vues 0.0, s regardées en moyenne 142
+
+# Vidéos longues
+- « Titanic : l'économie secrète qui a causé 1 500 morts » (5 j) : 9 vues publiques, 0.3 h regardées, 29.2 % regardé
+    sources des vues (%) : {'SUBSCRIBER': 56, 'YT_SEARCH': 22, 'YT_CHANNEL': 11, 'RELATED_VIDEO': 11, 'NO_LINK_OTHER': 0}
+- « Béret basque : d'où vient le plus grand mensonge français ? » (5 j) : 0 vues publiques, ? h regardées, ? % regardé
+- « Mont-Saint-Michel : quand la Bastille des Mers terrifiait la France » (3 j) : 37 vues publiques, 0.43 h regardées, 23.7 % regardé
+    encore là à 30 s : 72.7 % ; à mi-vidéo : 18.2 % ; à la fin : 18.2 % ; performance relative 0.33 (0,5 = comme les vidéos de même durée sur YouTube)
+    décrochage à 0:36 (−36.4 points) chapitre « Le cri sous la brume »
+    décrochage à 4:00 (−9.1 points) chapitre « Le secret de la cage de fer »
+    décrochage à 3:18 (−9.1 points) chapitre « Le secret de la cage de fer »
+    passage revu à 1:00 (chapitre « Le cri sous la brume »)
+    passage revu à 1:54 (chapitre « L'indice des autels brisés »)
+    passage revu à 2:48 (chapitre « Le secret de la cage de fer »)
+    sources des vues (%) : {'RELATED_VIDEO': 58, 'SUBSCRIBER': 42, 'NO_LINK_OTHER': 0}
+- « Notre-Dame de Paris : l'incendie de 1914 que l'histoire a oublié » (1 j) : 4 vues publiques, ? h regardées, ? % regardé
+
+# Prochaine production : vidéo longue
+Donne en priorité les actions utiles pour CETTE vidéo (agents qui la fabriquent).
+[ 948.4s]   statisticien : 4 action(s) pour cette vidéo
+[ 948.4s]   → format conseillé : recit_documentaire — Les récits sur le Mont-Saint-Michel et le Titanic cumulent l'essentiel des heures de visionnage (0,7 h au total), confirmant la force des monuments et drames connus face aux sujets de niche comme le béret. Pour accélérer vers la monétisation, l'effort doit porter sur la rétention critique avant 0:35 et sur des miniatures à fort contraste afin d'augmenter le taux de clic.
+[ 948.4s] ▶ 2/12 Veilleur + programmateur
+[ 950.3s]   signaux : recherches_youtube_france_vidiq 11, les_plus_lus_wikipedia_fr_hier 40, les_plus_lus_wikipedia_fr_mois_dernier 60, recherches_google_du_jour 10, titres_actualite 15, actualite_insolite_science_histoire 15, ephemerides_3_jours 20, videos_tendance_youtube_fr 30
+[1100.4s]   ! réseau Gemini (ReadTimeout), nouvel essai
+[1250.2s]   ✓ recherché : « Attaque de Pearl Harbor » (11777 lectures Wikipédia/30 j, 8 suggestions YouTube, 3e vidéo YouTube 575304 vues)
+[1250.8s]   ✓ recherché : « Débarquement de Normandie » (7817 lectures Wikipédia/30 j, 10 suggestions YouTube, 3e vidéo YouTube 255748 vues)
+[1251.4s]   ✓ recherché : « Pompéi » (9541 lectures Wikipédia/30 j, 10 suggestions YouTube, 3e vidéo YouTube 358292 vues)
+[1251.9s]   ✓ recherché : « Napoléon Ier » (74137 lectures Wikipédia/30 j, 4 suggestions YouTube, 3e vidéo YouTube 1039559 vues)
+[1252.5s]   ✓ recherché : « Jean Gabin » (283275 lectures Wikipédia/30 j, 10 suggestions YouTube, 3e vidéo YouTube 524248 vues)
+[1253.1s]   ✓ recherché : « Toutânkhamon » (9577 lectures Wikipédia/30 j, 9 suggestions YouTube, 3e vidéo YouTube 713907 vues)
+[1385.8s]   → [recit_documentaire / modèle coulisses] L'opération Fortitude et le Débarquement de Normandie
+[1385.8s] ▶ 3/12 Architecte + rédacteur
+[1522.7s]   plan : 7 chapitres — Le matin où personne n'a tiré | Le mythe du choc frontal | L'armée de baudruche de Patton | L'espion qui inventait tout | La nuit du piège parfait | L'illusion de sept semaines | Le prix des ombres
+[1672.8s]   ! réseau Gemini (ReadTimeout), nouvel essai
+[1827.0s]   ! réseau Gemini (ReadTimeout), nouvel essai
+[1875.0s]   ↪ gemini-3.8-flash (redacteur) : gemini-3.8-flash : pas de réponse après plusieurs essais — modèle suivant
+[1919.2s]   ↪ gemini-3.7-flash : quota gratuit du jour épuisé — modèle suivant
+[2069.3s]   ! réseau Gemini (ReadTimeout), nouvel essai
+[2267.3s]   ↪ gemini-3.6-flash (redacteur) : HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=150) — modèle suivant
+[2268.5s]   Gardien (ouverture) : ouverture → lecture
+[2268.5s]   chapitre 0 « Le matin où personne n'a tiré » : 12 phrases, 148 mots
+[2418.7s]   ! réseau Gemini (ReadTimeout), nouvel essai
+[2560.2s]   chapitre 1 « Le mythe du choc frontal » : 15 phrases, 254 mots
+[2560.3s]   ↪ gemini-3.8-flash : quota gratuit du jour épuisé — modèle suivant
+[2726.2s]   ! réseau Gemini (ReadTimeout), nouvel essai
+[2738.3s]   ↪ gemini-3.6-flash : quota gratuit du jour épuisé — modèle suivant
+[2740.1s]   chapitre 2 « L'armée de baudruche de Patton » : 18 phrases, 247 mots
+[2742.5s]   Gardien (enquete) : revelation → ecran
+[2742.5s]   chapitre 3 « L'espion qui inventait tout » : 16 phrases, 312 mots
+[2746.3s]   Gardien (enquete) : enquete → couloir
+[2746.3s]   chapitre 4 « La nuit du piège parfait » : 18 phrases, 289 mots
+[2749.5s]   Gardien (montage) : montage → loupe
+[2749.5s]   chapitre 5 « L'illusion de sept semaines » : 14 phrases, 210 mots
+[2752.3s]   Gardien (cloture) : couloir → cloture
+[2752.3s]   chapitre 6 « Le prix des ombres » : 8 phrases, 171 mots
+[2752.3s] ▶ 4/12 Vérificateur
+[2753.2s]   ↪ recherche Google indisponible, vérification sur les sources fournies
+[2754.9s]   vérificateur : 5 phrase(s) corrigée(s) (tour 1)
+[2754.9s]   ↪ recherche Google indisponible, vérification sur les sources fournies
+[2755.7s]   vérificateur : 2 phrase(s) corrigée(s) (tour 2)
+[2755.7s]   ↪ recherche Google indisponible, vérification sur les sources fournies
+[2756.3s]   ✓ faits vérifiés (tour 3)
+[2756.3s]   flash d'abonnement inséré après la phrase 8 de l'introduction (≈ 28 s) : « Abonne-toi : chaque semaine, un nouveau dossier caché. »
+[2756.3s] ▶ 5/12 Voix off
+[2806.9s]   voix : 147.2s → 147.2s (débit 2.74 → 2.74 mots/s, tempo ×1.00)
+[2810.1s]   voix Gemini Charon : note 10/10 
+[2842.0s]   voix : 78.0s → 78.0s (débit 3.16 → 3.16 mots/s, tempo ×1.00)
+[2895.0s]   voix : 99.3s → 99.3s (débit 3.09 → 3.09 mots/s, tempo ×1.00)
+[2958.3s]   voix : 163.3s → 163.3s (débit 3.06 → 3.06 mots/s, tempo ×1.00)
+[2984.8s]   voix : 65.4s → 64.2s (débit 2.55 → 2.60 mots/s, tempo ×1.02)
+[2994.5s]   écoute automatique : 92 % des mots du texte reconnus dans la voix
+[3000.2s]   écoute automatique : 93 % des mots du texte reconnus dans la voix
+[3010.9s]   écoute automatique : 89 % des mots du texte reconnus dans la voix
+[3022.4s]   écoute automatique : 88 % des mots du texte reconnus dans la voix
+[3031.1s]   écoute automatique : 93 % des mots du texte reconnus dans la voix
+[3031.3s]   voix complète : 9.2 min, 5 bloc(s), Gemini Charon
+[3031.3s] ▶ 6/12 Documentaliste + contrôle médias
+[3031.3s]   le Gardien apparaît sur 16 plans
+[3031.3s]   162 plans à illustrer (3.4 s en moyenne)
+[3092.3s]   ! banque d'images (allied troops advancing through smoke) : 429 Client Error: Too Many Requests for url: https://pixabay.com/api/videos/?key=***
+[3092.5s]   ! banque d'images (Juan Pujol Garcia double agent MI5) : 429 Client Error: Too Many Requests for url: https://pixabay.com/api/?key=***
+[3132.2s]   ! téléchargement pixabay-v13621 : fichier trop lourd
+[3168.8s]   visuels : 82 plans en vraie vidéo (50 %), 67 photos/archives, 13 images IA
+[3168.8s] ▶ 7/12 Monteur
+[3175.3s] ▶ 8/12 Musique + rendu
+[3175.8s]   musique : « Controlled Chaos - no percussion » (Dark, Mysterious, Mystical, Suspenseful, Unnerving)
+[3176.3s]   musique : « Lightless Dawn » (Dark, Eerie, Mysterious, Mystical, Somber, Unnerving)
+[3176.5s]   musique : « Black Vortex » (Action, Aggressive, Dark, Driving, Epic, Intense, Suspenseful)
+[3180.9s]   rendu de 162 plans (82 vraies vidéos)
+[3910.2s] ▶ 9/12 Contrôle final
+[3913.4s]   contrôle final : 3/10 ["Présence d'un filigrane ou texte parasite 'BEST QUALITY' sur l'image en bas à gauche.", "L'image du milieu montre une grande roue illuminée avec des décorations de Noël modernes, ce qui ne correspond pas au contexte historique de 1944.", "L'image au milieu à gauche montre un avion de chasse avec un marquage ou un rendu qui semble incohérent ou anachronique pour le sujet du débarquement."]
+[3913.4s] ▶ 10/12 Community manager
+[3915.7s]   monétisation : 9/10, 0 risque(s)
+[3915.7s] ▶ 11/12 Miniature
+[3934.2s]   miniature A retenue (8/10)
+[3934.2s] ▶ 12/12 Publication YouTube
+[3934.2s]   ✋ vidéo bloquée par le contrôle final, non publiée
+[3934.6s] ⏱ 1/12 947.9s | 2/12 437.3s | 3/12 1366.5s | 4/12 4.0s | 5/12 275.0s | 6/12 137.5s | 7/12 6.5s | 8/12 734.9s | 9/12 3.2s | 10/12 2.3s | 11/12 18.5s | 12/12 0.0s | TOTAL 3934s
+[3934.6s] 💰 0 € — Cloudflare image ×15, Cloudflare whisper ×5, Gemini analyste ×1, Gemini architecte ×1, Gemini community_manager_long ×1, Gemini controle_final_long ×1, Gemini controle_image ×1, Gemini controle_medias ×3, Gemini controle_miniature ×1, Gemini controle_monetisation ×1, Gemini controle_voix ×1, Gemini directeur_voix_long ×1, Gemini documentaliste ×3, Gemini miniaturiste ×1, Gemini monteur_long ×2, Gemini programmateur_long ×1, Gemini redacteur ×10, Gemini statisticien ×1, Gemini veilleur_long ×1, Gemini verificateur ×3, Gemini voix ×5, modèle gemini-2.5-flash-preview-tts ×5, modèle gemini-3.5-flash-lite ×28, modèle gemini-3.8-flash ×6, quota épuisé gemini-3.6-flash ×1, quota épuisé gemini-3.7-flash ×1, quota épuisé gemini-3.8-flash ×1 | Cloudflare ≈ 2771/10 000 neurones du jour
+[3934.6s] Résultat : {"type": "essai_longue", "date": "2026-12-06", "heure": "21:32", "statut": "bloquee", "jour_utc": "2026-12-06", "format": "recit_documentaire", "theme": "Seconde Guerre mondiale", "sujet": "L'opération Fortitude et le Débarquement de Normandie", "signal": "Seconde Guerre mondiale en tête absolue sur VidIQ France (47 476 recherches/mois) et potentiel maximal validé.", "serie": "Histoires vraies", "modele": "coulisses", "wiki": "debarquement de normandie", "structure": "mythe_realite", "voix": "Gemini Charon", "note_voix": 10, "musique": "Controlled Chaos - no percussion, Lightless Dawn, Black Vortex", "flash_abonnement_s": 34.7, "duree": 554.096, "plans": 162, "chapitres": 7, "chapitres_debuts": [{"t": 0, "titre": "Le matin où personne n'a tiré"}, {"t": 59, "titre": "Le mythe du choc frontal"}, {"t": 148, "titre": "L'armée de baudruche de Patton"}, {"t": 226, "titre": "L'espion qui inventait tout"}, {"t": 326, "titre": "La nuit du piège parfait"}, {"t": 428, "titre": "L'illusion de sept semaines"}, {"t": 489, "titre": "Le prix des ombres"}], "vraies_videos": 82, "monetisation": {"note": 9, "constats": []}, "titre": "Débarquement 1944 : la vraie raison du piège d'Hitler", "fiche": {"promesse": "Découvrir comment une armée de baudruche et un agent double ont dupé Hitler pour faire triompher le Débarquement de Normandie.", "chapitres": ["Le matin où personne n'a tiré", "Le mythe du choc frontal", "L'armée de baudruche de Patton", "L'espion qui inventait tout", "La nuit du piège parfait", "L'illusion de sept semaines", "Le prix des ombres"], "extraits": ["6 juin 1944, 06 heures 30. Sur la plage d'Omaha, les soldats alliés affrontent de violents combats sous le feu ennemi.", "On nous a souvent raconté une histoire militaire simple et rassurante. Celle d'une victoire programmée, portée par une écrasante supériorité numérique et industrielle face à des lignes allemandes déjà condamnées.", "Pour rendre cette menace irrésistible aux yeux de Berlin, il fallait une armée gigantesque... ...mais entièrement faite de vent.", "Pendant que les Alliés assemblent cette armée de contreplaqué, un homme s'installe à Lisbonne. Il s'appelle Juan Pujol García, un Espagnol sans la moindre formation militaire qui voue une haine absolue au fascisme.", "Pendant des décennies, une légende a fait florès dans les livres d'histoire. Le débarquement aurait réussi simplement parce que les généraux nazis n'osaient pas réveiller Adolf Hitler endormi à Berchtesgaden.", "Une ruse militaire s'évanouit rarement au premier coup de canon. Mais l'opération Fortitude défie toutes les logiques de guerre habituelles.", "Selon certaines estimations, l'opération Fortitude et le réseau de Juan Pujol García ont grandement contribué au succès de l'opération en évitant des pertes plus importantes. Le destin de ce double agent espagnol prend ensuite une tournure romanesque quand il simule sa propre mort et disparaît au Venezuela."], "points": ["6 juin 1944, 06 heures 30. Sur la plage d'Omaha, les soldats alliés affrontent de violents combats sous le feu ennemi. Mais à plusieurs dizaines de kilomètres de là, des forces allemandes restent stationnées. Ils attendent un ordre qui ne viendra jamais. Regarde bien ce document officiel. Dans ce télégramme déclassifié du haut commandement nazi, la … indés allemands sur place, mais l'une des plus colossales machinations de l'Histoire militaire. Je suis le Gardien des Faits Cachés. Ce dossier de l'opération Fortitude, je l'ai sorti des archives pour toi. Comment les états-majors alliés ont-ils convaincu le dictateur le plus paranoïaque du siècle de regarder dans la mauvaise direction ?", "On nous a souvent raconté une histoire militaire simple et rassurante. Celle d'une victoire programmée, portée par une écrasante supériorité numérique et industrielle face à des lignes allemandes déjà condamnées. Pourtant, dans les archives secrètes de 1944, l'ambiance n'a rien d'un triomphe annoncé. Dwight Eisenhower et Winston Churchill partagent … ilitaire. Leur coup de génie défie la logique : ne pas dissimuler l'invasion, mais en inventer une fausse, encore plus redoutable. Une menace si crédible et monstrueuse que Berlin refusera d'en détourner le regard. Pour rendre cette menace irrésistible aux yeux de Berlin, il fallait une armée gigantesque... mais entièrement faite de vent.", "Pour rendre cette menace irrésistible aux yeux de Berlin, il fallait une armée gigantesque... ...mais entièrement faite de vent. Sur le papier, les Alliés créent le First United States Army Group, un corps fictif d'un million de soldats. À sa tête, ils placent le général George Patton. C'est le chef que les généraux nazis redoutent le plus au monde … , les disputes d'officiers et les mouvements de troupes de tout un corps d'armée. Ces messages sont spécialement émis pour être interceptés par les stations d'écoute allemandes. Pourtant, des décors de théâtre ne suffisent pas à tromper les espions ennemis sur le sol anglais... ...à moins que le chef de ces espions ne travaille pour vous.", "Pendant que les Alliés assemblent cette armée de contreplaqué, un homme s'installe à Lisbonne. Il s'appelle Juan Pujol García, un Espagnol sans la moindre formation militaire qui voue une haine absolue au fascisme. Il contacte les services secrets britanniques pour proposer ses services, mais ses premières offres sont d'abord déclinées. Qu'à cela n … es lui attribuent secrètement une haute distinction pour services rendus. Dans mes archives, le dossier de Garbo montre une machination si parfaite que même ses ennemis jurés l'ont décoré sans s'apercevoir de la supercherie. Regarde bien ce plan : le 6 juin 1944 à 3 heures du matin, Garbo s'apprête à jouer sa partition la plus périlleuse.", "Pendant des décennies, une légende a fait florès dans les livres d'histoire. Le débarquement aurait réussi simplement parce que les généraux nazis n'osaient pas réveiller Adolf Hitler endormi à Berchtesgaden. Les archives militaires racontent une histoire radicalement différente. À 3 heures du matin ce 6 juin 1944, Hitler et le maréchal von Rundste … ce mensonge a tenu. Dans mes archives, j'ai épluché le journal de marche de ces divisions fantômes. Ce n'est pas un simple concours de circonstances, c'est une manipulation psychologique menée au millimètre. Suis-moi dans le dossier suivant pour comprendre comment cette armée de papier a tenu Hitler en échec pendant sept longues semaines.", "Une ruse militaire s'évanouit rarement au premier coup de canon. Mais l'opération Fortitude défie toutes les logiques de guerre habituelles. Pendant sept longues semaines après le 6 juin 1944, l'histoire prend une tournure inattendue. Hitler maintient la puissante 15e armée solidement retranchée dans le Pas-de-Calais. Près de 150 000 soldats d'élit … e une seconde pour regarder ces rapports d'interception du MI5. C'est tout simplement fascinant de voir comment un simple agent double a pu hypnotiser l'état-major allemand pendant plus d'un mois et demi. Que reste-t-il aujourd'hui de cette guerre où l'illusion a coûté moins cher que l'acier mais a sauvé des dizaines de milliers de vies ?", "Selon certaines estimations, l'opération Fortitude et le réseau de Juan Pujol García ont grandement contribué au succès de l'opération en évitant des pertes plus importantes. Le destin de ce double agent espagnol prend ensuite une tournure romanesque quand il simule sa propre mort et disparaît au Venezuela. Il faut attendre le début des années 1980 … irectement des méthodes de Patton. Dossier refermé, mais d'autres secrets dorment encore dans mes cartons. Ouvre le dossier suivant de notre chaîne pour découvrir une autre faille majeure de l'Histoire moderne. À la place du commandement nazi en 1944, auriez-vous deviné que l'ennemi le plus terrifiant n'était fait que d'air et de papier ?"]}, "raison": "Présence d'un filigrane ou texte parasite 'BEST QUALITY' sur l'image en bas à gauche.; L'image du milieu montre une grande roue illuminée avec des décorations de Noël modernes, ce qui ne correspond pas au contexte historique de 1944.; L'image au milieu à gauche montre un avion de chasse avec un marq", "temps_s": 3934, "neurones": 2771}
+durée totale du job : 65 min

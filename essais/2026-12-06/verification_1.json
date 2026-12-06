@@ -1,0 +1,41 @@
+{
+  "verdicts": [
+    {
+      "phrase": 2,
+      "verdict": "imprecis",
+      "correction": "Sur la plage d'Omaha, les soldats alliés affrontent de violents combats sous le feu ennemi.",
+      "source": "Wikipédia — Débarquement de Normandie"
+    },
+    {
+      "phrase": 3,
+      "verdict": "imprecis",
+      "correction": "Mais à plusieurs dizaines de kilomètres de là, des forces allemandes restent stationnées.",
+      "source": "Wikipédia — Bataille de Normandie"
+    },
+    {
+      "phrase": 17,
+      "verdict": "ok",
+      "correction": "",
+      "source": "Wikipédia — Opération Fortitude"
+    },
+    {
+      "phrase": 48,
+      "verdict": "imprecis",
+      "correction": "Il décide de proposer ses services aux services secrets britanniques, mais ses premières offres ne sont pas immédiatement retenues.",
+      "source": "Wikipédia — Juan Pujol García"
+    },
+    {
+      "phrase": 59,
+      "verdict": "imprecis",
+      "correction": "Dans le même temps, les Britanniques lui attribuent secrètement une distinction pour services rendus.",
+      "source": "Wikipédia — Juan Pujol García"
+    },
+    {
+      "phrase": 94,
+      "verdict": "imprecis",
+      "correction": "Selon certaines estimations, l'opération Fortitude et le réseau de Juan Pujol García ont grandement contribué au succès de l'opération en évitant des pertes plus importantes.",
+      "source": "Wikipédia — Opération Fortitude"
+    }
+  ],
+  "risque": "aucun"
+}

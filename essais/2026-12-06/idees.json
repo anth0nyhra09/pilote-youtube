@@ -1,0 +1,76 @@
+{
+  "idees": [
+    {
+      "format": "recit_documentaire",
+      "sujet": "Attaque de Pearl Harbor",
+      "signal": "Éphéméride du 7 décembre 1941 (anniversaire demain) et Seconde Guerre mondiale en tête VidIQ (47 476 recherches/mois)",
+      "pourquoi_maintenant": "Commémoration exacte de l'attaque le 7 décembre et pic récurrent de recherche sur la Seconde Guerre mondiale.",
+      "promesse": "Découvrir la chaîne d'alertes déclassifiées et d'erreurs humaines stupéfiantes qui ont empêché d'arrêter le raid japonais avant le désastre.",
+      "titre_provisoire": "Pearl Harbor : ce que les Américains savaient déjà",
+      "matiere": "Le décryptage secret du code diplomatique japonais 'Magic' plusieurs heures avant l'assaut ; le signal radar d'Opana Ridge repérant 180 avions à 7h02 pris pour de simples B-17 américains ; le télégramme d'alerte suprême du général Marshall bloqué dans un bureau de poste civil de Honolulu et distribué à vélo après l'attaque ; le sort tragique du cuirassé USS Arizona.",
+      "illustrable": "Photographies et films d'archives militaires américaines libres de droits de 1941 (fumées, navires coulés), cartes militaires d'époque, télégrammes d'alerte originaux déclassifiés, vues aériennes actuelles d'Oahu.",
+      "potentiel": 9,
+      "risque": "faible : sujet historique majeur très documenté, aucun problème de droits avec les archives du domaine public de l'armée américaine."
+    },
+    {
+      "format": "recit_documentaire",
+      "sujet": "Débarquement de Normandie",
+      "signal": "Débarquement de Normandie et Seconde Guerre mondiale dans les tendances clés VidIQ France",
+      "pourquoi_maintenant": "Pilier absolu de l'imaginaire historique français cumulant des millions de recherches et de vues sur YouTube France.",
+      "promesse": "Comprendre comment une armée de carton-pâte et un espion espagnol fantasque ont fait croire à Hitler que le D-Day était une simple diversion.",
+      "titre_provisoire": "Débarquement de Normandie : le mensonge qui a marché",
+      "matiere": "L'opération Fortitude et le First United States Army Group totalement fictif commandé par le général Patton ; les centaines de chars et avions gonflables déployés face au Pas-de-Calais ; l'agent double Garbo (Juan Pujol García) qui abreuve Berlin de faux rapports tout en étant décoré par les nazis ; l'ordre d'Hitler interdisant aux divisions de panzers de bouger le 6 juin 1944, persuadé que le vrai débarquement aurait lieu ailleurs.",
+      "illustrable": "Photos d'époque des leurres gonflables et décors de cinéma de l'armée fantôme, archives du débarquement du 6 juin, cartes déclassifiées des services secrets britanniques (MI5), plans cinématiques des plages normandes d'aujourd'hui.",
+      "potentiel": 10,
+      "risque": "faible : histoire solidement vérifiée, fascination garantie du public français pour la ruse de guerre."
+    },
+    {
+      "format": "enquete_mystere",
+      "sujet": "Pompéi",
+      "signal": "Pompéi présent dans les suggestions fortes de recherche YouTube France",
+      "pourquoi_maintenant": "Fascination continue pour les mystères archéologiques et les découvertes récentes qui bouleversent les manuels scolaires.",
+      "promesse": "Comprendre pourquoi le monde entier s'est trompé pendant des siècles sur le jour exact de la disparition de Pompéi.",
+      "titre_provisoire": "Pompéi : la terrible erreur sur la date du drame",
+      "matiere": "L'erreur de transcription des lettres de Pline le Jeune fixant la catastrophe au 24 août 79 ; la découverte archéologique choc en 2018 d'une inscription au fusain datée du 17 octobre sur un mur pompéien ; la présence sous la cendre de châtaignes, de grenades mûres et de braseros chauds incompatibles avec l'été ; l'héroïque expédition navale de Pline l'Ancien pour tenter de sauver les habitants à travers les pluies de pierres ponces.",
+      "illustrable": "Photos haute résolution des fouilles et de l'inscription au fusain, gravures anciennes de l'éruption, vues aériennes actuelles des ruines et du cratère du Vésuve, représentations picturales du XIXe siècle du domaine public.",
+      "potentiel": 8,
+      "risque": "faible : faits scientifiques incontestables et visuels somptueux disponibles dans les banques patrimoniales."
+    },
+    {
+      "format": "recit_documentaire",
+      "sujet": "Napoléon Ier",
+      "signal": "Napoléon parmi les recherches historiques majeures sur YouTube France (VidIQ)",
+      "pourquoi_maintenant": "Personnage historique préféré des Français, générateur systématique d'heures de visionnage sur les récits d'épopée.",
+      "promesse": "Vivre de l'intérieur la traversée clandestine la plus folle de l'Histoire : comment un empereur déchu a repris la France sans tirer un seul coup de fusil.",
+      "titre_provisoire": "Napoléon : le complot secret de son évasion d'Elbe",
+      "matiere": "La surveillance navale britannique de l'île d'Elbe et l'absence mystérieuse du colonel Campbell lors de la fuite ; l'embarquement nocturne avec 1 000 fidèles sur le brick L'Inconstant repeint en navire de commerce ; la rencontre décisive de la prairie de Laffrey face au 5e régiment d'infanterie où Napoléon avance seul poitrine ouverte ; l'entrée triomphale aux Tuileries alors que Louis XVIII s'enfuit en pleine nuit.",
+      "illustrable": "Tableaux majeurs du XIXe siècle (Steuben, David, Delaroche), gravures de l'île d'Elbe et du Golfe-Juan, cartes de la route Napoléon, images panoramiques libres des montagnes de l'Isère et de la côte méditerranéenne.",
+      "potentiel": 9,
+      "risque": "moyen : polarise parfois les débats en commentaire, mais le récit d'aventure reste consensuel et captivant."
+    },
+    {
+      "format": "recit_documentaire",
+      "sujet": "Jean Gabin",
+      "signal": "Jean Gabin dans le top 15 des articles Wikipédia les plus consultés le mois dernier (290 960 lectures)",
+      "pourquoi_maintenant": "Très forte curiosité pour les figures mythiques du cinéma français d'après-guerre et leurs destins réels insoupçonnés.",
+      "promesse": "Découvrir la vie secrète de Jean Gabin qui a tout plaqué au sommet de sa gloire pour devenir chef de char sous le feu ennemi.",
+      "titre_provisoire": "Jean Gabin : son secret héroïque pendant la guerre",
+      "matiere": "Son refus de tourner pour la propagande nazie de la Continental-Films et son exil doré à Hollywood avec Marlène Dietrich ; sa décision soudaine de s'engager à 40 ans comme simple marin fusilier au sein des Forces françaises libres ; son rôle de chef de char sur le 'Souffleur II' au sein de la 2e division blindée de Leclerc ; son arrivée parmi les premiers au Nid d'Aigle d'Adolf Hitler à Berchtesgaden, ses cheveux devenus prématurément blancs sous le stress des combats.",
+      "illustrable": "Photos d'archives militaires de la Libération et de la 2e DB, affiches de films anciens libres de droits, gravures et photos d'époque du Nid d'Aigle et de Strasbourg libéré, vidéos de chars Sherman d'époque.",
+      "potentiel": 8,
+      "risque": "faible : personnalité chérie du public mature de la chaîne, histoire vraie vérifiée et hautement émouvante."
+    },
+    {
+      "format": "enquete_mystere",
+      "sujet": "Toutânkhamon",
+      "signal": "Toutânkhamon dans les requêtes de recherche VidIQ France et actualité forte sur les mystères égyptiens",
+      "pourquoi_maintenant": "Sujet intemporel à très fort taux de clic, réactivé par l'intérêt permanent du grand public pour l'archéologie égyptienne.",
+      "promesse": "La vérité déclassifiée sur la malédiction de Toutânkhamon : qui a vraiment inventé le mythe et ce que la science a trouvé dans le tombeau.",
+      "titre_provisoire": "Toutânkhamon : le secret derrière la malédiction",
+      "matiere": "L'exclusivité mondiale vendue par Howard Carter au quotidien The Times, poussant les journalistes concurrents furieux du Daily Mail à inventer de toutes pièces la 'malédiction du pharaon' ; la mort réelle de Lord Carnarvon due à une septicémie causée par une piqûre de moustique et non à un sortilège ; l'analyse statistique prouvant que sur les 26 témoins de l'ouverture du tombeau en 1922, la majorité a vécu au-delà de 70 ans ; l'identification scientifique moderne de spores de moisissures toxiques (Aspergillus flavus) piégées pendant 3 300 ans.",
+      "illustrable": "Photographies originales en noir et blanc de Harry Burton (1922) documentant l'ouverture de la tombe KV62 (domaine public), Unes de journaux de 1923, vues de la Vallée des Rois et du Nil, imagerie de laboratoires scientifiques.",
+      "potentiel": 9,
+      "risque": "faible : déconstruction rationnelle d'une légende populaire sans tomber dans le complotisme."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "verdicts": [
+    {
+      "phrase": 3,
+      "verdict": "imprecis",
+      "correction": "Il contacte les services secrets britanniques pour proposer ses services, mais ses premières offres sont d'abord déclinées.",
+      "source": "Wikipédia — Juan Pujol García"
+    },
+    {
+      "phrase": 4,
+      "verdict": "imprecis",
+      "correction": "Par la suite, les Britanniques lui attribuent secrètement une haute distinction pour services rendus.",
+      "source": "Wikipédia — Juan Pujol García"
+    }
+  ],
+  "risque": "aucun"
+}

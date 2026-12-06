@@ -1,0 +1,9740 @@
+[
+  {
+    "mot": "6",
+    "phrase": 0,
+    "debut": 0.0,
+    "fin": 0.32
+  },
+  {
+    "mot": "juin",
+    "phrase": 0,
+    "debut": 0.32,
+    "fin": 0.74
+  },
+  {
+    "mot": "1944,",
+    "phrase": 0,
+    "debut": 0.74,
+    "fin": 1.78
+  },
+  {
+    "mot": "06",
+    "phrase": 0,
+    "debut": 1.78,
+    "fin": 2.331
+  },
+  {
+    "mot": "heures",
+    "phrase": 0,
+    "debut": 2.331,
+    "fin": 3.432
+  },
+  {
+    "mot": "30.",
+    "phrase": 0,
+    "debut": 3.432,
+    "fin": 4.12
+  },
+  {
+    "mot": "Sur",
+    "phrase": 1,
+    "debut": 4.12,
+    "fin": 4.72
+  },
+  {
+    "mot": "la",
+    "phrase": 1,
+    "debut": 4.72,
+    "fin": 4.86
+  },
+  {
+    "mot": "plage",
+    "phrase": 1,
+    "debut": 4.86,
+    "fin": 5.14
+  },
+  {
+    "mot": "d'Omaha,",
+    "phrase": 1,
+    "debut": 5.14,
+    "fin": 5.78
+  },
+  {
+    "mot": "les",
+    "phrase": 1,
+    "debut": 5.78,
+    "fin": 6.2
+  },
+  {
+    "mot": "soldats",
+    "phrase": 1,
+    "debut": 6.2,
+    "fin": 6.58
+  },
+  {
+    "mot": "alliés",
+    "phrase": 1,
+    "debut": 6.58,
+    "fin": 6.94
+  },
+  {
+    "mot": "affrontent",
+    "phrase": 1,
+    "debut": 6.94,
+    "fin": 7.42
+  },
+  {
+    "mot": "de",
+    "phrase": 1,
+    "debut": 7.42,
+    "fin": 7.56
+  },
+  {
+    "mot": "violents",
+    "phrase": 1,
+    "debut": 7.56,
+    "fin": 7.96
+  },
+  {
+    "mot": "combats",
+    "phrase": 1,
+    "debut": 7.96,
+    "fin": 8.32
+  },
+  {
+    "mot": "sous",
+    "phrase": 1,
+    "debut": 8.32,
+    "fin": 8.54
+  },
+  {
+    "mot": "le",
+    "phrase": 1,
+    "debut": 8.54,
+    "fin": 8.68
+  },
+  {
+    "mot": "feu",
+    "phrase": 1,
+    "debut": 8.68,
+    "fin": 8.82
+  },
+  {
+    "mot": "ennemi.",
+    "phrase": 1,
+    "debut": 8.82,
+    "fin": 9.2
+  },
+  {
+    "mot": "Mais",
+    "phrase": 2,
+    "debut": 9.42,
+    "fin": 10.1
+  },
+  {
+    "mot": "à",
+    "phrase": 2,
+    "debut": 10.1,
+    "fin": 10.22
+  },
+  {
+    "mot": "plusieurs",
+    "phrase": 2,
+    "debut": 10.22,
+    "fin": 10.6
+  },
+  {
+    "mot": "dizaines",
+    "phrase": 2,
+    "debut": 10.6,
+    "fin": 11.1
+  },
+  {
+    "mot": "de",
+    "phrase": 2,
+    "debut": 11.1,
+    "fin": 11.26
+  },
+  {
+    "mot": "kilomètres",
+    "phrase": 2,
+    "debut": 11.26,
+    "fin": 11.8
+  },
+  {
+    "mot": "de",
+    "phrase": 2,
+    "debut": 11.8,
+    "fin": 11.96
+  },
+  {
+    "mot": "là,",
+    "phrase": 2,
+    "debut": 11.96,
+    "fin": 12.14
+  },
+  {
+    "mot": "des",
+    "phrase": 2,
+    "debut": 12.64,
+    "fin": 12.82
+  },
+  {
+    "mot": "forces",
+    "phrase": 2,
+    "debut": 12.82,
+    "fin": 13.12
+  },
+  {
+    "mot": "allemandes",
+    "phrase": 2,
+    "debut": 13.12,
+    "fin": 13.64
+  },
+  {
+    "mot": "restent",
+    "phrase": 2,
+    "debut": 13.64,
+    "fin": 13.98
+  },
+  {
+    "mot": "stationnées.",
+    "phrase": 2,
+    "debut": 13.98,
+    "fin": 14.6
+  },
+  {
+    "mot": "Ils",
+    "phrase": 3,
+    "debut": 14.84,
+    "fin": 15.36
+  },
+  {
+    "mot": "attendent",
+    "phrase": 3,
+    "debut": 15.36,
+    "fin": 15.76
+  },
+  {
+    "mot": "un",
+    "phrase": 3,
+    "debut": 15.76,
+    "fin": 15.9
+  },
+  {
+    "mot": "ordre",
+    "phrase": 3,
+    "debut": 15.9,
+    "fin": 16.22
+  },
+  {
+    "mot": "qui",
+    "phrase": 3,
+    "debut": 16.22,
+    "fin": 16.38
+  },
+  {
+    "mot": "ne",
+    "phrase": 3,
+    "debut": 16.38,
+    "fin": 16.54
+  },
+  {
+    "mot": "viendra",
+    "phrase": 3,
+    "debut": 16.54,
+    "fin": 16.88
+  },
+  {
+    "mot": "jamais.",
+    "phrase": 3,
+    "debut": 16.88,
+    "fin": 17.22
+  },
+  {
+    "mot": "Regarde",
+    "phrase": 4,
+    "debut": 18.0,
+    "fin": 18.22
+  },
+  {
+    "mot": "bien",
+    "phrase": 4,
+    "debut": 18.22,
+    "fin": 18.48
+  },
+  {
+    "mot": "ce",
+    "phrase": 4,
+    "debut": 18.48,
+    "fin": 18.66
+  },
+  {
+    "mot": "document",
+    "phrase": 4,
+    "debut": 18.66,
+    "fin": 18.98
+  },
+  {
+    "mot": "officiel.",
+    "phrase": 4,
+    "debut": 18.98,
+    "fin": 19.54
+  },
+  {
+    "mot": "Dans",
+    "phrase": 5,
+    "debut": 19.76,
+    "fin": 20.36
+  },
+  {
+    "mot": "ce",
+    "phrase": 5,
+    "debut": 20.36,
+    "fin": 20.58
+  },
+  {
+    "mot": "télégramme",
+    "phrase": 5,
+    "debut": 20.58,
+    "fin": 21.06
+  },
+  {
+    "mot": "déclassifié",
+    "phrase": 5,
+    "debut": 21.06,
+    "fin": 21.76
+  },
+  {
+    "mot": "du",
+    "phrase": 5,
+    "debut": 21.76,
+    "fin": 21.92
+  },
+  {
+    "mot": "haut",
+    "phrase": 5,
+    "debut": 21.92,
+    "fin": 22.06
+  },
+  {
+    "mot": "commandement",
+    "phrase": 5,
+    "debut": 22.06,
+    "fin": 22.54
+  },
+  {
+    "mot": "nazi,",
+    "phrase": 5,
+    "debut": 22.54,
+    "fin": 22.9
+  },
+  {
+    "mot": "la",
+    "phrase": 5,
+    "debut": 23.36,
+    "fin": 23.5
+  },
+  {
+    "mot": "Normandie",
+    "phrase": 5,
+    "debut": 23.5,
+    "fin": 24.02
+  },
+  {
+    "mot": "est",
+    "phrase": 5,
+    "debut": 24.02,
+    "fin": 24.16
+  },
+  {
+    "mot": "qualifiée",
+    "phrase": 5,
+    "debut": 24.16,
+    "fin": 24.66
+  },
+  {
+    "mot": "de",
+    "phrase": 5,
+    "debut": 24.66,
+    "fin": 24.8
+  },
+  {
+    "mot": "simple",
+    "phrase": 5,
+    "debut": 24.8,
+    "fin": 25.16
+  },
+  {
+    "mot": "diversion.",
+    "phrase": 5,
+    "debut": 25.16,
+    "fin": 25.64
+  },
+  {
+    "mot": "Contrairement",
+    "phrase": 6,
+    "debut": 26.36,
+    "fin": 26.9
+  },
+  {
+    "mot": "à",
+    "phrase": 6,
+    "debut": 26.9,
+    "fin": 27.08
+  },
+  {
+    "mot": "l'idée",
+    "phrase": 6,
+    "debut": 27.08,
+    "fin": 27.26
+  },
+  {
+    "mot": "reçue,",
+    "phrase": 6,
+    "debut": 27.26,
+    "fin": 27.68
+  },
+  {
+    "mot": "Hitler",
+    "phrase": 6,
+    "debut": 28.16,
+    "fin": 28.42
+  },
+  {
+    "mot": "ne",
+    "phrase": 6,
+    "debut": 28.42,
+    "fin": 28.72
+  },
+  {
+    "mot": "dormait",
+    "phrase": 6,
+    "debut": 28.72,
+    "fin": 29.04
+  },
+  {
+    "mot": "pas",
+    "phrase": 6,
+    "debut": 29.04,
+    "fin": 29.2
+  },
+  {
+    "mot": "au",
+    "phrase": 6,
+    "debut": 29.2,
+    "fin": 29.36
+  },
+  {
+    "mot": "Berghof.",
+    "phrase": 6,
+    "debut": 29.36,
+    "fin": 29.82
+  },
+  {
+    "mot": "La",
+    "phrase": 7,
+    "debut": 30.2,
+    "fin": 30.62
+  },
+  {
+    "mot": "réalité",
+    "phrase": 7,
+    "debut": 30.62,
+    "fin": 31.0
+  },
+  {
+    "mot": "documentaire",
+    "phrase": 7,
+    "debut": 31.0,
+    "fin": 31.64
+  },
+  {
+    "mot": "exhumée",
+    "phrase": 7,
+    "debut": 31.64,
+    "fin": 32.08
+  },
+  {
+    "mot": "des",
+    "phrase": 7,
+    "debut": 32.08,
+    "fin": 32.22
+  },
+  {
+    "mot": "archives",
+    "phrase": 7,
+    "debut": 32.22,
+    "fin": 32.64
+  },
+  {
+    "mot": "est",
+    "phrase": 7,
+    "debut": 32.64,
+    "fin": 33.18
+  },
+  {
+    "mot": "infiniment",
+    "phrase": 7,
+    "debut": 33.18,
+    "fin": 33.74
+  },
+  {
+    "mot": "plus",
+    "phrase": 7,
+    "debut": 33.74,
+    "fin": 33.96
+  },
+  {
+    "mot": "vertigineuse.",
+    "phrase": 7,
+    "debut": 33.96,
+    "fin": 34.72
+  },
+  {
+    "mot": "Abonne-toi",
+    "phrase": 8,
+    "debut": 34.72,
+    "fin": 36.12
+  },
+  {
+    "mot": "chaque",
+    "phrase": 8,
+    "debut": 36.12,
+    "fin": 36.54
+  },
+  {
+    "mot": "semaine,",
+    "phrase": 8,
+    "debut": 36.54,
+    "fin": 36.92
+  },
+  {
+    "mot": "un",
+    "phrase": 8,
+    "debut": 37.12,
+    "fin": 37.46
+  },
+  {
+    "mot": "nouveau",
+    "phrase": 8,
+    "debut": 37.46,
+    "fin": 37.72
+  },
+  {
+    "mot": "dossier",
+    "phrase": 8,
+    "debut": 37.72,
+    "fin": 38.06
+  },
+  {
+    "mot": "caché.",
+    "phrase": 8,
+    "debut": 38.06,
+    "fin": 38.4
+  },
+  {
+    "mot": "Ce",
+    "phrase": 9,
+    "debut": 38.6,
+    "fin": 39.12
+  },
+  {
+    "mot": "n'est",
+    "phrase": 9,
+    "debut": 39.12,
+    "fin": 39.26
+  },
+  {
+    "mot": "pas",
+    "phrase": 9,
+    "debut": 39.26,
+    "fin": 39.36
+  },
+  {
+    "mot": "le",
+    "phrase": 9,
+    "debut": 39.36,
+    "fin": 39.48
+  },
+  {
+    "mot": "hasard",
+    "phrase": 9,
+    "debut": 39.48,
+    "fin": 39.88
+  },
+  {
+    "mot": "qui",
+    "phrase": 9,
+    "debut": 39.88,
+    "fin": 40.06
+  },
+  {
+    "mot": "a",
+    "phrase": 9,
+    "debut": 40.06,
+    "fin": 40.18
+  },
+  {
+    "mot": "cloué",
+    "phrase": 9,
+    "debut": 40.18,
+    "fin": 40.44
+  },
+  {
+    "mot": "les",
+    "phrase": 9,
+    "debut": 40.44,
+    "fin": 40.58
+  },
+  {
+    "mot": "blindés",
+    "phrase": 9,
+    "debut": 40.58,
+    "fin": 40.92
+  },
+  {
+    "mot": "allemands",
+    "phrase": 9,
+    "debut": 40.92,
+    "fin": 41.18
+  },
+  {
+    "mot": "sur",
+    "phrase": 9,
+    "debut": 41.18,
+    "fin": 41.4
+  },
+  {
+    "mot": "place,",
+    "phrase": 9,
+    "debut": 41.4,
+    "fin": 41.72
+  },
+  {
+    "mot": "mais",
+    "phrase": 9,
+    "debut": 41.94,
+    "fin": 42.28
+  },
+  {
+    "mot": "l'une",
+    "phrase": 9,
+    "debut": 42.28,
+    "fin": 42.56
+  },
+  {
+    "mot": "des",
+    "phrase": 9,
+    "debut": 42.56,
+    "fin": 42.7
+  },
+  {
+    "mot": "plus",
+    "phrase": 9,
+    "debut": 42.7,
+    "fin": 42.9
+  },
+  {
+    "mot": "colossales",
+    "phrase": 9,
+    "debut": 42.9,
+    "fin": 43.52
+  },
+  {
+    "mot": "machinations",
+    "phrase": 9,
+    "debut": 43.52,
+    "fin": 44.08
+  },
+  {
+    "mot": "de",
+    "phrase": 9,
+    "debut": 44.08,
+    "fin": 44.32
+  },
+  {
+    "mot": "l'Histoire",
+    "phrase": 9,
+    "debut": 44.32,
+    "fin": 44.68
+  },
+  {
+    "mot": "militaire.",
+    "phrase": 9,
+    "debut": 44.68,
+    "fin": 45.18
+  },
+  {
+    "mot": "Je",
+    "phrase": 10,
+    "debut": 45.58,
+    "fin": 46.0
+  },
+  {
+    "mot": "suis",
+    "phrase": 10,
+    "debut": 46.0,
+    "fin": 46.18
+  },
+  {
+    "mot": "le",
+    "phrase": 10,
+    "debut": 46.18,
+    "fin": 46.32
+  },
+  {
+    "mot": "Gardien",
+    "phrase": 10,
+    "debut": 46.32,
+    "fin": 46.7
+  },
+  {
+    "mot": "des",
+    "phrase": 10,
+    "debut": 46.7,
+    "fin": 46.86
+  },
+  {
+    "mot": "Faits",
+    "phrase": 10,
+    "debut": 46.86,
+    "fin": 47.08
+  },
+  {
+    "mot": "Cachés.",
+    "phrase": 10,
+    "debut": 47.08,
+    "fin": 47.34
+  },
+  {
+    "mot": "Ce",
+    "phrase": 11,
+    "debut": 47.68,
+    "fin": 48.16
+  },
+  {
+    "mot": "dossier",
+    "phrase": 11,
+    "debut": 48.16,
+    "fin": 48.5
+  },
+  {
+    "mot": "de",
+    "phrase": 11,
+    "debut": 48.5,
+    "fin": 48.62
+  },
+  {
+    "mot": "l'opération",
+    "phrase": 11,
+    "debut": 48.62,
+    "fin": 49.12
+  },
+  {
+    "mot": "Fortitude,",
+    "phrase": 11,
+    "debut": 49.12,
+    "fin": 49.68
+  },
+  {
+    "mot": "je",
+    "phrase": 11,
+    "debut": 49.9,
+    "fin": 50.24
+  },
+  {
+    "mot": "l'ai",
+    "phrase": 11,
+    "debut": 50.24,
+    "fin": 50.38
+  },
+  {
+    "mot": "sorti",
+    "phrase": 11,
+    "debut": 50.38,
+    "fin": 50.72
+  },
+  {
+    "mot": "des",
+    "phrase": 11,
+    "debut": 50.72,
+    "fin": 50.86
+  },
+  {
+    "mot": "archives",
+    "phrase": 11,
+    "debut": 50.86,
+    "fin": 51.22
+  },
+  {
+    "mot": "pour",
+    "phrase": 11,
+    "debut": 51.22,
+    "fin": 51.46
+  },
+  {
+    "mot": "toi.",
+    "phrase": 11,
+    "debut": 51.46,
+    "fin": 51.64
+  },
+  {
+    "mot": "Comment",
+    "phrase": 12,
+    "debut": 52.0,
+    "fin": 52.52
+  },
+  {
+    "mot": "les",
+    "phrase": 12,
+    "debut": 52.52,
+    "fin": 52.74
+  },
+  {
+    "mot": "états-majors",
+    "phrase": 12,
+    "debut": 52.74,
+    "fin": 53.24
+  },
+  {
+    "mot": "alliés",
+    "phrase": 12,
+    "debut": 53.24,
+    "fin": 53.6
+  },
+  {
+    "mot": "ont-ils",
+    "phrase": 12,
+    "debut": 53.6,
+    "fin": 54.22
+  },
+  {
+    "mot": "convaincu",
+    "phrase": 12,
+    "debut": 54.22,
+    "fin": 54.68
+  },
+  {
+    "mot": "le",
+    "phrase": 12,
+    "debut": 54.68,
+    "fin": 54.84
+  },
+  {
+    "mot": "dictateur",
+    "phrase": 12,
+    "debut": 54.84,
+    "fin": 55.32
+  },
+  {
+    "mot": "le",
+    "phrase": 12,
+    "debut": 55.32,
+    "fin": 55.48
+  },
+  {
+    "mot": "plus",
+    "phrase": 12,
+    "debut": 55.48,
+    "fin": 55.66
+  },
+  {
+    "mot": "paranoïaque",
+    "phrase": 12,
+    "debut": 55.66,
+    "fin": 56.28
+  },
+  {
+    "mot": "du",
+    "phrase": 12,
+    "debut": 56.28,
+    "fin": 56.42
+  },
+  {
+    "mot": "siècle",
+    "phrase": 12,
+    "debut": 56.42,
+    "fin": 56.72
+  },
+  {
+    "mot": "de",
+    "phrase": 12,
+    "debut": 56.72,
+    "fin": 57.24
+  },
+  {
+    "mot": "regarder",
+    "phrase": 12,
+    "debut": 57.24,
+    "fin": 57.64
+  },
+  {
+    "mot": "dans",
+    "phrase": 12,
+    "debut": 57.64,
+    "fin": 57.82
+  },
+  {
+    "mot": "la",
+    "phrase": 12,
+    "debut": 57.82,
+    "fin": 57.94
+  },
+  {
+    "mot": "mauvaise",
+    "phrase": 12,
+    "debut": 57.94,
+    "fin": 58.24
+  },
+  {
+    "mot": "direction",
+    "phrase": 12,
+    "debut": 58.24,
+    "fin": 58.66
+  },
+  {
+    "mot": "On",
+    "phrase": 13,
+    "debut": 58.66,
+    "fin": 59.46
+  },
+  {
+    "mot": "nous",
+    "phrase": 13,
+    "debut": 59.46,
+    "fin": 59.54
+  },
+  {
+    "mot": "a",
+    "phrase": 13,
+    "debut": 59.54,
+    "fin": 59.74
+  },
+  {
+    "mot": "souvent",
+    "phrase": 13,
+    "debut": 59.74,
+    "fin": 60.0
+  },
+  {
+    "mot": "raconté",
+    "phrase": 13,
+    "debut": 60.0,
+    "fin": 60.44
+  },
+  {
+    "mot": "une",
+    "phrase": 13,
+    "debut": 60.44,
+    "fin": 60.62
+  },
+  {
+    "mot": "histoire",
+    "phrase": 13,
+    "debut": 60.62,
+    "fin": 60.9
+  },
+  {
+    "mot": "militaire",
+    "phrase": 13,
+    "debut": 60.9,
+    "fin": 61.38
+  },
+  {
+    "mot": "simple",
+    "phrase": 13,
+    "debut": 61.38,
+    "fin": 61.76
+  },
+  {
+    "mot": "et",
+    "phrase": 13,
+    "debut": 61.76,
+    "fin": 61.86
+  },
+  {
+    "mot": "rassurante.",
+    "phrase": 13,
+    "debut": 61.86,
+    "fin": 62.44
+  },
+  {
+    "mot": "Celle",
+    "phrase": 14,
+    "debut": 63.06,
+    "fin": 63.2
+  },
+  {
+    "mot": "d'une",
+    "phrase": 14,
+    "debut": 63.2,
+    "fin": 63.42
+  },
+  {
+    "mot": "victoire",
+    "phrase": 14,
+    "debut": 63.42,
+    "fin": 63.8
+  },
+  {
+    "mot": "programmée,",
+    "phrase": 14,
+    "debut": 63.8,
+    "fin": 64.34
+  },
+  {
+    "mot": "portée",
+    "phrase": 14,
+    "debut": 64.86,
+    "fin": 65.12
+  },
+  {
+    "mot": "par",
+    "phrase": 14,
+    "debut": 65.12,
+    "fin": 65.28
+  },
+  {
+    "mot": "une",
+    "phrase": 14,
+    "debut": 65.28,
+    "fin": 65.42
+  },
+  {
+    "mot": "écrasante",
+    "phrase": 14,
+    "debut": 65.42,
+    "fin": 65.88
+  },
+  {
+    "mot": "supériorité",
+    "phrase": 14,
+    "debut": 65.88,
+    "fin": 66.52
+  },
+  {
+    "mot": "numérique",
+    "phrase": 14,
+    "debut": 66.52,
+    "fin": 66.94
+  },
+  {
+    "mot": "et",
+    "phrase": 14,
+    "debut": 66.94,
+    "fin": 67.12
+  },
+  {
+    "mot": "industrielle",
+    "phrase": 14,
+    "debut": 67.12,
+    "fin": 67.74
+  },
+  {
+    "mot": "face",
+    "phrase": 14,
+    "debut": 67.74,
+    "fin": 68.28
+  },
+  {
+    "mot": "à",
+    "phrase": 14,
+    "debut": 68.28,
+    "fin": 68.42
+  },
+  {
+    "mot": "des",
+    "phrase": 14,
+    "debut": 68.42,
+    "fin": 68.54
+  },
+  {
+    "mot": "lignes",
+    "phrase": 14,
+    "debut": 68.54,
+    "fin": 68.88
+  },
+  {
+    "mot": "allemandes",
+    "phrase": 14,
+    "debut": 68.88,
+    "fin": 69.28
+  },
+  {
+    "mot": "déjà",
+    "phrase": 14,
+    "debut": 69.28,
+    "fin": 69.54
+  },
+  {
+    "mot": "condamnées.",
+    "phrase": 14,
+    "debut": 69.54,
+    "fin": 70.04
+  },
+  {
+    "mot": "Pourtant,",
+    "phrase": 15,
+    "debut": 70.58,
+    "fin": 71.0
+  },
+  {
+    "mot": "dans",
+    "phrase": 15,
+    "debut": 71.18,
+    "fin": 71.48
+  },
+  {
+    "mot": "les",
+    "phrase": 15,
+    "debut": 71.48,
+    "fin": 71.62
+  },
+  {
+    "mot": "archives",
+    "phrase": 15,
+    "debut": 71.62,
+    "fin": 71.94
+  },
+  {
+    "mot": "secrètes",
+    "phrase": 15,
+    "debut": 71.94,
+    "fin": 72.4
+  },
+  {
+    "mot": "de",
+    "phrase": 15,
+    "debut": 72.4,
+    "fin": 72.56
+  },
+  {
+    "mot": "1944,",
+    "phrase": 15,
+    "debut": 72.56,
+    "fin": 73.36
+  },
+  {
+    "mot": "l'ambiance",
+    "phrase": 15,
+    "debut": 73.36,
+    "fin": 74.278
+  },
+  {
+    "mot": "n'a",
+    "phrase": 15,
+    "debut": 74.278,
+    "fin": 74.66
+  },
+  {
+    "mot": "rien",
+    "phrase": 15,
+    "debut": 74.66,
+    "fin": 74.86
+  },
+  {
+    "mot": "d'un",
+    "phrase": 15,
+    "debut": 74.86,
+    "fin": 75.04
+  },
+  {
+    "mot": "triomphe",
+    "phrase": 15,
+    "debut": 75.04,
+    "fin": 75.48
+  },
+  {
+    "mot": "annoncé.",
+    "phrase": 15,
+    "debut": 75.48,
+    "fin": 75.82
+  },
+  {
+    "mot": "Dwight",
+    "phrase": 16,
+    "debut": 76.46,
+    "fin": 76.8
+  },
+  {
+    "mot": "Eisenhower",
+    "phrase": 16,
+    "debut": 76.8,
+    "fin": 77.36
+  },
+  {
+    "mot": "et",
+    "phrase": 16,
+    "debut": 77.36,
+    "fin": 77.64
+  },
+  {
+    "mot": "Winston",
+    "phrase": 16,
+    "debut": 77.64,
+    "fin": 77.98
+  },
+  {
+    "mot": "Churchill",
+    "phrase": 16,
+    "debut": 77.98,
+    "fin": 78.44
+  },
+  {
+    "mot": "partagent",
+    "phrase": 16,
+    "debut": 78.44,
+    "fin": 79.16
+  },
+  {
+    "mot": "une",
+    "phrase": 16,
+    "debut": 79.16,
+    "fin": 79.3
+  },
+  {
+    "mot": "certitude",
+    "phrase": 16,
+    "debut": 79.3,
+    "fin": 79.8
+  },
+  {
+    "mot": "terrifiante",
+    "phrase": 16,
+    "debut": 79.8,
+    "fin": 80.46
+  },
+  {
+    "mot": "le",
+    "phrase": 16,
+    "debut": 80.64,
+    "fin": 81.08
+  },
+  {
+    "mot": "Jour",
+    "phrase": 16,
+    "debut": 81.08,
+    "fin": 81.3
+  },
+  {
+    "mot": "J",
+    "phrase": 16,
+    "debut": 81.3,
+    "fin": 81.46
+  },
+  {
+    "mot": "peut",
+    "phrase": 16,
+    "debut": 81.46,
+    "fin": 81.66
+  },
+  {
+    "mot": "virer",
+    "phrase": 16,
+    "debut": 81.66,
+    "fin": 81.96
+  },
+  {
+    "mot": "au",
+    "phrase": 16,
+    "debut": 81.96,
+    "fin": 82.08
+  },
+  {
+    "mot": "carnage",
+    "phrase": 16,
+    "debut": 82.08,
+    "fin": 82.48
+  },
+  {
+    "mot": "en",
+    "phrase": 16,
+    "debut": 82.48,
+    "fin": 82.6
+  },
+  {
+    "mot": "quelques",
+    "phrase": 16,
+    "debut": 82.6,
+    "fin": 82.88
+  },
+  {
+    "mot": "heures.",
+    "phrase": 16,
+    "debut": 82.88,
+    "fin": 83.16
+  },
+  {
+    "mot": "À",
+    "phrase": 17,
+    "debut": 83.34,
+    "fin": 83.94
+  },
+  {
+    "mot": "seulement",
+    "phrase": 17,
+    "debut": 83.94,
+    "fin": 84.24
+  },
+  {
+    "mot": "250",
+    "phrase": 17,
+    "debut": 84.24,
+    "fin": 84.7
+  },
+  {
+    "mot": "kilomètres",
+    "phrase": 17,
+    "debut": 84.7,
+    "fin": 85.36
+  },
+  {
+    "mot": "des",
+    "phrase": 17,
+    "debut": 85.36,
+    "fin": 85.7
+  },
+  {
+    "mot": "plages",
+    "phrase": 17,
+    "debut": 85.7,
+    "fin": 85.96
+  },
+  {
+    "mot": "normandes,",
+    "phrase": 17,
+    "debut": 85.96,
+    "fin": 86.44
+  },
+  {
+    "mot": "dans",
+    "phrase": 17,
+    "debut": 86.52,
+    "fin": 86.82
+  },
+  {
+    "mot": "le",
+    "phrase": 17,
+    "debut": 86.82,
+    "fin": 86.94
+  },
+  {
+    "mot": "Pas-de-Calais,",
+    "phrase": 17,
+    "debut": 86.94,
+    "fin": 87.84
+  },
+  {
+    "mot": "stationne",
+    "phrase": 17,
+    "debut": 87.84,
+    "fin": 88.24
+  },
+  {
+    "mot": "le",
+    "phrase": 17,
+    "debut": 88.24,
+    "fin": 88.4
+  },
+  {
+    "mot": "pire",
+    "phrase": 17,
+    "debut": 88.4,
+    "fin": 88.66
+  },
+  {
+    "mot": "cauchemar",
+    "phrase": 17,
+    "debut": 88.66,
+    "fin": 89.1
+  },
+  {
+    "mot": "des",
+    "phrase": 17,
+    "debut": 89.1,
+    "fin": 89.24
+  },
+  {
+    "mot": "stratèges",
+    "phrase": 17,
+    "debut": 89.24,
+    "fin": 89.64
+  },
+  {
+    "mot": "alliés",
+    "phrase": 17,
+    "debut": 89.64,
+    "fin": 89.98
+  },
+  {
+    "mot": "la",
+    "phrase": 17,
+    "debut": 90.24,
+    "fin": 90.6
+  },
+  {
+    "mot": "15e",
+    "phrase": 17,
+    "debut": 90.6,
+    "fin": 91.02
+  },
+  {
+    "mot": "armée",
+    "phrase": 17,
+    "debut": 91.02,
+    "fin": 91.34
+  },
+  {
+    "mot": "allemande.",
+    "phrase": 17,
+    "debut": 91.34,
+    "fin": 91.74
+  },
+  {
+    "mot": "Ce",
+    "phrase": 18,
+    "debut": 91.96,
+    "fin": 92.52
+  },
+  {
+    "mot": "sont",
+    "phrase": 18,
+    "debut": 92.52,
+    "fin": 92.72
+  },
+  {
+    "mot": "150",
+    "phrase": 18,
+    "debut": 92.72,
+    "fin": 93.22
+  },
+  {
+    "mot": "000",
+    "phrase": 18,
+    "debut": 93.22,
+    "fin": 93.52
+  },
+  {
+    "mot": "soldats",
+    "phrase": 18,
+    "debut": 93.52,
+    "fin": 93.88
+  },
+  {
+    "mot": "d'élite,",
+    "phrase": 18,
+    "debut": 93.88,
+    "fin": 94.66
+  },
+  {
+    "mot": "appuyés",
+    "phrase": 18,
+    "debut": 94.66,
+    "fin": 95.0
+  },
+  {
+    "mot": "par",
+    "phrase": 18,
+    "debut": 95.0,
+    "fin": 95.16
+  },
+  {
+    "mot": "des",
+    "phrase": 18,
+    "debut": 95.16,
+    "fin": 95.28
+  },
+  {
+    "mot": "divisions",
+    "phrase": 18,
+    "debut": 95.28,
+    "fin": 95.64
+  },
+  {
+    "mot": "blindées",
+    "phrase": 18,
+    "debut": 95.64,
+    "fin": 96.02
+  },
+  {
+    "mot": "capables",
+    "phrase": 18,
+    "debut": 96.02,
+    "fin": 96.42
+  },
+  {
+    "mot": "de",
+    "phrase": 18,
+    "debut": 96.42,
+    "fin": 96.58
+  },
+  {
+    "mot": "fondre",
+    "phrase": 18,
+    "debut": 96.58,
+    "fin": 96.92
+  },
+  {
+    "mot": "sur",
+    "phrase": 18,
+    "debut": 96.92,
+    "fin": 97.08
+  },
+  {
+    "mot": "les",
+    "phrase": 18,
+    "debut": 97.08,
+    "fin": 97.22
+  },
+  {
+    "mot": "plages",
+    "phrase": 18,
+    "debut": 97.22,
+    "fin": 97.44
+  },
+  {
+    "mot": "à",
+    "phrase": 18,
+    "debut": 97.44,
+    "fin": 97.56
+  },
+  {
+    "mot": "toute",
+    "phrase": 18,
+    "debut": 97.56,
+    "fin": 97.7
+  },
+  {
+    "mot": "vitesse.",
+    "phrase": 18,
+    "debut": 97.7,
+    "fin": 98.06
+  },
+  {
+    "mot": "La",
+    "phrase": 19,
+    "debut": 98.5,
+    "fin": 98.96
+  },
+  {
+    "mot": "réalité",
+    "phrase": 19,
+    "debut": 98.96,
+    "fin": 99.34
+  },
+  {
+    "mot": "mathématique",
+    "phrase": 19,
+    "debut": 99.34,
+    "fin": 99.9
+  },
+  {
+    "mot": "est",
+    "phrase": 19,
+    "debut": 99.9,
+    "fin": 100.06
+  },
+  {
+    "mot": "impitoyable",
+    "phrase": 19,
+    "debut": 100.06,
+    "fin": 100.68
+  },
+  {
+    "mot": "si",
+    "phrase": 19,
+    "debut": 100.92,
+    "fin": 101.24
+  },
+  {
+    "mot": "ces",
+    "phrase": 19,
+    "debut": 101.24,
+    "fin": 101.4
+  },
+  {
+    "mot": "panzers",
+    "phrase": 19,
+    "debut": 101.4,
+    "fin": 101.84
+  },
+  {
+    "mot": "contre-attaquent",
+    "phrase": 19,
+    "debut": 101.84,
+    "fin": 102.34
+  },
+  {
+    "mot": "dans",
+    "phrase": 19,
+    "debut": 102.34,
+    "fin": 102.46
+  },
+  {
+    "mot": "les",
+    "phrase": 19,
+    "debut": 102.46,
+    "fin": 102.56
+  },
+  {
+    "mot": "48",
+    "phrase": 19,
+    "debut": 102.56,
+    "fin": 102.94
+  },
+  {
+    "mot": "heures,",
+    "phrase": 19,
+    "debut": 102.94,
+    "fin": 103.2
+  },
+  {
+    "mot": "la",
+    "phrase": 19,
+    "debut": 103.6,
+    "fin": 103.68
+  },
+  {
+    "mot": "tête",
+    "phrase": 19,
+    "debut": 103.68,
+    "fin": 103.86
+  },
+  {
+    "mot": "de",
+    "phrase": 19,
+    "debut": 103.86,
+    "fin": 104.0
+  },
+  {
+    "mot": "pont",
+    "phrase": 19,
+    "debut": 104.0,
+    "fin": 104.14
+  },
+  {
+    "mot": "alliée",
+    "phrase": 19,
+    "debut": 104.14,
+    "fin": 104.4
+  },
+  {
+    "mot": "est",
+    "phrase": 19,
+    "debut": 104.4,
+    "fin": 104.56
+  },
+  {
+    "mot": "anéantie.",
+    "phrase": 19,
+    "debut": 104.56,
+    "fin": 105.0
+  },
+  {
+    "mot": "Sans",
+    "phrase": 20,
+    "debut": 105.46,
+    "fin": 105.86
+  },
+  {
+    "mot": "renforts",
+    "phrase": 20,
+    "debut": 105.86,
+    "fin": 106.34
+  },
+  {
+    "mot": "immédiats,",
+    "phrase": 20,
+    "debut": 106.34,
+    "fin": 106.7
+  },
+  {
+    "mot": "les",
+    "phrase": 20,
+    "debut": 107.04,
+    "fin": 107.1
+  },
+  {
+    "mot": "troupes",
+    "phrase": 20,
+    "debut": 107.1,
+    "fin": 107.32
+  },
+  {
+    "mot": "débarquées",
+    "phrase": 20,
+    "debut": 107.32,
+    "fin": 107.74
+  },
+  {
+    "mot": "seraient",
+    "phrase": 20,
+    "debut": 107.74,
+    "fin": 108.02
+  },
+  {
+    "mot": "purement",
+    "phrase": 20,
+    "debut": 108.02,
+    "fin": 108.36
+  },
+  {
+    "mot": "et",
+    "phrase": 20,
+    "debut": 108.36,
+    "fin": 108.48
+  },
+  {
+    "mot": "simplement",
+    "phrase": 20,
+    "debut": 108.48,
+    "fin": 108.84
+  },
+  {
+    "mot": "rejetées",
+    "phrase": 20,
+    "debut": 108.84,
+    "fin": 109.26
+  },
+  {
+    "mot": "dans",
+    "phrase": 20,
+    "debut": 109.26,
+    "fin": 109.36
+  },
+  {
+    "mot": "les",
+    "phrase": 20,
+    "debut": 109.36,
+    "fin": 109.48
+  },
+  {
+    "mot": "flots",
+    "phrase": 20,
+    "debut": 109.48,
+    "fin": 109.62
+  },
+  {
+    "mot": "de",
+    "phrase": 20,
+    "debut": 109.62,
+    "fin": 109.74
+  },
+  {
+    "mot": "la",
+    "phrase": 20,
+    "debut": 109.74,
+    "fin": 109.86
+  },
+  {
+    "mot": "Manche.",
+    "phrase": 20,
+    "debut": 109.86,
+    "fin": 110.14
+  },
+  {
+    "mot": "Comment",
+    "phrase": 21,
+    "debut": 110.52,
+    "fin": 111.08
+  },
+  {
+    "mot": "empêcher",
+    "phrase": 21,
+    "debut": 111.08,
+    "fin": 111.52
+  },
+  {
+    "mot": "ce",
+    "phrase": 21,
+    "debut": 111.52,
+    "fin": 111.7
+  },
+  {
+    "mot": "massacre",
+    "phrase": 21,
+    "debut": 111.7,
+    "fin": 112.02
+  },
+  {
+    "mot": "annoncé",
+    "phrase": 21,
+    "debut": 112.02,
+    "fin": 112.44
+  },
+  {
+    "mot": "face",
+    "phrase": 21,
+    "debut": 112.44,
+    "fin": 112.64
+  },
+  {
+    "mot": "à",
+    "phrase": 21,
+    "debut": 112.64,
+    "fin": 112.74
+  },
+  {
+    "mot": "une",
+    "phrase": 21,
+    "debut": 112.74,
+    "fin": 112.84
+  },
+  {
+    "mot": "telle",
+    "phrase": 21,
+    "debut": 112.84,
+    "fin": 113.02
+  },
+  {
+    "mot": "puissance",
+    "phrase": 21,
+    "debut": 113.02,
+    "fin": 113.32
+  },
+  {
+    "mot": "de",
+    "phrase": 21,
+    "debut": 113.32,
+    "fin": 113.46
+  },
+  {
+    "mot": "feu",
+    "phrase": 21,
+    "debut": 113.46,
+    "fin": 113.62
+  },
+  {
+    "mot": "La",
+    "phrase": 22,
+    "debut": 113.96,
+    "fin": 114.48
+  },
+  {
+    "mot": "Manche",
+    "phrase": 22,
+    "debut": 114.48,
+    "fin": 114.7
+  },
+  {
+    "mot": "est",
+    "phrase": 22,
+    "debut": 114.7,
+    "fin": 114.84
+  },
+  {
+    "mot": "étroite,",
+    "phrase": 22,
+    "debut": 114.84,
+    "fin": 115.2
+  },
+  {
+    "mot": "et",
+    "phrase": 22,
+    "debut": 115.2,
+    "fin": 115.6
+  },
+  {
+    "mot": "les",
+    "phrase": 22,
+    "debut": 115.6,
+    "fin": 115.76
+  },
+  {
+    "mot": "avions",
+    "phrase": 22,
+    "debut": 115.76,
+    "fin": 115.98
+  },
+  {
+    "mot": "de",
+    "phrase": 22,
+    "debut": 115.98,
+    "fin": 116.1
+  },
+  {
+    "mot": "reconnaissance",
+    "phrase": 22,
+    "debut": 116.1,
+    "fin": 116.62
+  },
+  {
+    "mot": "de",
+    "phrase": 22,
+    "debut": 116.62,
+    "fin": 116.72
+  },
+  {
+    "mot": "la",
+    "phrase": 22,
+    "debut": 116.72,
+    "fin": 116.82
+  },
+  {
+    "mot": "Luftwaffe",
+    "phrase": 22,
+    "debut": 116.82,
+    "fin": 117.18
+  },
+  {
+    "mot": "photographient",
+    "phrase": 22,
+    "debut": 117.28,
+    "fin": 117.78
+  },
+  {
+    "mot": "sans",
+    "phrase": 22,
+    "debut": 117.78,
+    "fin": 117.96
+  },
+  {
+    "mot": "cesse",
+    "phrase": 22,
+    "debut": 117.96,
+    "fin": 118.18
+  },
+  {
+    "mot": "le",
+    "phrase": 22,
+    "debut": 118.18,
+    "fin": 118.32
+  },
+  {
+    "mot": "sud",
+    "phrase": 22,
+    "debut": 118.32,
+    "fin": 118.48
+  },
+  {
+    "mot": "de",
+    "phrase": 22,
+    "debut": 118.48,
+    "fin": 118.6
+  },
+  {
+    "mot": "l'Angleterre.",
+    "phrase": 22,
+    "debut": 118.6,
+    "fin": 119.5
+  },
+  {
+    "mot": "Garder",
+    "phrase": 23,
+    "debut": 119.5,
+    "fin": 119.98
+  },
+  {
+    "mot": "le",
+    "phrase": 23,
+    "debut": 119.98,
+    "fin": 120.1
+  },
+  {
+    "mot": "secret",
+    "phrase": 23,
+    "debut": 120.1,
+    "fin": 120.36
+  },
+  {
+    "mot": "absolu",
+    "phrase": 23,
+    "debut": 120.36,
+    "fin": 120.78
+  },
+  {
+    "mot": "sur",
+    "phrase": 23,
+    "debut": 120.78,
+    "fin": 120.96
+  },
+  {
+    "mot": "une",
+    "phrase": 23,
+    "debut": 120.96,
+    "fin": 121.08
+  },
+  {
+    "mot": "concentration",
+    "phrase": 23,
+    "debut": 121.08,
+    "fin": 121.52
+  },
+  {
+    "mot": "de",
+    "phrase": 23,
+    "debut": 121.52,
+    "fin": 121.78
+  },
+  {
+    "mot": "deux",
+    "phrase": 23,
+    "debut": 121.78,
+    "fin": 121.92
+  },
+  {
+    "mot": "millions",
+    "phrase": 23,
+    "debut": 121.92,
+    "fin": 122.16
+  },
+  {
+    "mot": "de",
+    "phrase": 23,
+    "debut": 122.16,
+    "fin": 122.32
+  },
+  {
+    "mot": "soldats",
+    "phrase": 23,
+    "debut": 122.32,
+    "fin": 122.66
+  },
+  {
+    "mot": "est",
+    "phrase": 23,
+    "debut": 122.66,
+    "fin": 122.98
+  },
+  {
+    "mot": "rigoureusement",
+    "phrase": 23,
+    "debut": 122.98,
+    "fin": 123.46
+  },
+  {
+    "mot": "impossible.",
+    "phrase": 23,
+    "debut": 123.46,
+    "fin": 123.78
+  },
+  {
+    "mot": "C'est",
+    "phrase": 24,
+    "debut": 123.78,
+    "fin": 124.82
+  },
+  {
+    "mot": "là",
+    "phrase": 24,
+    "debut": 124.82,
+    "fin": 124.92
+  },
+  {
+    "mot": "qu'interviennent",
+    "phrase": 24,
+    "debut": 124.92,
+    "fin": 125.46
+  },
+  {
+    "mot": "les",
+    "phrase": 24,
+    "debut": 125.46,
+    "fin": 125.6
+  },
+  {
+    "mot": "cerveaux",
+    "phrase": 24,
+    "debut": 125.6,
+    "fin": 125.92
+  },
+  {
+    "mot": "de",
+    "phrase": 24,
+    "debut": 125.92,
+    "fin": 126.02
+  },
+  {
+    "mot": "la",
+    "phrase": 24,
+    "debut": 126.02,
+    "fin": 126.12
+  },
+  {
+    "mot": "London",
+    "phrase": 24,
+    "debut": 126.12,
+    "fin": 126.38
+  },
+  {
+    "mot": "Controlling",
+    "phrase": 24,
+    "debut": 126.38,
+    "fin": 126.8
+  },
+  {
+    "mot": "Section,",
+    "phrase": 24,
+    "debut": 126.8,
+    "fin": 127.18
+  },
+  {
+    "mot": "les",
+    "phrase": 24,
+    "debut": 127.5,
+    "fin": 127.74
+  },
+  {
+    "mot": "maîtres",
+    "phrase": 24,
+    "debut": 127.74,
+    "fin": 128.1
+  },
+  {
+    "mot": "absolus",
+    "phrase": 24,
+    "debut": 128.1,
+    "fin": 128.56
+  },
+  {
+    "mot": "de",
+    "phrase": 24,
+    "debut": 128.56,
+    "fin": 128.68
+  },
+  {
+    "mot": "la",
+    "phrase": 24,
+    "debut": 128.68,
+    "fin": 128.8
+  },
+  {
+    "mot": "manipulation",
+    "phrase": 24,
+    "debut": 128.8,
+    "fin": 129.24
+  },
+  {
+    "mot": "militaire.",
+    "phrase": 24,
+    "debut": 129.24,
+    "fin": 129.8
+  },
+  {
+    "mot": "Leur",
+    "phrase": 25,
+    "debut": 130.32,
+    "fin": 130.66
+  },
+  {
+    "mot": "coup",
+    "phrase": 25,
+    "debut": 130.66,
+    "fin": 130.82
+  },
+  {
+    "mot": "de",
+    "phrase": 25,
+    "debut": 130.82,
+    "fin": 131.02
+  },
+  {
+    "mot": "génie",
+    "phrase": 25,
+    "debut": 131.02,
+    "fin": 131.26
+  },
+  {
+    "mot": "défie",
+    "phrase": 25,
+    "debut": 131.26,
+    "fin": 131.6
+  },
+  {
+    "mot": "la",
+    "phrase": 25,
+    "debut": 131.6,
+    "fin": 131.74
+  },
+  {
+    "mot": "logique",
+    "phrase": 25,
+    "debut": 131.74,
+    "fin": 132.1
+  },
+  {
+    "mot": "ne",
+    "phrase": 25,
+    "debut": 132.42,
+    "fin": 132.64
+  },
+  {
+    "mot": "pas",
+    "phrase": 25,
+    "debut": 132.64,
+    "fin": 132.82
+  },
+  {
+    "mot": "dissimuler",
+    "phrase": 25,
+    "debut": 132.82,
+    "fin": 133.34
+  },
+  {
+    "mot": "l'invasion,",
+    "phrase": 25,
+    "debut": 133.34,
+    "fin": 134.06
+  },
+  {
+    "mot": "mais",
+    "phrase": 25,
+    "debut": 134.06,
+    "fin": 134.26
+  },
+  {
+    "mot": "en",
+    "phrase": 25,
+    "debut": 134.26,
+    "fin": 134.42
+  },
+  {
+    "mot": "inventer",
+    "phrase": 25,
+    "debut": 134.42,
+    "fin": 134.78
+  },
+  {
+    "mot": "une",
+    "phrase": 25,
+    "debut": 134.78,
+    "fin": 134.92
+  },
+  {
+    "mot": "fausse,",
+    "phrase": 25,
+    "debut": 134.92,
+    "fin": 135.26
+  },
+  {
+    "mot": "encore",
+    "phrase": 25,
+    "debut": 135.4,
+    "fin": 135.68
+  },
+  {
+    "mot": "plus",
+    "phrase": 25,
+    "debut": 135.68,
+    "fin": 135.86
+  },
+  {
+    "mot": "redoutable.",
+    "phrase": 25,
+    "debut": 135.86,
+    "fin": 136.36
+  },
+  {
+    "mot": "Une",
+    "phrase": 26,
+    "debut": 136.8,
+    "fin": 137.14
+  },
+  {
+    "mot": "menace",
+    "phrase": 26,
+    "debut": 137.14,
+    "fin": 137.52
+  },
+  {
+    "mot": "si",
+    "phrase": 26,
+    "debut": 137.52,
+    "fin": 137.74
+  },
+  {
+    "mot": "crédible",
+    "phrase": 26,
+    "debut": 137.74,
+    "fin": 138.12
+  },
+  {
+    "mot": "et",
+    "phrase": 26,
+    "debut": 138.12,
+    "fin": 138.22
+  },
+  {
+    "mot": "monstrueuse",
+    "phrase": 26,
+    "debut": 138.22,
+    "fin": 138.78
+  },
+  {
+    "mot": "que",
+    "phrase": 26,
+    "debut": 138.78,
+    "fin": 139.16
+  },
+  {
+    "mot": "Berlin",
+    "phrase": 26,
+    "debut": 139.16,
+    "fin": 139.46
+  },
+  {
+    "mot": "refusera",
+    "phrase": 26,
+    "debut": 139.46,
+    "fin": 139.98
+  },
+  {
+    "mot": "d'en",
+    "phrase": 26,
+    "debut": 139.98,
+    "fin": 140.14
+  },
+  {
+    "mot": "détourner",
+    "phrase": 26,
+    "debut": 140.14,
+    "fin": 140.5
+  },
+  {
+    "mot": "le",
+    "phrase": 26,
+    "debut": 140.5,
+    "fin": 140.6
+  },
+  {
+    "mot": "regard.",
+    "phrase": 26,
+    "debut": 140.6,
+    "fin": 140.9
+  },
+  {
+    "mot": "Pour",
+    "phrase": 27,
+    "debut": 141.24,
+    "fin": 141.72
+  },
+  {
+    "mot": "rendre",
+    "phrase": 27,
+    "debut": 141.72,
+    "fin": 141.98
+  },
+  {
+    "mot": "cette",
+    "phrase": 27,
+    "debut": 141.98,
+    "fin": 142.22
+  },
+  {
+    "mot": "menace",
+    "phrase": 27,
+    "debut": 142.22,
+    "fin": 142.54
+  },
+  {
+    "mot": "irrésistible",
+    "phrase": 27,
+    "debut": 142.54,
+    "fin": 143.22
+  },
+  {
+    "mot": "aux",
+    "phrase": 27,
+    "debut": 143.22,
+    "fin": 143.34
+  },
+  {
+    "mot": "yeux",
+    "phrase": 27,
+    "debut": 143.34,
+    "fin": 143.44
+  },
+  {
+    "mot": "de",
+    "phrase": 27,
+    "debut": 143.44,
+    "fin": 143.56
+  },
+  {
+    "mot": "Berlin,",
+    "phrase": 27,
+    "debut": 143.56,
+    "fin": 143.84
+  },
+  {
+    "mot": "il",
+    "phrase": 27,
+    "debut": 144.32,
+    "fin": 144.38
+  },
+  {
+    "mot": "fallait",
+    "phrase": 27,
+    "debut": 144.38,
+    "fin": 144.58
+  },
+  {
+    "mot": "une",
+    "phrase": 27,
+    "debut": 144.58,
+    "fin": 144.78
+  },
+  {
+    "mot": "armée",
+    "phrase": 27,
+    "debut": 144.78,
+    "fin": 145.02
+  },
+  {
+    "mot": "gigantesque...",
+    "phrase": 27,
+    "debut": 145.02,
+    "fin": 145.66
+  },
+  {
+    "mot": "mais",
+    "phrase": 27,
+    "debut": 145.82,
+    "fin": 146.14
+  },
+  {
+    "mot": "entièrement",
+    "phrase": 27,
+    "debut": 146.14,
+    "fin": 146.52
+  },
+  {
+    "mot": "faite",
+    "phrase": 27,
+    "debut": 146.52,
+    "fin": 146.82
+  },
+  {
+    "mot": "de",
+    "phrase": 27,
+    "debut": 146.82,
+    "fin": 146.96
+  },
+  {
+    "mot": "vent.",
+    "phrase": 27,
+    "debut": 146.96,
+    "fin": 147.08
+  },
+  {
+    "mot": "Pour",
+    "phrase": 28,
+    "debut": 147.553,
+    "fin": 147.733
+  },
+  {
+    "mot": "rendre",
+    "phrase": 28,
+    "debut": 147.733,
+    "fin": 148.053
+  },
+  {
+    "mot": "cette",
+    "phrase": 28,
+    "debut": 148.053,
+    "fin": 148.393
+  },
+  {
+    "mot": "menace",
+    "phrase": 28,
+    "debut": 148.393,
+    "fin": 148.773
+  },
+  {
+    "mot": "irrésistible",
+    "phrase": 28,
+    "debut": 148.773,
+    "fin": 149.633
+  },
+  {
+    "mot": "aux",
+    "phrase": 28,
+    "debut": 149.633,
+    "fin": 149.773
+  },
+  {
+    "mot": "yeux",
+    "phrase": 28,
+    "debut": 149.773,
+    "fin": 149.913
+  },
+  {
+    "mot": "de",
+    "phrase": 28,
+    "debut": 149.913,
+    "fin": 150.033
+  },
+  {
+    "mot": "Berlin,",
+    "phrase": 28,
+    "debut": 150.033,
+    "fin": 150.393
+  },
+  {
+    "mot": "il",
+    "phrase": 28,
+    "debut": 150.673,
+    "fin": 151.073
+  },
+  {
+    "mot": "fallait",
+    "phrase": 28,
+    "debut": 151.073,
+    "fin": 151.353
+  },
+  {
+    "mot": "une",
+    "phrase": 28,
+    "debut": 151.353,
+    "fin": 151.573
+  },
+  {
+    "mot": "armée",
+    "phrase": 28,
+    "debut": 151.573,
+    "fin": 151.873
+  },
+  {
+    "mot": "gigantesque...",
+    "phrase": 28,
+    "debut": 151.873,
+    "fin": 152.773
+  },
+  {
+    "mot": "...mais",
+    "phrase": 29,
+    "debut": 152.953,
+    "fin": 153.393
+  },
+  {
+    "mot": "entièrement",
+    "phrase": 29,
+    "debut": 153.393,
+    "fin": 154.013
+  },
+  {
+    "mot": "faite",
+    "phrase": 29,
+    "debut": 154.013,
+    "fin": 154.353
+  },
+  {
+    "mot": "de",
+    "phrase": 29,
+    "debut": 154.353,
+    "fin": 154.573
+  },
+  {
+    "mot": "vent.",
+    "phrase": 29,
+    "debut": 154.573,
+    "fin": 154.713
+  },
+  {
+    "mot": "Sur",
+    "phrase": 30,
+    "debut": 155.153,
+    "fin": 155.573
+  },
+  {
+    "mot": "le",
+    "phrase": 30,
+    "debut": 155.573,
+    "fin": 155.673
+  },
+  {
+    "mot": "papier,",
+    "phrase": 30,
+    "debut": 155.673,
+    "fin": 155.973
+  },
+  {
+    "mot": "les",
+    "phrase": 30,
+    "debut": 156.373,
+    "fin": 156.633
+  },
+  {
+    "mot": "Alliés",
+    "phrase": 30,
+    "debut": 156.633,
+    "fin": 156.953
+  },
+  {
+    "mot": "créent",
+    "phrase": 30,
+    "debut": 156.953,
+    "fin": 157.153
+  },
+  {
+    "mot": "le",
+    "phrase": 30,
+    "debut": 157.153,
+    "fin": 157.313
+  },
+  {
+    "mot": "First",
+    "phrase": 30,
+    "debut": 157.313,
+    "fin": 157.613
+  },
+  {
+    "mot": "United",
+    "phrase": 30,
+    "debut": 157.613,
+    "fin": 157.973
+  },
+  {
+    "mot": "States",
+    "phrase": 30,
+    "debut": 157.973,
+    "fin": 158.433
+  },
+  {
+    "mot": "Army",
+    "phrase": 30,
+    "debut": 158.433,
+    "fin": 158.793
+  },
+  {
+    "mot": "Group,",
+    "phrase": 30,
+    "debut": 158.793,
+    "fin": 159.153
+  },
+  {
+    "mot": "un",
+    "phrase": 30,
+    "debut": 159.393,
+    "fin": 159.693
+  },
+  {
+    "mot": "corps",
+    "phrase": 30,
+    "debut": 159.693,
+    "fin": 159.913
+  },
+  {
+    "mot": "fictif",
+    "phrase": 30,
+    "debut": 159.913,
+    "fin": 160.393
+  },
+  {
+    "mot": "d'un",
+    "phrase": 30,
+    "debut": 160.393,
+    "fin": 160.653
+  },
+  {
+    "mot": "million",
+    "phrase": 30,
+    "debut": 160.653,
+    "fin": 160.953
+  },
+  {
+    "mot": "de",
+    "phrase": 30,
+    "debut": 160.953,
+    "fin": 161.133
+  },
+  {
+    "mot": "soldats.",
+    "phrase": 30,
+    "debut": 161.133,
+    "fin": 161.553
+  },
+  {
+    "mot": "À",
+    "phrase": 31,
+    "debut": 161.733,
+    "fin": 162.173
+  },
+  {
+    "mot": "sa",
+    "phrase": 31,
+    "debut": 162.173,
+    "fin": 162.333
+  },
+  {
+    "mot": "tête,",
+    "phrase": 31,
+    "debut": 162.333,
+    "fin": 162.593
+  },
+  {
+    "mot": "ils",
+    "phrase": 31,
+    "debut": 162.913,
+    "fin": 163.013
+  },
+  {
+    "mot": "placent",
+    "phrase": 31,
+    "debut": 163.013,
+    "fin": 163.313
+  },
+  {
+    "mot": "le",
+    "phrase": 31,
+    "debut": 163.313,
+    "fin": 163.433
+  },
+  {
+    "mot": "général",
+    "phrase": 31,
+    "debut": 163.433,
+    "fin": 163.713
+  },
+  {
+    "mot": "George",
+    "phrase": 31,
+    "debut": 163.713,
+    "fin": 164.153
+  },
+  {
+    "mot": "Patton.",
+    "phrase": 31,
+    "debut": 164.153,
+    "fin": 164.593
+  },
+  {
+    "mot": "C'est",
+    "phrase": 32,
+    "debut": 164.593,
+    "fin": 165.213
+  },
+  {
+    "mot": "le",
+    "phrase": 32,
+    "debut": 165.213,
+    "fin": 165.313
+  },
+  {
+    "mot": "chef",
+    "phrase": 32,
+    "debut": 165.313,
+    "fin": 165.533
+  },
+  {
+    "mot": "que",
+    "phrase": 32,
+    "debut": 165.533,
+    "fin": 165.673
+  },
+  {
+    "mot": "les",
+    "phrase": 32,
+    "debut": 165.673,
+    "fin": 165.813
+  },
+  {
+    "mot": "généraux",
+    "phrase": 32,
+    "debut": 165.813,
+    "fin": 166.153
+  },
+  {
+    "mot": "nazis",
+    "phrase": 32,
+    "debut": 166.153,
+    "fin": 166.413
+  },
+  {
+    "mot": "redoutent",
+    "phrase": 32,
+    "debut": 166.413,
+    "fin": 166.833
+  },
+  {
+    "mot": "le",
+    "phrase": 32,
+    "debut": 166.833,
+    "fin": 166.953
+  },
+  {
+    "mot": "plus",
+    "phrase": 32,
+    "debut": 166.953,
+    "fin": 167.153
+  },
+  {
+    "mot": "au",
+    "phrase": 32,
+    "debut": 167.153,
+    "fin": 167.353
+  },
+  {
+    "mot": "monde.",
+    "phrase": 32,
+    "debut": 167.353,
+    "fin": 167.613
+  },
+  {
+    "mot": "Mais",
+    "phrase": 33,
+    "debut": 167.953,
+    "fin": 168.473
+  },
+  {
+    "mot": "sur",
+    "phrase": 33,
+    "debut": 168.473,
+    "fin": 168.713
+  },
+  {
+    "mot": "le",
+    "phrase": 33,
+    "debut": 168.713,
+    "fin": 168.833
+  },
+  {
+    "mot": "terrain,",
+    "phrase": 33,
+    "debut": 168.833,
+    "fin": 169.113
+  },
+  {
+    "mot": "dans",
+    "phrase": 33,
+    "debut": 169.433,
+    "fin": 169.613
+  },
+  {
+    "mot": "les",
+    "phrase": 33,
+    "debut": 169.613,
+    "fin": 169.793
+  },
+  {
+    "mot": "champs",
+    "phrase": 33,
+    "debut": 169.793,
+    "fin": 169.993
+  },
+  {
+    "mot": "du",
+    "phrase": 33,
+    "debut": 169.993,
+    "fin": 170.093
+  },
+  {
+    "mot": "Kent",
+    "phrase": 33,
+    "debut": 170.093,
+    "fin": 170.393
+  },
+  {
+    "mot": "face",
+    "phrase": 33,
+    "debut": 170.393,
+    "fin": 170.693
+  },
+  {
+    "mot": "au",
+    "phrase": 33,
+    "debut": 170.693,
+    "fin": 170.833
+  },
+  {
+    "mot": "Pas-de-Calais,",
+    "phrase": 33,
+    "debut": 170.833,
+    "fin": 171.733
+  },
+  {
+    "mot": "le",
+    "phrase": 33,
+    "debut": 171.733,
+    "fin": 171.893
+  },
+  {
+    "mot": "gigantisme",
+    "phrase": 33,
+    "debut": 171.893,
+    "fin": 172.513
+  },
+  {
+    "mot": "prend",
+    "phrase": 33,
+    "debut": 172.513,
+    "fin": 172.753
+  },
+  {
+    "mot": "une",
+    "phrase": 33,
+    "debut": 172.753,
+    "fin": 172.913
+  },
+  {
+    "mot": "tournure",
+    "phrase": 33,
+    "debut": 172.913,
+    "fin": 173.353
+  },
+  {
+    "mot": "surréaliste.",
+    "phrase": 33,
+    "debut": 173.353,
+    "fin": 174.133
+  },
+  {
+    "mot": "Des",
+    "phrase": 34,
+    "debut": 174.493,
+    "fin": 174.733
+  },
+  {
+    "mot": "centaines",
+    "phrase": 34,
+    "debut": 174.733,
+    "fin": 175.253
+  },
+  {
+    "mot": "de",
+    "phrase": 34,
+    "debut": 175.253,
+    "fin": 175.413
+  },
+  {
+    "mot": "chars",
+    "phrase": 34,
+    "debut": 175.413,
+    "fin": 175.653
+  },
+  {
+    "mot": "Sherman",
+    "phrase": 34,
+    "debut": 175.653,
+    "fin": 175.993
+  },
+  {
+    "mot": "surgissent",
+    "phrase": 34,
+    "debut": 175.993,
+    "fin": 176.633
+  },
+  {
+    "mot": "de",
+    "phrase": 34,
+    "debut": 176.633,
+    "fin": 176.753
+  },
+  {
+    "mot": "nulle",
+    "phrase": 34,
+    "debut": 176.753,
+    "fin": 176.993
+  },
+  {
+    "mot": "part.",
+    "phrase": 34,
+    "debut": 176.993,
+    "fin": 177.193
+  },
+  {
+    "mot": "Ils",
+    "phrase": 35,
+    "debut": 177.413,
+    "fin": 177.793
+  },
+  {
+    "mot": "sont",
+    "phrase": 35,
+    "debut": 177.793,
+    "fin": 177.973
+  },
+  {
+    "mot": "en",
+    "phrase": 35,
+    "debut": 177.973,
+    "fin": 178.133
+  },
+  {
+    "mot": "caoutchouc",
+    "phrase": 35,
+    "debut": 178.133,
+    "fin": 178.593
+  },
+  {
+    "mot": "gonflable,",
+    "phrase": 35,
+    "debut": 178.593,
+    "fin": 179.093
+  },
+  {
+    "mot": "et",
+    "phrase": 35,
+    "debut": 179.093,
+    "fin": 179.453
+  },
+  {
+    "mot": "quatre",
+    "phrase": 35,
+    "debut": 179.453,
+    "fin": 179.693
+  },
+  {
+    "mot": "hommes",
+    "phrase": 35,
+    "debut": 179.693,
+    "fin": 179.873
+  },
+  {
+    "mot": "suffisent",
+    "phrase": 35,
+    "debut": 179.873,
+    "fin": 180.273
+  },
+  {
+    "mot": "pour",
+    "phrase": 35,
+    "debut": 180.273,
+    "fin": 180.433
+  },
+  {
+    "mot": "en",
+    "phrase": 35,
+    "debut": 180.433,
+    "fin": 180.573
+  },
+  {
+    "mot": "soulever",
+    "phrase": 35,
+    "debut": 180.573,
+    "fin": 180.833
+  },
+  {
+    "mot": "un.",
+    "phrase": 35,
+    "debut": 180.833,
+    "fin": 181.013
+  },
+  {
+    "mot": "À",
+    "phrase": 36,
+    "debut": 181.493,
+    "fin": 181.733
+  },
+  {
+    "mot": "côté",
+    "phrase": 36,
+    "debut": 181.733,
+    "fin": 181.973
+  },
+  {
+    "mot": "d'eux,",
+    "phrase": 36,
+    "debut": 181.973,
+    "fin": 182.493
+  },
+  {
+    "mot": "des",
+    "phrase": 36,
+    "debut": 182.493,
+    "fin": 182.633
+  },
+  {
+    "mot": "escadrilles",
+    "phrase": 36,
+    "debut": 182.633,
+    "fin": 183.093
+  },
+  {
+    "mot": "d'avions",
+    "phrase": 36,
+    "debut": 183.093,
+    "fin": 183.453
+  },
+  {
+    "mot": "en",
+    "phrase": 36,
+    "debut": 183.453,
+    "fin": 183.613
+  },
+  {
+    "mot": "contreplaqué",
+    "phrase": 36,
+    "debut": 183.613,
+    "fin": 184.173
+  },
+  {
+    "mot": "attendent",
+    "phrase": 36,
+    "debut": 184.173,
+    "fin": 184.573
+  },
+  {
+    "mot": "sur",
+    "phrase": 36,
+    "debut": 184.573,
+    "fin": 184.733
+  },
+  {
+    "mot": "de",
+    "phrase": 36,
+    "debut": 184.733,
+    "fin": 184.853
+  },
+  {
+    "mot": "fausses",
+    "phrase": 36,
+    "debut": 184.853,
+    "fin": 185.193
+  },
+  {
+    "mot": "pistes",
+    "phrase": 36,
+    "debut": 185.193,
+    "fin": 185.433
+  },
+  {
+    "mot": "d'atterrissage.",
+    "phrase": 36,
+    "debut": 185.433,
+    "fin": 186.533
+  },
+  {
+    "mot": "Rien",
+    "phrase": 37,
+    "debut": 186.533,
+    "fin": 186.853
+  },
+  {
+    "mot": "n'est",
+    "phrase": 37,
+    "debut": 186.853,
+    "fin": 187.013
+  },
+  {
+    "mot": "laissé",
+    "phrase": 37,
+    "debut": 187.013,
+    "fin": 187.253
+  },
+  {
+    "mot": "au",
+    "phrase": 37,
+    "debut": 187.253,
+    "fin": 187.373
+  },
+  {
+    "mot": "hasard",
+    "phrase": 37,
+    "debut": 187.373,
+    "fin": 187.693
+  },
+  {
+    "mot": "pour",
+    "phrase": 37,
+    "debut": 187.693,
+    "fin": 187.873
+  },
+  {
+    "mot": "berger",
+    "phrase": 37,
+    "debut": 187.873,
+    "fin": 188.193
+  },
+  {
+    "mot": "la",
+    "phrase": 37,
+    "debut": 188.193,
+    "fin": 188.333
+  },
+  {
+    "mot": "Luftwaffe.",
+    "phrase": 37,
+    "debut": 188.333,
+    "fin": 188.833
+  },
+  {
+    "mot": "Des",
+    "phrase": 38,
+    "debut": 189.133,
+    "fin": 189.613
+  },
+  {
+    "mot": "bulldozers",
+    "phrase": 38,
+    "debut": 189.613,
+    "fin": 190.153
+  },
+  {
+    "mot": "parcourent",
+    "phrase": 38,
+    "debut": 190.153,
+    "fin": 190.553
+  },
+  {
+    "mot": "la",
+    "phrase": 38,
+    "debut": 190.553,
+    "fin": 190.673
+  },
+  {
+    "mot": "boue",
+    "phrase": 38,
+    "debut": 190.673,
+    "fin": 190.853
+  },
+  {
+    "mot": "pour",
+    "phrase": 38,
+    "debut": 190.853,
+    "fin": 191.033
+  },
+  {
+    "mot": "imprimer",
+    "phrase": 38,
+    "debut": 191.033,
+    "fin": 191.433
+  },
+  {
+    "mot": "de",
+    "phrase": 38,
+    "debut": 191.433,
+    "fin": 191.573
+  },
+  {
+    "mot": "fausses",
+    "phrase": 38,
+    "debut": 191.573,
+    "fin": 191.873
+  },
+  {
+    "mot": "traces",
+    "phrase": 38,
+    "debut": 191.873,
+    "fin": 191.993
+  },
+  {
+    "mot": "de",
+    "phrase": 38,
+    "debut": 191.993,
+    "fin": 192.173
+  },
+  {
+    "mot": "chenilles",
+    "phrase": 38,
+    "debut": 192.173,
+    "fin": 192.473
+  },
+  {
+    "mot": "de",
+    "phrase": 38,
+    "debut": 192.473,
+    "fin": 192.613
+  },
+  {
+    "mot": "blindés",
+    "phrase": 38,
+    "debut": 192.613,
+    "fin": 192.933
+  },
+  {
+    "mot": "lourds.",
+    "phrase": 38,
+    "debut": 192.933,
+    "fin": 193.293
+  },
+  {
+    "mot": "Les",
+    "phrase": 39,
+    "debut": 193.673,
+    "fin": 194.053
+  },
+  {
+    "mot": "ingénieurs",
+    "phrase": 39,
+    "debut": 194.053,
+    "fin": 194.533
+  },
+  {
+    "mot": "construisent",
+    "phrase": 39,
+    "debut": 194.533,
+    "fin": 195.013
+  },
+  {
+    "mot": "de",
+    "phrase": 39,
+    "debut": 195.013,
+    "fin": 195.133
+  },
+  {
+    "mot": "faux",
+    "phrase": 39,
+    "debut": 195.133,
+    "fin": 195.353
+  },
+  {
+    "mot": "oléoducs",
+    "phrase": 39,
+    "debut": 195.353,
+    "fin": 195.933
+  },
+  {
+    "mot": "d'eaux",
+    "phrase": 39,
+    "debut": 195.933,
+    "fin": 196.178
+  },
+  {
+    "mot": "usées",
+    "phrase": 39,
+    "debut": 196.178,
+    "fin": 196.393
+  },
+  {
+    "mot": "et",
+    "phrase": 39,
+    "debut": 196.393,
+    "fin": 196.773
+  },
+  {
+    "mot": "des",
+    "phrase": 39,
+    "debut": 196.773,
+    "fin": 196.933
+  },
+  {
+    "mot": "hôpitaux",
+    "phrase": 39,
+    "debut": 196.933,
+    "fin": 197.293
+  },
+  {
+    "mot": "de",
+    "phrase": 39,
+    "debut": 197.293,
+    "fin": 197.413
+  },
+  {
+    "mot": "campagne",
+    "phrase": 39,
+    "debut": 197.413,
+    "fin": 197.833
+  },
+  {
+    "mot": "déserts.",
+    "phrase": 39,
+    "debut": 197.833,
+    "fin": 198.773
+  },
+  {
+    "mot": "Des",
+    "phrase": 40,
+    "debut": 198.773,
+    "fin": 198.973
+  },
+  {
+    "mot": "haut-parleurs",
+    "phrase": 40,
+    "debut": 198.973,
+    "fin": 199.473
+  },
+  {
+    "mot": "dissimulés",
+    "phrase": 40,
+    "debut": 199.473,
+    "fin": 199.973
+  },
+  {
+    "mot": "dans",
+    "phrase": 40,
+    "debut": 199.973,
+    "fin": 200.093
+  },
+  {
+    "mot": "les",
+    "phrase": 40,
+    "debut": 200.093,
+    "fin": 200.233
+  },
+  {
+    "mot": "haies",
+    "phrase": 40,
+    "debut": 200.233,
+    "fin": 200.433
+  },
+  {
+    "mot": "diffusent",
+    "phrase": 40,
+    "debut": 200.433,
+    "fin": 200.833
+  },
+  {
+    "mot": "en",
+    "phrase": 40,
+    "debut": 200.833,
+    "fin": 200.973
+  },
+  {
+    "mot": "boucle",
+    "phrase": 40,
+    "debut": 200.973,
+    "fin": 201.173
+  },
+  {
+    "mot": "des",
+    "phrase": 40,
+    "debut": 201.173,
+    "fin": 201.313
+  },
+  {
+    "mot": "bruits",
+    "phrase": 40,
+    "debut": 201.313,
+    "fin": 201.573
+  },
+  {
+    "mot": "assourdissants",
+    "phrase": 40,
+    "debut": 201.573,
+    "fin": 202.173
+  },
+  {
+    "mot": "de",
+    "phrase": 40,
+    "debut": 202.173,
+    "fin": 202.313
+  },
+  {
+    "mot": "moteurs",
+    "phrase": 40,
+    "debut": 202.313,
+    "fin": 202.613
+  },
+  {
+    "mot": "de",
+    "phrase": 40,
+    "debut": 202.613,
+    "fin": 202.733
+  },
+  {
+    "mot": "chars",
+    "phrase": 40,
+    "debut": 202.733,
+    "fin": 202.973
+  },
+  {
+    "mot": "et",
+    "phrase": 40,
+    "debut": 202.973,
+    "fin": 203.413
+  },
+  {
+    "mot": "de",
+    "phrase": 40,
+    "debut": 203.413,
+    "fin": 203.573
+  },
+  {
+    "mot": "va-va-nu-pieds",
+    "phrase": 40,
+    "debut": 203.573,
+    "fin": 203.973
+  },
+  {
+    "mot": "en",
+    "phrase": 40,
+    "debut": 203.973,
+    "fin": 204.113
+  },
+  {
+    "mot": "manœuvre.",
+    "phrase": 40,
+    "debut": 204.113,
+    "fin": 204.553
+  },
+  {
+    "mot": "Dans",
+    "phrase": 41,
+    "debut": 204.833,
+    "fin": 205.233
+  },
+  {
+    "mot": "les",
+    "phrase": 41,
+    "debut": 205.233,
+    "fin": 205.413
+  },
+  {
+    "mot": "airs,",
+    "phrase": 41,
+    "debut": 205.413,
+    "fin": 205.773
+  },
+  {
+    "mot": "la",
+    "phrase": 41,
+    "debut": 205.953,
+    "fin": 206.033
+  },
+  {
+    "mot": "guerre",
+    "phrase": 41,
+    "debut": 206.033,
+    "fin": 206.233
+  },
+  {
+    "mot": "des",
+    "phrase": 41,
+    "debut": 206.233,
+    "fin": 206.413
+  },
+  {
+    "mot": "ondes",
+    "phrase": 41,
+    "debut": 206.413,
+    "fin": 206.653
+  },
+  {
+    "mot": "bat",
+    "phrase": 41,
+    "debut": 206.653,
+    "fin": 206.813
+  },
+  {
+    "mot": "son",
+    "phrase": 41,
+    "debut": 206.813,
+    "fin": 206.973
+  },
+  {
+    "mot": "plein.",
+    "phrase": 41,
+    "debut": 206.973,
+    "fin": 207.193
+  },
+  {
+    "mot": "Un",
+    "phrase": 42,
+    "debut": 207.733,
+    "fin": 207.933
+  },
+  {
+    "mot": "faux",
+    "phrase": 42,
+    "debut": 207.933,
+    "fin": 208.053
+  },
+  {
+    "mot": "trafic",
+    "phrase": 42,
+    "debut": 208.053,
+    "fin": 208.393
+  },
+  {
+    "mot": "radio",
+    "phrase": 42,
+    "debut": 208.393,
+    "fin": 208.653
+  },
+  {
+    "mot": "simule",
+    "phrase": 42,
+    "debut": 208.653,
+    "fin": 209.053
+  },
+  {
+    "mot": "jour",
+    "phrase": 42,
+    "debut": 209.053,
+    "fin": 209.193
+  },
+  {
+    "mot": "et",
+    "phrase": 42,
+    "debut": 209.193,
+    "fin": 209.333
+  },
+  {
+    "mot": "nuit",
+    "phrase": 42,
+    "debut": 209.333,
+    "fin": 209.493
+  },
+  {
+    "mot": "les",
+    "phrase": 42,
+    "debut": 209.493,
+    "fin": 209.693
+  },
+  {
+    "mot": "ordres,",
+    "phrase": 42,
+    "debut": 209.693,
+    "fin": 210.013
+  },
+  {
+    "mot": "les",
+    "phrase": 42,
+    "debut": 210.213,
+    "fin": 210.393
+  },
+  {
+    "mot": "disputes",
+    "phrase": 42,
+    "debut": 210.393,
+    "fin": 210.733
+  },
+  {
+    "mot": "d'officiers",
+    "phrase": 42,
+    "debut": 210.733,
+    "fin": 211.253
+  },
+  {
+    "mot": "et",
+    "phrase": 42,
+    "debut": 211.253,
+    "fin": 211.593
+  },
+  {
+    "mot": "les",
+    "phrase": 42,
+    "debut": 211.593,
+    "fin": 211.713
+  },
+  {
+    "mot": "mouvements",
+    "phrase": 42,
+    "debut": 211.713,
+    "fin": 212.033
+  },
+  {
+    "mot": "de",
+    "phrase": 42,
+    "debut": 212.033,
+    "fin": 212.153
+  },
+  {
+    "mot": "troupes",
+    "phrase": 42,
+    "debut": 212.153,
+    "fin": 212.433
+  },
+  {
+    "mot": "de",
+    "phrase": 42,
+    "debut": 212.433,
+    "fin": 212.573
+  },
+  {
+    "mot": "tout",
+    "phrase": 42,
+    "debut": 212.573,
+    "fin": 212.753
+  },
+  {
+    "mot": "un",
+    "phrase": 42,
+    "debut": 212.753,
+    "fin": 212.933
+  },
+  {
+    "mot": "corps",
+    "phrase": 42,
+    "debut": 212.933,
+    "fin": 213.093
+  },
+  {
+    "mot": "d'armée.",
+    "phrase": 42,
+    "debut": 213.093,
+    "fin": 213.973
+  },
+  {
+    "mot": "Ces",
+    "phrase": 43,
+    "debut": 213.973,
+    "fin": 214.233
+  },
+  {
+    "mot": "messages",
+    "phrase": 43,
+    "debut": 214.233,
+    "fin": 214.573
+  },
+  {
+    "mot": "sont",
+    "phrase": 43,
+    "debut": 214.573,
+    "fin": 214.753
+  },
+  {
+    "mot": "spécialement",
+    "phrase": 43,
+    "debut": 214.753,
+    "fin": 215.253
+  },
+  {
+    "mot": "émis",
+    "phrase": 43,
+    "debut": 215.253,
+    "fin": 215.473
+  },
+  {
+    "mot": "pour",
+    "phrase": 43,
+    "debut": 215.473,
+    "fin": 215.673
+  },
+  {
+    "mot": "être",
+    "phrase": 43,
+    "debut": 215.673,
+    "fin": 215.813
+  },
+  {
+    "mot": "interceptés",
+    "phrase": 43,
+    "debut": 215.813,
+    "fin": 216.353
+  },
+  {
+    "mot": "par",
+    "phrase": 43,
+    "debut": 216.353,
+    "fin": 216.493
+  },
+  {
+    "mot": "les",
+    "phrase": 43,
+    "debut": 216.493,
+    "fin": 216.633
+  },
+  {
+    "mot": "stations",
+    "phrase": 43,
+    "debut": 216.633,
+    "fin": 216.893
+  },
+  {
+    "mot": "d'écoute",
+    "phrase": 43,
+    "debut": 216.893,
+    "fin": 217.253
+  },
+  {
+    "mot": "allemandes.",
+    "phrase": 43,
+    "debut": 217.253,
+    "fin": 217.733
+  },
+  {
+    "mot": "Pourtant,",
+    "phrase": 44,
+    "debut": 218.193,
+    "fin": 218.593
+  },
+  {
+    "mot": "des",
+    "phrase": 44,
+    "debut": 218.793,
+    "fin": 219.073
+  },
+  {
+    "mot": "décors",
+    "phrase": 44,
+    "debut": 219.073,
+    "fin": 219.373
+  },
+  {
+    "mot": "de",
+    "phrase": 44,
+    "debut": 219.373,
+    "fin": 219.473
+  },
+  {
+    "mot": "théâtre",
+    "phrase": 44,
+    "debut": 219.473,
+    "fin": 219.833
+  },
+  {
+    "mot": "ne",
+    "phrase": 44,
+    "debut": 219.833,
+    "fin": 219.953
+  },
+  {
+    "mot": "suffisent",
+    "phrase": 44,
+    "debut": 219.953,
+    "fin": 220.293
+  },
+  {
+    "mot": "pas",
+    "phrase": 44,
+    "debut": 220.293,
+    "fin": 220.413
+  },
+  {
+    "mot": "à",
+    "phrase": 44,
+    "debut": 220.413,
+    "fin": 220.533
+  },
+  {
+    "mot": "tromper",
+    "phrase": 44,
+    "debut": 220.533,
+    "fin": 220.813
+  },
+  {
+    "mot": "les",
+    "phrase": 44,
+    "debut": 220.813,
+    "fin": 220.993
+  },
+  {
+    "mot": "espions",
+    "phrase": 44,
+    "debut": 220.993,
+    "fin": 221.273
+  },
+  {
+    "mot": "ennemis",
+    "phrase": 44,
+    "debut": 221.273,
+    "fin": 221.573
+  },
+  {
+    "mot": "sur",
+    "phrase": 44,
+    "debut": 221.573,
+    "fin": 221.733
+  },
+  {
+    "mot": "le",
+    "phrase": 44,
+    "debut": 221.733,
+    "fin": 221.833
+  },
+  {
+    "mot": "sol",
+    "phrase": 44,
+    "debut": 221.833,
+    "fin": 222.013
+  },
+  {
+    "mot": "anglais...",
+    "phrase": 44,
+    "debut": 222.013,
+    "fin": 222.313
+  },
+  {
+    "mot": "...à",
+    "phrase": 45,
+    "debut": 222.553,
+    "fin": 222.913
+  },
+  {
+    "mot": "moins",
+    "phrase": 45,
+    "debut": 222.913,
+    "fin": 223.093
+  },
+  {
+    "mot": "que",
+    "phrase": 45,
+    "debut": 223.093,
+    "fin": 223.253
+  },
+  {
+    "mot": "le",
+    "phrase": 45,
+    "debut": 223.253,
+    "fin": 223.373
+  },
+  {
+    "mot": "chef",
+    "phrase": 45,
+    "debut": 223.373,
+    "fin": 223.613
+  },
+  {
+    "mot": "de",
+    "phrase": 45,
+    "debut": 223.613,
+    "fin": 223.753
+  },
+  {
+    "mot": "ces",
+    "phrase": 45,
+    "debut": 223.753,
+    "fin": 223.953
+  },
+  {
+    "mot": "espions",
+    "phrase": 45,
+    "debut": 223.953,
+    "fin": 224.313
+  },
+  {
+    "mot": "ne",
+    "phrase": 45,
+    "debut": 224.313,
+    "fin": 224.733
+  },
+  {
+    "mot": "travaille",
+    "phrase": 45,
+    "debut": 224.733,
+    "fin": 225.033
+  },
+  {
+    "mot": "pour",
+    "phrase": 45,
+    "debut": 225.033,
+    "fin": 225.273
+  },
+  {
+    "mot": "vous.",
+    "phrase": 45,
+    "debut": 225.273,
+    "fin": 225.473
+  },
+  {
+    "mot": "Pendant",
+    "phrase": 46,
+    "debut": 225.944,
+    "fin": 226.284
+  },
+  {
+    "mot": "que",
+    "phrase": 46,
+    "debut": 226.284,
+    "fin": 226.464
+  },
+  {
+    "mot": "les",
+    "phrase": 46,
+    "debut": 226.464,
+    "fin": 226.684
+  },
+  {
+    "mot": "Alliés",
+    "phrase": 46,
+    "debut": 226.684,
+    "fin": 227.064
+  },
+  {
+    "mot": "assemblent",
+    "phrase": 46,
+    "debut": 227.064,
+    "fin": 227.744
+  },
+  {
+    "mot": "cette",
+    "phrase": 46,
+    "debut": 227.744,
+    "fin": 227.964
+  },
+  {
+    "mot": "armée",
+    "phrase": 46,
+    "debut": 227.964,
+    "fin": 228.284
+  },
+  {
+    "mot": "de",
+    "phrase": 46,
+    "debut": 228.284,
+    "fin": 228.424
+  },
+  {
+    "mot": "contreplaqué,",
+    "phrase": 46,
+    "debut": 228.424,
+    "fin": 229.284
+  },
+  {
+    "mot": "un",
+    "phrase": 46,
+    "debut": 229.284,
+    "fin": 229.724
+  },
+  {
+    "mot": "homme",
+    "phrase": 46,
+    "debut": 229.724,
+    "fin": 229.984
+  },
+  {
+    "mot": "s'installe",
+    "phrase": 46,
+    "debut": 229.984,
+    "fin": 230.504
+  },
+  {
+    "mot": "à",
+    "phrase": 46,
+    "debut": 230.504,
+    "fin": 230.604
+  },
+  {
+    "mot": "Lisbonne.",
+    "phrase": 46,
+    "debut": 230.604,
+    "fin": 231.104
+  },
+  {
+    "mot": "Il",
+    "phrase": 47,
+    "debut": 231.324,
+    "fin": 231.864
+  },
+  {
+    "mot": "s'appelle",
+    "phrase": 47,
+    "debut": 231.864,
+    "fin": 232.284
+  },
+  {
+    "mot": "Juan",
+    "phrase": 47,
+    "debut": 232.284,
+    "fin": 232.844
+  },
+  {
+    "mot": "Pujol",
+    "phrase": 47,
+    "debut": 232.844,
+    "fin": 233.304
+  },
+  {
+    "mot": "García,",
+    "phrase": 47,
+    "debut": 233.304,
+    "fin": 233.664
+  },
+  {
+    "mot": "un",
+    "phrase": 47,
+    "debut": 234.064,
+    "fin": 234.364
+  },
+  {
+    "mot": "Espagnol",
+    "phrase": 47,
+    "debut": 234.364,
+    "fin": 234.884
+  },
+  {
+    "mot": "sans",
+    "phrase": 47,
+    "debut": 234.884,
+    "fin": 235.064
+  },
+  {
+    "mot": "la",
+    "phrase": 47,
+    "debut": 235.064,
+    "fin": 235.204
+  },
+  {
+    "mot": "moindre",
+    "phrase": 47,
+    "debut": 235.204,
+    "fin": 235.484
+  },
+  {
+    "mot": "formation",
+    "phrase": 47,
+    "debut": 235.484,
+    "fin": 236.004
+  },
+  {
+    "mot": "militaire",
+    "phrase": 47,
+    "debut": 236.004,
+    "fin": 236.604
+  },
+  {
+    "mot": "qui",
+    "phrase": 47,
+    "debut": 236.604,
+    "fin": 237.044
+  },
+  {
+    "mot": "voue",
+    "phrase": 47,
+    "debut": 237.044,
+    "fin": 237.284
+  },
+  {
+    "mot": "une",
+    "phrase": 47,
+    "debut": 237.284,
+    "fin": 237.504
+  },
+  {
+    "mot": "haine",
+    "phrase": 47,
+    "debut": 237.504,
+    "fin": 237.764
+  },
+  {
+    "mot": "absolue",
+    "phrase": 47,
+    "debut": 237.764,
+    "fin": 238.364
+  },
+  {
+    "mot": "au",
+    "phrase": 47,
+    "debut": 238.364,
+    "fin": 238.544
+  },
+  {
+    "mot": "fascisme.",
+    "phrase": 47,
+    "debut": 238.544,
+    "fin": 239.064
+  },
+  {
+    "mot": "Il",
+    "phrase": 48,
+    "debut": 239.264,
+    "fin": 239.844
+  },
+  {
+    "mot": "contacte",
+    "phrase": 48,
+    "debut": 239.844,
+    "fin": 240.364
+  },
+  {
+    "mot": "les",
+    "phrase": 48,
+    "debut": 240.364,
+    "fin": 240.504
+  },
+  {
+    "mot": "services",
+    "phrase": 48,
+    "debut": 240.504,
+    "fin": 240.884
+  },
+  {
+    "mot": "secrets",
+    "phrase": 48,
+    "debut": 240.884,
+    "fin": 241.204
+  },
+  {
+    "mot": "britanniques",
+    "phrase": 48,
+    "debut": 241.204,
+    "fin": 241.744
+  },
+  {
+    "mot": "pour",
+    "phrase": 48,
+    "debut": 241.744,
+    "fin": 241.944
+  },
+  {
+    "mot": "proposer",
+    "phrase": 48,
+    "debut": 241.944,
+    "fin": 242.384
+  },
+  {
+    "mot": "ses",
+    "phrase": 48,
+    "debut": 242.384,
+    "fin": 242.504
+  },
+  {
+    "mot": "services,",
+    "phrase": 48,
+    "debut": 242.504,
+    "fin": 242.884
+  },
+  {
+    "mot": "mais",
+    "phrase": 48,
+    "debut": 243.064,
+    "fin": 243.464
+  },
+  {
+    "mot": "ses",
+    "phrase": 48,
+    "debut": 243.464,
+    "fin": 243.644
+  },
+  {
+    "mot": "premières",
+    "phrase": 48,
+    "debut": 243.644,
+    "fin": 243.964
+  },
+  {
+    "mot": "offres",
+    "phrase": 48,
+    "debut": 243.964,
+    "fin": 244.264
+  },
+  {
+    "mot": "sont",
+    "phrase": 48,
+    "debut": 244.264,
+    "fin": 244.424
+  },
+  {
+    "mot": "d'abord",
+    "phrase": 48,
+    "debut": 244.424,
+    "fin": 244.684
+  },
+  {
+    "mot": "déclinées.",
+    "phrase": 48,
+    "debut": 244.684,
+    "fin": 245.124
+  },
+  {
+    "mot": "Qu'à",
+    "phrase": 49,
+    "debut": 245.124,
+    "fin": 246.004
+  },
+  {
+    "mot": "cela",
+    "phrase": 49,
+    "debut": 246.004,
+    "fin": 246.164
+  },
+  {
+    "mot": "ne",
+    "phrase": 49,
+    "debut": 246.164,
+    "fin": 246.324
+  },
+  {
+    "mot": "tienne,",
+    "phrase": 49,
+    "debut": 246.324,
+    "fin": 246.564
+  },
+  {
+    "mot": "Pujol",
+    "phrase": 49,
+    "debut": 246.804,
+    "fin": 247.224
+  },
+  {
+    "mot": "contacte",
+    "phrase": 49,
+    "debut": 247.224,
+    "fin": 247.764
+  },
+  {
+    "mot": "l'Abwehr,",
+    "phrase": 49,
+    "debut": 247.764,
+    "fin": 248.424
+  },
+  {
+    "mot": "le",
+    "phrase": 49,
+    "debut": 248.424,
+    "fin": 248.704
+  },
+  {
+    "mot": "service",
+    "phrase": 49,
+    "debut": 248.704,
+    "fin": 249.084
+  },
+  {
+    "mot": "de",
+    "phrase": 49,
+    "debut": 249.084,
+    "fin": 249.224
+  },
+  {
+    "mot": "renseignement",
+    "phrase": 49,
+    "debut": 249.224,
+    "fin": 249.764
+  },
+  {
+    "mot": "de",
+    "phrase": 49,
+    "debut": 249.764,
+    "fin": 249.904
+  },
+  {
+    "mot": "l'Allemagne",
+    "phrase": 49,
+    "debut": 249.904,
+    "fin": 250.284
+  },
+  {
+    "mot": "nazie",
+    "phrase": 49,
+    "debut": 250.284,
+    "fin": 250.564
+  },
+  {
+    "mot": "stationné",
+    "phrase": 49,
+    "debut": 250.564,
+    "fin": 251.104
+  },
+  {
+    "mot": "au",
+    "phrase": 49,
+    "debut": 251.104,
+    "fin": 251.244
+  },
+  {
+    "mot": "Portugal.",
+    "phrase": 49,
+    "debut": 251.244,
+    "fin": 251.564
+  },
+  {
+    "mot": "Il",
+    "phrase": 50,
+    "debut": 252.024,
+    "fin": 252.464
+  },
+  {
+    "mot": "se",
+    "phrase": 50,
+    "debut": 252.464,
+    "fin": 252.624
+  },
+  {
+    "mot": "fait",
+    "phrase": 50,
+    "debut": 252.624,
+    "fin": 252.784
+  },
+  {
+    "mot": "passer",
+    "phrase": 50,
+    "debut": 252.784,
+    "fin": 253.024
+  },
+  {
+    "mot": "pour",
+    "phrase": 50,
+    "debut": 253.024,
+    "fin": 253.184
+  },
+  {
+    "mot": "un",
+    "phrase": 50,
+    "debut": 253.184,
+    "fin": 253.324
+  },
+  {
+    "mot": "fanatique",
+    "phrase": 50,
+    "debut": 253.324,
+    "fin": 253.764
+  },
+  {
+    "mot": "pro-nazi",
+    "phrase": 50,
+    "debut": 253.764,
+    "fin": 254.244
+  },
+  {
+    "mot": "prêt",
+    "phrase": 50,
+    "debut": 254.244,
+    "fin": 254.684
+  },
+  {
+    "mot": "à",
+    "phrase": 50,
+    "debut": 254.684,
+    "fin": 254.844
+  },
+  {
+    "mot": "tout",
+    "phrase": 50,
+    "debut": 254.844,
+    "fin": 254.984
+  },
+  {
+    "mot": "pour",
+    "phrase": 50,
+    "debut": 254.984,
+    "fin": 255.164
+  },
+  {
+    "mot": "servir",
+    "phrase": 50,
+    "debut": 255.164,
+    "fin": 255.484
+  },
+  {
+    "mot": "le",
+    "phrase": 50,
+    "debut": 255.484,
+    "fin": 255.624
+  },
+  {
+    "mot": "Reich",
+    "phrase": 50,
+    "debut": 255.624,
+    "fin": 255.864
+  },
+  {
+    "mot": "et",
+    "phrase": 50,
+    "debut": 255.864,
+    "fin": 256.284
+  },
+  {
+    "mot": "intègre",
+    "phrase": 50,
+    "debut": 256.284,
+    "fin": 256.724
+  },
+  {
+    "mot": "l'espionnage",
+    "phrase": 50,
+    "debut": 256.724,
+    "fin": 257.224
+  },
+  {
+    "mot": "allemand",
+    "phrase": 50,
+    "debut": 257.224,
+    "fin": 257.524
+  },
+  {
+    "mot": "sous",
+    "phrase": 50,
+    "debut": 257.524,
+    "fin": 257.724
+  },
+  {
+    "mot": "le",
+    "phrase": 50,
+    "debut": 257.724,
+    "fin": 257.844
+  },
+  {
+    "mot": "nom",
+    "phrase": 50,
+    "debut": 257.844,
+    "fin": 257.944
+  },
+  {
+    "mot": "de",
+    "phrase": 50,
+    "debut": 257.944,
+    "fin": 258.084
+  },
+  {
+    "mot": "code",
+    "phrase": 50,
+    "debut": 258.084,
+    "fin": 258.324
+  },
+  {
+    "mot": "Arabel.",
+    "phrase": 50,
+    "debut": 258.324,
+    "fin": 258.904
+  },
+  {
+    "mot": "En",
+    "phrase": 51,
+    "debut": 259.304,
+    "fin": 259.744
+  },
+  {
+    "mot": "réalité,",
+    "phrase": 51,
+    "debut": 259.744,
+    "fin": 260.104
+  },
+  {
+    "mot": "il",
+    "phrase": 51,
+    "debut": 260.524,
+    "fin": 260.584
+  },
+  {
+    "mot": "n'a",
+    "phrase": 51,
+    "debut": 260.584,
+    "fin": 260.724
+  },
+  {
+    "mot": "pas",
+    "phrase": 51,
+    "debut": 260.724,
+    "fin": 260.844
+  },
+  {
+    "mot": "quitté",
+    "phrase": 51,
+    "debut": 260.844,
+    "fin": 261.124
+  },
+  {
+    "mot": "son",
+    "phrase": 51,
+    "debut": 261.124,
+    "fin": 261.284
+  },
+  {
+    "mot": "bureau",
+    "phrase": 51,
+    "debut": 261.284,
+    "fin": 261.504
+  },
+  {
+    "mot": "de",
+    "phrase": 51,
+    "debut": 261.504,
+    "fin": 261.644
+  },
+  {
+    "mot": "Lisbonne",
+    "phrase": 51,
+    "debut": 261.644,
+    "fin": 262.104
+  },
+  {
+    "mot": "et",
+    "phrase": 51,
+    "debut": 262.104,
+    "fin": 262.424
+  },
+  {
+    "mot": "rédige",
+    "phrase": 51,
+    "debut": 262.424,
+    "fin": 262.804
+  },
+  {
+    "mot": "ses",
+    "phrase": 51,
+    "debut": 262.804,
+    "fin": 262.924
+  },
+  {
+    "mot": "rapports",
+    "phrase": 51,
+    "debut": 262.924,
+    "fin": 263.244
+  },
+  {
+    "mot": "à",
+    "phrase": 51,
+    "debut": 263.244,
+    "fin": 263.364
+  },
+  {
+    "mot": "partir",
+    "phrase": 51,
+    "debut": 263.364,
+    "fin": 263.644
+  },
+  {
+    "mot": "de",
+    "phrase": 51,
+    "debut": 263.644,
+    "fin": 263.804
+  },
+  {
+    "mot": "coupures",
+    "phrase": 51,
+    "debut": 263.804,
+    "fin": 264.124
+  },
+  {
+    "mot": "de",
+    "phrase": 51,
+    "debut": 264.124,
+    "fin": 264.244
+  },
+  {
+    "mot": "presse,",
+    "phrase": 51,
+    "debut": 264.244,
+    "fin": 264.564
+  },
+  {
+    "mot": "de",
+    "phrase": 51,
+    "debut": 264.864,
+    "fin": 264.944
+  },
+  {
+    "mot": "guides",
+    "phrase": 51,
+    "debut": 264.944,
+    "fin": 265.144
+  },
+  {
+    "mot": "touristiques",
+    "phrase": 51,
+    "debut": 265.144,
+    "fin": 265.664
+  },
+  {
+    "mot": "périmés",
+    "phrase": 51,
+    "debut": 265.664,
+    "fin": 266.064
+  },
+  {
+    "mot": "et",
+    "phrase": 51,
+    "debut": 266.064,
+    "fin": 266.284
+  },
+  {
+    "mot": "d'horaires",
+    "phrase": 51,
+    "debut": 266.284,
+    "fin": 266.544
+  },
+  {
+    "mot": "de",
+    "phrase": 51,
+    "debut": 266.544,
+    "fin": 266.684
+  },
+  {
+    "mot": "trains.",
+    "phrase": 51,
+    "debut": 266.684,
+    "fin": 267.284
+  },
+  {
+    "mot": "Le",
+    "phrase": 52,
+    "debut": 267.284,
+    "fin": 267.664
+  },
+  {
+    "mot": "coup",
+    "phrase": 52,
+    "debut": 267.664,
+    "fin": 267.824
+  },
+  {
+    "mot": "de",
+    "phrase": 52,
+    "debut": 267.824,
+    "fin": 267.964
+  },
+  {
+    "mot": "maître",
+    "phrase": 52,
+    "debut": 267.964,
+    "fin": 268.224
+  },
+  {
+    "mot": "absolu",
+    "phrase": 52,
+    "debut": 268.224,
+    "fin": 268.764
+  },
+  {
+    "mot": "de",
+    "phrase": 52,
+    "debut": 268.764,
+    "fin": 268.884
+  },
+  {
+    "mot": "Garbo",
+    "phrase": 52,
+    "debut": 268.884,
+    "fin": 269.224
+  },
+  {
+    "mot": "commence",
+    "phrase": 52,
+    "debut": 269.224,
+    "fin": 269.864
+  },
+  {
+    "mot": "lorsque",
+    "phrase": 52,
+    "debut": 269.864,
+    "fin": 270.164
+  },
+  {
+    "mot": "les",
+    "phrase": 52,
+    "debut": 270.164,
+    "fin": 270.304
+  },
+  {
+    "mot": "Britanniques",
+    "phrase": 52,
+    "debut": 270.304,
+    "fin": 270.744
+  },
+  {
+    "mot": "interceptent",
+    "phrase": 52,
+    "debut": 270.744,
+    "fin": 271.424
+  },
+  {
+    "mot": "enfin",
+    "phrase": 52,
+    "debut": 271.424,
+    "fin": 271.724
+  },
+  {
+    "mot": "ses",
+    "phrase": 52,
+    "debut": 271.724,
+    "fin": 271.924
+  },
+  {
+    "mot": "messages",
+    "phrase": 52,
+    "debut": 271.924,
+    "fin": 272.304
+  },
+  {
+    "mot": "et",
+    "phrase": 52,
+    "debut": 272.304,
+    "fin": 272.684
+  },
+  {
+    "mot": "réalisent",
+    "phrase": 52,
+    "debut": 272.684,
+    "fin": 273.104
+  },
+  {
+    "mot": "son",
+    "phrase": 52,
+    "debut": 273.104,
+    "fin": 273.284
+  },
+  {
+    "mot": "génie.",
+    "phrase": 52,
+    "debut": 273.284,
+    "fin": 273.504
+  },
+  {
+    "mot": "Le",
+    "phrase": 53,
+    "debut": 274.064,
+    "fin": 274.384
+  },
+  {
+    "mot": "MI5",
+    "phrase": 53,
+    "debut": 274.384,
+    "fin": 274.884
+  },
+  {
+    "mot": "le",
+    "phrase": 53,
+    "debut": 274.884,
+    "fin": 275.104
+  },
+  {
+    "mot": "recrute",
+    "phrase": 53,
+    "debut": 275.104,
+    "fin": 275.384
+  },
+  {
+    "mot": "d'urgence",
+    "phrase": 53,
+    "debut": 275.384,
+    "fin": 275.784
+  },
+  {
+    "mot": "et",
+    "phrase": 53,
+    "debut": 275.784,
+    "fin": 276.224
+  },
+  {
+    "mot": "le",
+    "phrase": 53,
+    "debut": 276.224,
+    "fin": 276.344
+  },
+  {
+    "mot": "déménage",
+    "phrase": 53,
+    "debut": 276.344,
+    "fin": 276.744
+  },
+  {
+    "mot": "à",
+    "phrase": 53,
+    "debut": 276.744,
+    "fin": 276.844
+  },
+  {
+    "mot": "Londres",
+    "phrase": 53,
+    "debut": 276.844,
+    "fin": 277.104
+  },
+  {
+    "mot": "pour",
+    "phrase": 53,
+    "debut": 277.104,
+    "fin": 277.264
+  },
+  {
+    "mot": "en",
+    "phrase": 53,
+    "debut": 277.264,
+    "fin": 277.364
+  },
+  {
+    "mot": "faire",
+    "phrase": 53,
+    "debut": 277.364,
+    "fin": 277.484
+  },
+  {
+    "mot": "la",
+    "phrase": 53,
+    "debut": 277.484,
+    "fin": 277.604
+  },
+  {
+    "mot": "pièce",
+    "phrase": 53,
+    "debut": 277.604,
+    "fin": 277.844
+  },
+  {
+    "mot": "maîtresse",
+    "phrase": 53,
+    "debut": 277.844,
+    "fin": 278.224
+  },
+  {
+    "mot": "de",
+    "phrase": 53,
+    "debut": 278.224,
+    "fin": 278.344
+  },
+  {
+    "mot": "leur",
+    "phrase": 53,
+    "debut": 278.344,
+    "fin": 278.464
+  },
+  {
+    "mot": "contre-espionnage.",
+    "phrase": 53,
+    "debut": 278.464,
+    "fin": 279.864
+  },
+  {
+    "mot": "Pendant",
+    "phrase": 54,
+    "debut": 279.864,
+    "fin": 280.124
+  },
+  {
+    "mot": "des",
+    "phrase": 54,
+    "debut": 280.124,
+    "fin": 280.244
+  },
+  {
+    "mot": "mois,",
+    "phrase": 54,
+    "debut": 280.244,
+    "fin": 280.444
+  },
+  {
+    "mot": "Garbo",
+    "phrase": 54,
+    "debut": 280.784,
+    "fin": 281.044
+  },
+  {
+    "mot": "fait",
+    "phrase": 54,
+    "debut": 281.044,
+    "fin": 281.204
+  },
+  {
+    "mot": "croire",
+    "phrase": 54,
+    "debut": 281.204,
+    "fin": 281.424
+  },
+  {
+    "mot": "à",
+    "phrase": 54,
+    "debut": 281.424,
+    "fin": 281.504
+  },
+  {
+    "mot": "Berlin",
+    "phrase": 54,
+    "debut": 281.504,
+    "fin": 281.784
+  },
+  {
+    "mot": "qu'il",
+    "phrase": 54,
+    "debut": 281.784,
+    "fin": 282.024
+  },
+  {
+    "mot": "dirige",
+    "phrase": 54,
+    "debut": 282.024,
+    "fin": 282.324
+  },
+  {
+    "mot": "un",
+    "phrase": 54,
+    "debut": 282.324,
+    "fin": 282.424
+  },
+  {
+    "mot": "réseau",
+    "phrase": 54,
+    "debut": 282.424,
+    "fin": 282.664
+  },
+  {
+    "mot": "de",
+    "phrase": 54,
+    "debut": 282.664,
+    "fin": 282.784
+  },
+  {
+    "mot": "27",
+    "phrase": 54,
+    "debut": 282.784,
+    "fin": 283.184
+  },
+  {
+    "mot": "sous-agents",
+    "phrase": 54,
+    "debut": 283.184,
+    "fin": 283.684
+  },
+  {
+    "mot": "infiltrés",
+    "phrase": 54,
+    "debut": 283.684,
+    "fin": 284.204
+  },
+  {
+    "mot": "partout",
+    "phrase": 54,
+    "debut": 284.204,
+    "fin": 284.544
+  },
+  {
+    "mot": "au",
+    "phrase": 54,
+    "debut": 284.544,
+    "fin": 284.724
+  },
+  {
+    "mot": "Royaume-Uni.",
+    "phrase": 54,
+    "debut": 284.724,
+    "fin": 285.644
+  },
+  {
+    "mot": "Ces",
+    "phrase": 55,
+    "debut": 285.644,
+    "fin": 286.024
+  },
+  {
+    "mot": "27",
+    "phrase": 55,
+    "debut": 286.024,
+    "fin": 286.324
+  },
+  {
+    "mot": "personnages",
+    "phrase": 55,
+    "debut": 286.324,
+    "fin": 286.844
+  },
+  {
+    "mot": "n'existent",
+    "phrase": 55,
+    "debut": 286.844,
+    "fin": 287.484
+  },
+  {
+    "mot": "pas",
+    "phrase": 55,
+    "debut": 287.484,
+    "fin": 287.624
+  },
+  {
+    "mot": "le",
+    "phrase": 55,
+    "debut": 287.624,
+    "fin": 287.744
+  },
+  {
+    "mot": "moins",
+    "phrase": 55,
+    "debut": 287.744,
+    "fin": 287.864
+  },
+  {
+    "mot": "du",
+    "phrase": 55,
+    "debut": 287.864,
+    "fin": 287.964
+  },
+  {
+    "mot": "monde,",
+    "phrase": 55,
+    "debut": 287.964,
+    "fin": 288.164
+  },
+  {
+    "mot": "mais",
+    "phrase": 55,
+    "debut": 288.324,
+    "fin": 288.624
+  },
+  {
+    "mot": "l'Allemagne",
+    "phrase": 55,
+    "debut": 288.624,
+    "fin": 288.984
+  },
+  {
+    "mot": "nazie",
+    "phrase": 55,
+    "debut": 288.984,
+    "fin": 289.284
+  },
+  {
+    "mot": "verse",
+    "phrase": 55,
+    "debut": 289.284,
+    "fin": 289.544
+  },
+  {
+    "mot": "régulièrement",
+    "phrase": 55,
+    "debut": 289.544,
+    "fin": 290.064
+  },
+  {
+    "mot": "leurs",
+    "phrase": 55,
+    "debut": 290.064,
+    "fin": 290.253
+  },
+  {
+    "mot": "salaires",
+    "phrase": 55,
+    "debut": 290.253,
+    "fin": 290.524
+  },
+  {
+    "mot": "à",
+    "phrase": 55,
+    "debut": 290.524,
+    "fin": 290.624
+  },
+  {
+    "mot": "l'espagnol.",
+    "phrase": 55,
+    "debut": 290.624,
+    "fin": 291.344
+  },
+  {
+    "mot": "Sous",
+    "phrase": 56,
+    "debut": 291.344,
+    "fin": 291.864
+  },
+  {
+    "mot": "le",
+    "phrase": 56,
+    "debut": 291.864,
+    "fin": 291.984
+  },
+  {
+    "mot": "contrôle",
+    "phrase": 56,
+    "debut": 291.984,
+    "fin": 292.284
+  },
+  {
+    "mot": "direct",
+    "phrase": 56,
+    "debut": 292.284,
+    "fin": 292.564
+  },
+  {
+    "mot": "de",
+    "phrase": 56,
+    "debut": 292.564,
+    "fin": 292.804
+  },
+  {
+    "mot": "ses",
+    "phrase": 56,
+    "debut": 292.804,
+    "fin": 292.964
+  },
+  {
+    "mot": "agents",
+    "phrase": 56,
+    "debut": 292.964,
+    "fin": 293.164
+  },
+  {
+    "mot": "traitants",
+    "phrase": 56,
+    "debut": 293.164,
+    "fin": 293.464
+  },
+  {
+    "mot": "britanniques,",
+    "phrase": 56,
+    "debut": 293.464,
+    "fin": 293.904
+  },
+  {
+    "mot": "Garbo",
+    "phrase": 56,
+    "debut": 294.244,
+    "fin": 294.544
+  },
+  {
+    "mot": "transmet",
+    "phrase": 56,
+    "debut": 294.544,
+    "fin": 294.924
+  },
+  {
+    "mot": "des",
+    "phrase": 56,
+    "debut": 294.924,
+    "fin": 295.064
+  },
+  {
+    "mot": "centaines",
+    "phrase": 56,
+    "debut": 295.064,
+    "fin": 295.404
+  },
+  {
+    "mot": "de",
+    "phrase": 56,
+    "debut": 295.404,
+    "fin": 295.504
+  },
+  {
+    "mot": "lettres",
+    "phrase": 56,
+    "debut": 295.504,
+    "fin": 295.704
+  },
+  {
+    "mot": "codées",
+    "phrase": 56,
+    "debut": 295.704,
+    "fin": 296.004
+  },
+  {
+    "mot": "à",
+    "phrase": 56,
+    "debut": 296.004,
+    "fin": 296.084
+  },
+  {
+    "mot": "Berlin.",
+    "phrase": 56,
+    "debut": 296.084,
+    "fin": 296.344
+  },
+  {
+    "mot": "Chaque",
+    "phrase": 57,
+    "debut": 296.924,
+    "fin": 297.184
+  },
+  {
+    "mot": "message",
+    "phrase": 57,
+    "debut": 297.184,
+    "fin": 297.504
+  },
+  {
+    "mot": "mélange",
+    "phrase": 57,
+    "debut": 297.504,
+    "fin": 297.884
+  },
+  {
+    "mot": "habilement",
+    "phrase": 57,
+    "debut": 297.884,
+    "fin": 298.324
+  },
+  {
+    "mot": "des",
+    "phrase": 57,
+    "debut": 298.324,
+    "fin": 298.464
+  },
+  {
+    "mot": "vérités",
+    "phrase": 57,
+    "debut": 298.464,
+    "fin": 298.824
+  },
+  {
+    "mot": "anodines",
+    "phrase": 57,
+    "debut": 298.824,
+    "fin": 299.204
+  },
+  {
+    "mot": "périmées",
+    "phrase": 57,
+    "debut": 299.204,
+    "fin": 299.584
+  },
+  {
+    "mot": "et",
+    "phrase": 57,
+    "debut": 299.584,
+    "fin": 299.944
+  },
+  {
+    "mot": "des",
+    "phrase": 57,
+    "debut": 299.944,
+    "fin": 300.084
+  },
+  {
+    "mot": "fausses",
+    "phrase": 57,
+    "debut": 300.084,
+    "fin": 300.344
+  },
+  {
+    "mot": "alertes",
+    "phrase": 57,
+    "debut": 300.344,
+    "fin": 300.624
+  },
+  {
+    "mot": "d'une",
+    "phrase": 57,
+    "debut": 300.624,
+    "fin": 300.804
+  },
+  {
+    "mot": "importance",
+    "phrase": 57,
+    "debut": 300.804,
+    "fin": 301.124
+  },
+  {
+    "mot": "capitale.",
+    "phrase": 57,
+    "debut": 301.124,
+    "fin": 301.624
+  },
+  {
+    "mot": "Berlin",
+    "phrase": 58,
+    "debut": 302.204,
+    "fin": 302.584
+  },
+  {
+    "mot": "a",
+    "phrase": 58,
+    "debut": 302.584,
+    "fin": 302.764
+  },
+  {
+    "mot": "une",
+    "phrase": 58,
+    "debut": 302.764,
+    "fin": 302.904
+  },
+  {
+    "mot": "confiance",
+    "phrase": 58,
+    "debut": 302.904,
+    "fin": 303.284
+  },
+  {
+    "mot": "si",
+    "phrase": 58,
+    "debut": 303.284,
+    "fin": 303.504
+  },
+  {
+    "mot": "absolue",
+    "phrase": 58,
+    "debut": 303.504,
+    "fin": 303.904
+  },
+  {
+    "mot": "en",
+    "phrase": 58,
+    "debut": 303.904,
+    "fin": 303.984
+  },
+  {
+    "mot": "son",
+    "phrase": 58,
+    "debut": 303.984,
+    "fin": 304.124
+  },
+  {
+    "mot": "agent",
+    "phrase": 58,
+    "debut": 304.124,
+    "fin": 304.344
+  },
+  {
+    "mot": "que",
+    "phrase": 58,
+    "debut": 304.344,
+    "fin": 304.724
+  },
+  {
+    "mot": "l'Allemagne",
+    "phrase": 58,
+    "debut": 304.724,
+    "fin": 305.044
+  },
+  {
+    "mot": "nazie",
+    "phrase": 58,
+    "debut": 305.044,
+    "fin": 305.304
+  },
+  {
+    "mot": "lui",
+    "phrase": 58,
+    "debut": 305.304,
+    "fin": 305.444
+  },
+  {
+    "mot": "décerne",
+    "phrase": 58,
+    "debut": 305.444,
+    "fin": 305.804
+  },
+  {
+    "mot": "la",
+    "phrase": 58,
+    "debut": 305.804,
+    "fin": 305.944
+  },
+  {
+    "mot": "prestigieuse",
+    "phrase": 58,
+    "debut": 305.944,
+    "fin": 306.484
+  },
+  {
+    "mot": "Croix",
+    "phrase": 58,
+    "debut": 306.484,
+    "fin": 306.624
+  },
+  {
+    "mot": "de",
+    "phrase": 58,
+    "debut": 306.624,
+    "fin": 306.744
+  },
+  {
+    "mot": "Fer.",
+    "phrase": 58,
+    "debut": 306.744,
+    "fin": 306.904
+  },
+  {
+    "mot": "Par",
+    "phrase": 59,
+    "debut": 306.904,
+    "fin": 307.664
+  },
+  {
+    "mot": "la",
+    "phrase": 59,
+    "debut": 307.664,
+    "fin": 307.804
+  },
+  {
+    "mot": "suite,",
+    "phrase": 59,
+    "debut": 307.804,
+    "fin": 308.024
+  },
+  {
+    "mot": "les",
+    "phrase": 59,
+    "debut": 308.204,
+    "fin": 308.424
+  },
+  {
+    "mot": "Britanniques",
+    "phrase": 59,
+    "debut": 308.424,
+    "fin": 308.804
+  },
+  {
+    "mot": "lui",
+    "phrase": 59,
+    "debut": 308.804,
+    "fin": 308.924
+  },
+  {
+    "mot": "attribuent",
+    "phrase": 59,
+    "debut": 308.924,
+    "fin": 309.264
+  },
+  {
+    "mot": "secrètement",
+    "phrase": 59,
+    "debut": 309.264,
+    "fin": 309.664
+  },
+  {
+    "mot": "une",
+    "phrase": 59,
+    "debut": 309.664,
+    "fin": 309.844
+  },
+  {
+    "mot": "haute",
+    "phrase": 59,
+    "debut": 309.844,
+    "fin": 310.064
+  },
+  {
+    "mot": "distinction",
+    "phrase": 59,
+    "debut": 310.064,
+    "fin": 310.444
+  },
+  {
+    "mot": "pour",
+    "phrase": 59,
+    "debut": 310.444,
+    "fin": 310.684
+  },
+  {
+    "mot": "services",
+    "phrase": 59,
+    "debut": 310.684,
+    "fin": 311.158
+  },
+  {
+    "mot": "rendus.",
+    "phrase": 59,
+    "debut": 311.158,
+    "fin": 311.584
+  },
+  {
+    "mot": "Dans",
+    "phrase": 60,
+    "debut": 311.584,
+    "fin": 312.004
+  },
+  {
+    "mot": "mes",
+    "phrase": 60,
+    "debut": 312.004,
+    "fin": 312.164
+  },
+  {
+    "mot": "archives,",
+    "phrase": 60,
+    "debut": 312.164,
+    "fin": 312.484
+  },
+  {
+    "mot": "le",
+    "phrase": 60,
+    "debut": 312.804,
+    "fin": 312.884
+  },
+  {
+    "mot": "dossier",
+    "phrase": 60,
+    "debut": 312.884,
+    "fin": 313.164
+  },
+  {
+    "mot": "de",
+    "phrase": 60,
+    "debut": 313.164,
+    "fin": 313.264
+  },
+  {
+    "mot": "Garbo",
+    "phrase": 60,
+    "debut": 313.264,
+    "fin": 313.524
+  },
+  {
+    "mot": "montre",
+    "phrase": 60,
+    "debut": 313.524,
+    "fin": 313.764
+  },
+  {
+    "mot": "une",
+    "phrase": 60,
+    "debut": 313.764,
+    "fin": 313.904
+  },
+  {
+    "mot": "machination",
+    "phrase": 60,
+    "debut": 313.904,
+    "fin": 314.344
+  },
+  {
+    "mot": "si",
+    "phrase": 60,
+    "debut": 314.344,
+    "fin": 314.584
+  },
+  {
+    "mot": "parfaite",
+    "phrase": 60,
+    "debut": 314.584,
+    "fin": 314.984
+  },
+  {
+    "mot": "que",
+    "phrase": 60,
+    "debut": 314.984,
+    "fin": 315.324
+  },
+  {
+    "mot": "même",
+    "phrase": 60,
+    "debut": 315.324,
+    "fin": 315.504
+  },
+  {
+    "mot": "ses",
+    "phrase": 60,
+    "debut": 315.504,
+    "fin": 315.664
+  },
+  {
+    "mot": "ennemis",
+    "phrase": 60,
+    "debut": 315.664,
+    "fin": 315.924
+  },
+  {
+    "mot": "jurés",
+    "phrase": 60,
+    "debut": 315.924,
+    "fin": 316.184
+  },
+  {
+    "mot": "l'ont",
+    "phrase": 60,
+    "debut": 316.184,
+    "fin": 316.324
+  },
+  {
+    "mot": "décoré",
+    "phrase": 60,
+    "debut": 316.324,
+    "fin": 316.664
+  },
+  {
+    "mot": "sans",
+    "phrase": 60,
+    "debut": 316.664,
+    "fin": 316.804
+  },
+  {
+    "mot": "s'apercevoir",
+    "phrase": 60,
+    "debut": 316.804,
+    "fin": 317.324
+  },
+  {
+    "mot": "de",
+    "phrase": 60,
+    "debut": 317.324,
+    "fin": 317.444
+  },
+  {
+    "mot": "la",
+    "phrase": 60,
+    "debut": 317.444,
+    "fin": 317.524
+  },
+  {
+    "mot": "supercherie.",
+    "phrase": 60,
+    "debut": 317.524,
+    "fin": 318.004
+  },
+  {
+    "mot": "Regarde",
+    "phrase": 61,
+    "debut": 318.524,
+    "fin": 318.984
+  },
+  {
+    "mot": "bien",
+    "phrase": 61,
+    "debut": 318.984,
+    "fin": 319.144
+  },
+  {
+    "mot": "ce",
+    "phrase": 61,
+    "debut": 319.144,
+    "fin": 319.284
+  },
+  {
+    "mot": "plan",
+    "phrase": 61,
+    "debut": 319.284,
+    "fin": 319.444
+  },
+  {
+    "mot": "le",
+    "phrase": 61,
+    "debut": 319.744,
+    "fin": 320.144
+  },
+  {
+    "mot": "6",
+    "phrase": 61,
+    "debut": 320.144,
+    "fin": 320.344
+  },
+  {
+    "mot": "juin",
+    "phrase": 61,
+    "debut": 320.344,
+    "fin": 320.544
+  },
+  {
+    "mot": "1944",
+    "phrase": 61,
+    "debut": 320.544,
+    "fin": 321.224
+  },
+  {
+    "mot": "à",
+    "phrase": 61,
+    "debut": 321.584,
+    "fin": 321.764
+  },
+  {
+    "mot": "3",
+    "phrase": 61,
+    "debut": 321.764,
+    "fin": 321.851
+  },
+  {
+    "mot": "heures",
+    "phrase": 61,
+    "debut": 321.851,
+    "fin": 322.084
+  },
+  {
+    "mot": "du",
+    "phrase": 61,
+    "debut": 322.084,
+    "fin": 322.184
+  },
+  {
+    "mot": "matin,",
+    "phrase": 61,
+    "debut": 322.184,
+    "fin": 322.384
+  },
+  {
+    "mot": "Garbo",
+    "phrase": 61,
+    "debut": 322.844,
+    "fin": 323.184
+  },
+  {
+    "mot": "s'apprête",
+    "phrase": 61,
+    "debut": 323.184,
+    "fin": 323.564
+  },
+  {
+    "mot": "à",
+    "phrase": 61,
+    "debut": 323.564,
+    "fin": 323.664
+  },
+  {
+    "mot": "jouer",
+    "phrase": 61,
+    "debut": 323.664,
+    "fin": 323.784
+  },
+  {
+    "mot": "sa",
+    "phrase": 61,
+    "debut": 323.784,
+    "fin": 323.944
+  },
+  {
+    "mot": "partition",
+    "phrase": 61,
+    "debut": 323.944,
+    "fin": 324.304
+  },
+  {
+    "mot": "la",
+    "phrase": 61,
+    "debut": 324.304,
+    "fin": 324.484
+  },
+  {
+    "mot": "plus",
+    "phrase": 61,
+    "debut": 324.484,
+    "fin": 324.624
+  },
+  {
+    "mot": "périlleuse.",
+    "phrase": 61,
+    "debut": 324.624,
+    "fin": 325.104
+  },
+  {
+    "mot": "Pendant",
+    "phrase": 62,
+    "debut": 325.581,
+    "fin": 325.961
+  },
+  {
+    "mot": "des",
+    "phrase": 62,
+    "debut": 325.961,
+    "fin": 326.161
+  },
+  {
+    "mot": "décennies,",
+    "phrase": 62,
+    "debut": 326.161,
+    "fin": 326.841
+  },
+  {
+    "mot": "une",
+    "phrase": 62,
+    "debut": 327.021,
+    "fin": 327.441
+  },
+  {
+    "mot": "légende",
+    "phrase": 62,
+    "debut": 327.441,
+    "fin": 327.961
+  },
+  {
+    "mot": "a",
+    "phrase": 62,
+    "debut": 327.961,
+    "fin": 328.201
+  },
+  {
+    "mot": "fait",
+    "phrase": 62,
+    "debut": 328.201,
+    "fin": 328.341
+  },
+  {
+    "mot": "florès",
+    "phrase": 62,
+    "debut": 328.341,
+    "fin": 328.981
+  },
+  {
+    "mot": "dans",
+    "phrase": 62,
+    "debut": 328.981,
+    "fin": 329.081
+  },
+  {
+    "mot": "les",
+    "phrase": 62,
+    "debut": 329.081,
+    "fin": 329.221
+  },
+  {
+    "mot": "livres",
+    "phrase": 62,
+    "debut": 329.221,
+    "fin": 329.481
+  },
+  {
+    "mot": "d'histoire.",
+    "phrase": 62,
+    "debut": 329.481,
+    "fin": 330.401
+  },
+  {
+    "mot": "Le",
+    "phrase": 63,
+    "debut": 330.401,
+    "fin": 330.901
+  },
+  {
+    "mot": "débarquement",
+    "phrase": 63,
+    "debut": 330.901,
+    "fin": 331.501
+  },
+  {
+    "mot": "aurait",
+    "phrase": 63,
+    "debut": 331.501,
+    "fin": 331.821
+  },
+  {
+    "mot": "réussi",
+    "phrase": 63,
+    "debut": 331.821,
+    "fin": 332.201
+  },
+  {
+    "mot": "simplement",
+    "phrase": 63,
+    "debut": 332.201,
+    "fin": 332.681
+  },
+  {
+    "mot": "parce",
+    "phrase": 63,
+    "debut": 332.681,
+    "fin": 333.041
+  },
+  {
+    "mot": "que",
+    "phrase": 63,
+    "debut": 333.041,
+    "fin": 333.181
+  },
+  {
+    "mot": "les",
+    "phrase": 63,
+    "debut": 333.181,
+    "fin": 333.321
+  },
+  {
+    "mot": "généraux",
+    "phrase": 63,
+    "debut": 333.321,
+    "fin": 333.721
+  },
+  {
+    "mot": "nazis",
+    "phrase": 63,
+    "debut": 333.721,
+    "fin": 334.061
+  },
+  {
+    "mot": "n'osaient",
+    "phrase": 63,
+    "debut": 334.061,
+    "fin": 334.741
+  },
+  {
+    "mot": "pas",
+    "phrase": 63,
+    "debut": 334.741,
+    "fin": 334.921
+  },
+  {
+    "mot": "réveiller",
+    "phrase": 63,
+    "debut": 334.921,
+    "fin": 335.381
+  },
+  {
+    "mot": "Adolf",
+    "phrase": 63,
+    "debut": 335.381,
+    "fin": 335.841
+  },
+  {
+    "mot": "Hitler",
+    "phrase": 63,
+    "debut": 335.841,
+    "fin": 336.261
+  },
+  {
+    "mot": "endormi",
+    "phrase": 63,
+    "debut": 336.561,
+    "fin": 336.961
+  },
+  {
+    "mot": "à",
+    "phrase": 63,
+    "debut": 336.961,
+    "fin": 337.101
+  },
+  {
+    "mot": "Berchtesgaden.",
+    "phrase": 63,
+    "debut": 337.101,
+    "fin": 337.881
+  },
+  {
+    "mot": "Les",
+    "phrase": 64,
+    "debut": 338.261,
+    "fin": 338.961
+  },
+  {
+    "mot": "archives",
+    "phrase": 64,
+    "debut": 338.961,
+    "fin": 339.321
+  },
+  {
+    "mot": "militaires",
+    "phrase": 64,
+    "debut": 339.321,
+    "fin": 339.861
+  },
+  {
+    "mot": "racontent",
+    "phrase": 64,
+    "debut": 339.861,
+    "fin": 340.241
+  },
+  {
+    "mot": "une",
+    "phrase": 64,
+    "debut": 340.241,
+    "fin": 340.381
+  },
+  {
+    "mot": "histoire",
+    "phrase": 64,
+    "debut": 340.381,
+    "fin": 340.761
+  },
+  {
+    "mot": "radicalement",
+    "phrase": 64,
+    "debut": 340.761,
+    "fin": 341.621
+  },
+  {
+    "mot": "différente.",
+    "phrase": 64,
+    "debut": 341.621,
+    "fin": 342.201
+  },
+  {
+    "mot": "À",
+    "phrase": 65,
+    "debut": 342.721,
+    "fin": 343.201
+  },
+  {
+    "mot": "3",
+    "phrase": 65,
+    "debut": 343.201,
+    "fin": 343.481
+  },
+  {
+    "mot": "heures",
+    "phrase": 65,
+    "debut": 343.481,
+    "fin": 343.661
+  },
+  {
+    "mot": "du",
+    "phrase": 65,
+    "debut": 343.661,
+    "fin": 343.801
+  },
+  {
+    "mot": "matin",
+    "phrase": 65,
+    "debut": 343.801,
+    "fin": 344.081
+  },
+  {
+    "mot": "ce",
+    "phrase": 65,
+    "debut": 344.081,
+    "fin": 344.321
+  },
+  {
+    "mot": "6",
+    "phrase": 65,
+    "debut": 344.321,
+    "fin": 344.561
+  },
+  {
+    "mot": "juin",
+    "phrase": 65,
+    "debut": 344.561,
+    "fin": 344.781
+  },
+  {
+    "mot": "1944,",
+    "phrase": 65,
+    "debut": 344.781,
+    "fin": 345.641
+  },
+  {
+    "mot": "Hitler",
+    "phrase": 65,
+    "debut": 346.301,
+    "fin": 346.601
+  },
+  {
+    "mot": "et",
+    "phrase": 65,
+    "debut": 346.601,
+    "fin": 346.941
+  },
+  {
+    "mot": "le",
+    "phrase": 65,
+    "debut": 346.941,
+    "fin": 347.061
+  },
+  {
+    "mot": "maréchal",
+    "phrase": 65,
+    "debut": 347.061,
+    "fin": 347.541
+  },
+  {
+    "mot": "von",
+    "phrase": 65,
+    "debut": 347.541,
+    "fin": 347.741
+  },
+  {
+    "mot": "Rundstedt",
+    "phrase": 65,
+    "debut": 347.741,
+    "fin": 348.401
+  },
+  {
+    "mot": "sont",
+    "phrase": 65,
+    "debut": 348.401,
+    "fin": 348.801
+  },
+  {
+    "mot": "immédiatement",
+    "phrase": 65,
+    "debut": 348.801,
+    "fin": 349.521
+  },
+  {
+    "mot": "alertés",
+    "phrase": 65,
+    "debut": 349.521,
+    "fin": 350.001
+  },
+  {
+    "mot": "de",
+    "phrase": 65,
+    "debut": 350.001,
+    "fin": 350.101
+  },
+  {
+    "mot": "l'attaque.",
+    "phrase": 65,
+    "debut": 350.101,
+    "fin": 350.931
+  },
+  {
+    "mot": "Ils",
+    "phrase": 66,
+    "debut": 350.931,
+    "fin": 351.221
+  },
+  {
+    "mot": "reçoivent",
+    "phrase": 66,
+    "debut": 351.221,
+    "fin": 351.621
+  },
+  {
+    "mot": "les",
+    "phrase": 66,
+    "debut": 351.621,
+    "fin": 351.761
+  },
+  {
+    "mot": "premiers",
+    "phrase": 66,
+    "debut": 351.761,
+    "fin": 352.041
+  },
+  {
+    "mot": "rapports",
+    "phrase": 66,
+    "debut": 352.041,
+    "fin": 352.381
+  },
+  {
+    "mot": "alarmants",
+    "phrase": 66,
+    "debut": 352.381,
+    "fin": 352.801
+  },
+  {
+    "mot": "de",
+    "phrase": 66,
+    "debut": 352.801,
+    "fin": 352.941
+  },
+  {
+    "mot": "Normandie,",
+    "phrase": 66,
+    "debut": 352.941,
+    "fin": 353.441
+  },
+  {
+    "mot": "mais",
+    "phrase": 66,
+    "debut": 353.581,
+    "fin": 354.101
+  },
+  {
+    "mot": "ils",
+    "phrase": 66,
+    "debut": 354.101,
+    "fin": 354.301
+  },
+  {
+    "mot": "refusent",
+    "phrase": 66,
+    "debut": 354.301,
+    "fin": 354.721
+  },
+  {
+    "mot": "d'engager",
+    "phrase": 66,
+    "debut": 354.721,
+    "fin": 355.141
+  },
+  {
+    "mot": "les",
+    "phrase": 66,
+    "debut": 355.141,
+    "fin": 355.301
+  },
+  {
+    "mot": "divisions",
+    "phrase": 66,
+    "debut": 355.301,
+    "fin": 355.681
+  },
+  {
+    "mot": "d'élite.",
+    "phrase": 66,
+    "debut": 355.681,
+    "fin": 356.341
+  },
+  {
+    "mot": "Les",
+    "phrase": 67,
+    "debut": 356.341,
+    "fin": 356.901
+  },
+  {
+    "mot": "redoutables",
+    "phrase": 67,
+    "debut": 356.901,
+    "fin": 357.501
+  },
+  {
+    "mot": "1re",
+    "phrase": 67,
+    "debut": 357.501,
+    "fin": 358.181
+  },
+  {
+    "mot": "et",
+    "phrase": 67,
+    "debut": 358.181,
+    "fin": 358.401
+  },
+  {
+    "mot": "12e",
+    "phrase": 67,
+    "debut": 358.401,
+    "fin": 358.645
+  },
+  {
+    "mot": "divisions",
+    "phrase": 67,
+    "debut": 358.645,
+    "fin": 359.181
+  },
+  {
+    "mot": "SS",
+    "phrase": 67,
+    "debut": 359.181,
+    "fin": 359.641
+  },
+  {
+    "mot": "Panzer",
+    "phrase": 67,
+    "debut": 359.641,
+    "fin": 360.281
+  },
+  {
+    "mot": "restent",
+    "phrase": 67,
+    "debut": 360.281,
+    "fin": 361.001
+  },
+  {
+    "mot": "clouées",
+    "phrase": 67,
+    "debut": 361.001,
+    "fin": 361.381
+  },
+  {
+    "mot": "sur",
+    "phrase": 67,
+    "debut": 361.381,
+    "fin": 361.541
+  },
+  {
+    "mot": "leurs",
+    "phrase": 67,
+    "debut": 361.541,
+    "fin": 361.924
+  },
+  {
+    "mot": "positions.",
+    "phrase": 67,
+    "debut": 361.924,
+    "fin": 362.581
+  },
+  {
+    "mot": "Le",
+    "phrase": 68,
+    "debut": 362.581,
+    "fin": 363.161
+  },
+  {
+    "mot": "haut",
+    "phrase": 68,
+    "debut": 363.161,
+    "fin": 363.281
+  },
+  {
+    "mot": "commandement",
+    "phrase": 68,
+    "debut": 363.281,
+    "fin": 363.681
+  },
+  {
+    "mot": "nazi",
+    "phrase": 68,
+    "debut": 363.681,
+    "fin": 363.981
+  },
+  {
+    "mot": "est",
+    "phrase": 68,
+    "debut": 363.981,
+    "fin": 364.161
+  },
+  {
+    "mot": "convaincu",
+    "phrase": 68,
+    "debut": 364.161,
+    "fin": 364.601
+  },
+  {
+    "mot": "qu'il",
+    "phrase": 68,
+    "debut": 364.601,
+    "fin": 364.83
+  },
+  {
+    "mot": "s'agit",
+    "phrase": 68,
+    "debut": 364.83,
+    "fin": 365.092
+  },
+  {
+    "mot": "d'une",
+    "phrase": 68,
+    "debut": 365.092,
+    "fin": 365.321
+  },
+  {
+    "mot": "simple",
+    "phrase": 68,
+    "debut": 365.321,
+    "fin": 365.661
+  },
+  {
+    "mot": "diversion.",
+    "phrase": 68,
+    "debut": 365.661,
+    "fin": 366.101
+  },
+  {
+    "mot": "Ils",
+    "phrase": 69,
+    "debut": 366.521,
+    "fin": 366.881
+  },
+  {
+    "mot": "attendent",
+    "phrase": 69,
+    "debut": 366.881,
+    "fin": 367.241
+  },
+  {
+    "mot": "impatiemment",
+    "phrase": 69,
+    "debut": 367.241,
+    "fin": 367.861
+  },
+  {
+    "mot": "que",
+    "phrase": 69,
+    "debut": 367.861,
+    "fin": 368.021
+  },
+  {
+    "mot": "le",
+    "phrase": 69,
+    "debut": 368.021,
+    "fin": 368.141
+  },
+  {
+    "mot": "véritable",
+    "phrase": 69,
+    "debut": 368.141,
+    "fin": 368.501
+  },
+  {
+    "mot": "assaut",
+    "phrase": 69,
+    "debut": 368.501,
+    "fin": 368.821
+  },
+  {
+    "mot": "se",
+    "phrase": 69,
+    "debut": 368.821,
+    "fin": 368.981
+  },
+  {
+    "mot": "déclenche",
+    "phrase": 69,
+    "debut": 368.981,
+    "fin": 369.361
+  },
+  {
+    "mot": "dans",
+    "phrase": 69,
+    "debut": 369.361,
+    "fin": 369.481
+  },
+  {
+    "mot": "le",
+    "phrase": 69,
+    "debut": 369.481,
+    "fin": 369.581
+  },
+  {
+    "mot": "Pas-de-Calais,",
+    "phrase": 69,
+    "debut": 369.581,
+    "fin": 370.501
+  },
+  {
+    "mot": "là",
+    "phrase": 69,
+    "debut": 370.501,
+    "fin": 370.661
+  },
+  {
+    "mot": "où",
+    "phrase": 69,
+    "debut": 370.661,
+    "fin": 370.801
+  },
+  {
+    "mot": "l'armée",
+    "phrase": 69,
+    "debut": 370.801,
+    "fin": 371.121
+  },
+  {
+    "mot": "fantôme",
+    "phrase": 69,
+    "debut": 371.121,
+    "fin": 371.521
+  },
+  {
+    "mot": "de",
+    "phrase": 69,
+    "debut": 371.521,
+    "fin": 371.641
+  },
+  {
+    "mot": "Patton",
+    "phrase": 69,
+    "debut": 371.641,
+    "fin": 372.061
+  },
+  {
+    "mot": "menace",
+    "phrase": 69,
+    "debut": 372.061,
+    "fin": 372.601
+  },
+  {
+    "mot": "d'anéantir",
+    "phrase": 69,
+    "debut": 372.601,
+    "fin": 373.221
+  },
+  {
+    "mot": "le",
+    "phrase": 69,
+    "debut": 373.221,
+    "fin": 373.361
+  },
+  {
+    "mot": "Reich.",
+    "phrase": 69,
+    "debut": 373.361,
+    "fin": 373.661
+  },
+  {
+    "mot": "Au",
+    "phrase": 70,
+    "debut": 374.001,
+    "fin": 374.561
+  },
+  {
+    "mot": "même",
+    "phrase": 70,
+    "debut": 374.561,
+    "fin": 374.721
+  },
+  {
+    "mot": "moment,",
+    "phrase": 70,
+    "debut": 374.721,
+    "fin": 375.021
+  },
+  {
+    "mot": "à",
+    "phrase": 70,
+    "debut": 375.241,
+    "fin": 375.501
+  },
+  {
+    "mot": "Londres,",
+    "phrase": 70,
+    "debut": 375.501,
+    "fin": 375.801
+  },
+  {
+    "mot": "l'agent",
+    "phrase": 70,
+    "debut": 375.801,
+    "fin": 376.461
+  },
+  {
+    "mot": "double",
+    "phrase": 70,
+    "debut": 376.461,
+    "fin": 376.741
+  },
+  {
+    "mot": "Juan",
+    "phrase": 70,
+    "debut": 376.741,
+    "fin": 376.941
+  },
+  {
+    "mot": "Pujol",
+    "phrase": 70,
+    "debut": 376.941,
+    "fin": 377.361
+  },
+  {
+    "mot": "García",
+    "phrase": 70,
+    "debut": 377.361,
+    "fin": 377.741
+  },
+  {
+    "mot": "s'apprête",
+    "phrase": 70,
+    "debut": 377.741,
+    "fin": 378.341
+  },
+  {
+    "mot": "à",
+    "phrase": 70,
+    "debut": 378.341,
+    "fin": 378.501
+  },
+  {
+    "mot": "porter",
+    "phrase": 70,
+    "debut": 378.501,
+    "fin": 378.701
+  },
+  {
+    "mot": "le",
+    "phrase": 70,
+    "debut": 378.701,
+    "fin": 378.881
+  },
+  {
+    "mot": "coup",
+    "phrase": 70,
+    "debut": 378.881,
+    "fin": 378.981
+  },
+  {
+    "mot": "de",
+    "phrase": 70,
+    "debut": 378.981,
+    "fin": 379.101
+  },
+  {
+    "mot": "grâce.",
+    "phrase": 70,
+    "debut": 379.101,
+    "fin": 379.461
+  },
+  {
+    "mot": "Dans",
+    "phrase": 71,
+    "debut": 379.461,
+    "fin": 380.241
+  },
+  {
+    "mot": "la",
+    "phrase": 71,
+    "debut": 380.241,
+    "fin": 380.381
+  },
+  {
+    "mot": "matinée",
+    "phrase": 71,
+    "debut": 380.381,
+    "fin": 380.741
+  },
+  {
+    "mot": "du",
+    "phrase": 71,
+    "debut": 380.741,
+    "fin": 380.881
+  },
+  {
+    "mot": "6",
+    "phrase": 71,
+    "debut": 380.881,
+    "fin": 381.041
+  },
+  {
+    "mot": "juin,",
+    "phrase": 71,
+    "debut": 381.041,
+    "fin": 381.281
+  },
+  {
+    "mot": "il",
+    "phrase": 71,
+    "debut": 381.581,
+    "fin": 381.681
+  },
+  {
+    "mot": "transmet",
+    "phrase": 71,
+    "debut": 381.681,
+    "fin": 382.081
+  },
+  {
+    "mot": "un",
+    "phrase": 71,
+    "debut": 382.081,
+    "fin": 382.221
+  },
+  {
+    "mot": "télégramme",
+    "phrase": 71,
+    "debut": 382.221,
+    "fin": 382.641
+  },
+  {
+    "mot": "d'anthologie",
+    "phrase": 71,
+    "debut": 382.641,
+    "fin": 383.161
+  },
+  {
+    "mot": "au",
+    "phrase": 71,
+    "debut": 383.161,
+    "fin": 383.341
+  },
+  {
+    "mot": "service",
+    "phrase": 71,
+    "debut": 383.341,
+    "fin": 383.661
+  },
+  {
+    "mot": "de",
+    "phrase": 71,
+    "debut": 383.661,
+    "fin": 383.801
+  },
+  {
+    "mot": "renseignement",
+    "phrase": 71,
+    "debut": 383.801,
+    "fin": 384.341
+  },
+  {
+    "mot": "allemand,",
+    "phrase": 71,
+    "debut": 384.341,
+    "fin": 384.681
+  },
+  {
+    "mot": "l'Abwehr.",
+    "phrase": 71,
+    "debut": 384.681,
+    "fin": 385.861
+  },
+  {
+    "mot": "Il",
+    "phrase": 72,
+    "debut": 385.861,
+    "fin": 386.341
+  },
+  {
+    "mot": "affirme",
+    "phrase": 72,
+    "debut": 386.341,
+    "fin": 386.681
+  },
+  {
+    "mot": "avec",
+    "phrase": 72,
+    "debut": 386.681,
+    "fin": 386.901
+  },
+  {
+    "mot": "aplomb",
+    "phrase": 72,
+    "debut": 386.901,
+    "fin": 387.201
+  },
+  {
+    "mot": "que",
+    "phrase": 72,
+    "debut": 387.201,
+    "fin": 387.341
+  },
+  {
+    "mot": "l'assaut",
+    "phrase": 72,
+    "debut": 387.341,
+    "fin": 387.661
+  },
+  {
+    "mot": "normand",
+    "phrase": 72,
+    "debut": 387.661,
+    "fin": 387.961
+  },
+  {
+    "mot": "n'est",
+    "phrase": 72,
+    "debut": 387.961,
+    "fin": 388.121
+  },
+  {
+    "mot": "qu'un",
+    "phrase": 72,
+    "debut": 388.121,
+    "fin": 388.281
+  },
+  {
+    "mot": "leurre",
+    "phrase": 72,
+    "debut": 388.281,
+    "fin": 388.581
+  },
+  {
+    "mot": "grossier",
+    "phrase": 72,
+    "debut": 388.581,
+    "fin": 389.041
+  },
+  {
+    "mot": "destiné",
+    "phrase": 72,
+    "debut": 389.221,
+    "fin": 389.801
+  },
+  {
+    "mot": "à",
+    "phrase": 72,
+    "debut": 389.801,
+    "fin": 389.901
+  },
+  {
+    "mot": "dégarnir",
+    "phrase": 72,
+    "debut": 389.901,
+    "fin": 390.301
+  },
+  {
+    "mot": "le",
+    "phrase": 72,
+    "debut": 390.301,
+    "fin": 390.501
+  },
+  {
+    "mot": "détroit",
+    "phrase": 72,
+    "debut": 390.501,
+    "fin": 390.841
+  },
+  {
+    "mot": "pour",
+    "phrase": 72,
+    "debut": 390.841,
+    "fin": 391.061
+  },
+  {
+    "mot": "le",
+    "phrase": 72,
+    "debut": 391.061,
+    "fin": 391.181
+  },
+  {
+    "mot": "vrai",
+    "phrase": 72,
+    "debut": 391.181,
+    "fin": 391.361
+  },
+  {
+    "mot": "coup",
+    "phrase": 72,
+    "debut": 391.361,
+    "fin": 391.561
+  },
+  {
+    "mot": "à",
+    "phrase": 72,
+    "debut": 391.561,
+    "fin": 391.721
+  },
+  {
+    "mot": "Calais.",
+    "phrase": 72,
+    "debut": 391.721,
+    "fin": 392.001
+  },
+  {
+    "mot": "À",
+    "phrase": 73,
+    "debut": 392.501,
+    "fin": 392.781
+  },
+  {
+    "mot": "Berlin,",
+    "phrase": 73,
+    "debut": 392.781,
+    "fin": 393.081
+  },
+  {
+    "mot": "c'est",
+    "phrase": 73,
+    "debut": 393.081,
+    "fin": 393.441
+  },
+  {
+    "mot": "la",
+    "phrase": 73,
+    "debut": 393.441,
+    "fin": 393.541
+  },
+  {
+    "mot": "panique,",
+    "phrase": 73,
+    "debut": 393.541,
+    "fin": 393.901
+  },
+  {
+    "mot": "mais",
+    "phrase": 73,
+    "debut": 394.061,
+    "fin": 394.481
+  },
+  {
+    "mot": "surtout",
+    "phrase": 73,
+    "debut": 394.481,
+    "fin": 394.761
+  },
+  {
+    "mot": "la",
+    "phrase": 73,
+    "debut": 394.761,
+    "fin": 394.921
+  },
+  {
+    "mot": "certitude",
+    "phrase": 73,
+    "debut": 394.921,
+    "fin": 395.361
+  },
+  {
+    "mot": "absolue",
+    "phrase": 73,
+    "debut": 395.361,
+    "fin": 395.881
+  },
+  {
+    "mot": "d'avoir",
+    "phrase": 73,
+    "debut": 395.881,
+    "fin": 396.161
+  },
+  {
+    "mot": "vu",
+    "phrase": 73,
+    "debut": 396.161,
+    "fin": 396.341
+  },
+  {
+    "mot": "juste.",
+    "phrase": 73,
+    "debut": 396.341,
+    "fin": 396.701
+  },
+  {
+    "mot": "Un",
+    "phrase": 74,
+    "debut": 397.021,
+    "fin": 397.301
+  },
+  {
+    "mot": "ordre",
+    "phrase": 74,
+    "debut": 397.301,
+    "fin": 397.581
+  },
+  {
+    "mot": "fatal",
+    "phrase": 74,
+    "debut": 397.581,
+    "fin": 397.941
+  },
+  {
+    "mot": "est",
+    "phrase": 74,
+    "debut": 397.941,
+    "fin": 398.161
+  },
+  {
+    "mot": "immédiatement",
+    "phrase": 74,
+    "debut": 398.161,
+    "fin": 398.661
+  },
+  {
+    "mot": "signé",
+    "phrase": 74,
+    "debut": 398.661,
+    "fin": 399.061
+  },
+  {
+    "mot": "et",
+    "phrase": 74,
+    "debut": 399.061,
+    "fin": 399.461
+  },
+  {
+    "mot": "transmis",
+    "phrase": 74,
+    "debut": 399.461,
+    "fin": 399.861
+  },
+  {
+    "mot": "aux",
+    "phrase": 74,
+    "debut": 399.861,
+    "fin": 399.961
+  },
+  {
+    "mot": "divisions",
+    "phrase": 74,
+    "debut": 399.961,
+    "fin": 400.301
+  },
+  {
+    "mot": "blindées",
+    "phrase": 74,
+    "debut": 400.301,
+    "fin": 400.701
+  },
+  {
+    "mot": "en",
+    "phrase": 74,
+    "debut": 400.701,
+    "fin": 400.841
+  },
+  {
+    "mot": "route",
+    "phrase": 74,
+    "debut": 400.841,
+    "fin": 401.001
+  },
+  {
+    "mot": "vers",
+    "phrase": 74,
+    "debut": 401.001,
+    "fin": 401.161
+  },
+  {
+    "mot": "la",
+    "phrase": 74,
+    "debut": 401.161,
+    "fin": 401.301
+  },
+  {
+    "mot": "Normandie.",
+    "phrase": 74,
+    "debut": 401.301,
+    "fin": 401.781
+  },
+  {
+    "mot": "Elles",
+    "phrase": 75,
+    "debut": 402.021,
+    "fin": 402.341
+  },
+  {
+    "mot": "doivent",
+    "phrase": 75,
+    "debut": 402.341,
+    "fin": 402.501
+  },
+  {
+    "mot": "faire",
+    "phrase": 75,
+    "debut": 402.501,
+    "fin": 402.701
+  },
+  {
+    "mot": "demi-tour",
+    "phrase": 75,
+    "debut": 402.701,
+    "fin": 403.161
+  },
+  {
+    "mot": "en",
+    "phrase": 75,
+    "debut": 403.161,
+    "fin": 403.301
+  },
+  {
+    "mot": "urgence",
+    "phrase": 75,
+    "debut": 403.301,
+    "fin": 403.721
+  },
+  {
+    "mot": "et",
+    "phrase": 75,
+    "debut": 403.721,
+    "fin": 404.081
+  },
+  {
+    "mot": "retourner",
+    "phrase": 75,
+    "debut": 404.081,
+    "fin": 404.481
+  },
+  {
+    "mot": "surveiller",
+    "phrase": 75,
+    "debut": 404.481,
+    "fin": 404.881
+  },
+  {
+    "mot": "la",
+    "phrase": 75,
+    "debut": 404.881,
+    "fin": 405.041
+  },
+  {
+    "mot": "côte",
+    "phrase": 75,
+    "debut": 405.041,
+    "fin": 405.281
+  },
+  {
+    "mot": "nord",
+    "phrase": 75,
+    "debut": 405.281,
+    "fin": 405.481
+  },
+  {
+    "mot": "pour",
+    "phrase": 75,
+    "debut": 405.481,
+    "fin": 405.721
+  },
+  {
+    "mot": "parer",
+    "phrase": 75,
+    "debut": 405.721,
+    "fin": 405.981
+  },
+  {
+    "mot": "la",
+    "phrase": 75,
+    "debut": 405.981,
+    "fin": 406.121
+  },
+  {
+    "mot": "frappe",
+    "phrase": 75,
+    "debut": 406.121,
+    "fin": 406.361
+  },
+  {
+    "mot": "principale.",
+    "phrase": 75,
+    "debut": 406.361,
+    "fin": 406.961
+  },
+  {
+    "mot": "L'illusion",
+    "phrase": 76,
+    "debut": 406.961,
+    "fin": 408.101
+  },
+  {
+    "mot": "a",
+    "phrase": 76,
+    "debut": 408.101,
+    "fin": 408.201
+  },
+  {
+    "mot": "fonctionné",
+    "phrase": 76,
+    "debut": 408.201,
+    "fin": 408.661
+  },
+  {
+    "mot": "le",
+    "phrase": 76,
+    "debut": 408.661,
+    "fin": 408.821
+  },
+  {
+    "mot": "jour",
+    "phrase": 76,
+    "debut": 408.821,
+    "fin": 408.981
+  },
+  {
+    "mot": "J,",
+    "phrase": 76,
+    "debut": 408.981,
+    "fin": 409.141
+  },
+  {
+    "mot": "mais",
+    "phrase": 76,
+    "debut": 409.441,
+    "fin": 409.741
+  },
+  {
+    "mot": "le",
+    "phrase": 76,
+    "debut": 409.741,
+    "fin": 409.861
+  },
+  {
+    "mot": "plus",
+    "phrase": 76,
+    "debut": 409.861,
+    "fin": 410.021
+  },
+  {
+    "mot": "stupéfiant",
+    "phrase": 76,
+    "debut": 410.021,
+    "fin": 410.521
+  },
+  {
+    "mot": "reste",
+    "phrase": 76,
+    "debut": 410.521,
+    "fin": 410.781
+  },
+  {
+    "mot": "la",
+    "phrase": 76,
+    "debut": 410.781,
+    "fin": 410.961
+  },
+  {
+    "mot": "durée",
+    "phrase": 76,
+    "debut": 410.961,
+    "fin": 411.241
+  },
+  {
+    "mot": "pendant",
+    "phrase": 76,
+    "debut": 411.241,
+    "fin": 411.461
+  },
+  {
+    "mot": "laquelle",
+    "phrase": 76,
+    "debut": 411.461,
+    "fin": 411.741
+  },
+  {
+    "mot": "ce",
+    "phrase": 76,
+    "debut": 411.741,
+    "fin": 411.961
+  },
+  {
+    "mot": "mensonge",
+    "phrase": 76,
+    "debut": 411.961,
+    "fin": 412.341
+  },
+  {
+    "mot": "a",
+    "phrase": 76,
+    "debut": 412.341,
+    "fin": 412.481
+  },
+  {
+    "mot": "tenu.",
+    "phrase": 76,
+    "debut": 412.481,
+    "fin": 412.741
+  },
+  {
+    "mot": "Dans",
+    "phrase": 77,
+    "debut": 413.121,
+    "fin": 413.601
+  },
+  {
+    "mot": "mes",
+    "phrase": 77,
+    "debut": 413.601,
+    "fin": 413.761
+  },
+  {
+    "mot": "archives,",
+    "phrase": 77,
+    "debut": 413.761,
+    "fin": 414.081
+  },
+  {
+    "mot": "j'ai",
+    "phrase": 77,
+    "debut": 414.081,
+    "fin": 414.601
+  },
+  {
+    "mot": "épluché",
+    "phrase": 77,
+    "debut": 414.601,
+    "fin": 414.941
+  },
+  {
+    "mot": "le",
+    "phrase": 77,
+    "debut": 414.941,
+    "fin": 415.061
+  },
+  {
+    "mot": "journal",
+    "phrase": 77,
+    "debut": 415.061,
+    "fin": 415.301
+  },
+  {
+    "mot": "de",
+    "phrase": 77,
+    "debut": 415.301,
+    "fin": 415.481
+  },
+  {
+    "mot": "marche",
+    "phrase": 77,
+    "debut": 415.481,
+    "fin": 415.681
+  },
+  {
+    "mot": "de",
+    "phrase": 77,
+    "debut": 415.681,
+    "fin": 415.821
+  },
+  {
+    "mot": "ces",
+    "phrase": 77,
+    "debut": 415.821,
+    "fin": 415.961
+  },
+  {
+    "mot": "divisions",
+    "phrase": 77,
+    "debut": 415.961,
+    "fin": 416.281
+  },
+  {
+    "mot": "fantômes.",
+    "phrase": 77,
+    "debut": 416.281,
+    "fin": 416.821
+  },
+  {
+    "mot": "Ce",
+    "phrase": 78,
+    "debut": 416.981,
+    "fin": 417.461
+  },
+  {
+    "mot": "n'est",
+    "phrase": 78,
+    "debut": 417.461,
+    "fin": 417.621
+  },
+  {
+    "mot": "pas",
+    "phrase": 78,
+    "debut": 417.621,
+    "fin": 417.761
+  },
+  {
+    "mot": "un",
+    "phrase": 78,
+    "debut": 417.761,
+    "fin": 417.941
+  },
+  {
+    "mot": "simple",
+    "phrase": 78,
+    "debut": 417.941,
+    "fin": 418.261
+  },
+  {
+    "mot": "concours",
+    "phrase": 78,
+    "debut": 418.261,
+    "fin": 418.641
+  },
+  {
+    "mot": "de",
+    "phrase": 78,
+    "debut": 418.641,
+    "fin": 418.761
+  },
+  {
+    "mot": "circonstances,",
+    "phrase": 78,
+    "debut": 418.761,
+    "fin": 419.461
+  },
+  {
+    "mot": "c'est",
+    "phrase": 78,
+    "debut": 419.461,
+    "fin": 420.061
+  },
+  {
+    "mot": "une",
+    "phrase": 78,
+    "debut": 420.061,
+    "fin": 420.201
+  },
+  {
+    "mot": "manipulation",
+    "phrase": 78,
+    "debut": 420.201,
+    "fin": 420.641
+  },
+  {
+    "mot": "psychologique",
+    "phrase": 78,
+    "debut": 420.641,
+    "fin": 421.381
+  },
+  {
+    "mot": "menée",
+    "phrase": 78,
+    "debut": 421.381,
+    "fin": 421.721
+  },
+  {
+    "mot": "au",
+    "phrase": 78,
+    "debut": 421.721,
+    "fin": 421.861
+  },
+  {
+    "mot": "millimètre.",
+    "phrase": 78,
+    "debut": 421.861,
+    "fin": 422.381
+  },
+  {
+    "mot": "Suis-moi",
+    "phrase": 79,
+    "debut": 422.381,
+    "fin": 423.261
+  },
+  {
+    "mot": "dans",
+    "phrase": 79,
+    "debut": 423.261,
+    "fin": 423.381
+  },
+  {
+    "mot": "le",
+    "phrase": 79,
+    "debut": 423.381,
+    "fin": 423.481
+  },
+  {
+    "mot": "dossier",
+    "phrase": 79,
+    "debut": 423.481,
+    "fin": 423.761
+  },
+  {
+    "mot": "suivant",
+    "phrase": 79,
+    "debut": 423.761,
+    "fin": 424.081
+  },
+  {
+    "mot": "pour",
+    "phrase": 79,
+    "debut": 424.081,
+    "fin": 424.241
+  },
+  {
+    "mot": "comprendre",
+    "phrase": 79,
+    "debut": 424.241,
+    "fin": 424.621
+  },
+  {
+    "mot": "comment",
+    "phrase": 79,
+    "debut": 424.621,
+    "fin": 424.921
+  },
+  {
+    "mot": "cette",
+    "phrase": 79,
+    "debut": 424.921,
+    "fin": 425.141
+  },
+  {
+    "mot": "armée",
+    "phrase": 79,
+    "debut": 425.141,
+    "fin": 425.381
+  },
+  {
+    "mot": "de",
+    "phrase": 79,
+    "debut": 425.381,
+    "fin": 425.481
+  },
+  {
+    "mot": "papier",
+    "phrase": 79,
+    "debut": 425.481,
+    "fin": 425.821
+  },
+  {
+    "mot": "a",
+    "phrase": 79,
+    "debut": 425.821,
+    "fin": 426.241
+  },
+  {
+    "mot": "tenu",
+    "phrase": 79,
+    "debut": 426.241,
+    "fin": 426.461
+  },
+  {
+    "mot": "Hitler",
+    "phrase": 79,
+    "debut": 426.461,
+    "fin": 426.741
+  },
+  {
+    "mot": "en",
+    "phrase": 79,
+    "debut": 426.741,
+    "fin": 426.961
+  },
+  {
+    "mot": "échec",
+    "phrase": 79,
+    "debut": 426.961,
+    "fin": 427.261
+  },
+  {
+    "mot": "pendant",
+    "phrase": 79,
+    "debut": 427.261,
+    "fin": 427.501
+  },
+  {
+    "mot": "sept",
+    "phrase": 79,
+    "debut": 427.501,
+    "fin": 427.741
+  },
+  {
+    "mot": "longues",
+    "phrase": 79,
+    "debut": 427.741,
+    "fin": 428.021
+  },
+  {
+    "mot": "semaines.",
+    "phrase": 79,
+    "debut": 428.021,
+    "fin": 428.321
+  },
+  {
+    "mot": "Une",
+    "phrase": 80,
+    "debut": 428.321,
+    "fin": 428.901
+  },
+  {
+    "mot": "ruse",
+    "phrase": 80,
+    "debut": 428.901,
+    "fin": 429.161
+  },
+  {
+    "mot": "militaire",
+    "phrase": 80,
+    "debut": 429.161,
+    "fin": 429.681
+  },
+  {
+    "mot": "s'évanouit",
+    "phrase": 80,
+    "debut": 429.681,
+    "fin": 430.281
+  },
+  {
+    "mot": "rarement",
+    "phrase": 80,
+    "debut": 430.281,
+    "fin": 430.621
+  },
+  {
+    "mot": "au",
+    "phrase": 80,
+    "debut": 430.621,
+    "fin": 430.741
+  },
+  {
+    "mot": "premier",
+    "phrase": 80,
+    "debut": 430.741,
+    "fin": 431.001
+  },
+  {
+    "mot": "coup",
+    "phrase": 80,
+    "debut": 431.001,
+    "fin": 431.161
+  },
+  {
+    "mot": "de",
+    "phrase": 80,
+    "debut": 431.161,
+    "fin": 431.281
+  },
+  {
+    "mot": "canon.",
+    "phrase": 80,
+    "debut": 431.281,
+    "fin": 431.541
+  },
+  {
+    "mot": "Mais",
+    "phrase": 81,
+    "debut": 431.761,
+    "fin": 432.181
+  },
+  {
+    "mot": "l'opération",
+    "phrase": 81,
+    "debut": 432.181,
+    "fin": 432.661
+  },
+  {
+    "mot": "Fortitude",
+    "phrase": 81,
+    "debut": 432.661,
+    "fin": 433.181
+  },
+  {
+    "mot": "défie",
+    "phrase": 81,
+    "debut": 433.181,
+    "fin": 433.541
+  },
+  {
+    "mot": "toutes",
+    "phrase": 81,
+    "debut": 433.541,
+    "fin": 433.761
+  },
+  {
+    "mot": "les",
+    "phrase": 81,
+    "debut": 433.761,
+    "fin": 433.921
+  },
+  {
+    "mot": "logiques",
+    "phrase": 81,
+    "debut": 433.921,
+    "fin": 434.221
+  },
+  {
+    "mot": "de",
+    "phrase": 81,
+    "debut": 434.221,
+    "fin": 434.321
+  },
+  {
+    "mot": "guerre",
+    "phrase": 81,
+    "debut": 434.321,
+    "fin": 434.521
+  },
+  {
+    "mot": "habituelles.",
+    "phrase": 81,
+    "debut": 434.521,
+    "fin": 435.141
+  },
+  {
+    "mot": "Pendant",
+    "phrase": 82,
+    "debut": 435.621,
+    "fin": 435.961
+  },
+  {
+    "mot": "sept",
+    "phrase": 82,
+    "debut": 435.961,
+    "fin": 436.161
+  },
+  {
+    "mot": "longues",
+    "phrase": 82,
+    "debut": 436.161,
+    "fin": 436.461
+  },
+  {
+    "mot": "semaines",
+    "phrase": 82,
+    "debut": 436.461,
+    "fin": 436.741
+  },
+  {
+    "mot": "après",
+    "phrase": 82,
+    "debut": 436.741,
+    "fin": 437.001
+  },
+  {
+    "mot": "le",
+    "phrase": 82,
+    "debut": 437.001,
+    "fin": 437.161
+  },
+  {
+    "mot": "6",
+    "phrase": 82,
+    "debut": 437.161,
+    "fin": 437.341
+  },
+  {
+    "mot": "juin",
+    "phrase": 82,
+    "debut": 437.341,
+    "fin": 437.581
+  },
+  {
+    "mot": "1944,",
+    "phrase": 82,
+    "debut": 437.581,
+    "fin": 438.321
+  },
+  {
+    "mot": "l'histoire",
+    "phrase": 82,
+    "debut": 438.321,
+    "fin": 439.301
+  },
+  {
+    "mot": "prend",
+    "phrase": 82,
+    "debut": 439.301,
+    "fin": 439.541
+  },
+  {
+    "mot": "une",
+    "phrase": 82,
+    "debut": 439.541,
+    "fin": 439.721
+  },
+  {
+    "mot": "tournure",
+    "phrase": 82,
+    "debut": 439.721,
+    "fin": 440.081
+  },
+  {
+    "mot": "inattendue.",
+    "phrase": 82,
+    "debut": 440.081,
+    "fin": 440.601
+  },
+  {
+    "mot": "Hitler",
+    "phrase": 83,
+    "debut": 441.181,
+    "fin": 441.501
+  },
+  {
+    "mot": "maintient",
+    "phrase": 83,
+    "debut": 441.501,
+    "fin": 441.901
+  },
+  {
+    "mot": "la",
+    "phrase": 83,
+    "debut": 441.901,
+    "fin": 442.021
+  },
+  {
+    "mot": "puissante",
+    "phrase": 83,
+    "debut": 442.021,
+    "fin": 442.441
+  },
+  {
+    "mot": "15e",
+    "phrase": 83,
+    "debut": 442.441,
+    "fin": 442.781
+  },
+  {
+    "mot": "armée",
+    "phrase": 83,
+    "debut": 442.781,
+    "fin": 443.061
+  },
+  {
+    "mot": "solidement",
+    "phrase": 83,
+    "debut": 443.061,
+    "fin": 443.521
+  },
+  {
+    "mot": "retranchée",
+    "phrase": 83,
+    "debut": 443.521,
+    "fin": 444.001
+  },
+  {
+    "mot": "dans",
+    "phrase": 83,
+    "debut": 444.001,
+    "fin": 444.101
+  },
+  {
+    "mot": "le",
+    "phrase": 83,
+    "debut": 444.101,
+    "fin": 444.201
+  },
+  {
+    "mot": "Pas-de-Calais.",
+    "phrase": 83,
+    "debut": 444.201,
+    "fin": 445.141
+  },
+  {
+    "mot": "Près",
+    "phrase": 84,
+    "debut": 445.141,
+    "fin": 445.321
+  },
+  {
+    "mot": "de",
+    "phrase": 84,
+    "debut": 445.321,
+    "fin": 445.441
+  },
+  {
+    "mot": "150",
+    "phrase": 84,
+    "debut": 445.441,
+    "fin": 445.861
+  },
+  {
+    "mot": "000",
+    "phrase": 84,
+    "debut": 445.861,
+    "fin": 446.141
+  },
+  {
+    "mot": "soldats",
+    "phrase": 84,
+    "debut": 446.141,
+    "fin": 446.521
+  },
+  {
+    "mot": "d'élite",
+    "phrase": 84,
+    "debut": 446.521,
+    "fin": 446.821
+  },
+  {
+    "mot": "restent",
+    "phrase": 84,
+    "debut": 446.821,
+    "fin": 447.141
+  },
+  {
+    "mot": "cloués",
+    "phrase": 84,
+    "debut": 447.141,
+    "fin": 447.441
+  },
+  {
+    "mot": "sur",
+    "phrase": 84,
+    "debut": 447.441,
+    "fin": 447.621
+  },
+  {
+    "mot": "place,",
+    "phrase": 84,
+    "debut": 447.621,
+    "fin": 447.961
+  },
+  {
+    "mot": "attendant",
+    "phrase": 84,
+    "debut": 448.421,
+    "fin": 448.661
+  },
+  {
+    "mot": "l'arrivée",
+    "phrase": 84,
+    "debut": 448.661,
+    "fin": 449.101
+  },
+  {
+    "mot": "de",
+    "phrase": 84,
+    "debut": 449.101,
+    "fin": 449.201
+  },
+  {
+    "mot": "l'armée",
+    "phrase": 84,
+    "debut": 449.201,
+    "fin": 449.461
+  },
+  {
+    "mot": "fantôme",
+    "phrase": 84,
+    "debut": 449.461,
+    "fin": 449.841
+  },
+  {
+    "mot": "de",
+    "phrase": 84,
+    "debut": 449.841,
+    "fin": 449.941
+  },
+  {
+    "mot": "Patton.",
+    "phrase": 84,
+    "debut": 449.941,
+    "fin": 450.281
+  },
+  {
+    "mot": "Pendant",
+    "phrase": 85,
+    "debut": 450.781,
+    "fin": 451.181
+  },
+  {
+    "mot": "ce",
+    "phrase": 85,
+    "debut": 451.181,
+    "fin": 451.301
+  },
+  {
+    "mot": "temps,",
+    "phrase": 85,
+    "debut": 451.301,
+    "fin": 451.481
+  },
+  {
+    "mot": "sur",
+    "phrase": 85,
+    "debut": 451.721,
+    "fin": 451.921
+  },
+  {
+    "mot": "les",
+    "phrase": 85,
+    "debut": 451.921,
+    "fin": 452.041
+  },
+  {
+    "mot": "plages",
+    "phrase": 85,
+    "debut": 452.041,
+    "fin": 452.261
+  },
+  {
+    "mot": "normandes,",
+    "phrase": 85,
+    "debut": 452.261,
+    "fin": 452.701
+  },
+  {
+    "mot": "les",
+    "phrase": 85,
+    "debut": 452.841,
+    "fin": 453.061
+  },
+  {
+    "mot": "combats",
+    "phrase": 85,
+    "debut": 453.061,
+    "fin": 453.301
+  },
+  {
+    "mot": "font",
+    "phrase": 85,
+    "debut": 453.301,
+    "fin": 453.481
+  },
+  {
+    "mot": "rage",
+    "phrase": 85,
+    "debut": 453.481,
+    "fin": 453.701
+  },
+  {
+    "mot": "et",
+    "phrase": 85,
+    "debut": 453.701,
+    "fin": 453.881
+  },
+  {
+    "mot": "les",
+    "phrase": 85,
+    "debut": 453.881,
+    "fin": 454.021
+  },
+  {
+    "mot": "pertes",
+    "phrase": 85,
+    "debut": 454.021,
+    "fin": 454.221
+  },
+  {
+    "mot": "s'accumulent",
+    "phrase": 85,
+    "debut": 454.221,
+    "fin": 454.661
+  },
+  {
+    "mot": "dans",
+    "phrase": 85,
+    "debut": 454.661,
+    "fin": 454.781
+  },
+  {
+    "mot": "le",
+    "phrase": 85,
+    "debut": 454.781,
+    "fin": 454.881
+  },
+  {
+    "mot": "bocage.",
+    "phrase": 85,
+    "debut": 454.881,
+    "fin": 455.281
+  },
+  {
+    "mot": "Les",
+    "phrase": 86,
+    "debut": 455.541,
+    "fin": 455.941
+  },
+  {
+    "mot": "Alliés",
+    "phrase": 86,
+    "debut": 455.941,
+    "fin": 456.181
+  },
+  {
+    "mot": "piétinent",
+    "phrase": 86,
+    "debut": 456.181,
+    "fin": 456.541
+  },
+  {
+    "mot": "face",
+    "phrase": 86,
+    "debut": 456.541,
+    "fin": 456.761
+  },
+  {
+    "mot": "à",
+    "phrase": 86,
+    "debut": 456.761,
+    "fin": 456.841
+  },
+  {
+    "mot": "la",
+    "phrase": 86,
+    "debut": 456.841,
+    "fin": 456.941
+  },
+  {
+    "mot": "résistance",
+    "phrase": 86,
+    "debut": 456.941,
+    "fin": 457.341
+  },
+  {
+    "mot": "allemande,",
+    "phrase": 86,
+    "debut": 457.341,
+    "fin": 457.761
+  },
+  {
+    "mot": "redoutant",
+    "phrase": 86,
+    "debut": 458.101,
+    "fin": 458.421
+  },
+  {
+    "mot": "chaque",
+    "phrase": 86,
+    "debut": 458.421,
+    "fin": 458.601
+  },
+  {
+    "mot": "jour",
+    "phrase": 86,
+    "debut": 458.601,
+    "fin": 458.761
+  },
+  {
+    "mot": "l'intervention",
+    "phrase": 86,
+    "debut": 458.761,
+    "fin": 459.321
+  },
+  {
+    "mot": "de",
+    "phrase": 86,
+    "debut": 459.321,
+    "fin": 459.501
+  },
+  {
+    "mot": "ces",
+    "phrase": 86,
+    "debut": 459.501,
+    "fin": 459.661
+  },
+  {
+    "mot": "renforts",
+    "phrase": 86,
+    "debut": 459.661,
+    "fin": 460.061
+  },
+  {
+    "mot": "majeurs.",
+    "phrase": 86,
+    "debut": 460.061,
+    "fin": 460.361
+  },
+  {
+    "mot": "Pourtant,",
+    "phrase": 87,
+    "debut": 460.781,
+    "fin": 461.181
+  },
+  {
+    "mot": "ces",
+    "phrase": 87,
+    "debut": 461.321,
+    "fin": 461.721
+  },
+  {
+    "mot": "divisions",
+    "phrase": 87,
+    "debut": 461.721,
+    "fin": 462.021
+  },
+  {
+    "mot": "allemandes",
+    "phrase": 87,
+    "debut": 462.021,
+    "fin": 462.421
+  },
+  {
+    "mot": "ne",
+    "phrase": 87,
+    "debut": 462.421,
+    "fin": 462.521
+  },
+  {
+    "mot": "bougeront",
+    "phrase": 87,
+    "debut": 462.521,
+    "fin": 462.801
+  },
+  {
+    "mot": "jamais",
+    "phrase": 87,
+    "debut": 462.801,
+    "fin": 463.001
+  },
+  {
+    "mot": "d'un",
+    "phrase": 87,
+    "debut": 463.001,
+    "fin": 463.201
+  },
+  {
+    "mot": "pouce",
+    "phrase": 87,
+    "debut": 463.201,
+    "fin": 463.361
+  },
+  {
+    "mot": "de",
+    "phrase": 87,
+    "debut": 463.361,
+    "fin": 463.481
+  },
+  {
+    "mot": "tout",
+    "phrase": 87,
+    "debut": 463.481,
+    "fin": 463.561
+  },
+  {
+    "mot": "l'été.",
+    "phrase": 87,
+    "debut": 463.561,
+    "fin": 464.081
+  },
+  {
+    "mot": "La",
+    "phrase": 88,
+    "debut": 464.081,
+    "fin": 464.481
+  },
+  {
+    "mot": "prouesse",
+    "phrase": 88,
+    "debut": 464.481,
+    "fin": 464.781
+  },
+  {
+    "mot": "psychologique",
+    "phrase": 88,
+    "debut": 464.781,
+    "fin": 465.321
+  },
+  {
+    "mot": "dépasse",
+    "phrase": 88,
+    "debut": 465.321,
+    "fin": 465.601
+  },
+  {
+    "mot": "de",
+    "phrase": 88,
+    "debut": 465.601,
+    "fin": 465.721
+  },
+  {
+    "mot": "loin",
+    "phrase": 88,
+    "debut": 465.721,
+    "fin": 465.861
+  },
+  {
+    "mot": "la",
+    "phrase": 88,
+    "debut": 465.861,
+    "fin": 466.001
+  },
+  {
+    "mot": "simple",
+    "phrase": 88,
+    "debut": 466.001,
+    "fin": 466.241
+  },
+  {
+    "mot": "supercherie",
+    "phrase": 88,
+    "debut": 466.241,
+    "fin": 466.761
+  },
+  {
+    "mot": "de",
+    "phrase": 88,
+    "debut": 466.761,
+    "fin": 466.881
+  },
+  {
+    "mot": "théâtre.",
+    "phrase": 88,
+    "debut": 466.881,
+    "fin": 467.221
+  },
+  {
+    "mot": "Berlin",
+    "phrase": 89,
+    "debut": 467.601,
+    "fin": 468.001
+  },
+  {
+    "mot": "continue",
+    "phrase": 89,
+    "debut": 468.001,
+    "fin": 468.381
+  },
+  {
+    "mot": "d'adresser",
+    "phrase": 89,
+    "debut": 468.381,
+    "fin": 468.721
+  },
+  {
+    "mot": "des",
+    "phrase": 89,
+    "debut": 468.721,
+    "fin": 468.901
+  },
+  {
+    "mot": "messages",
+    "phrase": 89,
+    "debut": 468.901,
+    "fin": 469.141
+  },
+  {
+    "mot": "de",
+    "phrase": 89,
+    "debut": 469.141,
+    "fin": 469.281
+  },
+  {
+    "mot": "remerciements",
+    "phrase": 89,
+    "debut": 469.281,
+    "fin": 469.701
+  },
+  {
+    "mot": "chaleureux",
+    "phrase": 89,
+    "debut": 469.701,
+    "fin": 470.081
+  },
+  {
+    "mot": "à",
+    "phrase": 89,
+    "debut": 470.081,
+    "fin": 470.181
+  },
+  {
+    "mot": "Juan",
+    "phrase": 89,
+    "debut": 470.181,
+    "fin": 470.321
+  },
+  {
+    "mot": "Pujol",
+    "phrase": 89,
+    "debut": 470.321,
+    "fin": 470.621
+  },
+  {
+    "mot": "García",
+    "phrase": 89,
+    "debut": 470.621,
+    "fin": 470.921
+  },
+  {
+    "mot": "pour",
+    "phrase": 89,
+    "debut": 470.921,
+    "fin": 471.141
+  },
+  {
+    "mot": "ses",
+    "phrase": 89,
+    "debut": 471.141,
+    "fin": 471.281
+  },
+  {
+    "mot": "faux",
+    "phrase": 89,
+    "debut": 471.281,
+    "fin": 471.421
+  },
+  {
+    "mot": "rapports.",
+    "phrase": 89,
+    "debut": 471.421,
+    "fin": 471.741
+  },
+  {
+    "mot": "Le",
+    "phrase": 90,
+    "debut": 471.961,
+    "fin": 472.361
+  },
+  {
+    "mot": "haut",
+    "phrase": 90,
+    "debut": 472.361,
+    "fin": 472.461
+  },
+  {
+    "mot": "commandement",
+    "phrase": 90,
+    "debut": 472.461,
+    "fin": 472.821
+  },
+  {
+    "mot": "nazi",
+    "phrase": 90,
+    "debut": 472.821,
+    "fin": 473.101
+  },
+  {
+    "mot": "salue",
+    "phrase": 90,
+    "debut": 473.101,
+    "fin": 473.321
+  },
+  {
+    "mot": "la",
+    "phrase": 90,
+    "debut": 473.321,
+    "fin": 473.441
+  },
+  {
+    "mot": "précision",
+    "phrase": 90,
+    "debut": 473.441,
+    "fin": 473.781
+  },
+  {
+    "mot": "d'un",
+    "phrase": 90,
+    "debut": 473.781,
+    "fin": 473.961
+  },
+  {
+    "mot": "réseau",
+    "phrase": 90,
+    "debut": 473.961,
+    "fin": 474.161
+  },
+  {
+    "mot": "d'espions",
+    "phrase": 90,
+    "debut": 474.161,
+    "fin": 474.461
+  },
+  {
+    "mot": "qui",
+    "phrase": 90,
+    "debut": 474.461,
+    "fin": 474.581
+  },
+  {
+    "mot": "n'a",
+    "phrase": 90,
+    "debut": 474.581,
+    "fin": 474.701
+  },
+  {
+    "mot": "jamais",
+    "phrase": 90,
+    "debut": 474.701,
+    "fin": 474.901
+  },
+  {
+    "mot": "existé",
+    "phrase": 90,
+    "debut": 474.901,
+    "fin": 475.261
+  },
+  {
+    "mot": "que",
+    "phrase": 90,
+    "debut": 475.261,
+    "fin": 475.361
+  },
+  {
+    "mot": "sur",
+    "phrase": 90,
+    "debut": 475.361,
+    "fin": 475.501
+  },
+  {
+    "mot": "le",
+    "phrase": 90,
+    "debut": 475.501,
+    "fin": 475.601
+  },
+  {
+    "mot": "papier.",
+    "phrase": 90,
+    "debut": 475.601,
+    "fin": 475.861
+  },
+  {
+    "mot": "J'arrête",
+    "phrase": 91,
+    "debut": 475.861,
+    "fin": 476.721
+  },
+  {
+    "mot": "mon",
+    "phrase": 91,
+    "debut": 476.721,
+    "fin": 476.841
+  },
+  {
+    "mot": "montage",
+    "phrase": 91,
+    "debut": 476.841,
+    "fin": 477.081
+  },
+  {
+    "mot": "une",
+    "phrase": 91,
+    "debut": 477.081,
+    "fin": 477.241
+  },
+  {
+    "mot": "seconde",
+    "phrase": 91,
+    "debut": 477.241,
+    "fin": 477.561
+  },
+  {
+    "mot": "pour",
+    "phrase": 91,
+    "debut": 477.561,
+    "fin": 477.661
+  },
+  {
+    "mot": "regarder",
+    "phrase": 91,
+    "debut": 477.661,
+    "fin": 477.961
+  },
+  {
+    "mot": "ces",
+    "phrase": 91,
+    "debut": 477.961,
+    "fin": 478.121
+  },
+  {
+    "mot": "rapports",
+    "phrase": 91,
+    "debut": 478.121,
+    "fin": 478.381
+  },
+  {
+    "mot": "d'interception",
+    "phrase": 91,
+    "debut": 478.381,
+    "fin": 478.881
+  },
+  {
+    "mot": "du",
+    "phrase": 91,
+    "debut": 478.881,
+    "fin": 479.021
+  },
+  {
+    "mot": "MI5.",
+    "phrase": 91,
+    "debut": 479.021,
+    "fin": 479.481
+  },
+  {
+    "mot": "C'est",
+    "phrase": 92,
+    "debut": 479.481,
+    "fin": 480.141
+  },
+  {
+    "mot": "tout",
+    "phrase": 92,
+    "debut": 480.141,
+    "fin": 480.241
+  },
+  {
+    "mot": "simplement",
+    "phrase": 92,
+    "debut": 480.241,
+    "fin": 480.541
+  },
+  {
+    "mot": "fascinant",
+    "phrase": 92,
+    "debut": 480.541,
+    "fin": 480.981
+  },
+  {
+    "mot": "de",
+    "phrase": 92,
+    "debut": 480.981,
+    "fin": 481.061
+  },
+  {
+    "mot": "voir",
+    "phrase": 92,
+    "debut": 481.061,
+    "fin": 481.221
+  },
+  {
+    "mot": "comment",
+    "phrase": 92,
+    "debut": 481.221,
+    "fin": 481.421
+  },
+  {
+    "mot": "un",
+    "phrase": 92,
+    "debut": 481.421,
+    "fin": 481.581
+  },
+  {
+    "mot": "simple",
+    "phrase": 92,
+    "debut": 481.581,
+    "fin": 481.781
+  },
+  {
+    "mot": "agent",
+    "phrase": 92,
+    "debut": 481.781,
+    "fin": 481.921
+  },
+  {
+    "mot": "double",
+    "phrase": 92,
+    "debut": 481.921,
+    "fin": 482.121
+  },
+  {
+    "mot": "a",
+    "phrase": 92,
+    "debut": 482.121,
+    "fin": 482.261
+  },
+  {
+    "mot": "pu",
+    "phrase": 92,
+    "debut": 482.261,
+    "fin": 482.321
+  },
+  {
+    "mot": "hypnotiser",
+    "phrase": 92,
+    "debut": 482.321,
+    "fin": 482.781
+  },
+  {
+    "mot": "l'état-major",
+    "phrase": 92,
+    "debut": 482.781,
+    "fin": 483.241
+  },
+  {
+    "mot": "allemand",
+    "phrase": 92,
+    "debut": 483.241,
+    "fin": 483.461
+  },
+  {
+    "mot": "pendant",
+    "phrase": 92,
+    "debut": 483.461,
+    "fin": 483.661
+  },
+  {
+    "mot": "plus",
+    "phrase": 92,
+    "debut": 483.661,
+    "fin": 483.801
+  },
+  {
+    "mot": "d'un",
+    "phrase": 92,
+    "debut": 483.801,
+    "fin": 483.921
+  },
+  {
+    "mot": "mois",
+    "phrase": 92,
+    "debut": 483.921,
+    "fin": 484.061
+  },
+  {
+    "mot": "et",
+    "phrase": 92,
+    "debut": 484.061,
+    "fin": 484.141
+  },
+  {
+    "mot": "demi.",
+    "phrase": 92,
+    "debut": 484.141,
+    "fin": 484.261
+  },
+  {
+    "mot": "Que",
+    "phrase": 93,
+    "debut": 484.721,
+    "fin": 484.941
+  },
+  {
+    "mot": "reste-t-il",
+    "phrase": 93,
+    "debut": 484.941,
+    "fin": 485.277
+  },
+  {
+    "mot": "aujourd'hui",
+    "phrase": 93,
+    "debut": 485.277,
+    "fin": 485.641
+  },
+  {
+    "mot": "de",
+    "phrase": 93,
+    "debut": 485.641,
+    "fin": 485.741
+  },
+  {
+    "mot": "cette",
+    "phrase": 93,
+    "debut": 485.741,
+    "fin": 485.881
+  },
+  {
+    "mot": "guerre",
+    "phrase": 93,
+    "debut": 485.881,
+    "fin": 486.121
+  },
+  {
+    "mot": "où",
+    "phrase": 93,
+    "debut": 486.121,
+    "fin": 486.221
+  },
+  {
+    "mot": "l'illusion",
+    "phrase": 93,
+    "debut": 486.221,
+    "fin": 486.541
+  },
+  {
+    "mot": "a",
+    "phrase": 93,
+    "debut": 486.541,
+    "fin": 486.641
+  },
+  {
+    "mot": "coûté",
+    "phrase": 93,
+    "debut": 486.641,
+    "fin": 486.821
+  },
+  {
+    "mot": "moins",
+    "phrase": 93,
+    "debut": 486.821,
+    "fin": 486.941
+  },
+  {
+    "mot": "cher",
+    "phrase": 93,
+    "debut": 486.941,
+    "fin": 487.101
+  },
+  {
+    "mot": "que",
+    "phrase": 93,
+    "debut": 487.101,
+    "fin": 487.221
+  },
+  {
+    "mot": "l'acier",
+    "phrase": 93,
+    "debut": 487.221,
+    "fin": 487.521
+  },
+  {
+    "mot": "mais",
+    "phrase": 93,
+    "debut": 487.521,
+    "fin": 487.621
+  },
+  {
+    "mot": "a",
+    "phrase": 93,
+    "debut": 487.621,
+    "fin": 487.741
+  },
+  {
+    "mot": "sauvé",
+    "phrase": 93,
+    "debut": 487.741,
+    "fin": 487.921
+  },
+  {
+    "mot": "des",
+    "phrase": 93,
+    "debut": 487.921,
+    "fin": 488.021
+  },
+  {
+    "mot": "dizaines",
+    "phrase": 93,
+    "debut": 488.021,
+    "fin": 488.261
+  },
+  {
+    "mot": "de",
+    "phrase": 93,
+    "debut": 488.261,
+    "fin": 488.361
+  },
+  {
+    "mot": "milliers",
+    "phrase": 93,
+    "debut": 488.361,
+    "fin": 488.561
+  },
+  {
+    "mot": "de",
+    "phrase": 93,
+    "debut": 488.561,
+    "fin": 488.661
+  },
+  {
+    "mot": "vies",
+    "phrase": 93,
+    "debut": 488.661,
+    "fin": 488.821
+  },
+  {
+    "mot": "Selon",
+    "phrase": 94,
+    "debut": 489.251,
+    "fin": 489.711
+  },
+  {
+    "mot": "certaines",
+    "phrase": 94,
+    "debut": 489.711,
+    "fin": 490.191
+  },
+  {
+    "mot": "estimations,",
+    "phrase": 94,
+    "debut": 490.191,
+    "fin": 490.891
+  },
+  {
+    "mot": "l'opération",
+    "phrase": 94,
+    "debut": 490.891,
+    "fin": 491.911
+  },
+  {
+    "mot": "Fortitude",
+    "phrase": 94,
+    "debut": 491.911,
+    "fin": 492.671
+  },
+  {
+    "mot": "et",
+    "phrase": 94,
+    "debut": 492.671,
+    "fin": 493.071
+  },
+  {
+    "mot": "le",
+    "phrase": 94,
+    "debut": 493.071,
+    "fin": 493.231
+  },
+  {
+    "mot": "réseau",
+    "phrase": 94,
+    "debut": 493.231,
+    "fin": 493.591
+  },
+  {
+    "mot": "de",
+    "phrase": 94,
+    "debut": 493.591,
+    "fin": 493.771
+  },
+  {
+    "mot": "Juan",
+    "phrase": 94,
+    "debut": 493.771,
+    "fin": 494.071
+  },
+  {
+    "mot": "Pujol",
+    "phrase": 94,
+    "debut": 494.071,
+    "fin": 494.571
+  },
+  {
+    "mot": "García",
+    "phrase": 94,
+    "debut": 494.571,
+    "fin": 495.051
+  },
+  {
+    "mot": "ont",
+    "phrase": 94,
+    "debut": 495.051,
+    "fin": 495.571
+  },
+  {
+    "mot": "grandement",
+    "phrase": 94,
+    "debut": 495.571,
+    "fin": 496.111
+  },
+  {
+    "mot": "contribué",
+    "phrase": 94,
+    "debut": 496.111,
+    "fin": 496.651
+  },
+  {
+    "mot": "au",
+    "phrase": 94,
+    "debut": 496.651,
+    "fin": 496.811
+  },
+  {
+    "mot": "succès",
+    "phrase": 94,
+    "debut": 496.811,
+    "fin": 497.191
+  },
+  {
+    "mot": "de",
+    "phrase": 94,
+    "debut": 497.191,
+    "fin": 497.311
+  },
+  {
+    "mot": "l'opération",
+    "phrase": 94,
+    "debut": 497.311,
+    "fin": 498.031
+  },
+  {
+    "mot": "en",
+    "phrase": 94,
+    "debut": 498.031,
+    "fin": 498.371
+  },
+  {
+    "mot": "évitant",
+    "phrase": 94,
+    "debut": 498.371,
+    "fin": 498.831
+  },
+  {
+    "mot": "des",
+    "phrase": 94,
+    "debut": 498.831,
+    "fin": 499.011
+  },
+  {
+    "mot": "pertes",
+    "phrase": 94,
+    "debut": 499.011,
+    "fin": 499.351
+  },
+  {
+    "mot": "plus",
+    "phrase": 94,
+    "debut": 499.351,
+    "fin": 499.591
+  },
+  {
+    "mot": "importantes.",
+    "phrase": 94,
+    "debut": 499.591,
+    "fin": 500.051
+  },
+  {
+    "mot": "Le",
+    "phrase": 95,
+    "debut": 500.431,
+    "fin": 501.051
+  },
+  {
+    "mot": "destin",
+    "phrase": 95,
+    "debut": 501.051,
+    "fin": 501.451
+  },
+  {
+    "mot": "de",
+    "phrase": 95,
+    "debut": 501.451,
+    "fin": 501.651
+  },
+  {
+    "mot": "ce",
+    "phrase": 95,
+    "debut": 501.651,
+    "fin": 501.831
+  },
+  {
+    "mot": "double",
+    "phrase": 95,
+    "debut": 501.831,
+    "fin": 502.111
+  },
+  {
+    "mot": "agent",
+    "phrase": 95,
+    "debut": 502.111,
+    "fin": 502.351
+  },
+  {
+    "mot": "espagnol",
+    "phrase": 95,
+    "debut": 502.351,
+    "fin": 502.871
+  },
+  {
+    "mot": "prend",
+    "phrase": 95,
+    "debut": 502.871,
+    "fin": 503.311
+  },
+  {
+    "mot": "ensuite",
+    "phrase": 95,
+    "debut": 503.311,
+    "fin": 503.651
+  },
+  {
+    "mot": "une",
+    "phrase": 95,
+    "debut": 503.651,
+    "fin": 504.011
+  },
+  {
+    "mot": "tournure",
+    "phrase": 95,
+    "debut": 504.011,
+    "fin": 504.471
+  },
+  {
+    "mot": "romanesque",
+    "phrase": 95,
+    "debut": 504.471,
+    "fin": 505.131
+  },
+  {
+    "mot": "quand",
+    "phrase": 95,
+    "debut": 505.131,
+    "fin": 505.551
+  },
+  {
+    "mot": "il",
+    "phrase": 95,
+    "debut": 505.551,
+    "fin": 505.791
+  },
+  {
+    "mot": "simule",
+    "phrase": 95,
+    "debut": 505.791,
+    "fin": 506.251
+  },
+  {
+    "mot": "sa",
+    "phrase": 95,
+    "debut": 506.251,
+    "fin": 506.431
+  },
+  {
+    "mot": "propre",
+    "phrase": 95,
+    "debut": 506.431,
+    "fin": 506.751
+  },
+  {
+    "mot": "mort",
+    "phrase": 95,
+    "debut": 506.751,
+    "fin": 507.091
+  },
+  {
+    "mot": "et",
+    "phrase": 95,
+    "debut": 507.091,
+    "fin": 507.491
+  },
+  {
+    "mot": "disparaît",
+    "phrase": 95,
+    "debut": 507.491,
+    "fin": 508.131
+  },
+  {
+    "mot": "au",
+    "phrase": 95,
+    "debut": 508.131,
+    "fin": 508.251
+  },
+  {
+    "mot": "Venezuela.",
+    "phrase": 95,
+    "debut": 508.251,
+    "fin": 508.611
+  },
+  {
+    "mot": "Il",
+    "phrase": 96,
+    "debut": 509.071,
+    "fin": 509.631
+  },
+  {
+    "mot": "faut",
+    "phrase": 96,
+    "debut": 509.631,
+    "fin": 509.811
+  },
+  {
+    "mot": "attendre",
+    "phrase": 96,
+    "debut": 509.811,
+    "fin": 510.231
+  },
+  {
+    "mot": "le",
+    "phrase": 96,
+    "debut": 510.231,
+    "fin": 510.391
+  },
+  {
+    "mot": "début",
+    "phrase": 96,
+    "debut": 510.391,
+    "fin": 510.691
+  },
+  {
+    "mot": "des",
+    "phrase": 96,
+    "debut": 510.691,
+    "fin": 510.911
+  },
+  {
+    "mot": "années",
+    "phrase": 96,
+    "debut": 510.911,
+    "fin": 511.111
+  },
+  {
+    "mot": "1980",
+    "phrase": 96,
+    "debut": 511.111,
+    "fin": 511.891
+  },
+  {
+    "mot": "pour",
+    "phrase": 96,
+    "debut": 511.891,
+    "fin": 512.531
+  },
+  {
+    "mot": "que",
+    "phrase": 96,
+    "debut": 512.531,
+    "fin": 512.671
+  },
+  {
+    "mot": "ce",
+    "phrase": 96,
+    "debut": 512.671,
+    "fin": 512.871
+  },
+  {
+    "mot": "fantôme",
+    "phrase": 96,
+    "debut": 512.871,
+    "fin": 513.311
+  },
+  {
+    "mot": "de",
+    "phrase": 96,
+    "debut": 513.311,
+    "fin": 513.411
+  },
+  {
+    "mot": "la",
+    "phrase": 96,
+    "debut": 513.411,
+    "fin": 513.531
+  },
+  {
+    "mot": "guerre",
+    "phrase": 96,
+    "debut": 513.531,
+    "fin": 513.791
+  },
+  {
+    "mot": "réapparaisse",
+    "phrase": 96,
+    "debut": 513.791,
+    "fin": 514.631
+  },
+  {
+    "mot": "enfin",
+    "phrase": 96,
+    "debut": 514.631,
+    "fin": 515.071
+  },
+  {
+    "mot": "et",
+    "phrase": 96,
+    "debut": 515.071,
+    "fin": 515.531
+  },
+  {
+    "mot": "vienne",
+    "phrase": 96,
+    "debut": 515.531,
+    "fin": 515.791
+  },
+  {
+    "mot": "marcher",
+    "phrase": 96,
+    "debut": 515.791,
+    "fin": 516.251
+  },
+  {
+    "mot": "en",
+    "phrase": 96,
+    "debut": 516.251,
+    "fin": 516.371
+  },
+  {
+    "mot": "personne",
+    "phrase": 96,
+    "debut": 516.371,
+    "fin": 516.831
+  },
+  {
+    "mot": "sur",
+    "phrase": 96,
+    "debut": 516.831,
+    "fin": 517.311
+  },
+  {
+    "mot": "le",
+    "phrase": 96,
+    "debut": 517.311,
+    "fin": 517.471
+  },
+  {
+    "mot": "sable",
+    "phrase": 96,
+    "debut": 517.471,
+    "fin": 517.811
+  },
+  {
+    "mot": "des",
+    "phrase": 96,
+    "debut": 517.811,
+    "fin": 518.011
+  },
+  {
+    "mot": "plages",
+    "phrase": 96,
+    "debut": 518.011,
+    "fin": 518.311
+  },
+  {
+    "mot": "de",
+    "phrase": 96,
+    "debut": 518.311,
+    "fin": 518.431
+  },
+  {
+    "mot": "Normandie.",
+    "phrase": 96,
+    "debut": 518.431,
+    "fin": 518.991
+  },
+  {
+    "mot": "L'héritage",
+    "phrase": 97,
+    "debut": 518.991,
+    "fin": 520.231
+  },
+  {
+    "mot": "de",
+    "phrase": 97,
+    "debut": 520.231,
+    "fin": 520.351
+  },
+  {
+    "mot": "cette",
+    "phrase": 97,
+    "debut": 520.351,
+    "fin": 520.551
+  },
+  {
+    "mot": "gigantesque",
+    "phrase": 97,
+    "debut": 520.551,
+    "fin": 521.211
+  },
+  {
+    "mot": "machination",
+    "phrase": 97,
+    "debut": 521.211,
+    "fin": 521.791
+  },
+  {
+    "mot": "militaire",
+    "phrase": 97,
+    "debut": 521.791,
+    "fin": 522.291
+  },
+  {
+    "mot": "ne",
+    "phrase": 97,
+    "debut": 522.291,
+    "fin": 522.771
+  },
+  {
+    "mot": "s'est",
+    "phrase": 97,
+    "debut": 522.771,
+    "fin": 522.971
+  },
+  {
+    "mot": "pourtant",
+    "phrase": 97,
+    "debut": 522.971,
+    "fin": 523.271
+  },
+  {
+    "mot": "jamais",
+    "phrase": 97,
+    "debut": 523.271,
+    "fin": 523.611
+  },
+  {
+    "mot": "éteint",
+    "phrase": 97,
+    "debut": 523.611,
+    "fin": 523.991
+  },
+  {
+    "mot": "dans",
+    "phrase": 97,
+    "debut": 523.991,
+    "fin": 524.171
+  },
+  {
+    "mot": "les",
+    "phrase": 97,
+    "debut": 524.171,
+    "fin": 524.291
+  },
+  {
+    "mot": "casernes",
+    "phrase": 97,
+    "debut": 524.291,
+    "fin": 524.771
+  },
+  {
+    "mot": "modernes",
+    "phrase": 97,
+    "debut": 524.771,
+    "fin": 525.211
+  },
+  {
+    "mot": "du",
+    "phrase": 97,
+    "debut": 525.211,
+    "fin": 525.331
+  },
+  {
+    "mot": "monde",
+    "phrase": 97,
+    "debut": 525.331,
+    "fin": 525.531
+  },
+  {
+    "mot": "entier.",
+    "phrase": 97,
+    "debut": 525.531,
+    "fin": 525.891
+  },
+  {
+    "mot": "De",
+    "phrase": 98,
+    "debut": 526.091,
+    "fin": 526.671
+  },
+  {
+    "mot": "l'Ukraine",
+    "phrase": 98,
+    "debut": 526.671,
+    "fin": 527.171
+  },
+  {
+    "mot": "à",
+    "phrase": 98,
+    "debut": 527.171,
+    "fin": 527.391
+  },
+  {
+    "mot": "Taïwan,",
+    "phrase": 98,
+    "debut": 527.391,
+    "fin": 527.851
+  },
+  {
+    "mot": "les",
+    "phrase": 98,
+    "debut": 528.171,
+    "fin": 528.391
+  },
+  {
+    "mot": "stratégiens",
+    "phrase": 98,
+    "debut": 528.391,
+    "fin": 528.891
+  },
+  {
+    "mot": "contemporains",
+    "phrase": 98,
+    "debut": 528.891,
+    "fin": 529.511
+  },
+  {
+    "mot": "utilisent",
+    "phrase": 98,
+    "debut": 529.511,
+    "fin": 530.211
+  },
+  {
+    "mot": "encore",
+    "phrase": 98,
+    "debut": 530.211,
+    "fin": 530.431
+  },
+  {
+    "mot": "aujourd'hui",
+    "phrase": 98,
+    "debut": 530.431,
+    "fin": 530.891
+  },
+  {
+    "mot": "des",
+    "phrase": 98,
+    "debut": 530.891,
+    "fin": 531.091
+  },
+  {
+    "mot": "leurres",
+    "phrase": 98,
+    "debut": 531.091,
+    "fin": 531.491
+  },
+  {
+    "mot": "gonflables",
+    "phrase": 98,
+    "debut": 531.491,
+    "fin": 532.011
+  },
+  {
+    "mot": "thermiques",
+    "phrase": 98,
+    "debut": 532.011,
+    "fin": 532.531
+  },
+  {
+    "mot": "et",
+    "phrase": 98,
+    "debut": 532.531,
+    "fin": 532.911
+  },
+  {
+    "mot": "de",
+    "phrase": 98,
+    "debut": 532.911,
+    "fin": 533.071
+  },
+  {
+    "mot": "faux",
+    "phrase": 98,
+    "debut": 533.071,
+    "fin": 533.291
+  },
+  {
+    "mot": "émetteurs",
+    "phrase": 98,
+    "debut": 533.291,
+    "fin": 533.771
+  },
+  {
+    "mot": "radio",
+    "phrase": 98,
+    "debut": 533.771,
+    "fin": 534.071
+  },
+  {
+    "mot": "inspirés",
+    "phrase": 98,
+    "debut": 534.071,
+    "fin": 534.891
+  },
+  {
+    "mot": "directement",
+    "phrase": 98,
+    "debut": 534.891,
+    "fin": 535.411
+  },
+  {
+    "mot": "des",
+    "phrase": 98,
+    "debut": 535.411,
+    "fin": 535.651
+  },
+  {
+    "mot": "méthodes",
+    "phrase": 98,
+    "debut": 535.651,
+    "fin": 536.051
+  },
+  {
+    "mot": "de",
+    "phrase": 98,
+    "debut": 536.051,
+    "fin": 536.191
+  },
+  {
+    "mot": "Patton.",
+    "phrase": 98,
+    "debut": 536.191,
+    "fin": 536.571
+  },
+  {
+    "mot": "Dossier",
+    "phrase": 99,
+    "debut": 537.291,
+    "fin": 537.711
+  },
+  {
+    "mot": "refermé,",
+    "phrase": 99,
+    "debut": 537.711,
+    "fin": 538.191
+  },
+  {
+    "mot": "mais",
+    "phrase": 99,
+    "debut": 538.351,
+    "fin": 538.831
+  },
+  {
+    "mot": "d'autres",
+    "phrase": 99,
+    "debut": 538.831,
+    "fin": 539.131
+  },
+  {
+    "mot": "secrets",
+    "phrase": 99,
+    "debut": 539.131,
+    "fin": 539.551
+  },
+  {
+    "mot": "dorment",
+    "phrase": 99,
+    "debut": 539.551,
+    "fin": 539.911
+  },
+  {
+    "mot": "encore",
+    "phrase": 99,
+    "debut": 539.911,
+    "fin": 540.311
+  },
+  {
+    "mot": "dans",
+    "phrase": 99,
+    "debut": 540.311,
+    "fin": 540.471
+  },
+  {
+    "mot": "mes",
+    "phrase": 99,
+    "debut": 540.471,
+    "fin": 540.631
+  },
+  {
+    "mot": "cartons.",
+    "phrase": 99,
+    "debut": 540.631,
+    "fin": 540.951
+  },
+  {
+    "mot": "Ouvre",
+    "phrase": 100,
+    "debut": 541.531,
+    "fin": 541.811
+  },
+  {
+    "mot": "le",
+    "phrase": 100,
+    "debut": 541.811,
+    "fin": 542.011
+  },
+  {
+    "mot": "dossier",
+    "phrase": 100,
+    "debut": 542.011,
+    "fin": 542.291
+  },
+  {
+    "mot": "suivant",
+    "phrase": 100,
+    "debut": 542.291,
+    "fin": 542.631
+  },
+  {
+    "mot": "de",
+    "phrase": 100,
+    "debut": 542.631,
+    "fin": 542.751
+  },
+  {
+    "mot": "notre",
+    "phrase": 100,
+    "debut": 542.751,
+    "fin": 542.951
+  },
+  {
+    "mot": "chaîne",
+    "phrase": 100,
+    "debut": 542.951,
+    "fin": 543.251
+  },
+  {
+    "mot": "pour",
+    "phrase": 100,
+    "debut": 543.251,
+    "fin": 543.631
+  },
+  {
+    "mot": "découvrir",
+    "phrase": 100,
+    "debut": 543.631,
+    "fin": 544.071
+  },
+  {
+    "mot": "une",
+    "phrase": 100,
+    "debut": 544.071,
+    "fin": 544.371
+  },
+  {
+    "mot": "autre",
+    "phrase": 100,
+    "debut": 544.371,
+    "fin": 544.571
+  },
+  {
+    "mot": "faille",
+    "phrase": 100,
+    "debut": 544.571,
+    "fin": 544.851
+  },
+  {
+    "mot": "majeure",
+    "phrase": 100,
+    "debut": 544.851,
+    "fin": 545.231
+  },
+  {
+    "mot": "de",
+    "phrase": 100,
+    "debut": 545.231,
+    "fin": 545.351
+  },
+  {
+    "mot": "l'Histoire",
+    "phrase": 100,
+    "debut": 545.351,
+    "fin": 545.691
+  },
+  {
+    "mot": "moderne.",
+    "phrase": 100,
+    "debut": 545.691,
+    "fin": 546.191
+  },
+  {
+    "mot": "À",
+    "phrase": 101,
+    "debut": 546.191,
+    "fin": 546.911
+  },
+  {
+    "mot": "la",
+    "phrase": 101,
+    "debut": 546.911,
+    "fin": 547.051
+  },
+  {
+    "mot": "place",
+    "phrase": 101,
+    "debut": 547.051,
+    "fin": 547.271
+  },
+  {
+    "mot": "du",
+    "phrase": 101,
+    "debut": 547.271,
+    "fin": 547.411
+  },
+  {
+    "mot": "commandement",
+    "phrase": 101,
+    "debut": 547.411,
+    "fin": 547.791
+  },
+  {
+    "mot": "nazi",
+    "phrase": 101,
+    "debut": 547.791,
+    "fin": 548.131
+  },
+  {
+    "mot": "en",
+    "phrase": 101,
+    "debut": 548.131,
+    "fin": 548.231
+  },
+  {
+    "mot": "1944,",
+    "phrase": 101,
+    "debut": 548.231,
+    "fin": 549.031
+  },
+  {
+    "mot": "auriez-vous",
+    "phrase": 101,
+    "debut": 549.031,
+    "fin": 549.991
+  },
+  {
+    "mot": "deviné",
+    "phrase": 101,
+    "debut": 549.991,
+    "fin": 550.371
+  },
+  {
+    "mot": "que",
+    "phrase": 101,
+    "debut": 550.371,
+    "fin": 550.491
+  },
+  {
+    "mot": "l'ennemi",
+    "phrase": 101,
+    "debut": 550.491,
+    "fin": 550.831
+  },
+  {
+    "mot": "le",
+    "phrase": 101,
+    "debut": 550.831,
+    "fin": 550.971
+  },
+  {
+    "mot": "plus",
+    "phrase": 101,
+    "debut": 550.971,
+    "fin": 551.151
+  },
+  {
+    "mot": "terrifiant",
+    "phrase": 101,
+    "debut": 551.151,
+    "fin": 551.651
+  },
+  {
+    "mot": "n'était",
+    "phrase": 101,
+    "debut": 551.651,
+    "fin": 552.151
+  },
+  {
+    "mot": "fait",
+    "phrase": 101,
+    "debut": 552.151,
+    "fin": 552.351
+  },
+  {
+    "mot": "que",
+    "phrase": 101,
+    "debut": 552.351,
+    "fin": 552.531
+  },
+  {
+    "mot": "d'air",
+    "phrase": 101,
+    "debut": 552.531,
+    "fin": 552.791
+  },
+  {
+    "mot": "et",
+    "phrase": 101,
+    "debut": 552.791,
+    "fin": 552.911
+  },
+  {
+    "mot": "de",
+    "phrase": 101,
+    "debut": 552.911,
+    "fin": 553.031
+  },
+  {
+    "mot": "papier",
+    "phrase": 101,
+    "debut": 553.031,
+    "fin": 553.291
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "publier": false,
+  "note": 3,
+  "problemes": [
+    "Présence d'un filigrane ou texte parasite 'BEST QUALITY' sur l'image en bas à gauche.",
+    "L'image du milieu montre une grande roue illuminée avec des décorations de Noël modernes, ce qui ne correspond pas au contexte historique de 1944.",
+    "L'image au milieu à gauche montre un avion de chasse avec un marquage ou un rendu qui semble incohérent ou anachronique pour le sujet du débarquement."
+  ],
+  "technique": {
+    "largeur": 1920,
+    "hauteur": 1080,
+    "images": 16623,
+    "duree_image": 554.1,
+    "duree": 554.1,
+    "taille_mo": 282.8
+  }
+}
