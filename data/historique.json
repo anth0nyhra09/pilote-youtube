@@ -1086,7 +1086,7 @@
     "type": "short",
     "date": "2026-12-06",
     "heure": "15:31",
-    "statut": "programmee",
+    "statut": "publiee",
     "jour_utc": "2026-12-06",
     "format": "satellite",
     "theme": "Notre-Dame 1914",
@@ -1111,7 +1111,6 @@
     "url": "https://youtube.com/shorts/jEHA7MIvEE4",
     "publication": "2026-12-06T17:30:00Z",
     "traductions": false,
-    "commentaire_en_attente": "La vidéo complète est ici 👉 https://youtu.be/uncTDv-BVeM\nSi tu avais été sur le toit ce jour-là, aurais-tu risqué ta vie pour déployer ce drapeau sous les bombes allemandes ?",
     "temps_s": 1908,
     "neurones": 2998
   }
