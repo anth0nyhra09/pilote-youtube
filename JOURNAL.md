@@ -790,3 +790,20 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - Tests : `tests/test_flash_abonnement.py` (17 vérifications), simulations `test-longue` et `test` OK, `test_algorithme`, `test_doublons` OK ; test de pannes lancé.
 - À faire au bilan du 13/12 : décider du flash sur les Shorts (semaine du 14/12) ; âge séparé Shorts / longues et âge des abonnés (question d'Anthony du 06/12
   sur un public à 30 % de 65 ans et plus) ; lire la courbe de rétention des longues du 08, 10 et 12/12 à la seconde du flash.
+
+## 06/12/2026 (nuit) — crash test du flash : bloqué à 3/10, causes trouvées et corrigées
+- Crash test « Fortitude / Débarquement » (essais/2026-12-06, 554 s, 162 plans, 65 min, quotas Gemini déjà épuisés au départ) : statut `bloquee`,
+  contrôle final 3/10 sur des IMAGES fautives (London Eye de Noël, tampon « BEST QUALITY », char jouet dans la neige, parade soviétique, champ de blé).
+  Le contrôle final a eu raison : la vidéo n'aurait pas dû sortir. Rien n'est publié (essai). Le rythme des plans (3,4 s en moyenne, comme le crash test du
+  30/11 noté 10/10) et le flash n'y sont pour rien : les plans fautifs sont dans le corps de la vidéo, pas dans l'intro (2 premières images IA correctes).
+- Cause 1 (visuels, ancienne mais révélée) : 32 plans « archive » sur 49 venaient de photos Pixabay (Commons n'en donne que 16 sur ce sujet), et un plan
+  REFUSÉ par le contrôle médias était remplacé par une recherche d'archive qui retombait aussi sur Pixabay, SANS aucun nouveau contrôle (contraire à la
+  directive 8). Corrigé : `medias.chercher(..., commons_seul=True)` pour tout remplacement (vraie archive Commons, sinon IA contrôlée, sinon plan déjà validé).
+- Cause 2 : un plan sans verdict du contrôle médias était accepté tel quel (« a » par défaut, jamais regardé). Corrigé : un appel de plus par chapitre
+  concerné, avec la liste des plans oubliés ; le journal affiche maintenant « contrôle médias : a/b/c/aucun/sans verdict | refusés remplacés : … ».
+- Cause 3 (flash) : mesuré sur mots.json, l'introduction se dit à 2,4 mots/s pauses comprises (pas 2,9) → le flash tombait à 34,7 s au lieu de 25 s,
+  juste avant la chute de 0:36. Corrigé : `longue.flash_abonnement.debit_mots_s: 2.4` (sur ce texte : flash après la phrase 5, ≈ 25,6 s).
+- Prompt `controle_medias.md` enrichi des cas réels refusés (directive 3). Tests : `tests/test_controle_medias.py` (nouveau), `tests/test_flash_abonnement.py`
+  (cas réel 06/12 ajouté).
+- Limite connue : le crash test s'est fait avec des quotas épuisés (modèles « lite ») ; la longue du 08/12 à 9 h 13 aura les quotas frais. Si le contrôle
+  final bloque encore une longue, l'ancien garde-fou (un seul nouvel essai, autre sujet) s'applique ; à surveiller dans le journal du 08/12.

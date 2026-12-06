@@ -24,7 +24,7 @@ def verifie(ok: bool, texte: str) -> None:
 def pilote(flash_actif: bool = True) -> PiloteLong:
     p = PiloteLong.__new__(PiloteLong)
     p.cfg = {"longue": {"debit_reel": 2.9, "debit_cible": 2.6,
-                        "flash_abonnement": {"actif": flash_actif, "vers_s": 25,
+                        "flash_abonnement": {"actif": flash_actif, "vers_s": 25, "debit_mots_s": 2.4,
                                              "phrases": ["Abonne-toi pour découvrir plus d'histoires cachées.",
                                                          "Phrase deux abonne-toi.", "Phrase trois abonne-toi."]}}}
     p.histo, p.type_video = [], "longue"
@@ -48,10 +48,17 @@ pos = t[0].index(flash)
 verifie(pos >= 2, f"au moins 2 phrases d'accroche avant le flash (position {pos})")
 verifie(t[0][-2:] == INTRO[-2:], "les 2 dernières phrases de l'introduction restent à leur place (ouverture du Gardien)")
 verifie(len(t[0]) == len(INTRO) + 1 and t[1:] == SUITE, "rien d'autre n'est modifié")
-secondes = sum(nb_mots(x) for x in t[0][:pos]) / 2.9
-verifie(secondes <= 35, f"le flash démarre avant 0:35 (≈ {secondes:.0f} s)")
+secondes = sum(nb_mots(x) for x in t[0][:pos]) / 2.4
+verifie(secondes <= 30, f"le flash démarre avant 0:30 au débit réel de l'intro (≈ {secondes:.0f} s)")
 verifie(nb_mots(flash) <= 10, f"le flash tient en 2-3 s ({nb_mots(flash)} mots)")
 verifie(INTRO == [x for x in t[0] if x != flash], "l'ordre de l'introduction est conservé")
+
+# 1 bis. cas réel du crash test du 06/12 : phrases de 6, 15, 13, 8, 5, 15, 10, 10, 22 mots → le flash vient après la
+# phrase 5 (≈ 25,6 s mesurées sur mots.json), et non après la phrase 7 (34,7 s) comme avec le débit de 2,9 mots/s
+reel = [" ".join(["mot"] * n) + "." for n in (6, 15, 13, 8, 5, 15, 10, 10, 22, 7, 12)]
+rr = pilote()
+tt = rr.inserer_flash([list(reel)] + [list(c) for c in SUITE])
+verifie(tt[0].index(rr.flash_phrase) == 6, f"cas réel 06/12 : flash après la phrase 5 (position {tt[0].index(rr.flash_phrase)})")
 
 # 2. rotation : une autre phrase quand il y a déjà des vidéos
 p.histo = [{"type": "longue"}]

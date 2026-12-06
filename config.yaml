@@ -182,6 +182,7 @@ longue:
   flash_abonnement:               # 06/12 (Anthony) : annonce flash du Gardien (2-3 s) dans l'introduction, avant le départ massif (−36 pts à 0:36)
     actif: true
     vers_s: 25                    # position visée (la phrase est insérée par le CODE après la phrase qui franchit ce temps)
+    debit_mots_s: 2.4             # débit de l'introduction pauses comprises (crash test 06/12 : 2,36 mots/s ; avec 2,9 le flash tombait à 34,7 s)
     phrases:
       - "Abonne-toi pour découvrir plus d'histoires cachées."
       - "Abonne-toi : chaque semaine, un nouveau dossier caché."

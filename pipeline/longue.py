@@ -359,7 +359,10 @@ class PiloteLong(Pilote):
             return textes
         phrase = cfg["phrases"][len(self.mes_videos) % len(cfg["phrases"])]
         intro = list(textes[0])
-        debit = float(self.L.get("debit_reel", self.L["debit_cible"]))
+        # 06/12 (crash test 21 h 32) : le débit de l'introduction, pauses entre phrases comprises, est de ≈ 2,4 mots/s
+        # (mesuré sur mots.json : 82 mots en 34,7 s) ; avec le débit moyen de la vidéo (2,9) le flash tombait à 34,7 s
+        # au lieu de 25 s, juste avant la chute de 0:36
+        debit = float(cfg.get("debit_mots_s", 2.4))
         cible_mots, cumul, pos = float(cfg.get("vers_s", 25)) * debit, 0, None
         for k, p in enumerate(intro):
             cumul += nb_mots(p)
@@ -615,22 +618,41 @@ class PiloteLong(Pilote):
         etat: dict[int, dict] = {}
         choix: dict[int, str] = {}
 
+        def interroger(cs: list[int], oublies: list[int] | None = None) -> None:
+            suite = ("\n\nATTENTION : tu as oublié ces plans, donne un verdict pour CHACUN d'eux : "
+                     + ", ".join(str(k) for k in oublies)) if oublies else ""
+            qa = self._ask("controle_medias", f"Sujet : {sujet.get('sujet')}\nÉpoque/lieu : "
+                           f"{plan.get('epoque_lieu')}\n{len(cs)} planche(s), dans l'ordre : chapitres {cs}.\n\n"
+                           + "\n\n".join(f"Planche {i + 1} — plans :\n{etat[c]['lignes']}" for i, c in enumerate(cs))
+                           + suite, fichiers=[etat[c]["planche"] for c in cs])
+            with verrou:
+                choix.update({int(x["k"]): str(x.get("choix", "a")) for x in qa.get("choix") or []
+                              if isinstance(x, dict) and str(x.get("k")).isdigit()})
+
         def controle(cs: list[int]) -> None:
             cs = [c for c in cs if etat.get(c, {}).get("planche")]
             if not cs:
                 return
             try:
-                qa = self._ask("controle_medias", f"Sujet : {sujet.get('sujet')}\nÉpoque/lieu : "
-                               f"{plan.get('epoque_lieu')}\n{len(cs)} planche(s), dans l'ordre : chapitres {cs}.\n\n"
-                               + "\n\n".join(f"Planche {i + 1} — plans :\n{etat[c]['lignes']}" for i, c in enumerate(cs)),
-                               fichiers=[etat[c]["planche"] for c in cs])
-                with verrou:
-                    choix.update({int(x["k"]): str(x.get("choix", "a")) for x in qa.get("choix") or []
-                                  if isinstance(x, dict) and str(x.get("k")).isdigit()})
+                interroger(cs)
             except CleRefusee:
                 raise
             except Exception as e:  # noqa: BLE001
                 log(f"  ! contrôle médias chapitres {cs} impossible ({str(e)[:100]}) : premier choix gardé")
+                return
+            # 06/12 : un plan sans verdict était accepté tel quel (premier choix, jamais regardé) → UN nouvel appel par
+            # chapitre qui en a, avec la liste des plans oubliés
+            for c in cs:
+                oublies = [p["k"] for p in etat[c]["mes"] if p.get("candidats") and p["source"] != "ia"
+                           and p["k"] not in choix]
+                if not oublies:
+                    continue
+                try:
+                    interroger([c], oublies)
+                except CleRefusee:
+                    raise
+                except Exception as e:  # noqa: BLE001
+                    log(f"  ! contrôle médias chapitre {c} (plans oubliés {oublies[:6]}) : {str(e)[:100]}")
 
         def telecharger_ch(c: int) -> None:
             mes = (etat.get(c) or {}).get("mes") or []
@@ -639,6 +661,7 @@ class PiloteLong(Pilote):
                 if p["source"] == "ia":
                     continue
                 lettre = choix.get(p["k"], "a")
+                p["verdict"] = lettre if p["k"] in choix else "sans"
                 ordre = list(p["candidats"])
                 if lettre in ("a", "b", "c") and "abc".index(lettre) < len(ordre):
                     ordre.insert(0, ordre.pop("abc".index(lettre)))
@@ -646,9 +669,11 @@ class PiloteLong(Pilote):
                     # 01/12 (avis Claude validé par Anthony) : plus jamais de plan de stock générique non contrôlé
                     # à la place d'un plan refusé (grains de café sur le tunnel sous la Manche) → archive du SUJET
                     # (ancre du documentaliste) ; sinon reconstitution IA (contrôlée), sinon reprise d'un plan validé
+                    # 06/12 : Commons SEUL (vraies archives) ; les photos de banque d'images remplaçaient le plan refusé
+                    # sans aucun contrôle (crash test 06/12 bloqué à 3/10) → sans archive : IA contrôlée ou plan repris
                     refuses = {y["id"] for y in p["candidats"]}
-                    ordre = [x for x in medias.chercher(p.get("ancre") or p["secours"], "archive", "landscape", 6)
-                             if x["id"] not in refuses]
+                    ordre = [x for x in medias.chercher(p.get("ancre") or p["secours"], "archive", "landscape", 6,
+                                                        commons_seul=True) if x["id"] not in refuses]
                 for cand in ordre:
                     with verrou:
                         if cand["id"] in utilises:
@@ -658,6 +683,8 @@ class PiloteLong(Pilote):
                     if f:
                         p.update(fichier=f, est_video=cand["genre"] == "video", credit=cand.get("credit"),
                                  media=cand["id"], depart=0.6 if cand.get("duree", 0) >= 6 else 0.0)
+                        if lettre == "aucun":
+                            p["remplace_par"] = "archive"
                         break
                 if not p.get("fichier"):
                     with verrou:
@@ -753,6 +780,19 @@ class PiloteLong(Pilote):
             q = voisins[0]
             p.update(fichier=q["fichier"], est_video=q["est_video"], credit=q.get("credit"), media=q.get("media"),
                      depart=q.get("depart", 0.6) + 4.0, source="reprise")
+        # 06/12 : journal du contrôle médias (pour mesurer, au prochain test, ce qu'il laisse passer)
+        verdicts = {}
+        for p in plans:
+            if p.get("verdict"):
+                verdicts[p["verdict"]] = verdicts.get(p["verdict"], 0) + 1
+        if verdicts:
+            refuses = [p for p in plans if p.get("verdict") == "aucun"]
+            par_commons = sum(1 for p in refuses if p.get("remplace_par") == "archive" and p.get("source") != "reprise")
+            par_ia = sum(1 for p in refuses if p.get("media") == "ia" and p.get("source") != "reprise")
+            par_reprise = sum(1 for p in refuses if p.get("source") == "reprise")
+            log("  contrôle médias : " + ", ".join(f"{k} {v}" for k, v in sorted(verdicts.items()))
+                + f" | refusés remplacés : {par_commons} par une archive Commons, {par_ia} par l'IA, "
+                  f"{par_reprise} par un plan déjà validé")
         n_vid = sum(1 for p in plans if p["est_video"])
         n_rep = sum(1 for p in plans if p.get("source") == "reprise")
         n_ia = sum(1 for p in plans if p.get("media") == "ia" and p.get("source") != "reprise")

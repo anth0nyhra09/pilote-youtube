@@ -126,8 +126,12 @@ def commons(requete: str, n: int = 4) -> list[dict]:
     return out
 
 
-def chercher(requete: str, source: str, orientation: str = "landscape", n: int = 3) -> list[dict]:
-    """source = stock (vidéos d'abord) ou archive (Wikimedia d'abord). Renvoie jusqu'à n candidats."""
+def chercher(requete: str, source: str, orientation: str = "landscape", n: int = 3,
+             commons_seul: bool = False) -> list[dict]:
+    """source = stock (vidéos d'abord) ou archive (Wikimedia d'abord). Renvoie jusqu'à n candidats.
+    commons_seul (06/12) : archive = Wikimedia Commons UNIQUEMENT, jamais les photos de banque d'images (Pixabay)
+    qui remplissaient la liste avec des images hors sujet (crash test du 06/12 : London Eye de Noël, tampon
+    « BEST QUALITY », char jouet dans la neige sur une vidéo du Débarquement)."""
     if mock_mode():
         from .mock import fake_candidats
 
@@ -135,8 +139,9 @@ def chercher(requete: str, source: str, orientation: str = "landscape", n: int =
             return []
         return fake_candidats(requete, source, n, orientation)
     if source == "archive":
-        ordre = [lambda: commons(requete, n), lambda: pexels(requete, "image", orientation, n),
-                 lambda: pixabay(requete, "image", orientation, n)]
+        ordre = [lambda: commons(requete, n)] if commons_seul else [
+            lambda: commons(requete, n), lambda: pexels(requete, "image", orientation, n),
+            lambda: pixabay(requete, "image", orientation, n)]
     else:
         # 01/12 : Pexels ne délivre plus de nouvelle clé (pas de PEXELS_API_KEY) → Pixabay images en dernier recours
         ordre = [lambda: pexels(requete, "video", orientation, n), lambda: pixabay(requete, "video", orientation, n),
