@@ -625,7 +625,8 @@
     "retention_pct": 29.2,
     "abonnes_gagnes": 0,
     "vues_engagees": 10,
-    "minutes_regardees": 18.0
+    "minutes_regardees": 18.0,
+    "hashtag": "#FaitsCachesTitanic"
   },
   {
     "type": "short",
@@ -847,7 +848,8 @@
     "retention_pct": 23.7,
     "abonnes_gagnes": 0,
     "vues_engagees": 11,
-    "minutes_regardees": 26.0
+    "minutes_regardees": 26.0,
+    "hashtag": "#FaitsCachesMontSaintMichel"
   },
   {
     "type": "short",
@@ -1046,7 +1048,8 @@
     "envoi": "processed",
     "rejet": null,
     "stats_le": "2026-12-06T20:32+00:00",
-    "en_ligne_verifie": true
+    "en_ligne_verifie": true,
+    "hashtag": "#FaitsCachesNotreDameDeParis"
   },
   {
     "type": "short",
