@@ -894,3 +894,16 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 
 - 07/12 14h45 (Anthony : la mention @faits.caches n'est pas cliquable et le commentaire est trop long) : essai d'un commentaire très court sur UN seul Short (TFE2NvNemMU) via `corriger` (data/corrections.json → `commentaire`). Rien d'autre ne change avant son retour.
 - 07/12 14h50, décision d'Anthony (mention testée : non cliquable) : commentaire sous les Shorts = « ▶ Vidéo complète sur notre chaîne » + question très brève (≤ 45 caractères, imposée par le code), rien d'autre. Appliqué aux 6 Shorts en ligne et aux suivants.
+
+## 07/12/2026 (15 h 50) — Images de banque et monétisation : règles vérifiées, remplacement proposé (en attente d'Anthony)
+- Anthony : « c'est important que l'on sache tout sur ce sujet et agisse en conséquence ».
+- Page officielle relue le 07/12 (support.google.com/youtube/answer/1311392) : quatre rubriques (contenu générique ou répétitif, contenu réutilisé,
+  contenu décevant ou rebutant, personas IA sur sujets sensibles). Les images de banque n'y sont pas citées, aucun seuil. Refusé : vidéos
+  similaires avec peu de commentaire ou de variation, diaporamas à narration faible, IA sur gabarit sans point de vue propre. Le Gardien n'est pas
+  un « faux expert » tant qu'il reste fictif et ne conseille ni santé, ni argent, ni droit, ni politique.
+- Sources secondaires (non officielles) : vague de démonétisations de chaînes IA et sans visage du 16 au 23/11/2026.
+- Le plafond de 40 % de banque était une idée interne, pas une règle YouTube.
+- Proposé (pas encore fait) : (1) fonds de 60 à 80 vraies images du sujet (Wikimedia : articles et catégories, domaine public et CC0 d'abord, à cause
+  de la longueur des crédits en description), 2 à 3 cadrages par image ; (2) schémas animés maison (cartes, frises, chiffres, documents surlignés) ;
+  (3) peu de reconstitutions IA, marquées « Reconstitution » ; (4) banque réservée aux ambiances. Calendrier proposé : construction et crash test
+  mercredi 09/12, essai sur UNE seule longue avant de généraliser. Rien ne change pour la longue du 08/12.
