@@ -868,11 +868,20 @@ class Pilote:
         verrou = threading.Lock()
         utilises: set[str] = set()
 
+        def nom_fichier(x: dict, prefixe: str) -> Path:
+            # jamais le même nom deux fois : une image reprise ailleurs ne doit pas être écrasée par un nouvel essai
+            x["essais"] = x.get("essais", 0) + 1
+            return self.dossier / f"{prefixe}_{x['index']:02d}_{x['essais']}"
+
+        def poser(x: dict, **infos) -> None:
+            for cle in ("media_id", "credit", "archive"):
+                x.pop(cle, None)
+            x.update(infos)
+
         def gen_ia(x: dict) -> dict:
             try:
-                x["fichier"] = cloudflare.generer_image(self.cfg, self.compteur, x["prompt"],
-                                                        self.dossier / f"image_{x['index']:02d}")
-                x["genre"], x["vignette"] = "ia", x["fichier"]
+                f = cloudflare.generer_image(self.cfg, self.compteur, x["prompt"], nom_fichier(x, "image"))
+                poser(x, fichier=f, genre="ia", vignette=f)
             except QuotaEpuise as e:
                 log(f"  ! {e}")
                 x["fichier"] = None
@@ -883,18 +892,43 @@ class Pilote:
                 x["fichier"] = None
             return x
 
-        def stock(x: dict, requete: str) -> bool:
-            for c in medias.chercher(requete, "stock", "portrait", 3):
+        def prendre(x: dict, candidats: list[dict], **infos) -> bool:
+            for c in candidats:
                 with verrou:
                     if c["id"] in utilises:
                         continue
                     utilises.add(c["id"])
-                f = medias.telecharger(c, self.dossier / f"media_{x['index']:02d}")
+                dest = nom_fichier(x, "media")
+                f = medias.telecharger(c, dest)
                 if f:
-                    x.update(fichier=f, genre="video" if c["genre"] == "video" else "photo", media_id=c["id"])
-                    x["vignette"] = montage.vignette(f, self.dossier / f"vignette_{x['index']:02d}.jpg")
+                    poser(x, fichier=f, genre="video" if c["genre"] == "video" else "photo", media_id=c["id"],
+                          vignette=montage.vignette(f, dest.with_name(dest.name + "_vignette.jpg")), **infos)
+                    if c.get("credit"):
+                        x["credit"] = c["credit"]
                     return True
             return False
+
+        def stock(x: dict, requete: str) -> bool:
+            return prendre(x, medias.chercher(requete, "stock", "portrait", 3))
+
+        # 07/12 (Short « Concorde » bloqué) : quota IA épuisé → vraies photos du SUJET (Wikimedia Commons), jamais
+        # une recherche faite avec les premiers mots de la consigne anglaise (mots de style = photos hors sujet)
+        noms = [" ".join(re.sub(r"[()]", " ", str(sujet.get(k) or "")).split()) for k in ("wiki", "sujet")]
+        noms = list(dict.fromkeys(n for n in noms if n))
+        verrou_archive = threading.Lock()
+        archives: list[list[dict]] = []
+
+        def archive(x: dict) -> bool:
+            with verrou_archive:
+                if not archives:  # article Wikipédia d'abord (sans homonyme), puis le nom du sujet s'il en manque
+                    trouves: dict[str, dict] = {}
+                    for nom in noms:
+                        for c in medias.chercher(nom, "archive", "portrait", 2 * len(phrases), commons_seul=True):
+                            trouves.setdefault(c["id"], c)
+                        if len(trouves) >= len(phrases):
+                            break
+                    archives.append(list(trouves.values()))
+            return prendre(x, archives[0], archive=True)
 
         from . import securite
 
@@ -902,35 +936,55 @@ class Pilote:
         historique = securite.est_historique(sujet.get("sujet"), script.get("epoque_lieu"))
 
         def gen(x: dict) -> dict:
-            if (x.get("stock") or "").strip() and not x.get("forcer_ia") and not (
-                    historique and securite.requete_datee(x["stock"])):
+            requete = (x.get("stock") or "").strip()
+            if historique and securite.requete_datee(requete):
+                requete = ""
+            if requete and not x.get("forcer_ia"):
                 try:
-                    if stock(x, x["stock"].strip()):
+                    if stock(x, requete):
                         return x
                 except Exception as e:  # noqa: BLE001
                     log(f"  ! vraie vidéo {x['index']} : {str(e)[:100]}")
             gen_ia(x)
-            if not x.get("fichier"):  # quota IA épuisé : on cherche quand même une vraie image
-                mots = " ".join(re.findall(r"[A-Za-z]+", x["prompt"])[:6])
+            if not x.get("fichier"):  # IA impossible : photo du sujet, sinon la requête du directeur artistique
                 try:
-                    stock(x, x.get("stock") or mots)
-                except Exception:  # noqa: BLE001
-                    pass
+                    if not archive(x) and requete:
+                        stock(x, requete)
+                except Exception as e:  # noqa: BLE001
+                    log(f"  ! photo de secours {x['index']} : {str(e)[:100]}")
             return x
+
+        def completer(liste: list[dict]) -> None:
+            """Plan resté sans image : reprise de l'image du sujet la plus proche, jamais du remplissage."""
+            bons = [x for x in liste if x.get("fichier")]
+            for x in liste:
+                if not x.get("fichier") and bons:
+                    q = min(bons, key=lambda y: abs(y["index"] - x["index"]))
+                    poser(x, **{k: q[k] for k in ("fichier", "genre", "vignette", "media_id", "credit", "archive",
+                                                  "stock") if k in q})
 
         with ThreadPoolExecutor(max_workers=self.cfg["images"]["paralleles"]) as ex:
             imgs = list(ex.map(gen, imgs))
+        distinctes = sum(1 for x in imgs if x.get("fichier"))
+        if distinctes < max(4, len(phrases) // 2):
+            raise RuntimeError(f"trop peu d'images ({distinctes})")
+        completer(imgs)
         imgs = [x for x in imgs if x.get("fichier")]
-        if len(imgs) < max(4, len(phrases) // 2):
-            raise RuntimeError(f"trop peu d'images ({len(imgs)})")
         log(f"  visuels : {sum(1 for x in imgs if x['genre'] == 'video')} vraies vidéos, "
             f"{sum(1 for x in imgs if x['genre'] == 'photo')} photos, {sum(1 for x in imgs if x['genre'] == 'ia')} IA")
 
-        for tour in range(self.cfg["garde_fous"]["tours_controle_image"]):
+        tours = self.cfg["garde_fous"]["tours_controle_image"]
+        for tour in range(tours + 1):  # le dernier passage ne fait que vérifier les images refaites (07/12)
             planche = montage.planche_images([x["vignette"] for x in imgs], self.dossier / f"planche_images_{tour}.jpg")
-            attendu = "\n".join(f"{k} : phrase « {phrases[x['phrase']]} » — "
-                                + (f"vraie vidéo « {x.get('stock')} »" if x["genre"] != "ia" else x["prompt"][:160])
-                                for k, x in enumerate(imgs))
+            def voulu(x: dict) -> str:
+                if x.get("archive"):
+                    return (f"photo réelle du sujet « {sujet.get('sujet')} » (archive Wikimedia) : accepte-la si "
+                            "elle montre bien ce sujet")
+                if x["genre"] != "ia":
+                    return f"vraie vidéo « {x.get('stock') or x['prompt'][:160]} »"
+                return x["prompt"][:160]
+
+            attendu = "\n".join(f"{k} : phrase « {phrases[x['phrase']]} » — {voulu(x)}" for k, x in enumerate(imgs))
             try:
                 qa = self._ask("controle_image", f"Ce que chaque image doit montrer :\n{attendu}", fichiers=[planche],
                                temperature=0.1)
@@ -950,9 +1004,25 @@ class Pilote:
                 x["rejetee"] = True
                 if x["genre"] != "ia":
                     x["forcer_ia"] = True  # vraie vidéo refusée : remplacée par une image IA
+            mauvaises = {str(x["fichier"]) for x in imgs if x.get("rejetee")}
+            if tour == tours:  # encore refusée : plus de nouvel essai, une image déjà validée à sa place
+                bons = [x for x in imgs if str(x["fichier"]) not in mauvaises]
+                if bons:
+                    for x in imgs:
+                        if str(x["fichier"]) in mauvaises:
+                            x["fichier"] = None
+                    completer(imgs)
+                for x in imgs:
+                    x.pop("rejetee", None)
+                break
+            for x in imgs:  # une image refusée est retirée de TOUS les plans qui la reprennent
+                if str(x["fichier"]) in mauvaises:
+                    x["rejetee"] = True
+                    x["forcer_ia"] = x["genre"] != "ia" or x.get("forcer_ia", False)
             a_refaire = [x for x in imgs if x.pop("rejetee", False)]
             with ThreadPoolExecutor(max_workers=self.cfg["images"]["paralleles"]) as ex:
                 list(ex.map(gen, a_refaire))
+            completer(imgs)
             imgs = [x for x in imgs if x.get("fichier")]
         if sujet.get("format") == "teaser":  # la bande-annonce se termine sur le Gardien qui referme le dossier
             from . import gardien
@@ -961,7 +1031,7 @@ class Pilote:
             if g:
                 for x in imgs:
                     if x["phrase"] == len(phrases) - 1:
-                        x.update(fichier=g, genre="photo", vignette=g)
+                        poser(x, fichier=g, genre="photo", vignette=g)
         return imgs
 
     # ------------------------------------------------------------------ 10. monteur
@@ -1044,6 +1114,15 @@ class Pilote:
                 t["description"] = lien_apres_accroche(t["description"], lien)
                 renvoi = RENVOI_AUTRE
         t["commentaire"] = commentaire_court(renvoi, t["commentaire"])  # 07/12 : une ligne + une question brève
+        # photos Wikimedia (07/12) : auteur et licence dus pour chacune (CC BY, CC BY-SA)
+        credits_images = list(dict.fromkeys(str(x["credit"])[:200] for x in imgs or [] if x.get("credit")))
+        if credits_images:
+            bloc = "\n\nImages :"
+            for c in credits_images:
+                if len(t["description"]) + len(bloc) + len(c) + 3 > 4900:
+                    break
+                bloc += f"\n- {c}"
+            t["description"] += bloc
         return t
 
     def _titre_varie(self, agent: str, demande: str, t: dict, type_: str) -> dict:
