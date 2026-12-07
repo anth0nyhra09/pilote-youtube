@@ -958,3 +958,18 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - Le Short du 07/12 (Pearl Harbor, 4izt2WTXL1M, 10/10) est déjà en ligne : la validation en réel des correctifs du 06/12 (Commons seul, plans oubliés redemandés,
   flash à 2,4 mots/s) se fera sur la longue du 08/12 à 9 h 13 (quotas frais), relue par Claude (rappels 11 h 15 et 14 h) ; lire alors dans son journal la ligne
   « contrôle médias : … | refusés remplacés : … » et `flash_abonnement_s` (attendu ≈ 25 s).
+
+## 07/12/2026 (19 h 30) — Pourquoi autant d'erreurs de publication aujourd'hui, et ce qui change (demande d'Anthony)
+- Anthony : « pourquoi autant d'erreurs de publication ? Que cela ne se reproduise pas. On apprend de nos erreurs. »
+- Bilan du jour : 6 Shorts tentés, 1 publié (Pearl Harbor, 18 h 22). Notre-Dame retiré (fait faux), Orsay et Inception
+  bloqués (texte raté dans l'image), Concorde bloqué (photos hors sujet), Napoléon en échec (plus de modèle pour le monteur).
+- Causes : (1) quotas d'images et Gemini vidés, aggravés par mes relances à la main et un essai en plus lancé par le cron
+  en retard ; (2) images de secours cherchées avec les premiers mots anglais de la consigne ; (3) images refaites jamais
+  revérifiées ; (4) analyses (650 s sur 1021 s) avant la fabrication, puis aucun modèle libre pour le monteur ; (5) aucune réserve
+  de vidéos d'avance, donc la moindre panne = pas de Short.
+- Déjà corrigé (commits du 07/12) : Wikimedia précis en secours, revérification des images refaites, plus de stock daté,
+  montage de secours, vidéo privée si un contrôle est en panne (`exigences.py`), refus des symboles haineux et cadavres.
+- Pas encore fait, en attente du « go » d'Anthony : réserve de 3 Shorts + 1 longue prêts en privé, sortis par le code sans IA ;
+  plus d'analyse pendant la fabrication (dimanche seulement) ; un seul déclencheur + un filet du soir ; CLAUDE.md raccourci.
+- Règle apprise (`data/lecons.json`) : pas d'essais manuels en série quand les quotas sont vides.
+- Question ouverte : ajouter « guerre » à `sensibles.py` ? (retiendrait en privé tout sujet de guerre jusqu'à ma relecture).

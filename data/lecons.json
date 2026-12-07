@@ -75,6 +75,12 @@
       "preuve": "Crash test du 06/12 (Débarquement 1944) : 117 plans sur 162 en stock Pixabay (grande roue de Noël pour « Londres 1940 », char jouet dans la neige, tampon « BEST QUALITY »), bloqué à 3/10 par le contrôle final après 65 min de fabrication.",
       "depuis": "2026-12-06",
       "source": "Anthony + Claude, 06/12"
+    },
+    {
+      "regle": "Fabrication d'un Short : ne jamais enchaîner d'essais manuels quand les quotas d'images (Cloudflare) ou Gemini sont vides. Une relance à la main vide le quota du créneau de secours. Une image refaite doit être revérifiée. Un plan de secours (photo Wikimedia de l'événement précis, montage de secours) vaut mieux qu'une recherche sur les premiers mots de la consigne. Le 07/12, 5 Shorts sur 6 ont échoué ou été bloqués pour ces raisons.",
+      "pour": "tous",
+      "depuis": "2026-12-07",
+      "source": "Claude (erreurs de publication du 07/12, demande d'Anthony)"
     }
   ]
 }
