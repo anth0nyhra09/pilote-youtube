@@ -16,7 +16,7 @@ import requests
 
 import threading
 
-from . import doublons, cloudflare, exigences, medias, modeles, montage, musique, sensibles, tendances, voix
+from . import calendrier, cloudflare, doublons, exigences, medias, modeles, montage, musique, sensibles, tendances, voix
 from .config import (DATA, CleRefusee, Compteur, QuotaEpuise, log, mock_mode, nb_mots, prompt, secret)
 from .gemini import Gemini
 from .identite import contexte_agents, formats_prioritaires, serie
@@ -106,6 +106,7 @@ class Pilote:
         self.dossier = dossier.resolve()
         self.dossier.mkdir(parents=True, exist_ok=True)
         self.forcer = forcer
+        self.jour_cible = dt.datetime.now(PARIS).date()  # jour de sortie de la vidéo (voir calendrier.py)
         self.histo = charger_historique()
         # budget Cloudflare partagé sur la journée (remis à zéro à minuit UTC) entre vidéo longue et Shorts
         self.jour_utc = dt.datetime.now(dt.timezone.utc).date().isoformat()
@@ -170,11 +171,24 @@ class Pilote:
         if acts:
             c += "\n\nActions du Statisticien pour CETTE vidéo (chiffres du jour) :\n" + "\n".join(
                 f"- {x.get('action')} (preuve : {x.get('preuve', '')})" for x in acts[:5])
+        jour = getattr(self, "jour_cible", None)
+        if jour and (jour - dt.datetime.now(PARIS).date()).days >= 1:
+            c += (f"\n\n# Vidéo préparée à l'avance : elle sortira le {jour:%d/%m/%Y}\n"
+                  "- N'écris jamais « aujourd'hui », « hier », « cette semaine » ni « en ce moment ».\n"
+                  "- Pas d'actualité ni d'anniversaire du jour : sujet et formulations encore justes ce jour-là.")
         return f"\n\n# Ligne de la chaîne, leçons et stratégie\n{c}" if c else ""
 
     @property
     def formats(self) -> list[dict]:
-        return self.cfg["strategie"]["formats"]
+        return self._intemporels(self.cfg["strategie"]["formats"])
+
+    def _intemporels(self, formats: list[dict]) -> list[dict]:
+        """Une vidéo préparée à l'avance n'utilise jamais un format lié à l'actualité."""
+        jour = getattr(self, "jour_cible", None)
+        if not jour or (jour - dt.datetime.now(PARIS).date()).days < 1:
+            return formats
+        exclus = set(calendrier.reglages(self.cfg).get("formats_exclus") or [])
+        return [f for f in formats if f.get("id") not in exclus] or formats
 
     def _deja(self) -> list[str]:
         # Shorts ET longues publiés (pas les essais ni les outils) : un sujet ne sert qu'une fois, tous formats confondus
@@ -272,6 +286,11 @@ class Pilote:
         maintenant = dt.datetime.now(dt.timezone.utc)
         a_verifier = []
         poster_commentaires(self.yt, self.histo, maintenant)
+        horodate = maintenant.strftime("%Y-%m-%dT%H:%M:%SZ")
+        for h in self.histo:  # dossiers des vidéos d'avance : inutiles une fois la vidéo en ligne
+            if h.get("dossier_avance") and str(h.get("publication") or "9") <= horodate:
+                shutil.rmtree(DATA / "controle_claude" / str(h.get("video_id")), ignore_errors=True)
+                h.pop("dossier_avance")
         for h in self.histo:
             if not (h.get("video_id") and h.get("publication")):
                 continue
@@ -317,7 +336,8 @@ class Pilote:
                        / 3600, 1)
 
         longues = [h for h in self.histo if h.get("type") == "longue" and h.get("video_id")
-                   and h["video_id"] != "TEST_VIDEO_ID" and h.get("publication") and h.get("statut") != "echec"]
+                   and h["video_id"] != "TEST_VIDEO_ID" and h.get("publication") and h.get("statut") != "echec"
+                   and h["publication"] <= maintenant.strftime("%Y-%m-%dT%H:%M:%SZ")]
         cibles = [h for h in longues if not h.get("relancee")
                   and r_cfg.get("apres_heures", 72) <= age_h(h) <= r_cfg.get("avant_heures", 120)]
         if not cibles:
@@ -360,12 +380,23 @@ class Pilote:
                      + (" + miniature B" if "miniature" in fait else "") + f"\n{h.get('url', '')}")
 
     def creneau(self) -> int | None:
-        aujourdhui = dt.datetime.now(PARIS).date().isoformat()
-        n = sum(1 for h in self.mes_videos
-                if h.get("date") == aujourdhui and h.get("statut") in ("publiee", "programmee", "fabriquee"))
-        if n >= self.cfg["videos_par_jour"] and not self.forcer:
+        """Choisit le jour de sortie à remplir (self.jour_cible) : la prochaine vidéo d'abord, puis, avec le rab des
+        quotas, les jours suivants jusqu'à une semaine d'avance (Anthony, 07/12). None = rien à faire."""
+        maintenant = dt.datetime.now(PARIS)
+        auj = maintenant.date()
+        if self.forcer:  # demande explicite : aujourd'hui, ou le premier jour libre si aujourd'hui est déjà pris
+            self.jour_cible = auj
+            if calendrier.rempli(self.histo, self.type_video, auj):  # jamais une 2e vidéo le même jour
+                jours = self.cfg["longue"].get("jours", []) if self.type_video == "longue" else range(7)
+                self.jour_cible = next(j for j in (auj + dt.timedelta(days=i) for i in range(1, 60))
+                                       if j.weekday() in jours and not calendrier.rempli(self.histo, self.type_video, j))
+            return 0
+        choix = calendrier.a_produire(self.cfg, self.histo, maintenant, self.type_video)
+        if choix is None:
             return None
-        return n
+        self.jour_cible = choix[1]
+        log(f"  → vidéo pour le {self.jour_cible:%d/%m}")
+        return 0
 
     # ------------------------------------------------------------------ 1. statisticien + analyste
     def analyste(self) -> dict:
@@ -404,23 +435,26 @@ class Pilote:
                         h["stats_le"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")
             except Exception as e:  # noqa: BLE001
                 log(f"  ! statistiques YouTube indisponibles : {str(e)[:120]}")
-        mesures = [h for h in self.mes_videos if "vues" in h and h.get("publication")]
+        sorties = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        mesures = [h for h in self.mes_videos if "vues" in h and h.get("publication") and h["publication"] <= sorties]
         ids_formats = [f["id"] for f in self.formats]
         # le format mis en avant par le bilan de la semaine passe en premier, sauf en tour d'exploration
         # (les 4 premiers Shorts POV de l'ancien modèle ne comptent plus : Anthony 30/11)
         prio = [f for f in formats_prioritaires(self.type_video == "longue") if f in ids_formats]
         explorer = random.random() < self.cfg["strategie"]["part_exploration"]
-        if len(mesures) < 3 and prio and not explorer:
+        # 07/12 : l'analyse se fait au bilan du dimanche ; pendant la fabrication, le CODE choisit le format
+        sans_ia = len(mesures) < 3 or not (self.cfg.get("statistiques") or {}).get("analyste_ia", True)
+        if sans_ia and prio and not explorer:
             return {"format_conseille": random.choice(prio), "explorer": False, "themes_qui_marchent": [],
                     "themes_a_eviter": [], "lecons": [], "resume": "Format prioritaire du bilan de la semaine."}
-        if len(mesures) < 3:
-            # pas assez de données : on teste en priorité les formats les moins essayés
+        if sans_ia:
+            # pas d'analyse en direct : on teste en priorité les formats les moins essayés
             # un Short satellite écrit dans un style (POV, avant/après…) compte pour ce style
             essais = {f: sum(1 for h in self.mes_videos if (h.get("style") or h.get("format")) == f) for f in ids_formats}
             moins = min(essais.values())
             choix = random.choice([f for f, n in essais.items() if n == moins])
             return {"format_conseille": choix, "explorer": True, "themes_qui_marchent": [], "themes_a_eviter": [],
-                    "lecons": [], "resume": "Pas encore assez de vidéos mesurées : phase de test des formats."}
+                    "lecons": [], "resume": "Format le moins essayé (test des formats)."}
         maintenant = dt.datetime.now(dt.timezone.utc)
         lignes = []
         # 02/12 : heures = minutes réellement regardées ; abonnés pour 1 000 vues = vues ENGAGÉES (une seule base pour
@@ -481,7 +515,7 @@ class Pilote:
                     or not h.get("publication") or h["video_id"] in deja or h.get("verrouillee"):
                 continue
             pub = dt.datetime.fromisoformat(h["publication"].replace("Z", "+00:00"))
-            if maintenant - pub > dt.timedelta(days=3) or sortie_short < pub + dt.timedelta(minutes=30):
+            if sortie_short - pub > dt.timedelta(days=3) or sortie_short < pub + dt.timedelta(minutes=30):
                 continue
             fiche = h.get("fiche") or {}
             log(f"  → Short bande-annonce de : {h.get('titre')}")
@@ -522,7 +556,7 @@ class Pilote:
                     or h.get("statut") not in ("publiee", "programmee"):
                 continue
             pub = dt.datetime.fromisoformat(h["publication"].replace("Z", "+00:00"))
-            if maintenant - pub > dt.timedelta(days=c.get("fenetre_jours", 6)) \
+            if sortie_short - pub > dt.timedelta(days=c.get("fenetre_jours", 6)) \
                     or sortie_short < pub + dt.timedelta(minutes=30):
                 continue
             deja = faits.get(h["video_id"], [])
@@ -531,7 +565,7 @@ class Pilote:
             types = c.get("types") or ["resume", "complement"]
             # les 2 types alternent sur toute la chaîne (expérience shorts_satellites), jamais 2 fois le même par longue ;
             # décalage d'une semaine sur l'autre : le même jour de la semaine n'a pas toujours le même type (audit 30/11)
-            n_total = sum(len(v) for v in faits.values()) + dt.date.today().isocalendar()[1]
+            n_total = sum(len(v) for v in faits.values()) + sortie_short.isocalendar()[1]
             voulu = types[n_total % len(types)]
             if voulu in {x.get("satellite_type") for x in deja}:
                 voulu = next((t for t in types if t not in {x.get("satellite_type") for x in deja}), voulu)
@@ -1143,14 +1177,29 @@ class Pilote:
         return t
 
     def horaire(self, creneau: int) -> str | None:
-        """Heure de publication programmée (UTC) ou None pour une publication immédiate."""
-        heures = self.cfg["publication"]["heures"]
-        h, m = map(int, heures[min(creneau, len(heures) - 1)].split(":"))
+        """Heure de mise en ligne (UTC) du jour de sortie visé, ou None pour une publication immédiate."""
         maintenant = dt.datetime.now(PARIS)
-        cible = maintenant.replace(hour=h, minute=m, second=0, microsecond=0)
-        if cible - maintenant < dt.timedelta(minutes=20):
-            return None
-        return cible.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        return calendrier.heure_sortie(self.cfg, self.type_video, getattr(self, "jour_cible", maintenant.date()),
+                                       maintenant)
+
+    def dossier_avance(self, entree: dict, **contenu) -> None:
+        """Vidéo prête pour un jour suivant : de quoi la relire au bilan du dimanche (data/controle_claude/<id>/)."""
+        if self.jour_cible <= dt.datetime.now(PARIS).date():
+            return
+        try:
+            sensibles.ecrire_dossier(entree, [], **contenu)
+            entree["dossier_avance"] = f"data/controle_claude/{entree.get('video_id')}"
+        except Exception as e:  # noqa: BLE001
+            log(f"  ! dossier de relecture non écrit : {str(e)[:120]}")
+
+    def resume_calendrier(self, entree: dict) -> str:
+        """Ligne Telegram : jour de sortie de la vidéo et avance disponible."""
+        maintenant = dt.datetime.now(PARIS)
+        quand = entree.get("publication") or entree.get("heure_prevue")
+        jour = (dt.datetime.fromisoformat(quand.replace("Z", "+00:00")).astimezone(PARIS).date()
+                if quand else self.jour_cible)
+        return (f"Jour de sortie : {jour:%d/%m}\n"
+                + calendrier.texte_avance([*self.histo, entree], maintenant))
 
     # ------------------------------------------------------------------ lancement
     def lancer(self) -> dict:
@@ -1161,10 +1210,11 @@ class Pilote:
             self.taches_en_attente()
             creneau = self.creneau()
             if creneau is None:
-                log(f"Quota du jour atteint ({self.cfg['videos_par_jour']} vidéos) : rien à faire.")
+                log("Rien à fabriquer : la prochaine vidéo est prête et il n'y a pas de rab (ou une semaine d'avance).")
                 sauver_historique(self.histo)
                 return {"statut": "rien_a_faire"}
             self.creneau_courant = creneau
+            entree["pour"] = self.jour_cible.isoformat()
             with self.etape("1/9 Analyste performances"):
                 analyse = self.analyste()
                 self._sauve("analyse", analyse)
@@ -1228,7 +1278,7 @@ class Pilote:
                     # 06/12 (Anthony) : sujet sensible = contrôle de Claude OBLIGATOIRE avant toute mise en ligne
                     # 07/12 : et un contrôle qui n'a pas tourné n'est pas un feu vert
                     motifs = sensibles.detecter(self.cfg, entree.get("sujet"), meta, script) + exigences.motifs_retenue(
-                        self.cfg, entree["date"], qa, None, self.faits, longue=False)
+                        self.cfg, entree["pour"], qa, None, self.faits, longue=False)
                     garde = bool(motifs)
                     vid = self.yt.televerser(final, meta, None if garde else quand, garder_prive=garde)
                     if self.yt.verrou:
@@ -1239,8 +1289,12 @@ class Pilote:
                                   publication=quand or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                                   statut="fabriquee" if garde else ("programmee" if quand else "publiee"))
                     if garde:
+                        if quand:
+                            entree["heure_prevue"] = quand
                         sensibles.mettre_en_attente(self.cfg, entree, motifs, meta=meta, voix_off=script, video=final)
                         notifier(sensibles.message_attente(meta.get("titre", ""), motifs, entree.get("url")))
+                    else:
+                        self.dossier_avance(entree, meta=meta, voix_off=script, video=final)
                     if entree.get("serie"):
                         self.yt.ajouter_a_serie(vid, f"{entree['serie']} | Faits Cachés",
                                                 "Une série de Shorts Faits Cachés, présentée par le Gardien.")
@@ -1253,6 +1307,7 @@ class Pilote:
                         entree["statut"] = "test"
             entree["temps_s"] = round(time.time() - t0)
             notifier(f"✅ {entree.get('titre')}\n{entree['statut']} {entree.get('url', '')}\n"
+                     f"{self.resume_calendrier(entree)}\n"
                      f"Fabriquée en {entree['temps_s']} s — {self.compteur.resume()}")
             return entree
         except Exception as e:
@@ -1262,7 +1317,7 @@ class Pilote:
         finally:
             entree["temps_s"] = round(time.time() - t0)
             entree["neurones"] = round(self.compteur.neurones)
-            if entree.get("statut") != "test" and (entree.get("sujet") or entree["statut"] != "echec"):
+            if entree.get("statut") != "test" and (entree.get("sujet") or entree.get("pour") or entree["statut"] != "echec"):
                 self.histo.append(entree)
             sauver_historique(self.histo)
             self._sauve("resume", {**entree, "chronos": self.chronos, "consommation": self.compteur.resume()})

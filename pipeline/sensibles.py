@@ -21,6 +21,7 @@ import shutil
 import unicodedata
 from pathlib import Path
 
+from . import calendrier
 from .config import DATA, log, mock_mode, sur_disque
 
 DOSSIER = DATA / "controle_claude"
@@ -111,9 +112,9 @@ def extraits(texte: str, motifs: list[str], largeur: int = 90, maxi: int = 12) -
     return out
 
 
-def mettre_en_attente(cfg: dict | None, entree: dict, motifs: list[str], *, meta: dict, voix_off, video: Path | None,
-                      miniature: Path | None = None, plus: dict | None = None) -> dict:
-    """Écrit le dossier de relecture de Claude (data/controle_claude/<video_id>/) et marque l'entrée de l'historique."""
+def ecrire_dossier(entree: dict, motifs: list[str], *, meta: dict, voix_off, video: Path | None,
+                   miniature: Path | None = None, plus: dict | None = None) -> dict:
+    """Dossier de relecture de Claude (data/controle_claude/<video_id>/ : fiche, voix off, miniature, planche)."""
     vid = entree.get("video_id") or "sans_id"
     dossier = sur_disque(DOSSIER / vid / "fiche.json").parent
     texte = _texte(voix_off)
@@ -145,6 +146,15 @@ def mettre_en_attente(cfg: dict | None, entree: dict, motifs: list[str], *, meta
             montage.planche_video(Path(video), montage.duree(Path(video)), dossier / "planche.jpg")
         except Exception as e:  # noqa: BLE001
             log(f"  ! planche de relecture non faite : {str(e)[:120]}")
+    return fiche
+
+
+def mettre_en_attente(cfg: dict | None, entree: dict, motifs: list[str], *, meta: dict, voix_off, video: Path | None,
+                      miniature: Path | None = None, plus: dict | None = None) -> dict:
+    """Écrit le dossier de relecture et marque l'entrée de l'historique : la vidéo attend le feu vert de Claude."""
+    vid = entree.get("video_id") or "sans_id"
+    dossier = sur_disque(DOSSIER / vid / "fiche.json").parent
+    fiche = ecrire_dossier(entree, motifs, meta=meta, voix_off=voix_off, video=video, miniature=miniature, plus=plus)
     entree["controle_claude"] = {"etat": "en_attente", "motifs": motifs, "dossier": f"data/controle_claude/{vid}",
                                  "depuis": fiche["cree_le"]}
     entree.pop("publication", None)  # jamais de date de mise en ligne tant que Claude n'a pas validé
@@ -156,8 +166,44 @@ def en_attente(h: dict) -> bool:
     return (h.get("controle_claude") or {}).get("etat") == "en_attente"
 
 
+def pas_encore_sortie(h: dict, horodate: str) -> bool:
+    return h.get("statut") == "programmee" and str(h.get("publication") or "") > horodate
+
+
+def _a_venir(h: dict, horodate: str) -> bool:
+    return h.get("statut") in ("programmee", "fabriquee") and not (h.get("publication") and h["publication"] <= horodate)
+
+
+def _en_reserve(h: dict, horodate: str, note: str | None) -> None:
+    if h.get("statut") == "reserve":
+        return  # déjà retirée : ne pas libérer le jour d'une vidéo qui a été en ligne
+    en_ligne = h.get("statut") in ("publiee", "programmee") and h.get("publication") and h["publication"] <= horodate
+    h["statut"], h["verrouillee"] = "reserve", True
+    h.pop("commentaire_en_attente", None)
+    if not en_ligne:  # pas encore sortie : son jour redevient libre
+        h.pop("publication", None)
+        h.setdefault("controle_claude", {}).update(etat="refuse", decide_le=horodate, note=note)
+
+
+def retirer(histo: list[dict], h: dict, yt, horodate: str, note: str | None = None) -> list[str]:
+    """Marque en réserve une vidéo déjà passée en privé sur YouTube. Les Shorts PAS ENCORE SORTIS d'une longue retirée
+    sont retirés avec elle (ils renverraient vers une vidéo privée). Renvoie des messages sur ces Shorts."""
+    _en_reserve(h, horodate, note)
+    messages = []
+    for x in histo:
+        if x is h or not x.get("video_id") or h.get("video_id") not in (x.get("teaser_de"), x.get("satellite_de")) \
+                or not _a_venir(x, horodate):
+            continue
+        if yt is None or yt.mettre_en_reserve(x["video_id"]):
+            _en_reserve(x, horodate, "sa vidéo longue a été retirée")
+            messages.append(f"↩️ Short « {x.get('titre')} » retiré aussi (sa longue ne sort plus).")
+        else:
+            messages.append(f"⚠️ Impossible de retirer le Short « {x.get('titre')} » : à passer en privé dans Studio.")
+    return messages
+
+
 def appliquer_decisions(histo: list[dict], decisions: list[dict], yt=None,
-                        maintenant: dt.datetime | None = None) -> tuple[int, int, list[str]]:
+                        maintenant: dt.datetime | None = None, cfg: dict | None = None) -> tuple[int, int, list[str]]:
     """Applique les décisions de Claude (data/controle_claude/decisions.json) aux vidéos en attente.
     decision = "valider" (mise en ligne tout de suite, ou à `publier_a` en ISO UTC) ou "refuser" (reste privée, en réserve).
     yt = None en simulation (rien n'est envoyé à YouTube). Renvoie (faites, erreurs, messages pour Telegram)."""
@@ -168,14 +214,21 @@ def appliquer_decisions(histo: list[dict], decisions: list[dict], yt=None,
         if d.get("fait"):
             continue
         vid, choix = d.get("video_id"), d.get("decision")
-        h = next((x for x in histo if x.get("video_id") == vid and en_attente(x)), None)
+        h = next((x for x in histo if x.get("video_id") == vid
+                  and (en_attente(x) or (choix == "refuser" and pas_encore_sortie(x, horodate)))), None)
         if choix not in ("valider", "refuser") or h is None:
             d["erreur"] = ("décision inconnue (valider ou refuser)" if choix not in ("valider", "refuser")
-                           else "aucune vidéo en attente de contrôle avec cet identifiant")
+                           else "aucune vidéo en attente (ou pas encore sortie) avec cet identifiant")
             erreurs += 1
             log(f"  ! {vid} : {d['erreur']}")
             continue
         quand = d.get("publier_a") or None
+        # vidéo préparée à l'avance : sans heure demandée, elle sort à son jour prévu (sauf « maintenant »: true)
+        if choix == "valider" and not quand and not d.get("maintenant"):
+            if cfg:
+                quand = calendrier.apres_validation(cfg, histo, h, maintenant)
+            elif str(h.get("heure_prevue") or "") > horodate:
+                quand = h["heure_prevue"]
         if choix == "valider":
             ok = True if yt is None else yt.mettre_en_ligne(vid, quand)
             if ok:
@@ -188,10 +241,10 @@ def appliquer_decisions(histo: list[dict], decisions: list[dict], yt=None,
         else:
             ok = True if yt is None else yt.mettre_en_reserve(vid)
             if ok:
-                h["statut"], h["verrouillee"] = "reserve", True
-                h["controle_claude"].update(etat="refuse", decide_le=horodate, note=d.get("note"))
+                suites = retirer(histo, h, yt, horodate, d.get("note"))
                 messages.append(f"🚫 Contrôle de Claude : « {h.get('titre')} » refusée, reste en privé"
                                 f"{' (' + d['note'] + ')' if d.get('note') else ''}.")
+                messages.extend(suites)
         if ok:
             d["fait"] = maintenant.date().isoformat()
             d.pop("erreur", None)

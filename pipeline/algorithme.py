@@ -297,7 +297,9 @@ def portee(yt, ids: list[str]) -> dict:
 def dispersion(histo: list[dict], n: int = 10) -> dict:
     """Combien de familles différentes dans les n dernières vidéos (Beaupré, 01/09/2026 : une chaîne neuve doit
     trouver UN public ; trop de familles différentes = l'algorithme ne sait pas à qui la proposer)."""
-    der = [h for h in histo if h.get("video_id") and h.get("type") in ("short", "longue") and not h.get("ignorer")][-n:]
+    ignores = ids_ignores(histo)  # exclus, refusés, ou pas encore sortis
+    der = [h for h in histo if h.get("video_id") and h.get("type") in ("short", "longue")
+           and h["video_id"] not in ignores][-n:]
     if not der:
         return {}
     return {"videos": len(der), "modeles": sorted({h.get("modele") for h in der if h.get("modele")}),

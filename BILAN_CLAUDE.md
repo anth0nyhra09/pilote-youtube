@@ -8,7 +8,7 @@ Marqueur de bilan fait : une ligne `JJ/MM/AAAA (bilan hebdo Claude)` en bas de J
 se fait le dimanche soir, après le Short ; semaine = du lundi au dimanche).
 
 Réponses en français, courtes, lisibles sur téléphone, décisions nettes. Appliquer sans demander **toutes les
-directives permanentes d'Anthony** (1 à 9) en tête de CLAUDE.md. Objectif : chaîne monétisable (jalons dans CLAUDE.md).
+directives permanentes d'Anthony** de CLAUDE.md. Objectif : chaîne monétisable (jalons dans CLAUDE.md).
 Shorts = abonnés ; vidéos longues (priorité) = abonnés + heures. Les 4 premiers Shorts (`"ignorer": true`) sont hors de
 toute analyse. Tout reste 100 % gratuit.
 
@@ -64,6 +64,11 @@ toute analyse. Tout reste 100 % gratuit.
    comparer satellite / teaser / tendance en abonnés/1 000 vues et la part des vues des longues venues des Shorts.
 10. Audit : si du code a changé ou au moindre doute, audit complet par un sous-agent en lecture seule → corrections →
     simulations une par une → nouvel audit, jusqu'à 0 problème.
+10 bis. **Relire la réserve** (vidéos d'avance : `publication` dans le futur dans data/historique.json, dossiers
+    `data/controle_claude/<id>/`) : titre, voix off, planche. Fait faux, sujet périmé ou défaut corrigé entre-temps →
+    décision `refuser` + `controle-claude` (directive 12) : le pilote refait le jour. Traiter aussi les vidéos
+    `en_attente`. Dire dans le bilan combien de Shorts et de longues sont prêts (`calendrier.texte_avance`), et vérifier
+    que la réserve se remplit (sinon trouver quel quota manque).
 11. Gardien : portraits manquants → outils `gardien-postures` / `gardien-vertical` un jour d'essai, regarder la
     planche, `python main.py adopter-gardien 7 --seulement a,b` (ajouter --vertical pour le 9:16).
 12. Autorisation YouTube : data/verif_youtube.json (relancer `verif-youtube` s'il a plus de 7 jours). Problème → en

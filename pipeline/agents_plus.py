@@ -17,7 +17,7 @@ import json
 import re
 import unicodedata
 
-from . import securite
+from . import calendrier, securite
 from .config import DATA, log, mock_mode, prompt, sur_disque
 
 JOURS_FR = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
@@ -278,7 +278,8 @@ def programmer_series(cfg: dict, g, histo: list[dict], strategie: dict) -> dict:
     revenir. Écrit dans strategie['calendrier_series'] ; le veilleur et le programmateur des longues le lisent."""
     jours = cfg["longue"].get("jours", [1, 3, 5])
     auj = dt.date.today()
-    dates = [auj + dt.timedelta(days=d) for d in range(1, 9) if (auj + dt.timedelta(days=d)).weekday() in jours][:3]
+    dates = [auj + dt.timedelta(days=d) for d in range(1, 22) if (auj + dt.timedelta(days=d)).weekday() in jours
+             and not calendrier.rempli(histo, "longue", auj + dt.timedelta(days=d))][:3]
     formats = "\n".join(f"- {f['id']} (série « {f.get('serie', '')} ») : {f.get('description', '')[:160]}"
                         for f in cfg["longue"].get("formats", []))
     deja = "\n".join(f"- {h.get('date')} [{h.get('serie', '')}] {h.get('sujet') or h.get('titre', '')}"
@@ -305,17 +306,17 @@ def programmer_series(cfg: dict, g, histo: list[dict], strategie: dict) -> dict:
     return {"episodes": episodes, "fil_rouge": r.get("fil_rouge", "")}
 
 
-def episode_du_jour(strategie: dict) -> dict | None:
-    auj = dt.date.today().isoformat()
+def episode_du_jour(strategie: dict, jour: dt.date | None = None) -> dict | None:
+    auj = (jour or dt.date.today()).isoformat()
     cal = (strategie or {}).get("calendrier_series") or {}
     return next((e for e in cal.get("episodes") or [] if isinstance(e, dict) and e.get("date") == auj), None)
 
 
-def texte_episode(strategie: dict) -> str:
-    e = episode_du_jour(strategie)
+def texte_episode(strategie: dict, jour: dt.date | None = None) -> str:
+    e = episode_du_jour(strategie, jour)
     if not e:
         return ""
-    return (f"\n\n# Épisode prévu aujourd'hui par le programmateur de séries\nSérie « {e.get('serie', '')} » — "
+    return (f"\n\n# Épisode prévu pour ce jour de sortie par le programmateur de séries\nSérie « {e.get('serie', '')} » — "
             f"{e.get('sujet')} (angle : {e.get('angle', '')}). Propose-le parmi tes idées ; il est préféré, sauf si "
             "une actualité du jour promet nettement plus d'heures regardées et d'abonnés.")
 

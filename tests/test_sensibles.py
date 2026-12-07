@@ -105,7 +105,9 @@ verifie(v1["controle_claude"]["etat"] == "valide" and v1["controle_claude"]["not
 verifie(v2["statut"] == "programmee" and v2["publication"] == "2026-12-09T16:30:00Z", "valider à une heure → programmée")
 verifie(v3["statut"] == "reserve" and v3["verrouillee"] and v3["controle_claude"]["etat"] == "refuse",
         "refuser → réserve, reste privée")
-verifie("VID" not in "".join(ids_ignores(histo)) and "V3" in ids_ignores(histo) and "V1" not in ids_ignores(histo),
+apres = "2026-12-10T00:00:00Z"  # une fois V1 et V2 sorties (avant, une vidéo à venir est hors statistiques)
+verifie("VID" not in "".join(ids_ignores(histo, apres)) and "V3" in ids_ignores(histo, apres)
+        and "V1" not in ids_ignores(histo, apres),
         "refusée exclue des analyses, validée comptée")
 verifie(all(d.get("fait") for d in dec), "chaque décision est marquée « fait »")
 faites, erreurs, _ = sensibles.appliquer_decisions(histo, dec, None, now)

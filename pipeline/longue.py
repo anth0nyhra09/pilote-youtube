@@ -12,7 +12,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from . import cloudflare, doublons, exigences, medias, modeles, montage, montage_long, musique, securite, sensibles, tendances, voix
+from . import calendrier, cloudflare, doublons, exigences, medias, modeles, montage, montage_long, musique, securite, sensibles, tendances, voix
 from .config import DATA, CleRefusee, casse_titre, log, mock_mode, nb_mots
 from .identite import serie
 from .orchestre import PARIS, Pilote, notifier, sauver_historique
@@ -35,58 +35,15 @@ class PiloteLong(Pilote):
 
     @property
     def formats(self) -> list[dict]:
-        return self.L["formats"]
+        return self._intemporels(self.L["formats"])
 
     def plafond_neurones(self) -> float:
         return self.cfg["longue"]["neurones_max"]
 
     def reserve_neurones(self) -> float:
         """Audit n°4 : un rattrapage de longue ne doit pas manger le budget images du Short du jour."""
-        jour = dt.datetime.now(dt.timezone.utc).date().isoformat()
-        short_fait = any(h.get("type") == "short" and h.get("jour_utc") == jour
-                         and h.get("statut") in ("publiee", "programmee") for h in self.histo)
+        short_fait = calendrier.rempli(self.histo, "short", dt.datetime.now(PARIS).date())
         return 0.0 if short_fait else float(self.cfg["garde_fous"].get("neurones_max_par_video", 4500))
-
-    # ------------------------------------------------------------------ calendrier
-    def creneau(self) -> int | None:
-        maintenant = dt.datetime.now(PARIS)
-        deja = any(h.get("date") == maintenant.date().isoformat() and h.get("statut") in ("publiee", "programmee", "fabriquee")
-                   for h in self.mes_videos)
-        # audit 30/11 n°2 : une vidéo bloquée par un contrôle a droit à UN nouvel essai (autre sujet) ; après deux
-        # blocages le même jour, on s'arrête pour ne pas manger les neurones et le quota du Short
-        bloquees = sum(1 for h in self.mes_videos
-                       if h.get("date") == maintenant.date().isoformat() and h.get("statut") == "bloquee")
-        if bloquees >= 2 and not self.forcer:
-            log("  2 vidéos longues bloquées aujourd'hui par les contrôles : pas de 3e essai")
-            return None
-        if self.forcer:
-            return 0
-        if not self.L.get("actif") or deja:
-            return None
-        if maintenant.weekday() in self.L["jours"]:
-            return 0
-        # jour de secours (Anthony, 30/11 : « on perd 1 jour ») : la vidéo longue d'hier a échoué → on la refait
-        # aujourd'hui, avec les quotas du jour tout neufs, plutôt que d'attendre le prochain jour J.
-        hier = maintenant.date() - dt.timedelta(days=1)
-        if self.L.get("secours_lendemain", True) and hier.weekday() in self.L["jours"] and not any(
-                h.get("date") == hier.isoformat() and h.get("statut") in ("publiee", "programmee", "fabriquee")
-                for h in self.mes_videos):
-            log(f"  vidéo longue du {hier.isoformat()} manquante : rattrapage aujourd'hui (jour de secours)")
-            return 0
-        return None
-
-    def horaire(self, creneau: int) -> str | None:
-        h, m = map(int, self.L["heure"].split(":"))
-        maintenant = dt.datetime.now(PARIS)
-        cible = maintenant.replace(hour=h, minute=m, second=0, microsecond=0)
-        if cible - maintenant < dt.timedelta(minutes=30):
-            # Anthony, 30/11 : une longue prête en soirée (lancement manuel tardif) ne sort pas à 23 h devant personne :
-            # avant 19 h → mise en ligne tout de suite (encore l'heure de pointe) ; après → le lendemain, même heure.
-            if maintenant.hour < 19:
-                return None
-            cible += dt.timedelta(days=1)
-            log(f"  créneau du jour passé : mise en ligne programmée demain {self.L['heure']}")
-        return cible.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     # ------------------------------------------------------------------ 2. veille + programmation
     def choisir_sujet(self, analyse: dict) -> dict:
@@ -133,7 +90,7 @@ class PiloteLong(Pilote):
             from .agents_plus import episode_du_jour
             from .identite import STRATEGIE, _lire
 
-            e = episode_du_jour(_lire(STRATEGIE, {})) or {}
+            e = episode_du_jour(_lire(STRATEGIE, {}), getattr(self, "jour_cible", None)) or {}
             t = e.get("teasing_suivant") or ""
         except Exception:  # noqa: BLE001
             pass
@@ -147,7 +104,7 @@ class PiloteLong(Pilote):
             from .agents_plus import texte_episode
             from .identite import STRATEGIE, _lire
 
-            return texte_episode(_lire(STRATEGIE, {}))
+            return texte_episode(_lire(STRATEGIE, {}), getattr(self, "jour_cible", None))
         except Exception:  # noqa: BLE001
             return ""
 
@@ -1150,9 +1107,10 @@ class PiloteLong(Pilote):
         try:
             self.taches_en_attente()
             if self.creneau() is None:
-                log("Pas de vidéo longue prévue aujourd'hui (ou déjà faite) : rien à faire.")
+                log("Pas de vidéo longue à fabriquer maintenant (prête, en avance, ou pas de rab).")
                 sauver_historique(self.histo)
                 return {"statut": "rien_a_faire"}
+            entree["pour"] = self.jour_cible.isoformat()
             with self.etape("1/12 Analyste"):
                 analyse = self.analyste()
                 self._sauve("analyse", analyse)
@@ -1241,7 +1199,7 @@ class PiloteLong(Pilote):
                     # 06/12 (Anthony) : sujet sensible = contrôle de Claude OBLIGATOIRE avant toute mise en ligne
                     # 07/12 : et un contrôle qui n'a pas tourné n'est pas un feu vert
                     motifs = sensibles.detecter(self.cfg, sujet, entree.get("sujet"), meta, plan, textes) + (
-                        exigences.motifs_retenue(self.cfg, entree["date"], qa, monet, self.faits, longue=True))
+                        exigences.motifs_retenue(self.cfg, entree["pour"], qa, monet, self.faits, longue=True))
                     garde = bool(motifs)
                     vid = self.yt.televerser(final, meta, None if garde else quand, garder_prive=garde)
                     if self.yt.verrou:
@@ -1256,7 +1214,14 @@ class PiloteLong(Pilote):
                     tag = hashtag_longue(entree.get("sujet"))
                     if tag and tag in meta.get("description", ""):
                         entree["hashtag"] = tag
+                    if not garde:
+                        self.dossier_avance(entree, meta=meta, video=final, miniature=mini,
+                                            voix_off={"promesse": plan.get("promesse"),
+                                                      "chapitres": [{"titre": c.get("titre"), "texte": " ".join(t)}
+                                                                    for c, t in zip(plan.get("chapitres") or [], textes)]})
                     if garde:
+                        if quand:
+                            entree["heure_prevue"] = quand
                         sensibles.mettre_en_attente(
                             self.cfg, entree, motifs, meta=meta, video=final, miniature=mini,
                             voix_off={"promesse": plan.get("promesse"),
@@ -1281,6 +1246,7 @@ class PiloteLong(Pilote):
             entree["temps_s"] = round(time.time() - t0)
             notifier(f"{'🧪 Crash test vidéo longue' if self.essai else '🎬 Vidéo longue'} : {entree.get('titre')}\n"
                      f"{entree['statut']} {entree.get('url', '')}\n"
+                     + ("" if self.essai else self.resume_calendrier(entree) + "\n") +
                      f"{total / 60:.1f} min, fabriquée en {entree['temps_s'] // 60} min — {self.compteur.resume()}")
             return entree
         except Exception as e:
@@ -1290,7 +1256,7 @@ class PiloteLong(Pilote):
         finally:
             entree["temps_s"] = round(time.time() - t0)
             entree["neurones"] = round(self.compteur.neurones)
-            if entree.get("statut") != "test" and (entree.get("sujet") or entree["statut"] != "echec"):
+            if entree.get("statut") != "test" and (entree.get("sujet") or entree.get("pour") or entree["statut"] != "echec"):
                 self.histo.append(entree)
             sauver_historique(self.histo)
             self._sauve("resume", {**entree, "chronos": self.chronos, "consommation": self.compteur.resume()})

@@ -3,7 +3,8 @@ name: Réveil (horaires exacts)
 # Les tâches programmées de GitHub partent souvent en retard (15 min à 2 h 30, constaté du 29/11 au 01/12).
 # cron-job.org (gratuit) appelle ce workflow toutes les 15 minutes, à l'heure pile. Il regarde l'heure de Paris
 # et lance ce qui est prévu dans le quart d'heure (fenêtres de 15 min : un seul déclenchement par créneau).
-# Les anciennes tâches programmées restent en secours : arrivées en retard, elles ne refont rien.
+# Les tâches programmées de GitHub restent en filet : arrivées en retard, elles ne doublent jamais un jour (au pire
+# elles ajoutent une vidéo d'avance, dans les limites du rab).
 on:
   workflow_dispatch:
 
@@ -34,13 +35,10 @@ jobs:
             curl -sf -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
               "https://api.github.com/repos/$DEPOT/actions/workflows/$1/dispatches" -d "$2" || echo "  ! échec de l'appel"
           }
-          case "$J" in 2|4|6)                      # jours J : vidéo longue + 2 rattrapages
-            if dans 9 13 || dans 9 43 || dans 11 53; then lancer pilote.yml '{"ref":"main","inputs":{"quoi":"longue"}}'; fi ;;
-          esac
-          case "$J" in 3|5|7)                      # jour de secours (ne fait rien si la longue de la veille existe)
-            if dans 9 13; then lancer pilote.yml '{"ref":"main","inputs":{"quoi":"longue"}}'; fi ;;
-          esac
-          if dans 15 17 || dans 20 47; then lancer pilote.yml '{"ref":"main","inputs":{"quoi":"short"}}'; fi
+          # un seul lancement « auto » : la prochaine vidéo manquante, sinon de l'avance avec le rab (calendrier.py)
+          if dans 9 13 || dans 11 53 || dans 15 17 || dans 20 47; then
+            lancer pilote.yml '{"ref":"main","inputs":{"quoi":"auto"}}'
+          fi
           if dans 10 13 || dans 21 29; then lancer commentaires.yml '{"ref":"main"}'; fi
           # 1er commentaire : 15 min après les sorties (17 h 30, 18 h 30), puis un passage de secours à 19 h 15
           if dans 17 45 || dans 18 45 || dans 19 15; then lancer premier_commentaire.yml '{"ref":"main"}'; fi
@@ -70,7 +68,7 @@ jobs:
               print("DEJA"); raise SystemExit
           h = get(f"https://api.github.com/repos/{dep}/contents/data/historique.json?ref=main", brut=True)
           for v in (h if isinstance(h, list) else h.get("videos", [])):
-              if (v.get("type") == "short" and v.get("date") == str(auj) and not v.get("ignorer")
+              if (v.get("type") == "short" and (v.get("pour") or v.get("date")) == str(auj) and not v.get("ignorer")
                       and v.get("statut") in ("publiee", "programmee") and v.get("publication")
                       and date_utc(v["publication"]) + timedelta(minutes=15) <= now):
                   print("OUI"); raise SystemExit

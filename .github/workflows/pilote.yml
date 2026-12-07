@@ -1,34 +1,28 @@
 name: Pilote YouTube
 
 # Tout tourne seul. Heures en UTC (Paris = UTC+1 en hiver, UTC+2 en été).
-# - Vidéo longue : fabriquée à 9 h 13 (juste après le renouvellement des quotas Gemini) les mardis, jeudis et samedis, publiée à 17 h 30 (heure de Paris).
-# - Short : 1 par jour, publié à 18 h 30. Les jours de vidéo longue, il en devient la bande-annonce.
-# - Les lancements de rattrapage ne font rien si la vidéo prévue existe déjà.
-# - Lancement à la demande SANS Chrome ni PC : écrire « short », « longue » (ajouter « forcer » pour une vidéo
-#   en plus) sur la 1re ligne de commandes/lancer.txt et pousser sur main (Claude le fait depuis n'importe où).
+# Lancement « auto » (9 h 13, 11 h 53, 15 h 17, 20 h 47 par reveil.yml) : fabrique la prochaine vidéo manquante, sinon
+# prend de l'avance avec le rab des quotas, jusqu'à 7 jours (pipeline/calendrier.py). Publication : Short 18 h 30,
+# longue 17 h 30 les mardis, jeudis et samedis. YouTube publie seul les vidéos préparées à l'avance.
+# Les 2 tâches programmées ci-dessous ne sont qu'un filet si reveil.yml ne tourne pas.
+# À la demande SANS Chrome ni PC : « auto », « short » ou « longue » (+ « forcer ») sur la 1re ligne de
+# commandes/lancer.txt, puis pousser sur main.
 on:
   push:
     branches: [main]
     paths: ["commandes/lancer.txt"]
   schedule:
-    - cron: "13 8 * * 2,4,6"    # vidéo longue, 9 h 13 à Paris : juste APRÈS le renouvellement des quotas Gemini (9 h),
-                                #   la vidéo longue passe en premier dans la fenêtre 9 h → 9 h (crash test 30/11)
-    - cron: "43 8 * * 2,4,6"    # rattrapage IMMÉDIAT (9 h 43) : attend la fin de la 1re fabrication (concurrence),
-                                #   repart tout de suite si elle a échoué, ne fait rien si elle a réussi (30/11)
-    - cron: "53 10 * * 2,4,6"   # 2e rattrapage vidéo longue (11 h 53)
-    - cron: "13 8 * * 3,5,0"    # jour de secours (mer, ven, dim 9 h 13) : seulement si la longue de la veille
-                                #   a échoué ; quotas Gemini tout neufs (sinon : rien à faire)
-    - cron: "17 14 * * *"       # Short du jour (publié à 18 h 30)
-    - cron: "47 19 * * *"       # rattrapage Shorts
+    - cron: "13 8 * * *"        # filet du matin (9 h 13 à Paris, juste après le renouvellement des quotas Gemini)
+    - cron: "47 19 * * *"       # filet du soir (Short du jour manquant → publié tout de suite)
   workflow_dispatch:
     inputs:
       quoi:
-        description: "Type de vidéo à fabriquer maintenant"
+        description: "Que fabriquer maintenant (auto = ce qui manque)"
         type: choice
-        options: [short, longue]
-        default: short
+        options: [auto, short, longue]
+        default: auto
       forcer:
-        description: "Faire la vidéo même si celle du créneau existe déjà"
+        description: "Faire la vidéo même si celle du jour existe déjà"
         type: boolean
         default: false
 
@@ -73,21 +67,16 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          PLANIF: ${{ github.event.schedule }}
           QUOI: ${{ inputs.quoi }}
           FORCER: ${{ inputs.forcer && '--forcer' || '' }}
           EVENEMENT: ${{ github.event_name }}
         run: |
           if [ "$EVENEMENT" = "push" ]; then
             DEMANDE=$(head -n 1 commandes/lancer.txt | tr '[:upper:]' '[:lower:]')
-            case "$DEMANDE" in *longue*) QUOI=longue ;; *) QUOI=short ;; esac
+            case "$DEMANDE" in *longue*) QUOI=longue ;; *auto*) QUOI=auto ;; *) QUOI=short ;; esac
             case "$DEMANDE" in *forcer*) FORCER=--forcer ;; esac
           fi
-          case "$PLANIF" in
-            *"2,4,6"|*"3,5,0") CMD=longue ;;
-            "") if [ "$QUOI" = "longue" ]; then CMD=longue; else CMD=video; fi ;;
-            *) CMD=video ;;
-          esac
+          case "$QUOI" in longue) CMD=longue ;; short) CMD=video ;; *) CMD=auto ;; esac
           echo "Commande : $CMD $FORCER"
           python main.py $CMD $FORCER
 

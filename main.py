@@ -1,6 +1,7 @@
 """Pilote Shorts — point d'entrée.
 
-  python main.py video [--forcer]    fabrique et publie le prochain Short (appelé 2 fois par jour par GitHub)
+  python main.py auto                horaires automatiques : la prochaine vidéo manquante, puis l'avance (7 jours)
+  python main.py video [--forcer]    fabrique le prochain Short
   python main.py longue [--forcer]   fabrique et publie la vidéo longue du jour (mardi, jeudi, samedi par défaut)
   python main.py test                répétition générale d'un Short, sans aucun appel extérieur
   python main.py test-longue         répétition générale d'une vidéo longue, sans aucun appel extérieur
@@ -55,6 +56,33 @@ def cmd_video(forcer: bool, longue: bool = False, essai: bool = False) -> int:
         return 1
     log(f"Résultat : {json.dumps(r, ensure_ascii=False)}")
     return 0
+
+
+def cmd_auto(forcer: bool) -> int:
+    """Lancement unique des horaires automatiques : la prochaine vidéo manquante d'abord, sinon de l'avance avec le rab."""
+    from pipeline import calendrier
+    from pipeline.orchestre import charger_historique
+
+    cfg = load_config()
+    maintenant = dt.datetime.now(ZoneInfo("Europe/Paris"))
+    histo = charger_historique()
+    choix = calendrier.a_produire(cfg, histo, maintenant)
+    log(calendrier.texte_avance(histo, maintenant))
+    if choix:
+        log(f"→ à fabriquer maintenant : {choix[0]} pour le {choix[1]:%d/%m}")
+    # rien à fabriquer : on passe quand même par le Short, qui fait les tâches en attente (commentaires, relance)
+    premier = "longue" if choix and choix[0] == "longue" else "short"
+    code = cmd_video(forcer, longue=premier == "longue")
+    if code == 2:  # clé refusée : inutile d'insister
+        return code
+    # l'AUTRE vidéo d'aujourd'hui manque encore ? Dans le même passage : une panne de l'une ne prive jamais l'autre
+    autre = "short" if premier == "longue" else "longue"
+    maintenant = dt.datetime.now(ZoneInfo("Europe/Paris"))
+    second = calendrier.a_produire(cfg, charger_historique(), maintenant, autre)
+    if second and second[1] <= maintenant.date():
+        log(f"→ puis, dans le même passage : {autre} d'aujourd'hui")
+        code = max(code, cmd_video(forcer, longue=autre == "longue"))
+    return code
 
 
 def cmd_test(longue: bool = False) -> int:
@@ -308,6 +336,8 @@ def cmd_verif_youtube() -> int:
         try:
             h = json.loads((DATA / "historique.json").read_text(encoding="utf-8"))
             h = h if isinstance(h, list) else h.get("videos", [])
+            maintenant = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            h = [v for v in h if str(v.get("publication") or "") <= maintenant]  # sans les vidéos d'avance
             ids = list(dict.fromkeys(v["video_id"] for v in h if v.get("video_id")))[-40:]
             vid = {d["id"]: d for d in yt.details(ids)} if ids else {}
             stt = yt.stats(ids) if ids else {}
@@ -349,7 +379,7 @@ def cmd_controle_claude() -> int:
         from pipeline.youtube import YouTube
 
         yt = YouTube()
-    faites, erreurs, messages = sensibles.appliquer_decisions(histo, decisions, yt)
+    faites, erreurs, messages = sensibles.appliquer_decisions(histo, decisions, yt, cfg=load_config())
     sur_disque(f).write_text(json.dumps(decisions, ensure_ascii=False, indent=2), encoding="utf-8")
     sauver_historique(histo)
     for m in messages:
@@ -434,6 +464,8 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Pilote Shorts")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("telegram", help="teste seulement Telegram (message d'essai)")
+    au = sub.add_parser("auto", help="la prochaine vidéo manquante d'abord, puis de l'avance avec le rab")
+    au.add_argument("--forcer", action="store_true")
     for nom in ("video", "longue"):
         v = sub.add_parser(nom)
         v.add_argument("--forcer", action="store_true", help="ignore le calendrier et la limite du jour")
@@ -556,9 +588,13 @@ def main() -> int:
                 if ok:  # plus de bande-annonce, de satellite ni de lien vers elle ; le sujet reste « déjà traité »
                     fh = ROOT / "data" / "historique.json"
                     histo = json.loads(fh.read_text(encoding="utf-8"))
+                    from pipeline import sensibles
+
+                    horodate = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
                     for h in histo:
                         if h.get("video_id") == c["video_id"]:
-                            h["statut"], h["verrouillee"] = "reserve", True
+                            for message in sensibles.retirer(histo, h, yt, horodate, c.get("note")):
+                                log(message)
                     fh.write_text(json.dumps(histo, ensure_ascii=False, indent=2), encoding="utf-8")
             if ok:
                 c["fait"] = dt.date.today().isoformat()
@@ -632,6 +668,8 @@ def main() -> int:
         from pipeline import bilan
 
         return bilan.lancer(load_config())
+    if a.cmd == "auto":
+        return cmd_auto(a.forcer)
     if a.cmd in ("video", "longue"):
         return cmd_video(a.forcer, longue=a.cmd == "longue", essai=a.essai)
     if a.cmd in ("test", "test-longue"):

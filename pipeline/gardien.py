@@ -11,6 +11,7 @@ from pathlib import Path
 
 import requests
 
+from . import calendrier
 from .config import ROOT, Compteur, log, mock_mode, retry
 
 DOSSIER = ROOT / "assets" / "gardien"
@@ -66,14 +67,13 @@ def budget_du_jour(cfg: dict) -> float:
     jour = dt.datetime.now(dt.timezone.utc).date().isoformat()
     h = charger_historique()
     deja = sum(float(x.get("neurones", 0) or 0) for x in h if x.get("jour_utc") == jour)
-    short_fait = any(x.get("type") == "short" and x.get("statut") == "publiee" and x.get("jour_utc") == jour for x in h)
-    reserve = 0 if short_fait else cfg["garde_fous"].get("reserve_videos", 4000)
-    # audit n°4 : un jour J, la vidéo longue doit aussi garder son budget tant qu'elle n'est pas faite
     from zoneinfo import ZoneInfo
 
     paris = dt.datetime.now(ZoneInfo("Europe/Paris"))
-    longue_faite = any(x.get("type") == "longue" and x.get("date") == paris.date().isoformat()
-                       and x.get("statut") in ("publiee", "programmee", "fabriquee") for x in h)
+    short_fait = calendrier.rempli(h, "short", paris.date())
+    reserve = 0 if short_fait else cfg["garde_fous"].get("reserve_videos", 4000)
+    # audit n°4 : un jour J, la vidéo longue doit aussi garder son budget tant qu'elle n'est pas faite
+    longue_faite = calendrier.rempli(h, "longue", paris.date())
     if paris.weekday() in (cfg.get("longue") or {}).get("jours", []) and not longue_faite:
         reserve += (cfg.get("longue") or {}).get("neurones_max", 3800)
     reste = max(0.0, cfg["garde_fous"]["neurones_jour"] - deja - reserve)

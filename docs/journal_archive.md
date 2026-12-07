@@ -1,0 +1,664 @@
+# Journal « Faits Cachés » — archive (jusqu'au 05/12/2026)
+
+## Chronologie
+- **13-20/11/2026** : concept POV « Tu te réveilles en… ». Shorts faits à la main : Été 98 (16/11, 939 vues),
+  Tour Eiffel 1888 (17/11, 1 740 vues), Gladiateur (18/11, 322), Black Friday 1961 (20/11, 304).
+  TikTok et Instagram abandonnés : YouTube seul.
+- **Fin novembre** : construction du Pilote YouTube (24 agents, GitHub Actions, Gemini, Cloudflare, Pexels,
+  Pixabay, Wikimedia, incompetech). Chaîne renommée « Faits Cachés ». Premier Short automatique le 29/11
+  (Tunnel sous la Manche, format avant/après : 12 vues le 1er jour).
+- **29/11/2026** :
+  - Rythme réduit : 3 vidéos longues/semaine (mar/jeu/sam 17 h 30) + 1 Short/jour (18 h 30).
+  - Le Gardien des Faits Cachés : personnage fictif, visage caché (manteau sarcelle, chapeau noir, écharpe rouge,
+    lanterne). Choisi plutôt qu'un avatar réaliste : reconnaissable, et conforme à la règle YouTube 2026 sur les
+    personas IA (déclaré fictif). 12 postures ; 10 adoptées (graine 7), « couloir » et « tiroir » à refaire.
+  - Séries en playlists, 6 structures de récit tournantes, chapitre d'analyse originale, sources Wikipédia.
+  - Agents ajoutés : Relanceur, Coach, Décortiqueur, Autopsie, Stratège (29 agents). Bilan du lundi + carnet de leçons.
+  - Chaîne personnalisée : avatar, bannière, filigrane (toute la vidéo), description, mots-clés, pays France,
+    « non conçue pour les enfants », doublage automatique activé.
+  - Bug corrigé : un test interrompu avait vidé `data/historique.json` → les simulations n'écrivent plus dans `data/`.
+  - Premier bilan réel : 5 abonnés, 0 h de longues, 95 % des vues via le fil Shorts.
+    Leçon : la rétention ne suffit pas (Black Friday 90 % regardé mais 35 vues/jour ; Tour Eiffel 69 % et 146/jour) ;
+    tout se joue dans la 1re seconde → sujet reconnaissable instantanément par un Français. Format POV imposé 7/10.
+  - Tâche programmée du lundi créée ; `CLAUDE.md` et ce journal créés ; suite dans un projet claude.ai « Faits Cachés ».
+
+## À faire / à surveiller
+- Lundi 30/11 : refaire « couloir » et « tiroir » + portraits verticaux (cloture, ouverture) — prévu dans la tâche.
+- Mardi 01/12 : première vidéo longue automatique → vérifier rendu, rétention, miniature, playlist.
+- Quand des vidéos longues existent : bande-annonce de chaîne et sections de séries sur l'onglet Accueil (Studio).
+- 1er février 2027 : le seuil passe à 8 000 h de vidéos longues.
+- Si YouTube force les envois en privé : audit gratuit de l'API (voir INSTALL_CLAUDE.md §10).
+
+## Décisions des sessions suivantes
+<!-- Ajouter ici : AAAA-MM-JJ — décision — pourquoi (chiffres) -->
+
+## 29/11/2026 (16 h) — Autonomie totale, PC éteint
+- Anthony : création ET publication doivent marcher PC éteint, Chrome fermé, sans son intervention.
+- Constat : déjà le cas pour le calendrier (Short du 29/11 6y2tOBizjc4 publié seul par GitHub Actions).
+- Ajouté : lancement à distance par simple push (`commandes/lancer.txt` → vidéo, `commandes/outil.txt` → outils),
+  car `gh` peut être sans jeton valide dans une session Claude. Suivi des runs via l'API publique (voir commandes/LISEZMOI.md).
+- Ajouté : alerte Telegram si l'autorisation YouTube expire (mode « Testing » = 7 jours) ou est refusée ;
+  commande `verif-youtube` → data/verif_youtube.json.
+- Vérifié dans Google Cloud : projet `pilote-youtube` (ID pilote-youtube-516212), compte Google « POV Histoire »
+  (celui de la chaîne, pas anth0nyhra09) → Google Auth Platform → Cible : **En production**, type Externe.
+  L'autorisation YouTube ne s'arrête donc pas au bout de 7 jours ; verif-youtube : aucune expiration annoncée.
+- Tâche programmée « Point 1re vidéo longue Faits Cachés » (trig_01En1QeQvajC71uvfxbHoibE) : mardi 01/12 à 21 h 07,
+  dans le cloud ; vérifie la vidéo longue, la relance une fois si elle a échoué, premiers chiffres → téléphone.
+
+## 29/11/2026 (20 h) — La chaîne devient une entreprise
+- Anthony : la finalité est un business rentable ; pas de profit = fin du projet ; diversification souhaitée.
+- Seuils vérifiés : YPP palier 1 (France) = 500 abonnés + 3 vidéos/90 j + 3 000 h longues/12 mois ou 3 M vues
+  Shorts/90 j ; pubs = 1 000 abonnés + 4 000 h ou 10 M vues Shorts/90 j, **8 000 h ou 20 M dès le 01/02/2027**.
+  4 000 h avant le 01/02/2027 est hors de portée (0 h au 29/11) → la vraie cible est 8 000 h.
+  TikTok Creator Rewards (France) : 10 000 abonnés + 100 000 vues/30 j, vidéos > 1 min ; l'API TikTok publie en
+  privé tant que l'appli n'est pas auditée. Facebook : monétisation sur invitation.
+- Créé : agent business_manager (tableau de bord, jalons, verdict, priorités, demandes à Anthony), branché au bilan.
+- Rythme au 29/11 : ≈ 2 abonnés/semaine → 500 abonnés en 2031 à ce rythme : les vidéos longues doivent changer la donne.
+- Jalons proposés (à valider) : Traction 31/01/2027 (150 abonnés, 100 h) ; Palier 1 en vue 31/05/2027 (500 abonnés,
+  1 000 h) ; Rentable 30/11/2027 (≥ 50 €/mois, sinon arrêt proposé).
+
+## 29/11/2026 (21 h) — Jalons accélérés, YouTube seul
+- Anthony : jalons pas assez rapides → « le plus rapide qui reste faisable » ; il veut une chaîne MONÉTISABLE, pas
+  un revenu principal. TikTok / Instagram / Facebook mis de côté : YouTube seul (sources passées en plus_tard).
+- Jalons validés (config.yaml, jalons_valides_par_anthony: true) : Décollage 31/12/2026 (50 abonnés + 25 h longues) ;
+  Traction 28/02/2027 (200 + 500 h) ; Monétisable = palier 1 au 31/05/2027 (500 + 3 000 h ou 3 M vues Shorts/90 j) ;
+  dernier délai 31/08/2027, sinon arrêt PROPOSÉ ; Pubs YouTube 30/11/2027 (1 000 + 8 000 h), bonus sans arrêt.
+  Départ : 5 abonnés, 0 h longues → il faut environ 10 fois le rythme actuel ; c'est ambitieux mais pas impossible.
+- business.py : nouveau seuil alternatif `ou_vues_shorts_90j` (abonnés + heures OU vues Shorts, règle YouTube).
+- Point 2 (Amazon Partenaires) : guide complet envoyé à Anthony (doc « Faits Cachés — Affiliation Amazon Partenaires »).
+  Conseil : s'inscrire après la 10e vidéo longue (vers le 22/12), car Amazon ferme le compte sans 3 ventes en 180 jours.
+- 29/11 (21 h) : Amazon Partenaires = OUI mais plus tard. Déclencheur dans config.yaml : 200 abonnés + 500 h longues ;
+  le business manager ne le repropose à Anthony qu'une fois ce palier atteint (business.py : declencheur_atteint).
+- 29/11 (21 h) : livres KDP (recueils « Faits cachés » tirés des scripts) = « pourquoi pas, mais trop tôt » → source
+  livres_kdp en attente, même déclencheur (200 abonnés + 500 h longues). Doublage automatique YouTube : GO d'Anthony ;
+  à cocher dans Studio (Paramètres > Chaîne > Paramètres avancés > Autoriser le doublage automatique) — pas faisable
+  par l'API. Vérifié le 29/11 (21 h) dans Studio : DÉJÀ COCHÉ ; les envois déclarent bien l'audio en français.
+
+## 29/11/2026 (21 h 10) — Réponses automatiques aux commentaires
+- Anthony : « ok go ». Pas de « j'aime » ni de cœur automatique (l'API YouTube ne le permet pas) : Anthony les met
+  lui-même dans l'appli YouTube Studio s'il veut.
+- `pipeline/commentaires.py` + `prompts/repondeur.md` + workflow `commentaires.yml` (10 h 13 et 21 h 29) + outil
+  `commentaires`. Voix du Gardien, réponses courtes et précises (jamais génériques), 15 par jour au plus, priorité
+  aux commentaires de moins de 24 h, rien après 7 jours. Spam ignoré ; collaboration, critique grave ou détresse :
+  pas de réponse, alerte Telegram à Anthony. Répond aussi aux spectateurs qui répondent à la question d'ouverture.
+  Saute tout fil où la chaîne a déjà répondu (même à la main). Mémoire : `data/commentaires.json`.
+
+## 29/11/2026 (21 h 20) — Shorts d'au moins 1 minute
+- Anthony : « On part donc sur des Shorts d'1 min minimum ; pour les vidéos longues on s'adaptera aux retours ».
+  Preuve : Shorts de 58 à 73 s regardés 50 s en moyenne (Black Friday 58 s : 52 s, 90 % ; Tour Eiffel 73 s : 50 s,
+  69 %), le Short auto de 37 s plafonne mécaniquement à 37 s.
+- Réglages : `format` 11 à 15 phrases, 60 à 75 s (`duree_min`/`duree_max`), 180 à 205 mots ; le scénariste ajoute
+  une RELANCE vers 30 s ; la voix accélère moins plutôt que de passer sous 60 s (`voix.preparer`) ; budget images
+  d'un Short 3 000 → 4 500 neurones (long 3 800 + Short 4 500 < 9 500/jour).
+- Leçon corrigée : le Short « avant/après » Tunnel (12 vues après quelques heures) a apporté ~6 abonnés le jour
+  même (Anthony) → nouvelle règle « ne jamais conclure avant 72 h ».
+- Réponses aux commentaires : âge maximum porté à 30 jours (la chaîne est petite, chaque spectateur compte).
+
+## 29/11/2026 (21 h 35) — Agent Statisticien
+- Anthony : « il faut bien faire attention aux stats, peut-être créer un agent d'analyse statistique ».
+- Créé : `pipeline/statisticien.py`, `prompts/statisticien.md`, outil `statisticien`, intégré au bilan du lundi
+  (avant l'Autopsie ; le Stratège lit ses verdicts ; message 📈 dans le Telegram du lundi).
+- Chiffres exacts calculés par le code, verdicts d'expériences (garder / annuler / attendre), courbes de rétention
+  des vidéos longues (décrochages au chapitre près : l'historique garde maintenant `chapitres_debuts`), sources des vues.
+- 1re expérience suivie : `shorts_1min` depuis le 30/11 (référence : 4 POV manuels de 58 à 73 s, médiane 43,5 s
+  regardées, 59,8 % ; + Tunnel 37 s). Verdict possible vers le 05/12 (3 Shorts de plus de 72 h).
+
+## 29/11/2026 (22 h 35) — Statisticien avant chaque production
+- Anthony : « l'analyse doit être faite avant l'écriture et la réalisation du prochain Short, juste avant de produire ».
+- Constat : l'analyste d'avant production ne lisait rien tant qu'il n'y avait pas 3 vidéos automatiques mesurées
+  (les 4 POV faits à la main n'étaient pas comptés).
+- Fait : étape 1 de chaque Short et vidéo longue = Statisticien sur des chiffres relevés à l'instant (toutes les
+  vidéos de la chaîne), ses actions sont ajoutées aux leçons transmises au scénariste, rédacteur, etc.
+  Simulations Short et longue réussies.
+
+## 29/11/2026 (22 h 55) — Crash test de la vidéo longue, jours d'essai
+- Anthony : « prépare le crash test lundi ; les jours off sont là pour que tu puisses tester des choses pour être
+  opérationnel les jours J ».
+- Aucune vraie vidéo longue n'a encore été fabriquée (seulement la simulation). Risques identifiés : quota gratuit de
+  la voix Gemini (environ 10 requêtes/jour selon un développeur, Google ne publie pas le chiffre ; une vidéo de 9 min =
+  3 blocs de 520 mots + reprises), temps de rendu réel, quotas texte.
+- Fait : option `--essai` (vidéo longue fabriquée, jamais publiée), workflow `essai.yml` (cron unique lundi 30/11 à
+  7 h 47, avant le renouvellement des quotas Gemini de 9 h), journal masqué (`tests/masquer.py`, aucune clé dans le
+  dépôt public), comptage des appels par modèle et des quotas épuisés, rapport dans `essais/<date>/`.
+- Tâche programmée Claude « Crash test vidéo longue Faits Cachés » (trig_012bB8yuQboSWtNZ21DNLnpB), lundi 30/11
+  9 h 37 : lit essais/2026-11-30/, corrige avant mardi 4 h, retire le cron unique, prévient Anthony (Telegram).
+- À faire après le 30/11 : retirer la ligne cron « 47 6 30 11 * » d'essai.yml (sinon elle revient chaque 30/11).
+
+## 30/11/2026 — Crash test vidéo longue : échec à l'étape 6, corrigé
+- Run 46381207178 (cron prévu 7 h 47, parti à 9 h 22 : 1 h 35 de retard GitHub). Sujet : Chicago Pile-1
+  (récit documentaire, structure mythe/réalité, 7 chapitres, 1 296 mots).
+- Étapes 1 à 5 OK en 13 min 40 (analyste 20 s, veilleur 46 s, rédaction 2 min 18, vérification 3 min 16, voix 6 min 9).
+  Voix : Gemini Charon (gemini-2.5-flash-preview-tts ×4, une reprise pour « Fermi »/« Illinois », note finale
+  10/10), 8,0 min, 86 à 89 % des mots reconnus. Cloudflare 370 neurones. 136 plans prévus.
+- Plantage étape 6 (documentaliste) : l'IA a renvoyé une LISTE au lieu de {"plans": [...]} →
+  AttributeError. Étapes 6 à 12 (médias, montage, rendu, contrôle final, miniature) jamais testées en réel.
+- Quotas : gemini-3.5-flash épuisé après 20 appels (≈ 20/jour), 3-flash-preview 12 appels ; 2.5-flash et
+  2.5-flash-lite indisponibles ; recherche Google (vérificateur) refusée sur tous les modèles → vérification sur
+  sources fournies. gemini-3.1-flash-tts-preview répond sans audio à chaque bloc (≈ 30 s perdues par bloc).
+- Corrections : `_ask` remet sous sa clé toute liste renvoyée par un agent (documentaliste, contrôle médias/image,
+  monteur, miniaturiste, veilleurs, directeur artistique) ; la simulation reproduit maintenant ce cas ; un modèle
+  de voix qui échoue 2 fois est abandonné pour le run ; `minutes_cible` 9 → 10 (8,0 min réelles, objectif 8 à 12).
+- Décision : vidéo longue fabriquée à 9 h 13 (cron 13 8 * * 2,4,6) au lieu de 5 h 23 → elle passe en PREMIER
+  dans sa fenêtre de quotas Gemini 9 h → 9 h ; le crash test de ce matin (après 9 h) ne la gêne plus. Publication
+  toujours à 17 h 30, rattrapage 11 h 53 inchangé. Cron unique du 30/11 retiré d'essai.yml.
+- Risques mardi : étapes 6 à 12 non testées en réel (temps de rendu de 136 plans inconnu, limite 170 min) ;
+  quota voix Gemini inconnu (sinon voix de secours Edge). Filet : rattrapage 11 h 53.
+- À revoir (bilan) : l'autopsie du 30/11 a ajouté au carnet « viser 35 à 45 s » (pour l'architecte) en se fondant
+  sur le Short Tunnel de 1 jour : contraire à la décision d'Anthony (Shorts ≥ 1 min) et à la règle des 72 h.
+
+## 30/11/2026 (bilan hebdo Claude)
+- Chiffres : 14 abonnés, 0 h de vidéos longues. Short Tunnel (avant/après, 37 s) : 884 vues en < 24 h (meilleur départ) ;
+  POV : Tour Eiffel 139 vues/jour, été 98 70, Black Friday 32, Rome 28. Abonnés ≈ 0,6 / 1 000 vues.
+- Pannes de la semaine : seulement le crash test (corrigé ce matin) et des diagnostics du 29/11 déjà réglés.
+- Corrigé : l'autopsie du 30/11 avait tiré 3 règles du Short Tunnel âgé de < 24 h (« 35-45 s », « adjectif de souffrance
+  ou de miracle », « 1 222 vues/jour »). Code : vues/jour calculées sur 1 jour minimum, `age_h` dans les détails,
+  vidéos < 72 h exclues du choix meilleure/moins bonne et marquées « aucune règle » ; prompt autopsie durci.
+  Carnet : 2 règles retirées, 1 requalifiée en hypothèse, 2 ajoutées (Shorts 60-75 s ; sujets français d'abord).
+- Gardien : couloir_16x9 et cloture_9x16 adoptés (graine 7). Refusés (visage éclairé) : tiroir 16:9, ouverture 9:16 →
+  prompt tiroir durci, `prompt_vertical` ajouté pour l'ouverture (lanterne basse). `gardien-vertical` ne refait plus
+  que les postures manquantes (avant : 3 graines × 12 postures).
+- À faire mercredi 2/12 (jour d'essai) : outils `gardien-postures` (tiroir) puis `gardien-vertical` (ouverture).
+
+## 30/11/2026 — Rattrapage de la vidéo longue avancé + jour de secours
+- Anthony : « le rattrapage est trop tardif », « on perd 1 jour non ? » → oui : si 9 h 13 et 11 h 53 échouaient,
+  la longue du jour était perdue jusqu'au jour J suivant.
+- Fait : rattrapage immédiat à 9 h 43 (mis en file derrière la 1re fabrication grâce à la concurrence : il repart
+  dès qu'elle finit si elle a échoué, ne fait rien sinon), 2e rattrapage 11 h 53 gardé ; jour de secours mer/ven/dim
+  9 h 13 : la longue de la veille est refaite si elle manque (quotas Gemini neufs), sinon rien. `longue.secours_lendemain`.
+
+## 30/11/2026 — Shorts d'au moins 1 minute : verrou
+- Anthony : « on avait dit au moins 1 min pour faire des tests de rétention d'abonnés » (la règle « 35 à 45 s » de
+  l'autopsie, déjà retirée du carnet par le bilan Claude du 30/11).
+- Verrou ajouté : `ajouter_lecons` refuse toute règle automatique (autopsie, stratège) qui fixe une durée de
+  10 à 59 s ; consigne ajoutée au prompt de l'autopsie. Seuls Claude ou Anthony peuvent changer la durée des Shorts,
+  après verdict de l'expérience `shorts_1min` (vers le 05/12).
+- Précision d'Anthony : « pour le moment on teste 1 min ou plus, mais après l'analyste stat fera ses choix ».
+  → Le verrou bloque seulement l'autopsie et le stratège ; le Statisticien peut proposer la durée des Shorts
+  (garder, allonger, raccourcir) dès que le verdict `shorts_1min` est possible (consigne dans son prompt).
+
+## 30/11/2026 (11 h) — Audit complet du système (demande d'Anthony)
+- Accès : dépôt rattaché en écriture à la session ; tâches programmées « Point 1re vidéo longue » (mar. 1/12 21 h 07)
+  et « Bilan hebdo » (lundi 10 h 23) réécrites : vrais seuils YPP (palier 1 = 500 abonnés + 3 000 h ; pubs = 1 000 +
+  8 000 h dès le 01/02/2027, confirmé par YouTube en août 2026), nouveaux horaires (9 h 13 / 9 h 43 / 11 h 53 / secours),
+  relevé de la consommation Gemini par run, outil `modeles`. Le point de mardi ne relance plus la longue le soir
+  (quotas usés) : le jour de secours de mercredi 9 h 13 s'en charge.
+- Risque n° 1 trouvé : le quota Gemini texte. Le crash test a usé 32 requêtes texte (3.5-flash 20 = épuisé, puis
+  3-flash-preview 12) dès les étapes 1 à 5 ; il en faut ≈ 26 de plus pour 6 à 12, et le Short du jour (≈ 15) et les
+  commentaires puisent dans la même fenêtre 9 h → 9 h.
+- Fait : outil `modeles` (data/modeles_gemini.json) → 3.5-flash-lite, 3.1-flash-lite-preview, flash-lite-latest
+  répondent et sont ajoutés (quotas gratuits séparés) ; 2.5-flash et 2.5-flash-lite retirés (404) ; 3.6/3.7/3.8-flash
+  en fin de chaîne (503 ce matin) ; un modèle texte qui échoue 2 fois est abandonné pour le run (≈ 50 s perdues par
+  appel sur un 503) ; recherche Google : un seul modèle tenté (refusée en gratuit). Voix : 2.5-flash-preview-tts en tête
+  (Charon 10/10), 3.8-flash-tts et 3.8-flash-lite-tts en secours, 3.1-flash-tts-preview en dernier.
+- Fait : la vidéo longue ne meurt plus si le quota lâche en fin de run (documentaliste → stock/archives par défaut,
+  contrôle final → contrôle technique seul + alerte Telegram, community manager → titre provisoire). Simulations
+  test-longue, test et « quota mort aux étapes 6 à 12 » réussies.
+- À surveiller : temps de rendu réel (136 plans, limite 170 min) ; Short des jours J (même quota) ; les textes des
+  commentaires des spectateurs sont stockés dans le dépôt public (data/commentaires.json) → à réduire aux IDs.
+- Hors chaîne : Anthony a aussi évoqué le dropshipping comme autre idée de revenu (29/11), rien de lancé.
+## 30/11/2026 (11 h) — Un modèle par sujet ; objectifs abonnés (Shorts) et abonnés + heures (longues)
+- Anthony : « il nous faut un modèle différent en fonction du sujet » ; « le but des Shorts est d'apporter des abonnés
+  car les vues ne sont pas prises en compte ; le but des vidéos est les abonnés et le temps de visionnage ».
+- Constat : la structure des longues était tirée AU HASARD (indépendante du sujet) et l'analyste classait les formats
+  en VUES par heure, Shorts compris.
+- Fait : `config.yaml` → `modeles_sujet` (8 modèles : mystere, catastrophe, idee_recue, destin, coulisses, classement,
+  hypothese, actualite) avec structures adaptées, ton de voix, style de miniature, accroche de Short et appel à
+  l'abonnement ; 2 structures ajoutées (crescendo, scenario_etapes). `pipeline/modeles.py` : le programmateur classe
+  le sujet (champ `modele`), sinon repli par mots-clés puis par format ; structure = la plus adaptée au sujet parmi
+  celles non utilisées dans les 3 dernières longues. Le modèle passe à l'architecte, au directeur voix, au
+  miniaturiste (longues) et au scénariste / directeur voix (Shorts). Historique : champ `modele`.
+- Shorts : la dernière phrase devient l'appel à l'abonnement du modèle (la question pour les commentaires reste dans
+  le commentaire épinglé) ; teaser inchangé (renvoi vers la vidéo complète).
+- Analyste, programmateurs, statisticien : critère n° 1 Shorts = abonnés pour 1 000 vues ; longues = heures regardées
+  + abonnés, puis durée moyenne regardée (minutes). Vidéos < 72 h signalées « ne prouve rien ».
+- Expériences ajoutées : `modeles_short` et `modeles_longue` (depuis le 01/12). Simulations Short et longue réussies.
+
+## 30/11/2026 (11 h 30) — Les 4 premiers Shorts ne comptent plus
+- Anthony : « les 4 premières vidéos jusqu'au Black Friday ne sont plus à prendre en compte, car faites sous un ancien
+  modèle que nous n'utilisons plus ».
+- Vidéos exclues : IEdzwGe_VPs (été 98), JAjZEphyqJ8 (tour Eiffel), bRo1Mj3fq1s (gladiateur), Z3gsar0zdzQ (Black Friday
+  1961). Marquées `"ignorer": true` dans data/historique.json ; `ids_ignores()` (pipeline/config.py) les retire de
+  l'analyste, du bilan (liste des vidéos, top 28 jours, autopsie, coach), du Statisticien et des expériences.
+  Elles restent dans les totaux de la chaîne (abonnés, vues), calculés par YouTube.
+- Carnet : 4 règles retirées (preuves uniquement tirées de ces Shorts), 2 requalifiées (« 1re seconde » devient une
+  hypothèse ; « POV = format principal » devient « aucun format prouvé, POV et avant/après en test »). Les 2 autopsies
+  (tour Eiffel / Tunnel, Tunnel / gladiateur) sont supprimées. Stratégie : POV et avant/après à parts égales (avant :
+  7/3), « la France d'abord » devient une hypothèse.
+- Expérience shorts_1min : la référence « avant » n'a plus qu'un Short (Tunnel) → verdict sur les Shorts d'1 min
+  eux-mêmes dès 6 Shorts de plus de 72 h.
+- Conséquence : la chaîne repart presque de zéro côté preuves. Seul Short mesuré du pilote actuel : Tunnel (884 vues
+  en moins de 24 h). Simulations Short et vidéo longue réussies après le changement.
+
+## 30/11/2026 (12 h 45) — Modèles de secours : plus de marge sans perdre en qualité
+- Anthony : « mets tout en place pour ne plus te limiter, sans dégrader la qualité ni ajouter de risque ».
+- Fait : `modeles.secours` dans config.yaml = Gemma 4 (gemma-4-31b-it, gemma-4-26b-a4b-it : même clé Gemini, quota
+  séparé, Gemma 3 = 14 400 requêtes/jour) puis GitHub Models (github:openai/gpt-4.1, gpt-4.1-mini : jeton GitHub
+  Actions, permission `models: read` ajoutée aux 5 workflows, aucune clé à créer).
+- Règles : les secours ne servent QUE quand tous les modèles Gemini « texte » sont épuisés ou en panne (qualité
+  inchangée tant que Gemini répond) ; jamais pour un agent qui regarde une image, un son ou une vidéo.
+- Écarté : plusieurs projets/comptes Google pour multiplier les quotas (contraire aux conditions de Google, risque
+  de perdre la clé). Outil `secours` → data/modeles_secours.json (test réel avec une question piège) ;
+  `tests/test_secours.py` (sans réseau). Simulation Short OK.
+- Test réel (outil secours, 3 passages) : gemma-4-31b-it juste 2 fois sur 3 (1 fois surchargé), gemma-4-26b-a4b-it
+  juste 3 fois sur 3 (8 à 53 s). GitHub Models répond « OK » en texte brut à TOUT appel (catalogue compris) depuis
+  Actions → service inactif, retiré de la liste (code gardé, préfixe github:). Liste finale : les 2 Gemma.
+- 30/11 (12 h 55) : Anthony « garde les modèles les plus performants en premier » → chaîne texte réordonnée :
+  3.5-flash, 3-flash-preview, 3.8/3.7/3.6-flash, puis les « lite », puis Gemma 4 31b, puis 26b.
+
+## 30/11/2026 (après-midi) — 5 nouveaux agents + audits en boucle (Anthony : « go pour tout créer, puis audit + correction jusqu'à zéro souci »)
+- Nouveaux agents (pipeline/agents_plus.py, config.yaml → agents_plus / quotas) ; aucun ne peut faire échouer une vidéo :
+  - Contrôleur monétisation (prompts/controle_monetisation.md) : règles YPP avant chaque longue, corrige titre/description,
+    alerte Telegram si risque grave, bloque seulement si note ≤ 3/10.
+  - Aiguilleur (code, 0 requête) : chaque Short renvoie vers la dernière longue EN LIGNE (description + commentaire) ;
+    chaque longue renvoie vers le dossier précédent de la série + la playlist.
+  - Traducteur (prompts/traducteur.md) : titre + description en anglais et espagnol (localisations) pour les longues.
+  - Gardien des quotas (gemini.py) : data/quotas/<workflow>.json retient les modèles épuisés de la fenêtre 9 h → 9 h ;
+    agents facultatifs (traducteur, relanceur, coach, décortiqueur, séries) sautés si les 2 meilleurs modèles sont épuisés.
+  - Programmateur de séries (prompts/programmateur_series.md) : au bilan du lundi, 3 prochains épisodes (mar/jeu/sam)
+    → strategie.json `calendrier_series`, lu par le veilleur long ; la fin de chaque longue annonce le dossier suivant.
+- Audits complets (sous-agents) : n°1 (7 bugs, 11 contradictions), n°2 (0 critique, 7 importants), n°3 (1 critique :
+  lancement de rattrapage qui lisait un historique périmé → doublon possible de la longue ; corrigé par
+  `checkout ref: main` dans tous les workflows).
+- Corrections principales : réponses d'IA toujours lues comme objet ; appels regroupés (vérificateur long 1 appel,
+  documentaliste et contrôle médias 3 chapitres/appel, monteur 4) → longue ≈ 30-35 requêtes au lieu de ≈ 58 ;
+  contrôle voix sur les 150 s écoutées ; mots visés sur le débit réel (2,75 mots/s) ; Short protégé si le quota manque ;
+  règle des 72 h en heures exactes ; Shorts jugés en abonnés/1 000 vues, longues en heures (autopsie, stratège) ;
+  expériences jugeables sur le groupe « après » (shorts_1min dès 6 Shorts > 72 h) ; actions du Statisticien remises au
+  bon agent ; palier 1 (500 / 3 000 h) affiché au bilan ; 2 blocages max par jour pour la longue.
+- Décision : le rédacteur reste à 1 chapitre par appel (qualité du texte d'abord ; la longue passe en 1re dans sa
+  fenêtre de quotas avec ≈ 30 requêtes des meilleurs modèles).
+- Audits n°4 à n°9 (30/11, fin d'après-midi) : n°4 0 critique / 5 importants, n°5 0 / 4, n°6 0 / 0 (2 mineurs), n°7 0 / 0
+  (3 mineurs), n°8 **1 critique** : le jeton d'accès YouTube (1 h) n'était jamais renouvelé → une longue fabriquée en
+  plus d'1 h n'aurait pas pu être envoyée ; corrigé (renouvelé après 45 min). **n°9 : 0 problème.**
+- Corrections : envoi YouTube avec reprise de session (plus de doublon si la réponse se perd) ; description ≤ 4 900
+  octets, crédits d'archives en trop → commentaire épinglé (≤ 9 500 car.) ; « < » « > » retirés avant envoi ; nouvelle
+  prise de voix dans un autre dossier ; champs null de l'IA tolérés ; contrôleur monétisation et community manager du
+  Short entièrement protégés ; recherche Google gratuite plus tentée (`recherche: []`, refusée en gratuit) ; verrou du
+  fichier de quotas ; réserve de neurones pour la longue les jours J ; Pexels 200/h atteint → banque suivante sans attendre.
+- Reste non prouvé en réel : étapes 6 à 12 de la longue (jamais allées au bout). Elles tourneront demain 9 h 13.
+- Piège : ne pas pousser dans `commandes/` un matin de jour J (un lancement en attente remplacerait celui de 9 h 13).
+- 30/11 (15 h 40) : Anthony : « fais toujours tous les tests dont tu as besoin pour le bon fonctionnement de la chaîne,
+  je te laisse gérer les quotas et les problèmes ». Décision : vrai crash test de la longue ce soir vers 19 h 25, APRÈS
+  le Short de 18 h 30 (même fenêtre de quotas Gemini 9 h → 9 h : le Short publié passe d'abord ; la longue de demain
+  9 h 13 a une fenêtre neuve). But : valider en réel les étapes 6 à 12 avant demain.
+- 30/11 (15 h 50) : Anthony : « s'il reste des quotas en fin de journée, profites-en pour tester, ou commence à
+  produire les vidéos longues à l'avance pour garder un maximum de quota le jour J ». Décisions :
+  - quota restant le soir = tests en réel (crash test, outils), jamais sur la fenêtre du jour J ;
+  - **À FAIRE après la 1re longue réussie (mardi 1/12) : production d'avance.** La veille d'un jour J (lun/mer/ven),
+    le soir, fabriquer la longue (sujet « intemporel », pas d'actualité) et la garder prête (artefact GitHub ou
+    brouillon privé). Le jour J à 9 h 13, si une vidéo prête, contrôlée et de moins de 36 h existe, on l'envoie au lieu
+    de tout refaire ; sinon fabrication normale. Pas branché avant mardi : on ne change pas le chemin du jour J la
+    veille de la 1re vraie longue.
+- 30/11 (16 h) : 3 directives permanentes d'Anthony, écrites en tête de CLAUDE.md : quotas longue J > Shorts > reste
+  (tests et longues préparées d'avance) ; au moindre doute, audit complet + corrections sans lui ; agents enrichis en
+  continu par Claude à partir des chiffres réels.
+- 30/11 (16 h 30) : horaires de publication (longues 17 h 30, Shorts 18 h 30) = choix de bon sens jamais testé.
+  Anthony : « garde ce choix d'heures à affiner selon les retours ». Expérience `horaires` (config.yaml, comparaison par
+  créneau de Paris, statisticien) ; piste n° 1 : samedi 14 h-15 h. Tableau « Quand vos spectateurs sont sur YouTube »
+  de Studio à demander à Anthony dès qu'il apparaît.
+- 30/11 (16 h 55) : Anthony : « si les quotas Claude sont épuisés, relance dès qu'ils sont dispo, pas question de
+  perdre une semaine ». Créé : tâche « Rattrapage bilan hebdo Faits Cachés » (lun/mar/mer 14 h 37, silencieuse si le
+  bilan est fait), procédure BILAN_CLAUDE.md, rappels de secours du crash test de ce soir (21 h 40, 23 h 40).
+  La création et la publication des vidéos ne dépendent pas de Claude (GitHub Actions + Gemini/Cloudflare/YouTube).
+- 30/11 (17 h) : Anthony : une longue lancée tard (erreur au lancement) ne doit pas sortir à 23 h. `horaire()` (longue.py) :
+  prête avant 19 h → en ligne tout de suite ; après 19 h → programmée le lendemain 17 h 30. (Les rattrapages auto
+  finissent vers 13 h, donc publiés à 17 h 30 le jour même ; le jour de secours publie le lendemain à 17 h 30.)
+- 30/11 (17 h 10) : Anthony valide le système de secours et de production (rattrapages 9 h 43 / 11 h 53, jour de secours, longue prête après 19 h → lendemain 17 h 30, rattrapage du bilan Claude, rappels de secours). À garder.
+- 30/11 (18 h 40) : Anthony trouve les réponses aux commentaires « beaucoup trop IA ». Règle : répondre JUSTE à ce
+  que dit le spectateur (pas de relance, pas de question ajoutée, pas de fait en plus), ton parlé et naturel, court,
+  aucune formule d'IA ni tiret long, plus de « mes archives ». Prompt `repondeur` réécrit, tiret long retiré par le
+  code. Effet dès le passage de 21 h 29 (Short du 30/11) et pour toutes les vidéos suivantes.
+- 30/11 (18 h 45) : Anthony : si un spectateur demande si c'est une IA (ou une vraie personne), ne jamais répondre.
+  Le répondeur classe ces commentaires en « ignorer ». Il ne prétend jamais être humain ailleurs ; l'IA reste déclarée
+  sur les vidéos (politique YouTube).
+
+## 30/11 (soir) : crash test réel
+- Run 46484234715 (lancé 19 h 26 Paris, job 36 min). **Vidéo longue fabriquée de bout en bout, 12/12 étapes, rien publié** :
+  les étapes 6 à 12 marchent en réel pour la 1re fois. Sujet : jonction du tunnel sous la Manche (éphéméride 1/12/1990),
+  modèle « coulisses », structure mythe/réalité, 6 chapitres, 112 plans (82 vraies vidéos = 73 %, 19 photos/archives,
+  11 images IA), 1920×1080, 228 Mo, contrôle final 10/10, monétisation 10/10, miniature A 8/10.
+- Durées : analyste 44 s, veilleur 11 s, rédaction 83 s, vérification 3 s, voix 239 s, documentaliste 731 s, monteur 5 s,
+  musique + rendu 687 s, contrôle final 3 s, community manager 2 s, miniature 351 s. Total 36 min (limite 170 min).
+- Requêtes : gemini-3.5-flash-lite ×32 (3-flash-preview, 3.5-flash, 3.6-flash déjà épuisés par la journée ; 3.7 et
+  3.8-flash épuisés), voix gemini-2.5-flash-preview-tts ×3 (Charon 10/10, 89-91 % des mots reconnus), Cloudflare
+  image ×14 + whisper ×3 ≈ 2 059 neurones. Cloudflare FLUX.2 très lent le soir (délais de 120 s, ≈ 10 min perdues)
+  → modèle de secours, sans casse.
+- Problèmes et corrections :
+  - Vidéo trop courte : 6,3 min (1 213 mots ; visé 1 650). Le modèle « lite » écrit 65 à 80 % des mots demandés et
+    Charon a parlé plus vite (3,0 à 3,3 mots/s). → `debit_reel` 2,75 → 2,9 ; le déficit d'un chapitre passe au
+    suivant (jusqu'à +30 %) ; nouvel essai du rédacteur sous 85 % (au lieu de 75 %).
+  - Titre tout en minuscules (« tunnel sous la manche : … ») → prompt précisé + `casse_titre()` (config.py) : si aucun
+    caractère majuscule, noms propres rétablis d'après le texte de la vidéo, 1re lettre en majuscule.
+  - Musique « Cartoon Battle » sur un documentaire → morceaux au titre comique/enfantin exclus, et ambiance
+    « Humorous/Silly » exclue hors ambiance joyeuse (musique.py).
+  - Étape « Rapport » d'essai.yml en échec (`ls` des miniatures absentes, code 2) → `|| true` ; miniatures non copiées
+    ce soir (la vidéo et les miniatures restent 3 jours en artefact GitHub).
+- À améliorer (jour d'essai mercredi 2/12, pas la veille d'un jour J) : pertinence des vidéos de stock (planche : grains
+  de café, champ de blé, bureau moderne sur un sujet de tunnel) → contrôle médias plus sévère sur les plans hors sujet.
+- Simulations après corrections : test-longue OK, test OK ; data/ inchangé.
+- Note : le sujet (tunnel sous la Manche) est le même que le Short avant/après du 29/11 (le meilleur départ) ; la longue de
+  demain peut le reprendre (éphéméride du 1/12) : c'est acceptable, le Short peut renvoyer vers la longue.
+- 30/11 (20 h 15) : Anthony : « corrige impérativement » le doublon de sujet (le crash test long avait pris le Tunnel
+  sous la Manche, déjà traité en Short le 29/11, alors qu'il était dans « Déjà traités »). Règle : **un sujet ne sert
+  qu'une fois, Short et longue confondus, même avec un autre angle** (seule exception : le Short bande-annonce d'une
+  longue). Contrôle par le CODE (`pipeline/doublons.py`) dans le choix de sujet des Shorts et des longues : idées
+  doublons écartées, veilleur relancé 2 fois avec la liste des interdits, sujet réécrit par le programmateur revérifié ;
+  si rien de neuf, échec franc → les rattrapages relancent (jamais de doublon publié). Les essais ne comptent pas
+  comme « traités ». Tests : `python tests/test_doublons.py`, simulations Short et longue OK.
+- 30/11 (soir) : Anthony : « vérifie tout » + « checker les tendances des longues et adapter les Shorts autour
+  des longues (complément ou résumé) ». Décisions :
+  - **Crash test long : PAS 100 % nickel.** 12/12 étapes, mais 6,3 min, titre en minuscules et musique comique
+    (corrigés le 30/11) ; reste les plans de stock hors sujet → à traiter mercredi 2/12 (jour d'essai).
+  - **Shorts satellites** (`Pilote.satellite`, prompt `programmateur_satellite`, `config.yaml → satellites`) : après
+    la bande-annonce, les Shorts partent de la dernière longue en ligne (≤ 6 jours) : « résumé » d'UN point fort (sans
+    la révélation finale) ou « complément » inédit et vrai, 2 par longue au plus, types alternés par le code, renvoi
+    vers la longue en dernière phrase. Short « tendance » (veilleur) seulement s'il n'y a pas de longue récente.
+    Chaque satellite est écrit dans un STYLE imposé à tour de rôle par le code (POV « tu… » / avant-après, formats
+    prioritaires du bilan) : le test des styles continue (expérience `styles_short`, champ `style`). Fin du Short =
+    renvoi vers la longue ET appel à l'abonnement. 2 échecs pour une longue → on n'insiste plus. Expérience
+    `shorts_satellites` (comparer format).
+  - **Anti-doublon renforcé** : 2e filet Wikipédia (même article fr = même sujet, articles fourre-tout ignorés,
+    coupe-circuit si Wikipédia ne répond pas : 3 + 5 s une seule fois, puis mots-clés seuls). Audit : un doublon exige
+    un nom propre commun (« tunnel du Fréjus » ≠ « Tunnel sous la Manche », « canal de Suez » ≠ « Canal du Midi »,
+    « traité » ≠ « château de Versailles ») ; même sujet sous un autre angle = doublon (« Titanic : le Carpathia
+    arrive trop tard », « La Joconde volée en 1911 »), mais pas un nom cité au passage (« viaduc de Garabit,
+    chef-d'œuvre d'Eiffel »). Lieu + nom = un nom (« Tunnel sous la Manche », « canal de Suez »). Les 4 Shorts exclus
+    des analyses restent des sujets interdits (champ `mots_cles` ajouté dans data/historique.json pour eux).
+    Vérifié sur 48 sujets français types : 0 erreur. Verdict POV / avant-après seulement avec 3 Shorts de plus
+    de 72 h dans chaque style (bandes-annonces exclues). Satellites rangés dans la playlist de leur style.
+  - 4 audits (sous-agents, lecture seule) : 0 critique ; tous les points importants et mineurs corrigés.
+    Simulations : test, test-longue, test_doublons, test_pannes 9/9 OK.
+  - **Étude vidIQ des longues** (`data/connaissances/tendances_longues.md`, à refaire chaque lundi : BILAN_CLAUDE.md
+    étape 5 bis) : marchent en ce moment la vraie histoire derrière un film/une émission culte, les objets et marques du
+    quotidien français, les lieux français, les vieilles catastrophes et affaires françaises ; titres concrets ; > 15 min
+    possible. Veilleur long + programmateur long enrichis. Le lien « vidéo associée » d'un Short vers une longue ne se
+    règle pas par l'API (seulement dans YouTube Studio) ; le lien d'un Short envoie peu de monde : son rôle = abonnés.
+
+## 30/11/2026 (22 h) — Agent « Expert algorithme YouTube »
+- Anthony : « un agent expert en algorithme YouTube qui aide à faire les bons choix, qui va très loin et décèle les
+  moindres subtilités pour aider tous les autres agents ».
+- Recherche faite (sources officielles 2025-2026) → `data/connaissances/algorithme.json` : 27 principes datés et sourcés
+  (Beaupré/Creator Insider 01/09/2026, politique « contenu générique ou répétitif » 13/07/2026, comptage des vues du
+  24/08/2026, YPP 2027, API Reporting « Reach » du 15/01/2026…), niveaux officiel / constaté / interne.
+- Créé : `pipeline/algorithme.py` (signaux calculés par le code, 0 requête), `prompts/expert_algorithme.md` (1 requête),
+  outil `algorithme` (outils.yml), étape du bilan du lundi avant le Stratège (qui lit son diagnostic) + lignes 🧠/🙋 dans
+  le Telegram. Consignes par agent → `data/algorithme/analyse.json`, injectées dans le contexte de l'agent visé
+  (`identite.algorithme_texte`), périmées après 14 jours. Config : `algorithme` dans config.yaml.
+- 3 pièges trouvés dans nos chiffres actuels : (1) depuis le 24/08/2026 les vues publiques comptent dès la 1re image,
+  mais durée moyenne/rétention/clic/YPP sont en vues engagées → le Statisticien calcule `heures = vues × durée moyenne`,
+  ce qui SURESTIME les heures (et l'analyste/le relanceur raisonnent en vues publiques) ; (2) « SUBSCRIBER » dans les
+  sources de trafic = Accueil + fil Abonnements, pas les abonnés (le Stratège le lisait brut) ; (3) abonnés par vidéo =
+  seulement ceux pris sur sa page de lecture. L'Expert, lui, utilise les vues engagées et les heures réelles.
+- Impressions et taux de clic : l'Expert crée seul les tâches de rapport YouTube Reporting (30 jours d'historique sous
+  ~48 h). Si l'API n'est pas activée dans Google Cloud, il envoie à Anthony le lien d'activation (1 clic, gratuit).
+- Pas touché ce soir (veille de la 1re vraie longue, règle du 30/11) : statisticien, analyste, relanceur, youtube.py.
+  **À faire mercredi 02/12 (jour d'essai)** : passer le Statisticien et l'analyste aux heures réelles
+  (estimatedMinutesWatched) et aux vues engagées (engagedViews), puis simulations ; lancer l'outil `algorithme` en réel
+  et lire sa 1re analyse.
+- Tests : `python tests/test_algorithme.py` (14 vérifications), bilan simulé, simulations Short et longue avec consignes
+  présentes : OK ; data/ inchangé (hors savoir ajouté).
+
+- 01/12 (7 h 55) : Anthony valide les choix du 30/11 au soir (« fais ce qui marche ») : les 4 anciens Shorts restent
+  des sujets interdits, satellites POV / avant-après à tour de rôle, longues orientées par l'étude vidIQ.
+
+## 01/12/2026 (10 h) — Référencement YouTube : recherche + points critiques
+- Anthony : « cherche très précisément comment fonctionne le référencement YouTube », puis « régler tous les points
+  critiques ». Fiche complète dans le projet claude.ai : `claude/referencement-youtube.md` (sources officielles).
+- Déjà en place (vérifié) : IA déclarée (`containsSyntheticMedia`), objectif YPP calé sur les règles du 01/02/2027
+  (8 000 h longues ; Shorts = abonnés), variété imposée contre le « contenu répétitif », accroche phrase 1, anti-doublon.
+- Corrigé (Shorts) : titre 25-50 caractères, sujet dans les 3 premiers mots, **plus de « #Shorts » dans le titre**
+  (`titre_short()` retire les hashtags) ; description = 1re phrase mots-clés + promesse, **5 hashtags max** regroupés
+  (#shorts compris, `description_short()`) ; liens vers la longue placés APRÈS la 1re phrase (`lien_apres_accroche()`) ;
+  tags réduits à 5-8 (variantes d'orthographe). Prompt `community_manager` réécrit en conséquence.
+- Savoir de l'Expert algorithme : +3 principes officiels (`metadonnees_shorts`, `changer_titre`, `frequence_neutre`).
+- Tests : simulation Short OK (titre sans hashtag), test_pannes OK. Vidéo longue non touchée (jour J).
+- Constat : les tâches programmées GitHub partent avec 40 à 75 min de retard (Short 30/11 : 16 h 28 au lieu de
+  15 h 17) ; la longue de 9 h 13 n'avait pas démarré à 10 h 05. Les rattrapages couvrent ce cas.
+- 01/12 (11 h) : Anthony : « corrige toujours les erreurs de toi-même » → directive permanente n° 5 (CLAUDE.md).
+  Nouvel outil `corriger` (data/corrections.json → titre/description d'une vidéo en ligne via l'API YouTube).
+  1re correction : Short Malpasset, « Revivis » → « Revis ». Community managers : relecture orthographe obligatoire.
+- 01/12 (9 h 40) : Anthony : le Short Malpasset (30/11) est « catastrophique », 30 vues (Tunnel sous la Manche : 884
+  en 24 h). Les sujets explicites qui parlent à tous les Français (tunnel sous la Manche, tour Eiffel, Coupe du monde
+  98) marchent mieux d'un premier abord. « Cet échec n'est pas grave, il permet d'essayer des choses. »
+- 01/12 (10 h 52) : Anthony précise : « même pour les Shorts, comme pour les longues, on fait des sujets connus ».
+  Décision : **UNIQUEMENT des sujets que tout Français reconnaît**, Shorts et longues (veilleur.md, veilleur_long.md,
+  programmateur_satellite.md). Expérience `sujets_iconiques` (config.yaml) pour mesurer. Un sujet déjà traité reste
+  interdit ; verdict seulement après 72 h.
+- 01/12 (10 h 56) : à 10 h 55 aucune tâche programmée du jour n'avait été déclenchée par GitHub (ni longue 9 h 13 /
+  9 h 43, ni commentaires 10 h 13). Longue lancée à la main (commandes/lancer.txt = « longue », run 46621291465).
+  Prête avant 19 h → publiée à 17 h 30. Le rattrapage de 11 h 53, s'il part, ne refera rien (vidéo déjà là).
+- 01/12 (12 h 25) : longue du jour fabriquée (run manuel 46621291465, succès) : « L'origine réelle et béarnaise du béret
+  dit basque », vidéo eihfCo8rTe8, programmée 17 h 30. Titre sorti sans accent (« Origine beret basque… ») → corrigé
+  via data/corrections.json + outil `corriger` (« Origine du béret basque… »). Les crons du jour sont finalement
+  partis vers 11 h 42 et 12 h 05 (sans rien refaire).
+- 01/12 (12 h 46) : Anthony juge le sujet béret pas assez « plébiscité » (vidIQ : « béret basque » < 750 recherches/mois
+  sur YouTube). Il demande une 2e longue avec le quota restant. Lancée : `longue forcer` (run 46639726675), consignes
+  « sujets iconiques » actives. Le béret (eihfCo8rTe8) sera mis en RÉSERVE quand la nouvelle sera prête : privé, rien
+  supprimé, historique `statut: reserve` + `verrouillee` (plus de bande-annonce ni de lien vers elle, sujet toujours
+  interdit). Nouveau : l'outil `corriger` accepte `"statut": "prive"` dans data/corrections.json
+  (`YouTube.mettre_en_reserve`). À lancer APRÈS la fin du run de la longue (les deux écrivent historique.json).
+- À faire (02/12, jour d'essai) : contrôle de popularité du sujet PAR LE CODE (fréquentation de la page Wikipédia fr +
+  suggestions de recherche), seuil calé sur nos sujets passés. Proposé à Anthony, en attente de son accord.
+- 01/12 (13 h) : cause des tâches non lancées = retards de GitHub sur les `schedule` (15 min à 2 h 30 du 29/11 au 01/12).
+  Parade validée par Anthony : workflow `reveil.yml` appelé toutes les 15 min par cron-job.org (gratuit, jeton GitHub
+  « Actions : lecture/écriture » limité au dépôt, collé par Anthony sur cron-job.org seulement). Il lance longue
+  (mar/jeu/sam 9 h 13, 9 h 43, 11 h 53 ; secours mer/ven/dim 9 h 13), Short (15 h 17, 20 h 47) et commentaires
+  (10 h 13, 21 h 29) à l'heure. Les crons GitHub restent en secours (en retard, ils ne refont rien). Bilan : cron seul.
+- 01/12 (13 h 15) : **PRIORITÉ (Anthony, 12 h 51) : les sujets partent des TOP RECHERCHES du moment** ; « un béret avec
+  750 recherches par mois, plus jamais ». Fait :
+  - `pipeline/popularite.py` : signaux « articles Wikipédia fr les plus lus » (hier + mois dernier) en plus de Google
+    Tendances ; chaque idée mesurée par le CODE (lectures de son article Wikipédia fr sur 30 j ; filet : suggestions
+    de la recherche YouTube). Sous `seuil_vues_30j` (20 000) → écartée, veilleur relancé (2 fois) avec la raison ;
+    dernier recours : la plus lue des idées entre plancher (8 000) et seuil ; sous le plancher, jamais. Source muette =
+    on ne bloque pas. Sujet réécrit par le programmateur remesuré. Programmateur : voit les lectures de chaque idée.
+    Veilleurs court et long : « PRIORITÉ N° 1 : partir des top recherches ». Config `popularite` (config.yaml).
+  - Outil `popularite` (calibrage sur nos sujets passés + repères) → data/popularite_calibrage.json. **Seuils à caler.**
+  - Audit (sous-agent) : 1 critique (sujet à article « large » compté à 0 → refusé à tort) + 5 importants, corrigés.
+  - 2e longue (12 h 46, Concorde) en ÉCHEC : « chapitre 2 vide » (rédacteur lite). Ajout d'un 3e essai cadré du rédacteur.
+    Concorde non publié → sujet de nouveau libre. 3e lancement `longue forcer` avec le nouveau code.
+  - Tests : test-longue OK, test_doublons OK (stub mis à jour), test_algorithme OK.
+- 01/12 (13 h 25) : calibrage réel (data/popularite_calibrage.json, lectures Wikipédia fr/30 j) : Napoléon 74 k,
+  Louis XIV 53 k, tour Eiffel 29 k, Titanic 22 k, Notre-Dame 20 k, Concorde 16 k, Versailles 11 k, tunnel sous la
+  Manche 8 k, TGV 8 k, Malpasset 6,7 k, CM 98 5,2 k, béret 1,4 k (« béret basque » mal relié), Chicago Pile-1 0,3 k.
+  → seuil 20 000 trop haut (aurait refusé le tunnel, notre meilleur Short) : **seuil 5 000, plancher 3 000**. Limite
+  connue : Wikipédia écarte sûrement la niche mais classe mal « connu » vs « très connu » ; erreurs de rattachement
+  (« Jeanne d'Arc » → « Jeanne »). À affiner au bilan du lundi avec nos vrais chiffres. Le 3e lancement de la longue
+  (12 h 14 UTC) tourne encore avec l'ancien seuil 20 000.
+- 01/12 (13 h 16) : réveil ACTIF : cronjob « Réveil Faits Cachés » sur cron-job.org (compte d'Anthony, toutes les 15 min,
+  POST dispatch de reveil.yml, jeton GitHub « reveil » Actions lecture/écriture sur pilote-youtube seul, expire le
+  30/11/2027 → à renouveler avant). Tests OK (runs du 01/12 13 h 14 et 13 h 15).
+- 01/12/2026 : **YouTube devient le juge prioritaire de la popularité** (Anthony : « c'est YouTube notre priorité »).
+  Pour chaque idée, le code mesure les vues médianes des 10 vidéos françaises les plus pertinentes sur le sujet
+  (API YouTube, 101 unités, 10 mesures max par passage). YouTube décide dès qu'il a mesuré (seuil provisoire 100 000
+  vues médianes, plancher 30 000) ; Wikipédia ne tranche que si YouTube est muet. Tri des idées par score YouTube.
+  Outil `popularite` : calibre aussi la médiane YouTube sur 12 repères → ajuster les seuils dans config.yaml.
+- 01/12/2026 : calibrage YouTube (vues médianes FR) : Titanic 423 k, Concorde 335 k, Napoléon 256 k, TGV 132 k,
+  Tunnel Manche 123 k, **Béret 118 k**, Malpasset 114 k, Viaduc Millau 44 k, **Tour Eiffel 44 k**, Canal du Midi 40 k,
+  Chicago Pile-1 35 k, Minitel 31 k. Les vues des vidéos seules trompent (béret = tutos de mode ; vidIQ : béret
+  < 750 recherches/mois, tour Eiffel 47 000/mois en France). Décision : YouTube juge d'abord, Wikipédia garde-fou
+  (YouTube ok + article très peu lu → faible ; Wikipédia ok → ok). On enregistre aussi la 3e vidéo la plus vue
+  (`youtube_3e`) pour recalibrer demain 9 h (quota YouTube neuf). Le vrai volume de recherche YouTube = vidIQ,
+  accessible à Claude seulement (pas au robot GitHub).
+- 01/12/2026 : 3e longue réussie : « Titanic : la terrible faille qu'on vous a cachée » (xesjxtFBEyA), sortie 17 h 30. Béret (eihfCo8rTe8) passé en privé (statut reserve).
+- 01/12/2026 : Anthony : « ne pas refaire, faire dès la 1re vidéo une vidéo qui suit la tendance et les recherches YouTube ». Directive 6 de CLAUDE.md réécrite : pas de vidéo refaite (béret → Titanic = exception).
+- 01/12/2026 : Anthony : « le 1er sujet doit être le bon dès le début, avec les top tendances et vues YouTube ; on
+  parle en MILLIONS ». Critère YouTube = 3e vidéo française la plus vue sur le sujet ≥ 1 000 000 vues (faible dès
+  500 000, sinon refusé ; YouTube « non » jamais racheté par Wikipédia). Veilleurs prévenus. Seuils à vérifier
+  demain 9 h 35 (outil popularite, quota YouTube neuf) avant la longue de jeudi.
+- 01/12 (15 h 50) : 1er Short lancé par le réveil (15 h 30 pile) → échec « trop peu d'images (3) » : Cloudflare épuisé par
+  les 3 fabrications de longues du matin (béret, échec, Titanic) et AUCUNE clé Pexels (secret absent ; Pexels a suspendu
+  la délivrance de nouvelles clés API, vérifié le 01/12). Correction : en stock, Pixabay images en dernier recours
+  (medias.chercher). Short relancé à la main. Leçon : refaire une longue le même jour vide le quota d'images du Short.
+- 01/12 (16 h 30) : modèle de réponse validé par Anthony le 30/11 ajouté au prompt `repondeur` comme exemple de ton
+  (« Respect pour ton service 🫡 C'est vrai que rien ne remplace une traversée en mer. ») : 1 à 2 phrases, tutoiement,
+  emoji seulement s'il reprend celui du spectateur, aucune question ni relance.
+
+## 01/12/2026 (17 h 45) — Étude des vidéos « monétisé en X jours » ; anti « contenu IA de masse » ; cap des sujets figé
+- Étude (99 vidéos EN/FR sur la monétisation rapide, 7 transcriptions) : 32 des 34 vidéos « promesse » vendent une
+  formation ou des liens affiliés ; « en X jours » = chaînes triées sur le volet ; le seul test transparent (30 jours) :
+  103 abonnés, 94 $. YouTube : politique « contenu non authentique » (13/07/2026), 16 chaînes IA fermées en janvier 2026,
+  seuils doublés au 01/02/2027 (palier 1 inchangé). Verdict Claude : la chaîne peut grossir et viser le palier 1, en
+  mois et pas en jours, à condition de ne pas ressembler à du contenu IA de masse.
+- Anthony : « mets tout en place » + « sujets très, très communs au début, on évite les niches, on garde ce rythme pour
+  pas se faire striker ». Fait :
+  - Plans hors sujet : prompt `controle_medias` durci (lien évident avec la phrase ou le sujet, sinon « aucun » ; exemple
+    réel du crash test : grains de café, champ de blé, bureau moderne sur le tunnel sous la Manche). `documentaliste` :
+    requêtes et « secours » toujours liés au sujet, nouveau champ `ancre` (sujet en mots d'archive). Code (`longue.py`) :
+    un plan refusé n'est plus remplacé par un plan de stock générique NON contrôlé, mais par une archive du sujet
+    (Wikimedia, `ancre`), sinon une reconstitution IA (contrôle image), sinon la reprise d'un plan validé du chapitre.
+  - Titres : promesse tenue (community managers court et long). Contrôle monétisation : un « mot de promesse » (caché,
+    secret, jamais révélé, interdit, la vérité sur…) détecté par le code (`mot_de_promesse`, nom de la chaîne exclu) doit
+    être prouvé par une phrase de la voix off (`preuve_promesse`), sinon titre corrigé obligatoire, sinon alerte Telegram.
+    Rédacteur + vérificateur : une théorie débattue est une hypothèse (jamais « prouvé sans la moindre ambiguïté »).
+  - Cap des sujets figé jusqu'au bilan du 14/12 (`config.yaml → gel_sujets`, directive 7 de CLAUDE.md) : le code refuse
+    toute règle automatique sur le choix des sujets (`regle_de_sujet`), le bilan garde sujets_porteurs / a_eviter ;
+    strategie.json aligné (les « sujets porteurs » du stratège parlaient de mystères scientifiques et d'expériences de
+    pensée, contraires au cap). Rythme inchangé.
+  - Expérience `qualite_longues` (depuis la longue du 03/12) ; directive 8 de CLAUDE.md.
+- Titanic (xesjxtFBEyA, en ligne) : titre laissé tel quel (la vidéo défend vraiment cette thèse ; le contrôle l'avait noté
+  9/10). La nouvelle règle s'applique dès la longue de jeudi 03/12.
+- À faire 14/12 (bilan) : juger le cap des sujets et `qualite_longues`, proposer à Anthony de prolonger ou d'ajuster.
+
+- 01/12/2026 (21 h 20) — 1re vidéo longue : le jour J a eu 3 fabrications (béret eihfCo8rTe8 → privé ; 1 échec « chapitre 2 vide » ; Titanic OK). Longue en ligne : « Titanic : la terrible faille qu'on vous a cachée » (xesjxtFBEyA), recit_documentaire / Histoires vraies, 515 s, publiée 17 h 30. Fabrication (run 46644120895, 1207 s) : étapes 1 à 12 = 3,4 / 12,5 / 50,1 / 2,7 / 217,5 / 102,5 / 5,8 / 796,5 / 3,3 / 2,1 / 1,6 / 8,7 s (l'étape 8, images/montage, pèse 66 %).
+  Gemini : gemini-3.5-flash-lite ×34 + TTS ×4 (rédacteur ×14, documentaliste ×3, contrôle_médias ×3 …) ; modèles 3-flash-preview, 3.5/3.6/3.7/3.8-flash déjà épuisés au départ. Cloudflare : quota images et transcription atteints (calage proportionnel, 9 plans en secours, 2 fonds de miniature manquants, traducteur sauté).
+  Short du jour : Titanic (TFE2NvNemMU) publié 17 h 30 UTC après un 1er échec (images). Chaîne à 21 h 10 : 13 abonnés, 4 486 vues. Vues de la longue : illisibles (YouTube bloque la lecture de page) ; rien à juger avant 72 h. Piège : 3 fabrications le même jour vident Cloudflare et Gemini → pas de nouvelle longue forcée le jour J.
+- 01/12/2026 (22 h 15) : YouTube bloque la lecture des pages web (anti-bot) → l'outil `verif-youtube` donne maintenant les chiffres PAR VIDÉO (API officielle : vues, likes, commentaires, visibilité, âge) dans data/verif_youtube.json (`videos`). Première lecture : longue Titanic (xesjxtFBEyA) 2 vues, 0 like, 1 commentaire ; Short Titanic (TFE2NvNemMU) 5 vues, 1 like ; chaîne 13 abonnés, 4 486 vues. Trop tôt pour juger (< 72 h).
+- 01/12/2026 (22 h 40) : Anthony : « on garde les processus tels quels » → AUCUN palier de réaction avant 72 h (pas d'action à 24 h). Le Relanceur reste inchangé (longue qui décolle mal : nouveau titre + miniature B entre 72 h et 120 h). Titanic (xesjxtFBEyA) : prochain point le 04/12 avec `verif-youtube` (chiffres par vidéo). Rappel : ne pas lire les pages YouTube (anti-bot), passer par `verif-youtube`.
+
+- 01/12/2026 (22 h) — Suite de l'Expert algorithme : deux tâches Claude programmées pour le mercredi 02/12 (jour d'essai) :
+  « Expert algorithme : 1re analyse + heures réelles » à 10 h 47, et « Secours » à 17 h 13 (s'arrête seule si tout est fait).
+  Contenu : (a) Statisticien/analyste/relanceur/business en vues engagées + estimatedMinutesWatched ; (b) 1re analyse réelle
+  de l'outil `algorithme`. Ne pas les refaire à la main : vérifier d'abord ici qu'elles n'ont pas déjà été faites.
+- 02/12/2026 : calibrage « 3e vidéo FR ≥ 1 M » : trop bruité (la recherche YouTube ramène des vidéos hors sujet) :
+  Titanic 39,9 M ok, Tour Eiffel 0,26 M « non », Tunnel Manche 0,33 M « non », Béret 35 M « ok » (!). Correction : un
+  article Wikipédia très lu (≥ seuil) sauve un sujet jugé faible/non par YouTube ; béret et Chicago Pile-1 restent
+  refusés/faibles (Wikipédia bas). Pour du vrai volume de recherche : vidIQ (Claude seulement). À recalibrer.
+- 02/12/2026 : Anthony : « avoir l'analyse vidIQ AVANT la production pour savoir quoi faire ». Tâche Claude
+  mar/jeu/sam 8 h 20 (avant la fabrication de 9 h 13) : vidIQ (pays FR) → `data/vidiq_sujets.json` (date + liste
+  {sujet, volume_mensuel_fr}) commité avant 9 h. Le pilote le lit : signal « recherches_youtube_france_vidiq » pour les
+  veilleurs, et `popularite.vidiq_volume` TRANCHE le verdict (≥ 20 000/mois ok, ≥ 5 000 faible, sinon non) ; fichier
+  absent ou vieux de plus de 4 jours = ancien système (YouTube + Wikipédia). Seuils `vidiq_ok` / `vidiq_faible` dans
+  popularite.DEFAUT.
+
+- 02/12/2026 (11 h) — **Heures réelles et vues engagées** (tâche programmée « Expert algorithme : 1re analyse + heures réelles »).
+  Piège corrigé : depuis le 24/08/2026 les vues publiques comptent dès la 1re image, mais durée moyenne, % regardé, abonnés
+  et YPP sont en vues engagées → `heures = vues × durée moyenne` SURESTIMAIT et « abonnés/1 000 vues » SOUS-ESTIMAIT.
+  - `youtube.retention()` demande `engagedViews` + `estimatedMinutesWatched` (3 variantes ; repli seulement sur HTTP 400),
+    stocke `vues_engagees` et `minutes_regardees` (jamais de valeur inventée, `ligne_retention()`).
+  - `statisticien.py` : heures = minutes / 60 ; abonnés/1 000 sur vues engagées ; « vues publiques » gardées ; UNE base par
+    tableau (si une vidéo n'a pas ses vues engagées, toutes retombent sur les vues publiques → avant/après jamais mélangés).
+    Même correction dans l'Analyste (`orchestre._analyste_formats`), l'Autopsie (tri), `_ligne_video`, et vues Shorts 90 j du
+    bilan en `engagedViews` (clés `vues_shorts_90j_base` / `_publiques`, affichées par le business manager).
+  - Inchangés volontairement : Relanceur (vues publiques des deux côtés ; Analytics a 1-2 j de retard, Anthony 01/12 : « inchangé »),
+    `business.py` (heures longues déjà en `estimatedMinutesWatched`), `mock.py` (rétention vide en simulation, test dédié).
+  - Pas d'expérience `heures_reelles` : correction de mesure, les deux groupes sont recalculés pareil (note dans config.yaml).
+  - Prompts `analyste` et `statisticien` + BILAN_CLAUDE.md mis à jour. Nouveau test `tests/test_heures.py` (17 contrôles).
+  - 2 audits (sous-agent, lecture seule) : 1er = 2 bugs mineurs (repli sur toute erreur HTTP, `null` devenu 0) corrigés + ancien
+    `vues_engagees` écrasé à chaque relevé + `algorithme.py` (`eng or vues`) ; 2e = 0 problème. Simulations OK (test, test-longue,
+    bilan), `data/` inchangé. Les relevés actuels n'ont pas encore `minutes_regardees` : « heures » apparaît au prochain relevé.
+
+- 02/12/2026 (12 h) — **1re analyse réelle de l'Expert algorithme** (outil `algorithme`, run 46858464941, portée `api_desactivee`).
+  Diagnostic : toutes les vidéos ont moins de 72 h (la plus ancienne, le Short Tunnel, 68,6 h) → l'algorithme débute ses tests,
+  aucune conclusion ; le vrai blocage est l'absence d'impressions et de taux de clic (API YouTube Reporting désactivée).
+  Chiffres réels : Tunnel = 960 vues publiques, 418 engagées (43,5 %), 3,82 h RÉELLES (l'ancien calcul donnait 7,73 h : ×2),
+  96,1 % des vues venues du fil Shorts ; public 28 j : 99,4 % de non-abonnés, 80,7 % France, 28,4 % de 65 ans et plus.
+  Sortie brute : 3 consignes (community_manager 1, veilleur 1, community_manager_long 1), 1 risque grave, 1 expérience, 2 demandes.
+  **Contrôle par Claude** : 2 consignes retirées de analyse.json, la 3e gardée (traces dans `corrections_claude`) :
+  - veilleur « viser le public d'histoire » : contraire au cap des sujets figé (directive 7), public lu sur < 72 h ;
+  - community_manager_long « retitrer Titanic » + risque « moule 79 % » + expérience : la paire Short bande-annonce / longue
+    est voulue (exception d'Anthony) ; le retitrage appartient au Relanceur (72-120 h, inchangé) ;
+  - gardée : community_manager Shorts (titre 25-50 caractères, mot-clé dans les 3 premiers mots), principe officiel
+    `metadonnees_shorts` ; demande « vidéo associée Titanic » non retenue (gain non prouvé) ; demande Reporting = lien du code.
+  Corrigé à la source : `titres_semblables()` exclut les paires bande-annonce/satellite ↔ longue (`paires_voulues`) ;
+  `_nettoyer()` supprime toute consigne de choix des sujets pendant le gel ; prompt `expert_algorithme` (gel, paires voulues,
+  pas de consigne conditionnelle sur une vidéo précise, public lu sur < 72 h = indicatif) ; savoir `nouvelle_chaine_un_public`
+  aligné sur le cap (plus de « faits méconnus »). Tests : `test_algorithme` 18 contrôles, `test_heures` 17.
+  **Reste à faire par Anthony (1 min)** : activer « YouTube Reporting API » : https://console.cloud.google.com/apis/library/youtubereporting.googleapis.com?project=pilote-youtube-516212
+  (compte Google de la chaîne, « Activer », gratuit). Ensuite les rapports arrivent sous ~48 h (état « en_attente » = normal).
+
+- 02/12/2026 (19 h 40) — Anthony s'inquiète : longue Titanic « 2 vues dont les siennes », Short du jour « 1 vue, la sienne ». Relevé `verif-youtube` (19 h 36) : longue Titanic xesjxtFBEyA = 2 vues à 26 h ; Short Titanic TFE2NvNemMU = 9 vues à 25 h ; Short du 02/12 (pgJk-6DlQBM) = 0 vue à 12 h ; chaîne 13 abonnés, 4 503 vues (+17 en 21 h). Tendance des Shorts récents : Tunnel 1 153 → Malpasset 41 → Titanic 9 → 0. Toutes < 72 h : pas de réaction (directive du 01/12), prochain point le 04/12 avec `verif-youtube`. À regarder au 04/12 : « Vu vs balayé » et impressions (API Reporting encore à activer par Anthony).
+
+- 02/12/2026 (21 h) — **API YouTube Reporting activée par Anthony** (« fait ») : la relance de 20 h 00 UTC donne `portee = en_attente`,
+  tâches `channel_reach_basic_a1` et `channel_reach_combined_a1` créées ; premiers fichiers (impressions, taux de clic) sous ~48 h,
+  soit vers le 04/12. (Les 2 relances faites par d'autres sessions à 19 h 41 et 19 h 52 UTC voyaient encore l'API désactivée.)
+  2e analyse de l'Expert, contrôlée : 4 consignes en sortie, 3 gardées (`corrections_claude` dans analyse.json) :
+  community_manager Shorts (titre 25-50 caractères, corrigé : l'Expert avait écrit 45), community_manager_long (nom du fait en
+  tête de titre et de description, principe `recherche`), scénariste Shorts (accroche dès l'image 0, ramenée à une hypothèse,
+  priorité 3, seuil inventé « 60 % » retiré). Retirées : miniaturiste « 3 mots » (aucun chiffre, contredit « 2 à 4 mots ») et les
+  2 demandes à Anthony (API déjà activée ; lien Titanic non fondé). Corrigé à la source : `filtrer_demandes()` (plus de demande
+  d'activer l'API une fois la portée hors `api_desactivee`) ; prompt `expert_algorithme` (chaque consigne cite un id de principe
+  ou des chiffres, aucun seuil inventé, ne contredit pas les prompts des agents, 1 vidéo = hypothèse priorité 3 au plus).
+  À regarder au 04/12 : impressions et taux de clic de la longue Titanic (titre/miniature ou contenu ?), 1er point des Shorts > 72 h.
+
+- 02/12/2026 (22 h) — **Décisions d'Anthony : Shorts à ~40 s dès le Short du 03/12 (18 h 30) ; un Short se juge dès 24 h (longues : 72 h).**
+  Preuve : les 3 Shorts de 60 s et plus (Malpasset 77 s = 41 vues à 49 h, teaser Titanic 75 s = 9 à 26 h, satellite du 02/12 60 s) contre
+  1 153 vues pour le Tunnel (36 s). **Correction d'une erreur de mesure** : le « 0 vue » du satellite du 02/12 datait d'environ 1 h (`details()`
+  arrondissait l'âge à 12 h minimum) ; à 2 h 24 il avait déjà 34 vues → seuls 2 Shorts longs (41 et 9) sont des preuves, 1 est en cours. D'où
+  l'expérience `shorts_duree` (court contre 1 min et plus, `seuil_apres` 6) : c'est elle qui tranchera, pas 3 Shorts.
+  Appliqué : `config.yaml` → `format` (8-10 phrases, 35-45 s), `statistiques.age_min_heures_short: 24` ; prompts (scénariste, veilleur,
+  programmateur_satellite, autopsie, stratège, statisticien, analyste, expert) ; `data/lecons.json` (règle de durée = décision d'Anthony) ;
+  `data/strategie.json` (consigne « 60 à 75 s » périmée remplacée) ; séries « en 1 minute » renommées « en 40 secondes » (jamais utilisées).
+  **Audit lecture seule (directive 2), 7 problèmes réels corrigés** : (1) consigne « 60 à 75 s » encore active dans strategie.json ;
+  (2) séries/description « 1 minute » ; (3) retard d'Analytics (1 à 2 jours) : un Short de 24 h sans chiffres valait 0 abonné et devenait le
+  « moins bon Short » → `statisticien.sans_releve()` : ni jugé (autopsie) ni compté (expériences) tant que YouTube n'a rien rendu ;
+  (4) aucun contrôle ne bloquait un Short TROP long → `orchestre._raccourcir()` (retire les phrases les plus longues du milieu, garde
+  l'accroche, la chute et l'appel) ; (5) garde `regle_duree_short()` (« durer », « 1 min », « 60 à 75 s » passaient ; une règle sur les
+  longues était bloquée à tort) ; (7) `algorithme.py` : abonnés/1 000 vues sur vues engagées SEULEMENT (plus de base mélangée) ;
+  (8) `age_min_h()` relisait config.yaml 100 fois → mise en cache. Tests : `test_heures` 35 contrôles ; simulations Short, longue, bilan OK.
+  `verif-youtube` : âge réel en heures, plus `synthetique`, `pour_enfants`, `envoi`, `rejet`, `duree_s` par vidéo (pour vérifier ce que YouTube voit).
+
+- 02/12/2026 (22 h) — **Pourquoi « 0 vue » ? Analyse demandée par Anthony** (relevé `verif-youtube` 21 h 48 Paris, âge RÉEL, statuts YouTube ajoutés au relevé).
+  Chaîne : 15 abonnés, 4 514 vues. Vues par vidéo : Tunnel (36 s, 29/11) 1 153 · Malpasset (77 s, 30/11) 41 à 51 h · longue Titanic (516 s) 2 à 28 h ·
+  teaser Titanic (76 s) 9 à 27 h · satellite Titanic « clé oubliée » (61 s, 02/12) **56 vues et 5 « j'aime » à 3 h 20** (le « 0 vue » du relevé de
+  19 h 36 était un défaut de mesure : âge arrondi à 12 h alors que la vidéo avait ~1 h, corrigé dans `details()`).
+  Conclusions (hypothèses classées par force de preuve) :
+  1. **Ce n'est pas l'envoi par robot / par Claude** (prouvé autant que possible) : tous les Shorts partent par la même route (API, public, immédiat).
+     5 des 11 vidéos ont fait 304 à 1 748 vues par cette route ; le satellite du 02/12 démarre bien. Statuts vus par YouTube pour les 11 :
+     `visibilite` public (sauf le béret, mis en réserve volontairement), `envoi` processed, `rejet` vide, `pour_enfants` false : aucun bridage technique.
+  2. **Ce n'est pas un bridage de la chaîne** : l'écart 9 → 1 748 sur la même chaîne vient du mécanisme normal « lot d'essai puis réaction du public »
+     (96 % des vues du Tunnel viennent du fil Shorts) : chaque Short reçoit un petit lot de spectateurs ; si le début est regardé jusqu'au bout et
+     rejoué, YouTube élargit, sinon il s'arrête (9, 41). Donc le levier = ce que les premiers spectateurs font de la vidéo.
+  3. **Pas lié aux sujets** : Titanic fait 2, 9 et 56 vues selon la vidéo, Malpasset 41, le Tunnel 1 153. Sujets inchangés (cap figé, Anthony).
+  4. **Pistes à tester (non prouvées, 2 cas contre 1 en cours)** : durée (60 s et plus : 41, 9, puis 56 à 3 h contre 1 153 à 36 s) → test ~40 s dès le
+     03/12, tranché par l'expérience `shorts_duree` (6 Shorts) ; accroche et rythme des 3 premières secondes (rétention : Tunnel 80,8 % regardé, durée
+     moyenne 29 s sur 37 s ; Malpasset/teaser : Analytics n'a encore rien rendu).
+  5. **Longue Titanic (2 vues à 28 h)** : quasi aucune diffusion, mais on ne sait pas si c'est l'absence d'impressions (nouvelle chaîne, 15 abonnés,
+     notifications rares) ou un faible taux de clic : impressions et taux de clic = API Reporting (premiers fichiers vers le 04/12) ou chiffre lu
+     par Anthony dans Studio (Titanic → Analytics → Couverture : impressions et taux de clic). Rien à conclure avant.
+  6. À vérifier (non bloquant) : `containsSyntheticMedia` est envoyé à True à l'envoi (`televerser`) mais YouTube renvoie `null` pour les 11 vidéos
+     en lecture → on ne peut pas confirmer que l'étiquette « contenu synthétique » est bien posée ; la déclaration IA de la description reste en place.
+  Plan : (a) Short du 03/12 18 h 30 = 1er Short « ~40 s » avec `_raccourcir` (contrôle de longueur) ; (b) analyse détaillée de chaque vidéo à 24 h
+  (tâche programmée proposée à Anthony, en attente de son accord : une analyse chaque soir à 19 h 40, corrections, journal) ; (c) 04/12 : 1er point
+  sur les Shorts > 24 h et sur les impressions de la longue (API Reporting).
+
+- 03/12/2026 (8 h 30) — Analyse vidIQ avant production : **crédits vidIQ épuisés (0/150, retour le 13/12 vers 18 h)**.
+  data/vidiq_sujets.json : 2 volumes mesurés (Seconde Guerre mondiale 47 476, Préhistoire 12 625 ; `countryVolume` FR) ;
+  9 autres sujets très connus à `null` (choisis par Claude, non mesurés : le code les juge par YouTube + Wikipédia).
+  « tendance: stable » par défaut (mode rising sans données). Jusqu'au 13/12, pas de nouvelle mesure vidIQ possible.
+
+- 03/12/2026 (19 h 15) — **Premier commentaire en retard** (signalé par Anthony). Cause : une vidéo programmée gardait son
+  commentaire en attente jusqu'au prochain lancement d'une production (Short de 18 h 30 → vers 20 h 47). De plus un envoi
+  refusé était perdu. Corrigé : workflow `premier_commentaire.yml` (commande `main.py premier-commentaire`) lancé par
+  `reveil.yml` à 17 h 45, 18 h 45 et 19 h 15 ; refus = retenté pendant 48 h puis alerte Telegram. Pas d'épinglage.
+
+## 03/12/2026 (19 h 50) — Revue des tâches programmées Claude + bilan 72 h du Short du 30/11
+- Anthony : vérifier doublons, tâches inutiles, précision → « ok pour tout, au boulot ». Aucun doublon.
+- **Analyse vidIQ : le mardi seulement** (8 h 20), 5 recherches au plus (gratuit = 150 crédits/mois). 0 crédit jusqu'au
+  13/12 vers 18 h → 1re analyse utile le 15/12. Fichier du 03/12 valable jusqu'au 07/12, puis YouTube + Wikipédia.
+- **BILAN_CLAUDE.md = procédure unique** du bilan du lundi ET du rattrapage (l'ancienne consigne du lundi jugeait tout
+  à 72 h et ignorait des décisions récentes). Ajouts : bilan.yml bien parti, commentaires et premier commentaire,
+  Expert algorithme, expériences, critiques des spectateurs, gel jusqu'au 14/12, clé cron-job.org.
+- Rattrapage du bilan remis sur lun/mar/mer 14 h 37 comme prévu par la directive 4 (il n'était plus que le mardi).
+- Les tâches liées au dépôt préviennent Anthony si l'accès est refusé (refusé 2 fois le 03/12 vers 19 h).
+- Rappel créé : 15/11/2027, renouveler la clé « reveil » de cron-job.org. Les 16 tâches terminées sont conservées.
+- **Bilan 72 h Malpasset** (la tâche prévue le 03/12 à 19 h n'est jamais partie : conversation d'origine disparue) :
+  41 vues à 73 h, 16 vues engagées, 63,8 % regardé (49 s sur 77), 0 abonné, 4 « j'aime ». Repère Tunnel (37 s) :
+  1 162 vues à 101 h, 520 engagées, 76,3 % regardé, ~11 abonnés. Engagement relevé à 14 h 34, vues à 19 h 43.
+  Pas de nouvelle règle (1 vidéo) : `shorts_duree` tranchera. Réponses aux commentaires depuis la nouvelle consigne :
+  1 seule (Titanic, 02/12), courte et naturelle.
+- Chaîne à 19 h 43 : 14 abonnés, 4 609 vues.
+- À traiter au bilan du 07/12 : spectateur critique la longue Titanic (voix qui change, noms mal prononcés, images sans
+  rapport, opérateur radio salarié de Marconi et non de la White Star).
+- En attente d'Anthony : point du 04/12 (impressions Titanic, Shorts de 24 h) non programmé (création refusée par le
+  contrôle d'autorisations) ; analyse quotidienne à 19 h 40 proposée le 02/12, jamais créée.
+

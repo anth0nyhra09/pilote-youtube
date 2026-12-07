@@ -66,7 +66,8 @@ directeur_artistique → controle_image → monteur → controle_final → commu
 - Voix écoutée deux fois (agent + transcription) ; une seule voix du début à la fin d'une vidéo longue.
 - Chaque image IA est regardée ; les ratées sont refaites. Contrôle final technique et visuel avant envoi.
 - Budget Cloudflare suivi au neurone près, y compris pour les portraits du Gardien (réserve pour le Short du jour).
-- Lancements de rattrapage sans doublon ; vérification que la vidéo est bien publique à son heure.
+- Jusqu'à une semaine d'avance, construite avec le rab des quotas (`pipeline/calendrier.py`) : une panne ne coûte
+  plus une publication ; lancements sans doublon ; vérification que la vidéo est publique à son heure.
 - IA déclarée (« contenu modifié ou synthétique ») et Gardien présenté comme personnage fictif.
 - Les simulations n'écrivent jamais dans `data/` (tout va dans `sortie/simulation/`).
 

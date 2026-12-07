@@ -2,7 +2,6 @@
 #  Pilote YouTube — configuration (modifiable sur GitHub, icône crayon)
 # ============================================================
 
-videos_par_jour: 1                # Shorts par jour (complément des vidéos longues) : moins mais mieux
 
 # --- Identité de la chaîne : la même voix, le même personnage, les mêmes séries -------------
 identite:
@@ -468,7 +467,7 @@ controle_sensible:
   mots_en_plus: []               # mots à ajouter à la liste du code (sans accent ; « mot* » = tout mot qui commence ainsi)
 
 # --- Relecture avant publication (07/12, Anthony : ne pas être démonétisé) --------------------------------
-# Longues fabriquées à ces dates : gardées en PRIVÉ jusqu'au contrôle de Claude (même mécanisme que les sujets
+# Longues dont la date de SORTIE est dans cette liste : gardées en PRIVÉ jusqu'au contrôle de Claude (même mécanisme que les sujets
 # sensibles). La date du 08/12 sert à essayer les nouvelles règles sur UNE vidéo avant de les laisser tourner seules.
 controle_publication:
   dates_relecture: ["2026-12-08"]
@@ -493,12 +492,19 @@ statistiques:
   age_min_heures: 72            # vidéos LONGUES : une vidéo plus jeune ne compte pas dans les comparaisons
   age_min_heures_short: 24      # SHORTS (Anthony, 02/12 : « plutôt à 24 h ») : se jouent dans les premières heures
   min_videos_par_groupe: 3       # en dessous : verdict « attendre »
-  avant_production: true         # chiffres relus juste avant chaque Short et chaque vidéo longue (Anthony, 29/11)
+  avant_production: false      # 07/12 : plus d'analyse pendant la fabrication (elle prenait 2/3 du temps et des quotas)
+  analyste_ia: false           # idem : le format est choisi par le code (bilan du dimanche + test des formats)
   # Mesures corrigées le 02/12/2026 (pas d'expérience « heures_reelles » : c'est une correction de mesure, les deux groupes
   # d'une expérience sont recalculés de la même façon, il n'y a donc rien à comparer avant/après) :
   #   heures = estimatedMinutesWatched / 60 (jamais vues × durée moyenne) ; abonnés pour 1 000 vues = vues ENGAGÉES ;
   #   « vues publiques » gardées pour vues/jour. Une seule base par tableau (voir pipeline/statisticien.py).
   experiences:                   # chaque changement important est suivi ici jusqu'au verdict
+    - id: videos_avance
+      nom: "Shorts préparés jusqu'à 7 jours à l'avance, sans analyse juste avant la fabrication"
+      depuis: "2026-12-09"
+      type: short
+      note: "Anthony, 07/12 : une semaine d'avance pour qu'une panne ne coûte plus une publication. Risque à surveiller : sujets choisis plus tôt (moins collés à la tendance du jour)."
+      metriques: [vues_par_jour, abonnes_1000, retention_pct]
     - id: shorts_duree
       nom: "Durée des Shorts : ~40 s (35 à 45 s, depuis le 03/12) contre 1 minute et plus (60 à 77 s, du 30/11 au 02/12)"
       depuis: "2026-11-29"
@@ -590,6 +596,16 @@ commentaires:
   max_par_passage: 10
   age_max_jours: 30              # au-delà, on ne répond plus ; priorité aux commentaires de moins de 24 h
   fils_lus: 60                   # derniers fils de commentaires lus à chaque passage
+
+# Une semaine d'avance (Anthony, 07/12) : la prochaine vidéo d'abord, puis, avec le RAB des quotas gratuits, les jours
+# suivants. Chaque vidéo est envoyée en privé avec sa date : YouTube la publie seul (pipeline/calendrier.py).
+avance:
+  jours: 7                    # on remplit jusqu'à J+7 (7 Shorts + 3 longues)
+  max_par_jour: 3             # vidéos fabriquées par jour au plus (dont 1 longue d'avance)
+  neurones_short: 2800        # images IA qui doivent rester pour commencer une vidéo d'avance
+  neurones_longue: 4000
+  modeles_requis: [gemini-3.5-flash, gemini-3-flash-preview, gemini-3.5-flash-lite]  # au moins un libre
+  formats_exclus: [actu_decryptee, actu_expliquee]   # liés à l'actualité : jamais préparés à l'avance
 
 garde_fous:
   tours_verification: 2

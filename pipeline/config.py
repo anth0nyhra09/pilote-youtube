@@ -1,6 +1,7 @@
 """Configuration, secrets et petits utilitaires communs à tous les agents."""
 from __future__ import annotations
 
+import datetime as dt
 import json
 import os
 import re
@@ -38,7 +39,7 @@ def secret(name: str, required: bool = True) -> str | None:
     return val or None
 
 
-def ids_ignores(histo: list[dict] | None = None) -> set[str]:
+def ids_ignores(histo: list[dict] | None = None, a_la_date: str | None = None) -> set[str]:
     """Vidéos exclues de TOUTE analyse (stats, comparaisons, autopsie, expériences, analyste) : marquées « ignorer »
     dans data/historique.json. Anthony, 30/11 : les 4 premiers Shorts (jusqu'au Black Friday) ont été faits avec un
     ancien modèle qui n'est plus utilisé. Elles restent dans les totaux de la chaîne (abonnés, vues) calculés par YouTube."""
@@ -48,10 +49,13 @@ def ids_ignores(histo: list[dict] | None = None) -> set[str]:
             histo = json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
         except Exception:  # noqa: BLE001
             histo = []
+    # 07/12 : une vidéo préparée à l'avance (sortie dans le futur) n'est pas « sortie » non plus
+    maintenant = a_la_date or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     # 06/12 : une vidéo gardée en privé pour le contrôle de Claude (ou refusée par lui) n'est pas « sortie » : 0 vue ne
     # doit fausser ni une comparaison ni une expérience
     return {h["video_id"] for h in histo if isinstance(h, dict) and h.get("video_id") and (
-        h.get("ignorer") or (h.get("controle_claude") or {}).get("etat") in ("en_attente", "refuse"))}
+        h.get("ignorer") or (h.get("controle_claude") or {}).get("etat") in ("en_attente", "refuse")
+        or str(h.get("publication") or "") > maintenant)}
 
 
 def mock_mode() -> bool:
