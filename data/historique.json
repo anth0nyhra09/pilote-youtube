@@ -1231,7 +1231,7 @@
     "type": "short",
     "date": "2026-12-07",
     "heure": "15:31",
-    "statut": "programmee",
+    "statut": "reserve",
     "jour_utc": "2026-12-07",
     "format": "satellite",
     "theme": "Notre-Dame 1914",
@@ -1258,6 +1258,7 @@
     "traductions": false,
     "commentaire_en_attente": "▶ Vidéo complète sur notre chaîne\nTu savais qu'elle avait été bombardée ?",
     "temps_s": 365,
-    "neurones": 2376
+    "neurones": 2376,
+    "verrouillee": true
   }
 ]
