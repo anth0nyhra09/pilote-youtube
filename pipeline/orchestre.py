@@ -913,7 +913,9 @@ class Pilote:
 
         # 07/12 (Short « Concorde » bloqué) : quota IA épuisé → vraies photos du SUJET (Wikimedia Commons), jamais
         # une recherche faite avec les premiers mots de la consigne anglaise (mots de style = photos hors sujet)
-        noms = [" ".join(re.sub(r"[()]", " ", str(sujet.get(k) or "")).split()) for k in ("wiki", "sujet")]
+        # d'abord l'événement ou l'objet précis du directeur artistique (« Seconde Guerre mondiale » est trop large)
+        noms = [" ".join(re.sub(r"[()]", " ", str(n or "")).split())
+                for n in (da.get("archive"), sujet.get("wiki"), sujet.get("sujet"))]
         noms = list(dict.fromkeys(n for n in noms if n))
         verrou_archive = threading.Lock()
         archives: list[list[dict]] = []

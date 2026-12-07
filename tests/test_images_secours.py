@@ -51,11 +51,12 @@ stock_demande = [""]
 demandes_qa: list[str] = []
 rejeter: list[int] = []  # numéros refusés au 1er tour du contrôle image
 toujours: list[int] = []  # numéros refusés aussi aux tours suivants
+precis: list[str] = []  # recherche d'archive précise donnée par le directeur artistique
 
 
 def ask(agent, demande, **k):
     if agent == "directeur_artistique":
-        return {"style": "", "images": [{"phrase": i // 2 + 1, "stock": stock_demande[0], "prompt": CONSIGNE}
+        return {"style": "", "archive": precis[0] if precis else "", "images": [{"phrase": i // 2 + 1, "stock": stock_demande[0], "prompt": CONSIGNE}
                                         for i in range(16)]}
     if agent == "controle_image":
         demandes_qa.append(demande)
@@ -67,6 +68,7 @@ def ask(agent, demande, **k):
 dossier = ROOT / "sortie" / "test_images_secours"
 shutil.rmtree(dossier, ignore_errors=True)
 p = Pilote(load_config(), dossier, forcer=True)
+p.cfg["images"]["paralleles"] = 1  # ordre fixe : la photo n° 0 va au plan n° 0 (sinon le test est aléatoire)
 p._ask = ask
 SUJET = {"format": "pov", "sujet": "Concorde", "wiki": "concorde (avion)"}
 SCRIPT = {"phrases": phrases, "epoque_lieu": "1976, Paris", "titre_ecran": "Concorde"}
@@ -144,6 +146,14 @@ vides.add("concorde avion")
 imgs = fabrique(16)
 verifie("article Wikipédia sans photo : on cherche aussi le nom du sujet",
         isinstance(imgs, list) and len(imgs) == 16 and ("Concorde", "archive", True) in appels)
+
+# 07/12 (Pearl Harbor illustré par des monuments aux morts) : sujet trop large, chercher l'événement précis
+vides.clear()
+precis.append("Attack on Pearl Harbor")
+imgs = fabrique(16)
+cherches = [q for q, s, _ in appels if s == "archive"]
+verifie("l'événement précis du directeur artistique est cherché en premier",
+        bool(cherches) and cherches[0] == "Attack on Pearl Harbor")
 
 shutil.rmtree(dossier, ignore_errors=True)
 sys.exit(1 if erreurs else 0)

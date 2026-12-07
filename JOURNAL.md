@@ -937,3 +937,16 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   20 h 47 tentera seul ; ne PAS relancer à la main. Pas de crash test ce soir (il serait bloqué faute d'images) ; la
   relecture de la longue demain remplace ce test. Notre-Dame et Mont-Saint-Michel restent « verrouillées » (ni Shorts
   satellites ni liens) tant qu'Anthony n'a pas décidé.
+
+## 07/12/2026 (18 h 45) — Pourquoi les Shorts ont été bloqués, et correctif (demande d'Anthony)
+- Causes (journaux des essais) : (1) quota d'images IA vide ou image refusée → photos cherchées avec les premiers mots
+  anglais de la consigne (Concorde : 13 photos hors sujet), et le contrôle image lisait « None » ; (2) les images
+  refaites au dernier tour n'étaient jamais revérifiées (Orsay, Inception : texte raté à l'écran) ; (3) plus de
+  modèle IA pour le montage (déjà corrigé) ; mes relances à la main ont vidé le quota d'images.
+- Corrigé (`tests/test_images_secours.py`) : photos Wikimedia créditées de l'événement précis (clé `archive` du
+  directeur artistique), puis du sujet ; revérification des images refaites ; stock daté interdit en secours.
+- Essai réel 18 h 07 : Short « Quand Pearl Harbor bascule en enfer » (4izt2WTXL1M), contrôle final 10/10, public à
+  18 h 22. Relu après coup (outil `regarder`) : aucun symbole haineux ni cadavre ; images faibles (monuments aux
+  morts, rien de Pearl Harbor) → recherche précise ajoutée ensuite.
+- À décider par Anthony : « guerre » n'est pas dans la liste de `sensibles.py` ; ce Short n'a donc pas été retenu
+  pour mon contrôle avant sa sortie. L'ajouter retiendrait en privé tout sujet de guerre jusqu'à ma relecture.

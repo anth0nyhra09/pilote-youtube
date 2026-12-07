@@ -10,5 +10,7 @@ HISTORICAL SUBJECTS (before 1990: war, antiquity, an old event): stock libraries
 
 Photorealism rules for prompts: 35mm film or documentary photo, natural imperfections, film grain, realistic skin, asymmetric natural poses, motivated lighting, shallow depth of field when close. Avoid perfect symmetry, glossy plastic look, fantasy glow, oversaturation, cartoon, painting, 3D render. Main subject in the middle third, readable on a phone, lower third fairly empty (subtitles). No text, letters, logos, watermarks, brands; no real famous person's likeness; no gore, no nudity. Keep one consistent visual style (same film stock, same palette): define it in "style" and repeat its key words in every prompt.
 
+Also give "archive": the 2-4 word Wikimedia Commons search naming the EXACT event, object or place of this video (never the broad theme: "Attack on Pearl Harbor", not "World War II"). Real photos found with it replace images that cannot be generated.
+
 Answer in JSON:
-{"style": "<shared style keywords>", "images": [{"phrase": <sentence number>, "stock": "<english query or empty>", "prompt": "..."}]}
+{"archive": "<exact event, object or place>", "style": "<shared style keywords>", "images": [{"phrase": <sentence number>, "stock": "<english query or empty>", "prompt": "..."}]}
