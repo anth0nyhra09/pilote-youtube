@@ -299,6 +299,8 @@ class YouTube:
                          json={"id": comment_id, "snippet": {"textOriginal": texte[:9500]}})
         if r.status_code >= 300:
             log(f"  ! commentaire non modifié ({r.status_code}) : {r.text[:150]}")
+        else:  # rendu HTML renvoyé par YouTube : une mention reconnue y apparaît comme un lien <a>
+            self.dernier_rendu = (r.json().get("snippet") or {}).get("textDisplay", "")
         return r.status_code < 300
 
     def repondre(self, parent_id: str, texte: str) -> str | None:

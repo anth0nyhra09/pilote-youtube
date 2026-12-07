@@ -116,5 +116,15 @@ verifie(agents_plus.commentaire_sans_lien(
     "▶ La vidéo complète « Titanic : la faille » 👉 #FaitsCachesTitanic ou @faits.caches", HISTO) == MEME,
     "hashtag déjà posté en commentaire : retiré")
 
+# essai sur UNE vidéo (data/corrections.json → « commentaire ») : seul notre commentaire de renvoi est remplacé
+yt = FauxYT()
+ok = agents_plus.remplacer_renvoi(yt, "SH1", "NOUS", "▶ Vidéo complète : @faits.caches")
+verifie(ok and yt.modifs == ["c1"] and yt.fils["SH1"][0]["texte"] == "▶ Vidéo complète : @faits.caches",
+        f"un seul commentaire remplacé ({yt.modifs})")
+yt.fils["SH1"][0]["texte"] = "▶ Vidéo complète : @faits.caches"
+verifie(agents_plus.remplacer_renvoi(yt, "SH1", "NOUS", "▶ Vidéo complète sur la chaîne") and yt.modifs == ["c1", "c1"],
+        "le texte court reste reconnu comme notre renvoi")
+verifie(not agents_plus.remplacer_renvoi(yt, "VIDE", "NOUS", "x"), "pas de renvoi sur la vidéo : échec signalé")
+
 print("\n" + (f"{len(echecs)} échec(s)" if echecs else "tout est bon"))
 sys.exit(1 if echecs else 0)

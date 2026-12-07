@@ -545,6 +545,11 @@ def main() -> int:
             if c.get("fait"):
                 continue
             ok = yt.corriger_textes(c["video_id"], c.get("remplacer") or []) if c.get("remplacer") else True
+            if ok and c.get("commentaire"):  # 07/12 : notre commentaire de renvoi sous UNE vidéo
+                from pipeline.agents_plus import remplacer_renvoi
+
+                ok = remplacer_renvoi(yt, c["video_id"], yt.chaine()["id"], c["commentaire"])
+                c["rendu"] = getattr(yt, "dernier_rendu", "")
             if ok and c.get("statut") == "prive":  # 01/12 : mettre une vidéo en réserve (privée, rien supprimé)
                 ok = yt.mettre_en_reserve(c["video_id"])
                 if ok:  # plus de bande-annonce, de satellite ni de lien vers elle ; le sujet reste « déjà traité »

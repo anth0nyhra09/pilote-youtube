@@ -180,6 +180,15 @@ def commentaire_sans_lien(texte: str, histo: list[dict]) -> str:
     return LIGNE_RENVOI.sub(renvoi, texte or "")
 
 
+def remplacer_renvoi(yt, video_id: str, chaine_id: str, texte: str) -> bool:
+    """Remplace NOTRE commentaire de renvoi sous une vidéo (essai sur une seule vidéo, ou correction)."""
+    for f in yt.fils_video(video_id):
+        if f["auteur_id"] == chaine_id and re.search(r"^(?:▶ )?(?:la vidéo complète|vidéo complète|le dernier dossier complet)",
+                                                     f["texte"], re.IGNORECASE | re.MULTILINE):
+            return yt.modifier_commentaire(f["id"], texte)
+    return False
+
+
 def poser_hashtags(yt, histo: list[dict]) -> list[str]:
     """Ajoute son hashtag à la description des longues en ligne qui ne l'ont pas. Renvoie les ID en échec."""
     rate = []

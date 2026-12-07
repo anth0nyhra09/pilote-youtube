@@ -891,3 +891,5 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   commentaires sans essai préalable. Cause non établie (indexation en cours ou hashtag trop neuf).
 - Fait : commentaires (en ligne et futurs) = « titre est sur @faits.caches ». La mention n'est pas encore vérifiée
   (Anthony doit la toucher). Hashtags laissés dans les descriptions des longues : à réessayer ce soir depuis la longue.
+
+- 07/12 14h45 (Anthony : la mention @faits.caches n'est pas cliquable et le commentaire est trop long) : essai d'un commentaire très court sur UN seul Short (TFE2NvNemMU) via `corriger` (data/corrections.json → `commentaire`). Rien d'autre ne change avant son retour.
