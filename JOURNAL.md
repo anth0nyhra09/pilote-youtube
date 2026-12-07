@@ -349,7 +349,7 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - Remplace la demande du 29/11 « Statisticien avant chaque production » (annoncé à Anthony avec le plan).
 - À savoir : sujets choisis jusqu'à 7 jours avant la sortie ; une correction ne se voit qu'après la réserve.
 - Dans le rab, les longues passent avant les Shorts. Aux coûts réels (Short ≈ 2 900 neurones, longue ≈ 3 900 sur
-  9 500 par jour) : 3 longues d'avance en 10 jours environ, la semaine complète de Shorts en 3 à 4 semaines si rien
-  n'échoue (simulation).
+  9 500 par jour) : 3 longues d'avance en 10 jours environ, la semaine complète (7 Shorts + 3 longues) en 17 jours
+  environ si rien n'échoue (simulation avec le code final).
 - Reste à faire : mettre en service APRÈS la sortie de la longue du 08/12.
 - Fusionné le soir même avec le ménage des agents et la feuille de route (l'autre conversation).
