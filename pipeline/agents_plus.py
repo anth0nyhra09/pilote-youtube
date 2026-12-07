@@ -137,16 +137,6 @@ def derniere_longue(histo: list[dict]) -> dict | None:
     return None
 
 
-def lien_vers_longue(cfg: dict, histo: list[dict]) -> str:
-    """Ligne « ▶ Le dossier complet » à mettre dans le commentaire épinglé et la description d'un Short."""
-    if not (_conf(cfg).get("aiguilleur") or {}).get("actif", True):
-        return ""
-    h = derniere_longue(histo)
-    if not h:
-        return ""
-    return f"▶ Le dernier dossier complet du Gardien : {h.get('titre', '')} https://youtu.be/{h['video_id']}"
-
-
 # 07/12 14 h 50 (Anthony) : sous un Short, ni adresse, ni #hashtag (page vide), ni @mention ne se sont révélés
 # cliquables à l'essai. Le commentaire = UNE ligne de renvoi + UNE question très brève, rien d'autre.
 RENVOI = "▶ Vidéo complète sur notre chaîne"

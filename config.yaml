@@ -431,7 +431,7 @@ agents_plus:
   monetisation:                  # Contrôleur monétisation : règles YPP avant chaque vidéo longue (1 requête)
     actif: true
     seuil_blocage: 3             # note ≤ 3/10 = vidéo non publiée + alerte Telegram ; sinon corrections + alerte
-  aiguilleur:                    # liens Short → dernière longue en ligne, longue → dossier précédent + playlist (0 requête)
+  aiguilleur:                    # longue → dossier précédent + playlist (0 requête) ; Short → longue du même sujet seulement (07/12)
     actif: true
   traducteur:                    # titres/descriptions en anglais et espagnol après publication (1 requête, facultatif)
     actif: true

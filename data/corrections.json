@@ -161,5 +161,15 @@
     ],
     "debut": "Précisions (07/12/2026) : l'opérateur radio travaillait pour la compagnie Marconi et communiquait en morse. Que le navire ait été condamné par ses cloisons est une thèse, pas une certitude prouvée.",
     "fait": "2026-12-07"
+  },
+  {
+    "video_id": "4izt2WTXL1M",
+    "remplacer": [
+      [
+        "▶ Le dernier dossier complet du Gardien : Titanic : l'économie secrète qui a causé 1 500 morts https://youtu.be/xesjxtFBEyA\n\n",
+        ""
+      ]
+    ],
+    "raison": "07/12 19h38 (Anthony) : ne garder que les liens cohérents (Pearl Harbor n'a rien à voir avec Titanic)"
   }
 ]

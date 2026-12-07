@@ -1104,17 +1104,14 @@ class Pilote:
         nom_serie = serie(self.cfg, sujet.get("style") or sujet.get("format", ""), False)  # satellite : série du style
         if nom_serie:
             t["description"] += f"\n\n📁 Série « {nom_serie} » — Faits Cachés, présenté par le Gardien (personnage fictif)."
-        from .agents_plus import RENVOI, RENVOI_AUTRE, commentaire_court, lien_vers_longue
+        from .agents_plus import RENVOI, RENVOI_AUTRE, commentaire_court, derniere_longue
 
         renvoi = ""
         if sujet.get("lien"):
             t["description"] = lien_apres_accroche(t["description"], f"▶ La vidéo complète : {sujet['lien']}")
             renvoi = RENVOI
-        else:  # aiguilleur (30/11) : chaque Short renvoie vers la dernière vidéo longue en ligne (heures de visionnage)
-            lien = lien_vers_longue(self.cfg, self.histo)
-            if lien:
-                t["description"] = lien_apres_accroche(t["description"], lien)
-                renvoi = RENVOI_AUTRE
+        elif derniere_longue(self.histo):  # 07/12 (Anthony) : jamais de lien vers une longue d'un AUTRE sujet
+            renvoi = RENVOI_AUTRE
         t["commentaire"] = commentaire_court(renvoi, t["commentaire"])  # 07/12 : une ligne + une question brève
         # photos Wikimedia (07/12) : auteur et licence dus pour chacune (CC BY, CC BY-SA)
         credits_images = list(dict.fromkeys(str(x["credit"])[:200] for x in imgs or [] if x.get("credit")))

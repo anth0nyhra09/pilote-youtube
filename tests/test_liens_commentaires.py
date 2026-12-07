@@ -33,15 +33,23 @@ MEME = "▶ Vidéo complète sur notre chaîne"
 AUTRE = "▶ Nos vidéos complètes sont sur la chaîne"
 
 
-def commentaire(sujet: dict, question: str = "Tu aurais fait quoi ?") -> str:
+def textes(sujet: dict, question: str = "Tu aurais fait quoi ?") -> dict:
     p = Pilote.__new__(Pilote)
     p.cfg, p.histo = load_config(), HISTO
     p._ask = lambda *a, **k: {"titre": "T", "description": "D.\n\n#histoire", "tags": [], "commentaire": question}
     p._ctx = lambda *a: ""
-    return p.textes(sujet, {"titre_ecran": "T", "phrases": ["Une phrase."]}, {}, "")["commentaire"]
+    return p.textes(sujet, {"titre_ecran": "T", "phrases": ["Une phrase."]}, {}, "")
+
+
+def commentaire(sujet: dict, question: str = "Tu aurais fait quoi ?") -> str:
+    return textes(sujet, question)["commentaire"]
 
 
 LIEE = {"format": "teaser", "lien": "https://youtu.be/LONG1"}
+# 07/12 19 h 38 (Anthony) : « ne garde que les liens cohérents » → jamais une longue d'un autre sujet en description
+d = textes({"format": "avant_apres"})["description"]
+verifie("youtu.be" not in d and "dernier dossier" not in d, f"autre Short : aucun lien hors sujet en description ({d[:60]!r})")
+verifie("▶ La vidéo complète : https://youtu.be/LONG1" in textes(LIEE)["description"], "Short lié : lien du même sujet gardé")
 c = commentaire(LIEE)
 verifie(c == f"{MEME}\nTu aurais fait quoi ?", f"bande-annonce / satellite : renvoi + question ({c!r})")
 c = commentaire({"format": "pov_immersif"})
