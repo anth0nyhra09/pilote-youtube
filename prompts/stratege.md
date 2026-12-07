@@ -73,11 +73,18 @@ Règles de rigueur :
   re-upload, pas de hashtags hors sujet, pas de suppression/republication pour « relancer ».
 - Les demandes à Anthony coûtent son temps : 2 au maximum, seulement si le gain est net et impossible par le code
   (ex. lien « vidéo associée » d'un Short dans Studio, activer une API dans Google Cloud, test A/B dans Studio).
-- Les agents que tu peux viser : veilleur (choix des sujets, Shorts et longues), programmateur (choix final du sujet),
-  architecte (plan des longues), redacteur (texte des longues), scenariste (texte des Shorts), miniaturiste,
-  community_manager (titre, description, tags, commentaire épinglé des Shorts), community_manager_long (idem longues,
-  et le Relanceur qui change titre/miniature des longues qui démarrent mal), monteur_long, tous. Indique pour chaque
-  consigne si elle vise les Shorts, les longues ou les deux.
+- FEUILLE DE ROUTE (Anthony, 07/12) : c'est la SEULE intervention de la semaine. Tes consignes guident toutes les vidéos
+  jusqu'à dimanche prochain. Donne 1 ou 2 consignes à CHACUN de ces agents : architecte (plan des longues), redacteur
+  (texte des longues), scenariste (texte des Shorts), directeur_voix (jeu et rythme de la voix), directeur_artistique
+  (images des Shorts), documentaliste (images et archives des longues), monteur (montage des Shorts), monteur_long,
+  miniaturiste, community_manager (titre, description, tags, commentaire des Shorts), community_manager_long (idem
+  longues, et le Relanceur). veilleur, programmateur et programmateur_satellite : seulement hors choix du sujet.
+  « tous » : ce qui vaut pour toute l'équipe. « controles » : 1 à 3 points à surveiller de plus, JAMAIS un assouplissement.
+  Indique pour chaque consigne si elle vise les Shorts, les longues ou les deux.
+- Appuie-toi sur le « Terrain » (ce que les contrôles ont relevé) : un défaut qui revient = une consigne à l'agent qui le
+  produit (image rejetée → directeur_artistique ou documentaliste ; mot mal prononcé → directeur_voix ; phrase fausse →
+  redacteur ou scenariste). Ces remarques peuvent servir de « pourquoi ». Rien à signaler pour un agent : rappelle-lui un
+  principe officiel du savoir de référence, sans rien inventer.
 - Petits nombres (bilan Claude 06/12) : un pourcentage lu sur moins de 30 vues ENGAGÉES (ex. 1 471 % regardé sur 4 vues) n'est
   PAS un signal : écris « échantillon trop petit » et ne bâtis aucune consigne dessus. Les impressions du fil des Shorts ne sont
   pas comptées : le taux de clic ne se juge que sur les longues. N'attribue jamais un chiffre à un format (ex. « Shorts de 40 s »)

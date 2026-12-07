@@ -188,7 +188,9 @@ def algorithme_texte(cfg: dict, pour: str = "tous") -> str:
             return ""
         from .algorithme import consignes_texte
 
-        return consignes_texte(pour, {pour, "tous", *ALIAS.get(pour, ())}, int(c.get("consignes_valables_jours", 14)))
+        # les contrôles ne reçoivent QUE leurs points de vigilance, jamais les consignes générales
+        proches = {pour} if pour == "controles" else {pour, "tous", *ALIAS.get(pour, ())}
+        return consignes_texte(pour, proches, int(c.get("consignes_valables_jours", 14)))
     except Exception:  # noqa: BLE001
         return ""
 

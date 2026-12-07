@@ -213,6 +213,18 @@
 - Gardés : Vérificateur, tous les contrôles, versions Short et longue séparées. Ne pas recréer un agent retiré sans
   sa demande. Test : `tests/test_agents.py`.
 
+## Feuille de route du dimanche (Anthony, 07/12 : « tout le monde au bilan, une seule intervention »)
+- Le bilan du dimanche soir réunit tout : chiffres, Statisticien, Autopsie, algorithme, Business (mensuel), carnet de
+  terrain, puis le Stratège écrit UNE consigne ou deux pour chaque agent (`data/algorithme/analyse.json`), valables
+  toute la semaine. Aucun agent d'analyse avant une vidéo.
+- **Carnet de terrain** (`pipeline/terrain.py` → `data/terrain.json`) : ce que les contrôles relèvent à chaque
+  fabrication, noté par le code (0 requête).
+- Chaque agent de conception reçoit sa consigne (`algorithme.CONCEPTION` ; voix, images, montage et satellite via
+  `orchestre.FEUILLE`). Les contrôles ne reçoivent que des points de vigilance : jamais un assouplissement (code).
+- Pendant le cap figé, aucune consigne de choix du sujet (veilleur, programmateurs).
+- Bilan Claude : compléter les agents listés dans `sans_consigne` de analyse.json et vérifier que les consignes
+  ne se contredisent pas.
+
 ## Algorithme YouTube, lu par le Stratège (Anthony, 30/11 : « un expert qui aide tous les autres agents à faire les bons choix »)
 - `pipeline/algorithme.py` + `prompts/stratege.md` + savoir `data/connaissances/algorithme.json` (principes
   OFFICIELS datés et sourcés, « constatés » ou « internes » ; à tenir à jour par Claude à chaque bilan).

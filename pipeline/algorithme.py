@@ -28,6 +28,7 @@ from difflib import SequenceMatcher
 
 import requests
 
+from . import terrain
 from .config import DATA, ids_ignores, log, mock_mode, prompt, sur_disque
 from .statisticien import age_min_h
 
@@ -48,11 +49,18 @@ SURFACES = {"SHORTS": "fil Shorts", "SUBSCRIBER": "Accueil et fil Abonnements", 
             "SHORTS_CONTENT_LINKS": "liens depuis un Short", "NO_LINK_EMBEDDED": "lecteur intégré",
             "VIDEO_REMIXES": "remix", "SOUND_PAGE": "pages de son"}
 ALGO = ("SUBSCRIBER", "RELATED_VIDEO")  # surfaces où l'algorithme choisit pour le spectateur (vidéos longues)
-# agents qui reçoivent vraiment le contexte (appels _ctx de orchestre.py et longue.py, alias de identite.ALIAS)
-AGENTS = {"veilleur", "programmateur", "architecte", "redacteur", "scenariste", "miniaturiste", "community_manager",
-          "community_manager_long", "monteur_long", "tous"}
-RENVOIS = {"relanceur": "community_manager_long", "monteur": "monteur_long", "programmateur_long": "programmateur",
-           "veilleur_long": "veilleur", "redacteur_long": "redacteur", "controle_miniature": "miniaturiste"}
+# agents qui conçoivent les vidéos : chacun reçoit sa consigne de la semaine (Anthony, 07/12)
+CONCEPTION = ("veilleur", "programmateur", "programmateur_satellite", "architecte", "redacteur", "scenariste",
+              "directeur_voix", "directeur_artistique", "documentaliste", "monteur", "monteur_long", "miniaturiste",
+              "community_manager", "community_manager_long")
+# « controles » : points de vigilance donnés à tous les contrôles, qui ne peuvent que les renforcer
+AGENTS = {*CONCEPTION, "controles", "tous"}
+RENVOIS = {"relanceur": "community_manager_long", "programmateur_long": "programmateur", "veilleur_long": "veilleur",
+           "redacteur_long": "redacteur", "directeur_voix_long": "directeur_voix",
+           **{c: "controles" for c in terrain.CONTROLES}}
+# une consigne hebdomadaire ne doit jamais rendre un contrôle plus indulgent
+ASSOUPLIT = re.compile(r"\b(accept\w*|tol[ée]r\w*|ignor\w*|assoupli\w*|laisse\w* passer|indulgen\w*|moins (strict|exigeant|"
+                       r"s[ée]v[èe]re)\w*|ne (pas |plus |jamais )?(bloqu|refus|rejet|signal)\w*)", re.I)
 
 
 def _conf(cfg: dict) -> dict:
@@ -549,13 +557,16 @@ def _nettoyer(r: dict) -> dict:
         if gel and regle_de_sujet({"pour": x["agent"], "regle": x["consigne"]}):
             log(f"  ↪ consigne refusée (choix des sujets figé jusqu'au {gel.get('jusqu_au')}) : {str(x['consigne'])[:90]}")
             continue
+        if x["agent"] == "controles" and ASSOUPLIT.search(str(x["consigne"])):
+            log(f"  ↪ consigne refusée (elle assouplirait un contrôle) : {str(x['consigne'])[:90]}")
+            continue
         x["type"] = x.get("type") if x.get("type") in ("short", "longue", "tous") else "tous"
         try:
             x["priorite"] = max(1, min(5, int(x.get("priorite") or 3)))
         except (TypeError, ValueError):
             x["priorite"] = 3
         cons.append(x)
-    r["consignes"] = sorted(cons, key=lambda x: -x["priorite"])[:14]
+    r["consignes"] = sorted(cons, key=lambda x: -x["priorite"])[:40]
     for k in ("risques", "experiences", "demandes_anthony", "videos", "subtilites", "lecture_surfaces", "mots_cles"):
         r[k] = [x for x in r.get(k) or [] if x][:12]
     return r
@@ -601,6 +612,8 @@ def appliquer(r: dict, s: dict) -> dict:
         return {"signaux": s}
     r = _nettoyer(r)
     r["demandes_anthony"] = filtrer_demandes(r["demandes_anthony"], s["portee"].get("etat"))
+    servis = {c["agent"] for c in r["consignes"]}
+    r["sans_consigne"] = [a for a in CONCEPTION if a not in servis]  # à compléter par le bilan Claude
     r.update(date=s["date"], portee=s["portee"].get("etat"))
     if s["portee"].get("etat") == "api_desactivee" and not any("Reporting" in str(d) for d in r["demandes_anthony"]):
         r["demandes_anthony"].insert(0, {  # demande sûre, posée par le code (pas laissée au bon vouloir de l'IA)

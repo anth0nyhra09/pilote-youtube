@@ -6,6 +6,7 @@ import datetime as dt
 import json
 import traceback
 
+from . import terrain
 from .config import DATA, Compteur, ids_ignores, log, mock_mode, prompt, sur_disque
 from .gemini import Gemini
 from .orchestre import charger_historique, notifier
@@ -227,6 +228,13 @@ def _ligne_video(v: dict) -> str:
             f"{v.get('vues', 0)} vues publiques{eng} ({v.get('vues_par_jour', 0)}/jour){ret}")
 
 
+def _priorites(strategie: str) -> str:
+    try:
+        return "\n".join(f"- {p}" for p in json.loads(strategie).get("priorites_business") or [])[:1500]
+    except Exception:  # noqa: BLE001
+        return ""
+
+
 def lancer(cfg: dict) -> int:
     histo = charger_historique()
     yt = YouTube()
@@ -282,6 +290,17 @@ def lancer(cfg: dict) -> int:
             log(f"  ! signaux de l'algorithme : {str(e)[:150]}")
     algo: dict = {}
 
+    # business manager : 1 fois par mois (07/12) ; les autres dimanches, le tableau de bord seul, calculé par le code. Avant le Stratège, qui lit ses priorités
+    business_d: dict = {}
+    try:
+        from . import business
+
+        du_mois = business.a_faire(cfg)
+        log("▶ Business manager" if du_mois else "▶ Tableau de bord (Business manager : une fois par mois)")
+        business_d = business.lancer(cfg, g if du_mois else None)
+    except Exception as e:  # noqa: BLE001
+        log(f"  ! business manager : {str(e)[:150]}")
+
     # stratégie de la semaine
     ancienne = STRATEGIE.read_text(encoding="utf-8") if STRATEGIE.exists() else "(aucune)"
     ch, conc = rapport.get("chaine", {}), rapport.get("concurrents", {})
@@ -310,6 +329,8 @@ def lancer(cfg: dict) -> int:
                    f"{h.get('raison', '')[:200]}" for h in histo
                    if h.get("statut") in ("echec", "bloquee") and h.get("date", "") >= (
                        dt.date.today() - dt.timedelta(days=14)).isoformat())
+               + "\n\n# Terrain : ce que les contrôles ont relevé cette semaine\n" + (terrain.texte() or "(rien)")
+               + "\n\n# Priorités du business manager\n" + (_priorites(ancienne) or "(aucune)")
                + f"\n\n# Stratégie précédente\n{ancienne[:2500]}")
     systeme = prompt("stratege")
     if signaux_algo:
@@ -350,17 +371,6 @@ def lancer(cfg: dict) -> int:
                     s[cle] = list(gel[cle])
             log(f"  choix des sujets figé jusqu'au {gel.get('jusqu_au')} (Anthony) : sujets porteurs / à éviter gardés")
         sur_disque(STRATEGIE).write_text(json.dumps(s, ensure_ascii=False, indent=2), encoding="utf-8")
-
-    # business manager : 1 fois par mois (07/12) ; les autres dimanches, le tableau de bord seul, calculé par le code
-    business_d: dict = {}
-    try:
-        from . import business
-
-        du_mois = business.a_faire(cfg)
-        log("▶ Business manager" if du_mois else "▶ Tableau de bord (Business manager : une fois par mois)")
-        business_d = business.lancer(cfg, g if du_mois else None)
-    except Exception as e:  # noqa: BLE001
-        log(f"  ! business manager : {str(e)[:150]}")
 
     # message Telegram
     mo = ch.get("monetisation", {})

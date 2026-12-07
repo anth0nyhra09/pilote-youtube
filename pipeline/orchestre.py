@@ -19,7 +19,8 @@ import threading
 from . import doublons, cloudflare, exigences, medias, modeles, montage, musique, sensibles, tendances, voix
 from .config import (DATA, CleRefusee, Compteur, QuotaEpuise, log, mock_mode, nb_mots, prompt, secret)
 from .gemini import Gemini
-from .identite import contexte_agents, formats_prioritaires, serie
+from . import terrain
+from .identite import algorithme_texte, contexte_agents, formats_prioritaires, serie
 from .youtube import YouTube
 
 PARIS = ZoneInfo("Europe/Paris")
@@ -97,6 +98,12 @@ def poster_commentaires(yt, histo: list, maintenant: dt.datetime | None = None) 
     return postes
 
 
+# agents sans contexte complet : à quelle consigne de la semaine ils sont rattachés
+FEUILLE = {"directeur_voix": "directeur_voix", "directeur_voix_long": "directeur_voix",
+           "directeur_artistique": "directeur_artistique", "documentaliste": "documentaliste", "monteur": "monteur",
+           "programmateur_satellite": "programmateur_satellite"}
+
+
 class Pilote:
     """Équipe des Shorts (la classe PiloteLong, dans longue.py, en hérite pour les vidéos longues)."""
     type_video = "short"
@@ -153,7 +160,20 @@ class Pilote:
         (self.dossier / f"{nom}.json").write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 
     def _ask(self, agent: str, user: str, **kw) -> dict:
-        return self.gemini.ask_json(agent, prompt(agent), user, **kw)  # toujours un dict (voir Gemini.ask_json)
+        r = self.gemini.ask_json(agent, prompt(agent), user + self._feuille(agent), **kw)  # toujours un dict
+        terrain.noter(agent, r, getattr(self, "type_video", "short"))
+        return r
+
+    def _feuille(self, agent: str) -> str:
+        """Consigne de la semaine pour les agents qui ne reçoivent pas le contexte complet (_ctx) : voix, images,
+        montage des Shorts, Short satellite, et points de vigilance des contrôles (Anthony, 07/12)."""
+        pour = "controles" if agent in terrain.CONTROLES else FEUILLE.get(agent)
+        if not pour:
+            return ""
+        c = algorithme_texte(self.cfg, pour)
+        if c and pour == "controles":
+            c = ("Points de vigilance de la semaine : ils S'AJOUTENT à tes règles et ne les assouplissent jamais.\n" + c)
+        return "\n\n" + c if c else ""
 
     def _ctx(self, pour: str = "tous") -> str:
         """Identité de la chaîne, carnet de leçons, stratégie de la semaine et savoir accumulé."""

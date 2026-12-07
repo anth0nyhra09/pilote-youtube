@@ -84,3 +84,57 @@ print("✅ Business manager mensuel")
 # 5. réponse vide du Stratège : les consignes de la dernière fois restent
 assert set(algorithme.appliquer({}, {"portee": {}})) == {"signaux"}
 print("✅ réponse vide : consignes gardées")
+
+# 7. feuille de route : chaque agent de conception reçoit sa consigne de la semaine ; les contrôles, leur vigilance seule
+import datetime as dt  # noqa: E402
+import json as _json  # noqa: E402
+import tempfile  # noqa: E402
+
+from pipeline import algorithme, identite, terrain  # noqa: E402
+from pipeline.config import load_config, sur_disque  # noqa: E402
+from pipeline.longue import PiloteLong  # noqa: E402
+from pipeline.orchestre import Pilote  # noqa: E402
+
+cons = [{"agent": a, "consigne": f"MARQUE-{a}", "type": "tous"} for a in algorithme.CONCEPTION]
+cons += [{"agent": "controle_image", "consigne": "MARQUE-vigilance : regarder les mains"},
+         {"agent": "controles", "consigne": "Accepter les images un peu floues"},
+         {"agent": "tous", "consigne": "MARQUE-generale"}]
+gel, identite.gel_sujets = identite.gel_sujets, lambda cfg=None: {}  # hors cap des sujets : tout doit passer
+net = algorithme._nettoyer({"consignes": cons})["consignes"]
+identite.gel_sujets = gel
+assert not any("floues" in c["consigne"] for c in net), "un contrôle ne doit jamais être assoupli"
+tmp = Path(tempfile.mkdtemp()) / "analyse.json"
+tmp.write_text(_json.dumps({"date": dt.date.today().isoformat(), "consignes": net}), encoding="utf-8")
+vraie, algorithme.ANALYSE = algorithme.ANALYSE, tmp
+recu: dict = {}
+
+
+class G:
+    def ask_json(self, agent, systeme, user, **k):
+        recu[agent] = user
+        return {"rejets": [{"index": 1, "raison": "main à six doigts"}]} if agent == "controle_image" else {}
+
+
+carnet = sur_disque(terrain.FICHIER)
+carnet.unlink(missing_ok=True)
+p = PiloteLong.__new__(PiloteLong)
+p.cfg, p.gemini = load_config(), G()
+for agent in ["directeur_voix", "directeur_voix_long", "directeur_artistique", "documentaliste", "monteur",
+              "programmateur_satellite", "controle_image", "verificateur", "redacteur"]:
+    Pilote._ask(p, agent, "demande")
+for agent, marque in [("directeur_voix", "directeur_voix"), ("directeur_voix_long", "directeur_voix"),
+                      ("directeur_artistique", "directeur_artistique"), ("documentaliste", "documentaliste"),
+                      ("monteur", "monteur"), ("programmateur_satellite", "programmateur_satellite")]:
+    assert f"MARQUE-{marque}" in recu[agent], (agent, recu[agent])
+for agent in ["controle_image", "verificateur"]:
+    assert "MARQUE-vigilance" in recu[agent] and "MARQUE-generale" not in recu[agent], recu[agent]
+assert recu["redacteur"] == "demande"  # lui reçoit déjà tout par _ctx : pas de doublon
+for agent in algorithme.CONCEPTION:  # les agents servis par _ctx
+    assert f"MARQUE-{agent}" in Pilote._ctx(p, agent) or agent in ("directeur_voix", "directeur_artistique",
+                                                                    "documentaliste", "monteur", "programmateur_satellite") \
+        or (agent == "community_manager_long" and f"MARQUE-{agent}" in Pilote._ctx(p, "community_manager")), agent
+algorithme.ANALYSE = vraie
+print("✅ chaque agent reçoit sa consigne ; les contrôles ne sont jamais assouplis")
+assert "main à six doigts" in terrain.texte() and "[longue]" in terrain.texte(), terrain.texte()
+print("✅ carnet de terrain : les remarques des contrôles arrivent au bilan du dimanche")
+carnet.unlink(missing_ok=True)

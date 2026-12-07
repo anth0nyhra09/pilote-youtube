@@ -993,3 +993,11 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - Calendrier des séries retiré (10/12 Masque de Fer, 12/12 Joconde ne sont plus imposés) ; tactiques du Coach plus
   données aux agents (data/connaissances/croissance.json gardé en archive).
 - Tests : tous passent en simulation (Short, longue, 9 pannes, tests/test_agents.py). Pas encore vu en réel.
+
+## 07/12/2026 (soir) — Feuille de route du dimanche
+- Anthony : « on fait intervenir tout le monde pour le gros bilan du dimanche », consignes pour tous pour la semaine,
+  « une seule intervention », chacun présent dans la conception, moins d'intermédiaires sans perdre en contrôle.
+- Carnet de terrain : les remarques des contrôles sont notées par le code et lues par le Stratège le dimanche.
+- Consignes désormais aussi pour : directeur de la voix, directeur artistique, documentaliste, monteur des Shorts,
+  Short satellite ; points de vigilance pour les contrôles (jamais d'assouplissement). Business lu avant le Stratège.
+- 0 requête de plus. Les agents ne sont PAS appelés un par un le dimanche (choix de Claude).
