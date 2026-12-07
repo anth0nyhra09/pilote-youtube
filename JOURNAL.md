@@ -869,3 +869,12 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   « vidéo associée » → longue Titanic (xesjxtFBEyA) sur TFE2NvNemMU et pgJk-6DlQBM ; longue Mont-Saint-Michel (7nRPgXbfI3s)
   sur nGcZnL3WSIY et 8oW_VTPi1_s ; longue Notre-Dame (uncTDv-BVeM) sur 0-LEeu2unok et jEHA7MIvEE4 ; et le Short du 07/12
   vers la longue qu'il cite.
+
+## 07/12/2026 (13 h 45) — Idée d'une 2e chaîne d'humour animalier (à l'étude, rien de décidé)
+- Anthony : chaîne de Shorts pur divertissement, même objectif de monétisation, tout via GitHub ; exemples zp83JDJj-R0,
+  4M1mLjJX0Yg, GrH2wiwpW0I, « que l'on pourrait faire 100 % nous-mêmes ». Il ouvre Chrome ce soir : les regarder aussi.
+- Analyse IA des 3 exemples (`data/connaissances/exemples_videos.json`) : vidéos amateurs reprises d'Internet, sans voix,
+  bruitages ; les 2 Shorts sont des « Top 5 » (239 000 et 1,18 M de vues), le 3e dure 24 min (3,15 M).
+- Avis de Claude : ne pas reprendre les vidéos d'autrui (non monétisable, risque de strike pour Faits Cachés). On peut
+  reprendre le format, pas les images ; nos outils gratuits ne génèrent pas de vidéo.
+- Nouvel outil `regarder` (liens dans `commandes/regarder.txt`) : Gemini (modèles « lite ») analyse des vidéos YouTube.
