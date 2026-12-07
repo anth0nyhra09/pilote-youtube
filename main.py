@@ -411,6 +411,7 @@ def main() -> int:
     sub.add_parser("popularite", help="calibrage : popularité mesurée de nos sujets passés et de sujets repères")
     sub.add_parser("corriger", help="applique data/corrections.json (fautes dans titre/description déjà en ligne)")
     sub.add_parser("commentaires", help="répond aux commentaires des spectateurs (voix du Gardien)")
+    sub.add_parser("liens-commentaires", help="retire les adresses non cliquables de nos commentaires sous les Shorts")
     sub.add_parser("premier-commentaire", help="poste le 1er commentaire des vidéos qui viennent de sortir")
     sub.add_parser("controle-claude", help="applique data/controle_claude/decisions.json (feu vert ou refus de Claude)")
     sub.add_parser("statisticien", help="chiffres exacts, expériences avant/après, courbes de rétention")
@@ -519,6 +520,22 @@ def main() -> int:
                 erreurs += 1
         f.write_text(json.dumps(liste, ensure_ascii=False, indent=2), encoding="utf-8")
         return 1 if erreurs else 0
+    if a.cmd == "liens-commentaires":
+        from pipeline.agents_plus import corriger_liens_commentaires
+        from pipeline.config import mock_mode
+        from pipeline.orchestre import charger_historique
+        from pipeline.youtube import YouTube
+
+        if mock_mode():
+            log("simulation : rien à corriger")
+            return 0
+        yt = YouTube()
+        rapport = corriger_liens_commentaires(yt, charger_historique(), yt.chaine()["id"])
+        f = ROOT / "data" / "liens_commentaires.json"
+        ancien = json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
+        f.write_text(json.dumps(ancien + rapport, ensure_ascii=False, indent=2), encoding="utf-8")
+        log(f"{sum(x['ok'] for x in rapport)} commentaire(s) réécrit(s), {sum(not x['ok'] for x in rapport)} échec(s)")
+        return 0 if all(x["ok"] for x in rapport) else 1
     if a.cmd == "commentaires":
         from pipeline import commentaires
         from pipeline.gemini import Gemini

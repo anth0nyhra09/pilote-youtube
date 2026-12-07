@@ -1010,6 +1010,9 @@ class Pilote:
             if lien:
                 t["description"] = lien_apres_accroche(t["description"], lien)
                 t["commentaire"] = (t.get("commentaire", "").strip() + "\n\n" + lien).strip()
+        from .agents_plus import commentaire_sans_lien
+
+        t["commentaire"] = commentaire_sans_lien(t["commentaire"], self.histo)  # 07/12 : jamais cliquable sous un Short
         return t
 
     def horaire(self, creneau: int) -> str | None:

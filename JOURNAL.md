@@ -854,3 +854,12 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   `mots_en_plus`. Option non créée (Anthony veut peu de tâches programmées) : une tâche Claude qui relit à heure fixe les vidéos en attente.
 - Tests : `tests/test_sensibles.py` (détection, mise en attente, décisions, Short et longue de bout en bout en simulation), `main.py test`,
   `test-longue`, `test_doublons`, `test_algorithme`, `test_flash_abonnement`, `test_heures` OK ; test de pannes lancé avant le push.
+
+## 07/12/2026 — Liens sous les Shorts non cliquables (signalé par Anthony)
+- Cause : YouTube rend volontairement non cliquables les adresses dans les commentaires et descriptions des Shorts
+  (support.google.com/youtube/answer/13748639). Anthony a autorisé la correction.
+- Fait : le commentaire automatique des Shorts n'a plus d'adresse, il donne le titre de la longue à chercher sur la chaîne ;
+  outil `liens-commentaires` pour réécrire les commentaires déjà en ligne (anciens textes gardés dans
+  `data/liens_commentaires.json`). Tests : `tests/test_liens_commentaires.py`, simulation Short et `test_pannes` OK.
+- Pas changé : l'adresse dans la description des Shorts (non cliquable aussi).
+- Lien cliquable possible seulement par « vidéo associée » (appli YouTube Studio, fonctionnalités avancées), pas d'API.

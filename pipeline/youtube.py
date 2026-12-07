@@ -279,6 +279,28 @@ class YouTube:
         rep = self._get("comments", part="snippet", parentId=parent_id, maxResults=100, textFormat="plainText")
         return [self._com(c, video_id) for c in rep.get("items", [])]
 
+    def fils_video(self, video_id: str) -> list[dict]:
+        """Commentaires principaux d'une vidéo (1 unité de quota par page)."""
+        if mock_mode():
+            return []
+        fils, p = [], {"part": "snippet", "videoId": video_id, "textFormat": "plainText", "maxResults": 100}
+        while True:
+            rep = self._get("commentThreads", **p)
+            fils += [self._com(t["snippet"]["topLevelComment"], video_id) for t in rep.get("items", [])]
+            if not rep.get("nextPageToken"):
+                return fils
+            p["pageToken"] = rep["nextPageToken"]
+
+    def modifier_commentaire(self, comment_id: str, texte: str) -> bool:
+        """Réécrit un de NOS commentaires (50 unités de quota)."""
+        if mock_mode():
+            return True
+        r = requests.put(f"{API}/comments", params={"part": "snippet"}, headers=self._h(), timeout=30,
+                         json={"id": comment_id, "snippet": {"textOriginal": texte[:9500]}})
+        if r.status_code >= 300:
+            log(f"  ! commentaire non modifié ({r.status_code}) : {r.text[:150]}")
+        return r.status_code < 300
+
     def repondre(self, parent_id: str, texte: str) -> str | None:
         """Répond dans un fil (50 unités de quota). parent_id = commentaire principal du fil."""
         if mock_mode():

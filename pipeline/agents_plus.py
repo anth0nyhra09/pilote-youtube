@@ -144,6 +144,39 @@ def lien_vers_longue(cfg: dict, histo: list[dict]) -> str:
     return f"▶ Le dernier dossier complet du Gardien : {h.get('titre', '')} https://youtu.be/{h['video_id']}"
 
 
+# 07/12 (Anthony) : sous un Short, une adresse n'est JAMAIS cliquable (YouTube). Le commentaire donne le titre à
+# chercher sur la chaîne. Seules nos deux lignes automatiques sont réécrites.
+LIGNE_LIEN = re.compile(r"^(La vidéo complète est ici|▶ Le dernier dossier complet du Gardien).*"
+                        r"https://youtu\.be/([\w-]+).*$", re.MULTILINE)
+
+
+def commentaire_sans_lien(texte: str, histo: list[dict]) -> str:
+    def renvoi(m: re.Match) -> str:
+        titre = next((h.get("titre") for h in reversed(histo) if h.get("video_id") == m.group(2)), "")
+        debut = "▶ Le dernier dossier complet du Gardien" if "dossier" in m.group(1) else "▶ La vidéo complète"
+        return f"{debut} est sur la chaîne" + (f" : « {titre} »" if titre else "")
+
+    return LIGNE_LIEN.sub(renvoi, texte or "")
+
+
+def corriger_liens_commentaires(yt, histo: list[dict], chaine_id: str) -> list[dict]:
+    """Réécrit nos commentaires déjà en ligne sous les Shorts. Compte rendu avec l'ancien texte."""
+    rapport = []
+    for h in histo:
+        if h.get("type") != "short" or not h.get("video_id") or h.get("statut") not in ("publiee", "programmee"):
+            continue
+        try:
+            for f in yt.fils_video(h["video_id"]):
+                nouveau = commentaire_sans_lien(f["texte"], histo)
+                if f["auteur_id"] != chaine_id or nouveau == f["texte"]:
+                    continue
+                rapport.append({"video_id": h["video_id"], "titre": h.get("titre"), "avant": f["texte"],
+                                "apres": nouveau, "ok": yt.modifier_commentaire(f["id"], nouveau)})
+        except Exception as e:  # noqa: BLE001  (ex. commentaires désactivés : on passe au Short suivant)
+            rapport.append({"video_id": h["video_id"], "titre": h.get("titre"), "ok": False, "erreur": str(e)[:200]})
+    return rapport
+
+
 def liens_longue(cfg: dict, histo: list[dict], serie_nom: str) -> str:
     """Bas de description d'une nouvelle vidéo longue : dossier précédent (de la même série si possible) + playlist."""
     if not (_conf(cfg).get("aiguilleur") or {}).get("actif", True):

@@ -6,7 +6,7 @@ Seule la **1re ligne** compte ; ajouter une 2e ligne (date, raison) pour que le 
 - `lancer.txt` → workflow « Pilote YouTube » : `short`, `longue`, ou `short forcer` / `longue forcer`
   (forcer = vidéo en plus même si celle du créneau existe déjà).
 - `outil.txt` → workflow « Outils » : `diagnostic`, `modeles` (modèles Gemini gratuits disponibles), `secours` (teste Gemma et GitHub Models), `verif-youtube`, `telegram`, `test`, `test-longue`,
-  `test-pannes`, `gardien`, `gardien-postures`, `gardien-vertical`, `bilan`, `business`, `message`,
+  `test-pannes`, `gardien`, `gardien-postures`, `gardien-vertical`, `bilan`, `business`, `message`, `liens-commentaires`,
   `controle-claude` (applique `data/controle_claude/decisions.json` : feu vert ou refus de Claude pour une vidéo à
   sujet sensible gardée en privé ; voir CLAUDE.md, directive 11).
 
