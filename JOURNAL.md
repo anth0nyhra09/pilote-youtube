@@ -863,3 +863,9 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   `data/liens_commentaires.json`). Tests : `tests/test_liens_commentaires.py`, simulation Short et `test_pannes` OK.
 - Pas changé : l'adresse dans la description des Shorts (non cliquable aussi).
 - Lien cliquable possible seulement par « vidéo associée » (appli YouTube Studio, fonctionnalités avancées), pas d'API.
+
+## 07/12/2026 (13 h 39) — « Vidéo associée » : prévu ce soir avec Chrome (Anthony)
+- Anthony : « garde ça en tête, je t'ouvre Chrome ce soir ». À faire dans YouTube Studio, dès qu'il dit que Chrome est ouvert :
+  « vidéo associée » → longue Titanic (xesjxtFBEyA) sur TFE2NvNemMU et pgJk-6DlQBM ; longue Mont-Saint-Michel (7nRPgXbfI3s)
+  sur nGcZnL3WSIY et 8oW_VTPi1_s ; longue Notre-Dame (uncTDv-BVeM) sur 0-LEeu2unok et jEHA7MIvEE4 ; et le Short du 07/12
+  vers la longue qu'il cite.
