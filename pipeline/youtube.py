@@ -573,6 +573,9 @@ class YouTube:
         for k in ("selfDeclaredMadeForKids", "containsSyntheticMedia", "embeddable", "license", "publicStatsViewable"):
             if k in st:
                 statut[k] = st[k]
+        # 07/12 : videos.list ne renvoie pas containsSyntheticMedia → sans cette ligne, videos.update effaçait la
+        # déclaration « contenu IA » (obligation YouTube)
+        statut["containsSyntheticMedia"] = True
         r = requests.put(f"{API}/videos", params={"part": "status"}, headers=self._h(), timeout=30,
                          json={"id": video_id, "status": statut})
         if r.status_code >= 300:
@@ -595,6 +598,9 @@ class YouTube:
         for k in ("selfDeclaredMadeForKids", "containsSyntheticMedia", "embeddable", "license", "publicStatsViewable"):
             if k in st:
                 statut[k] = st[k]
+        # 07/12 : videos.list ne renvoie pas containsSyntheticMedia → sans cette ligne, videos.update effaçait la
+        # déclaration « contenu IA » (obligation YouTube)
+        statut["containsSyntheticMedia"] = True
         r = requests.put(f"{API}/videos", params={"part": "status"}, headers=self._h(), timeout=30,
                          json={"id": video_id, "status": statut})
         if r.status_code >= 300:

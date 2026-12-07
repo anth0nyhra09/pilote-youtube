@@ -849,7 +849,9 @@
     "retention_pct": 23.7,
     "abonnes_gagnes": 0,
     "vues_engagees": 11,
-    "minutes_regardees": 26.0
+    "minutes_regardees": 26.0,
+    "verrouillee": true,
+    "verrou_raison": "07/12 : faits contestés (audit) ; plus de Short dérivé ni de lien vers elle tant qu'Anthony n'a pas décidé"
   },
   {
     "type": "short",
@@ -1049,7 +1051,9 @@
     "rejet": null,
     "stats_le": "2026-12-07T14:31+00:00",
     "en_ligne_verifie": true,
-    "hashtag": "#FaitsCachesNotreDameDeParis"
+    "hashtag": "#FaitsCachesNotreDameDeParis",
+    "verrouillee": true,
+    "verrou_raison": "07/12 : faits contestés (audit) ; plus de Short dérivé ni de lien vers elle tant qu'Anthony n'a pas décidé"
   },
   {
     "type": "short",
