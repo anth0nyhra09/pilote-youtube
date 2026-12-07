@@ -1,2 +1,2 @@
 short
-07/12 17 h 05 : quota Gemini épuisé, montage de secours ajouté ; nouvel essai pour 18 h 30
+07/12 18 h 05 : essai en réel du correctif des images de secours
