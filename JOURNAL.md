@@ -918,3 +918,22 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - Proposé, EN ATTENTE du « go » d'Anthony, rien de changé : (1) réserve de 3 Shorts + 1 longue, contrôlés, en privé, sortis par le code
   sans IA si rien n'est prêt à l'heure ; (2) plus d'analyse dans la fabrication (dimanche seulement) ; (3) un seul déclencheur + un filet du soir ;
   (4) un CLAUDE.md court, vieux journal archivé. Chantier après la longue du 08/12.
+
+## 07/12/2026 (17 h) — Exigences YouTube : pilote durci (Anthony : « modifie tout en ce sens »)
+- Règles et faiblesses : `data/connaissances/exigences_youtube.md`. Code : `pipeline/exigences.py`.
+- Contrôle final, monétisation ou vérification des faits en panne, ou événement central non confirmé → vidéo PRIVÉE
+  jusqu'au contrôle de Claude (même mécanisme que les sujets sensibles).
+- Gardien : plus de preuves inventées ni de phrases d'ouverture / fin toutes faites. Titres : second essai si même moule.
+- Vérificateur : lit les passages de l'article qui parlent du fait. « Faits vérifiés » retiré des descriptions.
+- Montage de secours si le monteur IA est en panne (3 Shorts perdus ce jour : quota Gemini, 2 blocages du contrôle final).
+- Rectificatifs mis en ligne : Notre-Dame 1914 (longue + 2 Shorts), cage du Mont-Saint-Michel, Titanic.
+- **Longue du mardi 08/12 retenue pour relecture** (`controle_publication.dates_relecture`) : rappels à 11 h 15 et 14 h.
+- Ce soir, UN SEUL crash test (deux rappels programmés existent à 19 h 10 et 19 h 20) : si `essai.yml` a déjà été lancé
+  aujourd'hui, ne pas le relancer. Il doit aussi vérifier ces changements en réel.
+- À décider avec Anthony : passer en privé les vidéos au fond faux ; réponse du Gardien à « es-tu une IA ? ».
+- À faire mercredi 09/12 : moins d'images de banque (images réelles du sujet, schémas, « Reconstitution » à l'écran).
+- **Bilan du soir (17 h 25)** : pas de Short publié à cette heure (1 retiré pour fait faux, 3 bloqués par le contrôle
+  final, 1 en échec). Quota images Cloudflare et en partie Gemini épuisés par ces essais : le créneau de secours de
+  20 h 47 tentera seul ; ne PAS relancer à la main. Pas de crash test ce soir (il serait bloqué faute d'images) ; la
+  relecture de la longue demain remplace ce test. Notre-Dame et Mont-Saint-Michel restent « verrouillées » (ni Shorts
+  satellites ni liens) tant qu'Anthony n'a pas décidé.
