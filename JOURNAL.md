@@ -878,3 +878,10 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - Avis de Claude : ne pas reprendre les vidéos d'autrui (non monétisable, risque de strike pour Faits Cachés). On peut
   reprendre le format, pas les images ; nos outils gratuits ne génèrent pas de vidéo.
 - Nouvel outil `regarder` (liens dans `commandes/regarder.txt`) : Gemini (modèles « lite ») analyse des vidéos YouTube.
+
+## 07/12/2026 (14 h 30) — Lien cliquable automatique depuis les Shorts (Anthony : « il y a un moyen, trouve-le »)
+- Trouvé (aide YouTube officielle 13748639) : dans les commentaires de Shorts, les #hashtags et @mentions sont cliquables.
+- Fait : hashtag propre à chaque longue (`#FaitsCachesTitanic`…) ajouté à sa description (nouvelles longues d'office,
+  anciennes par l'outil `liens-commentaires`) ; commentaires des Shorts (nouveaux et en ligne) : « 👉 #hashtag ou @faits.caches ».
+- Pas vérifié : que la page du hashtag affiche la longue (indexation YouTube, quelques heures possibles) → Anthony teste d'un
+  toucher. Si ça ne marche pas : garder la seule mention @faits.caches. Tests unitaires, simulations `test` et `test-longue` OK.

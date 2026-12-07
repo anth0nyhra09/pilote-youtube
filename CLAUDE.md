@@ -247,9 +247,11 @@
   `data/bilan/message.md` envoie ce message sur Telegram.
 - `reveil.yml` (appelé toutes les 15 min par cron-job.org) lance les créneaux à l'heure ; `premier_commentaire.yml` poste
   le premier commentaire juste après la sortie.
-- **Sous un Short, aucune adresse n'est cliquable** (Anthony, 07/12) : le commentaire donne le titre de la longue à
-  chercher sur la chaîne (`agents_plus.commentaire_sans_lien`, outil `liens-commentaires` pour les anciens). Seul lien
-  cliquable = « vidéo associée » (Studio ou appli YouTube Studio, pas d'API).
+- **Sous un Short, aucune adresse n'est cliquable, mais les #hashtags et @mentions le sont** (Anthony, 07/12) : chaque
+  longue a SON hashtag `#FaitsCaches<Sujet>` dans sa description (jamais dans un Short) ; le commentaire des Shorts
+  donne « titre 👉 #hashtag ou @faits.caches » (`agents_plus.commentaire_sans_lien`, `hashtag_longue` ; outil
+  `liens-commentaires` = hashtags des longues + anciens commentaires). À vérifier : la page du hashtag montre bien la
+  longue. Lien direct dans le lecteur = « vidéo associée » (Studio ou appli YouTube Studio, pas d'API).
 - Tâches programmées Claude : « Bilan hebdo chaîne Faits Cachés » (dimanche 19 h 47 ; la même tâche sert de rattrapage
   lun/mar/mer 19 h 47, silencieuse si le bilan est fait), **procédure unique dans `BILAN_CLAUDE.md`** ; « Analyse vidIQ du mardi » (mardi 8 h 20, 5 recherches au
   plus : vidIQ gratuit = 150 crédits/mois). Toute tâche qui n'accède pas au dépôt doit prévenir Anthony, jamais finir

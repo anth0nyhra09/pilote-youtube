@@ -15,6 +15,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import re
+import unicodedata
 
 from . import securite
 from .config import DATA, log, mock_mode, prompt, sur_disque
@@ -144,19 +145,56 @@ def lien_vers_longue(cfg: dict, histo: list[dict]) -> str:
     return f"▶ Le dernier dossier complet du Gardien : {h.get('titre', '')} https://youtu.be/{h['video_id']}"
 
 
-# 07/12 (Anthony) : sous un Short, une adresse n'est JAMAIS cliquable (YouTube). Le commentaire donne le titre à
-# chercher sur la chaîne. Seules nos deux lignes automatiques sont réécrites.
-LIGNE_LIEN = re.compile(r"^(La vidéo complète est ici|▶ Le dernier dossier complet du Gardien).*"
-                        r"https://youtu\.be/([\w-]+).*$", re.MULTILINE)
+# 07/12 (Anthony) : sous un Short, une adresse n'est jamais cliquable, mais un #hashtag et une @mention le sont
+# (support.google.com/youtube/answer/13748639). Chaque longue a SON hashtag dans sa description (aucun Short ne le
+# porte) : la page du hashtag mène à elle. h["hashtag"] n'est noté que si la description l'a reçu.
+MENTION = "@faits.caches"
+LIGNE_RENVOI = re.compile(r"^(?:▶ )?(La vidéo complète|Le dernier dossier complet du Gardien)"
+                          r"(?= est ici| est sur la chaîne| :| «).*$", re.MULTILINE)
+
+
+def hashtag_longue(sujet: str) -> str:
+    texte = re.split(r"[:,(—–]", str(sujet or ""))[0].replace("œ", "oe").replace("Œ", "Oe")
+    texte = "".join(c for c in unicodedata.normalize("NFKD", texte) if not unicodedata.combining(c))
+    mots = re.findall(r"[A-Za-z0-9]+", texte)[:5]
+    while mots and mots[-1].lower() in ("de", "du", "des", "d", "le", "la", "les", "l", "et", "a", "au", "aux", "en"):
+        mots.pop()
+    return "#FaitsCaches" + "".join(m[0].upper() + m[1:] for m in mots) if mots else ""
 
 
 def commentaire_sans_lien(texte: str, histo: list[dict]) -> str:
+    """Remplace nos lignes de renvoi (adresse, ancien texte) par le renvoi cliquable."""
     def renvoi(m: re.Match) -> str:
-        titre = next((h.get("titre") for h in reversed(histo) if h.get("video_id") == m.group(2)), "")
-        debut = "▶ Le dernier dossier complet du Gardien" if "dossier" in m.group(1) else "▶ La vidéo complète"
-        return f"{debut} est sur la chaîne" + (f" : « {titre} »" if titre else "")
+        url = re.search(r"https://youtu\.be/([\w-]+)", m.group(0))
+        cite = re.search(r"« (.+) »", m.group(0))
+        h = next((x for x in reversed(histo) if (url and x.get("video_id") == url.group(1))
+                  or (not url and cite and x.get("type") == "longue" and x.get("titre") == cite.group(1))), None)
+        if not h:
+            return m.group(0)
+        debut = f"▶ {m.group(1)} « {h.get('titre')} »"
+        return f"{debut} 👉 {h['hashtag']} ou {MENTION}" if h.get("hashtag") else f"{debut} est sur {MENTION}"
 
-    return LIGNE_LIEN.sub(renvoi, texte or "")
+    return LIGNE_RENVOI.sub(renvoi, texte or "")
+
+
+def poser_hashtags(yt, histo: list[dict]) -> list[str]:
+    """Ajoute son hashtag à la description des longues en ligne qui ne l'ont pas. Renvoie les ID en échec."""
+    rate = []
+    for h in histo:
+        if (h.get("type") != "longue" or h.get("hashtag") or h.get("verrouillee") or not h.get("video_id")
+                or h.get("statut") not in ("publiee", "programmee")):
+            continue
+        tag = hashtag_longue(h.get("sujet"))
+        try:
+            ok = bool(tag) and yt.corriger_textes(h["video_id"], [], ajouter=tag)
+        except Exception as e:  # noqa: BLE001
+            log(f"  ! hashtag {h['video_id']} : {str(e)[:150]}")
+            ok = False
+        if ok:
+            h["hashtag"] = tag
+        else:
+            rate.append(h["video_id"])
+    return rate
 
 
 def corriger_liens_commentaires(yt, histo: list[dict], chaine_id: str) -> list[dict]:

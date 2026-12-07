@@ -23,12 +23,13 @@ def verifie(ok: bool, texte: str) -> None:
 
 HISTO = [
     {"type": "longue", "statut": "publiee", "video_id": "LONG1", "url": "https://youtu.be/LONG1",
-     "titre": "Titanic : la faille", "publication": "2026-12-01T16:30:00Z"},
+     "titre": "Titanic : la faille", "publication": "2026-12-01T16:30:00Z", "sujet": "Titanic",
+     "hashtag": "#FaitsCachesTitanic"},
     {"type": "short", "statut": "publiee", "video_id": "SH1", "titre": "Short 1"},
     {"type": "short", "statut": "publiee", "video_id": "SH2", "titre": "Short 2"},
 ]
-MEME = "▶ La vidéo complète est sur la chaîne : « Titanic : la faille »"
-DERNIER = "▶ Le dernier dossier complet du Gardien est sur la chaîne : « Titanic : la faille »"
+MEME = "▶ La vidéo complète « Titanic : la faille » 👉 #FaitsCachesTitanic ou @faits.caches"
+DERNIER = "▶ Le dernier dossier complet du Gardien « Titanic : la faille » 👉 #FaitsCachesTitanic ou @faits.caches"
 
 
 def commentaire(sujet: dict) -> str:
@@ -53,6 +54,8 @@ class FauxYT:
             {"id": "c2", "auteur_id": "AUTRE", "texte": "La vidéo complète est ici 👉 https://youtu.be/LONG1"},
             {"id": "c3", "auteur_id": "NOUS", "texte": "Merci ! https://youtu.be/LONG1"},
             {"id": "c4", "auteur_id": "NOUS", "texte": "Dis-le moi en commentaire."},
+            {"id": "c5", "auteur_id": "NOUS",
+             "texte": "▶ La vidéo complète est sur la chaîne : « Titanic : la faille »\nEt toi ?"},
         ]}
         self.modifs = []
 
@@ -71,13 +74,42 @@ class FauxYT:
 
 yt = FauxYT()
 r = agents_plus.corriger_liens_commentaires(yt, HISTO, "NOUS")
-verifie(yt.modifs == ["c1", "c4"], f"seuls nos commentaires à corriger sont réécrits ({yt.modifs})")
+verifie(yt.modifs == ["c1", "c4", "c5"], f"seuls nos commentaires à corriger sont réécrits ({yt.modifs})")
 verifie(yt.fils["SH1"][0]["texte"] == f"{MEME}\nAlors ?", "texte réécrit, question gardée")
-verifie([x.get("ok") for x in r] == [True, True, False], f"compte rendu : 2 réécrits, 1 lecture en échec ({r})")
+verifie([x.get("ok") for x in r] == [True, True, True, False], f"compte rendu : 3 réécrits, 1 lecture en échec ({r})")
 verifie(r[0]["avant"].startswith("La vidéo complète est ici"), "ancien texte gardé dans le compte rendu")
 agents_plus.corriger_liens_commentaires(yt, HISTO, "NOUS")
-verifie(yt.modifs == ["c1", "c4"], "2e passage : rien à refaire")
+verifie(yt.modifs == ["c1", "c4", "c5"], "2e passage : rien à refaire")
 verifie(yt.fils["SH1"][3]["texte"] == "Dis-le-moi en commentaire.", "faute corrigée au passage")
+
+verifie(yt.fils["SH1"][4]["texte"] == f"{MEME}\nEt toi ?", "ancien « sur la chaîne » remplacé par le lien cliquable")
+
+# hashtag : un par longue, posé dans sa description
+verifie(agents_plus.hashtag_longue("Notre-Dame de Paris") == "#FaitsCachesNotreDameDeParis", "hashtag sans tiret")
+verifie(agents_plus.hashtag_longue("L’Œil de l'été") == "#FaitsCachesLOeilDeLEte", "hashtag sans accent")
+verifie(agents_plus.hashtag_longue("Notre-Dame : le chantier de 1163") == "#FaitsCachesNotreDame", "sujet long : avant « : »")
+verifie(agents_plus.hashtag_longue("Les secrets du château de la Loire") == "#FaitsCachesLesSecretsDuChateau",
+        "jamais fini par « de », « la »…")
+sans = [{"type": "longue", "statut": "publiee", "video_id": "L2", "sujet": "Mont-Saint-Michel", "titre": "M"},
+        {"type": "longue", "statut": "publiee", "video_id": "L3", "sujet": "Béret", "verrouillee": True},
+        {"type": "longue", "statut": "publiee", "video_id": "L4", "sujet": "Joconde", "titre": "J"}]
+verifie(agents_plus.commentaire_sans_lien("La vidéo complète est ici 👉 https://youtu.be/L2", sans)
+        == "▶ La vidéo complète « M » est sur @faits.caches", "longue sans hashtag : mention seule")
+
+
+class YTDesc:
+    appels = []
+
+    def corriger_textes(self, video_id, remplacements, ajouter=""):
+        self.appels.append((video_id, ajouter))
+        return video_id != "L4"
+
+
+rate = agents_plus.poser_hashtags(YTDesc(), sans)
+verifie(YTDesc.appels == [("L2", "#FaitsCachesMontSaintMichel"), ("L4", "#FaitsCachesJoconde")],
+        f"description des longues en ligne seulement ({YTDesc.appels})")
+verifie(sans[0].get("hashtag") == "#FaitsCachesMontSaintMichel" and "hashtag" not in sans[2] and rate == ["L4"],
+        "hashtag noté seulement quand la description l'a reçu")
 
 print("\n" + (f"{len(echecs)} échec(s)" if echecs else "tout est bon"))
 sys.exit(1 if echecs else 0)

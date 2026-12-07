@@ -561,21 +561,24 @@ def main() -> int:
         f.write_text(json.dumps(liste, ensure_ascii=False, indent=2), encoding="utf-8")
         return 1 if erreurs else 0
     if a.cmd == "liens-commentaires":
-        from pipeline.agents_plus import corriger_liens_commentaires
+        from pipeline.agents_plus import corriger_liens_commentaires, poser_hashtags
         from pipeline.config import mock_mode
-        from pipeline.orchestre import charger_historique
+        from pipeline.orchestre import charger_historique, sauver_historique
         from pipeline.youtube import YouTube
 
         if mock_mode():
             log("simulation : rien à corriger")
             return 0
         yt = YouTube()
-        rapport = corriger_liens_commentaires(yt, charger_historique(), yt.chaine()["id"])
+        histo = charger_historique()
+        rate = poser_hashtags(yt, histo)  # d'abord la description des longues, puis les commentaires
+        sauver_historique(histo)
+        rapport = corriger_liens_commentaires(yt, histo, yt.chaine()["id"])
         f = ROOT / "data" / "liens_commentaires.json"
         ancien = json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
         f.write_text(json.dumps(ancien + rapport, ensure_ascii=False, indent=2), encoding="utf-8")
         log(f"{sum(x['ok'] for x in rapport)} commentaire(s) réécrit(s), {sum(not x['ok'] for x in rapport)} échec(s)")
-        return 0 if all(x["ok"] for x in rapport) else 1
+        return 0 if not rate and all(x["ok"] for x in rapport) else 1
     if a.cmd == "commentaires":
         from pipeline import commentaires
         from pipeline.gemini import Gemini

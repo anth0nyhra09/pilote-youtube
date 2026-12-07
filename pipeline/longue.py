@@ -1086,7 +1086,10 @@ class PiloteLong(Pilote):
         corps = str(t.get("description") or "").strip()
         while len(corps.encode()) > 1800:  # texte du community manager : jamais au détriment des mentions
             corps = corps[: int(len(corps) * 0.9)].rsplit(" ", 1)[0] + "…"
-        description = (entete + corps + "\n\n⏱ Chapitres\n" + "\n".join(lignes)
+        from .agents_plus import hashtag_longue
+
+        tag = hashtag_longue(sujet.get("sujet"))  # 07/12 : c'est lui que les commentaires des Shorts font cliquer
+        description = (entete + corps + (f"\n\n{tag}" if tag else "") + "\n\n⏱ Chapitres\n" + "\n".join(lignes)
                        + "\n\nSources et crédits\n" + "\n".join(sources))
         self.credits_reste = []
         if credits_images:
@@ -1219,6 +1222,11 @@ class PiloteLong(Pilote):
                     entree.update(video_id=vid, url=f"https://youtu.be/{vid}",
                                   publication=quand or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                                   statut="fabriquee" if garde else ("programmee" if quand else "publiee"))
+                    from .agents_plus import hashtag_longue
+
+                    tag = hashtag_longue(entree.get("sujet"))
+                    if tag and tag in meta.get("description", ""):
+                        entree["hashtag"] = tag
                     if garde:
                         sensibles.mettre_en_attente(
                             self.cfg, entree, motifs, meta=meta, video=final, miniature=mini,
