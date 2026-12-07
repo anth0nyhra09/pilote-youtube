@@ -323,6 +323,23 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - 07/12 19h37, Anthony : « Pearl Harbor n'a rien à voir avec Titanic » → « Vidéo similaire » retirée du Short 4izt2WTXL1M (vérifié : Aucune). Règle : lien seulement vers une longue du même sujet. Erreur de Claude (repris la longue citée en description). En attente : retirer aussi la ligne Titanic de sa description et des futurs Shorts sans longue.
 - 07/12 19h38, décision d'Anthony : « ne garde que les liens cohérents ». Les 6 « Vidéo similaire » du même sujet restent (Titanic, Mont-Saint-Michel, Notre-Dame, longues verrouillées comprises ; le verrou sur les Shorts satellites ne change pas). Ligne « dernier dossier : Titanic » retirée de la description du Short Pearl Harbor ; le code n'ajoute plus ce lien hors sujet aux Shorts (le commentaire garde « Nos vidéos complètes sont sur la chaîne »).
 
+## 07/12/2026 — Ménage dans les agents (37 → 31)
+- Anthony : « ok fait tout et prend lacces en eccriture » (sur la proposition de Claude).
+- Supprimés : Analyste (format choisi par le code, 0 requête), Coach, Traducteur, Programmateur de séries.
+- Fusionnés : Décortiqueur → Autopsie (nos vidéos + 2 longues concurrentes) ; Expert algorithme → Stratège (1 seule requête).
+- Business manager : une décision par mois. Statisticien : le dimanche seulement (plus avant chaque production).
+- Calendrier des séries retiré (10/12 Masque de Fer, 12/12 Joconde ne sont plus imposés) ; tactiques du Coach plus
+  données aux agents (data/connaissances/croissance.json gardé en archive).
+- Tests : tous passent en simulation (Short, longue, 9 pannes, tests/test_agents.py). Pas encore vu en réel.
+
+## 07/12/2026 (soir) — Feuille de route du dimanche
+- Anthony : « on fait intervenir tout le monde pour le gros bilan du dimanche », consignes pour tous pour la semaine,
+  « une seule intervention », chacun présent dans la conception, moins d'intermédiaires sans perdre en contrôle.
+- Carnet de terrain : les remarques des contrôles sont notées par le code et lues par le Stratège le dimanche.
+- Consignes désormais aussi pour : directeur de la voix, directeur artistique, documentaliste, monteur des Shorts,
+  Short satellite ; points de vigilance pour les contrôles (jamais d'assouplissement). Business lu avant le Stratège.
+- 0 requête de plus. Les agents ne sont PAS appelés un par un le dimanche (choix de Claude).
+
 ## 07/12/2026 (soir) — Une semaine d'avance : « go » d'Anthony, codé sur la branche `une-semaine-avance`
 - Anthony : « ok pour ce plan, cependant je veux 1 semaine pleine d'avance » puis « on va arriver à cette avance petit à
   petit : après avoir fait tout ce qu'il faut pour notre prochaine vidéo, on utilise le rab ».
@@ -334,4 +351,5 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - Dans le rab, les longues passent avant les Shorts. Aux coûts réels (Short ≈ 2 900 neurones, longue ≈ 3 900 sur
   9 500 par jour) : 3 longues d'avance en 10 jours environ, la semaine complète de Shorts en 3 à 4 semaines si rien
   n'échoue (simulation).
-- Reste à faire : mettre en service APRÈS la sortie de la longue du 08/12 ; regrouper les agents d'analyse en 2.
+- Reste à faire : mettre en service APRÈS la sortie de la longue du 08/12.
+- Fusionné le soir même avec le ménage des agents et la feuille de route (l'autre conversation).

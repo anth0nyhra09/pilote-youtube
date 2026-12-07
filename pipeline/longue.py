@@ -54,13 +54,13 @@ class PiloteLong(Pilote):
         deja = "\n".join(f"- {s}" for s in self._deja())
         today = dt.datetime.now(PARIS).strftime("%A %d %B %Y")
         liste = self._idees_sans_doublon("veilleur_long", f"Nous sommes le {today}.\n\n# Signaux\n{bloc}\n\n# Formats\n"
-                                         f"{formats}\n\n# Analyste\n{json.dumps(analyse, ensure_ascii=False)}\n\n"
+                                         f"{formats}\n\n# Format conseillé\n{json.dumps(analyse, ensure_ascii=False)}\n\n"
                                          f"# Déjà traités (Shorts ET longues : INTERDITS, même avec un autre angle)\n{deja}"
-                                         + self._ctx("veilleur") + self._episode())
+                                         + self._ctx("veilleur"))
         choix = self._ask("programmateur_long", "Idées (index à partir de 0) :\n" + json.dumps(doublons.sans_cle(liste), ensure_ascii=False)
                           + "\n\n# Modèles (classe le sujet choisi dans UN modèle selon sa nature)\n"
                           + modeles.liste_texte(self.cfg)
-                          + f"\n\nAnalyste : {json.dumps(analyse, ensure_ascii=False)}\n\nDéjà traités :\n{deja}"
+                          + f"\n\nFormat conseillé : {json.dumps(analyse, ensure_ascii=False)}\n\nDéjà traités :\n{deja}"
                           + self._ctx("veilleur"))
         idx = choix.get("choix", 0)
         base = liste[idx] if isinstance(idx, int) and 0 <= idx < len(liste) else liste[0]
@@ -84,29 +84,9 @@ class PiloteLong(Pilote):
         return f"\nTon du modèle « {m['id']} » : {m.get('ton', '')}\n"
 
     def _teasing(self) -> str:
-        """Dernier chapitre : donner envie d'ouvrir le dossier suivant (l'API ne permet pas les écrans de fin)."""
-        t = ""
-        try:
-            from .agents_plus import episode_du_jour
-            from .identite import STRATEGIE, _lire
-
-            e = episode_du_jour(_lire(STRATEGIE, {}), getattr(self, "jour_cible", None)) or {}
-            t = e.get("teasing_suivant") or ""
-        except Exception:  # noqa: BLE001
-            pass
+        """Dernier chapitre : donner envie d'ouvrir un autre dossier (l'API ne permet pas les écrans de fin)."""
         return ("Renvoi vers le dossier suivant : avant la question au public, UNE phrase qui donne envie d'ouvrir un "
-                "autre dossier de la chaîne" + (f" (annonce prévue : « {t} »)" if t else
-                                                 " (sans promettre de date ni de sujet précis)") + ".\n")
-
-    def _episode(self) -> str:
-        """Épisode prévu aujourd'hui par le programmateur de séries (bilan du lundi), s'il y en a un."""
-        try:
-            from .agents_plus import texte_episode
-            from .identite import STRATEGIE, _lire
-
-            return texte_episode(_lire(STRATEGIE, {}), getattr(self, "jour_cible", None))
-        except Exception:  # noqa: BLE001
-            return ""
+                "autre dossier de la chaîne (sans promettre de date ni de sujet précis).\n")
 
     def mots_vises(self) -> int:
         # audit 30/11 : la voix Gemini parle à ≈ 2,8 mots/s (crash test) → calcul sur le débit réel, pas la cible
@@ -127,7 +107,6 @@ class PiloteLong(Pilote):
                    f"Durée visée : {self.L['minutes_cible']} minutes (≈ {self.mots_vises()} mots)\n"
                    f"Chapitres : une introduction (chapitre 0) puis {n_min} à {n_max} chapitres\n"
                    f"Structure de récit imposée : {self.structure_choisie['id']} — {self.structure_choisie['description']}\n"
-                   f"Leçons de l'analyste : {analyse.get('lecons', [])}"
                    + modeles.consigne(getattr(self, "modele", {"id": "libre"}), True) + self._ctx("architecte")
                    + securite.texte_cadre(sujet))
         self.cadre_txt = securite.texte_cadre(sujet)  # donné aussi au rédacteur et au miniaturiste (audit 06/12)
@@ -1037,7 +1016,7 @@ class PiloteLong(Pilote):
                          f"Mots-clés recherchés : {plan.get('mots_cles_seo', [])}\nChapitres : "
                          + " | ".join(c["titre"] for c in chapitres)
                          + "\nDébut du texte : " + " ".join(textes[0])[:1200]
-                         + f"\n\nLeçons de l'analyste : {analyse.get('lecons', [])}" + self._ctx("community_manager")
+                         + self._ctx("community_manager")
                          + exigences.consigne_variete(self.histo, "longue"))
         return self._titre_varie("community_manager_long", demande, self._ask("community_manager_long", demande),
                                  "longue")
@@ -1111,8 +1090,8 @@ class PiloteLong(Pilote):
                 sauver_historique(self.histo)
                 return {"statut": "rien_a_faire"}
             entree["pour"] = self.jour_cible.isoformat()
-            with self.etape("1/12 Analyste"):
-                analyse = self.analyste()
+            with self.etape("1/12 Chiffres et format"):
+                analyse = self.choisir_format()
                 self._sauve("analyse", analyse)
                 log(f"  → format conseillé : {analyse['format_conseille']} — {analyse.get('resume', '')}")
             with self.etape("2/12 Veilleur + programmateur"):
@@ -1159,7 +1138,7 @@ class PiloteLong(Pilote):
                 log(f"  contrôle final : {qa.get('note')}/10 {qa.get('problemes') or ''}")
             with self.etape("10/12 Community manager"):
                 meta = self.textes_long(sujet, plan, textes, analyse, chapitres, plans, credits)
-                from .agents_plus import controle_monetisation, liens_longue, traduire
+                from .agents_plus import controle_monetisation, liens_longue
 
                 liens = liens_longue(self.cfg, self.histo, entree.get("serie", ""))  # aiguilleur (30/11)
                 if liens:
@@ -1238,7 +1217,6 @@ class PiloteLong(Pilote):
                         self.yt.ajouter_a_serie(vid, f"{entree['serie']} | Faits Cachés",
                                                 f"Les dossiers « {entree['serie']} » du Gardien des Faits Cachés.")
                     entree["sous_titres"] = self.yt.sous_titres(vid, srt)
-                    entree["traductions"] = traduire(self, vid, meta, longue=True)
                     if garde or quand or not self.yt.commenter(vid, meta.get("commentaire")):
                         entree["commentaire_en_attente"] = meta.get("commentaire")
                     if mock_mode():

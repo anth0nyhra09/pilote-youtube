@@ -4,8 +4,6 @@
   (contenu réutilisé, IA déclarée, titre trompeur, droits, sujets sensibles) AVANT publication.
 - Aiguilleur : relie les vidéos entre elles (Short → dernière vidéo longue, longue → dossier précédent et playlist)
   pour transformer les vues des Shorts en heures de vidéos longues. Pur code : 0 requête Gemini.
-- Traducteur : titre et description en anglais et en espagnol (localisations YouTube) après publication.
-- Programmateur de séries : calendrier des 3 prochains épisodes (mar/jeu/sam), lancé au bilan du lundi.
 (Le Gardien des quotas est dans gemini.py : il retient d'un run à l'autre les modèles épuisés.)
 
 Règle commune : aucun de ces agents ne peut faire échouer une vidéo. En cas de panne, la vidéo continue sans lui.
@@ -17,11 +15,8 @@ import json
 import re
 import unicodedata
 
-from . import calendrier, securite
-from .config import DATA, log, mock_mode, prompt, sur_disque
-
-JOURS_FR = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
-
+from . import securite
+from .config import DATA, log, sur_disque
 
 def _conf(cfg: dict) -> dict:
     return cfg.get("agents_plus") or {}
@@ -244,79 +239,3 @@ def liens_longue(cfg: dict, histo: list[dict], serie_nom: str) -> str:
     except Exception:  # noqa: BLE001
         pass
     return "\n".join(lignes)
-
-
-# ---------------------------------------------------------------------------------------------- traducteur
-def traduire(orch, video_id: str, meta: dict, longue: bool) -> bool:
-    """Titres et descriptions localisés (anglais, espagnol). 1 requête Gemini, facultative."""
-    c = _conf(orch.cfg).get("traducteur") or {}
-    if not c.get("actif", True) or (not longue and not c.get("shorts", False)) or not video_id:
-        return False
-    langues = c.get("langues", ["en", "es"])
-    try:
-        r = orch._ask("traducteur", f"Langues : {', '.join(langues)}\nTitre : {meta.get('titre')}\n\nDescription :\n"
-                      f"{meta.get('description', '')[:4500]}")
-    except Exception as e:  # noqa: BLE001
-        log(f"  ! traducteur : {str(e)[:100]}")
-        return False
-    loc = {}
-    for x in r.get("langues") or []:
-        if isinstance(x, dict) and x.get("langue") in langues and x.get("titre"):
-            loc[x["langue"]] = {"title": str(x["titre"]).strip()[:100],
-                                "description": str(x.get("description") or "").strip()[:4900]}
-    if not loc:
-        return False
-    if mock_mode() or not orch.yt:
-        log(f"  [test] traductions simulées : {', '.join(loc)}")
-        return True
-    return orch.yt.localiser(video_id, loc)
-
-
-# ---------------------------------------------------------------------------------------------- séries
-def programmer_series(cfg: dict, g, histo: list[dict], strategie: dict) -> dict:
-    """Bilan du lundi : les 3 prochains épisodes de vidéos longues (mar/jeu/sam), en séries qui donnent envie de
-    revenir. Écrit dans strategie['calendrier_series'] ; le veilleur et le programmateur des longues le lisent."""
-    jours = cfg["longue"].get("jours", [1, 3, 5])
-    auj = dt.date.today()
-    dates = [auj + dt.timedelta(days=d) for d in range(1, 22) if (auj + dt.timedelta(days=d)).weekday() in jours
-             and not calendrier.rempli(histo, "longue", auj + dt.timedelta(days=d))][:3]
-    formats = "\n".join(f"- {f['id']} (série « {f.get('serie', '')} ») : {f.get('description', '')[:160]}"
-                        for f in cfg["longue"].get("formats", []))
-    deja = "\n".join(f"- {h.get('date')} [{h.get('serie', '')}] {h.get('sujet') or h.get('titre', '')}"
-                     for h in histo if h.get("type") == "longue")[-1500:] or "(aucune vidéo longue encore)"
-    try:
-        r = g.ask_json("programmateur_series", prompt("programmateur_series"),
-                       "Créneaux : " + ", ".join(f"{JOURS_FR[d.weekday()]} {d.isoformat()}" for d in dates)
-                       + f"\n\n# Formats et séries\n{formats}\n\n# Vidéos longues déjà faites\n{deja}\n\n"
-                       f"# Stratégie de la semaine\n{json.dumps({k: strategie.get(k) for k in ('constats', 'sujets_porteurs', 'a_eviter', 'formats_prioritaires_longue')}, ensure_ascii=False)[:3000]}",
-                       temperature=0.6)
-    except Exception as e:  # noqa: BLE001
-        log(f"  ! programmateur de séries : {str(e)[:120]}")
-        return {}
-    episodes = [e for e in r.get("episodes") or [] if isinstance(e, dict) and e.get("sujet")][:3]
-    for e, d in zip(episodes, dates):
-        e["date"] = d.isoformat()
-        e["jour"] = JOURS_FR[d.weekday()]
-    # audit 06/12 : « La Tour Eiffel » était planifiée un mardi alors qu'un Short (exclu des analyses) la traitait déjà ;
-    # un sujet ne sert qu'une fois (Anthony, 30/11) → les doublons sont retirés ICI, la date de chaque épisode est gardée
-    from . import doublons
-
-    episodes = doublons.filtrer(episodes, histo, log=log)
-    log(f"  programmateur de séries : {len(episodes)} épisode(s) planifié(s)")
-    return {"episodes": episodes, "fil_rouge": r.get("fil_rouge", "")}
-
-
-def episode_du_jour(strategie: dict, jour: dt.date | None = None) -> dict | None:
-    auj = (jour or dt.date.today()).isoformat()
-    cal = (strategie or {}).get("calendrier_series") or {}
-    return next((e for e in cal.get("episodes") or [] if isinstance(e, dict) and e.get("date") == auj), None)
-
-
-def texte_episode(strategie: dict, jour: dt.date | None = None) -> str:
-    e = episode_du_jour(strategie, jour)
-    if not e:
-        return ""
-    return (f"\n\n# Épisode prévu pour ce jour de sortie par le programmateur de séries\nSérie « {e.get('serie', '')} » — "
-            f"{e.get('sujet')} (angle : {e.get('angle', '')}). Propose-le parmi tes idées ; il est préféré, sauf si "
-            "une actualité du jour promet nettement plus d'heures regardées et d'abonnés.")
-

@@ -65,10 +65,7 @@ def _lignes(user: str, motif: str) -> list[int]:
 
 def fake_llm(agent: str, user: str) -> str:
     r: dict = {}
-    if agent == "analyste":
-        r = {"format_conseille": "pov_immersif", "explorer": False, "themes_qui_marchent": ["histoire"],
-             "themes_a_eviter": [], "lecons": ["accroche à la 2e personne"], "resume": "test"}
-    elif agent == "veilleur":
+    if agent == "veilleur":
         r = {"idees": [{"format": "pov_immersif", "sujet": "POV : tu construis Notre-Dame en 1163",
                         "signal": "anniversaire de la réouverture de Notre-Dame", "pourquoi_maintenant": "date",
                         "accroche": PHRASES[0], "titre_ecran": "POV : tu bâtis Notre-Dame", "potentiel": 8,
@@ -181,15 +178,6 @@ def fake_llm(agent: str, user: str) -> str:
         r = {"note": 8, "risques": [{"type": "titre_trompeur", "gravite": "faible", "detail": "test",
                                      "correction": "test"}], "titre_corrige": "",
              "ajout_description": "Sources : Wikipédia (test).", "valeur_originale": "test"}
-    elif agent == "traducteur":
-        r = {"langues": [{"langue": "en", "titre": "Notre-Dame: 800 years of work (French documentary)",
-                          "description": "Narration in French."},
-                         {"langue": "es", "titre": "Notre-Dame: 800 años de obra (documental en francés)",
-                          "description": "Narración en francés."}]}
-    elif agent == "programmateur_series":
-        r = {"episodes": [{"serie": "Histoires vraies", "format": "recit_documentaire", "sujet": f"sujet test {i}",
-                           "angle": "test", "pourquoi": "test", "teasing_suivant": "test"} for i in range(3)],
-             "fil_rouge": "test"}
     elif agent == "miniaturiste":
         r = {"concepts": [{"idee": "flèche en feu", "prompt": "burning cathedral spire at night, dramatic",
                            "texte": "800 ANS DE CHANTIER", "mot_couleur": "800"},
@@ -209,32 +197,10 @@ def fake_llm(agent: str, user: str) -> str:
              "lecons_titres": ["Une question précise dans le titre"], "lecons_miniatures": ["Un seul sujet, gros plan"],
              "sujets_porteurs": ["mystères historiques français"], "a_eviter": ["sujets trop généraux"],
              "formats_prioritaires_longue": ["enquete_mystere"], "formats_prioritaires_short": ["pov_immersif"],
-             "chaines_a_suivre": [], "objectif_semaine": "Gagner 25 abonnés", "message": "Bilan de test."}
-    elif agent == "business_manager":
-        r = {"verdict": "continuer", "pourquoi": "test", "kpi_cle": "abonnés par semaine",
-             "priorites": ["Vidéos longues sur les sujets français les plus reconnaissables"],
-             "demandes_a_anthony": [], "diversification": [{"source": "affiliation_livres", "decision": "attendre",
-                                                           "pourquoi": "test"}],
-             "message": "Business de test."}
-    elif agent == "coach":
-        r = {"video_utile": True, "tactiques": [{"tactique": "Une question dans les 5 premières secondes",
-                                                 "application": "accroche du rédacteur", "agent": "redacteur",
-                                                 "priorite": 4, "preuve": "test"}]}
-    elif agent == "decortiqueur":
-        r = {"accroche": "test", "question_centrale": "test", "rythme": "plans de 3 s",
-             "principes": ["Montrer la fin dès le début"], "titre": "test", "a_eviter": ""}
-    elif agent == "autopsie":
-        r = {"meilleure": "a", "moins_bonne": "b", "pourquoi_meilleure": ["sujet intemporel"],
-             "pourquoi_moins_bonne": ["sujet daté"], "regles": [{"regle": "Préférer les sujets intemporels",
-                                                                  "pour": "veilleur", "preuve": "test"}],
-             "a_tester": ["accroche en question"], "message": "Autopsie de test."}
-    elif agent == "relanceur":
-        r = {"titre": "Le secret que personne n'a vu pendant 800 ans", "angle": "révélation"}
-    elif agent == "expert_algorithme":
-        r = {"diagnostic": "test", "lecture_surfaces": ["test"],
+             "diagnostic": "test", "lecture_surfaces": ["test"],
              "videos": [{"id": "v1", "titre": "test", "etat": "testee", "lecture": "test", "levier": "test"}],
              "subtilites": ["SUBSCRIBER = Accueil, pas les abonnés"],
-             "consignes": [{"agent": "veilleur", "type": "longue", "consigne": "Sujets intemporels très connus",
+             "consignes_agents": [{"agent": "veilleur", "type": "longue", "consigne": "Sujets intemporels très connus",
                             "pourquoi": "tirage_par_session", "priorite": 5},
                            {"agent": "relanceur", "type": "longue", "consigne": "Nom du sujet en tête du titre",
                             "pourquoi": "recherche", "priorite": "4"},
@@ -242,7 +208,20 @@ def fake_llm(agent: str, user: str) -> str:
              "risques": [{"risque": "titres au même moule", "gravite": "moyenne", "parade": "varier"}],
              "experiences": [], "mots_cles": ["test"],
              "demandes_anthony": [{"demande": "Activer l'API YouTube Reporting", "pourquoi": "test", "temps": "1 min"}],
-             "message": "Algorithme de test."}
+             "chaines_a_suivre": [], "objectif_semaine": "Gagner 25 abonnés", "message": "Bilan de test."}
+    elif agent == "business_manager":
+        r = {"verdict": "continuer", "pourquoi": "test", "kpi_cle": "abonnés par semaine",
+             "priorites": ["Vidéos longues sur les sujets français les plus reconnaissables"],
+             "demandes_a_anthony": [], "diversification": [{"source": "affiliation_livres", "decision": "attendre",
+                                                           "pourquoi": "test"}],
+             "message": "Business de test."}
+    elif agent == "autopsie":
+        r = {"meilleure": "a", "moins_bonne": "b", "pourquoi_meilleure": ["sujet intemporel"],
+             "pourquoi_moins_bonne": ["sujet daté"], "regles": [{"regle": "Préférer les sujets intemporels",
+                                                                  "pour": "veilleur", "preuve": "test"}],
+             "a_tester": ["accroche en question"], "principes_concurrents": ["Montrer la fin dès le début"], "message": "Autopsie de test."}
+    elif agent == "relanceur":
+        r = {"titre": "Le secret que personne n'a vu pendant 800 ans", "angle": "révélation"}
     elif agent == "statisticien":
         r = {"constats": ["test"], "experiences": [{"id": "shorts_duree", "verdict": "attendre", "pourquoi": "test"}],
              "actions": [{"action": "test", "agent": "scenariste", "preuve": "test"}], "regles": [],

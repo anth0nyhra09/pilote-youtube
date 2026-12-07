@@ -28,6 +28,7 @@ from difflib import SequenceMatcher
 
 import requests
 
+from . import terrain
 from .config import DATA, ids_ignores, log, mock_mode, prompt, sur_disque
 from .statisticien import age_min_h
 
@@ -48,11 +49,18 @@ SURFACES = {"SHORTS": "fil Shorts", "SUBSCRIBER": "Accueil et fil Abonnements", 
             "SHORTS_CONTENT_LINKS": "liens depuis un Short", "NO_LINK_EMBEDDED": "lecteur intégré",
             "VIDEO_REMIXES": "remix", "SOUND_PAGE": "pages de son"}
 ALGO = ("SUBSCRIBER", "RELATED_VIDEO")  # surfaces où l'algorithme choisit pour le spectateur (vidéos longues)
-# agents qui reçoivent vraiment le contexte (appels _ctx de orchestre.py et longue.py, alias de identite.ALIAS)
-AGENTS = {"veilleur", "programmateur", "architecte", "redacteur", "scenariste", "miniaturiste", "community_manager",
-          "community_manager_long", "monteur_long", "tous"}
-RENVOIS = {"relanceur": "community_manager_long", "monteur": "monteur_long", "programmateur_long": "programmateur",
-           "veilleur_long": "veilleur", "redacteur_long": "redacteur", "controle_miniature": "miniaturiste"}
+# agents qui conçoivent les vidéos : chacun reçoit sa consigne de la semaine (Anthony, 07/12)
+CONCEPTION = ("veilleur", "programmateur", "programmateur_satellite", "architecte", "redacteur", "scenariste",
+              "directeur_voix", "directeur_artistique", "documentaliste", "monteur", "monteur_long", "miniaturiste",
+              "community_manager", "community_manager_long")
+# « controles » : points de vigilance donnés à tous les contrôles, qui ne peuvent que les renforcer
+AGENTS = {*CONCEPTION, "controles", "tous"}
+RENVOIS = {"relanceur": "community_manager_long", "programmateur_long": "programmateur", "veilleur_long": "veilleur",
+           "redacteur_long": "redacteur", "directeur_voix_long": "directeur_voix",
+           **{c: "controles" for c in terrain.CONTROLES}}
+# une consigne hebdomadaire ne doit jamais rendre un contrôle plus indulgent
+ASSOUPLIT = re.compile(r"\b(accept\w*|tol[ée]r\w*|ignor\w*|assoupli\w*|laisse\w* passer|indulgen\w*|moins (strict|exigeant|"
+                       r"s[ée]v[èe]re)\w*|ne (pas |plus |jamais )?(bloqu|refus|rejet|signal)\w*)", re.I)
 
 
 def _conf(cfg: dict) -> dict:
@@ -551,13 +559,16 @@ def _nettoyer(r: dict) -> dict:
         if gel and regle_de_sujet({"pour": x["agent"], "regle": x["consigne"]}):
             log(f"  ↪ consigne refusée (choix des sujets figé jusqu'au {gel.get('jusqu_au')}) : {str(x['consigne'])[:90]}")
             continue
+        if x["agent"] == "controles" and ASSOUPLIT.search(str(x["consigne"])):
+            log(f"  ↪ consigne refusée (elle assouplirait un contrôle) : {str(x['consigne'])[:90]}")
+            continue
         x["type"] = x.get("type") if x.get("type") in ("short", "longue", "tous") else "tous"
         try:
             x["priorite"] = max(1, min(5, int(x.get("priorite") or 3)))
         except (TypeError, ValueError):
             x["priorite"] = 3
         cons.append(x)
-    r["consignes"] = sorted(cons, key=lambda x: -x["priorite"])[:14]
+    r["consignes"] = sorted(cons, key=lambda x: -x["priorite"])[:40]
     for k in ("risques", "experiences", "demandes_anthony", "videos", "subtilites", "lecture_surfaces", "mots_cles"):
         r[k] = [x for x in r.get(k) or [] if x][:12]
     return r
@@ -571,32 +582,40 @@ def filtrer_demandes(demandes: list, etat_portee: str | None) -> list:
     return [d for d in demandes if "reporting" not in str(d).lower()]
 
 
-def lancer(cfg: dict, gem, yt, videos: list[dict] | None = None, histo: list[dict] | None = None,
-           stats_chaine: dict | None = None) -> dict:
-    """Signaux (code) + lecture de l'Expert (1 requête). Écrit data/algorithme/signaux.json et analyse.json."""
-    if not _conf(cfg).get("actif", True):
-        return {}
+CLES_ANALYSE = ("diagnostic", "lecture_surfaces", "videos", "subtilites", "consignes_agents", "risques",
+                "experiences", "mots_cles", "demandes_anthony")
+
+
+def preparer(cfg: dict, yt, videos: list[dict] | None = None, histo: list[dict] | None = None,
+             stats_chaine: dict | None = None) -> dict:
+    """Signaux calculés par le CODE (0 requête) : écrit signaux.json, renvoie {"signaux", "texte"} pour le Stratège."""
     if histo is None:
         from .orchestre import charger_historique
 
         histo = charger_historique()
     s = signaux(cfg, yt, videos, histo)
     sur_disque(SIGNAUX).write_text(json.dumps(s, ensure_ascii=False, indent=2), encoding="utf-8")
-    log(f"  expert algorithme : {len(s['videos'])} vidéo(s) lue(s), {len(s['diagnostics'])} constat(s) de code, "
+    log(f"  algorithme : {len(s['videos'])} vidéo(s) lue(s), {len(s['diagnostics'])} constat(s) de code, "
         f"portée : {s['portee'].get('etat')}" + (f", {len(s['manques'])} donnée(s) absente(s)" if s["manques"] else ""))
     ancienne = _lire(ANALYSE, {})
     texte = texte_signaux(s, stats_chaine)
     if ancienne.get("consignes"):
-        texte += ("\n\n# Tes consignes de la dernière fois (garde celles qui tiennent, corrige les autres)\n"
+        texte += ("\n\n# Tes consignes aux agents de la dernière fois (garde celles qui tiennent, corrige les autres)\n"
                   + "\n".join(f"- [{c.get('agent')}] {c.get('consigne')}" for c in ancienne["consignes"][:10]))
-    try:
-        r = gem.ask_json("expert_algorithme", prompt("expert_algorithme") + "\n\n" + savoir_texte(), texte,
-                         temperature=0.3)
-    except Exception as e:  # noqa: BLE001
-        log(f"  ! expert algorithme indisponible ({str(e)[:150]}) : consignes de la dernière fois gardées")
+    return {"signaux": s, "texte": texte}
+
+
+def appliquer(r: dict, s: dict) -> dict:
+    """Partie « algorithme » de la réponse du Stratège : nettoyée par le code, puis écrite dans analyse.json."""
+    r = dict(r if isinstance(r, dict) else {})
+    r["consignes"] = r.pop("consignes_agents", None) or []
+    if not (r["consignes"] or r.get("diagnostic")):
+        log("  ! algorithme : le Stratège n'a rien rendu, consignes de la dernière fois gardées")
         return {"signaux": s}
-    r = _nettoyer(r if isinstance(r, dict) else {})
+    r = _nettoyer(r)
     r["demandes_anthony"] = filtrer_demandes(r["demandes_anthony"], s["portee"].get("etat"))
+    servis = {c["agent"] for c in r["consignes"]}
+    r["sans_consigne"] = [a for a in CONCEPTION if a not in servis]  # à compléter par le bilan Claude
     r.update(date=s["date"], portee=s["portee"].get("etat"))
     if s["portee"].get("etat") == "api_desactivee" and not any("Reporting" in str(d) for d in r["demandes_anthony"]):
         r["demandes_anthony"].insert(0, {  # demande sûre, posée par le code (pas laissée au bon vouloir de l'IA)
@@ -605,8 +624,24 @@ def lancer(cfg: dict, gem, yt, videos: list[dict] | None = None, histo: list[dic
             "pourquoi": "débloque les impressions et le taux de clic des miniatures (titre/miniature ou contenu ?)",
             "temps": "1 min"})
     sur_disque(ANALYSE).write_text(json.dumps(r, ensure_ascii=False, indent=2), encoding="utf-8")
-    log(f"  expert algorithme : {len(r['consignes'])} consigne(s) pour les agents, {len(r['risques'])} risque(s)")
+    log(f"  algorithme : {len(r['consignes'])} consigne(s) pour les agents, {len(r['risques'])} risque(s)")
     return {**r, "signaux": s}
+
+
+def lancer(cfg: dict, gem, yt, videos: list[dict] | None = None, histo: list[dict] | None = None,
+           stats_chaine: dict | None = None) -> dict:
+    """Outil « algorithme » seul : signaux (code) + lecture du Stratège (1 requête), sans changer la stratégie."""
+    if not _conf(cfg).get("actif", True):
+        return {}
+    p = preparer(cfg, yt, videos, histo, stats_chaine)
+    try:
+        r = gem.ask_json("stratege", prompt("stratege") + "\n\n" + savoir_texte(),
+                         "Cette fois : lecture de l'algorithme SEULE (pas de stratégie à écrire).\n\n" + p["texte"],
+                         temperature=0.3)
+    except Exception as e:  # noqa: BLE001
+        log(f"  ! stratège indisponible ({str(e)[:150]}) : consignes de la dernière fois gardées")
+        return {"signaux": p["signaux"]}
+    return appliquer(r, p["signaux"])
 
 
 # ---------------------------------------------------------------------------------------------- pour les agents
@@ -621,11 +656,11 @@ def consignes_texte(pour: str = "tous", proches: set[str] | None = None, max_jou
             return ""
         proches = proches or {pour, "tous"}
         cs = [c for c in a["consignes"] if pour == "tous" or c.get("agent") in proches]
-        if pour == "tous":  # l'analyste : consignes générales d'abord, puis les plus prioritaires
+        if pour == "tous":  # « tous » : consignes générales d'abord, puis les plus prioritaires
             cs = sorted(cs, key=lambda c: (c.get("agent") != "tous", -int(c.get("priorite") or 3)))[:6]
         if not cs:
             return ""
-        lignes = [f"Consignes de l'Expert algorithme YouTube (signaux réels du {a.get('date')}) :"]
+        lignes = [f"Consignes du Stratège d'après l'algorithme YouTube (signaux réels du {a.get('date')}) :"]
         for c in cs[:6]:
             t = {"short": "[Shorts] ", "longue": "[vidéos longues] "}.get(c.get("type"), "")
             lignes.append(f"- {t}{c.get('consigne')}" + (f" (pourquoi : {c.get('pourquoi')})" if c.get("pourquoi") else ""))
@@ -636,13 +671,13 @@ def consignes_texte(pour: str = "tous", proches: set[str] | None = None, max_jou
 
 def message(r: dict) -> list[str]:
     """Lignes du message Telegram (bilan du lundi ou outil seul)."""
-    if not r or not (r.get("message") or r.get("demandes_anthony")):
+    graves = [x for x in (r or {}).get("risques") or [] if isinstance(x, dict) and x.get("gravite") == "grave"]
+    if not r or not (r.get("message") or r.get("demandes_anthony") or graves):
         return []
-    lignes = ["", "🧠 Expert algorithme : " + str(r.get("message") or "").strip()]
+    lignes = ["", "🧠 Algorithme : " + str(r.get("message") or r.get("diagnostic") or "").strip()]
     for d in (r.get("demandes_anthony") or [])[:2]:
         if isinstance(d, dict) and d.get("demande"):
             lignes.append(f"🙋 À faire par toi ({d.get('temps', '?')}) : {d['demande']}")
-    graves = [x for x in r.get("risques") or [] if isinstance(x, dict) and x.get("gravite") == "grave"]
     for x in graves[:2]:
         lignes.append(f"⚠️ {x.get('risque')} → {x.get('parade')}")
     return lignes

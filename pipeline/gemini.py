@@ -296,8 +296,8 @@ class Gemini:
     LISTES = {"documentaliste": "plans", "controle_medias": "choix", "controle_image": "rejets",
               "monteur_long": "plans", "monteur": "plans", "miniaturiste": "concepts", "veilleur": "idees",
               "veilleur_long": "idees", "directeur_artistique": "images", "repondeur": "reponses",
-              "coach": "tactiques", "autopsie": "regles", "stratege": "regles_apprises", "statisticien": "actions",
-              "traducteur": "langues", "programmateur_series": "episodes", "controle_monetisation": "risques",
+              "autopsie": "regles", "stratege": "regles_apprises", "statisticien": "actions",
+              "controle_monetisation": "risques",
               "redacteur": "phrases", "scenariste": "phrases", "verificateur": "verdicts"}
 
     def ask_json(self, agent: str, system: str, user: str, **kw) -> dict:

@@ -20,20 +20,13 @@ def _lire(f, defaut):
 
 
 def connaissances_texte(pour: str = "tous") -> str:
-    """Ce que le Coach et le Décortiqueur ont appris (pour les agents d'écriture)."""
+    """Principes tirés des succès concurrents par l'Autopsie (pour les agents d'écriture)."""
     lignes = []
     tech = _lire(SAVOIR / "techniques.json", {}).get("analyses", [])[-6:]
     principes = list(dict.fromkeys(p for a in tech for p in a.get("principes", [])))[-12:]
     if principes:
         lignes.append("Techniques observées dans les succès concurrents (principes, à transposer sans copier) :\n- "
                       + "\n- ".join(principes))
-    tac = _lire(SAVOIR / "croissance.json", {}).get("tactiques", [])
-    tac = [t for t in tac if pour == "tous" or t.get("agent") in (pour, "tous")]
-    tac = list({t.get("tactique"): t for t in tac}.values())
-    tac = sorted(tac, key=lambda t: -int(t.get("priorite", 0) or 0))[:10]
-    if tac:
-        lignes.append("Tactiques de croissance retenues par le Coach :\n- "
-                      + "\n- ".join(f"{t.get('tactique')} → {t.get('application')}" for t in tac))
     return "\n\n".join(lignes)[:3000]
 
 
@@ -55,11 +48,6 @@ def strategie_texte() -> str:
         v = s.get(cle)
         if v:
             lignes.append(f"- {nom} : " + (" ; ".join(map(str, v)) if isinstance(v, list) else str(v)))
-    cal = s.get("calendrier_series") or {}
-    if isinstance(cal, dict) and cal.get("episodes"):
-        lignes.append("- Calendrier des séries (programmateur de séries) : " + " ; ".join(
-            f"{e.get('jour')} {e.get('date')} [{e.get('serie')}] {e.get('sujet')}" for e in cal["episodes"]
-            if isinstance(e, dict)) + (f" — fil rouge : {cal.get('fil_rouge')}" if cal.get("fil_rouge") else ""))
     # audit 30/11 : 3 500 caractères coupaient déjà presque les priorités du business manager (en dernier)
     return "\n".join(lignes)[:5000]
 
@@ -67,7 +55,7 @@ def strategie_texte() -> str:
 
 
 ALIAS = {"community_manager": ("community_manager_long",),
-         "veilleur": ("veilleur_long", "programmateur", "programmateur_long", "programmateur_series"),
+         "veilleur": ("veilleur_long", "programmateur", "programmateur_long"),
          "architecte": ("structure",), "redacteur": ("redacteur_long",),
          "monteur_long": ("monteur",), "miniaturiste": ("controle_miniature",)}
 
@@ -84,8 +72,7 @@ def lecons_texte(pour: str = "tous") -> str:
             + "\n- ".join(r["regle"] for r in regles[-25:]))[:3000]
 
 
-AGENTS_SUJETS = {"veilleur", "veilleur_long", "programmateur", "programmateur_long", "programmateur_satellite",
-                 "programmateur_series"}
+AGENTS_SUJETS = {"veilleur", "veilleur_long", "programmateur", "programmateur_long", "programmateur_satellite"}
 
 
 def gel_sujets(cfg: dict | None = None) -> dict:
@@ -201,13 +188,15 @@ def algorithme_texte(cfg: dict, pour: str = "tous") -> str:
             return ""
         from .algorithme import consignes_texte
 
-        return consignes_texte(pour, {pour, "tous", *ALIAS.get(pour, ())}, int(c.get("consignes_valables_jours", 14)))
+        # les contrôles ne reçoivent QUE leurs points de vigilance, jamais les consignes générales
+        proches = {pour} if pour == "controles" else {pour, "tous", *ALIAS.get(pour, ())}
+        return consignes_texte(pour, proches, int(c.get("consignes_valables_jours", 14)))
     except Exception:  # noqa: BLE001
         return ""
 
 
 def contexte_agents(cfg: dict, pour: str = "tous") -> str:
-    """Identité + stratégie de la semaine + savoir du Coach et du Décortiqueur + consignes de l'Expert algorithme."""
+    """Identité + stratégie de la semaine + principes des concurrents + consignes du Stratège sur l'algorithme."""
     morceaux = [bloc_identite(cfg), lecons_texte(pour), strategie_texte(), connaissances_texte(pour),
                 algorithme_texte(cfg, pour)]
     return "\n\n".join(m for m in morceaux if m)

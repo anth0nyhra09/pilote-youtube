@@ -80,31 +80,6 @@
     "Cap figé jusqu'au bilan du 14/12 (Anthony, 01/12) : uniquement des sujets très connus de tous les Français, parmi les plus recherchés du moment ; pas de niche au début (diversification plus tard, sur décision d'Anthony). Rythme inchangé : 3 longues/semaine + 1 Short/jour, jamais de publication en masse.",
     "Titres : promesse toujours tenue (Anthony, 01/12). « Caché », « secret », « jamais révélé » seulement si la vidéo révèle un fait vraiment peu connu ; une théorie débattue est présentée comme une hypothèse."
   ],
-  "calendrier_series": {
-    "episodes": [
-      {
-        "serie": "Dossiers non résolus",
-        "format": "enquete_mystere",
-        "sujet": "L'Homme au Masque de Fer",
-        "angle": "Louis XIV et son prisonnier sans visage : ce que les dernières archives révèlent sur son identité.",
-        "pourquoi": "Nouveauté de la semaine testant le format mystère sur une figure historique majeure que tout Français connaît.",
-        "teasing_suivant": "Le secret était bien gardé à la Bastille, mais saviez-vous qu'un simple ouvrier a réussi à sortir du Louvre avec le plus grand trésor du monde sous son manteau ?",
-        "date": "2026-12-10",
-        "jour": "jeudi"
-      },
-      {
-        "serie": "Histoires vraies",
-        "format": "recit_documentaire",
-        "sujet": "Le vol de la Joconde en 1911",
-        "angle": "L'incroyable faille de sécurité qui a permis à un vitrier de voler Mona Lisa en plein jour.",
-        "pourquoi": "Récit documentaire haletant sur un événement mondial lié au Louvre, garantissant une forte rétention.",
-        "teasing_suivant": "La semaine prochaine, nous découvrirons comment un autre symbole français a survécu à une menace bien plus moderne.",
-        "date": "2026-12-12",
-        "jour": "samedi"
-      }
-    ],
-    "fil_rouge": "Les légendes et les secrets incroyables qui se cachent derrière les symboles et les mystères les plus célèbres de l'Histoire de France."
-  },
   "priorites_business": [
     "architecte et redacteur : restructurer les 60 premières secondes des vidéos longues avec une scène d'action immédiate et supprimer toute introduction abstraite pour stopper la perte de rétention à 0:36.",
     "miniaturiste et community_manager_long : miniatures à fort contraste (un seul élément de mystère visible, texte de moins de 4 mots) ; titre qui promet ce que la vidéo tient (directive 8). Cible : dépasser 1,1 % de clic sur les longues, mesuré sur au moins 500 impressions.",

@@ -46,7 +46,8 @@ toute analyse. Tout reste 100 % gratuit.
    Jamais de conclusion sur une vidéo trop jeune (24 h / 72 h). Cible atteinte : dire ce qui a marché et le garder.
 5. Expériences en cours (config.yaml → statistiques.experiences) : où en est chacune, dont `shorts_duree` (~40 s),
    `qualite_longues`, `sujets_iconiques`, `styles_short`, `shorts_satellites`, `horaires` (créneaux à affiner).
-6. Expert algorithme : contrôler data/algorithme/analyse.json et retirer toute consigne fausse, contraire à une
+6. Feuille de route de la semaine (écrite par le Stratège) : compléter les agents listés dans `sans_consigne`, lire
+   data/terrain.json (défauts qui reviennent), puis contrôler data/algorithme/analyse.json et retirer toute consigne fausse, contraire à une
    décision d'Anthony, tirée d'une vidéo trop jeune ou avec un seuil inventé (trace dans `corrections_claude`) ;
    tenir à jour data/connaissances/algorithme.json (principes officiels datés et sourcés).
 7. Commentaires critiques des spectateurs (data/commentaires.json) : erreur de fait signalée → vérifier à la source.

@@ -20,12 +20,21 @@
   publie seul. 3 échecs (ou 2 longues bloquées) dans la journée : on s'arrête.
 - Historique : champ `pour` = jour de sortie. Vidéo d'avance : dossier de relecture `data/controle_claude/<id>/`
   (effacé après la sortie). La retirer = décision `refuser` (directive 12) : le pilote refait ce jour tout seul.
-- **Aucune analyse pendant la fabrication** (`statistiques.avant_production` et `analyste_ia` : false) : tout se fait au
+- **Aucune analyse pendant la fabrication** (`statistiques.avant_production: false`) : tout se fait au
   bilan du dimanche. Une nouveauté ne se voit donc qu'après les vidéos déjà en réserve : si elle corrige un défaut
   grave, retirer les vidéos d'avance concernées.
 - Autres : `premier_commentaire.yml` (17 h 45, 18 h 45, 19 h 15) ; `commentaires.yml` (10 h 13, 21 h 29 ; 15 réponses/jour,
   spam ignoré, cas délicats sur Telegram, prompt `repondeur` ; ni « j'aime » ni cœur par l'API) ; `bilan.yml` (dimanche
   à l'issue du Short ; un push de `data/bilan/message.md` envoie le message sur Telegram) ; `essai.yml` (crash test).
+
+## Agents et bilan du dimanche (Anthony, 07/12)
+- 37 → 31 agents : plus d'Analyste (format choisi par le code), de Coach, de Traducteur ni de Programmateur de séries ;
+  Décortiqueur → Autopsie ; Expert algorithme → Stratège. **Ne pas recréer un agent retiré sans sa demande**
+  (`tests/test_agents.py`).
+- Le dimanche, tout le monde au bilan : le Stratège écrit une consigne ou deux par agent pour la semaine
+  (`data/algorithme/analyse.json`) ; les remarques des contrôles sont notées par le code (`data/terrain.json`). Les
+  contrôles ne reçoivent que des points de vigilance, jamais un assouplissement. Bilan Claude : compléter les agents
+  listés dans `sans_consigne`.
 
 ## Mémoire du projet
 - `data/lecons.json` : règles prouvées et erreurs corrigées. **Le lire avant de changer quoi que ce soit.**
@@ -110,12 +119,13 @@
 - Vues publiques comptées dès la 1re image (depuis le 24/08/2026) ; durée, rétention, clic et YPP en vues ENGAGÉES.
   Heures = `estimatedMinutesWatched`, jamais vues × durée moyenne ; abonnés/1 000 vues ENGAGÉES (le Relanceur reste en
   vues publiques). Source « SUBSCRIBER » = Accueil + Abonnements. `subscribersGained` = page de lecture seulement.
-- Statisticien (`data/stats/analyse.json`) et Expert algorithme (`data/algorithme/`, savoir daté dans
+- Statisticien (`data/stats/analyse.json`) et algorithme lu par le Stratège (`data/algorithme/`, savoir daté dans
   `data/connaissances/algorithme.json`) : au bilan du dimanche ou en outil. Impressions et clic : `signaux.json` (si
   `api_desactivee`, Anthony doit activer « YouTube Reporting API », projet pilote-youtube-516212).
 
 ## Business
-- Finalité : le PROFIT (coûts 0 €). Agent `business_manager` (bilan du dimanche) : jalons et verdict ; `data/business/`.
+- Finalité : le PROFIT (coûts 0 €). Agent `business_manager` (décision au 1er bilan du dimanche du mois,
+  chiffres du code les autres dimanches) : jalons et verdict ; `data/business/`.
 - Jalons : 31/12 50 abonnés + 25 h ; 28/02 200 + 500 h ; 31/05 palier 1 ; 31/08 dernier délai ; 30/11/2027 pubs.
   « Arrêter » n'est jamais décidé seul : c'est une proposition à Anthony.
 - Amazon Partenaires : d'accord, mais seulement à 200 abonnés + 500 h (guide :
