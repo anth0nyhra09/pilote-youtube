@@ -1001,3 +1001,8 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - Consignes désormais aussi pour : directeur de la voix, directeur artistique, documentaliste, monteur des Shorts,
   Short satellite ; points de vigilance pour les contrôles (jamais d'assouplissement). Business lu avant le Stratège.
 - 0 requête de plus. Les agents ne sont PAS appelés un par un le dimanche (choix de Claude).
+
+## 07/12/2026 (nuit) — Semaine d'avance prête sur la branche `une-semaine-avance`, pas encore en service
+- Fusionnée avec le ménage des agents et la feuille de route ; tests, simulations et 9 pannes passent.
+- Mise en service prévue mardi 08/12 vers 19 h, après la longue (secours mercredi 10 h 45). D'ici là, toute modification
+  du lancement des vidéos (reveil.yml, pilote.yml, orchestre) est à reporter sur cette branche.
