@@ -982,3 +982,4 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - Méthode : Studio → « Vidéo similaire » (nom français). La chaîne est sur un autre compte Google que celui actif dans
   Chrome : ajouter `?authuser=N` à l'adresse Studio (4 ce soir) ouvre la chaîne dans un seul onglet, sans changer de
   compte ailleurs.
+- 07/12 19h37, Anthony : « Pearl Harbor n'a rien à voir avec Titanic » → « Vidéo similaire » retirée du Short 4izt2WTXL1M (vérifié : Aucune). Règle : lien seulement vers une longue du même sujet. Erreur de Claude (repris la longue citée en description). En attente : retirer aussi la ligne Titanic de sa description et des futurs Shorts sans longue.

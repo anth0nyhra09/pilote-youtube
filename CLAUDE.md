@@ -252,7 +252,8 @@
   vidéos complètes sont sur la chaîne » sans longue sur le sujet), question de 45 caractères au plus, imposée par le CODE
   (`agents_plus.commentaire_court`). Essais réels du 07/12 : ni adresse, ni hashtag (page vide), ni @mention cliquables →
   ne plus les remettre. Le hashtag propre à chaque longue reste dans sa description. Seul lien direct = « vidéo associée »
-  (Studio ou appli YouTube Studio, pas d'API).
+  (Studio ou appli YouTube Studio, pas d'API), à poser **seulement vers une longue du MÊME sujet** (Anthony, 07/12 :
+  « Pearl Harbor n'a rien à voir avec Titanic ») ; sans longue sur le sujet : aucune.
   **Toute nouveauté visible des spectateurs se teste sur UNE vidéo avant d'être appliquée partout.**
 - Tâches programmées Claude : « Bilan hebdo chaîne Faits Cachés » (dimanche 19 h 47 ; la même tâche sert de rattrapage
   lun/mar/mer 19 h 47, silencieuse si le bilan est fait), **procédure unique dans `BILAN_CLAUDE.md`** ; « Analyse vidIQ du mardi » (mardi 8 h 20, 5 recherches au
