@@ -626,7 +626,9 @@
     "retention_pct": 29.2,
     "abonnes_gagnes": 0,
     "vues_engagees": 4,
-    "minutes_regardees": 10.0
+    "minutes_regardees": 10.0,
+    "verrouillee": true,
+    "verrou_raison": "07/12 : pas de Short dérivé aujourd'hui (théorie présentée comme prouvée, à corriger)"
   },
   {
     "type": "short",

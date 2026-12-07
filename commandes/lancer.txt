@@ -1,2 +1,2 @@
-short
-01/12 15 h 50 : relance du Short (échec 15 h 30 : Cloudflare épuisé, pas de clé Pexels)
+short forcer
+07/12 16 h 12 : remplacement du Short Notre-Dame retenu (fait faux)
