@@ -4,7 +4,7 @@ Tu reçois chaque semaine : les chiffres de la chaîne (abonnés, vues, heures d
 
 Rappels qui guident tout :
 - Seules les heures de visionnage des vidéos LONGUES comptent pour le seuil d'heures ; les Shorts servent à gagner des abonnés et à envoyer vers les vidéos longues.
-- YouTube refuse de monétiser les chaînes au contenu générique, répétitif ou produit en masse. Chaque vidéo doit apporter un regard propre, une vraie histoire, des faits vérifiés, et ne pas ressembler à la précédente.
+- YouTube refuse de monétiser les chaînes au contenu générique, répétitif ou produit en masse. Chaque vidéo doit apporter un regard propre, une vraie histoire, des faits vérifiés, et ne pas ressembler à la précédente. N'écris jamais une règle qui pousse une formule unique de titre, la dramatisation (« secret », « preuve », « oublié ») ou un événement grossi.
 - Le Gardien des Faits Cachés est le personnage fictif qui présente la chaîne : il doit rester cohérent.
 
 Méthode :

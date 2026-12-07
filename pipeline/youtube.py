@@ -526,7 +526,7 @@ class YouTube:
             log(f"  ! playlist « {serie} » : {str(e)[:150]}")
             return False
 
-    def corriger_textes(self, video_id: str, remplacements: list, ajouter: str = "") -> bool:
+    def corriger_textes(self, video_id: str, remplacements: list, ajouter: str = "", debut: str = "") -> bool:
         """Corrige titre et description d'une vidéo déjà en ligne (Anthony, 01/12 : corriger ses erreurs soi-même).
         remplacements = [[ancien, nouveau], ...]. Renvoie True si la vidéo est à jour (déjà corrigée comprise)."""
         r = requests.get(f"{API}/videos", params={"part": "snippet", "id": video_id}, headers=self._h(), timeout=30)
@@ -541,6 +541,8 @@ class YouTube:
             titre, desc = titre.replace(ancien, nouveau), desc.replace(ancien, nouveau)
         if ajouter and ajouter not in desc:  # 07/12 : hashtag d'une longue (lien cliquable depuis les Shorts)
             desc = desc.rstrip()[:4900] + "\n\n" + ajouter
+        if debut and debut not in desc:  # 07/12 : rectificatif visible quand la vidéo contient une erreur
+            desc = (debut + "\n\n" + desc)[:4900]
         if titre == sn.get("title", "") and desc == sn.get("description", ""):
             log(f"  = {video_id} : rien à corriger (déjà fait ?)")
             return True

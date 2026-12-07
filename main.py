@@ -544,7 +544,8 @@ def main() -> int:
         for c in liste:
             if c.get("fait"):
                 continue
-            ok = yt.corriger_textes(c["video_id"], c.get("remplacer") or []) if c.get("remplacer") else True
+            ok = (yt.corriger_textes(c["video_id"], c.get("remplacer") or [], debut=c.get("debut") or "")
+                  if c.get("remplacer") or c.get("debut") else True)
             if ok and c.get("commentaire"):  # 07/12 : notre commentaire de renvoi sous UNE vidéo
                 from pipeline.agents_plus import remplacer_renvoi
 

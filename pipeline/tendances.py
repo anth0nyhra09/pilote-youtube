@@ -7,6 +7,7 @@ import xml.etree.ElementTree as ET
 
 import requests
 
+from . import exigences
 from .config import ROOT, log, mock_mode
 
 UA = {"User-Agent": "PiloteYouTube/2.1 (https://github.com/anth0nyhra09/pilote-youtube; contact via GitHub issues)"}
@@ -68,6 +69,26 @@ def wikipedia_contexte(requete: str, n: int = 2) -> str:
         return "\n\n".join(f"[Wikipédia — {p['title']}]\n{p.get('extract', '')[:1800]}" for p in pages)
     except Exception as e:  # noqa: BLE001
         log(f"  ! Wikipédia indisponible : {str(e)[:100]}")
+        return ""
+
+
+def wikipedia_passages(requete: str, maxi: int = 9000) -> str:
+    """Passages de l'article principal qui parlent du fait (07/12 : les introductions ne suffisaient pas à vérifier)."""
+    if mock_mode():
+        return ""
+    try:
+        r = requests.get("https://fr.wikipedia.org/w/api.php", headers=UA, timeout=20, params={
+            "action": "query", "list": "search", "srsearch": requete, "srlimit": 1, "format": "json"})
+        titres = [x["title"] for x in r.json()["query"]["search"]]
+        if not titres:
+            return ""
+        r = requests.get("https://fr.wikipedia.org/w/api.php", headers=UA, timeout=20, params={
+            "action": "query", "prop": "extracts", "explaintext": 1, "titles": titres[0], "format": "json"})
+        page = next(iter(r.json()["query"]["pages"].values()))
+        texte = exigences.passages_utiles(page.get("extract", ""), requete, maxi)
+        return f"\n\n[Passages de l'article « {titres[0]} »]\n{texte}" if texte else ""
+    except Exception as e:  # noqa: BLE001
+        log(f"  ! Wikipédia (passages) indisponible : {str(e)[:100]}")
         return ""
 
 

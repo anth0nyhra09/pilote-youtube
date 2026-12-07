@@ -12,7 +12,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from . import cloudflare, doublons, medias, modeles, montage, montage_long, musique, securite, sensibles, tendances, voix
+from . import cloudflare, doublons, exigences, medias, modeles, montage, montage_long, musique, securite, sensibles, tendances, voix
 from .config import DATA, CleRefusee, casse_titre, log, mock_mode, nb_mots
 from .identite import serie
 from .orchestre import PARIS, Pilote, notifier, sauver_historique
@@ -189,16 +189,18 @@ class PiloteLong(Pilote):
         return plan
 
     MOMENTS = {
-        "ouverture": ("le Gardien se présente et ouvre le dossier (variation libre de « Je suis le Gardien des Faits "
-                      "Cachés. Ce dossier, je l'ai sorti des archives pour toi. Ouvrons-le. »)", "ouverture", None),
+        # 07/12 : plus de formule toute faite (4 longues ouvraient et fermaient pareil = « contenu répétitif ») et
+        # plus d'ordre de « montrer une preuve » (le personnage fictif en inventait)
+        "ouverture": ("le Gardien ouvre l'enquête avec une phrase NEUVE, liée à ce sujet précis (il peut se nommer, "
+                      "jamais avec la même formule d'une vidéo à l'autre)", "ouverture", None),
         "abonnement": ("le Gardien coupe son montage un instant pour inviter, en une phrase brève et naturelle, à "
                        "s'abonner pour les prochains dossiers", "abonnement", None),
-        "enquete": ("le Gardien fait le point : il relie les indices, montre une preuve ou un détail, et annonce la "
-                    "révélation qui arrive", None, None),
-        "montage": ("le Gardien commente son propre montage comme s'il montait la vidéo en direct (ex. : « J'arrête le "
-                    "montage une seconde… », « Regarde bien ce plan. »)", None, None),
-        "cloture": ("le Gardien referme le dossier (variation libre de « Dossier refermé. Mais d'autres attendent dans "
-                    "les archives. »), donne envie d'ouvrir le dossier suivant, puis pose la question au public", None, "cloture"),
+        "enquete": ("le Gardien fait le point : il relie les indices déjà racontés, souligne un détail réel et annonce "
+                    "la suite", None, None),
+        "montage": ("le Gardien glisse un commentaire de monteur (pause, retour en arrière, question au spectateur) "
+                    "sans jamais présenter une image comme une preuve", None, None),
+        "cloture": ("le Gardien conclut avec une phrase NEUVE liée à ce sujet, donne envie de la prochaine enquête, "
+                    "puis pose la question au public", None, "cloture"),
     }
 
     def apparitions_gardien(self, n: int, abo: int, flash: bool = False) -> dict[int, str]:
@@ -235,7 +237,8 @@ class PiloteLong(Pilote):
             f" La dernière posture doit être « {fin} »." if fin else "")
         return (f"\nIntervention du Gardien à l'écran : {qui} de ce chapitre sont dites par le Gardien à la première "
                 f"personne — {texte}. Courtes (8 à 20 mots), naturelles, utiles à l'histoire, jamais identiques d'une "
-                "vidéo à l'autre.\nChoisis 2 postures DIFFÉRENTES du Gardien qui illustrent exactement ce qu'il dit, "
+                "vidéo à l'autre. Il n'invente AUCUNE preuve : jamais « mes registres », « mes dossiers prouvent », "
+                "« j'ai retrouvé ».\nChoisis 2 postures DIFFÉRENTES du Gardien qui illustrent exactement ce qu'il dit, "
                 f"dans l'ordre où elles apparaissent, sans reprendre une posture déjà utilisée.{regle}\nPostures :\n{bib}"
                 "\nAjoute au JSON : \"gardien_poses\": [\"<id>\", \"<id>\"]")
 
@@ -384,7 +387,9 @@ class PiloteLong(Pilote):
         puis un tour de contrôle seulement sur les phrases corrigées. Économise 10 à 20 requêtes Gemini par vidéo."""
         contexte = tendances.wikipedia_contexte(sujet.get("sujet", ""), n=3)
         self.sources_wiki = re.findall(r"\[Wikipédia — ([^\]]+)\]", contexte or "")
-        contexte = (contexte or "") + self._actus_recentes(sujet)
+        contexte = ((contexte or "") + tendances.wikipedia_passages(sujet.get("sujet", ""), maxi=14000)
+                    + self._actus_recentes(sujet))
+        self.faits = {}
         textes = [list(ch) for ch in textes]
         a_verifier = [(c, j) for c, ch in enumerate(textes) for j in range(len(ch))]
         for tour in range(self.cfg["garde_fous"]["tours_verification"] + 1):
@@ -392,13 +397,24 @@ class PiloteLong(Pilote):
                 break
             lignes = "\n".join(f"{k}. {textes[c][j]}" for k, (c, j) in enumerate(a_verifier, 1))
             try:
+                inventees = [str(k) for k, (c, j) in enumerate(a_verifier, 1) if exigences.preuve_inventee(textes[c][j])]
                 v = self._ask("verificateur", f"Sujet : {sujet.get('sujet')}\n\nScript ({len(a_verifier)} phrases) :\n"
                               f"{lignes}\n\nSources de référence :\n{contexte or '(aucune)'}\n\n"
+                              + (f"À RÉÉCRIRE d'office (le narrateur fictif prétend détenir une preuve), verdict "
+                                 f"« imprecis » : phrases {', '.join(inventees)}.\n" if inventees else "")
+                              +
                               "Script long : dans « verdicts », ne liste QUE les phrases imprecis ou faux.", web=True, temperature=0.2)
             except Exception as e:  # noqa: BLE001
                 log(f"  ! vérification impossible ({str(e)[:100]}) : texte gardé tel quel")
+                if not tour:  # 07/12 : jamais vérifié = pas de sortie sans le contrôle de Claude
+                    self.faits["impossible"] = True
                 break
             self._sauve(f"verification_{tour + 1}", v)
+            if not tour:
+                if not isinstance(v.get("verdicts"), list):
+                    self.faits["impossible"] = True
+                if str(v.get("premisse_confirmee")).lower() == "false":
+                    self.faits["premisse_douteuse"] = True
             pb = [x for x in v.get("verdicts") or [] if isinstance(x, dict) and x.get("verdict") in ("imprecis", "faux")
                   and str(x.get("phrase", "")).strip().isdigit()]
             if not pb:
@@ -419,6 +435,10 @@ class PiloteLong(Pilote):
         textes = [[p for p in ch if p] for ch in textes]
         if any(len(ch) < 3 for ch in textes):
             raise RuntimeError("faits impossibles à valider : sujet abandonné par prudence")
+        for c, ch in enumerate(textes):
+            textes[c], reste = exigences.retirer_preuves(ch, 3)
+            if reste:
+                self.faits["preuve_inventee"] = True
         return textes
 
     # ------------------------------------------------------------------ 4. voix (par blocs)
@@ -980,13 +1000,15 @@ class PiloteLong(Pilote):
             qa = self._ask("controle_final_long", f"Titre : {titre}\nChapitres : "
                            + " | ".join(f"{_mmss(c['debut'])} {c['titre']}" for c in chapitres), fichiers=[planche],
                            temperature=0.1)
+            if qa.get("publier") is None:  # 07/12 : pas d'avis = contrôle non rendu
+                qa["ia_impossible"] = True
+            qa["publier"] = exigences.avis_publier(qa)
         except CleRefusee:
             raise
         except Exception as e:  # noqa: BLE001  (audit 30/11 : ne pas perdre une vidéo finie faute de quota)
-            log(f"  ! contrôle final IA impossible ({str(e)[:100]}) : contrôle technique seul")
-            notifier(f"⚠️ Faits Cachés : contrôle final IA impossible (quota), vidéo longue publiée sur contrôle "
-                     f"technique seul : {titre}")
-            qa = {"note": None, "publier": True, "problemes": ["contrôle IA impossible (quota)"]}
+            log(f"  ! contrôle final IA impossible ({str(e)[:100]}) : vidéo retenue jusqu'au contrôle de Claude")
+            qa = {"note": None, "publier": True, "ia_impossible": True,
+                  "problemes": ["contrôle IA impossible (quota)"]}
         qa["technique"] = inf
         return qa
 
@@ -1030,7 +1052,8 @@ class PiloteLong(Pilote):
         try:
             qa = self._ask("controle_miniature", f"Titre : {titre}", fichiers=[self.dossier / "miniatures_AB.jpg"])
             choix = 1 if str(qa.get("choix", "A")).strip().upper().startswith("B") else 0
-            self.miniature_b = faites[1 - choix]
+            # 07/12 : défaut signalé → pas de miniature de rechange pour le Relanceur
+            self.miniature_b = None if str(qa.get("probleme") or "").strip() else faites[1 - choix]
             log(f"  miniature {'AB'[choix]} retenue ({qa.get('note')}/10)")
         except Exception:  # noqa: BLE001
             choix = 0
@@ -1052,12 +1075,15 @@ class PiloteLong(Pilote):
         return self._textes_suite(t, titre, sujet, chapitres, plans, credits_musique)
 
     def _cm_long(self, sujet: dict, plan: dict, textes: list[list[str]], analyse: dict, chapitres: list[dict]) -> dict:
-        return self._ask("community_manager_long", f"Format : {sujet['format']}\nSujet : {sujet.get('sujet')}\n"
+        demande = (f"Format : {sujet['format']}\nSujet : {sujet.get('sujet')}\n"
                          f"Promesse : {plan.get('promesse')}\nTitre provisoire : {sujet.get('titre_provisoire')}\n"
                          f"Mots-clés recherchés : {plan.get('mots_cles_seo', [])}\nChapitres : "
                          + " | ".join(c["titre"] for c in chapitres)
                          + "\nDébut du texte : " + " ".join(textes[0])[:1200]
-                         + f"\n\nLeçons de l'analyste : {analyse.get('lecons', [])}" + self._ctx("community_manager"))
+                         + f"\n\nLeçons de l'analyste : {analyse.get('lecons', [])}" + self._ctx("community_manager")
+                         + exigences.consigne_variete(self.histo, "longue"))
+        return self._titre_varie("community_manager_long", demande, self._ask("community_manager_long", demande),
+                                 "longue")
 
     def _textes_suite(self, t: dict, titre: str, sujet: dict, chapitres: list[dict], plans: list[dict],
                       credits_musique: list[str]) -> dict:
@@ -1074,9 +1100,10 @@ class PiloteLong(Pilote):
         # audit n°4 : YouTube limite la description à 5 000 OCTETS (accents et emoji comptent double ou plus).
         # Mentions obligatoires (IA, musique) AVANT les archives ; les crédits d'archives qui ne tiennent pas vont
         # dans le commentaire épinglé (l'attribution reste publiée).
-        sources = ["Voix off et certaines illustrations générées par IA. Faits vérifiés avant publication. "
-                   "Le Gardien des Faits Cachés est un personnage fictif.",
-                   "Vidéos : Pexels et Pixabay (licences libres)"] + list(credits_musique)
+        banque = any(str(p.get("media") or "").startswith(("pexels", "pixabay")) for p in plans)
+        sources = (["Voix off et certaines illustrations générées par IA. Le Gardien des Faits Cachés est un "
+                    "personnage fictif."] + (["Vidéos : Pexels et Pixabay (licences libres)"] if banque else [])
+                   + list(credits_musique))
         wiki = getattr(self, "sources_wiki", [])
         if wiki:
             sources.insert(0, "Pour aller plus loin :\n" + "\n".join(
@@ -1095,7 +1122,7 @@ class PiloteLong(Pilote):
         if credits_images:
             description += "\nArchives (Wikimedia Commons) :"
             for c in credits_images:
-                ligne = f"\n- {c[:140]}"
+                ligne = f"\n- {c[:200]}"
                 if len((description + ligne).encode()) <= 3300:  # marge : aiguilleur (≈ 250) + précision monétisation (≤ 600 car.) + mention IA
                     description += ligne
                 else:
@@ -1111,7 +1138,7 @@ class PiloteLong(Pilote):
         commentaire = str(t.get("commentaire") or "")
         if self.credits_reste:
             commentaire = (commentaire + "\n\nCrédits d'archives (Wikimedia Commons) :\n"
-                           + "\n".join(f"- {c[:140]}" for c in self.credits_reste))[:9000]
+                           + "\n".join(f"- {c[:200]}" for c in self.credits_reste))[:9000]
         return {"titre": titre, "description": description, "tags": tags, "commentaire": commentaire,
                 "categorie": self.L["categorie_youtube"]}
 
@@ -1212,7 +1239,9 @@ class PiloteLong(Pilote):
                 else:
                     quand = self.horaire(0)
                     # 06/12 (Anthony) : sujet sensible = contrôle de Claude OBLIGATOIRE avant toute mise en ligne
-                    motifs = sensibles.detecter(self.cfg, sujet, entree.get("sujet"), meta, plan, textes)
+                    # 07/12 : et un contrôle qui n'a pas tourné n'est pas un feu vert
+                    motifs = sensibles.detecter(self.cfg, sujet, entree.get("sujet"), meta, plan, textes) + (
+                        exigences.motifs_retenue(self.cfg, entree["date"], qa, monet, self.faits, longue=True))
                     garde = bool(motifs)
                     vid = self.yt.televerser(final, meta, None if garde else quand, garder_prive=garde)
                     if self.yt.verrou:

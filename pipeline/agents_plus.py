@@ -78,10 +78,12 @@ def controle_monetisation(orch, sujet: dict, plan: dict, textes: list[list[str]]
                       f"Description :\n{meta.get('description', '')[:2500]}\n\nTexte complet de la voix off :\n"
                       f"{texte[:14000]}", temperature=0.2)
     except Exception as e:  # noqa: BLE001
-        log(f"  ! contrôle monétisation impossible ({str(e)[:100]}) : vidéo continue")
-        return {"constats": constats}
+        log(f"  ! contrôle monétisation impossible ({str(e)[:100]}) : vidéo retenue jusqu'au contrôle de Claude")
+        return {"constats": constats, "impossible": True}
     try:  # audit n°5 : une réponse mal formée ne fait jamais échouer la vidéo
         note = r.get("note")
+        if note is None:  # 07/12 : pas de note = contrôle non rendu
+            return {"constats": constats, "impossible": True}
         note = int(note) if isinstance(note, (int, float)) or str(note).isdigit() else 7
         risques = [x for x in r.get("risques") or [] if isinstance(x, dict)]
         titre = re.sub(r"\s+", " ", re.sub(r"#\w+", "", str(r.get("titre_corrige") or ""))).strip()
@@ -119,8 +121,8 @@ def controle_monetisation(orch, sujet: dict, plan: dict, textes: list[list[str]]
                      + "\n".join(f"• {x.get('type')} : {str(x.get('detail') or '')[:150]}" for x in (graves or risques)[:3]))
         return {"note": note, "risques": risques, "constats": constats, "bloquer": bloquer}
     except Exception as e:  # noqa: BLE001
-        log(f"  ! contrôle monétisation : réponse inexploitable ({str(e)[:100]}) : vidéo continue")
-        return {"constats": constats}
+        log(f"  ! contrôle monétisation : réponse inexploitable ({str(e)[:100]}) : vidéo retenue")
+        return {"constats": constats, "impossible": True}
 
 
 # ---------------------------------------------------------------------------------------------- aiguilleur

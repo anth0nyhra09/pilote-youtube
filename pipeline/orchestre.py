@@ -16,7 +16,7 @@ import requests
 
 import threading
 
-from . import doublons, cloudflare, medias, modeles, montage, musique, sensibles, tendances, voix
+from . import doublons, cloudflare, exigences, medias, modeles, montage, musique, sensibles, tendances, voix
 from .config import (DATA, CleRefusee, Compteur, QuotaEpuise, log, mock_mode, nb_mots, prompt, secret)
 from .gemini import Gemini
 from .identite import contexte_agents, formats_prioritaires, serie
@@ -116,6 +116,7 @@ class Pilote:
             log(f"  budget images du jour : {deja:.0f} neurones déjà utilisés, {max(0.0, plafond):.0f} disponibles")
         self.gemini = Gemini(cfg, self.compteur)
         self.creneau_courant = 0
+        self.faits: dict = {}  # état de la vérification des faits (07/12)
         self.chronos: dict[str, float] = {}
         self.yt = None
         if mock_mode():
@@ -337,6 +338,13 @@ class Pilote:
                           f"{json.dumps(h.get('fiche') or {}, ensure_ascii=False)[:1500]}\nStatistiques : "
                           f"{vues[h['video_id']]} vues en {age_h(h):.0f} h" + self._ctx("community_manager"))
             titre = re.sub(r"#\w+", "", r.get("titre") or "").strip()
+            from .agents_plus import mot_de_promesse
+
+            ancien = str(h.get("titre") or "")
+            if (mot_de_promesse(titre) and not mot_de_promesse(ancien)) or (
+                    set(sensibles.detecter(self.cfg, titre)) - set(sensibles.detecter(self.cfg, ancien))):
+                log(f"  Relanceur : titre écarté (promesse ou mot sensible ajouté) : « {titre} »")
+                titre = ""
             fait = []
             if titre and titre != h.get("titre") and self.yt.changer_titre(h["video_id"], titre):
                 fait.append("titre")
@@ -348,7 +356,7 @@ class Pilote:
             if "titre" in fait:
                 h["titre"] = titre
             notifier(f"🔁 Relance : « {h['relancee']['ancien_titre']} » décollait mal "
-                     f"({vues[h['video_id']]} vues en {age_h(h):.0f} h).\nNouveau titre : {titre}"
+                     f"({vues[h['video_id']]} vues en {age_h(h):.0f} h).\nTitre : {h.get('titre')}"
                      + (" + miniature B" if "miniature" in fait else "") + f"\n{h.get('url', '')}")
 
     def creneau(self) -> int | None:
@@ -747,8 +755,11 @@ class Pilote:
     def verifier(self, sujet: dict, script: dict, contexte: str | None = None, nom: str = "verification",
                  minimum: int | None = None) -> dict:
         if contexte is None:
-            contexte = tendances.wikipedia_contexte(sujet.get("sujet", ""))
+            contexte = tendances.wikipedia_contexte(sujet.get("sujet", "")) + tendances.wikipedia_passages(
+                sujet.get("sujet", ""))
         contexte = (contexte or "") + self._actus_recentes(sujet)
+        self.faits = {}
+        minimum_phrases = minimum if minimum is not None else self.cfg["format"]["phrases_min"] - 1
         for tour in range(self.cfg["garde_fous"]["tours_verification"] + 1):
             script["phrases"] = [p for p in script.get("phrases") or [] if isinstance(p, str)]
             texte = "\n".join(f"{i}. {p}" for i, p in enumerate(script["phrases"], 1))
@@ -759,12 +770,19 @@ class Pilote:
                 raise
             except Exception as e:  # noqa: BLE001  (audit 30/11 n°2 : quota épuisé ≠ Short perdu)
                 log(f"  ! vérificateur indisponible ({str(e)[:100]}) : texte gardé tel quel")
-                return script
+                if not tour:  # 07/12 : jamais vérifié = pas de sortie sans le contrôle de Claude
+                    self.faits["impossible"] = True
+                break
             self._sauve(f"{nom}_{tour + 1}", v)
+            if not tour:
+                if not isinstance(v.get("verdicts"), list):
+                    self.faits["impossible"] = True
+                if str(v.get("premisse_confirmee")).lower() == "false":
+                    self.faits["premisse_douteuse"] = True
             pb = [x for x in v.get("verdicts") or [] if isinstance(x, dict) and x.get("verdict") in ("imprecis", "faux")]
             if not pb:
                 log(f"  ✓ faits vérifiés (tour {tour + 1})")
-                return script
+                break
             log(f"  vérificateur : {len(pb)} phrase(s) corrigée(s)")
             for x in pb:
                 i = _entier(x.get("phrase"), 0) - 1
@@ -774,8 +792,11 @@ class Pilote:
                     elif x.get("verdict") == "faux":
                         script["phrases"][i] = ""
             script["phrases"] = [p for p in script["phrases"] if p]
-        if len(script["phrases"]) < (minimum if minimum is not None else self.cfg["format"]["phrases_min"] - 1):
+        if len(script["phrases"]) < minimum_phrases and not self.faits.get("impossible"):
             raise RuntimeError("faits impossibles à valider : sujet abandonné par prudence")
+        script["phrases"], reste = exigences.retirer_preuves(script["phrases"], minimum_phrases)
+        if reste:
+            self.faits["preuve_inventee"] = True
         return script
 
     # ------------------------------------------------------------------ 6-7. voix
@@ -949,11 +970,17 @@ class Pilote:
         liste_mots = "\n".join(f"{i} | {m['debut']:.2f}s | phrase {m['phrase'] + 1} | {m['mot']}"
                                for i, m in enumerate(mots))
         liste_imgs = "\n".join(f"{k} | phrase {x['phrase'] + 1} | {x['prompt'][:110]}" for k, x in enumerate(imgs))
-        edl = self._ask("monteur", f"Durée totale : {v['duree']:.2f} s\nMots forts suggérés par le scénariste : "
-                        f"{script.get('mots_forts', [])}\n\nMots (numéro | début | phrase | mot) :\n{liste_mots}\n\n"
-                        f"Images (numéro | phrase | description) :\n{liste_imgs}\n\n"
-                        f"Mouvements : {', '.join(montage.MOUVEMENTS)}\nTransitions : {', '.join(montage.TRANSITIONS)}\n"
-                        "Bruitages : auto, impact, riser, whoosh, glitch, aucun")
+        try:
+            edl = self._ask("monteur", f"Durée totale : {v['duree']:.2f} s\nMots forts suggérés par le scénariste : "
+                            f"{script.get('mots_forts', [])}\n\nMots (numéro | début | phrase | mot) :\n{liste_mots}\n\n"
+                            f"Images (numéro | phrase | description) :\n{liste_imgs}\n\n"
+                            f"Mouvements : {', '.join(montage.MOUVEMENTS)}\nTransitions : {', '.join(montage.TRANSITIONS)}\n"
+                            "Bruitages : auto, impact, riser, whoosh, glitch, aucun")
+        except CleRefusee:
+            raise
+        except Exception as e:  # noqa: BLE001  (07/12 : quota épuisé ≠ Short perdu, le code sait monter seul)
+            log(f"  ! monteur indisponible ({str(e)[:100]}) : montage de secours")
+            edl = {}
         self._sauve("montage_ia", edl)
         propre = montage.normaliser(edl, mots, [x["phrase"] for x in imgs], v["duree"] + 0.45, self.cfg)
         self._sauve("montage_final", propre)
@@ -969,21 +996,25 @@ class Pilote:
         try:
             qa = self._ask("controle_final", f"Titre écran : {script.get('titre_ecran')}\nTexte :\n"
                            + "\n".join(script["phrases"]), fichiers=[planche])
+            if qa.get("publier") is None:  # 07/12 : pas d'avis = contrôle non rendu
+                qa["ia_impossible"] = True
+            qa["publier"] = exigences.avis_publier(qa)
         except CleRefusee:
             raise
         except Exception as e:  # noqa: BLE001  (contrôles techniques déjà passés ci-dessus)
-            log(f"  ! contrôle final IA impossible ({str(e)[:100]}) : contrôles techniques seuls")
-            qa = {"publier": True, "note": None, "problemes": ["contrôle IA impossible (quota)"]}
+            log(f"  ! contrôle final IA impossible ({str(e)[:100]}) : vidéo retenue jusqu'au contrôle de Claude")
+            qa = {"publier": True, "ia_impossible": True, "note": None, "problemes": ["contrôle IA impossible (quota)"]}
         qa["technique"] = inf
         return qa
 
-    def textes(self, sujet: dict, script: dict, analyse: dict, credit: str) -> dict:
+    def textes(self, sujet: dict, script: dict, analyse: dict, credit: str, imgs: list[dict] | None = None) -> dict:
         try:  # audit n°6 : le Short est déjà rendu, il ne doit pas être perdu faute de community manager
-            t = self._ask("community_manager", f"Format : {sujet['format']}"
-                          + (f" (style {sujet['style']})" if sujet.get("style") else "") + f"\nSujet : {sujet.get('sujet')}\nSignal : "
-                          f"{sujet.get('signal')}\nTitre écran : {script.get('titre_ecran')}\nTexte :\n"
-                          + "\n".join(script["phrases"]) + f"\n\nLeçons de l'analyste : {analyse.get('lecons', [])}"
-                          + self._ctx("community_manager"))
+            demande = (f"Format : {sujet['format']}"
+                       + (f" (style {sujet['style']})" if sujet.get("style") else "") + f"\nSujet : {sujet.get('sujet')}\nSignal : "
+                       f"{sujet.get('signal')}\nTitre écran : {script.get('titre_ecran')}\nTexte :\n"
+                       + "\n".join(script["phrases"]) + f"\n\nLeçons de l'analyste : {analyse.get('lecons', [])}"
+                       + self._ctx("community_manager") + exigences.consigne_variete(self.histo, "short"))
+            t = self._titre_varie("community_manager", demande, self._ask("community_manager", demande), "short")
         except CleRefusee:
             raise
         except Exception as e:  # noqa: BLE001
@@ -993,9 +1024,10 @@ class Pilote:
         t["commentaire"] = str(t.get("commentaire") or "")
         titre = str(t.get("titre") or script.get("titre_ecran") or sujet.get("sujet") or "").strip()
         t["titre"] = titre_short(titre)
+        banque = imgs is None or any(str(x.get("media_id") or "").startswith(("pexels", "pixabay")) for x in imgs)
         t["description"] = (description_short(t.get("description", "")) + "\n\n" + (credit + "\n" if credit else "")
-                            + "Vidéos : Pexels et Pixabay (licences libres). Voix et certaines images générées par IA. "
-                            "Faits vérifiés.").strip()
+                            + ("Vidéos : Pexels et Pixabay (licences libres). " if banque else "")
+                            + "Voix et certaines images générées par IA.").strip()
         t["tags"] = [str(x)[:30] for x in (t.get("tags") if isinstance(t.get("tags"), list) else [])][:15]
         nom_serie = serie(self.cfg, sujet.get("style") or sujet.get("format", ""), False)  # satellite : série du style
         if nom_serie:
@@ -1012,6 +1044,24 @@ class Pilote:
                 t["description"] = lien_apres_accroche(t["description"], lien)
                 renvoi = RENVOI_AUTRE
         t["commentaire"] = commentaire_court(renvoi, t["commentaire"])  # 07/12 : une ligne + une question brève
+        return t
+
+    def _titre_varie(self, agent: str, demande: str, t: dict, type_: str) -> dict:
+        """Un 2e essai si le titre sort du même moule que les précédents (07/12, « contenu répétitif »)."""
+        recents = exigences.titres_recents(self.histo, type_)
+        raison = exigences.titre_repete(str(t.get("titre") or ""), recents)
+        if not raison:
+            return t
+        log(f"  titre refusé ({raison}) : « {t.get('titre')} »")
+        try:
+            autre = self._ask(agent, demande + f"\n\nTitre REFUSÉ : « {t.get('titre')} » ({raison}). "
+                              "Propose une autre construction.")
+            if autre.get("titre") and not exigences.titre_repete(str(autre["titre"]), recents):
+                return autre
+        except CleRefusee:
+            raise
+        except Exception as e:  # noqa: BLE001
+            log(f"  ! second titre impossible : {str(e)[:100]}")
         return t
 
     def horaire(self, creneau: int) -> str | None:
@@ -1082,7 +1132,7 @@ class Pilote:
                 self._sauve("controle_final", qa)
                 log(f"  contrôle final : {qa.get('note')}/10 {qa.get('problemes') or ''}")
             with self.etape("8/9 Community manager"):
-                meta = self.textes(sujet, script, analyse, credit)
+                meta = self.textes(sujet, script, analyse, credit, imgs)
                 meta["categorie"] = self.cfg["publication"]["categorie_youtube"]
                 self._sauve("textes", meta)
                 entree["titre"] = meta["titre"]
@@ -1098,7 +1148,9 @@ class Pilote:
                 else:
                     quand = self.horaire(creneau)
                     # 06/12 (Anthony) : sujet sensible = contrôle de Claude OBLIGATOIRE avant toute mise en ligne
-                    motifs = sensibles.detecter(self.cfg, entree.get("sujet"), meta, script)
+                    # 07/12 : et un contrôle qui n'a pas tourné n'est pas un feu vert
+                    motifs = sensibles.detecter(self.cfg, entree.get("sujet"), meta, script) + exigences.motifs_retenue(
+                        self.cfg, entree["date"], qa, None, self.faits, longue=False)
                     garde = bool(motifs)
                     vid = self.yt.televerser(final, meta, None if garde else quand, garder_prive=garde)
                     if self.yt.verrou:

@@ -467,6 +467,12 @@ controle_sensible:
   actif: true
   mots_en_plus: []               # mots à ajouter à la liste du code (sans accent ; « mot* » = tout mot qui commence ainsi)
 
+# --- Relecture avant publication (07/12, Anthony : ne pas être démonétisé) --------------------------------
+# Longues fabriquées à ces dates : gardées en PRIVÉ jusqu'au contrôle de Claude (même mécanisme que les sujets
+# sensibles). La date du 08/12 sert à essayer les nouvelles règles sur UNE vidéo avant de les laisser tourner seules.
+controle_publication:
+  dates_relecture: ["2026-12-08"]
+
 # --- Cap des sujets FIGÉ (Anthony, 01/12) -------------------------------------------------------------
 # Jusqu'au 14/12 inclus : aucune règle automatique (stratège, autopsie, expert…) ne change le choix des
 # sujets, et le bilan garde sujets_porteurs / a_eviter ci-dessous. Au bilan du dimanche 13/12, Claude juge sur les longues de plus de 72 h

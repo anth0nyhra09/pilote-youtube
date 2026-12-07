@@ -128,6 +128,7 @@ def mettre_en_attente(cfg: dict | None, entree: dict, motifs: list[str], *, meta
             "Aucun symbole interdit (croix gammée, etc.) dans les images, la miniature ni le titre.",
             "Aucune image de personne réelle présentée comme authentique si elle est reconstituée par l'IA.",
             "Titre et miniature tiennent leur promesse (pas de « secret » ou de « caché » sans preuve).",
+            "Faits : l'événement central et les chiffres sont-ils confirmés par une source fiable ?",
             "Pas de contenu pouvant être limité par les annonceurs : détails violents, victimes, propos choquants.",
         ],
     }
@@ -147,7 +148,7 @@ def mettre_en_attente(cfg: dict | None, entree: dict, motifs: list[str], *, meta
     entree["controle_claude"] = {"etat": "en_attente", "motifs": motifs, "dossier": f"data/controle_claude/{vid}",
                                  "depuis": fiche["cree_le"]}
     entree.pop("publication", None)  # jamais de date de mise en ligne tant que Claude n'a pas validé
-    log(f"  🛑 sujet sensible ({', '.join(motifs)}) : vidéo en PRIVÉ, en attente du contrôle de Claude → {dossier}")
+    log(f"  🛑 vidéo en PRIVÉ ({', '.join(motifs)}), en attente du contrôle de Claude → {dossier}")
     return fiche
 
 
@@ -202,6 +203,6 @@ def appliquer_decisions(histo: list[dict], decisions: list[dict], yt=None,
 
 
 def message_attente(titre: str, motifs: list[str], url: str | None) -> str:
-    return (f"🛑 CONTRÔLE DE CLAUDE REQUIS : « {titre} »\nMots sensibles : {', '.join(motifs)}\n"
+    return (f"🛑 CONTRÔLE DE CLAUDE REQUIS : « {titre} »\nMotifs : {', '.join(motifs)}\n"
             f"La vidéo est en PRIVÉ, sans date de sortie ({url or 'lien à venir'}). Elle ne sortira qu'après "
             "relecture par Claude : ouvre une conversation Claude et écris « contrôle ».")

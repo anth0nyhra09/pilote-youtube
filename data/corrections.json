@@ -89,5 +89,72 @@
     "statut": "prive",
     "raison": "07/12 : fait faux (Notre-Dame « sauvée » d'un incendie en 1914 ; la Ville de Paris dit « légèrement endommagée »). Retenu par Claude avant sa sortie de 18 h 30.",
     "fait": "2026-12-07"
+  },
+  {
+    "video_id": "uncTDv-BVeM",
+    "raison": "07/12 : événement central grossi (Ville de Paris : « légèrement endommagée »)",
+    "remplacer": [
+      [
+        "l'incendie de 1914 que l'histoire a oublié",
+        "la bombe de 1914 que l'histoire a oubliée"
+      ],
+      [
+        " Faits vérifiés avant publication.",
+        ""
+      ]
+    ],
+    "debut": "Rectificatif (07/12/2026) : le 11 octobre 1914, la bombe allemande n'a que légèrement endommagé Notre-Dame (source : Ville de Paris). Cette vidéo exagère l'incendie et le risque d'effondrement."
+  },
+  {
+    "video_id": "0-LEeu2unok",
+    "raison": "07/12 : même erreur, bande-annonce",
+    "remplacer": [
+      [
+        "l'incendie secret de 1914",
+        "la bombe oubliée de 1914"
+      ],
+      [
+        " Faits vérifiés.",
+        ""
+      ]
+    ],
+    "debut": "Rectificatif (07/12/2026) : le 11 octobre 1914, la bombe allemande n'a que légèrement endommagé Notre-Dame (source : Ville de Paris). Cette vidéo exagère l'incendie et le risque d'effondrement."
+  },
+  {
+    "video_id": "jEHA7MIvEE4",
+    "raison": "07/12 : aucune source pour Paris ; l'épisode documenté est à Reims",
+    "remplacer": [
+      [
+        "le drapeau secret",
+        "le drapeau, vraiment ?"
+      ],
+      [
+        " Faits vérifiés.",
+        ""
+      ]
+    ],
+    "debut": "Rectificatif (07/12/2026) : nous n'avons trouvé aucune source pour un drapeau de la Croix-Rouge hissé sur Notre-Dame de Paris en 1914. L'épisode documenté concerne la cathédrale de Reims."
+  },
+  {
+    "video_id": "7nRPgXbfI3s",
+    "raison": "07/12 : la cage de Louis XI a été détruite en 1777, avant la Révolution",
+    "remplacer": [
+      [
+        " Faits vérifiés avant publication.",
+        ""
+      ]
+    ],
+    "debut": "Rectificatif (07/12/2026) : la cage de Louis XI a été détruite en 1777, avant la Révolution. Elle n'était donc plus là quand le Mont est devenu une prison."
+  },
+  {
+    "video_id": "xesjxtFBEyA",
+    "raison": "07/12 : thèse présentée comme prouvée + remarque d'un spectateur",
+    "remplacer": [
+      [
+        " Faits vérifiés avant publication.",
+        ""
+      ]
+    ],
+    "debut": "Précisions (07/12/2026) : l'opérateur radio travaillait pour la compagnie Marconi et communiquait en morse. Que le navire ait été condamné par ses cloisons est une thèse, pas une certitude prouvée."
   }
 ]
