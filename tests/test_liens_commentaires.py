@@ -28,8 +28,9 @@ HISTO = [
     {"type": "short", "statut": "publiee", "video_id": "SH1", "titre": "Short 1"},
     {"type": "short", "statut": "publiee", "video_id": "SH2", "titre": "Short 2"},
 ]
-MEME = "▶ La vidéo complète « Titanic : la faille » 👉 #FaitsCachesTitanic ou @faits.caches"
-DERNIER = "▶ Le dernier dossier complet du Gardien « Titanic : la faille » 👉 #FaitsCachesTitanic ou @faits.caches"
+# 07/12 14 h 36 : la page du hashtag s'ouvre VIDE chez Anthony → mention seule, même si la longue a un hashtag
+MEME = "▶ La vidéo complète « Titanic : la faille » est sur @faits.caches"
+DERNIER = "▶ Le dernier dossier complet du Gardien « Titanic : la faille » est sur @faits.caches"
 
 
 def commentaire(sujet: dict) -> str:
@@ -110,6 +111,10 @@ verifie(YTDesc.appels == [("L2", "#FaitsCachesMontSaintMichel"), ("L4", "#FaitsC
         f"description des longues en ligne seulement ({YTDesc.appels})")
 verifie(sans[0].get("hashtag") == "#FaitsCachesMontSaintMichel" and "hashtag" not in sans[2] and rate == ["L4"],
         "hashtag noté seulement quand la description l'a reçu")
+
+verifie(agents_plus.commentaire_sans_lien(
+    "▶ La vidéo complète « Titanic : la faille » 👉 #FaitsCachesTitanic ou @faits.caches", HISTO) == MEME,
+    "hashtag déjà posté en commentaire : retiré")
 
 print("\n" + (f"{len(echecs)} échec(s)" if echecs else "tout est bon"))
 sys.exit(1 if echecs else 0)

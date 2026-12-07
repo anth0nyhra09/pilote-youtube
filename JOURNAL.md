@@ -885,3 +885,9 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   anciennes par l'outil `liens-commentaires`) ; commentaires des Shorts (nouveaux et en ligne) : « 👉 #hashtag ou @faits.caches ».
 - Pas vérifié : que la page du hashtag affiche la longue (indexation YouTube, quelques heures possibles) → Anthony teste d'un
   toucher. Si ça ne marche pas : garder la seule mention @faits.caches. Tests unitaires, simulations `test` et `test-longue` OK.
+
+## 07/12/2026 (14 h 36) — Hashtag : page vide, retiré des commentaires
+- Essai d'Anthony (capture) : toucher le hashtag ouvre « Rien ici pour le moment ». Erreur de Claude : appliqué aux 6
+  commentaires sans essai préalable. Cause non établie (indexation en cours ou hashtag trop neuf).
+- Fait : commentaires (en ligne et futurs) = « titre est sur @faits.caches ». La mention n'est pas encore vérifiée
+  (Anthony doit la toucher). Hashtags laissés dans les descriptions des longues : à réessayer ce soir depuis la longue.

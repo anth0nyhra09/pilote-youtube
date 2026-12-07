@@ -149,6 +149,9 @@ def lien_vers_longue(cfg: dict, histo: list[dict]) -> str:
 # (support.google.com/youtube/answer/13748639). Chaque longue a SON hashtag dans sa description (aucun Short ne le
 # porte) : la page du hashtag mène à elle. h["hashtag"] n'est noté que si la description l'a reçu.
 MENTION = "@faits.caches"
+# 07/12 14 h 36 : page du hashtag VIDE (« Rien ici pour le moment ») → hors des commentaires tant qu'un essai réel
+# n'a pas montré la longue sur cette page.
+HASHTAG_EN_COMMENTAIRE = False
 LIGNE_RENVOI = re.compile(r"^(?:▶ )?(La vidéo complète|Le dernier dossier complet du Gardien)"
                           r"(?= est ici| est sur la chaîne| :| «).*$", re.MULTILINE)
 
@@ -172,7 +175,7 @@ def commentaire_sans_lien(texte: str, histo: list[dict]) -> str:
         if not h:
             return m.group(0)
         debut = f"▶ {m.group(1)} « {h.get('titre')} »"
-        return f"{debut} 👉 {h['hashtag']} ou {MENTION}" if h.get("hashtag") else f"{debut} est sur {MENTION}"
+        return f"{debut} 👉 {h['hashtag']} ou {MENTION}" if HASHTAG_EN_COMMENTAIRE and h.get("hashtag") else f"{debut} est sur {MENTION}"
 
     return LIGNE_RENVOI.sub(renvoi, texte or "")
 

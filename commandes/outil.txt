@@ -1,2 +1,2 @@
 liens-commentaires
-07/12/2026 14h30 : hashtag cliquable des longues dans les commentaires des Shorts
+07/12/2026 14h40 : retrait du hashtag (page vide) des commentaires
