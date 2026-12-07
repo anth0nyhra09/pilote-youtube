@@ -25,7 +25,7 @@
 ## Ce qu'on sait déjà (mis à jour le 30/11/2026)
 - **Les 4 premiers Shorts (été 98, tour Eiffel, gladiateur, Black Friday 1961, du 16 au 20/11) sont EXCLUS de toute
   analyse** (Anthony, 30/11 : faits avec un ancien modèle qui n'est plus utilisé). Marqués `"ignorer": true` dans
-  data/historique.json ; le code les filtre (`ids_ignores()` : bilan, statisticien, autopsie, analyste, expériences).
+  data/historique.json ; le code les filtre (`ids_ignores()` : bilan, statisticien, autopsie, expériences).
   Ils ne comptent que dans les totaux de la chaîne (abonnés, vues). Aucune règle ne doit s'appuyer sur eux.
 - Le Short « avant/après » Tunnel : 12 vues après quelques heures mais ~6 abonnés le jour même → ne jamais juger une
   vidéo trop jeune (Shorts 24 h, longues 72 h depuis le 02/12). Aucun format n'est encore prouvé avec le pilote actuel.
@@ -165,8 +165,8 @@
 
 ## Business (exigence d'Anthony, 29/11) : la chaîne est une entreprise
 - Finalité : le PROFIT. Pas de profit = fin du projet. Coûts = 0 € (tout gratuit), donc tout euro gagné est du profit.
-- Agent `business_manager` (pipeline/business.py, prompts/business_manager.md), lancé dans le bilan du dimanche soir ou
-  seul (`python main.py business`, outil `business`) : tableau de bord, prévisions, jalons go/no-go, verdict
+- Agent `business_manager` (pipeline/business.py, prompts/business_manager.md), lancé dans le premier bilan du dimanche
+  du mois (`business.jours_entre_decisions`, Anthony 07/12 ; chiffres du code les autres dimanches) ou seul (`python main.py business`, outil `business`) : tableau de bord, prévisions, jalons go/no-go, verdict
   (accélérer / continuer / pivoter / arrêter), priorités → `data/strategie.json` (`priorites_business`), demandes
   à Anthony → Telegram. Données : `data/business/` (tableau.json, decisions.json, revenus.json saisis par Claude).
 - Jalons et sources de revenus : `config.yaml` → `business`. Jalons validés le 29/11 (« le plus rapide faisable ») :
@@ -202,21 +202,28 @@
   chaque côté : Shorts 24 h, longues 72 h). **Tout changement important = une expérience ajoutée là.**
 - Vidéos longues : courbe de rétention (encore là à 30 s, mi-vidéo, fin, décrochages au chapitre près grâce à
   `chapitres_debuts` dans l'historique) + sources des vues. Lancé dans le bilan du dimanche soir ou seul (outil `statisticien`).
-- **Aussi juste avant chaque production** (Anthony, 29/11) : étape 1 de chaque Short et vidéo longue, chiffres relus
-  à l'instant sur YouTube, ses actions passent aux agents de la vidéo (`statistiques.avant_production`). Il n'ajoute
-  des règles au carnet qu'au bilan du dimanche soir.
+- **Le dimanche seulement** (Anthony, 07/12, remplace le passage avant chaque production du 29/11 :
+  `statistiques.avant_production: false`). Avant une vidéo, le CODE relit les chiffres et choisit le format
+  (`choisir_format`, 0 requête).
 
-## Expert algorithme YouTube (Anthony, 30/11 : « un expert qui aide tous les autres agents à faire les bons choix »)
-- `pipeline/algorithme.py` + `prompts/expert_algorithme.md` + savoir `data/connaissances/algorithme.json` (principes
+## Agents (Anthony, 07/12 : « ok fait tout » — 37 → 31)
+- Supprimés : Analyste (format choisi par le code), Coach, Traducteur, Programmateur de séries (plus de calendrier de
+  sujets imposé : ils partent des tendances).
+- Fusionnés : Décortiqueur → Autopsie ; Expert algorithme → Stratège.
+- Gardés : Vérificateur, tous les contrôles, versions Short et longue séparées. Ne pas recréer un agent retiré sans
+  sa demande. Test : `tests/test_agents.py`.
+
+## Algorithme YouTube, lu par le Stratège (Anthony, 30/11 : « un expert qui aide tous les autres agents à faire les bons choix »)
+- `pipeline/algorithme.py` + `prompts/stratege.md` + savoir `data/connaissances/algorithme.json` (principes
   OFFICIELS datés et sourcés, « constatés » ou « internes » ; à tenir à jour par Claude à chaque bilan).
 - Code (0 requête) : vues ENGAGÉES vs publiques, heures réelles (estimatedMinutesWatched), surfaces par vidéo, mots tapés
   en recherche, vidéos voisines (Suggestions), vitesse jour par jour (2e vague), public, dispersion de la ligne, titres
   au même moule, impressions + taux de clic (API YouTube Reporting, rapports « Reach »). → `data/algorithme/signaux.json`.
-- IA (1 requête, bilan du dimanche soir avant le Stratège, ou outil `algorithme`) → `data/algorithme/analyse.json` : diagnostic,
+- IA (dans la requête du Stratège au bilan du dimanche soir, ou outil `algorithme`) → `data/algorithme/analyse.json` : diagnostic,
   subtilités, consignes PAR AGENT (arrivent dans le contexte de l'agent visé via `identite.contexte_agents`, périmées
   après 14 jours), risques, expériences proposées, 2 demandes à Anthony au plus. Ne bloque jamais une vidéo.
 - **Pièges de mesure à connaître** (vérifiés le 30/11) : depuis le 24/08/2026 les vues publiques comptent dès la 1re
-  image ; durée moyenne, rétention, clic et YPP sont en vues ENGAGÉES → « vues × durée moyenne » SURESTIME les heures. **Corrigé le 02/12/2026** : Statisticien, Analyste, Autopsie utilisent les minutes réellement regardées
+  image ; durée moyenne, rétention, clic et YPP sont en vues ENGAGÉES → « vues × durée moyenne » SURESTIME les heures. **Corrigé le 02/12/2026** : Statisticien et Autopsie utilisent les minutes réellement regardées
   (`estimatedMinutesWatched`) et les abonnés/1 000 vues ENGAGÉES (`vues_engagees`, `minutes_regardees`, une seule base par
   tableau) ; le Relanceur reste en vues publiques (décision d'Anthony).
   Source « SUBSCRIBER » de l'API = Accueil + fil Abonnements, PAS les abonnés. subscribersGained par vidéo = abonnements
@@ -243,7 +250,7 @@
 - `commentaires.yml` : le Gardien répond aux commentaires 2 fois par jour (10 h 13, 21 h 29), 15 réponses/jour
   au plus, spam ignoré, cas délicats signalés à Anthony sur Telegram (`data/commentaires.json`, prompt `repondeur`).
   L'API ne permet ni « j'aime » ni cœur sur un commentaire : c'est Anthony, dans l'appli YouTube Studio.
-- `bilan.yml` : bilan du dimanche, lancé par `reveil.yml` à l'issue du Short (vers 18 h 45, filet 21 h 15) (stats, Statisticien, Autopsie, Coach, Décortiqueur, Expert algorithme, Stratège → Telegram) ; un push de
+- `bilan.yml` : bilan du dimanche, lancé par `reveil.yml` à l'issue du Short (vers 18 h 45, filet 21 h 15) (stats, Statisticien, Autopsie, Stratège, Business une fois par mois → Telegram) ; un push de
   `data/bilan/message.md` envoie ce message sur Telegram.
 - `reveil.yml` (appelé toutes les 15 min par cron-job.org) lance les créneaux à l'heure ; `premier_commentaire.yml` poste
   le premier commentaire juste après la sortie.

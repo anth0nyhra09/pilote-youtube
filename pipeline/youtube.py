@@ -640,31 +640,6 @@ class YouTube:
             log(f"  ! sous-titres non envoyés : {str(e)[:150]}")
             return False
 
-    def localiser(self, video_id: str, loc: dict[str, dict]) -> bool:
-        """Titres/descriptions traduits (le Traducteur, 30/11). La langue par défaut (fr) est fixée à l'envoi."""
-        try:
-            it = self._get("videos", part="snippet,localizations", id=video_id).get("items") or []
-            if not it:
-                return False
-            sn = it[0]["snippet"]
-            corps = {"id": video_id,
-                     "snippet": {k: sn[k] for k in ("title", "description", "tags", "categoryId", "defaultLanguage",
-                                                     "defaultAudioLanguage") if k in sn},
-                     "localizations": {**(it[0].get("localizations") or {}),
-                                       **{k: {**v, "title": propre(v.get("title"))[:100],
-                                              "description": octets(propre(v.get("description")))} for k, v in loc.items()}}}
-            corps["snippet"].setdefault("defaultLanguage", "fr")
-            r = requests.put(f"{API}/videos", params={"part": "snippet,localizations"}, headers=self._h(),
-                             json=corps, timeout=30)
-            if r.status_code >= 300:
-                log(f"  ! traductions refusées ({r.status_code}) : {r.text[:200]}")
-                return False
-            log(f"  ✓ traductions : {', '.join(loc)}")
-            return True
-        except Exception as e:  # noqa: BLE001
-            log(f"  ! traductions : {str(e)[:150]}")
-            return False
-
     def changer_titre(self, video_id: str, titre: str) -> bool:
         """Nouveau titre (le Relanceur). On renvoie le snippet complet, comme l'exige l'API."""
         if mock_mode():

@@ -91,7 +91,7 @@ jobs:
           echo "Commande : $CMD $FORCER"
           python main.py $CMD $FORCER
 
-      - name: Mémoriser l'historique (sert à l'analyste et aux quotas)
+      - name: Mémoriser l'historique (sert au choix du format et aux quotas)
         if: always()
         run: |
           git config user.name "pilote-youtube"

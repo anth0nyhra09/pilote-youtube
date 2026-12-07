@@ -118,9 +118,13 @@ def videos_de_la_chaine(yt: YouTube, histo: list[dict], chaine_id: str | None) -
     return sorted(out, key=lambda v: v.get("publie", ""))
 
 
-def autopsie(g: Gemini, videos: list[dict]) -> dict:
-    """Pourquoi telle vidéo a cartonné et telle autre non : l'Autopsiste regarde la meilleure et la moins bonne."""
-    if len(videos) < 2:
+def autopsie(g: Gemini, videos: list[dict], conc: dict | None = None) -> dict:
+    """Ce qui marche, chez nous et chez les autres (07/12 : Autopsie + Décortiqueur réunis) : une seule requête qui
+    regarde notre meilleure et notre moins bonne vidéo, puis le début de 2 gros succès concurrents jamais analysés."""
+    techniques = SAVOIR / "techniques.json"
+    deja = _lire(techniques, {"vues": [], "analyses": []})
+    rivales = [x for x in (conc or {}).get("longues", []) if x["id"] not in deja["vues"]][:2]
+    if len(videos) < 2 and not rivales:
         return {}
     # Leçon du 29/11 : jamais de conclusion sur une vidéo de moins de 72 h (le Short Tunnel avait été jugé
     # « échec » à 12 vues, puis « 1 222 vues/jour » le lendemain : deux règles fausses).
@@ -147,16 +151,30 @@ def autopsie(g: Gemini, videos: list[dict]) -> dict:
             else:  # heures RÉELLES (estimatedMinutesWatched), plus « vues × durée moyenne » (surestimé, 02/12)
                 tri = sorted(du_type, key=lambda v: -(v.get("minutes_regardees") or 0))
             for v in (tri[0], tri[-1]):
-                a_regarder.append((f"https://www.youtube.com/watch?v={v['id']}", 0, min(v.get("duree_s") or 60, 180)))
+                a_regarder.append((f"https://www.youtube.com/watch?v={v['id']}", 0, min(v.get("duree_s") or 60, 90)))
+    nos_videos = "Vidéos de la chaîne (type | titre | série | durée | vues) :\n" + lignes
+    liste_rivales = "\n".join(f"- « {x['titre']} » — {x['chaine']} — {x['vues']} vues" for x in rivales)
     try:
-        r = g.ask_json("autopsie", prompt("autopsie"), "Vidéos de la chaîne (type | titre | série | durée | vues) :\n"
-                       + lignes + "\n\nTu as regardé, dans l'ordre : meilleur Short, moins bon Short, puis meilleure "
-                       "et moins bonne vidéo longue (s'il y en a assez).", videos=a_regarder[:4], temperature=0.3)
+        r = g.ask_json("autopsie", prompt("autopsie"), nos_videos
+                       + f"\n\nTu as regardé D'ABORD {len(a_regarder[:4])} vidéo(s) de NOTRE chaîne (meilleur Short, "
+                       "moins bon Short, puis meilleure et moins bonne longue, s'il y en a assez)"
+                       + (f", PUIS le début de {len(rivales)} succès CONCURRENTS :\n{liste_rivales}" if rivales else "."),
+                       videos=a_regarder[:4] + [(f"https://www.youtube.com/watch?v={x['id']}", 0, 90) for x in rivales],
+                       temperature=0.3)
+        analysees = rivales
     except Exception as e:  # noqa: BLE001
         log(f"  ! autopsie avec vidéos impossible ({str(e)[:120]}), autopsie sur les chiffres seuls")
-        r = g.ask_json("autopsie", prompt("autopsie"), "Vidéos de la chaîne :\n" + lignes
-                       + "\n\n(Tu n'as pas pu regarder les vidéos : raisonne sur les chiffres et les titres.)",
-                       temperature=0.3)
+        r = g.ask_json("autopsie", prompt("autopsie"), nos_videos
+                       + "\n\n(Tu n'as pas pu regarder les vidéos : raisonne sur les chiffres et les titres ; "
+                       "« principes_concurrents » vide.)", temperature=0.3)
+        analysees = []
+    principes = [str(p) for p in r.get("principes_concurrents") or [] if str(p).strip()]
+    if analysees and principes:
+        deja["analyses"] = (deja["analyses"] + [{"principes": principes, "le": dt.date.today().isoformat(),
+                                                 "video": " | ".join(x["titre"] for x in analysees)}])[-15:]
+        deja["vues"] = (deja["vues"] + [x["id"] for x in analysees])[-300:]
+        sur_disque(techniques).write_text(json.dumps(deja, ensure_ascii=False, indent=2), encoding="utf-8")
+        log(f"  autopsie : {len(principes)} principe(s) tiré(s) de {len(analysees)} succès concurrent(s)")
     f = SAVOIR / "autopsies.json"
     base = _lire(f, {"autopsies": []})
     base["autopsies"] = (base["autopsies"] + [{**r, "le": dt.date.today().isoformat()}])[-12:]
@@ -199,63 +217,6 @@ def concurrents(yt: YouTube, cfg: dict) -> dict:
             "chaines_recurrentes": sorted((f for f in freq.values() if f["succes"] >= 2), key=lambda f: -f["succes"])[:10]}
 
 
-def coach(yt: YouTube, g: Gemini, cfg: dict) -> list[dict]:
-    """Le Coach regarde des vidéos récentes sur la croissance d'une chaîne et en tire des tactiques."""
-    f = SAVOIR / "croissance.json"
-    base = _lire(f, {"vues": [], "tactiques": []})
-    candidates = []
-    for q in cfg.get("coach", {}).get("requetes", []):
-        try:
-            candidates += yt.recherche(q, 150, "medium", 8)
-        except Exception as e:  # noqa: BLE001
-            log(f"  ! coach, recherche « {q} » : {str(e)[:120]}")
-    candidates = [v for v in sorted(candidates, key=lambda v: -v["vues_par_jour"]) if v["id"] not in base["vues"]]
-    nouvelles = []
-    for v in candidates[: cfg.get("coach", {}).get("videos_par_semaine", 2)]:
-        base["vues"].append(v["id"])
-        try:
-            r = g.ask_json("coach", prompt("coach"), f"Vidéo regardée : « {v['titre']} » ({v['chaine']}, "
-                           f"{v['vues']} vues)", videos=[(v["url"].replace("youtu.be/", "www.youtube.com/watch?v="),
-                                                           0, min(v.get("duree_s") or 900, 900))], temperature=0.3)
-        except Exception as e:  # noqa: BLE001
-            log(f"  ! coach, vidéo {v['id']} : {str(e)[:150]}")
-            continue
-        for t in r.get("tactiques", []) if r.get("video_utile", True) else []:
-            if isinstance(t, dict) and t.get("tactique"):
-                t["source"] = f"{v['titre']} — {v['url']}"
-                t["le"] = dt.date.today().isoformat()
-                nouvelles.append(t)
-        log(f"  coach : « {v['titre'][:60]} » → {len(r.get('tactiques', []))} tactique(s)")
-    base["tactiques"] = (base["tactiques"] + nouvelles)[-40:]
-    base["vues"] = base["vues"][-200:]
-    sur_disque(f).write_text(json.dumps(base, ensure_ascii=False, indent=2), encoding="utf-8")
-    return nouvelles
-
-
-def decortiquer(g: Gemini, conc: dict, n: int = 3) -> list[dict]:
-    """Le Décortiqueur regarde le début des plus gros succès concurrents de la semaine."""
-    f = SAVOIR / "techniques.json"
-    base = _lire(f, {"vues": [], "analyses": []})
-    nouvelles = []
-    for v in [x for x in conc.get("longues", []) if x["id"] not in base["vues"]][:n]:
-        base["vues"].append(v["id"])
-        try:
-            r = g.ask_json("decortiqueur", prompt("decortiqueur"),
-                           f"Vidéo : « {v['titre']} » — {v['chaine']} — {v['vues']} vues ({v['vues_par_jour']}/jour), "
-                           f"{v['duree_s'] // 60} min", videos=[(f"https://www.youtube.com/watch?v={v['id']}", 0, 180)],
-                           temperature=0.3)
-        except Exception as e:  # noqa: BLE001
-            log(f"  ! décortiqueur, vidéo {v['id']} : {str(e)[:150]}")
-            continue
-        r.update(video=v["titre"], chaine=v["chaine"], url=v["url"], le=dt.date.today().isoformat())
-        nouvelles.append(r)
-        log(f"  décortiqueur : « {v['titre'][:60]} » analysée")
-    base["analyses"] = (base["analyses"] + nouvelles)[-15:]
-    base["vues"] = base["vues"][-300:]
-    sur_disque(f).write_text(json.dumps(base, ensure_ascii=False, indent=2), encoding="utf-8")
-    return nouvelles
-
-
 def _ligne_video(v: dict) -> str:
     d = f"{v['duree_s'] // 60} min" if v.get("duree_s", 0) >= 90 else f"{v.get('duree_s', 0)} s"
     ret = f" | {v['retention_pct']} % regardé, +{v.get('abonnes_gagnes', 0)} abonnés" if "retention_pct" in v else ""
@@ -286,7 +247,6 @@ def lancer(cfg: dict) -> int:
     sur_disque(STATS / "dernier.json").write_text(texte, encoding="utf-8")
     log(f"  statistiques enregistrées : {nom.name}")
 
-    # le Coach et le Décortiqueur regardent des vidéos (Gemini sait analyser une vidéo YouTube publique)
     g = Gemini(cfg, Compteur(0))
     log("▶ Statisticien")
     stat: dict = {}
@@ -299,28 +259,28 @@ def lancer(cfg: dict) -> int:
     autopsie_r: dict = {}
 
     def faire_autopsie():
-        autopsie_r.update(autopsie(g, rapport.get("videos") or []))
+        autopsie_r.update(autopsie(g, rapport.get("videos") or [], rapport.get("concurrents") or {}))
 
-    for nom_agent, fn in (("Autopsie", faire_autopsie), ("Coach croissance", lambda: coach(yt, g, cfg)),
-                          ("Décortiqueur", lambda: decortiquer(g, rapport.get("concurrents") or {}))):
-        log(f"▶ {nom_agent}")
-        try:
-            fn()
-        except Exception as e:  # noqa: BLE001
-            log(f"  ! {nom_agent} : {str(e)[:150]}")
+    log("▶ Autopsie (nos vidéos et les concurrents)")
+    try:
+        faire_autopsie()
+    except Exception as e:  # noqa: BLE001
+        log(f"  ! autopsie : {str(e)[:150]}")
 
-    # Expert algorithme (30/11) : ce que l'algorithme « voit » de chaque vidéo → consignes par agent, lues par le Stratège
-    algo: dict = {}
+    # 07/12 : l'Expert algorithme est fondu dans le Stratège. Le CODE lit d'abord les signaux, le Stratège fait le reste.
+    signaux_algo: dict = {}
     if (cfg.get("algorithme") or {}).get("actif", True):
-        log("▶ Expert algorithme YouTube")
+        log("▶ Signaux de l'algorithme YouTube")
         try:
             from . import algorithme
 
             ch0 = rapport.get("chaine") or {}
-            algo = algorithme.lancer(cfg, g, yt, rapport.get("videos"), histo,
-                                     {k: ch0.get(k) for k in ("monetisation", "semaine", "28_jours", "sources_trafic_28j")})
+            signaux_algo = algorithme.preparer(cfg, yt, rapport.get("videos"), histo,
+                                               {k: ch0.get(k) for k in ("monetisation", "semaine", "28_jours",
+                                                                        "sources_trafic_28j")})
         except Exception as e:  # noqa: BLE001
-            log(f"  ! expert algorithme : {str(e)[:150]}")
+            log(f"  ! signaux de l'algorithme : {str(e)[:150]}")
+    algo: dict = {}
 
     # stratégie de la semaine
     ancienne = STRATEGIE.read_text(encoding="utf-8") if STRATEGIE.exists() else "(aucune)"
@@ -343,11 +303,7 @@ def lancer(cfg: dict) -> int:
                + "\n\n# Statisticien (chiffres exacts et verdicts)\n" + json.dumps(
                    stat.get("interpretation") or {}, ensure_ascii=False)[:2500]
                + "\n\n# Autopsie (meilleure contre moins bonne vidéo)\n" + json.dumps(autopsie_r, ensure_ascii=False)[:2000]
-               + "\n\n# Expert algorithme YouTube (lecture des signaux : surfaces, vues engagées, voisinage, risques ; "
-               "NB : la source « SUBSCRIBER » = Accueil + fil Abonnements, pas les abonnés)\n" + json.dumps(
-                   {k: algo.get(k) for k in ("diagnostic", "lecture_surfaces", "subtilites", "consignes", "risques",
-                                             "mots_cles")}, ensure_ascii=False)[:3500]
-               + "\n\n# Ce qu'ont appris le Coach et le Décortiqueur\n" + connaissances_texte()
+               + "\n\n# Principes tirés des succès concurrents\n" + connaissances_texte()
                + "\n\n# Carnet de leçons\n" + (lecons_texte() or "(vide)")
                + "\n\n# Échecs des 14 derniers jours\n" + "\n".join(
                    f"- {h.get('date')} {h.get('type')} « {h.get('sujet') or h.get('titre')} » : {h.get('statut')} — "
@@ -355,18 +311,36 @@ def lancer(cfg: dict) -> int:
                    if h.get("statut") in ("echec", "bloquee") and h.get("date", "") >= (
                        dt.date.today() - dt.timedelta(days=14)).isoformat())
                + f"\n\n# Stratégie précédente\n{ancienne[:2500]}")
+    systeme = prompt("stratege")
+    if signaux_algo:
+        from . import algorithme
+
+        demande += "\n\n# Signaux de l'algorithme YouTube\n" + signaux_algo["texte"][:14000]
+        systeme += "\n\n" + algorithme.savoir_texte()
+    log("▶ Stratège")
     try:
-        s = g.ask_json("stratege", prompt("stratege"), demande, temperature=0.5)
+        s = g.ask_json("stratege", systeme, demande, temperature=0.4)
     except Exception as e:  # noqa: BLE001
         log(f"  ! stratège indisponible : {str(e)[:150]}")
         s = {}
+    if s and signaux_algo:
+        from . import algorithme
+
+        try:
+            partie = {k: s.pop(k) for k in algorithme.CLES_ANALYSE if k in s}
+            algo = algorithme.appliquer(partie, signaux_algo["signaux"])
+        except Exception as e:  # noqa: BLE001
+            log(f"  ! consignes aux agents : {str(e)[:150]}")
     if s:
         s["semaine"] = rapport["date"]
         n = ajouter_lecons(s.get("regles_apprises"), "stratège (bilan du lundi)")
         log(f"  carnet de leçons : {n} règle(s) ajoutée(s)")
         if STRATEGIE.exists():  # on garde les consignes écrites par le bilan Claude
             try:
-                s.setdefault("consignes", json.loads(ancienne).get("consignes", []))
+                avant = json.loads(ancienne)
+                s["consignes"] = avant.get("consignes", [])
+                if avant.get("priorites_business"):  # le Business manager ne passe plus qu'une fois par mois
+                    s["priorites_business"] = avant["priorites_business"]
             except Exception:  # noqa: BLE001
                 pass
         gel = gel_sujets(cfg)  # Anthony, 01/12 : cap des sujets figé (sujets très connus, pas de niche)
@@ -377,28 +351,14 @@ def lancer(cfg: dict) -> int:
             log(f"  choix des sujets figé jusqu'au {gel.get('jusqu_au')} (Anthony) : sujets porteurs / à éviter gardés")
         sur_disque(STRATEGIE).write_text(json.dumps(s, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    # programmateur de séries (30/11) : les 3 prochains épisodes de vidéos longues, lus par le veilleur long
-    calendrier: dict = {}
-    if ((cfg.get("agents_plus") or {}).get("series") or {}).get("actif", True):
-        log("▶ Programmateur de séries")
-        try:
-            from .agents_plus import programmer_series
-
-            base = s or _lire(STRATEGIE, {})
-            calendrier = programmer_series(cfg, g, histo, base)
-            if calendrier.get("episodes"):
-                base["calendrier_series"] = calendrier
-                sur_disque(STRATEGIE).write_text(json.dumps(base, ensure_ascii=False, indent=2), encoding="utf-8")
-        except Exception as e:  # noqa: BLE001
-            log(f"  ! programmateur de séries : {str(e)[:150]}")
-
-    # business manager : la chaîne gérée comme une entreprise (verdict, jalons, revenus, diversification)
-    log("▶ Business manager")
+    # business manager : 1 fois par mois (07/12) ; les autres dimanches, le tableau de bord seul, calculé par le code
     business_d: dict = {}
     try:
         from . import business
 
-        business_d = business.lancer(cfg, g)
+        du_mois = business.a_faire(cfg)
+        log("▶ Business manager" if du_mois else "▶ Tableau de bord (Business manager : une fois par mois)")
+        business_d = business.lancer(cfg, g if du_mois else None)
     except Exception as e:  # noqa: BLE001
         log(f"  ! business manager : {str(e)[:150]}")
 
@@ -443,9 +403,6 @@ def lancer(cfg: dict) -> int:
             lignes += business.message(business_d)
         except Exception as e:  # noqa: BLE001
             log(f"  ! message business : {str(e)[:150]}")
-    if calendrier.get("episodes"):
-        lignes += ["", "🗓 Prochains dossiers : " + " | ".join(
-            f"{e.get('jour')} : {e.get('sujet')}" for e in calendrier["episodes"])]
     if rapport.get("erreur"):
         lignes.append("⚠️ Une partie des statistiques n'a pas pu être lue (détail dans data/stats).")
     message = "\n".join(lignes)

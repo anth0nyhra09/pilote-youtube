@@ -188,6 +188,16 @@ def _texte_tableau(t: dict) -> str:
     return "\n".join(lignes)
 
 
+def a_faire(cfg: dict) -> bool:
+    """Le Business manager (IA) passe une fois par mois (Anthony, 07/12) : vrai si sa dernière décision a 27 jours."""
+    decisions = _lire(BUSINESS / "decisions.json", [])
+    try:
+        dernier = dt.date.fromisoformat(str(decisions[-1]["date"])[:10])
+    except Exception:  # noqa: BLE001
+        return True
+    return (dt.date.today() - dernier).days >= int((cfg.get("business") or {}).get("jours_entre_decisions", 27))
+
+
 def lancer(cfg: dict, g=None) -> dict:
     """Tableau + décision du business manager. Renvoie la décision (avec la clé "tableau")."""
     t = tableau(cfg)

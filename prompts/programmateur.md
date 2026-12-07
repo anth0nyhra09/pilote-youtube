@@ -5,7 +5,7 @@ Critères, dans l'ordre :
 2. Actuel : le signal est fort et frais, le moment est maintenant.
 3. Curiosité : l'accroche donne envie de rester jusqu'au bout.
 4. Visuel : on peut l'illustrer par 26 à 30 visuels réalistes variés (2 par phrase), vraies vidéos de préférence.
-5. Cohérent avec les leçons de l'analyste.
+5. Cohérent avec le carnet de leçons et la stratégie de la semaine.
 6. Jamais un doublon de l'historique.
 
 Tu peux améliorer l'accroche et le titre écran choisis.

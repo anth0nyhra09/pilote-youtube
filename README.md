@@ -52,12 +52,12 @@ directeur_artistique → controle_image → monteur → controle_final → commu
 - **Relanceur** (après chaque vidéo longue, 48 à 120 h) : si elle démarre moins bien que les autres, nouveau
   titre et miniature B.
 - **Bilan du dimanche soir** (`bilan.yml`, lancé à l'issue du Short du dimanche) : statistiques réelles (vues, heures, rétention, sources de trafic,
-  progression vers la monétisation) → **Autopsie** (regarde la meilleure et la moins bonne vidéo) → **Coach**
-  (étudie les vidéos qui expliquent comment faire grandir une chaîne) → **Décortiqueur** (regarde les débuts des
-  vidéos concurrentes qui cartonnent) → **Stratège** (stratégie de la semaine + règles apprises) → Telegram.
-- **Expert algorithme YouTube** (bilan du dimanche soir, ou outil `algorithme`) : lit ce que l'algorithme « voit » de chaque
-  vidéo (vues engagées, heures réelles, surfaces, recherche, vidéos voisines, vitesse, impressions et clic) avec un
-  savoir officiel daté (`data/connaissances/algorithme.json`), puis donne des consignes à chaque agent.
+  progression vers la monétisation) → **Statisticien** → **Autopsie** (regarde nos vidéos et les débuts des concurrents
+  qui cartonnent) → **Stratège** (lecture de l'algorithme, stratégie de la semaine, consignes par agent, règles
+  apprises) → Telegram. **Business manager** : une fois par mois.
+- La lecture de l'algorithme s'appuie sur les chiffres calculés par le code (vues engagées, heures réelles, surfaces,
+  recherche, vidéos voisines, vitesse, impressions et clic) et sur un savoir officiel daté
+  (`data/connaissances/algorithme.json`) ; aussi disponible seule (outil `algorithme`).
 - **Carnet de leçons** `data/lecons.json` : règles prouvées par les chiffres et erreurs corrigées, jamais refaites.
 
 ## Garde-fous automatiques

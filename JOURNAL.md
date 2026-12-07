@@ -984,3 +984,12 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   compte ailleurs.
 - 07/12 19h37, Anthony : « Pearl Harbor n'a rien à voir avec Titanic » → « Vidéo similaire » retirée du Short 4izt2WTXL1M (vérifié : Aucune). Règle : lien seulement vers une longue du même sujet. Erreur de Claude (repris la longue citée en description). En attente : retirer aussi la ligne Titanic de sa description et des futurs Shorts sans longue.
 - 07/12 19h38, décision d'Anthony : « ne garde que les liens cohérents ». Les 6 « Vidéo similaire » du même sujet restent (Titanic, Mont-Saint-Michel, Notre-Dame, longues verrouillées comprises ; le verrou sur les Shorts satellites ne change pas). Ligne « dernier dossier : Titanic » retirée de la description du Short Pearl Harbor ; le code n'ajoute plus ce lien hors sujet aux Shorts (le commentaire garde « Nos vidéos complètes sont sur la chaîne »).
+
+## 07/12/2026 — Ménage dans les agents (37 → 31)
+- Anthony : « ok fait tout et prend lacces en eccriture » (sur la proposition de Claude).
+- Supprimés : Analyste (format choisi par le code, 0 requête), Coach, Traducteur, Programmateur de séries.
+- Fusionnés : Décortiqueur → Autopsie (nos vidéos + 2 longues concurrentes) ; Expert algorithme → Stratège (1 seule requête).
+- Business manager : une décision par mois. Statisticien : le dimanche seulement (plus avant chaque production).
+- Calendrier des séries retiré (10/12 Masque de Fer, 12/12 Joconde ne sont plus imposés) ; tactiques du Coach plus
+  données aux agents (data/connaissances/croissance.json gardé en archive).
+- Tests : tous passent en simulation (Short, longue, 9 pannes, tests/test_agents.py). Pas encore vu en réel.

@@ -367,11 +367,13 @@ class Pilote:
             return None
         return n
 
-    # ------------------------------------------------------------------ 1. statisticien + analyste
-    def analyste(self) -> dict:
-        """Chiffres frais lus par le statisticien JUSTE AVANT la production (Anthony, 29/11), puis analyste."""
-        a = self._analyste_formats()
-        if (self.cfg.get("statistiques") or {}).get("avant_production", True):
+    # ------------------------------------------------------------------ 1. chiffres + format (07/12 : plus d'IA ici)
+    def choisir_format(self) -> dict:
+        """Chiffres frais relus sur YouTube, puis format choisi par le CODE : format prioritaire du bilan du dimanche,
+        ou, en tour d'exploration (et sans bilan), le format le moins essayé. L'agent Analyste a été supprimé le 07/12 ;
+        le Statisticien ne passe plus ici que si statistiques.avant_production est remis à true."""
+        a = self._format_par_le_code()
+        if (self.cfg.get("statistiques") or {}).get("avant_production", False):
             try:
                 from . import statisticien
 
@@ -382,11 +384,10 @@ class Pilote:
             if s:
                 self.actions_stat = [x for x in s.get("actions") or [] if isinstance(x, dict)]
                 a["statisticien"] = {k: s.get(k) for k in ("constats", "actions", "experiences")}
-                # (les actions ne passent plus par « lecons » : _ctx les donne à l'agent qu'elles visent)
                 log(f"  statisticien : {len(s.get('actions') or [])} action(s) pour cette vidéo")
         return a
 
-    def _analyste_formats(self) -> dict:
+    def _format_par_le_code(self) -> dict:
         ids = [h["video_id"] for h in self.histo if h.get("video_id") and h["video_id"] != "TEST_VIDEO_ID"]
         if self.yt and ids:
             try:
@@ -404,62 +405,19 @@ class Pilote:
                         h["stats_le"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")
             except Exception as e:  # noqa: BLE001
                 log(f"  ! statistiques YouTube indisponibles : {str(e)[:120]}")
-        mesures = [h for h in self.mes_videos if "vues" in h and h.get("publication")]
         ids_formats = [f["id"] for f in self.formats]
         # le format mis en avant par le bilan de la semaine passe en premier, sauf en tour d'exploration
         # (les 4 premiers Shorts POV de l'ancien modèle ne comptent plus : Anthony 30/11)
         prio = [f for f in formats_prioritaires(self.type_video == "longue") if f in ids_formats]
         explorer = random.random() < self.cfg["strategie"]["part_exploration"]
-        if len(mesures) < 3 and prio and not explorer:
-            return {"format_conseille": random.choice(prio), "explorer": False, "themes_qui_marchent": [],
-                    "themes_a_eviter": [], "lecons": [], "resume": "Format prioritaire du bilan de la semaine."}
-        if len(mesures) < 3:
-            # pas assez de données : on teste en priorité les formats les moins essayés
-            # un Short satellite écrit dans un style (POV, avant/après…) compte pour ce style
-            essais = {f: sum(1 for h in self.mes_videos if (h.get("style") or h.get("format")) == f) for f in ids_formats}
-            moins = min(essais.values())
-            choix = random.choice([f for f, n in essais.items() if n == moins])
-            return {"format_conseille": choix, "explorer": True, "themes_qui_marchent": [], "themes_a_eviter": [],
-                    "lecons": [], "resume": "Pas encore assez de vidéos mesurées : phase de test des formats."}
-        maintenant = dt.datetime.now(dt.timezone.utc)
-        lignes = []
-        # 02/12 : heures = minutes réellement regardées ; abonnés pour 1 000 vues = vues ENGAGÉES (une seule base pour
-        # toutes les lignes, comme le Statisticien) ; « vues × durée moyenne » surestimait les heures.
-        from . import statisticien
-
-        engagees = statisticien.base_engagee([h for h in mesures[-40:] if "retention_pct" in h])
-        for h in mesures[-40:]:
-            age = max((maintenant - dt.datetime.fromisoformat(h["publication"].replace("Z", "+00:00"))).total_seconds()
-                      / 3600, 1)
-            ret = ""
-            if "retention_pct" in h:
-                abos = h.get("abonnes_gagnes", 0) or 0
-                p1000 = statisticien.abonnes_pour_1000(h, engagees)
-                ret = (f" | rétention {h['retention_pct']} % ({h.get('duree_moy_s')} s) | +{abos} abonnés "
-                       f"({p1000 if p1000 is not None else '?'} pour 1 000 {'vues engagées' if engagees else 'vues publiques'})")
-                heures = statisticien.heures_reelles(h)
-                if heures is not None:
-                    ret += f" | {heures:.1f} h regardées"
-            seuil_age = statisticien.age_min_h(h.get("type"))  # Shorts 24 h, longues 72 h (Anthony, 02/12)
-            jeune = f" | MOINS DE {seuil_age:g} H : ne prouve rien" if age < seuil_age else ""
-            fmt = h.get("format")
-            if fmt == "satellite":
-                fmt = f"{h.get('style') or '?'} (satellite {h.get('satellite_type') or '?'})"
-            lignes.append(f"{fmt} | modèle {h.get('modele') or '?'} | {h.get('theme')} | {h.get('titre')} | "
-                          f"{age:.0f} h | {h['vues']} vues publiques ({h['vues'] / age:.1f}/h) | {h.get('likes', 0)} likes | "
-                          f"{h.get('commentaires', 0)} comm.{ret}{jeune}")
-        a = self._ask("analyste", f"Type : {'vidéos longues' if self.type_video == 'longue' else 'Shorts'}\n"
-                      "Formats : " + ", ".join(ids_formats) + "\n\nVidéos (format | modèle | thème | titre | âge | "
-                      "vues publiques | likes | commentaires | rétention | abonnés | heures réelles) :\n"
-                      + "\n".join(lignes)
-                      + f"\n\nCe tour-ci est un tour d'{'EXPLORATION' if explorer else 'EXPLOITATION'}." + self._ctx())
-        if a.get("format_conseille") not in ids_formats:
-            a["format_conseille"] = random.choice(ids_formats)
-        if prio and not explorer and a["format_conseille"] not in prio:
-            log(f"  format {a['format_conseille']} remplacé par le format prioritaire du bilan")
-            a["format_conseille"] = random.choice(prio)
-        a["explorer"] = explorer
-        return a
+        if prio and not explorer:
+            return {"format_conseille": random.choice(prio), "explorer": False,
+                    "resume": "Format prioritaire du bilan de la semaine."}
+        # un Short satellite écrit dans un style (POV, avant/après…) compte pour ce style
+        essais = {f: sum(1 for h in self.mes_videos if (h.get("style") or h.get("format")) == f) for f in ids_formats}
+        moins = min(essais.values())
+        return {"format_conseille": random.choice([f for f, n in essais.items() if n == moins]), "explorer": True,
+                "resume": "Format le moins essayé (test)."}
 
     # ------------------------------------------------------------------ 2-3. veille + programmation
     def teaser(self) -> dict | None:
@@ -598,7 +556,7 @@ class Pilote:
         consigne = (f"\n\n# FORMAT IMPOSÉ\nToutes les idées doivent être au format « {impose} » (celui qui marche "
                     "le mieux sur la chaîne).") if impose else ""
         liste = self._idees_sans_doublon("veilleur", f"Nous sommes le {today}.\n\n# Signaux\n{bloc}\n\n# Formats\n"
-                                         f"{formats}\n\n# Analyste\n{json.dumps(analyse, ensure_ascii=False)}\n\n"
+                                         f"{formats}\n\n# Format conseillé\n{json.dumps(analyse, ensure_ascii=False)}\n\n"
                                          f"# Déjà traités (INTERDITS, même avec un autre angle)\n{deja}"
                                          + consigne + self._ctx("veilleur"))
         if impose:
@@ -606,7 +564,7 @@ class Pilote:
         choix = self._ask("programmateur", "Idées (index à partir de 0) :\n" + json.dumps(doublons.sans_cle(liste), ensure_ascii=False)
                           + "\n\n# Modèles (classe le sujet choisi dans UN modèle selon sa nature)\n"
                           + modeles.liste_texte(self.cfg)
-                          + f"\n\nAnalyste : {json.dumps(analyse, ensure_ascii=False)}\n\nDéjà traités :\n{deja}"
+                          + f"\n\nFormat conseillé : {json.dumps(analyse, ensure_ascii=False)}\n\nDéjà traités :\n{deja}"
                           + self._ctx("veilleur"))
         idx = choix.get("choix", 0)
         base = liste[idx] if isinstance(idx, int) and 0 <= idx < len(liste) else liste[0]
@@ -704,7 +662,7 @@ class Pilote:
         demande = (f"Format : {fmt['id']} — {fmt['description']}\nSujet : {sujet.get('sujet')}\nAngle : "
                    f"{sujet.get('angle', '')}\nSignal d'actualité : {sujet.get('signal', '')}\nAccroche proposée : "
                    f"{sujet.get('accroche', '')}\nTitre écran proposé : {sujet.get('titre_ecran', '')}\n"
-                   f"Leçons de l'analyste : {analyse.get('lecons', [])}" + self._ctx("scenariste"))
+                   + self._ctx("scenariste"))
         from . import securite
 
         demande += securite.texte_cadre(sujet)  # sujet de guerre / nazisme : cadre éducatif (audit 06/12)
@@ -1084,7 +1042,7 @@ class Pilote:
             demande = (f"Format : {sujet['format']}"
                        + (f" (style {sujet['style']})" if sujet.get("style") else "") + f"\nSujet : {sujet.get('sujet')}\nSignal : "
                        f"{sujet.get('signal')}\nTitre écran : {script.get('titre_ecran')}\nTexte :\n"
-                       + "\n".join(script["phrases"]) + f"\n\nLeçons de l'analyste : {analyse.get('lecons', [])}"
+                       + "\n".join(script["phrases"])
                        + self._ctx("community_manager") + exigences.consigne_variete(self.histo, "short"))
             t = self._titre_varie("community_manager", demande, self._ask("community_manager", demande), "short")
         except CleRefusee:
@@ -1165,8 +1123,8 @@ class Pilote:
                 sauver_historique(self.histo)
                 return {"statut": "rien_a_faire"}
             self.creneau_courant = creneau
-            with self.etape("1/9 Analyste performances"):
-                analyse = self.analyste()
+            with self.etape("1/9 Chiffres et format"):
+                analyse = self.choisir_format()
                 self._sauve("analyse", analyse)
                 log(f"  → format conseillé : {analyse['format_conseille']} — {analyse.get('resume', '')}")
             with self.etape("2/9 Veilleur tendances + programmateur"):
@@ -1244,9 +1202,6 @@ class Pilote:
                     if entree.get("serie"):
                         self.yt.ajouter_a_serie(vid, f"{entree['serie']} | Faits Cachés",
                                                 "Une série de Shorts Faits Cachés, présentée par le Gardien.")
-                    from .agents_plus import traduire
-
-                    entree["traductions"] = traduire(self, vid, meta, longue=False)
                     if garde or quand or not self.yt.commenter(vid, meta.get("commentaire")):
                         entree["commentaire_en_attente"] = meta.get("commentaire")
                     if mock_mode():

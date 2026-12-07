@@ -39,7 +39,7 @@ def secret(name: str, required: bool = True) -> str | None:
 
 
 def ids_ignores(histo: list[dict] | None = None) -> set[str]:
-    """Vidéos exclues de TOUTE analyse (stats, comparaisons, autopsie, expériences, analyste) : marquées « ignorer »
+    """Vidéos exclues de TOUTE analyse (stats, comparaisons, autopsie, expériences, choix du format) : marquées « ignorer »
     dans data/historique.json. Anthony, 30/11 : les 4 premiers Shorts (jusqu'au Black Friday) ont été faits avec un
     ancien modèle qui n'est plus utilisé. Elles restent dans les totaux de la chaîne (abonnés, vues) calculés par YouTube."""
     if histo is None:
