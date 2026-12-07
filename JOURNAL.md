@@ -907,3 +907,14 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   de la longueur des crédits en description), 2 à 3 cadrages par image ; (2) schémas animés maison (cartes, frises, chiffres, documents surlignés) ;
   (3) peu de reconstitutions IA, marquées « Reconstitution » ; (4) banque réservée aux ambiances. Calendrier proposé : construction et crash test
   mercredi 09/12, essai sur UNE seule longue avant de généraliser. Rien ne change pour la longue du 08/12.
+
+## 07/12/2026 (17 h) — Demande d'Anthony : une réserve de vidéos + un protocole remis au propre
+- Anthony : « il nous faut des Shorts et des longues d'avance au cas où il y a une erreur comme ce soir » ; « tout revoir au propre,
+  notre protocole est trop brouillon, des doublons, des choses inutiles ».
+- Constats (audit en lecture seule) : aucune réserve utilisable ; essai Napoléon de 16 h 30 : analyste + statisticien = 650 s sur 1021 s avant
+  la fabrication, puis plus de modèle pour le monteur ; cron GitHub en retard (16 h 29) = un essai de plus au milieu du dépannage ;
+  2 rappels Claude pour le même crash test ce soir (19 h 10 et 19 h 20) ; CLAUDE.md + JOURNAL.md ≈ 130 000 caractères relus à chaque session ;
+  « Repères » dit bilan à 21 h 47 (réel : 19 h 47) ; 8 agents d'analyse.
+- Proposé, EN ATTENTE du « go » d'Anthony, rien de changé : (1) réserve de 3 Shorts + 1 longue, contrôlés, en privé, sortis par le code
+  sans IA si rien n'est prêt à l'heure ; (2) plus d'analyse dans la fabrication (dimanche seulement) ; (3) un seul déclencheur + un filet du soir ;
+  (4) un CLAUDE.md court, vieux journal archivé. Chantier après la longue du 08/12.
