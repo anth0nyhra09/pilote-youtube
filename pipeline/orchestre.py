@@ -1000,19 +1000,18 @@ class Pilote:
         nom_serie = serie(self.cfg, sujet.get("style") or sujet.get("format", ""), False)  # satellite : série du style
         if nom_serie:
             t["description"] += f"\n\n📁 Série « {nom_serie} » — Faits Cachés, présenté par le Gardien (personnage fictif)."
+        from .agents_plus import RENVOI, RENVOI_AUTRE, commentaire_court, lien_vers_longue
+
+        renvoi = ""
         if sujet.get("lien"):
             t["description"] = lien_apres_accroche(t["description"], f"▶ La vidéo complète : {sujet['lien']}")
-            t["commentaire"] = f"La vidéo complète est ici 👉 {sujet['lien']}\n{t.get('commentaire', '')}".strip()
+            renvoi = RENVOI
         else:  # aiguilleur (30/11) : chaque Short renvoie vers la dernière vidéo longue en ligne (heures de visionnage)
-            from .agents_plus import lien_vers_longue
-
             lien = lien_vers_longue(self.cfg, self.histo)
             if lien:
                 t["description"] = lien_apres_accroche(t["description"], lien)
-                t["commentaire"] = (t.get("commentaire", "").strip() + "\n\n" + lien).strip()
-        from .agents_plus import commentaire_sans_lien
-
-        t["commentaire"] = commentaire_sans_lien(t["commentaire"], self.histo)  # 07/12 : jamais cliquable sous un Short
+                renvoi = RENVOI_AUTRE
+        t["commentaire"] = commentaire_court(renvoi, t["commentaire"])  # 07/12 : une ligne + une question brève
         return t
 
     def horaire(self, creneau: int) -> str | None:

@@ -145,15 +145,35 @@ def lien_vers_longue(cfg: dict, histo: list[dict]) -> str:
     return f"▶ Le dernier dossier complet du Gardien : {h.get('titre', '')} https://youtu.be/{h['video_id']}"
 
 
-# 07/12 (Anthony) : sous un Short, une adresse n'est jamais cliquable, mais un #hashtag et une @mention le sont
-# (support.google.com/youtube/answer/13748639). Chaque longue a SON hashtag dans sa description (aucun Short ne le
-# porte) : la page du hashtag mène à elle. h["hashtag"] n'est noté que si la description l'a reçu.
-MENTION = "@faits.caches"
-# 07/12 14 h 36 : page du hashtag VIDE (« Rien ici pour le moment ») → hors des commentaires tant qu'un essai réel
-# n'a pas montré la longue sur cette page.
-HASHTAG_EN_COMMENTAIRE = False
-LIGNE_RENVOI = re.compile(r"^(?:▶ )?(La vidéo complète|Le dernier dossier complet du Gardien)"
-                          r"(?= est ici| est sur la chaîne| :| «).*$", re.MULTILINE)
+# 07/12 14 h 50 (Anthony) : sous un Short, ni adresse, ni #hashtag (page vide), ni @mention ne se sont révélés
+# cliquables à l'essai. Le commentaire = UNE ligne de renvoi + UNE question très brève, rien d'autre.
+RENVOI = "▶ Vidéo complète sur notre chaîne"
+RENVOI_AUTRE = "▶ Nos vidéos complètes sont sur la chaîne"  # Short sans longue sur le même sujet
+QUESTION_SECOURS = "Tu le savais ?"
+QUESTION_MAX = 45  # caractères
+# nos lignes de renvoi, anciens formats compris
+LIGNE_RENVOI = re.compile(r"^(?:▶ )?(?:La vidéo complète|Vidéo complète|Nos vidéos complètes|"
+                          r"Le dernier dossier complet du Gardien)[^\n]*$", re.MULTILINE)
+
+
+def question_breve(texte: str) -> str:
+    """Dernière question du texte si elle est très courte, sinon la question de secours."""
+    phrases = re.split(r"(?<=[.!?…])\s+|\n", texte or "")
+    q = next((x.strip() for x in reversed(phrases) if x.strip().endswith("?")), "")
+    return q if 0 < len(q) <= QUESTION_MAX else QUESTION_SECOURS
+
+
+def commentaire_court(renvoi: str, texte: str) -> str:
+    return f"{renvoi}\n{question_breve(texte)}" if renvoi else question_breve(texte)
+
+
+def commentaire_a_jour(texte: str) -> str:
+    """Un ancien commentaire de renvoi passe au format court ; tout autre commentaire reste tel quel."""
+    m = LIGNE_RENVOI.search(texte or "")
+    if not m:
+        return texte
+    renvoi = RENVOI_AUTRE if re.search(r"dernier dossier|nos vidéos", m.group(0), re.IGNORECASE) else RENVOI
+    return commentaire_court(renvoi, LIGNE_RENVOI.sub("", texte))
 
 
 def hashtag_longue(sujet: str) -> str:
@@ -165,26 +185,10 @@ def hashtag_longue(sujet: str) -> str:
     return "#FaitsCaches" + "".join(m[0].upper() + m[1:] for m in mots) if mots else ""
 
 
-def commentaire_sans_lien(texte: str, histo: list[dict]) -> str:
-    """Remplace nos lignes de renvoi (adresse, ancien texte) par le renvoi cliquable."""
-    def renvoi(m: re.Match) -> str:
-        url = re.search(r"https://youtu\.be/([\w-]+)", m.group(0))
-        cite = re.search(r"« (.+) »", m.group(0))
-        h = next((x for x in reversed(histo) if (url and x.get("video_id") == url.group(1))
-                  or (not url and cite and x.get("type") == "longue" and x.get("titre") == cite.group(1))), None)
-        if not h:
-            return m.group(0)
-        debut = f"▶ {m.group(1)} « {h.get('titre')} »"
-        return f"{debut} 👉 {h['hashtag']} ou {MENTION}" if HASHTAG_EN_COMMENTAIRE and h.get("hashtag") else f"{debut} est sur {MENTION}"
-
-    return LIGNE_RENVOI.sub(renvoi, texte or "")
-
-
 def remplacer_renvoi(yt, video_id: str, chaine_id: str, texte: str) -> bool:
     """Remplace NOTRE commentaire de renvoi sous une vidéo (essai sur une seule vidéo, ou correction)."""
     for f in yt.fils_video(video_id):
-        if f["auteur_id"] == chaine_id and re.search(r"^(?:▶ )?(?:la vidéo complète|vidéo complète|le dernier dossier complet)",
-                                                     f["texte"], re.IGNORECASE | re.MULTILINE):
+        if f["auteur_id"] == chaine_id and LIGNE_RENVOI.search(f["texte"]):
             return yt.modifier_commentaire(f["id"], texte)
     return False
 
@@ -217,7 +221,7 @@ def corriger_liens_commentaires(yt, histo: list[dict], chaine_id: str) -> list[d
             continue
         try:
             for f in yt.fils_video(h["video_id"]):
-                nouveau = commentaire_sans_lien(f["texte"], histo).replace("Dis-le moi", "Dis-le-moi")
+                nouveau = commentaire_a_jour(f["texte"]).replace("Dis-le moi", "Dis-le-moi")
                 if f["auteur_id"] != chaine_id or nouveau == f["texte"]:
                     continue
                 rapport.append({"video_id": h["video_id"], "titre": h.get("titre"), "avant": f["texte"],

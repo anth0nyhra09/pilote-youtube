@@ -28,24 +28,30 @@ HISTO = [
     {"type": "short", "statut": "publiee", "video_id": "SH1", "titre": "Short 1"},
     {"type": "short", "statut": "publiee", "video_id": "SH2", "titre": "Short 2"},
 ]
-# 07/12 14 h 36 : la page du hashtag s'ouvre VIDE chez Anthony → mention seule, même si la longue a un hashtag
-MEME = "▶ La vidéo complète « Titanic : la faille » est sur @faits.caches"
-DERNIER = "▶ Le dernier dossier complet du Gardien « Titanic : la faille » est sur @faits.caches"
+# 07/12 14 h 50 (Anthony) : « juste une mention vers la vidéo complète et une petite question très brève, c'est tout »
+MEME = "▶ Vidéo complète sur notre chaîne"
+AUTRE = "▶ Nos vidéos complètes sont sur la chaîne"
 
 
-def commentaire(sujet: dict) -> str:
+def commentaire(sujet: dict, question: str = "Tu aurais fait quoi ?") -> str:
     p = Pilote.__new__(Pilote)
     p.cfg, p.histo = load_config(), HISTO
-    p._ask = lambda *a, **k: {"titre": "T", "description": "D.\n\n#histoire", "tags": [],
-                              "commentaire": "Tu aurais fait quoi ?"}
+    p._ask = lambda *a, **k: {"titre": "T", "description": "D.\n\n#histoire", "tags": [], "commentaire": question}
     p._ctx = lambda *a: ""
     return p.textes(sujet, {"titre_ecran": "T", "phrases": ["Une phrase."]}, {}, "")["commentaire"]
 
 
-c = commentaire({"format": "teaser", "lien": "https://youtu.be/LONG1"})
-verifie(c == f"{MEME}\nTu aurais fait quoi ?", f"bande-annonce / satellite : renvoi sans adresse ({c!r})")
+LIEE = {"format": "teaser", "lien": "https://youtu.be/LONG1"}
+c = commentaire(LIEE)
+verifie(c == f"{MEME}\nTu aurais fait quoi ?", f"bande-annonce / satellite : renvoi + question ({c!r})")
 c = commentaire({"format": "pov_immersif"})
-verifie(c == f"Tu aurais fait quoi ?\n\n{DERNIER}", f"autre Short : renvoi sans adresse ({c!r})")
+verifie(c == f"{AUTRE}\nTu aurais fait quoi ?", f"autre Short : renvoi vers la chaîne + question ({c!r})")
+c = commentaire(LIEE, "Si tu avais été sur le toit ce jour-là, aurais-tu risqué ta vie pour ce drapeau ?")
+verifie(c == f"{MEME}\nTu le savais ?", f"question trop longue : question de secours ({c!r})")
+c = commentaire(LIEE, "Quelle histoire ! Tu serais monté ? 👇 Dis-le-moi.")
+verifie(c == f"{MEME}\nTu serais monté ?", f"bavardage : seule la question reste ({c!r})")
+c = commentaire(LIEE, "")
+verifie(c == f"{MEME}\nTu le savais ?", f"community manager muet : question de secours ({c!r})")
 
 
 class FauxYT:
@@ -76,14 +82,14 @@ class FauxYT:
 yt = FauxYT()
 r = agents_plus.corriger_liens_commentaires(yt, HISTO, "NOUS")
 verifie(yt.modifs == ["c1", "c4", "c5"], f"seuls nos commentaires à corriger sont réécrits ({yt.modifs})")
-verifie(yt.fils["SH1"][0]["texte"] == f"{MEME}\nAlors ?", "texte réécrit, question gardée")
+verifie(yt.fils["SH1"][0]["texte"] == f"{MEME}\nAlors ?", "ancien commentaire à adresse : format court")
 verifie([x.get("ok") for x in r] == [True, True, True, False], f"compte rendu : 3 réécrits, 1 lecture en échec ({r})")
 verifie(r[0]["avant"].startswith("La vidéo complète est ici"), "ancien texte gardé dans le compte rendu")
 agents_plus.corriger_liens_commentaires(yt, HISTO, "NOUS")
 verifie(yt.modifs == ["c1", "c4", "c5"], "2e passage : rien à refaire")
 verifie(yt.fils["SH1"][3]["texte"] == "Dis-le-moi en commentaire.", "faute corrigée au passage")
 
-verifie(yt.fils["SH1"][4]["texte"] == f"{MEME}\nEt toi ?", "ancien « sur la chaîne » remplacé par le lien cliquable")
+verifie(yt.fils["SH1"][4]["texte"] == f"{MEME}\nEt toi ?", "ancien « sur la chaîne » passé au format court")
 
 # hashtag : un par longue, posé dans sa description
 verifie(agents_plus.hashtag_longue("Notre-Dame de Paris") == "#FaitsCachesNotreDameDeParis", "hashtag sans tiret")
@@ -94,10 +100,6 @@ verifie(agents_plus.hashtag_longue("Les secrets du château de la Loire") == "#F
 sans = [{"type": "longue", "statut": "publiee", "video_id": "L2", "sujet": "Mont-Saint-Michel", "titre": "M"},
         {"type": "longue", "statut": "publiee", "video_id": "L3", "sujet": "Béret", "verrouillee": True},
         {"type": "longue", "statut": "publiee", "video_id": "L4", "sujet": "Joconde", "titre": "J"}]
-verifie(agents_plus.commentaire_sans_lien("La vidéo complète est ici 👉 https://youtu.be/L2", sans)
-        == "▶ La vidéo complète « M » est sur @faits.caches", "longue sans hashtag : mention seule")
-
-
 class YTDesc:
     appels = []
 
@@ -112,9 +114,15 @@ verifie(YTDesc.appels == [("L2", "#FaitsCachesMontSaintMichel"), ("L4", "#FaitsC
 verifie(sans[0].get("hashtag") == "#FaitsCachesMontSaintMichel" and "hashtag" not in sans[2] and rate == ["L4"],
         "hashtag noté seulement quand la description l'a reçu")
 
-verifie(agents_plus.commentaire_sans_lien(
-    "▶ La vidéo complète « Titanic : la faille » 👉 #FaitsCachesTitanic ou @faits.caches", HISTO) == MEME,
-    "hashtag déjà posté en commentaire : retiré")
+for ancien, nouveau in [
+    ("▶ La vidéo complète « Titanic : la faille » 👉 #FaitsCachesTitanic ou @faits.caches\nQui ?", f"{MEME}\nQui ?"),
+    ("▶ La vidéo complète « Titanic : la faille » est sur @faits.caches\nQui ?", f"{MEME}\nQui ?"),
+    ("Qui ?\n\n▶ Le dernier dossier complet du Gardien « T » est sur @faits.caches", f"{AUTRE}\nQui ?"),
+    (f"{AUTRE}\nQui ?", f"{AUTRE}\nQui ?"),
+    ("Merci pour ta question !", "Merci pour ta question !"),
+]:
+    r = agents_plus.commentaire_a_jour(ancien)
+    verifie(r == nouveau, f"mise à jour {ancien[:30]!r} → {r!r}")
 
 # essai sur UNE vidéo (data/corrections.json → « commentaire ») : seul notre commentaire de renvoi est remplacé
 yt = FauxYT()

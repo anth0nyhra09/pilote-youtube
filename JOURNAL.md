@@ -893,3 +893,4 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   (Anthony doit la toucher). Hashtags laissés dans les descriptions des longues : à réessayer ce soir depuis la longue.
 
 - 07/12 14h45 (Anthony : la mention @faits.caches n'est pas cliquable et le commentaire est trop long) : essai d'un commentaire très court sur UN seul Short (TFE2NvNemMU) via `corriger` (data/corrections.json → `commentaire`). Rien d'autre ne change avant son retour.
+- 07/12 14h50, décision d'Anthony (mention testée : non cliquable) : commentaire sous les Shorts = « ▶ Vidéo complète sur notre chaîne » + question très brève (≤ 45 caractères, imposée par le code), rien d'autre. Appliqué aux 6 Shorts en ligne et aux suivants.

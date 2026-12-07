@@ -247,10 +247,12 @@
   `data/bilan/message.md` envoie ce message sur Telegram.
 - `reveil.yml` (appelé toutes les 15 min par cron-job.org) lance les créneaux à l'heure ; `premier_commentaire.yml` poste
   le premier commentaire juste après la sortie.
-- **Sous un Short, aucune adresse n'est cliquable** (Anthony, 07/12) : le commentaire donne « titre … est sur
-  @faits.caches » (`agents_plus.commentaire_sans_lien`, outil `liens-commentaires`). Le hashtag propre à chaque longue
-  reste dans sa description mais PAS dans les commentaires (page vide à l'essai du 07/12 ;
-  `HASHTAG_EN_COMMENTAIRE`). Seul lien direct = « vidéo associée » (Studio ou appli YouTube Studio, pas d'API).
+- **Commentaire sous un Short : une ligne de renvoi + UNE question très brève, c'est tout** (Anthony, 07/12 : « juste une
+  mention vers la vidéo complète et une petite question très brève ») : « ▶ Vidéo complète sur notre chaîne » (ou « ▶ Nos
+  vidéos complètes sont sur la chaîne » sans longue sur le sujet), question de 45 caractères au plus, imposée par le CODE
+  (`agents_plus.commentaire_court`). Essais réels du 07/12 : ni adresse, ni hashtag (page vide), ni @mention cliquables →
+  ne plus les remettre. Le hashtag propre à chaque longue reste dans sa description. Seul lien direct = « vidéo associée »
+  (Studio ou appli YouTube Studio, pas d'API).
   **Toute nouveauté visible des spectateurs se teste sur UNE vidéo avant d'être appliquée partout.**
 - Tâches programmées Claude : « Bilan hebdo chaîne Faits Cachés » (dimanche 19 h 47 ; la même tâche sert de rattrapage
   lun/mar/mer 19 h 47, silencieuse si le bilan est fait), **procédure unique dans `BILAN_CLAUDE.md`** ; « Analyse vidIQ du mardi » (mardi 8 h 20, 5 recherches au
