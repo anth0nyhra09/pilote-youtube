@@ -950,3 +950,11 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   morts, rien de Pearl Harbor) → recherche précise ajoutée ensuite.
 - À décider par Anthony : « guerre » n'est pas dans la liste de `sensibles.py` ; ce Short n'a donc pas été retenu
   pour mon contrôle avant sa sortie. L'ajouter retiendrait en privé tout sujet de guerre jusqu'à ma relecture.
+
+## 07/12/2026 (19 h 25) — Crash test de validation de 19 h 20 : volontairement NON lancé
+- Raison : fenêtre de quotas du 07/12 (9 h → 9 h) déjà vidée par les essais de l'après-midi (data/quotas/pilote_youtube.json : gemini-3.5/3.6/3.7/3.8-flash et
+  3-flash-preview épuisés, seuls les « lite » restent ; images Cloudflare épuisées d'après le bilan de 17 h 25). Un essai maintenant referait les conditions de
+  dimanche (modèles de repli, images manquantes) : bloqué sans rien apprendre. Même décision que le bilan de 17 h 25 (« pas de crash test ce soir »).
+- Le Short du 07/12 (Pearl Harbor, 4izt2WTXL1M, 10/10) est déjà en ligne : la validation en réel des correctifs du 06/12 (Commons seul, plans oubliés redemandés,
+  flash à 2,4 mots/s) se fera sur la longue du 08/12 à 9 h 13 (quotas frais), relue par Claude (rappels 11 h 15 et 14 h) ; lire alors dans son journal la ligne
+  « contrôle médias : … | refusés remplacés : … » et `flash_abonnement_s` (attendu ≈ 25 s).
