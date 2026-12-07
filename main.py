@@ -393,6 +393,43 @@ def cmd_message() -> int:
     return 0
 
 
+def cmd_regarder() -> int:
+    """07/12 : Gemini regarde les vidéos YouTube de commandes/regarder.txt (exemples donnés par Anthony)."""
+    import re
+
+    from pipeline.config import mock_mode
+    from pipeline.gemini import Gemini
+    from pipeline.youtube import YouTube
+
+    if mock_mode():
+        log("simulation : rien à regarder")
+        return 0
+    liens = (ROOT / "commandes" / "regarder.txt").read_text(encoding="utf-8")
+    ids = re.findall(r"(?:shorts/|youtu\.be/|v=)([A-Za-z0-9_-]{11})", liens)[:5]
+    cfg = load_config()
+    # petits modèles seulement : le quota des vidéos du jour reste intact (directive 1)
+    cfg["modeles"] = {**cfg["modeles"], "texte": [m for m in cfg["modeles"]["texte"] if "lite" in m], "secours": []}
+    g = Gemini(cfg, Compteur(0))
+    consigne = ("Tu analyses une vidéo YouTube pour savoir comment en fabriquer une du même genre, avec des images "
+                "à soi. Décris seulement ce que tu vois et entends. Réponds en JSON, en français : resume, "
+                "deroule (liste de scènes), personnages, nature_images (filmées, générées par IA, animation, mélange), "
+                "indices_de_la_nature, voix (aucune, off, dialogues), musique_et_sons, texte_a_l_ecran, "
+                "ressort_comique, montage (nombre de plans, rythme), images_reprises_ailleurs (oui/non + indices).")
+    res = []
+    for v in YouTube().details(ids):
+        try:
+            r = g.ask_json("regardeur", consigne, f"Titre : {v['titre']} | durée : {v['duree_s']} s",
+                           videos=[(f"https://www.youtube.com/watch?v={v['id']}", 0, max(1, min(v["duree_s"] or 60, 180)))],
+                           temperature=0.2)
+        except Exception as e:  # noqa: BLE001
+            r = {"erreur": str(e)[:300]}
+        res.append({**v, "analyse": r})
+    f = ROOT / "data" / "connaissances" / "exemples_videos.json"
+    f.write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")
+    log(f"{sum('erreur' not in x['analyse'] for x in res)}/{len(ids)} vidéo(s) regardée(s)")
+    return 0 if res else 1
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Pilote Shorts")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -416,6 +453,7 @@ def main() -> int:
     sub.add_parser("controle-claude", help="applique data/controle_claude/decisions.json (feu vert ou refus de Claude)")
     sub.add_parser("statisticien", help="chiffres exacts, expériences avant/après, courbes de rétention")
     sub.add_parser("algorithme", help="Expert algorithme YouTube : signaux réels, diagnostic, consignes par agent")
+    sub.add_parser("regarder", help="Gemini regarde les vidéos listées dans commandes/regarder.txt")
     sub.add_parser("bilan")
     sub.add_parser("message")
     g = sub.add_parser("gardien")
@@ -443,6 +481,8 @@ def main() -> int:
         return cmd_controle_claude()
     if a.cmd == "verif-youtube":
         return cmd_verif_youtube()
+    if a.cmd == "regarder":
+        return cmd_regarder()
     if a.cmd == "modeles":
         return cmd_modeles()
     if a.cmd == "secours":
