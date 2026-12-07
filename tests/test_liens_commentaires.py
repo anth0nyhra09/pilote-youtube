@@ -52,6 +52,7 @@ class FauxYT:
             {"id": "c1", "auteur_id": "NOUS", "texte": "La vidéo complète est ici 👉 https://youtu.be/LONG1\nAlors ?"},
             {"id": "c2", "auteur_id": "AUTRE", "texte": "La vidéo complète est ici 👉 https://youtu.be/LONG1"},
             {"id": "c3", "auteur_id": "NOUS", "texte": "Merci ! https://youtu.be/LONG1"},
+            {"id": "c4", "auteur_id": "NOUS", "texte": "Dis-le moi en commentaire."},
         ]}
         self.modifs = []
 
@@ -70,12 +71,13 @@ class FauxYT:
 
 yt = FauxYT()
 r = agents_plus.corriger_liens_commentaires(yt, HISTO, "NOUS")
-verifie(yt.modifs == ["c1"], f"seul notre commentaire automatique est réécrit ({yt.modifs})")
+verifie(yt.modifs == ["c1", "c4"], f"seuls nos commentaires à corriger sont réécrits ({yt.modifs})")
 verifie(yt.fils["SH1"][0]["texte"] == f"{MEME}\nAlors ?", "texte réécrit, question gardée")
-verifie([x.get("ok") for x in r] == [True, False], f"compte rendu : 1 réécrit, 1 lecture en échec ({r})")
+verifie([x.get("ok") for x in r] == [True, True, False], f"compte rendu : 2 réécrits, 1 lecture en échec ({r})")
 verifie(r[0]["avant"].startswith("La vidéo complète est ici"), "ancien texte gardé dans le compte rendu")
 agents_plus.corriger_liens_commentaires(yt, HISTO, "NOUS")
-verifie(yt.modifs == ["c1"], "2e passage : rien à refaire")
+verifie(yt.modifs == ["c1", "c4"], "2e passage : rien à refaire")
+verifie(yt.fils["SH1"][3]["texte"] == "Dis-le-moi en commentaire.", "faute corrigée au passage")
 
 print("\n" + (f"{len(echecs)} échec(s)" if echecs else "tout est bon"))
 sys.exit(1 if echecs else 0)

@@ -167,7 +167,7 @@ def corriger_liens_commentaires(yt, histo: list[dict], chaine_id: str) -> list[d
             continue
         try:
             for f in yt.fils_video(h["video_id"]):
-                nouveau = commentaire_sans_lien(f["texte"], histo)
+                nouveau = commentaire_sans_lien(f["texte"], histo).replace("Dis-le moi", "Dis-le-moi")
                 if f["auteur_id"] != chaine_id or nouveau == f["texte"]:
                     continue
                 rapport.append({"video_id": h["video_id"], "titre": h.get("titre"), "avant": f["texte"],
