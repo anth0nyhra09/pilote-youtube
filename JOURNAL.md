@@ -973,3 +973,12 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   plus d'analyse pendant la fabrication (dimanche seulement) ; un seul déclencheur + un filet du soir ; CLAUDE.md raccourci.
 - Règle apprise (`data/lecons.json`) : pas d'essais manuels en série quand les quotas sont vides.
 - Question ouverte : ajouter « guerre » à `sensibles.py` ? (retiendrait en privé tout sujet de guerre jusqu'à ma relecture).
+
+## 07/12/2026 (19 h 45) — « Vidéo similaire » posée sur 7 Shorts (Claude in Chrome, Anthony a ouvert Chrome)
+- Fait et vérifié un par un : TFE2NvNemMU, pgJk-6DlQBM, 4izt2WTXL1M → longue Titanic ; nGcZnL3WSIY, 8oW_VTPi1_s →
+  Mont-Saint-Michel ; 0-LEeu2unok, jEHA7MIvEE4 → Notre-Dame.
+- Posés d'après le plan du matin : les 4 derniers pointent vers des longues « verrouillées » depuis cet après-midi →
+  question posée à Anthony (garder ou retirer). Prochains Shorts : pas de lien automatique (pas d'API).
+- Méthode : Studio → « Vidéo similaire » (nom français). La chaîne est sur un autre compte Google que celui actif dans
+  Chrome : ajouter `?authuser=N` à l'adresse Studio (4 ce soir) ouvre la chaîne dans un seul onglet, sans changer de
+  compte ailleurs.
