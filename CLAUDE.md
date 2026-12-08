@@ -111,8 +111,9 @@
    de corriger ça »). Une vidéo moyenne vue par Claude : la corriger ; à défaut la mettre de côté SANS la supprimer
    (`data/corrections.json`, `statut: prive`) : le pilote refait ce jour. Le plan B ne sort que si rien de mieux n'existe
    (gros problème). Le code retient toute note finale sous 9/10 et tout texte largement réécrit à la vérification.
-   Corriger AVANT la publication, sans l'en informer (08/12 : « s'il y a une erreur tu corriges et voilà ») : n'écrire à
-   Anthony que si une vidéo ne sortira pas ou si une action de sa part est nécessaire.
+   Corriger dès qu'un souci est vu, AVANT la publication. Anthony (08/12) : « je veux juste un compte rendu comme quoi
+   la vidéo est OK, les intermédiaires je m'en moque » : une ligne « ✅ … : OK » par vidéo, aucun détail des corrections
+   (ils vont dans JOURNAL.md). Vidéo pas prête ou action de sa part nécessaire : le dire en une ligne.
    Plan B actuel : Short Versailles `aGX8NmQi-Gs`.
 
 ## Règles de travail
@@ -151,7 +152,7 @@
   demande à Anthony.
 
 ## Tâches programmées Claude
-- « Contrôle des vidéos avant sortie » : tous les jours 13 h 47 et 16 h 47 (directive 15, silencieuse sauf problème).
+- « Contrôle des vidéos avant sortie » : tous les jours 13 h 47 et 16 h 47 (directive 15 ; compte rendu « OK » en une ligne par vidéo).
 - « Bilan hebdo chaîne Faits Cachés » : dimanche 19 h 47 + rattrapage lun/mar/mer (silencieuse si fait) ; procédure
   unique dans `BILAN_CLAUDE.md`. « Analyse vidIQ du mardi » : 8 h 20, 5 recherches au plus (150 crédits/mois).
 - Une tâche qui n'accède pas au dépôt prévient Anthony, elle ne finit jamais en silence.

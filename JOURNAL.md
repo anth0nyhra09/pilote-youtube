@@ -412,3 +412,5 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - 08/12/2026 (22 h) — Anthony : « tu modifies avant de publier, pas besoin de m'en informer ; s'il y a une erreur tu corriges et voilà ». Directive 15 complétée. La tâche quotidienne de relecture n'a PAS pu être créée (refus du système d'autorisations) : seul le 09/12 est couvert (rappels 10 h 30 et 14 h).
 
 - 08/12/2026 (22 h 43) — Tâche « Contrôle des vidéos avant sortie » créée à la demande d'Anthony (nouvel essai) : tous les jours 13 h 47 et 16 h 47, relecture et correction selon la directive 15, message seulement si une vidéo ne sort pas ou si une action est nécessaire. Remplace la ligne précédente « n'a pas pu être créée ».
+
+- 08/12/2026 (22 h 45) — Anthony : corriger dès qu'un souci est vu ; il veut seulement un compte rendu « la vidéo est OK », sans les étapes intermédiaires. Directive 15 et tâche de contrôle mises à jour.
