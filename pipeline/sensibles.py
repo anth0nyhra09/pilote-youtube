@@ -284,4 +284,5 @@ def appliquer_decisions(histo: list[dict], decisions: list[dict], yt=None,
 def message_attente(titre: str, motifs: list[str], url: str | None) -> str:
     return (f"🛑 CONTRÔLE DE CLAUDE REQUIS : « {titre} »\nMotifs : {', '.join(motifs)}\n"
             f"La vidéo est en PRIVÉ, sans date de sortie ({url or 'lien à venir'}). Elle ne sortira qu'après "
-            "relecture par Claude : ouvre une conversation Claude et écris « contrôle ».")
+            "relecture par Claude : ouvre une conversation Claude et écris « contrôle ». Le jour de sa sortie, sans "
+            "relecture à 15 h, une autre vidéo la remplace.")

@@ -183,12 +183,33 @@ def attend_sa_longue(cfg: dict, histo: list[dict], type_video: str, jour: dt.dat
             and not rempli(histo, "longue", jour))
 
 
+LIMITE_RELECTURE = 15  # heure de Paris : au-delà, une vidéo du jour pas relue est remplacée (Anthony, 08/12)
+
+
+def _retenues_trop_tard(histo: list[dict], type_video: str, maintenant: dt.datetime) -> list[dict]:
+    """Vidéos du jour encore en attente de contrôle à 15 h : elles ne doivent plus vider la soirée. Une longue faite
+    le jour même reste (quotas entamés) ; au bout de deux retenues, on n'insiste pas."""
+    if maintenant.hour < LIMITE_RELECTURE:
+        return []
+    auj = maintenant.date().isoformat()
+    r = [h for h in histo if h.get("type", "short") == type_video and jour_prevu(h) == auj
+         and (h.get("controle_claude") or {}).get("etat") == "en_attente"
+         and not (type_video == "longue" and h.get("date") == auj)]
+    return r if len(r) == 1 else []
+
+
+def remplacement(histo: list[dict], type_video: str, maintenant: dt.datetime) -> bool:
+    return bool(_retenues_trop_tard(histo, type_video, maintenant))
+
+
 def a_produire(cfg: dict, histo: list[dict], maintenant: dt.datetime, type_voulu: str | None = None,
                epuises: set[str] | None = None) -> tuple[str, dt.date] | None:
     """(type, jour de sortie) de la vidéo à fabriquer maintenant, ou None."""
     auj = maintenant.date()
     demain = auj + dt.timedelta(days=1)
     actifs = [t for t in TYPES if not abandon(histo, t, maintenant)]
+    ecartees = [h for t in TYPES for h in _retenues_trop_tard(histo, t, maintenant)]
+    histo = [h for h in histo if all(h is not e for e in ecartees)]
     vides = [(j, heure(cfg, t), t) for t in actifs if type_voulu in (None, t)
              for j in jours_vides(cfg, histo, t, maintenant)]
     vides.sort()  # la sortie la plus proche d'abord
@@ -237,7 +258,7 @@ def etat_du_soir(cfg: dict, histo: list[dict], maintenant: dt.datetime) -> str:
             continue
         h, m = heure(cfg, t)
         if not videos:
-            lignes.append(f"❌ {nom} pas prêt{e} : nouvel essai à 20:47")
+            lignes.append(f"❌ {nom} pas prêt{e} : nouveaux essais en cours")
         elif all((v.get("controle_claude") or {}).get("etat") == "en_attente" for v in videos):
             lignes.append(f"⏳ {nom} : en attente du contrôle de Claude")
         else:

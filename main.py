@@ -64,7 +64,7 @@ def cmd_auto(forcer: bool) -> int:
     from pipeline.orchestre import charger_historique, notifier
 
     cfg = load_config()
-    maintenant = dt.datetime.now(ZoneInfo("Europe/Paris"))
+    maintenant = debut = dt.datetime.now(ZoneInfo("Europe/Paris"))
     histo = charger_historique()
     choix = calendrier.a_produire(cfg, histo, maintenant)
     log(calendrier.texte_avance(histo, maintenant))
@@ -82,9 +82,11 @@ def cmd_auto(forcer: bool) -> int:
     if second and second[1] <= maintenant.date():
         log(f"→ puis, dans le même passage : {autre} d'aujourd'hui")
         code = max(code, cmd_video(forcer, longue=autre == "longue"))
-    maintenant = dt.datetime.now(ZoneInfo("Europe/Paris"))
-    if 15 <= maintenant.hour < 18:  # passage de 15 h 17 : Anthony sait si la sortie du soir est assurée
-        notifier(calendrier.etat_du_soir(cfg, charger_historique(), maintenant))
+    fin = dt.datetime.now(ZoneInfo("Europe/Paris"))
+    etat = calendrier.etat_du_soir(cfg, charger_historique(), fin)
+    # passage de 15 h 17 : Anthony sait si la soirée est assurée ; à 16 h 33, seulement s'il reste un problème
+    if debut.hour == 15 or (debut.hour == 16 and ("❌" in etat or "⏳" in etat)):
+        notifier(etat)
     return code
 
 

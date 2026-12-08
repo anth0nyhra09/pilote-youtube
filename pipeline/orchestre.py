@@ -214,6 +214,12 @@ class Pilote:
         # Shorts ET longues publiés (pas les essais ni les outils) : un sujet ne sert qu'une fois, tous formats confondus
         return [h.get("sujet") or h.get("titre", "") for h in doublons.traites(self.histo)][-80:]
 
+    def _sans_sensibles(self, liste: list[dict]) -> list[dict]:
+        """Remplacement de dernière minute : pas un 2e sujet qui serait retenu pour contrôle."""
+        if not getattr(self, "remplacement", False):
+            return liste
+        return [i for i in liste if not sensibles.detecter(self.cfg, i)] or liste
+
     def _idees_sans_doublon(self, agent: str, demande: str) -> list[dict]:
         """Anti-doublon par le CODE (Anthony, 30/11) : les idées qui reprennent un sujet déjà traité sont écartées ;
         si toutes le sont, le veilleur est relancé (2 fois au plus) avec la liste des sujets interdits."""
@@ -249,7 +255,7 @@ class Pilote:
             self._sauve("popularite" if not essai else f"popularite_relance{essai}",
                         {"retenues": liste, "ecartees": ecartees})
             if liste:
-                return liste
+                return Pilote._sans_sensibles(self, liste)
             if essai < 2:
                 log(f"  ! aucune idée neuve, sûre ET assez recherchée → veilleur relancé ({essai + 1}/2)")
         meilleure = popularite.secours(peu_cherches)
@@ -415,6 +421,7 @@ class Pilote:
         if choix is None:
             return None
         self.jour_cible = choix[1]
+        self.remplacement = self.jour_cible == auj and calendrier.remplacement(self.histo, self.type_video, maintenant)
         log(f"  → vidéo pour le {self.jour_cible:%d/%m}")
         return 0
 

@@ -36,7 +36,7 @@ jobs:
               "https://api.github.com/repos/$DEPOT/actions/workflows/$1/dispatches" -d "$2" || echo "  ! échec de l'appel"
           }
           # un seul lancement « auto » : la prochaine vidéo manquante, sinon de l'avance avec le rab (calendrier.py)
-          if dans 9 13 || dans 11 53 || dans 15 17 || dans 20 47; then
+          if dans 9 13 || dans 11 53 || dans 13 13 || dans 15 17 || dans 16 33 || dans 20 47; then
             lancer pilote.yml '{"ref":"main","inputs":{"quoi":"auto"}}'
           fi
           if dans 10 13 || dans 21 29; then lancer commentaires.yml '{"ref":"main"}'; fi
