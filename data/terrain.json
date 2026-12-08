@@ -316,5 +316,89 @@
   "agent": "controle_voix",
   "type": "short",
   "remarque": "\"peut parfois êtres interceptée\" au lieu de \"est interceptée ou observée\" (modification mineure du texte)"
+ },
+ {
+  "date": "2026-12-08",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Versailles souffrait de graves problèmes d'hygiène et d'odeurs en raison de l'afflux massif de personnes dans le château."
+ },
+ {
+  "date": "2026-12-08",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Faute de latrines en nombre suffisant pour toute la cour, la propreté laissait grandement à désirer dans les espaces communs."
+ },
+ {
+  "date": "2026-12-08",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Les problèmes d'insalubrité et les odeurs incommodaient régulièrement les occupants et les visiteurs du château."
+ },
+ {
+  "date": "2026-12-08",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → L'évacuation des déchets et l'entretien des espaces extérieurs constituaient un défi permanent pour le personnel du château."
+ },
+ {
+  "date": "2026-12-08",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → L'entretien d'un tel complexe architectural représentait une charge énorme pour les équipes de service de l'époque."
+ },
+ {
+  "date": "2026-12-08",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Malgré son faste, la vie quotidienne à la cour n'échappait pas aux contraintes sanitaires de l'Ancien Régime."
+ },
+ {
+  "date": "2026-12-08",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un portrait d'homme moderne et sale au lieu d'une flaque d'eau sale sur un sol en pierre."
+ },
+ {
+  "date": "2026-12-08",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre une forêt enchantée et magique avec un ruisseau au lieu d'un effet de lumière dorée traversant une fenêtre."
+ },
+ {
+  "date": "2026-12-08",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre une bague moderne avec un gros diamant au lieu d'un détail ornemental en or ancien."
+ },
+ {
+  "date": "2026-12-08",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre une double porte en bois fixe avec des heurtoirs en forme de lion au lieu d'une porte en bois lourde qui s'ouvre."
+ },
+ {
+  "date": "2026-12-08",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un paysage urbain automnal avec des arbres aux feuilles rouges et des promeneurs sous la pluie au lieu d'un homme se couvrant le nez avec un mouchoir"
+ },
+ {
+  "date": "2026-12-08",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre l'intérieur d'une pièce avec une fenêtre lumineuse au lieu de lourds rideaux bougeant sous l'effet du vent."
+ },
+ {
+  "date": "2026-12-08",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : La main et les doigts sont déformés de manière anormale, non conforme à la réalité."
+ },
+ {
+  "date": "2026-12-08",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : La main est anormale avec des doigts déformés, l'index présente une structure étrange et ratée."
  }
 ]
