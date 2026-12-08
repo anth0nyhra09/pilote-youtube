@@ -1016,4 +1016,6 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   planche de relecture d'une longue sur toute la vidéo. Tests : `tests/test_archives.py`, `tests/test_refus_longue.py`.
 - Une longue refusée n'est plus relancée le même jour (quotas) et son sujet reste libre : refaite le 09/12 à 9 h 13
   (40 ans de l'ouverture d'Orsay), gardée en privé pour relecture (`dates_relecture`).
-- Pas encore vérifié en réel : la longue du 09/12 sera le premier essai.
+- Vérifié en réel (outil `archives`) : la requête « architectural floor plan late 1970s » ramenait bien le fichier
+  Epstein ; il est écarté, et les photos d'Orsay, Pompidou, Giscard, Aulenti, Monet passent. La longue du 09/12 sera le
+  premier essai complet.

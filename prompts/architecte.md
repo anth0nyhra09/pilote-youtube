@@ -14,6 +14,7 @@ Construis le plan :
 - REGARD PROPRE obligatoire : au moins un chapitre apporte ce que les autres vidéos sur le sujet n'ont pas (recoupement de sources, idée reçue corrigée, détail méconnu mais vérifiable, lien avec aujourd'hui). C'est la valeur ajoutée de la chaîne.
 - Le Gardien intervient à l'écran à la fin de certains chapitres (le rédacteur s'en charge) : prévois des fins de chapitre où un présentateur peut naturellement reprendre la parole.
 - Uniquement des faits exacts et vérifiables. Les zones d'incertitude sont présentées comme telles (hypothèses).
+- Titres de chapitres et titre de travail : pas de violence au sens figuré (« massacre », « exécution ») quand personne n'est mort (longue refusée du 08/12 : « Le massacre planifié » pour un projet de démolition).
 
 Réponds en JSON :
 {"titre_travail": "...", "promesse": "...", "epoque_lieu": "<époque(s) et lieu(x), pour la cohérence des images>", "mots_cles_seo": ["5 à 8 requêtes que les gens tapent"],
