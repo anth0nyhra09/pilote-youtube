@@ -244,5 +244,77 @@
   "agent": "controle_image",
   "type": "short",
   "remarque": "image rejetée : L'image montre la Tour Eiffel à Paris au lieu de la statue de David."
+ },
+ {
+  "date": "2026-12-08",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Tu es à bord du prototype Concorde 001 lors de sa campagne d'essais au début des années 1970."
+ },
+ {
+  "date": "2026-12-08",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Soudain, une éclipse totale de Soleil peut parfois être interceptée ou observée de manière exceptionnelle en altitude."
+ },
+ {
+  "date": "2026-12-08",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Pendant un vol d'essai historique, le Concorde a poursuivi l'ombre de la Lune lors d'une éclipse en juin 1973 pendant près de 74 minutes."
+ },
+ {
+  "date": "2026-12-08",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → L'appareil file à Mach 2,04 à 16 000 ou 18 000 mètres d'altitude."
+ },
+ {
+  "date": "2026-12-08",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → À environ 2 172 kilomètres par heure, la nuit rattrape brutalement le cockpit."
+ },
+ {
+  "date": "2026-12-08",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase faux → Pendant un vol d'essai historique, le Concorde a poursuivi l'ombre de la Lune lors d'une éclipse en juin 1973."
+ },
+ {
+  "date": "2026-12-08",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Ce vol d'essai supersonique s'est déroulé avec succès."
+ },
+ {
+  "date": "2026-12-08",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'avion représenté n'est pas un Concorde (il a des hélices et une forme de fuselage incorrecte)."
+ },
+ {
+  "date": "2026-12-08",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'avion représenté n'est pas un Concorde (forme de fuselage et d'empennage totalement incorrecte)."
+ },
+ {
+  "date": "2026-12-08",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Présence claire du logo de la compagnie Ryanair sur l'avion, ce qui est un anachronisme et une marque visible."
+ },
+ {
+  "date": "2026-12-08",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image vidéo est complètement corrompue et étirée horizontalement avec des artefacts numériques majeurs."
+ },
+ {
+  "date": "2026-12-08",
+  "agent": "controle_voix",
+  "type": "short",
+  "remarque": "\"peut parfois êtres interceptée\" au lieu de \"est interceptée ou observée\" (modification mineure du texte)"
  }
 ]
