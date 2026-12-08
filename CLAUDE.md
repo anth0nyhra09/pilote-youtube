@@ -151,6 +151,7 @@
   demande à Anthony.
 
 ## Tâches programmées Claude
+- « Contrôle des vidéos avant sortie » : tous les jours 13 h 47 et 16 h 47 (directive 15, silencieuse sauf problème).
 - « Bilan hebdo chaîne Faits Cachés » : dimanche 19 h 47 + rattrapage lun/mar/mer (silencieuse si fait) ; procédure
   unique dans `BILAN_CLAUDE.md`. « Analyse vidIQ du mardi » : 8 h 20, 5 recherches au plus (150 crédits/mois).
 - Une tâche qui n'accède pas au dépôt prévient Anthony, elle ne finit jamais en silence.
