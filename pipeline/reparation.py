@@ -16,7 +16,7 @@ def _absurde(probleme: str) -> bool:
     """« 'LE SECRET D'INCEPTION' au lieu de 'D'INCEPTION' » : le texte attendu est déjà écrit. Écarté seulement si la
     remarque ne dit rien d'autre."""
     m = _FAUTE.search(probleme)
-    if not m or probleme[m.end():].strip(" .)"):
+    if not m or probleme[m.end():].strip(" .)") or re.search(r"\b(\w+) \1\b", _mots(m.group(1))):
         return False
     return _mots(m.group(2)) in _mots(m.group(1))
 
@@ -32,7 +32,8 @@ def nettoyer(qa: dict) -> dict:
 def _fautives(qa: dict, temps: list[float], plans: list[dict], cle: str) -> set:
     """Images affichées aux captures désignées (numérotées à partir de 1)."""
     out = set()
-    for c in qa.get("captures_fautives") or []:
+    captures = qa.get("captures_fautives") or []
+    for c in captures if isinstance(captures, list) else [captures]:
         if str(c).isdigit() and 1 <= int(c) <= len(temps):
             avant = [p for p in plans if p["debut"] <= temps[int(c) - 1]]
             if avant:
@@ -41,7 +42,7 @@ def _fautives(qa: dict, temps: list[float], plans: list[dict], cle: str) -> set:
 
 
 def _remplacer(plans: list[dict], mauvaises: set, cle: str, champs: tuple[str, ...]) -> bool:
-    saines = {p[cle]: p for p in plans if p[cle] not in mauvaises}
+    saines = {p[cle]: p for p in plans if p[cle] not in mauvaises and not p.get("mouvement_force")}  # pas le Gardien
     if not mauvaises or not saines:
         return False
     reserve, k = list(saines.values()), 0
@@ -51,7 +52,10 @@ def _remplacer(plans: list[dict], mauvaises: set, cle: str, champs: tuple[str, .
         voisines = {plans[j][cle] for j in (i - 1, i + 1) if 0 <= j < len(plans)}
         ordre = reserve[k % len(reserve):] + reserve[:k % len(reserve)]
         choix = next((s for s in ordre if s[cle] not in voisines), ordre[0])
-        p.update({c: choix[c] for c in champs if c in choix})
+        genre = p.get("est_video")
+        p.update({c: choix.get(c) for c in champs})
+        if "est_video" in champs and bool(genre) != bool(p["est_video"]):  # « fixe » n'existe que pour une vidéo
+            p["mouvement"] = "fixe" if p["est_video"] else "lent_avant"
         k += 1
     return True
 
@@ -61,4 +65,4 @@ def reparer_short(edl: dict, temps: list[float], qa: dict) -> bool:
 
 
 def reparer_long(plans: list[dict], temps: list[float], qa: dict) -> bool:
-    return _remplacer(plans, _fautives(qa, temps, plans, "fichier"), "fichier", ("fichier", "est_video"))
+    return _remplacer(plans, _fautives(qa, temps, plans, "fichier"), "fichier", ("fichier", "est_video", "credit", "media"))

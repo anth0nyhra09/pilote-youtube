@@ -208,5 +208,41 @@
   "agent": "controle_final_long",
   "type": "longue",
   "remarque": "L'illustration du dernier chapitre utilise une plaque de la Maison d'Izieu, ce qui constitue un hors-sujet géographique par rapport au Musée d'Orsay, même si le thème de la mémoire"
+ },
+ {
+  "date": "2026-12-08",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Sous ses boucles de marbre blanc, un détail anatomique remarquable suscite de nombreuses interprétations artistiques."
+ },
+ {
+  "date": "2026-12-08",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Certains observateurs notent des particularités dans le regard qui témoignent de la maîtrise technique du sculpteur."
+ },
+ {
+  "date": "2026-12-08",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase faux → Cet aspect reflète le génie et le souci du détail de l'artiste dans la représentation de ses sujets."
+ },
+ {
+  "date": "2026-12-08",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Présence de texte vertical sur le bâtiment (lettres 'HOTEL')"
+ },
+ {
+  "date": "2026-12-08",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un peintre avec un pinceau au lieu d'un sculpteur taillant la pierre."
+ },
+ {
+  "date": "2026-12-08",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre la Tour Eiffel à Paris au lieu de la statue de David."
  }
 ]

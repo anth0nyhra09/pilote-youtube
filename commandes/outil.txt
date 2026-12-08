@@ -1,2 +1,2 @@
-controle-claude
-08/12 14h15 : suppression des 3 videos refusees (demande d'Anthony)
+corriger
+08/12 16h50 : bloquer le Short a la voix ratee

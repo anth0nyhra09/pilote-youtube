@@ -386,3 +386,10 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - `pipeline/reparation.py` : image désignée par le contrôle (`captures_fautives`) remplacée par une image saine de la
   vidéo, remontage, 2e contrôle (une seule fois) ; fautes absurdes écartées ; prompts : sous-titres en quelques mots =
   normal. Tests : `tests/test_reparation.py`. À mesurer sur les prochaines vidéos (`repare` dans controle_final).
+
+## 08/12/2026 (17 h-18 h) — Audit demandé par Anthony (sous-agent, lecture seule)
+- Short Michel-Ange `40HCLLjtBFU` : voix à 1,07 mot/s (95 s au lieu de 40), noté 10/10 → gardé en privé avant 18 h 30.
+- Corrigé : voix Gemini < 1,8 mot/s → voix de secours ; réparation d'une longue (plantage vidéo → photo, crédit de
+  l'image refusée) ; suppression réservée aux refus explicites (`a_supprimer`), jamais une simple réserve.
+- Erreur de Claude : la fusion du matin avait PERDU sur `une-semaine-avance` le filtre d'archives des longues
+  (`git checkout --ours` sur longue.py) alors que le journal disait « reporté ». Réappliqué, avec un test.
