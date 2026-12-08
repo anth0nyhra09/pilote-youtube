@@ -1174,9 +1174,8 @@ class Pilote:
                                        maintenant)
 
     def dossier_avance(self, entree: dict, **contenu) -> None:
-        """Vidéo prête pour un jour suivant : de quoi la relire au bilan du dimanche (data/controle_claude/<id>/)."""
-        if self.jour_cible <= dt.datetime.now(PARIS).date():
-            return
+        """De quoi relire chaque vidéo avant sa sortie (data/controle_claude/<id>/, effacé ensuite). 08/12 : celles du
+        jour aussi (« parfaite ou on ne la sort pas » : Claude doit pouvoir la voir)."""
         try:
             sensibles.ecrire_dossier(entree, [], **contenu)
             entree["dossier_avance"] = f"data/controle_claude/{entree.get('video_id')}"
