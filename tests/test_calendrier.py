@@ -70,9 +70,9 @@ ok("une seule longue d'avance par jour", c == ("short", "2026-12-11"), c)
 bloquees = [v("longue", "2026-12-08", "bloquee", fait="2026-12-08")] * 2
 c = choix(bloquees, a("2026-12-08", "11:53"))
 ok("2 longues bloquées : on passe au Short du jour", c == ("short", "2026-12-08"), c)
-trois_rates = [v("short", "2026-12-07", "echec")] * 3 + [v("longue", "2026-12-08")]
+trois_rates = [v("short", "2026-12-07", "echec")] * 4 + [v("longue", "2026-12-08")]
 c = choix(trois_rates, a("2026-12-07", "20:47"))
-ok("3 Shorts ratés dans la journée : plus d'essai ni d'avance", c is None, c)
+ok("4 Shorts ratés dans la journée : plus d'essai ni d'avance", c is None, c)
 
 # --- jour de secours, anciennes entrées, refus
 c = choix([v("short", "2026-12-09")], a("2026-12-09"))

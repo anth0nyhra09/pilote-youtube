@@ -63,7 +63,9 @@ def abandon(histo: list[dict], type_video: str, maintenant: dt.datetime) -> bool
         return True
     rates = [h["statut"] for h in histo if h.get("date") == auj and h.get("type", "short") == type_video
              and h.get("statut") in RATE]
-    return len(rates) >= 3 or (type_video == "longue" and rates.count("bloquee") >= 2)
+    # après 15 h, un dernier essai si la vidéo du jour manque encore (la panne du matin est peut-être finie)
+    limite = 4 if maintenant.hour >= LIMITE_RELECTURE and not rempli(histo, type_video, maintenant.date()) else 3
+    return len(rates) >= limite or (type_video == "longue" and rates.count("bloquee") >= 2)
 
 
 def heure(cfg: dict, type_video: str) -> tuple[int, int]:
@@ -160,12 +162,16 @@ def apres_validation(cfg: dict, histo: list[dict], entree: dict, maintenant: dt.
     """Quand sort une vidéo que Claude vient de valider : à son heure prévue ; si elle est passée, tout de suite, sauf
     si aujourd'hui a déjà sa vidéo (alors au prochain jour libre : jamais 2 le même jour)."""
     horodate = maintenant.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    if str(entree.get("heure_prevue") or "") > horodate:
-        return entree["heure_prevue"]
     type_video = entree.get("type", "short")
-    autres = [h for h in histo if h is not entree]
+    # seules comptent les vidéos qui sortiront vraiment (une autre en attente ne bloque pas la validée)
+    autres = [h for h in histo if h is not entree and (h.get("controle_claude") or {}).get("etat") != "en_attente"]
     ici = maintenant.astimezone(PARIS)
-    if not rempli(autres, type_video, ici.date()):
+    prevue = str(entree.get("heure_prevue") or "")
+    if prevue > horodate:
+        jour = dt.datetime.fromisoformat(prevue.replace("Z", "+00:00")).astimezone(PARIS).date()
+        if not rempli(autres, type_video, jour):
+            return prevue
+    elif not rempli(autres, type_video, ici.date()):
         return None
     for i in range(1, 30):
         jour = ici.date() + dt.timedelta(days=i)
@@ -252,7 +258,9 @@ def etat_du_soir(cfg: dict, histo: list[dict], maintenant: dt.datetime) -> str:
     j = auj.isoformat()
     lignes = [f"📺 Ce soir ({auj:%d/%m})"]
     for t, nom, e in (("longue", "Vidéo longue", "e"), ("short", "Short", "")):
-        videos = [h for h in histo if h.get("type", "short") == t and occupe(h) and j in jours_occupes(h)]
+        videos = [h for h in histo if h.get("type", "short") == t and occupe(h)
+                  and (j in jours_occupes(h) or ((h.get("controle_claude") or {}).get("etat") == "en_attente"
+                                                 and str(h.get("heure_prevue") or "").startswith(j)))]
         if t == "longue" and not videos and (not cfg["longue"].get("actif")
                                              or auj.weekday() not in cfg["longue"].get("jours", [])):
             continue
@@ -264,3 +272,12 @@ def etat_du_soir(cfg: dict, histo: list[dict], maintenant: dt.datetime) -> str:
         else:
             lignes.append(f"✅ {nom} prêt{e} ({h:02d}:{m:02d})")
     return "\n".join([*lignes, texte_avance(histo, maintenant)])
+
+
+def fusionner_decisions(local: list[dict], distant: list[dict]) -> list[dict]:
+    """Une décision de Claude prise PENDANT une fabrication ne doit pas être écrasée par l'historique de la
+    fabrication (audit du 08/12 : date de sortie perdue, donc jour cru vide)."""
+    decidees = {h["video_id"]: h for h in distant
+                if h.get("video_id") and (h.get("controle_claude") or {}).get("etat") in ("valide", "refuse")}
+    return [decidees[h["video_id"]] if h.get("video_id") in decidees
+            and (h.get("controle_claude") or {}).get("etat") == "en_attente" else h for h in local]

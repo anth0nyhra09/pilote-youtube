@@ -90,6 +90,20 @@ def cmd_auto(forcer: bool) -> int:
     return code
 
 
+def cmd_fusion_historique() -> int:
+    """Avant d'enregistrer l'historique d'une fabrication : reprendre les décisions de Claude arrivées entre-temps."""
+    import subprocess
+
+    from pipeline import calendrier
+    from pipeline.orchestre import charger_historique, sauver_historique
+
+    subprocess.run(["git", "fetch", "-q", "origin", "main"], check=True)
+    distant = subprocess.run(["git", "show", "FETCH_HEAD:data/historique.json"], capture_output=True, text=True,
+                             check=True).stdout
+    sauver_historique(calendrier.fusionner_decisions(charger_historique(), json.loads(distant)))
+    return 0
+
+
 def cmd_test(longue: bool = False) -> int:
     os.environ["PILOTE_MOCK"] = "1"
     from pipeline.longue import PiloteLong
@@ -488,6 +502,7 @@ def main() -> int:
         v = sub.add_parser(nom)
         v.add_argument("--forcer", action="store_true", help="ignore le calendrier et la limite du jour")
         v.add_argument("--essai", action="store_true", help="crash test : tout est fabriqué, rien n'est publié")
+    sub.add_parser("fusion-historique", help="reprend les décisions de Claude arrivées pendant une fabrication")
     sub.add_parser("test")
     sub.add_parser("test-longue")
     sub.add_parser("diagnostic")
@@ -530,6 +545,8 @@ def main() -> int:
         return cmd_message()
     if a.cmd == "archives":
         return cmd_archives()
+    if a.cmd == "fusion-historique":
+        return cmd_fusion_historique()
     if a.cmd == "controle-claude":
         return cmd_controle_claude()
     if a.cmd == "verif-youtube":

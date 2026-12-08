@@ -397,3 +397,8 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - 08/12/2026 (17 h 30) — Contre-audit : rien de grave. Corrigé : une voix lente est refaite une fois avant la voix de secours ; le Short Michel-Ange gardé en privé est sorti des analyses (`ignorer`). Restent : contrôles plus faibles quand les quotas gratuits sont épuisés ; bilan, business, commentaires et statistiques non audités.
 
 - 08/12/2026 (19 h) — Anthony : « je ne sais jamais si ça va passer ce soir » ; « corriger durablement et publier ». Réponse : le correctif durable est l'avance (mise en service le 09/12) + message Telegram « Ce soir » au passage de 15 h 17 (`calendrier.etat_du_soir`). Short du jour relancé à 18 h 49 à sa demande.
+
+- 08/12/2026 (19 h 45) — Anthony : « dorénavant ça sort à l'heure et on prend de l'avance », carte blanche sur GitHub
+  (CLAUDE.md, directive 14). Semaine d'avance MISE EN SERVICE ce soir (au lieu du 09/12 à 10 h 45). Ajouts, audités :
+  remplacement d'un Short retenu non relu à 15 h, rattrapages 13 h 13 et 16 h 33, 4e essai après 15 h, jamais 2 vidéos
+  le même jour à la validation, décisions de Claude non écrasées par une fabrication (`fusion-historique`).

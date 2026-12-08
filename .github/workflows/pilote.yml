@@ -85,6 +85,7 @@ jobs:
         run: |
           git config user.name "pilote-youtube"
           git config user.email "pilote-youtube@users.noreply.github.com"
+          python main.py fusion-historique || echo "fusion de l'historique impossible"
           git add data/
           git diff --cached --quiet || git commit -q -m "Historique $(date -u +%F_%H%M)"
           # conflit (audit n°4) : notre version gagne (la vidéo reste inscrite) ; rebase annulé si échec

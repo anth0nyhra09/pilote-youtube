@@ -13,7 +13,7 @@
 
 ## Comment ça tourne (depuis le 07/12 : une semaine d'avance)
 - Sorties : **1 Short par jour à 18 h 30**, **longue mardi, jeudi, samedi à 17 h 30**.
-- `reveil.yml` (cron-job.org, toutes les 15 min) lance `pilote.yml` « auto » à 9 h 13, 11 h 53, 15 h 17, 20 h 47 ; deux
+- `reveil.yml` (cron-job.org, toutes les 15 min) lance `pilote.yml` « auto » à 9 h 13, 11 h 53, 13 h 13, 15 h 17, 16 h 33, 20 h 47 ; deux
   tâches programmées GitHub en filet.
 - `pipeline/calendrier.py` : **d'abord la vidéo qui sort aujourd'hui ou demain** ; ensuite seulement, avec le **rab**
   des quotas (`config.yaml → avance`), les jours libres jusqu'à J+7, **longues d'abord**. La vidéo part en privé avec sa date : YouTube la
@@ -99,6 +99,12 @@
   ni adresse, ni hashtag, ni @mention (rien n'est cliquable). « Vidéo similaire » (Studio seulement) **uniquement vers
   une longue du même sujet**.
 - **Toute nouveauté visible des spectateurs se teste sur UNE vidéo avant d'être appliquée partout.**
+
+14. **Ça sort à l'heure** (Anthony, 08/12 : « tu fais comme tu veux mais dorénavant ça sort à l'heure et on prend de
+   l'avance ; si tu dois tout recoder ou vérifier tu fais ; tu prends toutes les autorisations nécessaires dans GitHub »).
+   Claude corrige et met en service sans redemander (limites inchangées : 100 % gratuit, secrets, contrôle sensible,
+   exigences YouTube). En place : avance ; passages jusqu'à 16 h 33 ; un 4e essai après 15 h ; Short retenu non relu à
+   15 h remplacé ; message Telegram « Ce soir : prêt ou pas » à 15 h 17.
 
 ## Règles de travail
 - Tests en simulation : `PILOTE_MOCK=1 python main.py test`, `test-longue`, `python tests/test_pannes.py` ; les autres
