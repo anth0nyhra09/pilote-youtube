@@ -1536,7 +1536,7 @@
     "type": "short",
     "date": "2026-12-08",
     "heure": "15:31",
-    "statut": "programmee",
+    "statut": "reserve",
     "jour_utc": "2026-12-08",
     "format": "fait_choc",
     "theme": "art",
@@ -1559,6 +1559,7 @@
     "publication": "2026-12-08T17:30:00Z",
     "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nTu l'as déjà vu en vrai ?",
     "temps_s": 710,
-    "neurones": 0
+    "neurones": 0,
+    "verrouillee": true
   }
 ]
