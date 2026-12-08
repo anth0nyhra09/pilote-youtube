@@ -1619,7 +1619,7 @@
     "type": "short",
     "date": "2026-12-08",
     "heure": "21:18",
-    "statut": "programmee",
+    "statut": "reserve",
     "jour_utc": "2026-12-08",
     "pour": "2026-12-09",
     "format": "fait_choc",
@@ -1640,10 +1640,14 @@
     "titre": "Château de Versailles : l'incroyable puanteur du Roi-Soleil 👑",
     "video_id": "aGX8NmQi-Gs",
     "url": "https://youtube.com/shorts/aGX8NmQi-Gs",
-    "publication": "2026-12-09T17:30:00Z",
     "dossier_avance": "data/controle_claude/aGX8NmQi-Gs",
-    "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nTu serais resté dans cette odeur ?",
     "temps_s": 325,
-    "neurones": 2690
+    "neurones": 2690,
+    "verrouillee": true,
+    "controle_claude": {
+      "etat": "refuse",
+      "decide_le": "2026-12-08T20:30:17Z",
+      "note": "plan B (Anthony, 08/12) : parfaite ou on ne la sort pas"
+    }
   }
 ]
