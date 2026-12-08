@@ -32,7 +32,7 @@ archives = [0]  # nombre de photos d'archive disponibles
 vides: set[str] = set()  # recherches qui ne trouvent rien
 
 
-def chercher(requete, source, orientation="landscape", n=3, commons_seul=False, historique=False):
+def chercher(requete, source, orientation="landscape", n=3, commons_seul=False, historique=False, ancre=""):
     appels.append((requete, source, commons_seul or historique))
     nom = "commons" if source == "archive" else "pixabay"
     dispo = 0 if requete in vides else (archives[0] if source == "archive" else 40)

@@ -81,6 +81,13 @@
       "pour": "tous",
       "depuis": "2026-12-07",
       "source": "Claude (erreurs de publication du 07/12, demande d'Anthony)"
+    },
+    {
+      "regle": "Archive Wikimedia : la requête contient un nom propre lié au sujet (lieu, personne, objet) ; jamais de requête générique (plan, document, photographes, main qui écrit) : elle ramène des fichiers sans rapport, y compris des pièces d'affaires criminelles. La voix off ne désigne jamais un document à l'écran.",
+      "pour": "documentaliste",
+      "preuve": "Longue Musée d'Orsay du 08/12 refusée par Claude : un plan des dossiers Epstein (« EFTA00001488 », FBI) crédité parmi les images, photo de mariage, calculatrice ; le Gardien disait « Regarde bien ce croquis officiel ».",
+      "depuis": "2026-12-08",
+      "source": "Claude, relecture du 08/12"
     }
   ]
 }

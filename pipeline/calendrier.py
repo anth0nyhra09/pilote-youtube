@@ -55,8 +55,12 @@ def occupe(h: dict) -> bool:
 
 
 def abandon(histo: list[dict], type_video: str, maintenant: dt.datetime) -> bool:
-    """Trop d'essais ratés aujourd'hui : on s'arrête (leçon du 07/12 : pas d'essais en série sur des quotas vides)."""
+    """Trop d'essais ratés aujourd'hui : on s'arrête (leçon du 07/12 : pas d'essais en série sur des quotas vides).
+    08/12 : longue fabriquée aujourd'hui puis refusée par Claude → quotas entamés, pas d'autre longue avant demain."""
     auj = maintenant.date().isoformat()
+    if type_video == "longue" and any(h.get("date") == auj and h.get("type") == "longue"
+                                      and (h.get("controle_claude") or {}).get("etat") == "refuse" for h in histo):
+        return True
     rates = [h["statut"] for h in histo if h.get("date") == auj and h.get("type", "short") == type_video
              and h.get("statut") in RATE]
     return len(rates) >= 3 or (type_video == "longue" and rates.count("bloquee") >= 2)

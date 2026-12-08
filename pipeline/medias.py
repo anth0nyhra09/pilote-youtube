@@ -6,6 +6,7 @@ import html
 import re
 import threading
 import time
+import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -118,12 +119,44 @@ def _nettoie(s: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s or ""))).strip()
 
 
-def commons(requete: str, n: int = 4) -> list[dict]:
+# 08/12 : la recherche plein texte de Commons renvoie n'importe quel fichier qui contient les mots (« floor plan late
+# 1970s » = dossiers Epstein ; « photographers » = photo de mariage). Une archive doit NOMMER ce qui est cherché.
+_GENERIQUES = set("""gare station train trains railway museum musee tour tower hotel building buildings architecture
+architectural plan plans floor map drawing sketch blueprint document documents letter photo photos photograph
+photography picture pictures image images view interior exterior inside outside hall vintage old antique ancient
+historic historical history archive archives archival century year years french france art painting paintings
+portrait people crowd man men woman women worker workers work construction demolition newspaper press office meeting
+president minister government official original detailed signed rare famous first grand great large small modern aerial
+panoramic close wide city street place black white color colour early late the and des les with for from near over
+under saint sainte mont""".split())
+
+
+def _mots(texte: str) -> list[str]:
+    plat = unicodedata.normalize("NFKD", str(texte or "")).encode("ascii", "ignore").decode().lower()
+    return re.findall(r"[a-z0-9]+", plat)
+
+
+def pertinent(texte: str, requete: str, ancre: str = "") -> bool:
+    """Le fichier (titre, description, catégories, auteur) nomme-t-il un nom propre de la requête ou le sujet ?"""
+    def precis(mots):
+        return {m for m in mots if len(m) >= 3 and not re.fullmatch(r"\d+s?", m) and m not in _GENERIQUES}
+
+    propres = " ".join(w for w in re.findall(r"[^\W\d_][\w'’-]*", requete or "") if w[0].isupper())
+    reperes = precis(_mots(propres)) | precis(_mots(ancre)) or precis(_mots(requete))
+    if not reperes:
+        return True
+    presents = set(_mots(texte))
+    # même mot au singulier ou au pluriel (« pyramids » / « pyramid »)
+    return any(r in presents or (len(r) >= 5 and any(len(p) >= 5 and (p.startswith(r) or r.startswith(p))
+                                                     for p in presents)) for r in reperes)
+
+
+def commons(requete: str, n: int = 4, exige: str = "", ancre: str = "") -> list[dict]:
     """Archives et photos libres de Wikimedia Commons (licences domaine public, CC0, CC BY, CC BY-SA)."""
     j = _get("https://commons.wikimedia.org/w/api.php", headers=UA, params={
         "action": "query", "format": "json", "generator": "search", "gsrsearch": f"{requete} filetype:bitmap",
-        "gsrnamespace": 6, "gsrlimit": n * 3, "prop": "imageinfo", "iiprop": "url|size|extmetadata|mime",
-        "iiurlwidth": 1280, "iiextmetadatafilter": "LicenseShortName|Artist|ObjectName"})
+        "gsrnamespace": 6, "gsrlimit": min(50, n * 5), "prop": "imageinfo", "iiprop": "url|size|extmetadata|mime",
+        "iiurlwidth": 1280, "iiextmetadatafilter": "LicenseShortName|Artist|ObjectName|ImageDescription|Categories"})
     pages = sorted((j.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
     out = []
     for p in pages:
@@ -139,15 +172,22 @@ def commons(requete: str, n: int = 4) -> list[dict]:
         apercu = re.sub(r"/\d+px-", "/330px-", url) if "/thumb/" in url else url
         auteur = _nettoie((meta.get("Artist") or {}).get("value", ""))[:80] or "auteur inconnu"
         titre = _nettoie((meta.get("ObjectName") or {}).get("value", "")) or p.get("title", "").replace("File:", "")
+        tout = " ".join([p.get("title", ""), titre, auteur] + [
+            _nettoie((meta.get(k) or {}).get("value", "")) for k in ("ImageDescription", "Categories")])
+        if securite.fichier_interdit(tout):
+            log(f"  ! archive interdite écartée : {titre[:70]}")
+            continue
+        if not pertinent(tout, exige or requete, ancre):
+            continue
         out.append({"id": f"commons-{p.get('pageid')}", "genre": "image", "apercu": apercu, "url": url,
-                    "credit": f"{titre[:70]} — {auteur} ({lic}), Wikimedia Commons"})
+                    "titre": titre[:90], "credit": f"{titre[:70]} — {auteur} ({lic}), Wikimedia Commons"})
         if len(out) >= n:
             break
     return out
 
 
 def chercher(requete: str, source: str, orientation: str = "landscape", n: int = 3,
-             commons_seul: bool = False, historique: bool = False) -> list[dict]:
+             commons_seul: bool = False, historique: bool = False, ancre: str = "") -> list[dict]:
     """source = stock (vidéos d'abord) ou archive (Wikimedia d'abord). Renvoie jusqu'à n candidats.
     commons_seul (06/12) : archive = Wikimedia Commons UNIQUEMENT, jamais les photos de banque d'images (Pixabay)
     qui remplissaient la liste avec des images hors sujet (crash test du 06/12 : London Eye de Noël, tampon
@@ -162,9 +202,10 @@ def chercher(requete: str, source: str, orientation: str = "landscape", n: int =
         return fake_candidats(requete, source, n, orientation)
     if source == "archive" and (commons_seul or historique):
         mots = requete.split()
-        ordre = [lambda: commons(requete, n)] + ([lambda: commons(" ".join(mots[:3]), n)] if len(mots) > 3 else [])
+        ordre = [lambda: commons(requete, n, requete, ancre)] + (
+            [lambda: commons(" ".join(mots[:3]), n, requete, ancre)] if len(mots) > 3 else [])
     elif source == "archive":
-        ordre = [lambda: commons(requete, n), lambda: pexels(requete, "image", orientation, n),
+        ordre = [lambda: commons(requete, n, requete, ancre), lambda: pexels(requete, "image", orientation, n),
                  lambda: pixabay(requete, "image", orientation, n)]
     else:
         # 01/12 : Pexels ne délivre plus de nouvelle clé (pas de PEXELS_API_KEY) → Pixabay images en dernier recours
@@ -172,8 +213,9 @@ def chercher(requete: str, source: str, orientation: str = "landscape", n: int =
                  lambda: pexels(requete, "image", orientation, n), lambda: pixabay(requete, "image", orientation, n)]
     vus: list[dict] = []
     for fn in ordre:
-        try:
-            vus += fn()
+        try:  # sans doublon : la requête raccourcie retrouve souvent les mêmes fichiers
+            deja = {c["id"] for c in vus}
+            vus += [c for c in fn() if c["id"] not in deja]
         except Exception as e:  # noqa: BLE001
             log(f"  ! banque d'images ({requete[:40]}) : {str(e)[:100]}")
         if len(vus) >= n:

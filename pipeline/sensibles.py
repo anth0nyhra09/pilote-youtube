@@ -140,10 +140,11 @@ def ecrire_dossier(entree: dict, motifs: list[str], *, meta: dict, voix_off, vid
     if miniature and Path(miniature).exists():
         shutil.copy(miniature, dossier / "miniature.jpg")
     if video and Path(video).exists():
-        try:  # planche de 6 images de la vidéo finie : de quoi voir ce qui est montré sans la visionner
+        try:  # planche de la vidéo finie : de quoi voir ce qui est montré sans la visionner
             from . import montage
 
-            montage.planche_video(Path(video), montage.duree(Path(video)), dossier / "planche.jpg")
+            planche = montage.planche_longue if entree.get("type") == "longue" else montage.planche_video
+            planche(Path(video), montage.duree(Path(video)), dossier / "planche.jpg")
         except Exception as e:  # noqa: BLE001
             log(f"  ! planche de relecture non faite : {str(e)[:120]}")
     return fiche

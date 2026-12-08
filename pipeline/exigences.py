@@ -47,7 +47,13 @@ _DIT = r"[^.!?]*?\b(?:prouv|montr|revel|confirm|attest|demontr|disent|dit\b)"
 _PREUVE = re.compile(
     r"\bj'ai (?:retrouve|decouvert|exhume|consulte|depouille|mis la main sur|sorti des archives)"
     r"|\b(?:mes|mon|ma) (?:propres? )?(?:registres?|dossiers?|archives?|documents?|rapports?|preuves?|notes?|releves?)\b"
-    + _DIT + r"|\bdans mes (?:archives|dossiers|registres)\b" + _DIT)
+    + _DIT + r"|\bdans mes (?:archives|dossiers|registres)\b" + _DIT
+    # 08/12 : « regarde bien ce croquis officiel » alors que personne ne garantit l'image affichée (longue Orsay :
+    # un plan des dossiers Epstein). La voix ne désigne jamais un document à l'écran.
+    + r"|\bregard(?:e|ez) (?:bien )?(?:ce|cette|ces) (?:croquis|documents?|photos?|photographies?|cliches?|images?|"
+      r"lettres?|cartes?|dessins?|schemas?|rapports?|registres?|signatures?|plans? (?:officiel|original|signe|d'epoque))"
+      r"|\bvoici (?:le|la|les|ce|cette|ces) (?:croquis|documents?|photos?|photographies?|cliches?|lettres?|dessins?|"
+      r"rapports?|registres?|signatures?)\b")
 
 
 def preuve_inventee(phrase: str) -> bool:

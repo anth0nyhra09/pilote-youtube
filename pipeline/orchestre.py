@@ -934,7 +934,8 @@ class Pilote:
                 if not archives:  # article Wikipédia d'abord (sans homonyme), puis le nom du sujet s'il en manque
                     trouves: dict[str, dict] = {}
                     for nom in noms:
-                        for c in medias.chercher(nom, "archive", "portrait", 2 * len(phrases), commons_seul=True):
+                        for c in medias.chercher(nom, "archive", "portrait", 2 * len(phrases), commons_seul=True,
+                                                 ancre=f"{sujet.get('wiki') or ''} {sujet.get('sujet') or ''}"):
                             trouves.setdefault(c["id"], c)
                         if len(trouves) >= len(phrases):
                             break

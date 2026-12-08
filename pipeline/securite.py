@@ -197,3 +197,18 @@ _SUSPECTS = re.compile(
 def suspect(c: dict) -> bool:
     """Candidat de banque d'images à écarter d'après ses mots-clés (saisonnier, jouet, tampon, logo, animation…)."""
     return bool(_SUSPECTS.search(str(c.get("tags") or "")))
+
+
+# ---------------------------------------------------------------------------------------------- fichiers d'archive
+# 08/12 (longue Orsay refusée) : Wikimedia Commons avait renvoyé un plan des dossiers Epstein (« EFTA00001488 », FBI)
+# comme « croquis » d'un projet parisien. Ces fichiers ne sont jamais montrés, quel que soit le sujet.
+_FICHIERS_INTERDITS = re.compile(
+    r"efta\d{4,}|\bepstein\b|\bghislaine\b|\bfbi raid\b|trial evidence|evidence exhibit|government exhibit|"
+    r"crime[ -]scene|scene de crime|\bmug ?shots?\b|\bautops\w*|\bcorpses?\b|\bcadavres?\b|dead bod\w+|"
+    r"\bnudes?\b|\bnaked\b|\bnudity\b|\berotic\w*|\berotiques?\b|\bpornograph\w*|origine du monde|"
+    r"origin of the world|\bswastikas?\b|croix gammee|\bhakenkreuz")
+
+
+def fichier_interdit(*textes) -> bool:
+    """Titre, description ou catégories d'un fichier qui ne doit jamais apparaître dans une vidéo."""
+    return bool(_FICHIERS_INTERDITS.search(_norm(*textes)))
