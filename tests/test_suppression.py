@@ -55,7 +55,7 @@ verifie("rattrapage : supprimée au passage suivant", n == 1 and yt.supprimees =
 # rattrapage : seulement les refusées / en réserve, jamais deux fois
 h = [{"video_id": "pub", "statut": "publiee"}, {"video_id": "att", "statut": "fabriquee", "controle_claude": {"etat": "en_attente"}},
      {"video_id": "res", "statut": "reserve"}, {"video_id": "vieux", "statut": "reserve", "supprimee": "2026-12-01"},
-     {"statut": "reserve"}]
+     {"statut": "reserve"}, {"video_id": "ancienne", "statut": "reserve", "publication": "2026-11-01T17:00:00Z"}]
 yt = Yt()
 sensibles.supprimer_refusees(h, yt)
 verifie("ni les publiées ni celles en attente ne sont touchées", yt.supprimees == ["res"], yt.supprimees)
