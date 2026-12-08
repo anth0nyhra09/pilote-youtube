@@ -1026,3 +1026,10 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - Anthony : « toutes les vidéos refusées doivent être supprimées » ; confirmé « oui » (les 3 + automatique ensuite).
 - Refus par `controle-claude` = suppression définitive (jamais une vidéo non privée ; fiche gardée dans l'historique).
   Supprimées : xIp6Ib25e6g (Orsay), qYA2MYVzlJM (Short Notre-Dame), eihfCo8rTe8 (béret).
+
+## 08/12/2026 (après-midi) — Ratés des contrôles : réparer au lieu de jeter (Anthony : « le code n'est pas assez bon »)
+- Bilan des ratés : 4 vidéos bloquées par le contrôle final + 4 en échec technique + 2 refusées par Claude ; cause
+  principale = images hors sujet ; une « faute » absurde (le texte attendu était déjà écrit). Aucun refus de YouTube.
+- `pipeline/reparation.py` : image désignée par le contrôle (`captures_fautives`) remplacée par une image saine de la
+  vidéo, remontage, 2e contrôle (une seule fois) ; fautes absurdes écartées ; prompts : sous-titres en quelques mots =
+  normal. Tests : `tests/test_reparation.py`. À mesurer sur les prochaines vidéos (`repare` dans controle_final).

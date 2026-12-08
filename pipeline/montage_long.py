@@ -314,9 +314,13 @@ def finaliser(corps: Path, audio: Path, ass: Path, total: float, dossier: Path) 
     return sortie
 
 
+def temps_planche(total: float, n: int = 9) -> list[float]:
+    return [total * (k + 0.5) / n for k in range(n)]
+
+
 def planche(video: Path, total: float, dest: Path, n: int = 9) -> Path:
     """9 captures réparties sur toute la vidéo (3x3), pour le contrôle final."""
-    temps = [total * (k + 0.5) / n for k in range(n)]
+    temps = temps_planche(total, n)
     entrees, filtres = [], []
     for k, t in enumerate(temps):
         entrees += ["-ss", f"{t:.2f}", "-i", str(video)]

@@ -12,7 +12,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from . import cloudflare, doublons, exigences, medias, modeles, montage, montage_long, musique, securite, sensibles, tendances, voix
+from . import cloudflare, doublons, exigences, medias, modeles, montage, montage_long, musique, reparation, securite, sensibles, tendances, voix
 from .config import DATA, CleRefusee, casse_titre, log, mock_mode, nb_mots
 from .identite import serie
 from .orchestre import PARIS, Pilote, notifier, sauver_historique
@@ -1188,9 +1188,15 @@ class PiloteLong(Pilote):
                               vraies_videos=sum(1 for p in plans if p["est_video"]))
             with self.etape("9/12 Contrôle final"):
                 titre_prov = sujet.get("titre_provisoire") or plan.get("titre_travail", "")
-                qa = self.controle_final_long(video, total, titre_prov, chapitres)
-                self._sauve("controle_final", qa)
+                qa = reparation.nettoyer(self.controle_final_long(video, total, titre_prov, chapitres))
                 log(f"  contrôle final : {qa.get('note')}/10 {qa.get('problemes') or ''}")
+                if not qa.get("publier", True) and reparation.reparer_long(plans, montage_long.temps_planche(total), qa):
+                    log("  🔧 image refusée remplacée : nouveau montage et nouveau contrôle")
+                    video, total, chapitres, srt = self.rendu(plan, plans, callouts, v, textes, pistes)
+                    qa = {**reparation.nettoyer(self.controle_final_long(video, total, titre_prov, chapitres)),
+                          "repare": True}
+                    log(f"  contrôle final après réparation : {qa.get('note')}/10 {qa.get('problemes') or ''}")
+                self._sauve("controle_final", qa)
             with self.etape("10/12 Community manager"):
                 meta = self.textes_long(sujet, plan, textes, analyse, chapitres, plans, credits)
                 from .agents_plus import controle_monetisation, liens_longue
