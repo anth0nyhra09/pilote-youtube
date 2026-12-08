@@ -1,2 +1,2 @@
-test
-08/12 19 h 50 : vérifier la version avance sur GitHub
+corriger
+08/12 21 h 30 : Versailles retiré du programme (plan B)
