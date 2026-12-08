@@ -430,6 +430,17 @@ def cmd_regarder() -> int:
     return 0 if res else 1
 
 
+def cmd_archives() -> int:
+    """Gratuit, sans quota (08/12) : 1re ligne de commandes/archives.txt = le sujet, lignes suivantes = requêtes."""
+    from pipeline import medias
+
+    lignes = [x.strip() for x in Path("commandes/archives.txt").read_text(encoding="utf-8").splitlines() if x.strip()]
+    for requete in lignes[1:]:
+        trouves = medias.chercher(requete, "archive", "landscape", 6, commons_seul=True, ancre=lignes[0])
+        log(f"{requete} → {len(trouves)} : " + " | ".join(c.get("titre", "") for c in trouves))
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Pilote Shorts")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -450,6 +461,7 @@ def main() -> int:
     sub.add_parser("commentaires", help="répond aux commentaires des spectateurs (voix du Gardien)")
     sub.add_parser("liens-commentaires", help="retire les adresses non cliquables de nos commentaires sous les Shorts")
     sub.add_parser("premier-commentaire", help="poste le 1er commentaire des vidéos qui viennent de sortir")
+    sub.add_parser("archives", help="montre les archives Wikimedia retenues pour commandes/archives.txt")
     sub.add_parser("controle-claude", help="applique data/controle_claude/decisions.json (feu vert ou refus de Claude)")
     sub.add_parser("statisticien", help="chiffres exacts, expériences avant/après, courbes de rétention")
     sub.add_parser("algorithme", help="Expert algorithme YouTube : signaux réels, diagnostic, consignes par agent")
@@ -477,6 +489,8 @@ def main() -> int:
         return 0 if faits else 1
     if a.cmd == "message":
         return cmd_message()
+    if a.cmd == "archives":
+        return cmd_archives()
     if a.cmd == "controle-claude":
         return cmd_controle_claude()
     if a.cmd == "verif-youtube":
