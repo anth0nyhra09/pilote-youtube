@@ -393,3 +393,5 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   l'image refusée) ; suppression réservée aux refus explicites (`a_supprimer`), jamais une simple réserve.
 - Erreur de Claude : la fusion du matin avait PERDU sur `une-semaine-avance` le filtre d'archives des longues
   (`git checkout --ours` sur longue.py) alors que le journal disait « reporté ». Réappliqué, avec un test.
+
+- 08/12/2026 (17 h 30) — Contre-audit : rien de grave. Corrigé : une voix lente est refaite une fois avant la voix de secours ; le Short Michel-Ange gardé en privé est sorti des analyses (`ignorer`). Restent : contrôles plus faibles quand les quotas gratuits sont épuisés ; bilan, business, commentaires et statistiques non audités.
