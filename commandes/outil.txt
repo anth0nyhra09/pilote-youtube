@@ -1,2 +1,2 @@
-corriger
-08/12 16h50 : bloquer le Short a la voix ratee
+test
+08/12 19 h 50 : vérifier la version avance sur GitHub
