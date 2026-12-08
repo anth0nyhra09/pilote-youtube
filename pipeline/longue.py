@@ -63,6 +63,12 @@ class PiloteLong(Pilote):
             return 0
         if not self.L.get("actif") or deja:
             return None
+        # 08/12 (longue Orsay refusée à 11 h 18) : le rattrapage de 11 h 53 allait la refaire avec des quotas entamés.
+        # Après un refus de Claude, pas de relance automatique le même jour : le jour de secours (ou « forcer ») le fait.
+        if any(h.get("date") == maintenant.date().isoformat() and (h.get("controle_claude") or {}).get("etat") == "refuse"
+               for h in self.mes_videos):
+            log("  vidéo longue refusée aujourd'hui par le contrôle de Claude : refaite demain avec des quotas neufs")
+            return None
         if maintenant.weekday() in self.L["jours"]:
             return 0
         # jour de secours (Anthony, 30/11 : « on perd 1 jour ») : la vidéo longue d'hier a échoué → on la refait

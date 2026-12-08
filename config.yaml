@@ -459,7 +459,7 @@ controle_sensible:
 # Longues fabriquées à ces dates : gardées en PRIVÉ jusqu'au contrôle de Claude (même mécanisme que les sujets
 # sensibles). La date du 08/12 sert à essayer les nouvelles règles sur UNE vidéo avant de les laisser tourner seules.
 controle_publication:
-  dates_relecture: ["2026-12-08"]
+  dates_relecture: ["2026-12-08", "2026-12-09"]
 
 # --- Cap des sujets FIGÉ (Anthony, 01/12) -------------------------------------------------------------
 # Jusqu'au 14/12 inclus : aucune règle automatique (stratège, autopsie, expert…) ne change le choix des
