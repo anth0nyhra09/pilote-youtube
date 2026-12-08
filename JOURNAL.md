@@ -408,3 +408,5 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   sources → 6 phrases réécrites en généralités par le vérificateur sans recherche Google. Corrigé : sources Wikipédia
   données au scénariste, retenue si note < 9 ou texte vidé, image d'un autre lieu remplacée, plus d'avance avec les
   petits modèles, sources gardées 10 jours. À construire : outil pour remplacer une image d'une vidéo déjà envoyée.
+
+- 08/12/2026 (22 h) — Anthony : « tu modifies avant de publier, pas besoin de m'en informer ; s'il y a une erreur tu corriges et voilà ». Directive 15 complétée. La tâche quotidienne de relecture n'a PAS pu être créée (refus du système d'autorisations) : seul le 09/12 est couvert (rappels 10 h 30 et 14 h).

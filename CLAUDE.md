@@ -111,6 +111,8 @@
    de corriger ça »). Une vidéo moyenne vue par Claude : la corriger ; à défaut la mettre de côté SANS la supprimer
    (`data/corrections.json`, `statut: prive`) : le pilote refait ce jour. Le plan B ne sort que si rien de mieux n'existe
    (gros problème). Le code retient toute note finale sous 9/10 et tout texte largement réécrit à la vérification.
+   Corriger AVANT la publication, sans l'en informer (08/12 : « s'il y a une erreur tu corriges et voilà ») : n'écrire à
+   Anthony que si une vidéo ne sortira pas ou si une action de sa part est nécessaire.
    Plan B actuel : Short Versailles `aGX8NmQi-Gs`.
 
 ## Règles de travail
