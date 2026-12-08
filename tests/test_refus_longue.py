@@ -6,7 +6,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from pipeline import longue  # noqa: E402
+from pipeline import doublons, longue  # noqa: E402
 from pipeline.orchestre import PARIS  # noqa: E402
 
 echecs = []
@@ -32,6 +32,14 @@ verifie("refusée aujourd'hui : pas de rattrapage le même jour", creneau([refus
 verifie("refusée aujourd'hui : un lancement forcé reste possible", creneau([refusee], [aujourdhui.weekday()], True) == 0)
 verifie("refusée hier : le jour de secours la refait",
         creneau([{**refusee, "date": hier.isoformat()}], [hier.weekday()]) == 0)
+
+# un sujet jamais mis en ligne (refusé) n'est pas « déjà traité » : il peut être refait
+publiee = {"type": "longue", "statut": "publiee", "video_id": "abc", "sujet": "Titanic", "titre": "Titanic"}
+jetee = {**refusee, "video_id": "xyz", "sujet": "Musée d'Orsay", "titre": "Musée d'Orsay"}
+ids = [h["video_id"] for h in doublons.traites([publiee, jetee])]
+verifie("vidéo refusée jamais publiée : son sujet reste libre", ids == ["abc"])
+verifie("refusée mais déjà passée en ligne : sujet toujours pris",
+        len(doublons.traites([{**jetee, "publication": "2026-12-08T16:30:00Z"}])) == 1)
 
 print("OK" if not echecs else f"{len(echecs)} échec(s)")
 sys.exit(1 if echecs else 0)

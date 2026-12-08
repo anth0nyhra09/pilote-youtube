@@ -447,6 +447,16 @@ def planche_video(video: Path, total: float, dest: Path) -> Path:
     return dest
 
 
+def planche_longue(video: Path, total: float, dest: Path, pas: float = 6.0) -> Path:
+    """Planche de relecture d'une longue : une image toutes les 6 s sur TOUTE la vidéo (08/12 : 6 images ne montraient
+    presque rien des 167 plans)."""
+    pas = max(pas, total / 96)
+    lignes = max(1, math.ceil(total / pas / 8))
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(video), "-vf",
+         f"fps=1/{pas:.3f},scale=240:135:force_original_aspect_ratio=increase,crop=240:135,tile=8x{lignes}", "-frames:v", "1", "-q:v", "4", str(dest)])
+    return dest
+
+
 def infos(video: Path) -> dict:
     out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries",
                           "stream=width,height,nb_read_packets,r_frame_rate", "-of", "csv=p=0", str(video)],

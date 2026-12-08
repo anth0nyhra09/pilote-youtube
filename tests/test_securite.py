@@ -119,7 +119,7 @@ verifie(securite.texte_cadre({"sujet": "Le viaduc de Millau"}) == "", "texte_cad
 appels: list[str] = []
 vrai = (medias.mock_mode, medias.commons, medias.pexels, medias.pixabay)
 medias.mock_mode = lambda: False
-medias.commons = lambda r, n=4: (appels.append("commons:" + r) or [])
+medias.commons = lambda r, n=4, *a: (appels.append("commons:" + r) or [])
 medias.pexels = lambda r, g, o, n=4: (appels.append("pexels") or [])
 medias.pixabay = lambda r, g, o, n=4: (appels.append("pixabay") or [])
 try:

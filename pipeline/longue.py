@@ -593,6 +593,7 @@ class PiloteLong(Pilote):
                  if d.get("source") == "archive" and str(d.get("requete") or "").strip()), "")
             for p in mes:
                 p["ancre"] = ancre or str(sujet.get("sujet") or plan.get("epoque_lieu") or "").strip()
+                p["repere"] = f"{p['ancre']} {sujet.get('sujet') or ''}"  # 08/12 : une archive doit nommer le sujet
                 d = par_k.get(p["k"], {})
                 src = d.get("source") if d.get("source") in ("stock", "archive", "ia") else "stock"
                 with verrou:
@@ -613,11 +614,11 @@ class PiloteLong(Pilote):
                 if p["source"] == "ia":
                     p["candidats"] = []
                     continue
-                cands = medias.chercher(p["requete"], p["source"], "landscape", 3, historique=historique)
+                cands = medias.chercher(p["requete"], p["source"], "landscape", 3, historique=historique, ancre=p["repere"])
                 if len(cands) < 2 and historique:
                     # sujet d'époque : le renfort vient de l'archive du SUJET (Wikimedia seul), jamais d'un plan de stock
                     cands += medias.chercher(p.get("ancre") or p["secours"], "archive", "landscape", 3 - len(cands),
-                                             historique=True)
+                                             historique=True, ancre=p["repere"])
                 elif len(cands) < 2 and p["secours"]:
                     cands += medias.chercher(p["secours"], "stock", "landscape", 3 - len(cands))
                 with verrou:
@@ -627,8 +628,14 @@ class PiloteLong(Pilote):
             if groupes:
                 medias.apercus([x for _, g in groupes for x in g], dossier / "apercus")
                 etat[c]["planche"] = medias.planche_candidats(groupes, dossier / f"planche_ch{c:02d}.jpg")
+                # 08/12 : le contrôle d'images voit aussi le NOM des fichiers d'archive (la vignette seule ne dit pas
+                # qu'un plan vient d'une affaire criminelle ou d'un autre lieu)
+                def noms(p):
+                    n = " ; ".join(f"{l}) {x['titre']}" for l, x in zip("abc", p["candidats"]) if x.get("titre"))
+                    return f" — fichiers : {n}" if n else ""
+
                 etat[c]["lignes"] = "\n".join(
-                    f"{p['k']} : « {phrases[p['phrase']]} » — intention : {p.get('intention', '')}"
+                    f"{p['k']} : « {phrases[p['phrase']]} » — intention : {p.get('intention', '')}{noms(p)}"
                     for p in mes if p["candidats"])
 
         # audit 30/11 n°2 : contrôle médias sur 3 chapitres par appel (3 planches dans la même requête)
@@ -696,7 +703,7 @@ class PiloteLong(Pilote):
                     # sans aucun contrôle (crash test 06/12 bloqué à 3/10) → sans archive : IA contrôlée ou plan repris
                     refuses = {y["id"] for y in p["candidats"]}
                     ordre = [x for x in medias.chercher(p.get("ancre") or p["secours"], "archive", "landscape", 6,
-                                                        commons_seul=True) if x["id"] not in refuses]
+                                                        commons_seul=True, ancre=p["repere"]) if x["id"] not in refuses]
                 for cand in ordre:
                     with verrou:
                         if cand["id"] in utilises:

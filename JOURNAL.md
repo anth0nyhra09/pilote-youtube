@@ -1006,3 +1006,14 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - Fusionnée avec le ménage des agents et la feuille de route ; tests, simulations et 9 pannes passent.
 - Mise en service prévue mardi 08/12 vers 19 h, après la longue (secours mercredi 10 h 45). D'ici là, toute modification
   du lancement des vidéos (reveil.yml, pilote.yml, orchestre) est à reporter sur cette branche.
+
+## 08/12/2026 — Longue « Musée d'Orsay » refusée par Claude (xIp6Ib25e6g), images corrigées
+- Relecture : parmi les images, un plan des **dossiers Epstein** (« EFTA00001488 », FBI), une photo de mariage, une
+  calculatrice… et le Gardien disait « Regarde bien ce croquis officiel ». Refusée : reste en privé, jamais publiée.
+- Cause : la recherche Wikimedia acceptait tout fichier contenant les mots, et le contrôle d'images ne voyait pas leur nom.
+- Code : fichiers interdits (justice, nudité, symboles haineux) ; une archive doit nommer le sujet ou un nom propre de la
+  requête ; noms des fichiers donnés au contrôle d'images ; « regarde ce croquis / voici la lettre » retiré de la voix ;
+  planche de relecture d'une longue sur toute la vidéo. Tests : `tests/test_archives.py`, `tests/test_refus_longue.py`.
+- Une longue refusée n'est plus relancée le même jour (quotas) et son sujet reste libre : refaite le 09/12 à 9 h 13
+  (40 ans de l'ouverture d'Orsay), gardée en privé pour relecture (`dates_relecture`).
+- Pas encore vérifié en réel : la longue du 09/12 sera le premier essai.

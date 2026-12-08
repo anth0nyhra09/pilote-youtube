@@ -293,7 +293,9 @@ def traites(histo: list[dict]) -> list[dict]:
     les Shorts exclus des analyses). Pas les essais (rien n'est publié) ni les lignes d'outils."""
     return [h for h in histo
             if h.get("type") not in ("outil", "essai_longue", "essai") and h.get("video_id")
-            and h.get("video_id") != "TEST_VIDEO_ID" and h.get("format") != "teaser" and _texte(h).strip()]
+            and h.get("video_id") != "TEST_VIDEO_ID" and h.get("format") != "teaser" and _texte(h).strip()
+            # 08/12 : refusée par Claude et jamais mise en ligne = sujet toujours libre
+            and not ((h.get("controle_claude") or {}).get("etat") == "refuse" and not h.get("publication"))]
 
 
 def doublon_de(idee: dict, histo: list[dict]) -> dict | None:

@@ -139,6 +139,8 @@
    de toute analyse (`ids_ignores`), dossier de relecture `data/controle_claude/<video_id>/` (`fiche.json`, `voix_off.txt`,
    `miniature.jpg`, `planche.jpg`), alerte Telegram à Anthony. Une vidéo en attente compte comme « faite du jour » (pas de
    2e vidéo de secours) : si Claude la refuse, relancer à la main (`commandes/lancer.txt` : `short forcer`).
+   **Longue refusée** (08/12) : pas de relance le même jour (quotas entamés) ; le jour de secours la refait le lendemain.
+   Relire aussi la LISTE DES CRÉDITS d'images dans la description : un nom de fichier suspect = refus.
    **Procédure de Claude** (quand Anthony écrit « contrôle », ou à chaque bilan / session : chercher les entrées de
    `data/historique.json` avec `controle_claude.etat == "en_attente"`) : (1) `git pull` ; (2) lire `fiche.json` (motifs,
    passages sensibles, liste `a_verifier`), `voix_off.txt`, regarder `miniature.jpg` et `planche.jpg` ; (3) vérifier : factuel et

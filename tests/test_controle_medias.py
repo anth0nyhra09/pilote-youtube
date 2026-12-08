@@ -35,7 +35,7 @@ appels = []
 vrai_mock = medias.mock_mode
 medias.mock_mode = lambda: False
 orig = (medias.commons, medias.pexels, medias.pixabay)
-medias.commons = lambda q, n=4: appels.append("commons") or []
+medias.commons = lambda q, n=4, *a: appels.append("commons") or []
 medias.pexels = lambda *a, **k: appels.append("pexels") or []
 medias.pixabay = lambda *a, **k: appels.append("pixabay") or []
 try:
@@ -65,7 +65,7 @@ def llm_etourdi(agent: str, user: str) -> str:
     return json.dumps(d)
 
 
-def chercher_espion(requete, source, orientation="landscape", n=3, commons_seul=False, historique=False):
+def chercher_espion(requete, source, orientation="landscape", n=3, commons_seul=False, historique=False, ancre=""):
     appels_chercher.append((source, commons_seul))
     return vrai_chercher(requete, source, orientation, n, commons_seul=commons_seul, historique=historique)
 
