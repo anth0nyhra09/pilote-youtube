@@ -1422,7 +1422,7 @@
     "type": "longue",
     "date": "2026-12-08",
     "heure": "09:16",
-    "statut": "fabriquee",
+    "statut": "reserve",
     "jour_utc": "2026-12-08",
     "format": "recit_documentaire",
     "theme": "Musée d'Orsay",
@@ -1512,7 +1512,7 @@
     "url": "https://youtu.be/xIp6Ib25e6g",
     "hashtag": "#FaitsCachesMuseeDOrsay",
     "controle_claude": {
-      "etat": "en_attente",
+      "etat": "refuse",
       "motifs": [
         "franco",
         "massacre",
@@ -1520,12 +1520,15 @@
         "relecture demandée avant publication"
       ],
       "dossier": "data/controle_claude/xIp6Ib25e6g",
-      "depuis": "2026-12-08T09:16:52Z"
+      "depuis": "2026-12-08T09:16:52Z",
+      "decide_le": "2026-12-08T10:19:30Z",
+      "note": "images hors sujet, dont un plan issu des dossiers Epstein (fichier FBI EFTA00001488) ; le Gardien montre un « croquis officiel » non vérifié"
     },
     "miniature": true,
     "sous_titres": true,
     "commentaire_en_attente": "Si la gare d'Orsay avait été remplacée par cet hôtel de béton, quel autre monument parisien craindriez-vous de voir disparaître aujourd'hui ?\n\nCrédits d'archives (Wikimedia Commons) :\n- The Eiffel Tower: State of the Construction — Louis-Emile Durandelle (Public domain), Wikimedia Commons\n- Ans 05373-0186-FL — Unknown authorUnknown author (Public domain), Wikimedia Commons\n- 15-4-31, départ du commandant Franco pour l'Espagne : [photographie de — Agence Rol. Agence photographique (commanditaire) (Public domain), Wikimedia Commons\n- Radiotélégraphiste de train — auteur inconnu (Public domain), Wikimedia Commons\n- Orson Welles 1937 — Carl Van Vechten (Public domain), Wikimedia Commons\n- Paris 75005 Quai Saint-Michel towards Notre-Dame Bouquinistes 1967 — Daniel VILLAFRUELA (CC BY-SA 4.0), Wikimedia Commons\n- George Pompidou, May 1973 — White House Photo Office. Photographer : Oliver F. Atkins (Public domain), Wikimedia Commons\n- Gare d'Orsay (20184358459) — Tom Hilton (CC BY 2.0), Wikimedia Commons\n- Journal officiel de la République française. Lois et décrets. Journaux — Guy Boulianne (Public domain), Wikimedia Commons\n- Vintage Swift Mechanical Calculator, Made In Hong Kong (16040105989) — Joe Haupt from USA (CC BY-SA 2.0), Wikimedia Commons\n- Mary Cassatt Reading Le Figaro — Mary Cassatt (1844-1926) (Public domain), Wikimedia Commons\n- German: Bahnhof Saint Lazare in Paris Arrival of the Normandy Train, G — Claude Monet (Public domain), Wikimedia Commons\n- Grande Horloge intérieure de la Gare d'Orsay (Paris) 2024 01 — Ibex73 (CC BY-SA 4.0), Wikimedia Commons\n- Hånd som skriver. - Fo30141603290075 — Unknown authorUnknown author (CC BY-SA 4.0), Wikimedia Commons\n- Restaurant in The Musée d'Orsay — Ignis (CC BY-SA 3.0), Wikimedia Commons\n- Westelijke gevel van het Musée du Louvre te Parijs, gezien vanaf de bi — Rijksmuseum (CC0), Wikimedia Commons\n- German: Seerosen Water Liliestitle QS:P1476,de:\"Seerosen \"label QS:Lde — Claude Monet (Public domain), Wikimedia Commons\n- Pont Royal and Musée d'Orsay, Paris 10 July 2020 — Pierre Blaché from Paris, France (CC0), Wikimedia Commons\n- Musée d'Orsay, vue interne - GT 2024 08 28 — Terragio67 (CC BY-SA 4.0), Wikimedia Commons\n- Valéry Giscard d'Estaing (1975) — Christian Lambiotte (CC BY 4.0), Wikimedia Commons\n- Valéry Giscard d'Estaing 1981 (1) — Croes, Rob for Anefo (CC0), Wikimedia Commons\n- P1080165 Paris Ier voie G Pompidou pont Neuf rwk — Mbzt (CC BY 3.0), Wikimedia Commons\n- Best Wedding Photography Picture about Professional Photographers — epSos.de (CC BY 2.0), Wikimedia Commons\n- Meeting with Finance Minister of France. Giscard D'Estaing, President  — Abbie Rowe (Public domain), Wikimedia Commons\n- Gae Aulenti — Gorup de Besanez (CC BY-SA 3.0), Wikimedia Commons\n- Paris 7e - Musée d'Orsay - Grand hall - Liste des architectes dans l'e — Romainbehar (CC0), Wikimedia Commons\n- La Nuit étoilée — Vincent van Gogh (Public domain), Wikimedia Commons\n- Impression, Sunrise title QS:P1476,en:\"Impression, Sunrise \"label QS:L — Claude Monet (Public domain), Wikimedia Commons\n- Plaque inauguration par Mitterrand, Maison d'Izieu — Benoît Prieur (CC0), Wikimedia Commons\n- Musée d'Orsay interior panoramic view — Celuici (CC BY-SA 4.0), Wikimedia Commons\n- EFTA00001488 - Detailed architectural floor plan from the late 1970s a — Federal Bureau of Investigation (Public domain), Wikimedia Commons",
     "temps_s": 3643,
-    "neurones": 4192
+    "neurones": 4192,
+    "verrouillee": true
   }
 ]
