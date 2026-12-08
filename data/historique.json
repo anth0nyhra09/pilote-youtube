@@ -55,7 +55,7 @@
     "likes": 21,
     "commentaires": 7,
     "visibilite": "public",
-    "stats_le": "2026-12-07T17:07+00:00",
+    "stats_le": "2026-12-08T08:16+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
     "mots_cles": "Été 98, Coupe du monde 1998, Mondial 98, France 98",
@@ -82,11 +82,11 @@
     "url": "https://youtu.be/JAjZEphyqJ8",
     "theme": "histoire",
     "publication": "2026-11-17T17:00:00Z",
-    "vues": 1754,
+    "vues": 1758,
     "likes": 28,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-07T17:07+00:00",
+    "stats_le": "2026-12-08T08:16+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
     "mots_cles": "Tour Eiffel, Gustave Eiffel, Exposition universelle 1889",
@@ -96,10 +96,10 @@
     "envoi": "processed",
     "rejet": null,
     "duree_moy_s": 50,
-    "retention_pct": 68.8,
+    "retention_pct": 68.6,
     "abonnes_gagnes": 2,
-    "vues_engagees": 990,
-    "minutes_regardees": 864.0
+    "vues_engagees": 993,
+    "minutes_regardees": 865.0
   },
   {
     "date": "2026-11-18",
@@ -117,7 +117,7 @@
     "likes": 7,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-07T17:07+00:00",
+    "stats_le": "2026-12-08T08:16+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
     "mots_cles": "Gladiateur, Colisée, Rome antique, arène",
@@ -148,7 +148,7 @@
     "likes": 9,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-07T17:07+00:00",
+    "stats_le": "2026-12-08T08:16+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
     "mots_cles": "Black Friday 1961, Philadelphie, policier",
@@ -208,7 +208,7 @@
     "likes": 32,
     "commentaires": 3,
     "visibilite": "public",
-    "stats_le": "2026-12-07T17:07+00:00",
+    "stats_le": "2026-12-08T08:16+00:00",
     "wiki": "tunnel sous la manche",
     "synthetique": null,
     "pour_enfants": false,
@@ -286,7 +286,7 @@
     "likes": 4,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-07T17:07+00:00",
+    "stats_le": "2026-12-08T08:16+00:00",
     "wiki": "barrage de malpasset",
     "synthetique": null,
     "pour_enfants": false,
@@ -476,7 +476,7 @@
     "likes": 0,
     "commentaires": 0,
     "visibilite": "private",
-    "stats_le": "2026-12-07T17:07+00:00",
+    "stats_le": "2026-12-08T08:16+00:00",
     "verrouillee": true,
     "synthetique": null,
     "pour_enfants": false,
@@ -603,11 +603,11 @@
     "traductions": false,
     "temps_s": 1207,
     "neurones": 0,
-    "vues": 10,
+    "vues": 11,
     "likes": 0,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-07T17:07+00:00",
+    "stats_le": "2026-12-08T08:16+00:00",
     "en_ligne_verifie": true,
     "synthetique": null,
     "pour_enfants": false,
@@ -675,11 +675,11 @@
     "temps_s": 333,
     "neurones": 0,
     "en_ligne_verifie": true,
-    "vues": 12,
+    "vues": 15,
     "likes": 1,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-07T17:07+00:00",
+    "stats_le": "2026-12-08T08:16+00:00",
     "synthetique": null,
     "pour_enfants": false,
     "envoi": "processed",
@@ -722,7 +722,7 @@
     "temps_s": 1030,
     "neurones": 4110,
     "en_ligne_verifie": true,
-    "vues": 100,
+    "vues": 104,
     "likes": 5,
     "commentaires": 1,
     "visibilite": "public",
@@ -730,7 +730,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-07T17:07+00:00",
+    "stats_le": "2026-12-08T08:16+00:00",
     "duree_moy_s": 23,
     "retention_pct": 39.0,
     "abonnes_gagnes": 2,
@@ -834,7 +834,7 @@
     "traductions": false,
     "temps_s": 4394,
     "neurones": 3547,
-    "vues": 45,
+    "vues": 48,
     "likes": 0,
     "commentaires": 1,
     "visibilite": "public",
@@ -842,16 +842,16 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-07T17:07+00:00",
+    "stats_le": "2026-12-08T08:16+00:00",
     "en_ligne_verifie": true,
     "hashtag": "#FaitsCachesMontSaintMichel",
     "verrouillee": true,
     "verrou_raison": "07/12 : faits contestés (audit) ; plus de Short dérivé ni de lien vers elle tant qu'Anthony n'a pas décidé",
-    "duree_moy_s": 142,
-    "retention_pct": 23.7,
+    "duree_moy_s": 117,
+    "retention_pct": 19.7,
     "abonnes_gagnes": 0,
-    "vues_engagees": 11,
-    "minutes_regardees": 26.0
+    "vues_engagees": 15,
+    "minutes_regardees": 30.0
   },
   {
     "type": "short",
@@ -882,7 +882,7 @@
     "temps_s": 396,
     "neurones": 2689,
     "en_ligne_verifie": true,
-    "vues": 279,
+    "vues": 282,
     "likes": 6,
     "commentaires": 1,
     "visibilite": "public",
@@ -890,12 +890,12 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-07T17:07+00:00",
+    "stats_le": "2026-12-08T08:16+00:00",
     "duree_moy_s": 26,
-    "retention_pct": 62.6,
+    "retention_pct": 63.6,
     "abonnes_gagnes": 0,
-    "vues_engagees": 130,
-    "minutes_regardees": 60.0
+    "vues_engagees": 133,
+    "minutes_regardees": 62.0
   },
   {
     "type": "short",
@@ -929,7 +929,7 @@
     "temps_s": 272,
     "neurones": 1910,
     "en_ligne_verifie": true,
-    "vues": 502,
+    "vues": 503,
     "likes": 16,
     "commentaires": 1,
     "visibilite": "public",
@@ -937,12 +937,12 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-07T17:07+00:00",
-    "duree_moy_s": 27,
-    "retention_pct": 60.4,
+    "stats_le": "2026-12-08T08:16+00:00",
+    "duree_moy_s": 26,
+    "retention_pct": 58.3,
     "abonnes_gagnes": 2,
-    "vues_engagees": 210,
-    "minutes_regardees": 103.0
+    "vues_engagees": 244,
+    "minutes_regardees": 116.0
   },
   {
     "type": "longue",
@@ -1049,11 +1049,16 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-07T17:07+00:00",
+    "stats_le": "2026-12-08T08:16+00:00",
     "en_ligne_verifie": true,
     "hashtag": "#FaitsCachesNotreDameDeParis",
     "verrouillee": true,
-    "verrou_raison": "07/12 : faits contestés (audit) ; plus de Short dérivé ni de lien vers elle tant qu'Anthony n'a pas décidé"
+    "verrou_raison": "07/12 : faits contestés (audit) ; plus de Short dérivé ni de lien vers elle tant qu'Anthony n'a pas décidé",
+    "duree_moy_s": 254,
+    "retention_pct": 51.1,
+    "abonnes_gagnes": 0,
+    "vues_engagees": 2,
+    "minutes_regardees": 16.0
   },
   {
     "type": "short",
@@ -1084,15 +1089,20 @@
     "temps_s": 1975,
     "neurones": 2532,
     "en_ligne_verifie": true,
-    "vues": 703,
-    "likes": 25,
+    "vues": 777,
+    "likes": 26,
     "commentaires": 1,
     "visibilite": "public",
     "synthetique": null,
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-07T17:07+00:00"
+    "stats_le": "2026-12-08T08:16+00:00",
+    "duree_moy_s": 19,
+    "retention_pct": 47.6,
+    "abonnes_gagnes": 3,
+    "vues_engagees": 306,
+    "minutes_regardees": 111.0
   },
   {
     "type": "short",
@@ -1126,15 +1136,15 @@
     "temps_s": 1908,
     "neurones": 2998,
     "en_ligne_verifie": true,
-    "vues": 755,
-    "likes": 19,
+    "vues": 1002,
+    "likes": 18,
     "commentaires": 1,
     "visibilite": "public",
     "synthetique": null,
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-07T17:07+00:00"
+    "stats_le": "2026-12-08T08:16+00:00"
   },
   {
     "type": "essai_longue",
@@ -1268,7 +1278,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-07T17:07+00:00"
+    "stats_le": "2026-12-08T08:16+00:00"
   },
   {
     "type": "short",
@@ -1397,6 +1407,125 @@
     "traductions": false,
     "temps_s": 909,
     "neurones": 0,
-    "en_ligne_verifie": true
+    "en_ligne_verifie": true,
+    "vues": 1217,
+    "likes": 10,
+    "commentaires": 1,
+    "visibilite": "public",
+    "synthetique": null,
+    "pour_enfants": false,
+    "envoi": "processed",
+    "rejet": null,
+    "stats_le": "2026-12-08T08:16+00:00"
+  },
+  {
+    "type": "longue",
+    "date": "2026-12-08",
+    "heure": "09:16",
+    "statut": "fabriquee",
+    "jour_utc": "2026-12-08",
+    "format": "recit_documentaire",
+    "theme": "Musée d'Orsay",
+    "sujet": "Musée d'Orsay",
+    "signal": "Éphéméride du 9 décembre 1986 (inauguration du musée d'Orsay à Paris)",
+    "serie": "Histoires vraies",
+    "modele": "coulisses",
+    "wiki": "musee d'orsay",
+    "structure": "trois_questions",
+    "voix": "Gemini Charon",
+    "note_voix": 10,
+    "musique": "Rites, Black Vortex, Five Armies",
+    "flash_abonnement_s": 25.6,
+    "duree": 571.137,
+    "plans": 167,
+    "chapitres": 7,
+    "chapitres_debuts": [
+      {
+        "t": 0,
+        "titre": "Le massacre planifié en plein Paris"
+      },
+      {
+        "t": 58,
+        "titre": "Un joyau victime du progrès"
+      },
+      {
+        "t": 134,
+        "titre": "La sentence de 1970"
+      },
+      {
+        "t": 218,
+        "titre": "La conspiration des architectes"
+      },
+      {
+        "t": 286,
+        "titre": "L'arbitrage secret de 1977"
+      },
+      {
+        "t": 385,
+        "titre": "La métamorphose sous la verrière"
+      },
+      {
+        "t": 475,
+        "titre": "Le triomphe de la mémoire"
+      }
+    ],
+    "vraies_videos": 52,
+    "monetisation": {
+      "note": 9,
+      "constats": [
+        "titre corrigé : « Musée d'Orsay, l'histoire du massacre évité en 1970 » → « Musée d'Orsay : l'incroyable projet qui a failli le raser »",
+        "précision ajoutée à la description"
+      ]
+    },
+    "titre": "Musée d'Orsay : l'incroyable projet qui a failli le raser",
+    "fiche": {
+      "promesse": "Découvrir comment la plus belle gare du centre de Paris a failli être rasée pour un hôtel en béton et le projet secret qui l'a sauvée.",
+      "chapitres": [
+        "Le massacre planifié en plein Paris",
+        "Un joyau victime du progrès",
+        "La sentence de 1970",
+        "La conspiration des architectes",
+        "L'arbitrage secret de 1977",
+        "La métamorphose sous la verrière",
+        "Le triomphe de la mémoire"
+      ],
+      "extraits": [
+        "En 1971, des engins de chantier stationnent sur le quai d'Orsay à Paris. Le compte à rebours est lancé pour la grande gare parisienne.",
+        "Pour comprendre cette folie, il faut revenir le 14 juillet 1900, lors de l'Exposition Universelle. Ce jour-là, Paris inaugure la gare d'Orsay, une véritable prouesse d'ingénierie moderne.",
+        "Dans la France de 1970, le président Georges Pompidou n'a qu'un mot d'ordre : moderniser la capitale coûte que coûte. Sa politique d'urbanisme donne une priorité absolue à la voiture individuelle et aux constructions en béton armé.",
+        "Face au rouleau compresseur de l'État, la riposte ne vient pas de la rue, mais du cœur de l'administration. Un homme refuse de voir la gare détruite : Jean-Philippe Lagneau, architecte en chef aux Monuments Historiques.",
+        "Le 2 avril 1974, la mort soudaine du président Georges Pompidou stoppe net la dynamique des démolisseurs. Son successeur, Valéry Giscard d'Estaing, prend le pouvoir avec une vision urbanistique radicalement différente.",
+        "En 1979, un concours d'architecture confie la reconversion au cabinet ACT Architecture, rejoint ensuite par l'architecte Gae Aulenti. Leur mission paraît presque irréalisable : transformer une gigantesque cathédrale d'acier et de suie en un temple lumineux et moderne pour l'art.",
+        "Le 1er décembre 1986, le président François Mitterrand inaugure officiellement le musée d'Orsay. Exactement 16 ans plus tôt, l'État signait le permis de démolition de cette gare abandonnée."
+      ],
+      "points": [
+        "En 1971, des engins de chantier stationnent sur le quai d'Orsay à Paris. Le compte à rebours est lancé pour la grande gare parisienne. Un permis de construire officiel ordonne la démolition totale du bâtiment. À la place, l'État valide un hôtel géant de 860 chambres. Une immense structure de béton armé doit bientôt écraser la berge. Le dessin est s … cier et de pierre sculptée. Paris s'apprête à liquider l'un de ses plus beaux joyaux. Mais comment un monument aussi magistral est-il devenu un simple morceau de terrain à bâtir ? Je suis le Gardien, et je rouvre le dossier d'un massacre évité de justesse. Regarde bien ce croquis officiel : le projet de béton était déjà totalement validé.",
+        "Pour comprendre cette folie, il faut revenir le 14 juillet 1900, lors de l'Exposition Universelle. Ce jour-là, Paris inaugure la gare d'Orsay, une véritable prouesse d'ingénierie moderne. Sous ses élégantes façades en pierre de taille se cache une armature colossale de 12 000 tonnes d'acier. C'est près de 1,6 fois plus de métal que dans la charpent …  colosse dort au bord de la Seine, utilisé comme dépôt de colis ou décor de cinéma. Orson Welles y tourne même plusieurs scènes de son film Le Procès dans des halls déserts et glacés. Le bâtiment se dégrade lentement, oublié de tous. Dans les années 1960, l'État n'a plus qu'une idée en tête : rentabiliser ces hectares au bord de la Seine.",
+        "Dans la France de 1970, le président Georges Pompidou n'a qu'un mot d'ordre : moderniser la capitale coûte que coûte. Sa politique d'urbanisme donne une priorité absolue à la voiture individuelle et aux constructions en béton armé. À cette époque, le patrimoine du XIXe siècle est ouvertement méprisé par les technocrates ministériels. La gare d'Orsa …  défiler chaque jour au pied du futur bloc de béton. À la fin de l'année 1970, la sentence paraît irrévocable : le permis est valide, les budgets sont prêts. Les engins de chantier s'apprêtent à investir les lieux pour réduire l'ancienne gare en poussière. Tout semble plié... jusqu'à l'intervention clandestine d'une poignée de passionnés.",
+        "Face au rouleau compresseur de l'État, la riposte ne vient pas de la rue, mais du cœur de l'administration. Un homme refuse de voir la gare détruite : Jean-Philippe Lagneau, architecte en chef aux Monuments Historiques. Avec une poignée d'inspecteurs audacieux, il monte une opération secrète pour contrer les promoteurs immobiliers. Leur arme ? Une  … es volumes spectaculaires et sa verrière diffuse une lumière naturelle rêvée pour les toiles impressionnistes. En 1973, le bâtiment est inscrit à l'inventaire supplémentaire des monuments historiques, ce qui le sauve de la démolition. Suis-moi, car ce dossier arrive clandestinement sur le bureau du tout nouveau président de la République.",
+        "Le 2 avril 1974, la mort soudaine du président Georges Pompidou stoppe net la dynamique des démolisseurs. Son successeur, Valéry Giscard d'Estaing, prend le pouvoir avec une vision urbanistique radicalement différente. Il veut stopper le bétonnage frénétique qui menace le centre de la capitale. D'un trait de plume, le jeune président annule les pro … aux conservateurs. La gare de 1900 est sauvée du pic des démolisseurs, mais le chantier de sa reconversion s'annonce colossal. En 1977, la décision est officiellement prise par le gouvernement de transformer l'ancienne gare en musée. Mais transformer une gare ferroviaire délabrée en musée moderne allait s'avérer un cauchemar d'ingénierie.",
+        "En 1979, un concours d'architecture confie la reconversion au cabinet ACT Architecture, rejoint ensuite par l'architecte Gae Aulenti. Leur mission paraît presque irréalisable : transformer une gigantesque cathédrale d'acier et de suie en un temple lumineux et moderne pour l'art. Le premier obstacle technique majeur surgit immédiatement au-dessus de … naux traversent discrètement la Seine. Un à un, les tableaux prennent place au cœur de la nef reconstituée, prête à ouvrir ses portes. Le transfert des collections vers le nouveau musée s'effectue dans le cadre d'une opération hautement sécurisée. Le 9 décembre 1986, le public découvre enfin ce que la France a failli perdre pour toujours.",
+        "Le 1er décembre 1986, le président François Mitterrand inaugure officiellement le musée d'Orsay. Exactement 16 ans plus tôt, l'État signait le permis de démolition de cette gare abandonnée. Les premiers visiteurs découvrent avec émerveillement une métamorphose spectaculaire sous la gigantesque verrière restaurée. Là où stationnaient autrefois des l … ire d'Orsay nous rappelle que la frontière entre un chef-d'œuvre national et un tas de décombres ne tient souvent qu'à une signature. Aux quatre coins du globe, d'autres lieux mythiques dissimulent encore de lourds secrets d'histoire. Selon vous, quel monument moderne d'aujourd'hui risquons-nous de regretter si nous le détruisons demain ?"
+      ]
+    },
+    "video_id": "xIp6Ib25e6g",
+    "url": "https://youtu.be/xIp6Ib25e6g",
+    "hashtag": "#FaitsCachesMuseeDOrsay",
+    "controle_claude": {
+      "etat": "en_attente",
+      "motifs": [
+        "franco",
+        "massacre",
+        "extremis",
+        "relecture demandée avant publication"
+      ],
+      "dossier": "data/controle_claude/xIp6Ib25e6g",
+      "depuis": "2026-12-08T09:16:52Z"
+    },
+    "miniature": true,
+    "sous_titres": true,
+    "commentaire_en_attente": "Si la gare d'Orsay avait été remplacée par cet hôtel de béton, quel autre monument parisien craindriez-vous de voir disparaître aujourd'hui ?\n\nCrédits d'archives (Wikimedia Commons) :\n- The Eiffel Tower: State of the Construction — Louis-Emile Durandelle (Public domain), Wikimedia Commons\n- Ans 05373-0186-FL — Unknown authorUnknown author (Public domain), Wikimedia Commons\n- 15-4-31, départ du commandant Franco pour l'Espagne : [photographie de — Agence Rol. Agence photographique (commanditaire) (Public domain), Wikimedia Commons\n- Radiotélégraphiste de train — auteur inconnu (Public domain), Wikimedia Commons\n- Orson Welles 1937 — Carl Van Vechten (Public domain), Wikimedia Commons\n- Paris 75005 Quai Saint-Michel towards Notre-Dame Bouquinistes 1967 — Daniel VILLAFRUELA (CC BY-SA 4.0), Wikimedia Commons\n- George Pompidou, May 1973 — White House Photo Office. Photographer : Oliver F. Atkins (Public domain), Wikimedia Commons\n- Gare d'Orsay (20184358459) — Tom Hilton (CC BY 2.0), Wikimedia Commons\n- Journal officiel de la République française. Lois et décrets. Journaux — Guy Boulianne (Public domain), Wikimedia Commons\n- Vintage Swift Mechanical Calculator, Made In Hong Kong (16040105989) — Joe Haupt from USA (CC BY-SA 2.0), Wikimedia Commons\n- Mary Cassatt Reading Le Figaro — Mary Cassatt (1844-1926) (Public domain), Wikimedia Commons\n- German: Bahnhof Saint Lazare in Paris Arrival of the Normandy Train, G — Claude Monet (Public domain), Wikimedia Commons\n- Grande Horloge intérieure de la Gare d'Orsay (Paris) 2024 01 — Ibex73 (CC BY-SA 4.0), Wikimedia Commons\n- Hånd som skriver. - Fo30141603290075 — Unknown authorUnknown author (CC BY-SA 4.0), Wikimedia Commons\n- Restaurant in The Musée d'Orsay — Ignis (CC BY-SA 3.0), Wikimedia Commons\n- Westelijke gevel van het Musée du Louvre te Parijs, gezien vanaf de bi — Rijksmuseum (CC0), Wikimedia Commons\n- German: Seerosen Water Liliestitle QS:P1476,de:\"Seerosen \"label QS:Lde — Claude Monet (Public domain), Wikimedia Commons\n- Pont Royal and Musée d'Orsay, Paris 10 July 2020 — Pierre Blaché from Paris, France (CC0), Wikimedia Commons\n- Musée d'Orsay, vue interne - GT 2024 08 28 — Terragio67 (CC BY-SA 4.0), Wikimedia Commons\n- Valéry Giscard d'Estaing (1975) — Christian Lambiotte (CC BY 4.0), Wikimedia Commons\n- Valéry Giscard d'Estaing 1981 (1) — Croes, Rob for Anefo (CC0), Wikimedia Commons\n- P1080165 Paris Ier voie G Pompidou pont Neuf rwk — Mbzt (CC BY 3.0), Wikimedia Commons\n- Best Wedding Photography Picture about Professional Photographers — epSos.de (CC BY 2.0), Wikimedia Commons\n- Meeting with Finance Minister of France. Giscard D'Estaing, President  — Abbie Rowe (Public domain), Wikimedia Commons\n- Gae Aulenti — Gorup de Besanez (CC BY-SA 3.0), Wikimedia Commons\n- Paris 7e - Musée d'Orsay - Grand hall - Liste des architectes dans l'e — Romainbehar (CC0), Wikimedia Commons\n- La Nuit étoilée — Vincent van Gogh (Public domain), Wikimedia Commons\n- Impression, Sunrise title QS:P1476,en:\"Impression, Sunrise \"label QS:L — Claude Monet (Public domain), Wikimedia Commons\n- Plaque inauguration par Mitterrand, Maison d'Izieu — Benoît Prieur (CC0), Wikimedia Commons\n- Musée d'Orsay interior panoramic view — Celuici (CC BY-SA 4.0), Wikimedia Commons\n- EFTA00001488 - Detailed architectural floor plan from the late 1970s a — Federal Bureau of Investigation (Public domain), Wikimedia Commons",
+    "temps_s": 3643,
+    "neurones": 4192
   }
 ]
