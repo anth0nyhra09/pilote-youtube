@@ -223,3 +223,23 @@ def avance(histo: list[dict], maintenant: dt.datetime) -> dict:
 def texte_avance(histo: list[dict], maintenant: dt.datetime) -> str:
     a = avance(histo, maintenant)
     return f"📅 D'avance : {a['short']} Short(s) sur 7, {a['longue']} longue(s) sur 3"
+
+
+def etat_du_soir(cfg: dict, histo: list[dict], maintenant: dt.datetime) -> str:
+    """Message Telegram de l'après-midi : ce qui sort ce soir est-il prêt ?"""
+    auj = maintenant.date()
+    j = auj.isoformat()
+    lignes = [f"📺 Ce soir ({auj:%d/%m})"]
+    for t, nom, e in (("longue", "Vidéo longue", "e"), ("short", "Short", "")):
+        videos = [h for h in histo if h.get("type", "short") == t and occupe(h) and j in jours_occupes(h)]
+        if t == "longue" and not videos and (not cfg["longue"].get("actif")
+                                             or auj.weekday() not in cfg["longue"].get("jours", [])):
+            continue
+        h, m = heure(cfg, t)
+        if not videos:
+            lignes.append(f"❌ {nom} pas prêt{e} : nouvel essai à 20:47")
+        elif all((v.get("controle_claude") or {}).get("etat") == "en_attente" for v in videos):
+            lignes.append(f"⏳ {nom} : en attente du contrôle de Claude")
+        else:
+            lignes.append(f"✅ {nom} prêt{e} ({h:02d}:{m:02d})")
+    return "\n".join([*lignes, texte_avance(histo, maintenant)])

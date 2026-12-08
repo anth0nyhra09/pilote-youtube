@@ -61,7 +61,7 @@ def cmd_video(forcer: bool, longue: bool = False, essai: bool = False) -> int:
 def cmd_auto(forcer: bool) -> int:
     """Lancement unique des horaires automatiques : la prochaine vidéo manquante d'abord, sinon de l'avance avec le rab."""
     from pipeline import calendrier
-    from pipeline.orchestre import charger_historique
+    from pipeline.orchestre import charger_historique, notifier
 
     cfg = load_config()
     maintenant = dt.datetime.now(ZoneInfo("Europe/Paris"))
@@ -82,6 +82,9 @@ def cmd_auto(forcer: bool) -> int:
     if second and second[1] <= maintenant.date():
         log(f"→ puis, dans le même passage : {autre} d'aujourd'hui")
         code = max(code, cmd_video(forcer, longue=autre == "longue"))
+    maintenant = dt.datetime.now(ZoneInfo("Europe/Paris"))
+    if 15 <= maintenant.hour < 18:  # passage de 15 h 17 : Anthony sait si la sortie du soir est assurée
+        notifier(calendrier.etat_du_soir(cfg, charger_historique(), maintenant))
     return code
 
 

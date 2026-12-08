@@ -395,3 +395,5 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   (`git checkout --ours` sur longue.py) alors que le journal disait « reporté ». Réappliqué, avec un test.
 
 - 08/12/2026 (17 h 30) — Contre-audit : rien de grave. Corrigé : une voix lente est refaite une fois avant la voix de secours ; le Short Michel-Ange gardé en privé est sorti des analyses (`ignorer`). Restent : contrôles plus faibles quand les quotas gratuits sont épuisés ; bilan, business, commentaires et statistiques non audités.
+
+- 08/12/2026 (19 h) — Anthony : « je ne sais jamais si ça va passer ce soir » ; « corriger durablement et publier ». Réponse : le correctif durable est l'avance (mise en service le 09/12) + message Telegram « Ce soir » au passage de 15 h 17 (`calendrier.etat_du_soir`). Short du jour relancé à 18 h 49 à sa demande.
