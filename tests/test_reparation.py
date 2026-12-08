@@ -5,6 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from pipeline import reparation  # noqa: E402
+from pipeline.montage_long import MOUVEMENTS_LONGS  # noqa: E402
 
 echecs = []
 
@@ -27,6 +28,15 @@ plans = [{"debut": i * 3.0, "fichier": f"f{i}.jpg", "est_video": i == 3} for i i
 ok = reparation.reparer_long(plans, [1.0, 4.0, 7.0], {"captures_fautives": ["2"]})
 verifie("longue : le fichier fautif est remplacé", ok and "f1.jpg" not in [p["fichier"] for p in plans], plans)
 verifie("longue : le type suit le fichier", all(p["est_video"] == (p["fichier"] == "f3.jpg") for p in plans), plans)
+
+plans = [{"debut": 0.0, "fichier": "g.jpg", "est_video": False, "credit": "G", "mouvement": "lent_haut"},
+         {"debut": 3.0, "fichier": "v.mp4", "est_video": True, "mouvement": "fixe", "credit": "MAUVAIS", "media": "pexels-1"}]
+reparation.reparer_long(plans, [1.0, 4.0], {"captures_fautives": 2})
+verifie("vidéo remplacée par une photo : mouvement valable (numéro seul accepté)",
+        plans[1]["fichier"] == "g.jpg" and plans[1]["mouvement"] in MOUVEMENTS_LONGS, plans[1])
+verifie("le crédit de l'image refusée disparaît", plans[1].get("credit") == "G" and plans[1].get("media") is None, plans[1])
+verifie("mot doublé à l'écran : vrai défaut",
+        reparation.nettoyer({"publier": False, "problemes": ["'LE LE SECRET' au lieu de 'LE SECRET'."]})["publier"] is False)
 
 for nom, qa in [("aucune capture désignée", {}), ("numéro inconnu", {"captures_fautives": [12, "x"]}),
                 ("toutes les images fautives", {"captures_fautives": [1, 2, 3, 4, 5, 6]})]:

@@ -1195,7 +1195,8 @@ class Pilote:
                     log(f"  contrôle final après réparation : {qa.get('note')}/10 {qa.get('problemes') or ''}")
                 self._sauve("controle_final", qa)
             with self.etape("8/9 Community manager"):
-                meta = self.textes(sujet, script, analyse, credit, imgs)
+                montrees = [imgs[i] for i in sorted({p["image"] for p in edl["plans"]})]  # crédits : images à l'écran seulement
+                meta = self.textes(sujet, script, analyse, credit, montrees)
                 meta["categorie"] = self.cfg["publication"]["categorie_youtube"]
                 self._sauve("textes", meta)
                 entree["titre"] = meta["titre"]

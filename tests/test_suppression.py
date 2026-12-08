@@ -54,12 +54,20 @@ verifie("rattrapage : supprimée au passage suivant", n == 1 and yt.supprimees =
 
 # rattrapage : seulement les refusées / en réserve, jamais deux fois
 h = [{"video_id": "pub", "statut": "publiee"}, {"video_id": "att", "statut": "fabriquee", "controle_claude": {"etat": "en_attente"}},
-     {"video_id": "res", "statut": "reserve"}, {"video_id": "vieux", "statut": "reserve", "supprimee": "2026-12-01"},
+     {"video_id": "res", "statut": "reserve", "a_supprimer": True},
+     {"video_id": "vieux", "statut": "reserve", "a_supprimer": True, "supprimee": "2026-12-01"},
      {"statut": "reserve"}, {"video_id": "ancienne", "statut": "reserve", "publication": "2026-11-01T17:00:00Z"}]
 yt = Yt()
 sensibles.supprimer_refusees(h, yt)
 verifie("ni les publiées ni celles en attente ne sont touchées", yt.supprimees == ["res"], yt.supprimees)
 verifie("vidéo supprimée exclue des analyses", "res" in ids_ignores(h), ids_ignores(h))
+
+
+# une mise en réserve (outil corriger, Short d'une longue retirée) n'est pas un refus : rien n'est supprimé
+h = [{"video_id": "x", "statut": "reserve", "controle_claude": {"etat": "refuse"}}, {"video_id": "y", "statut": "reserve"}]
+yt = Yt()
+sensibles.supprimer_refusees(h, yt)
+verifie("réserve sans refus explicite : jamais supprimée", yt.supprimees == [], yt.supprimees)
 
 
 # YouTube : jamais une vidéo qui n'est pas en privé

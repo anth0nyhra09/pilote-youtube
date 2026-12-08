@@ -67,9 +67,12 @@ def llm_etourdi(agent: str, user: str) -> str:
 
 def chercher_espion(requete, source, orientation="landscape", n=3, commons_seul=False, historique=False, ancre=""):
     appels_chercher.append((source, commons_seul))
+    if source == "archive":
+        ancres.append(ancre)
     return vrai_chercher(requete, source, orientation, n, commons_seul=commons_seul, historique=historique)
 
 
+ancres = []
 mock.fake_llm = llm_etourdi
 medias.chercher = chercher_espion
 dossier = ROOT / "sortie" / "test_controle_medias"
@@ -82,6 +85,7 @@ finally:
     mock.fake_llm, medias.chercher = vrai_llm, vrai_chercher
     chemin_historique().unlink(missing_ok=True)
     shutil.rmtree(dossier, ignore_errors=True)
+assert ancres and all(a.strip() for a in ancres), f"chaque recherche d'archive doit nommer le sujet : {ancres}"
 journal = sortie.getvalue()
 
 relances = [u for u in appels_controle if "tu as oublié" in u]

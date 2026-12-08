@@ -171,13 +171,11 @@ def _supprimer(h: dict, yt, horodate: str) -> bool:
 
 
 def supprimer_refusees(histo: list[dict], yt=None, maintenant: dt.datetime | None = None) -> tuple[int, list[str]]:
-    """Toute vidéo refusée et encore sur YouTube est supprimée (Anthony, 08/12). Une vidéo qui a été en ligne puis
-    retirée (réserve avec date de sortie, non refusée) n'est jamais touchée."""
+    """Nouvel essai pour les vidéos REFUSÉES par Claude (marque « a_supprimer ») encore sur YouTube. Une simple mise
+    en réserve (outil corriger, Short d'une longue retirée) n'est jamais supprimée."""
     horodate = (maintenant or dt.datetime.now(dt.timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ")
     messages = [f"🗑 « {h.get('titre')} » supprimée de YouTube (vidéo refusée)." for h in histo
-                if h.get("video_id") and not h.get("supprimee")
-                and ((h.get("controle_claude") or {}).get("etat") == "refuse"
-                     or (h.get("statut") == "reserve" and not h.get("publication")))
+                if h.get("video_id") and h.get("a_supprimer") and not h.get("supprimee")
                 and _supprimer(h, yt, horodate)]
     return len(messages), messages
 
@@ -216,6 +214,7 @@ def appliquer_decisions(histo: list[dict], decisions: list[dict], yt=None,
             if ok:
                 h["statut"], h["verrouillee"] = "reserve", True
                 h["controle_claude"].update(etat="refuse", decide_le=horodate, note=d.get("note"))
+                h["a_supprimer"] = True
                 sort = "supprimée de YouTube" if _supprimer(h, yt, horodate) else "reste en privé (suppression à refaire)"
                 messages.append(f"🚫 Contrôle de Claude : « {h.get('titre')} » refusée, {sort}"
                                 f"{' (' + d['note'] + ')' if d.get('note') else ''}.")

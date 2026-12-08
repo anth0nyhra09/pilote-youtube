@@ -54,6 +54,8 @@ def synthetiser(cfg: dict, gemini, direction: dict, phrases: list[str], dossier:
         wav = retry(lambda: gemini.tts(texte, voix), tries=2, base=5, what="voix Gemini")
         p = dossier / f"{nom}.wav"
         p.write_bytes(wav)
+        if anormale(duree(p), phrases):
+            raise RuntimeError(f"voix anormalement lente ({duree(p):.0f} s)")
         return p, f"Gemini {voix}"
     except Exception as e:  # noqa: BLE001
         log(f"  ↪ voix Gemini indisponible ({str(e)[:150]}), voix de secours Microsoft")
@@ -66,6 +68,12 @@ def synthetiser(cfg: dict, gemini, direction: dict, phrases: list[str], dossier:
 
     retry(lambda: asyncio.run(go()), tries=3, base=3, what="voix de secours")
     return p, f"Edge {cfg['voix']['secours_edge']}"
+
+
+def anormale(secondes: float, phrases: list[str]) -> bool:
+    """Voix à moins de 1,8 mot/s (normal : 2,7 à 3,3) : blancs ou répétitions (Short de 95 s au lieu de 40, 08/12)."""
+    mots = len(_tokens(phrases))
+    return mots >= 20 and mots / max(secondes, 0.1) < 1.8
 
 
 # ---------------------------------------------------------------------- nettoyage + rythme
