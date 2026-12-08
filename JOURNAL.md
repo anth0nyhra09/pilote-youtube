@@ -402,3 +402,9 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   (CLAUDE.md, directive 14). Semaine d'avance MISE EN SERVICE ce soir (au lieu du 09/12 à 10 h 45). Ajouts, audités :
   remplacement d'un Short retenu non relu à 15 h, rattrapages 13 h 13 et 16 h 33, 4e essai après 15 h, jamais 2 vidéos
   le même jour à la validation, décisions de Claude non écrasées par une fabrication (`fusion-historique`).
+
+- 08/12/2026 (21 h 30-22 h) — Anthony : « parfaite ou on ne la sort pas » (directive 15). Short Versailles `aGX8NmQi-Gs`
+  retiré du programme et gardé en plan B (texte creux, image d'un autre château, noté 10/10). Cause : scénariste sans
+  sources → 6 phrases réécrites en généralités par le vérificateur sans recherche Google. Corrigé : sources Wikipédia
+  données au scénariste, retenue si note < 9 ou texte vidé, image d'un autre lieu remplacée, plus d'avance avec les
+  petits modèles, sources gardées 10 jours. À construire : outil pour remplacer une image d'une vidéo déjà envoyée.

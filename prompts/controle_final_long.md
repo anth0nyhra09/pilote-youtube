@@ -7,3 +7,4 @@ Réponds en JSON :
 {"publier": <true|false>, "note": <0 à 10>, "problemes": ["..."], "captures_fautives": [<numéros>]}
 "captures_fautives" : numéros (1 = en haut à gauche) des captures dont l'IMAGE pose problème (hors sujet, texte parasite, choquante, cassée) ; [] sinon. Elles seront remplacées.
 Ne bloque (publier=false) que pour un défaut réellement visible et gênant.
+La chaîne ne sort que des vidéos irréprochables. Une image d'un autre lieu que celui nommé (autre château, autre ville) ou un objet moderne dans une scène ancienne est une capture fautive. Note 9 ou 10 seulement si tu ne vois rien à reprendre.

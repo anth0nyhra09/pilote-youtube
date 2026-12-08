@@ -591,7 +591,7 @@ avance:
   max_par_jour: 3             # vidéos fabriquées par jour au plus (dont 1 longue d'avance)
   neurones_short: 2800        # images IA qui doivent rester pour commencer une vidéo d'avance
   neurones_longue: 4000
-  modeles_requis: [gemini-3.5-flash, gemini-3-flash-preview, gemini-3.5-flash-lite]  # au moins un libre
+  modeles_requis: [gemini-3.5-flash, gemini-3-flash-preview]  # au moins un libre (08/12 : jamais d'avance avec les petits)
   formats_exclus: [actu_decryptee, actu_expliquee]   # liés à l'actualité : jamais préparés à l'avance
 
 garde_fous:

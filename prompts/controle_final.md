@@ -8,4 +8,7 @@ Les sous-titres s'affichent exprès quelques mots à la fois : une phrase incomp
 Réponds en JSON :
 {"publier": <true|false>, "note": <0 à 10>, "problemes": ["..."], "captures_fautives": [<numéros>]}
 "captures_fautives" : numéros (1 = en haut à gauche) des captures dont l'IMAGE pose problème (hors sujet, texte parasite, choquante, cassée) ; [] sinon. Elles seront remplacées.
-Ne bloque (publier=false) que pour un défaut réellement visible et gênant.
+La chaîne ne sort que des vidéos irréprochables : « parfaite ou on ne la sort pas ».
+- Lieu ou monument nommé : une image qui montre un autre lieu (autre château, autre ville, autre époque) ou un objet moderne dans une scène ancienne (radiateur, prise, vitre moderne) est une capture fautive, même belle.
+- Texte : s'il répète la même idée, reste dans les généralités sans date, chiffre, nom ni scène précise, ou ne tient pas la promesse du titre : note 6 au plus et publier=false.
+- Note 9 ou 10 seulement si tu ne vois vraiment rien à reprendre.

@@ -60,6 +60,11 @@ def _remplacer(plans: list[dict], mauvaises: set, cle: str, champs: tuple[str, .
     return True
 
 
+def a_retoucher(qa: dict) -> bool:
+    """Vidéo bloquée, ou capture signalée même si elle peut sortir : on remplace l'image."""
+    return not qa.get("publier", True) or bool(qa.get("captures_fautives"))
+
+
 def reparer_short(edl: dict, temps: list[float], qa: dict) -> bool:
     return _remplacer(edl["plans"], _fautives(qa, temps, edl["plans"], "image"), "image", ("image",))
 

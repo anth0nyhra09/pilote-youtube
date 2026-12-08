@@ -1142,7 +1142,7 @@ class PiloteLong(Pilote):
                 titre_prov = sujet.get("titre_provisoire") or plan.get("titre_travail", "")
                 qa = reparation.nettoyer(self.controle_final_long(video, total, titre_prov, chapitres))
                 log(f"  contrôle final : {qa.get('note')}/10 {qa.get('problemes') or ''}")
-                if not qa.get("publier", True) and reparation.reparer_long(plans, montage_long.temps_planche(total), qa):
+                if reparation.a_retoucher(qa) and reparation.reparer_long(plans, montage_long.temps_planche(total), qa):
                     log("  🔧 image refusée remplacée : nouveau montage et nouveau contrôle")
                     video, total, chapitres, srt = self.rendu(plan, plans, callouts, v, textes, pistes)
                     qa = {**reparation.nettoyer(self.controle_final_long(video, total, titre_prov, chapitres)),

@@ -106,6 +106,13 @@
    exigences YouTube). En place : avance ; passages jusqu'à 16 h 33 ; un 4e essai après 15 h ; Short retenu non relu à
    15 h remplacé ; message Telegram « Ce soir : prêt ou pas » à 15 h 17.
 
+15. **Parfaite ou elle ne sort pas** (Anthony, 08/12 : « ne jamais sortir une vidéo que tu trouves moyenne ; elle est
+   parfaite ou on ne la sort pas » ; « tu la gardes de côté au cas où gros problème, c'est le plan B » ; « ton rôle est
+   de corriger ça »). Une vidéo moyenne vue par Claude : la corriger ; à défaut la mettre de côté SANS la supprimer
+   (`data/corrections.json`, `statut: prive`) : le pilote refait ce jour. Le plan B ne sort que si rien de mieux n'existe
+   (gros problème). Le code retient toute note finale sous 9/10 et tout texte largement réécrit à la vérification.
+   Plan B actuel : Short Versailles `aGX8NmQi-Gs`.
+
 ## Règles de travail
 - Tests en simulation : `PILOTE_MOCK=1 python main.py test`, `test-longue`, `python tests/test_pannes.py` ; les autres
   `tests/test_*.py` se lancent sans la variable. **Une seule exécution à la fois.** Vérifier `git status` : la

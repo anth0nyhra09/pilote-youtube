@@ -35,7 +35,11 @@ def motifs_retenue(cfg: dict | None, date_jour: str, qa: dict | None, monet: dic
         (faits.get("impossible"), "vérification des faits impossible"),
         (faits.get("premisse_douteuse"), "événement central non confirmé par les sources"),
         (faits.get("preuve_inventee"), "preuve inventée restée dans le texte"),
+        (faits.get("texte_vide"), "texte largement réécrit à la vérification (risque de texte creux)"),
     ) if present]
+    note = qa.get("note")  # 08/12 (Anthony) : « parfaite ou on ne la sort pas »
+    if isinstance(note, (int, float)) and note < 9:
+        motifs.append(f"contrôle final : {note:g}/10, pas assez bon pour sortir sans relecture")
     dates = ((cfg or {}).get("controle_publication") or {}).get("dates_relecture") or []
     if longue and date_jour in [str(d) for d in dates]:
         motifs.append("relecture demandée avant publication")

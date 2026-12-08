@@ -724,6 +724,12 @@ class Pilote:
         from . import securite
 
         demande += securite.texte_cadre(sujet)  # sujet de guerre / nazisme : cadre éducatif (audit 06/12)
+        # 08/12 : écrit sans sources, le texte était vidé par le vérificateur (Versailles : 6 phrases sur 8 creuses)
+        sources = tendances.wikipedia_contexte(sujet.get("sujet", "")) + tendances.wikipedia_passages(
+            sujet.get("sujet", ""))
+        if sources:
+            demande += ("\n\nSources (chaque phrase apporte un fait précis et DIFFÉRENT tiré d'elles : date, chiffre, "
+                        "nom, scène ; aucune généralité, aucune redite, rien d'inventé) :\n" + sources)
         if sujet["format"] != "teaser":
             demande += modeles.consigne(modeles.choisir(self.cfg, sujet), False)
         if sujet["format"] == "teaser":
@@ -800,6 +806,8 @@ class Pilote:
                 log(f"  ✓ faits vérifiés (tour {tour + 1})")
                 break
             log(f"  vérificateur : {len(pb)} phrase(s) corrigée(s)")
+            if not tour and minimum is None and 2 * len(pb) >= len(script["phrases"]):
+                self.faits["texte_vide"] = True
             for x in pb:
                 i = _entier(x.get("phrase"), 0) - 1
                 if 0 <= i < len(script["phrases"]):
@@ -1241,7 +1249,7 @@ class Pilote:
             with self.etape("7/9 Contrôle final"):
                 qa = reparation.nettoyer(self.controle_final(video, total, script))
                 log(f"  contrôle final : {qa.get('note')}/10 {qa.get('problemes') or ''}")
-                if not qa.get("publier", True) and reparation.reparer_short(edl, montage.temps_planche(total), qa):
+                if reparation.a_retoucher(qa) and reparation.reparer_short(edl, montage.temps_planche(total), qa):
                     log("  🔧 image refusée remplacée : nouveau montage et nouveau contrôle")
                     video = montage.monter([x["fichier"] for x in imgs], edl, v["mots"], script.get("titre_ecran", ""),
                                            v["wav"], piste, total, self.cfg, self.dossier)

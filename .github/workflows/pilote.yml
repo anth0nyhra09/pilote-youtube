@@ -91,12 +91,12 @@ jobs:
           # conflit (audit n°4) : notre version gagne (la vidéo reste inscrite) ; rebase annulé si échec
           for i in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push -q && break; git rebase --abort 2>/dev/null; sleep $((i * 5)); done
 
-      - name: Garder la vidéo finale et les rapports 3 jours
+      - name: Garder la vidéo finale et les rapports 10 jours (pour retoucher une vidéo d'avance)
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: video-${{ github.run_number }}
-          retention-days: 3
+          retention-days: 10
           if-no-files-found: ignore
           path: |
             sortie/*/20*.mp4
