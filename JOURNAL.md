@@ -414,3 +414,5 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - 08/12/2026 (22 h 43) — Tâche « Contrôle des vidéos avant sortie » créée à la demande d'Anthony (nouvel essai) : tous les jours 13 h 47 et 16 h 47, relecture et correction selon la directive 15, message seulement si une vidéo ne sort pas ou si une action est nécessaire. Remplace la ligne précédente « n'a pas pu être créée ».
 
 - 08/12/2026 (22 h 45) — Anthony : corriger dès qu'un souci est vu ; il veut seulement un compte rendu « la vidéo est OK », sans les étapes intermédiaires. Directive 15 et tâche de contrôle mises à jour.
+
+- 08/12/2026 (23 h 50) — Anthony : « pas besoin de m'avertir pour ça car tu corrigeras avant ». Plus d'alerte sur les problèmes ; seulement le « OK » quand la vidéo est prête. Tâche de contrôle mise à jour.
