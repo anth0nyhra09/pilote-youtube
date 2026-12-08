@@ -51,11 +51,14 @@ def synthetiser(cfg: dict, gemini, direction: dict, phrases: list[str], dossier:
     try:
         if direction.get("forcer_edge"):
             raise RuntimeError("voix de secours demandée pour garder une seule voix")
-        wav = retry(lambda: gemini.tts(texte, voix), tries=2, base=5, what="voix Gemini")
         p = dossier / f"{nom}.wav"
-        p.write_bytes(wav)
-        if anormale(duree(p), phrases):
-            raise RuntimeError(f"voix anormalement lente ({duree(p):.0f} s)")
+
+        def prise():
+            p.write_bytes(gemini.tts(texte, voix))
+            if anormale(duree(p), phrases):
+                raise RuntimeError(f"voix anormalement lente ({duree(p):.0f} s)")
+
+        retry(prise, tries=2, base=5, what="voix Gemini")
         return p, f"Gemini {voix}"
     except Exception as e:  # noqa: BLE001
         log(f"  ↪ voix Gemini indisponible ({str(e)[:150]}), voix de secours Microsoft")
