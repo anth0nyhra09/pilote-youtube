@@ -1019,3 +1019,5 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - Vérifié en réel (outil `archives`) : la requête « architectural floor plan late 1970s » ramenait bien le fichier
   Epstein ; il est écarté, et les photos d'Orsay, Pompidou, Giscard, Aulenti, Monet passent. La longue du 09/12 sera le
   premier essai complet.
+- Reporté sur `une-semaine-avance` le 08/12 (garde-fou « longue refusée » placé dans `calendrier.abandon`).
+- 08/12 à 19 h : pas de mise en service et rien à relancer (la longue est refusée, c'est voulu) ; elle se fait mercredi 10 h 45.
