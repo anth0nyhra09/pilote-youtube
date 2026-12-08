@@ -16,7 +16,7 @@ import requests
 
 import threading
 
-from . import calendrier, cloudflare, doublons, exigences, medias, modeles, montage, musique, sensibles, tendances, voix
+from . import calendrier, cloudflare, doublons, exigences, medias, modeles, montage, musique, reparation, sensibles, tendances, voix
 from .config import (DATA, CleRefusee, Compteur, QuotaEpuise, log, mock_mode, nb_mots, prompt, secret)
 from .gemini import Gemini
 from . import terrain
@@ -1232,9 +1232,15 @@ class Pilote:
                                        v["wav"], piste, total, self.cfg, self.dossier)
                 entree.update(duree=total, plans=len(edl["plans"]))
             with self.etape("7/9 Contrôle final"):
-                qa = self.controle_final(video, total, script)
-                self._sauve("controle_final", qa)
+                qa = reparation.nettoyer(self.controle_final(video, total, script))
                 log(f"  contrôle final : {qa.get('note')}/10 {qa.get('problemes') or ''}")
+                if not qa.get("publier", True) and reparation.reparer_short(edl, montage.temps_planche(total), qa):
+                    log("  🔧 image refusée remplacée : nouveau montage et nouveau contrôle")
+                    video = montage.monter([x["fichier"] for x in imgs], edl, v["mots"], script.get("titre_ecran", ""),
+                                           v["wav"], piste, total, self.cfg, self.dossier)
+                    qa = {**reparation.nettoyer(self.controle_final(video, total, script)), "repare": True}
+                    log(f"  contrôle final après réparation : {qa.get('note')}/10 {qa.get('problemes') or ''}")
+                self._sauve("controle_final", qa)
             with self.etape("8/9 Community manager"):
                 meta = self.textes(sujet, script, analyse, credit, imgs)
                 meta["categorie"] = self.cfg["publication"]["categorie_youtube"]

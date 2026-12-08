@@ -54,7 +54,7 @@ def ids_ignores(histo: list[dict] | None = None, a_la_date: str | None = None) -
     # 06/12 : une vidéo gardée en privé pour le contrôle de Claude (ou refusée par lui) n'est pas « sortie » : 0 vue ne
     # doit fausser ni une comparaison ni une expérience
     return {h["video_id"] for h in histo if isinstance(h, dict) and h.get("video_id") and (
-        h.get("ignorer") or (h.get("controle_claude") or {}).get("etat") in ("en_attente", "refuse")
+        h.get("ignorer") or h.get("supprimee") or (h.get("controle_claude") or {}).get("etat") in ("en_attente", "refuse")
         or str(h.get("publication") or "") > maintenant)}
 
 

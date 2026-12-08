@@ -558,6 +558,24 @@ class YouTube:
         log(f"  ✓ {video_id} corrigée")
         return True
 
+    def supprimer(self, video_id: str) -> bool:
+        """Suppression DÉFINITIVE d'une vidéo refusée (Anthony, 08/12). Seulement si elle est en privé : une vidéo
+        publique ou non répertoriée n'est jamais supprimée. True si elle n'existe plus."""
+        if mock_mode():
+            return True
+        items = self._get("videos", part="status", id=video_id).get("items") or []
+        if not items:
+            return True
+        if items[0]["status"].get("privacyStatus") != "private":
+            log(f"  ! suppression refusée : {video_id} n'est pas en privé")
+            return False
+        r = requests.delete(f"{API}/videos", params={"id": video_id}, headers=self._h(), timeout=30)
+        if r.status_code != 204:
+            log(f"  ! suppression de {video_id} ratée (HTTP {r.status_code}) : {r.text[:200]}")
+            return False
+        log(f"  🗑 vidéo {video_id} supprimée de YouTube")
+        return True
+
     def mettre_en_reserve(self, video_id: str) -> bool:
         """Passe une vidéo en privé et annule sa mise en ligne programmée (01/12 : longue béret remplacée).
         Rien n'est supprimé : la vidéo reste dans Studio, Anthony peut la republier. True si elle est privée."""

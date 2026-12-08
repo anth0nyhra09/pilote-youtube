@@ -80,7 +80,8 @@
     son jour prévu (`"maintenant": true` pour tout de suite) ; refusée : reste privée, le pilote refait le jour ;
     (5) verdict à Anthony en 3 lignes. **Au moindre doute : refuser. Ne jamais désactiver `controle_sensible` ni
     contourner l'attente sans l'accord explicite d'Anthony.** Relire aussi la LISTE DES CRÉDITS d'images dans la
-    description : un nom de fichier suspect = refus. Longue refusée : pas d'autre longue le même jour (quotas entamés),
+    description : un nom de fichier suspect = refus. **Refuser = SUPPRIMER de YouTube, définitivement** (Anthony, 08/12) : si le
+    titre ou la description suffit, corriger au lieu de refuser. Longue refusée : pas d'autre longue le même jour (quotas entamés),
     le pilote la refait le lendemain (08/12).
 13. **Une semaine d'avance, construite avec le rab** (07/12 : « après avoir fait tout ce qu'il faut pour notre
     prochaine vidéo, on utilise le rab ») : voir « Comment ça tourne ».

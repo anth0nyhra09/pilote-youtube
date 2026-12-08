@@ -434,8 +434,12 @@ def planche_images(images: list[Path], dest: Path, tw: int = 216, th: int = 384)
     return dest
 
 
+def temps_planche(total: float) -> list[float]:
+    return [0.4, total * 0.18, total * 0.36, total * 0.54, total * 0.72, total - 0.6]
+
+
 def planche_video(video: Path, total: float, dest: Path) -> Path:
-    temps = [0.4, total * 0.18, total * 0.36, total * 0.54, total * 0.72, total - 0.6]
+    temps = temps_planche(total)
     entrees, filtres = [], []
     for k, t in enumerate(temps):
         entrees += ["-ss", f"{t:.2f}", "-i", str(video)]
