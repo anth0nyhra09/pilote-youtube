@@ -157,10 +157,33 @@ def en_attente(h: dict) -> bool:
     return (h.get("controle_claude") or {}).get("etat") == "en_attente"
 
 
+def _supprimer(h: dict, yt, horodate: str) -> bool:
+    """Supprime de YouTube une vidéo refusée et le note. La fiche reste dans l'historique (traçabilité)."""
+    try:
+        if yt is not None and not yt.supprimer(h["video_id"]):
+            return False
+    except Exception as e:  # noqa: BLE001  (une panne ne doit pas annuler le refus : nouvel essai au prochain passage)
+        log(f"  ! suppression de {h['video_id']} : {str(e)[:150]}")
+        return False
+    h["supprimee"] = horodate
+    h.pop("commentaire_en_attente", None)
+    return True
+
+
+def supprimer_refusees(histo: list[dict], yt=None, maintenant: dt.datetime | None = None) -> tuple[int, list[str]]:
+    """Toute vidéo refusée ou mise en réserve et encore sur YouTube est supprimée (Anthony, 08/12)."""
+    horodate = (maintenant or dt.datetime.now(dt.timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    messages = [f"🗑 « {h.get('titre')} » supprimée de YouTube (vidéo refusée)." for h in histo
+                if h.get("video_id") and not h.get("supprimee")
+                and (h.get("statut") == "reserve" or (h.get("controle_claude") or {}).get("etat") == "refuse")
+                and _supprimer(h, yt, horodate)]
+    return len(messages), messages
+
+
 def appliquer_decisions(histo: list[dict], decisions: list[dict], yt=None,
                         maintenant: dt.datetime | None = None) -> tuple[int, int, list[str]]:
     """Applique les décisions de Claude (data/controle_claude/decisions.json) aux vidéos en attente.
-    decision = "valider" (mise en ligne tout de suite, ou à `publier_a` en ISO UTC) ou "refuser" (reste privée, en réserve).
+    decision = "valider" (mise en ligne tout de suite, ou à `publier_a` en ISO UTC) ou "refuser" (SUPPRIMÉE de YouTube, définitivement).
     yt = None en simulation (rien n'est envoyé à YouTube). Renvoie (faites, erreurs, messages pour Telegram)."""
     maintenant = maintenant or dt.datetime.now(dt.timezone.utc)
     horodate = maintenant.strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -191,7 +214,8 @@ def appliquer_decisions(histo: list[dict], decisions: list[dict], yt=None,
             if ok:
                 h["statut"], h["verrouillee"] = "reserve", True
                 h["controle_claude"].update(etat="refuse", decide_le=horodate, note=d.get("note"))
-                messages.append(f"🚫 Contrôle de Claude : « {h.get('titre')} » refusée, reste en privé"
+                sort = "supprimée de YouTube" if _supprimer(h, yt, horodate) else "reste en privé (suppression à refaire)"
+                messages.append(f"🚫 Contrôle de Claude : « {h.get('titre')} » refusée, {sort}"
                                 f"{' (' + d['note'] + ')' if d.get('note') else ''}.")
         if ok:
             d["fait"] = maintenant.date().isoformat()

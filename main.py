@@ -351,11 +351,13 @@ def cmd_controle_claude() -> int:
         yt = YouTube()
     faites, erreurs, messages = sensibles.appliquer_decisions(histo, decisions, yt)
     sur_disque(f).write_text(json.dumps(decisions, ensure_ascii=False, indent=2), encoding="utf-8")
+    supprimees, plus = sensibles.supprimer_refusees(histo, yt)  # restes d'avant le 08/12 et suppressions ratées
+    messages += plus
     sauver_historique(histo)
     for m in messages:
         log(m)
         notifier(m)
-    log(f"contrôle de Claude : {faites} décision(s) appliquée(s), {erreurs} erreur(s)")
+    log(f"contrôle de Claude : {faites} décision(s) appliquée(s), {erreurs} erreur(s), {supprimees} suppression(s) en plus")
     return 1 if erreurs else 0
 
 

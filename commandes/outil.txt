@@ -1,2 +1,2 @@
-archives
-2026-12-08 12h20 : vérifier le filtre des archives sur Orsay
+controle-claude
+08/12 14h15 : suppression des 3 videos refusees (demande d'Anthony)

@@ -1021,3 +1021,8 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   premier essai complet.
 - Reporté sur `une-semaine-avance` le 08/12 (garde-fou « longue refusée » placé dans `calendrier.abandon`).
 - 08/12 à 19 h : pas de mise en service et rien à relancer (la longue est refusée, c'est voulu) ; elle se fait mercredi 10 h 45.
+
+## 08/12/2026 — Vidéos refusées : supprimées, plus gardées en privé
+- Anthony : « toutes les vidéos refusées doivent être supprimées » ; confirmé « oui » (les 3 + automatique ensuite).
+- Refus par `controle-claude` = suppression définitive (jamais une vidéo non privée ; fiche gardée dans l'historique).
+  Supprimées : xIp6Ib25e6g (Orsay), qYA2MYVzlJM (Short Notre-Dame), eihfCo8rTe8 (béret).

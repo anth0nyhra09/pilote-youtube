@@ -149,7 +149,8 @@
    (4) décider : ajouter `{"video_id", "decision": "valider" | "refuser", "publier_a": null ou ISO UTC, "note"}` à
    `data/controle_claude/decisions.json`, mettre `controle-claude` en 1re ligne de `commandes/outil.txt` (+ 2e ligne datée),
    commit, `git pull --rebase`, push ; l'outil applique la décision (valider = public tout de suite ou à `publier_a`,
-   refuser = reste privée en réserve) et prévient Anthony ; (5) dire à Anthony le verdict et pourquoi, en 3 lignes. Au moindre
+   refuser = **SUPPRIMÉE de YouTube, définitivement** : Anthony, 08/12, « les mettre en privé ne sert à rien ». Si un
+   titre ou une description suffit à corriger, corriger au lieu de refuser) et prévient Anthony ; (5) dire à Anthony le verdict et pourquoi, en 3 lignes. Au moindre
    doute : REFUSER ou demander des corrections, jamais valider. Test limité (avec l'accord d'Anthony) : un seul Short
    d'abord, angle factuel, pas de symboles, retour au top tendance si les chiffres sont mauvais ou si YouTube limite les pubs.
    Ne jamais désactiver `controle_sensible` ni contourner l'attente sans l'accord explicite d'Anthony.
