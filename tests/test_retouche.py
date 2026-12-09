@@ -62,6 +62,14 @@ t0, t1 = retouche.fenetre(PLANS, 1, 6.0)  # fondu de 0,4 s qui ouvre le plan 2 :
 assert abs(t0 - 1.8) < 1e-6 and abs(t1 - 4.0167) < 1e-3, (t0, t1)
 c = retouche.lire_commande("video=ABC\nrun=1\nartefact=video-9\ncapture=2 | Louis XVI portrait | 2\ncapture=5 | fichier:/tmp/x.jpg\n")
 assert c == {"video": "ABC", "remplacements": [(2, "Louis XVI portrait", 2), (5, "fichier:/tmp/x.jpg", 1)]}, c
+c = retouche.lire_commande("video=ABC\ncapture=2 | Louis XVI portrait | 2\nplan=7 | Galerie des Glaces | 3\nplan=9 | fichier:/tmp/y.jpg\n")
+assert c["remplacements"] == [(2, "Louis XVI portrait", 2), (-7, "Galerie des Glaces", 3), (-9, "fichier:/tmp/y.jpg", 1)], c
+for mauvaise in ("video=A\nplan=0 | x\n", "video=A\nplan=abc | x\n", "video=A\nplan=3 |\n"):
+    try:
+        retouche.lire_commande(mauvaise)
+        raise SystemExit(f"ligne plan illisible acceptée : {mauvaise!r}")
+    except ValueError:
+        pass
 try:
     retouche.lire_commande("video=ABC\n")
     raise SystemExit("une commande sans capture doit être refusée")
@@ -120,6 +128,19 @@ with tempfile.TemporaryDirectory() as tmp:
     assert yt.appels[0][:3] == ("televerser", "2099-01-01T17:30:00Z", False), yt.appels
     assert ("supprimer", "ANCIENNE") in yt.appels and ("serie", "NOUVELLE", "Avant / Après | Faits Cachés") in yt.appels
     assert h["dossier_avance"].endswith("NOUVELLE")
+
+    # plan=N : le plan n° 2 (le 2e des 3) est remplacé comme avec capture=3, et la note le dit
+    histo = [{"video_id": "ANCIENNE", "type": "short", "sujet": "x", "statut": "programmee", "publication": "2099-01-01T17:30:00Z"}]
+    res = retouche.retoucher(retouche.lire_commande(f"video=ANCIENNE\nplan=2 | fichier:{tmp / 'magenta.jpg'}\n"),
+                             tmp / "reprise", histo, FauxYT(), tmp / "travail5")
+    assert res["notes"][0].startswith("plan 2 (plans 2)"), res["notes"]
+    try:
+        retouche.retoucher(retouche.lire_commande(f"video=ANCIENNE\nplan=9 | fichier:{tmp / 'magenta.jpg'}\n"),
+                           tmp / "reprise", [{"video_id": "ANCIENNE", "type": "short", "sujet": "x", "statut": "programmee"}],
+                           FauxYT(), tmp / "travail6")
+        raise SystemExit("un plan inexistant doit être refusé")
+    except ValueError:
+        pass
 
     # deuxième retouche d'une vidéo déjà retouchée : on repart de l'artefact d'origine (id de la toute première vidéo)
     histo = [{"video_id": "DEUXIEME", "retouchee_de": "ANCIENNE", "video_origine": "ANCIENNE", "type": "short", "sujet": "x", "statut": "programmee",

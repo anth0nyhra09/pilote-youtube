@@ -441,3 +441,8 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 
 ## 09/12 (14 h 10) — relecture du Short Louis XVI (directive 16)
 - Planche regardée capture par capture, voix off phrase par phrase : une gravure avec légende lisible remplacée (3e retouche), mention Pexels/Pixabay inexacte retirée de la description. Short `UEMVAEQUSMA`, programmé 18 h 30, OK. Plan B Versailles inchangé.
+
+## 09/12 (14 h 20) — Short Louis XVI : la planche à 6 captures ne montrait que 8 plans sur 22 (relecture n° 2)
+- Planche complète de l'ORIGINAL (une image toutes les 1,2 s, `montage.planche_complete`, aussi écrite dans le dossier de relecture des Shorts) : 14 plans restent des images IA génériques sans rapport (grille de jardin, œil d'une femme, salle de bal, orateur IA, homme IA censé être Louis XVI, mains liées, lame, fleur dans la neige…). Le « OK » de 14 h 10 reposait sur 6 images seulement : **pas OK**.
+- Outil `retoucher` : nouvelle ligne `plan=N | requête | rang` (plan n° N de la vidéo, pas seulement les 6 captures). Retouche complète du Short (tous les plans en archives Commons) en cours ; elle remplace `UEMVAEQUSMA`. Ne PAS annoncer « OK » avant la fin ; à 16 h 47, relire la planche_complete.jpg de la dernière version.
+

@@ -79,7 +79,8 @@ def lire_commande(texte: str) -> dict:
         video=<id YouTube de la vidéo à retoucher>
         artefact=video-74 et run=<n° du run>      (pour le workflow : où est la vidéo d'origine)
         capture=2 | requête Commons | rang        (la capture n° 2 de la planche de relecture : nouvelle image)
-        capture=5 | fichier:chemin/image.jpg       (ou une image déjà sur le disque)"""
+        capture=5 | fichier:chemin/image.jpg       (ou une image déjà sur le disque)
+        plan=7 | requête Commons | rang            (09/12 : le plan n° 7 de la vidéo — la planche n'en montre que 6)"""
     cmd: dict = {"video": "", "remplacements": []}
     for ligne in texte.splitlines():
         ligne = ligne.strip()
@@ -95,8 +96,14 @@ def lire_commande(texte: str) -> dict:
                 raise ValueError(f"ligne capture illisible : {ligne}")
             rang = int(morceaux[2]) if len(morceaux) > 2 and morceaux[2].isdigit() else 1
             cmd["remplacements"].append((int(morceaux[0]), morceaux[1], rang))
+        elif cle == "plan":  # numéro de plan noté en NÉGATIF dans la liste (capture n > 0, plan n < 0)
+            morceaux = [x.strip() for x in val.split("|")]
+            if len(morceaux) < 2 or not morceaux[0].isdigit() or int(morceaux[0]) < 1 or not morceaux[1]:
+                raise ValueError(f"ligne plan illisible : {ligne}")
+            rang = int(morceaux[2]) if len(morceaux) > 2 and morceaux[2].isdigit() else 1
+            cmd["remplacements"].append((-int(morceaux[0]), morceaux[1], rang))
     if not cmd["video"] or not cmd["remplacements"]:
-        raise ValueError("retouche.txt : il faut video=… et au moins une ligne capture=…")
+        raise ValueError("retouche.txt : il faut video=… et au moins une ligne capture=… ou plan=…")
     return cmd
 
 
@@ -149,7 +156,12 @@ def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, che
                                                                    commons_seul=True, ancre=ancre))
     remplacements, credits, notes = {}, [], []
     for capture, requete, rang in cmd["remplacements"]:
-        k = plan_a_la_capture(plans, total, capture)
+        if capture < 0:  # plan=N : le plan n° N (1 à len(plans)), pas une des 6 captures de la planche
+            if -capture > len(plans):
+                raise ValueError(f"plan {-capture} inconnu (1 à {len(plans)})")
+            k = -capture - 1
+        else:
+            k = plan_a_la_capture(plans, total, capture)
         if requete.lower().startswith("fichier:"):
             image = Path(requete.split(":", 1)[1].strip())
         else:
@@ -163,7 +175,8 @@ def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, che
                 credits.append(trouves[rang - 1]["credit"])
         for i in plans_de_l_image(plans, k):
             remplacements[i] = image
-        notes.append(f"capture {capture} (plans {', '.join(str(i + 1) for i in plans_de_l_image(plans, k))}) : {requete}")
+        quoi = f"plan {-capture}" if capture < 0 else f"capture {capture}"
+        notes.append(f"{quoi} (plans {', '.join(str(i + 1) for i in plans_de_l_image(plans, k))}) : {requete}")
 
     neuve = remplacer_plans(mp4, origine / "sous_titres.ass", plans, total, remplacements, travail / "rendu",
                             travail / "video_retouchee.mp4")

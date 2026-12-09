@@ -451,9 +451,9 @@ def planche_video(video: Path, total: float, dest: Path) -> Path:
     return dest
 
 
-def planche_complete(video: Path, total: float, dest: Path, pas: float = 2.0, colonnes: int = 6) -> Path:
+def planche_complete(video: Path, total: float, dest: Path, pas: float = 1.2, colonnes: int = 7) -> Path:
     """09/12 (Claude, relecture du Short Louis XVI) : les 6 captures de `planche_video` ne montrent que 6 des ~22 plans
-    d'un Short. Ici : une image toutes les `pas` secondes sur TOUTE la vidéo, chacune marquée de son instant (« 12.0s »),
+    d'un Short (et une image toutes les 2 s en rate encore : un plan dure parfois 1,3 s). Ici : une image toutes les `pas` secondes sur TOUTE la vidéo, chacune marquée de son instant (« 12.0s »),
     en vertical, pour répondre « est-ce le sujet ? » à CHAQUE image et pas seulement à six."""
     n = max(1, math.ceil(total / pas))
     lignes = math.ceil(n / colonnes)
