@@ -1,0 +1,138 @@
+[
+ {
+  "debut": 0.0,
+  "image": 0,
+  "mouvement": "zoom_avant",
+  "transition": "cut",
+  "sfx": "impact",
+  "fin": 1.72
+ },
+ {
+  "debut": 1.72,
+  "image": 1,
+  "mouvement": "punch",
+  "transition": "flash",
+  "sfx": "impact",
+  "fin": 2.72
+ },
+ {
+  "debut": 2.72,
+  "image": 2,
+  "mouvement": "lent_avant",
+  "transition": "cut",
+  "sfx": "aucun",
+  "fin": 5.64
+ },
+ {
+  "debut": 5.64,
+  "image": 3,
+  "mouvement": "pan_droite",
+  "transition": "whip_droite",
+  "sfx": "whoosh",
+  "fin": 7.32
+ },
+ {
+  "debut": 7.32,
+  "image": 4,
+  "mouvement": "zoom_avant",
+  "transition": "cut",
+  "sfx": "aucun",
+  "fin": 10.16
+ },
+ {
+  "debut": 10.16,
+  "image": 5,
+  "mouvement": "punch",
+  "transition": "flash",
+  "sfx": "impact",
+  "fin": 12.5
+ },
+ {
+  "debut": 12.5,
+  "image": 6,
+  "mouvement": "lent_avant",
+  "transition": "cut",
+  "sfx": "riser",
+  "fin": 14.5
+ },
+ {
+  "debut": 14.5,
+  "image": 6,
+  "mouvement": "punch",
+  "transition": "cut",
+  "sfx": "aucun",
+  "fin": 16.8
+ },
+ {
+  "debut": 16.8,
+  "image": 8,
+  "mouvement": "zoom_avant",
+  "transition": "zoom",
+  "sfx": "whoosh",
+  "fin": 19.16
+ },
+ {
+  "debut": 19.16,
+  "image": 8,
+  "mouvement": "punch",
+  "transition": "cut",
+  "sfx": "aucun",
+  "fin": 21.04
+ },
+ {
+  "debut": 21.04,
+  "image": 10,
+  "mouvement": "derive",
+  "transition": "cut",
+  "sfx": "aucun",
+  "fin": 22.6
+ },
+ {
+  "debut": 22.6,
+  "image": 10,
+  "mouvement": "punch",
+  "transition": "cut",
+  "sfx": "aucun",
+  "fin": 24.2
+ },
+ {
+  "debut": 24.2,
+  "image": 12,
+  "mouvement": "zoom_avant",
+  "transition": "whip_gauche",
+  "sfx": "whoosh",
+  "fin": 26.38
+ },
+ {
+  "debut": 26.38,
+  "image": 12,
+  "mouvement": "punch",
+  "transition": "cut",
+  "sfx": "aucun",
+  "fin": 28.52
+ },
+ {
+  "debut": 28.52,
+  "image": 14,
+  "mouvement": "lent_avant",
+  "transition": "flash",
+  "sfx": "impact",
+  "fin": 31.4
+ },
+ {
+  "debut": 31.4,
+  "image": 16,
+  "mouvement": "zoom_avant",
+  "transition": "cut",
+  "sfx": "aucun",
+  "fin": 33.14
+ },
+ {
+  "debut": 33.14,
+  "image": 16,
+  "mouvement": "punch",
+  "transition": "cut",
+  "sfx": "aucun",
+  "fin": 35.192789000000005
+ }
+]
