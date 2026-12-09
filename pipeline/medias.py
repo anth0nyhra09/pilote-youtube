@@ -151,6 +151,17 @@ def pertinent(texte: str, requete: str, ancre: str = "") -> bool:
                                                      for p in presents)) for r in reperes)
 
 
+def court(texte: str, n: int) -> str:
+    """Coupe au dernier mot entier avec « … » (09/12 : crédits d'images coupés en plein mot dans la description :
+    « Duples », « costum », « Pari »)."""
+    texte = (texte or "").strip()
+    if len(texte) <= n:
+        return texte
+    morceau = texte[:n]
+    coupe = morceau.rsplit(" ", 1)[0] if " " in morceau else morceau
+    return coupe.rstrip(" ,;:-—–(.") + "…"
+
+
 def commons(requete: str, n: int = 4, exige: str = "", ancre: str = "") -> list[dict]:
     """Archives et photos libres de Wikimedia Commons (licences domaine public, CC0, CC BY, CC BY-SA)."""
     j = _get("https://commons.wikimedia.org/w/api.php", headers=UA, params={
@@ -170,7 +181,7 @@ def commons(requete: str, n: int = 4, exige: str = "", ancre: str = "") -> list[
             continue
         url = ii.get("thumburl") or ii.get("url")
         apercu = re.sub(r"/\d+px-", "/330px-", url) if "/thumb/" in url else url
-        auteur = _nettoie((meta.get("Artist") or {}).get("value", ""))[:80] or "auteur inconnu"
+        auteur = court(_nettoie((meta.get("Artist") or {}).get("value", "")), 80) or "auteur inconnu"
         titre = _nettoie((meta.get("ObjectName") or {}).get("value", "")) or p.get("title", "").replace("File:", "")
         tout = " ".join([p.get("title", ""), titre, auteur] + [
             _nettoie((meta.get(k) or {}).get("value", "")) for k in ("ImageDescription", "Categories")])
@@ -180,7 +191,7 @@ def commons(requete: str, n: int = 4, exige: str = "", ancre: str = "") -> list[
         if not pertinent(tout, exige or requete, ancre):
             continue
         out.append({"id": f"commons-{p.get('pageid')}", "genre": "image", "apercu": apercu, "url": url,
-                    "titre": titre[:90], "credit": f"{titre[:70]} — {auteur} ({lic}), Wikimedia Commons"})
+                    "titre": titre[:90], "credit": f"{court(titre, 70)} — {auteur} ({lic}), Wikimedia Commons"})
         if len(out) >= n:
             break
     return out
