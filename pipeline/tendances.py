@@ -52,6 +52,26 @@ def ephemerides(jours: int = 3) -> list[str]:
     return out
 
 
+_MOTS_VIDES = {"les", "des", "une", "que", "qui", "quoi", "sur", "sous", "dans", "pour", "par", "avec", "sans", "est", "son",
+               "ses", "aux", "pas", "plus", "tout", "tous", "vrai", "vraie", "verite", "secret", "secrets", "cache",
+               "caches", "histoire", "mort", "vie", "fin", "jour", "dernier", "derniere", "premier", "premiere"}
+
+
+def _mots_cles(texte: str) -> set[str]:
+    import re
+    import unicodedata
+
+    t = unicodedata.normalize("NFKD", texte).encode("ascii", "ignore").decode().lower()
+    return {m for m in re.findall(r"[a-z0-9]+", t) if len(m) >= 3 and m not in _MOTS_VIDES}
+
+
+def wiki_pertinentes(sujet: str, titres: list[str]) -> list[str]:
+    """09/12 : la recherche Wikipédia renvoie parfois des pages sans lien (Orsay → Bazaine, Isis…). Seules les pages
+    dont le titre partage un mot significatif avec le sujet vont dans « Pour aller plus loin »."""
+    voulus = _mots_cles(sujet)
+    return [t for t in titres if voulus & _mots_cles(t)]
+
+
 def wikipedia_contexte(requete: str, n: int = 2) -> str:
     """Résumés Wikipédia du sujet : base de vérification en plus de la recherche Google."""
     if mock_mode():

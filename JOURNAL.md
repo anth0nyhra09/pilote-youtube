@@ -418,3 +418,10 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - 08/12/2026 (23 h 50) — Anthony : « pas besoin de m'avertir pour ça car tu corrigeras avant ». Plus d'alerte sur les problèmes ; seulement le « OK » quand la vidéo est prête. Tâche de contrôle mise à jour.
 
 - 09/12/2026 (11 h) — Contrôle Claude demandé par Anthony : longue Orsay `wroWsttVbvc` refusée (image de mosquée d'Istanbul, « quais de 240 m » non vérifié, crédits sans rapport ; refus déjà posé à 10 h 45, confirmé) ; Short Louis XVI `pABXfo0dorY` validé (sort à son jour, 18 h 30).
+
+## 09/12 (midi) — outil retoucher, Orsay refusée, sources Wikipédia
+- Outil `retoucher` en service (`commandes/retouche.txt` : `video=`, `run=`, `artefact=`, `capture=N | requête | rang`) : remplace une image dans une vidéo déjà envoyée sans tout refabriquer (plans refaits, incrustés dans le mp4 d'origine, audio copié), garde la date de sortie, supprime l'ancienne. Test : `tests/test_retouche.py`.
+- Short Louis XVI retouché deux fois, jugé OK : `2n6NV2S7AdI`, 18 h 30 aujourd'hui.
+- Longue Orsay `wroWsttVbvc` refusée (sources Wikipédia sans rapport dans la description) : le pilote la refait demain avec des quotas neufs.
+- Cause racine des sources hors sujet : `tendances.wikipedia_contexte` renvoie les 3 premiers résultats de recherche sans filtre. Correctif : `tendances.wiki_pertinentes` (un mot significatif commun avec le sujet) appliqué dans `longue.py`. Test : `tests/test_sources_wiki.py`.
+- Compte rendu à Anthony : une ligne « ✅ … : OK » par vidéo, rien d'autre (directive 15).

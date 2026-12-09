@@ -322,7 +322,8 @@ class PiloteLong(Pilote):
         """Audit 30/11 : UN appel pour tout le script (au lieu d'un par chapitre et par tour : 14 appels au crash test),
         puis un tour de contrôle seulement sur les phrases corrigées. Économise 10 à 20 requêtes Gemini par vidéo."""
         contexte = tendances.wikipedia_contexte(sujet.get("sujet", ""), n=3)
-        self.sources_wiki = re.findall(r"\[Wikipédia — ([^\]]+)\]", contexte or "")
+        self.sources_wiki = tendances.wiki_pertinentes(
+            sujet.get("sujet", ""), re.findall(r"\[Wikipédia — ([^\]]+)\]", contexte or ""))
         contexte = ((contexte or "") + tendances.wikipedia_passages(sujet.get("sujet", ""), maxi=14000)
                     + self._actus_recentes(sujet))
         self.faits = {}

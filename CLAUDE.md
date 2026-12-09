@@ -116,6 +116,8 @@
    (ils vont dans JOURNAL.md). Pas d'alerte sur les problèmes (08/12 : « pas besoin de
    m'avertir pour ça car tu corrigeras avant ») ; écrire seulement si une action de sa part est indispensable. Jamais
    « OK » pour une vidéo qui ne l'est pas.
+   Corriger une image = outil `retoucher` (`commandes/retouche.txt`, voir `commandes/LISEZMOI.md`) : l'ancienne vidéo est
+   remplacée, la date de sortie est gardée.
    Plan B actuel : Short Versailles `aGX8NmQi-Gs`.
 
 ## Règles de travail
