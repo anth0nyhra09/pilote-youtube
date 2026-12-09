@@ -1571,7 +1571,6 @@
     "ignorer": true,
     "url": "https://youtube.com/shorts/40HCLLjtBFU",
     "publication": "2026-12-08T17:30:00Z",
-    "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nTu l'as déjà vu en vrai ?",
     "temps_s": 710,
     "neurones": 0,
     "verrouillee": true,
@@ -1583,13 +1582,15 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-09T09:16+00:00"
+    "stats_le": "2026-12-09T09:16+00:00",
+    "a_supprimer": true,
+    "supprimee": "2026-12-09T13:40:26Z"
   },
   {
     "type": "short",
     "date": "2026-12-08",
     "heure": "18:49",
-    "statut": "fabriquee",
+    "statut": "reserve",
     "jour_utc": "2026-12-08",
     "format": "fait_choc",
     "theme": "aviation",
@@ -1640,7 +1641,15 @@
       "capture 6 (plans 16, 17) : Concorde cockpit"
     ],
     "heure_prevue": null,
-    "dossier_avance": "data/controle_claude/Ar62NpypfXg"
+    "dossier_avance": "data/controle_claude/Ar62NpypfXg",
+    "a_supprimer": true,
+    "supprimee": "2026-12-09T13:40:29Z",
+    "verrouillee": true,
+    "controle_claude": {
+      "etat": "refuse",
+      "decide_le": "2026-12-09T13:40:29Z",
+      "note": "Short Concorde : voix off molle, non corrigeable"
+    }
   },
   {
     "type": "short",
@@ -1673,8 +1682,8 @@
     "verrouillee": true,
     "controle_claude": {
       "etat": "refuse",
-      "decide_le": "2026-12-08T20:30:17Z",
-      "note": "plan B (Anthony, 08/12) : parfaite ou on ne la sort pas"
+      "decide_le": "2026-12-09T13:40:28Z",
+      "note": "Short Versailles : texte creux, image d'un autre château, non corrigeable"
     },
     "vues": 0,
     "likes": 0,
@@ -1684,7 +1693,9 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-09T09:16+00:00"
+    "stats_le": "2026-12-09T09:16+00:00",
+    "a_supprimer": true,
+    "supprimee": "2026-12-09T13:40:28Z"
   },
   {
     "type": "longue",
