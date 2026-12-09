@@ -400,5 +400,269 @@
   "agent": "controle_image",
   "type": "short",
   "remarque": "image rejetée : La main est anormale avec des doigts déformés, l'index présente une structure étrange et ratée."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → En 1971, la gare d'Orsay manque de peu d'être entièrement démolie pour un projet immobilier."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Le 1er décembre 1986, le chef de l'État inaugure enfin le musée métamorphosé après des années d'aménagement."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → En 1979, le cabinet d'architectes français ACT Architecture gagne le concours officiel de réhabilitation."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Le 1er décembre 1986, le président François Mitterrand inaugure officiellement le musée sous les yeux des journalistes du monde entier."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Photo moderne du musée, ne montre pas la gare en 1971."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Vue moderne du musée, pas de la gare d'époque."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Vues modernes ou hors sujet (skyscrapers) ne correspondant pas à 1971."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Vues modernes de nuit ou paysages naturels non parisiens."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Photos du musée moderne au lieu d'un livre ancien."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Peinture de mains sans aucun rapport avec le Louvre."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucune image ne montre un hall d'exposition vide."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucune image ne montre un cadre vide sur un mur."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucune image ne montre une foule dans une galerie."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Les images proposées sont hors sujet ou abstraites."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Anachronismes (clavier, laptop) ou document d'aspect trop moderne."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Tableaux peints avant 1848, anachroniques par rapport à la phrase."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Sujets et époques des fichiers (1925, Saint-Lazare) totalement hors sujet."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Objets modernes (lunettes, appareil photo, clavier) créant un anachronisme flagrant."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Lieux non identifiables comme Paris ou les berges d'Orsay."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucune proposition ne montre le portrait de Jacques Duhamel demandé."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Anachronismes (clavier, mains modernes) ou hors sujet total (fleurs)."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Les images montrent le musée fini, pas des plans d'architecte."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : The model's scale is inconsistent and the background looks like a miniature water set, lacking realism."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : The glass pyramid was built in the 1980s; its presence in a scene supposed to be 1900-1986 feels anachronistic for the start of the period."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : The image shows a large ship instead of the requested metallic nave of the train station."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : The image shows a generic modern street with confusing architectural elements and a strange tower in the center."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : The text on the banner is gibberish/AI-distorted text."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_final_long",
+  "type": "longue",
+  "remarque": "La capture 1 montre le Musée du Louvre (avec la Pyramide), ce qui est un lieu différent du sujet principal (Musée d'Orsay)."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_final_long",
+  "type": "longue",
+  "remarque": "La capture 3 montre le Ministère de l'Économie et des Finances à Bercy, un bâtiment moderne sans rapport direct avec l'architecture du Musée d'Orsay."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Le 21 septembre 1792, Louis XVI n'est plus roi : il est devenu un simple citoyen."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Devant ses juges, on l'appelle Louis Capet, un nom qui sonne comme une insulte."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Un destin tragique qui a marqué l'Histoire : abonne-toi pour le prochain."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un cadre de miroir brisé au lieu d'un sceau de cire antique."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Anachronisme flagrant (cigarette moderne) et l'image ne montre pas un gros plan sur les mains."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre une tête de tigre en sequins au lieu d'un tissu brodé d'or royal."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Texte IA incohérent et déformé sur le pupitre ('ASEELLE NATIONALE...')."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un cracheur de feu moderne au lieu d'une foule avec des torches révolutionnaires."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un paquet de spaghettis au lieu de mains liées par une corde."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Anachronisme vestimentaire flagrant : les députés portent des costumes et cravates du XXe siècle."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Anachronisme : vêtements, coiffures et affiches évoquant le milieu du XXe siècle au lieu de 1792."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Anachronisme : le personnage porte une veste et une chemise modernes au lieu d'une tenue d'époque."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Anachronisme vestimentaire flagrant : costumes, cravates et coupes de cheveux du XXe siècle au lieu de tenues de 1792."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Anachronisme architectural : immeubles de style haussmannien du XIXe siècle dans une scène de 1792."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Hors sujet partiel : la chaise au centre de la salle est vide, le personnage de Louis XVI est absent."
  }
 ]
