@@ -1816,12 +1816,17 @@
     "duree": 45.463,
     "plans": 22,
     "titre": "Louis XVI de roi sacré à accusé ⚖️",
-    "video_id": "pABXfo0dorY",
-    "url": "https://youtube.com/shorts/pABXfo0dorY",
+    "video_id": "lKgXmyfe8ZA",
+    "url": "https://youtube.com/shorts/lKgXmyfe8ZA",
     "publication": "2026-12-09T17:30:00Z",
-    "dossier_avance": "data/controle_claude/pABXfo0dorY",
+    "dossier_avance": "data/controle_claude/lKgXmyfe8ZA",
     "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nAurais-tu voté pour sa mort ?",
     "temps_s": 1601,
-    "neurones": 3282
+    "neurones": 3282,
+    "retouchee_de": "pABXfo0dorY",
+    "retouches": [
+      "capture 2 (plans 5) : Louis XVI portrait Duplessis",
+      "capture 5 (plans 16) : Louis XVI à la barre de la Convention"
+    ]
   }
 ]
