@@ -1835,7 +1835,7 @@
     "type": "short",
     "date": "2026-12-09",
     "heure": "10:16",
-    "statut": "programmee",
+    "statut": "reserve",
     "jour_utc": "2026-12-09",
     "pour": "2026-12-09",
     "format": "avant_apres",
@@ -1856,9 +1856,7 @@
     "titre": "Louis XVI de roi sacré à accusé ⚖️",
     "video_id": "z2OCDatjmT8",
     "url": "https://youtube.com/shorts/z2OCDatjmT8",
-    "publication": "2026-12-09T17:30:00Z",
     "dossier_avance": "data/controle_claude/z2OCDatjmT8",
-    "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nAurais-tu voté pour sa mort ?",
     "temps_s": 1601,
     "neurones": 3282,
     "retouchee_de": "UEMVAEQUSMA",
@@ -1907,6 +1905,14 @@
       "plan 20 (plans 20) : Chapelle expiatoire Paris Louis XVI"
     ],
     "video_origine": "pABXfo0dorY",
-    "ok_annonce": "2026-12-09"
+    "ok_annonce": "2026-12-09",
+    "verrouillee": true,
+    "controle_claude": {
+      "etat": "refuse",
+      "decide_le": "2026-12-09T15:51:58Z",
+      "note": "Short Louis XVI (relecture 16 h 47) : images toutes justes (archives) mais voix off non irréprochable et non corrigeable : 5 phrases sur 10 sans fait précis ou inventées (« l'homme le plus puissant d'Europe », « silence de mort… salle glaciale » sans source, « habit sombre », « la foule réclame déjà sa tête », « destin tragique qui a marqué l'Histoire ») ; parfaite ou on ne la sort pas"
+    },
+    "a_supprimer": true,
+    "supprimee": "2026-12-09T15:51:58Z"
   }
 ]
