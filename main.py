@@ -481,6 +481,25 @@ def cmd_regarder() -> int:
     return 0 if res else 1
 
 
+def cmd_retoucher() -> int:
+    """Remplace une ou deux images d'une vidéo déjà fabriquée (09/12, Anthony). Voir pipeline/retouche.py et
+    commandes/LISEZMOI.md : commandes/retouche.txt, vidéo d'origine récupérée par le workflow dans sortie/reprise."""
+    from pipeline import retouche
+    from pipeline.config import mock_mode
+    from pipeline.orchestre import charger_historique, sauver_historique
+
+    cmd = retouche.lire_commande(Path("commandes/retouche.txt").read_text(encoding="utf-8"))
+    yt = None
+    if not mock_mode():
+        from pipeline.youtube import YouTube
+
+        yt = YouTube()
+    histo = charger_historique()
+    retouche.retoucher(cmd, SORTIE / "reprise", histo, yt, SORTIE / "retouche")
+    sauver_historique(histo)
+    return 0
+
+
 def cmd_archives() -> int:
     """Gratuit, sans quota (08/12) : 1re ligne de commandes/archives.txt = le sujet, lignes suivantes = requêtes."""
     from pipeline import medias
@@ -515,6 +534,7 @@ def main() -> int:
     sub.add_parser("commentaires", help="répond aux commentaires des spectateurs (voix du Gardien)")
     sub.add_parser("liens-commentaires", help="retire les adresses non cliquables de nos commentaires sous les Shorts")
     sub.add_parser("premier-commentaire", help="poste le 1er commentaire des vidéos qui viennent de sortir")
+    sub.add_parser("retoucher", help="remplace une image d'une vidéo déjà fabriquée (commandes/retouche.txt)")
     sub.add_parser("archives", help="montre les archives Wikimedia retenues pour commandes/archives.txt")
     sub.add_parser("controle-claude", help="applique data/controle_claude/decisions.json (feu vert ou refus de Claude)")
     sub.add_parser("statisticien", help="chiffres exacts, expériences avant/après, courbes de rétention")
@@ -545,6 +565,8 @@ def main() -> int:
         return cmd_message()
     if a.cmd == "archives":
         return cmd_archives()
+    if a.cmd == "retoucher":
+        return cmd_retoucher()
     if a.cmd == "fusion-historique":
         return cmd_fusion_historique()
     if a.cmd == "controle-claude":

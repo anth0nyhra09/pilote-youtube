@@ -1,0 +1,149 @@
+"""09/12 (Anthony : « c'est pourtant facile de changer une image non ? ») : remplacer une image d'une vidéo déjà fabriquée.
+Vraie vidéo de 6 s (rouge, vert, bleu) : on remplace le plan vert par une image magenta ; le reste doit rester intact."""
+import json
+import os
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+os.environ["PILOTE_MOCK"] = "1"  # tout ce qui vise data/ part dans sortie/simulation/data/
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from PIL import Image  # noqa: E402
+
+from pipeline import montage, retouche  # noqa: E402
+
+ASS = """[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: D,Arial,80,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,4,0,2,50,50,300,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:02.50,0:00:03.50,D,,0,0,0,,TEST
+"""
+PLANS = [{"debut": 0.0, "image": 0, "mouvement": "lent_avant", "transition": "cut", "sfx": "aucun"},
+         {"debut": 2.0, "image": 1, "mouvement": "lent_avant", "transition": "fondu", "sfx": "aucun"},
+         {"debut": 4.0, "image": 2, "mouvement": "lent_avant", "transition": "cut", "sfx": "aucun"}]
+
+
+def pixel(video: Path, t: float, dossier: Path) -> tuple:
+    png = dossier / f"f_{t}.png"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(t), "-i", str(video), "-frames:v", "1", str(png)], check=True)
+    return Image.open(png).convert("RGB").getpixel((150, 400))
+
+
+def fausse_origine(racine: Path) -> Path:
+    o = racine / "reprise" / "run"
+    o.mkdir(parents=True)
+    ent = []
+    for c in ("red", "green", "blue"):
+        ent += ["-f", "lavfi", "-i", f"color=c={c}:s=1080x1920:r=30:d=2"]
+    subprocess.run(["ffmpeg", "-y", "-v", "error", *ent, "-f", "lavfi", "-i", "sine=f=440:d=6",
+                    "-filter_complex", "[0:v][1:v][2:v]concat=n=3:v=1:a=0,format=yuv420p[v]", "-map", "[v]", "-map", "3:a",
+                    "-c:v", "libx264", "-c:a", "aac", "-shortest", str(o / "2026-12-09_avant_apres.mp4")], check=True)
+    (o / "sous_titres.ass").write_text(ASS, encoding="utf-8")
+    (o / "montage_final.json").write_text(json.dumps({"plans": PLANS}), encoding="utf-8")
+    (o / "resume.json").write_text(json.dumps({"video_id": "ANCIENNE"}), encoding="utf-8")
+    (o / "textes.json").write_text(json.dumps({"titre": "Titre", "description": "Desc", "tags": ["a"]}), encoding="utf-8")
+    (o / "script.json").write_text(json.dumps({"phrases": ["Une phrase."]}), encoding="utf-8")
+    return o
+
+
+# --- 1. logique pure
+assert retouche.plan_a_la_capture(PLANS, 6.0, 1) == 0
+assert retouche.plan_a_la_capture(PLANS, 6.0, 3) == 1 and retouche.plan_a_la_capture(PLANS, 6.0, 6) == 2
+assert retouche.plans_de_l_image([*PLANS, {"debut": 5.0, "image": 1, "mouvement": "x", "transition": "cut"}], 1) == [1, 3]
+t0, t1 = retouche.fenetre(PLANS, 1, 6.0)  # fondu de 0,4 s qui ouvre le plan 2 : la fenêtre commence 0,2 s plus tôt
+assert abs(t0 - 1.8) < 1e-6 and abs(t1 - 4.0167) < 1e-3, (t0, t1)
+c = retouche.lire_commande("video=ABC\nrun=1\nartefact=video-9\ncapture=2 | Louis XVI portrait | 2\ncapture=5 | fichier:/tmp/x.jpg\n")
+assert c == {"video": "ABC", "remplacements": [(2, "Louis XVI portrait", 2), (5, "fichier:/tmp/x.jpg", 1)]}, c
+try:
+    retouche.lire_commande("video=ABC\n")
+    raise SystemExit("une commande sans capture doit être refusée")
+except ValueError:
+    pass
+d = retouche.credits_ajoutes("Desc", ["Image — Auteur (CC BY-SA 4.0), Wikimedia Commons"])
+assert d.endswith("- Image — Auteur (CC BY-SA 4.0), Wikimedia Commons") and retouche.credits_ajoutes(d, [d.split("- ")[-1]]) == d
+
+# --- 2. vraie retouche : seul le plan du milieu change, le son est intact
+with tempfile.TemporaryDirectory() as tmp:
+    tmp = Path(tmp)
+    o = fausse_origine(tmp)
+    Image.new("RGB", (800, 600), (255, 0, 255)).save(tmp / "magenta.jpg")
+    sortie = retouche.remplacer_plans(o / "2026-12-09_avant_apres.mp4", o / "sous_titres.ass", PLANS, 6.0,
+                                      {1: tmp / "magenta.jpg"}, tmp / "rendu", tmp / "neuve.mp4")
+    assert abs(montage.duree(sortie) - 6.0) < 0.1, montage.duree(sortie)
+    r, g, b = pixel(sortie, 1.0, tmp)
+    assert r > 200 and g < 60 and b < 60, ("avant", r, g, b)
+    r, g, b = pixel(sortie, 3.0, tmp)
+    assert r > 200 and g < 80 and b > 200, ("plan remplacé", r, g, b)
+    r, g, b = pixel(sortie, 5.0, tmp)
+    assert b > 200 and r < 60 and g < 60, ("après", r, g, b)
+    sons = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=codec_name", "-of", "csv=p=0",
+                           str(sortie)], capture_output=True, text=True).stdout.strip()
+    assert sons == "aac", sons
+
+    # --- 3. outil complet avec un faux YouTube : envoi, suppression de l'ancienne, historique, dossier de relecture
+    class FauxYT:
+        def __init__(self):
+            self.appels = []
+
+        def televerser(self, mp4, meta, quand, garder_prive=False):
+            self.appels.append(("televerser", quand, garder_prive, meta["description"]))
+            return "NOUVELLE"
+
+        def supprimer(self, vid):
+            self.appels.append(("supprimer", vid))
+            return True
+
+        def mettre_en_reserve(self, vid):
+            self.appels.append(("reserve", vid))
+            return True
+
+        def ajouter_a_serie(self, vid, nom, desc=""):
+            self.appels.append(("serie", vid, nom))
+            return True
+
+    cmd = retouche.lire_commande(f"video=ANCIENNE\ncapture=3 | fichier:{tmp / 'magenta.jpg'}\n")
+    histo = [{"video_id": "ANCIENNE", "type": "short", "sujet": "Louis XVI", "statut": "programmee", "serie": "Avant / Après",
+              "publication": "2099-01-01T17:30:00Z", "titre": "Titre"}]
+    yt = FauxYT()
+    res = retouche.retoucher(cmd, tmp / "reprise", histo, yt, tmp / "travail")
+    h = histo[0]
+    assert res["nouveau"] == "NOUVELLE" and h["video_id"] == "NOUVELLE" and h["retouchee_de"] == "ANCIENNE", h
+    assert h["statut"] == "programmee" and h["publication"] == "2099-01-01T17:30:00Z" and h["retouches"], h
+    assert yt.appels[0][:3] == ("televerser", "2099-01-01T17:30:00Z", False), yt.appels
+    assert ("supprimer", "ANCIENNE") in yt.appels and ("serie", "NOUVELLE", "Avant / Après | Faits Cachés") in yt.appels
+    assert h["dossier_avance"].endswith("NOUVELLE")
+
+    # heure de sortie déjà passée : la nouvelle reste PRIVÉE, jamais publiée par surprise
+    histo = [{"video_id": "ANCIENNE", "type": "short", "sujet": "Louis XVI", "statut": "programmee",
+              "publication": "2020-01-01T17:30:00Z"}]
+    yt = FauxYT()
+    retouche.retoucher(cmd, tmp / "reprise", histo, yt, tmp / "travail2")
+    assert yt.appels[0][:3] == ("televerser", None, True), yt.appels
+    assert histo[0]["statut"] == "fabriquee" and "publication" not in histo[0] and histo[0]["heure_prevue"], histo
+
+    # envoi raté : l'ancienne vidéo n'est PAS supprimée
+    class YTRate(FauxYT):
+        def televerser(self, *a, **k):
+            return None
+
+    yt = YTRate()
+    histo = [{"video_id": "ANCIENNE", "type": "short", "sujet": "x", "statut": "programmee", "publication": "2099-01-01T17:30:00Z"}]
+    try:
+        retouche.retoucher(cmd, tmp / "reprise", histo, yt, tmp / "travail3")
+        raise SystemExit("un envoi raté doit lever une erreur")
+    except RuntimeError:
+        assert not [a for a in yt.appels if a[0] in ("supprimer", "reserve")] and histo[0]["video_id"] == "ANCIENNE"
+
+# nettoyage du dossier de relecture écrit en simulation
+import shutil  # noqa: E402
+
+shutil.rmtree(Path(__file__).resolve().parent.parent / "sortie" / "simulation" / "data" / "controle_claude" / "NOUVELLE", ignore_errors=True)
+print("OK")

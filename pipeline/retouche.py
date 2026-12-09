@@ -1,0 +1,187 @@
+"""09/12 (Anthony : « c'est pourtant facile de changer une image non ? ») : remplace UNE image d'une vidéo déjà fabriquée
+sans refaire ni la voix, ni le texte, ni la musique. La vidéo d'origine (mp4 + plan de montage + sous-titres) vient de
+l'artefact du run qui l'a fabriquée (gardé 10 jours). Le plan concerné est refait avec la nouvelle image (même mouvement)
+et posé sur la vidéo d'origine ; le son est copié tel quel. Aucun appel réseau ici."""
+from __future__ import annotations
+
+import shutil
+from pathlib import Path
+
+from . import montage
+from .config import FONTS
+
+FPS, W, H = montage.FPS, montage.W, montage.H
+
+
+def plan_a_la_capture(plans: list[dict], total: float, n: int) -> int:
+    """Numéro (0, 1, …) du plan affiché à la capture n (1 à 6) de la planche de relecture."""
+    temps = montage.temps_planche(total)
+    if not 1 <= n <= len(temps):
+        raise ValueError(f"capture {n} inconnue (1 à {len(temps)})")
+    avant = [k for k, p in enumerate(plans) if p["debut"] <= temps[n - 1]]
+    return avant[-1] if avant else 0
+
+
+def plans_de_l_image(plans: list[dict], k: int) -> list[int]:
+    """Tous les plans qui montrent la même image que le plan k (le Gardien en mouvement forcé est laissé)."""
+    return [i for i, p in enumerate(plans) if p["image"] == plans[k]["image"] and not p.get("mouvement_force")]
+
+
+def fenetre(plans: list[dict], k: int, total: float) -> tuple[float, float]:
+    """Début et fin (s) pendant lesquels le plan k est à l'écran, transitions comprises : la nouvelle image prend la
+    place de l'ancienne jusque dans les fondus, sinon un éclair de l'ancienne image resterait visible."""
+    def demi(i: int) -> float:
+        return montage.TRANSITIONS[plans[i]["transition"]][1] / 2 if 0 < i < len(plans) else 0.0
+
+    debut = plans[k]["debut"] - (demi(k) if k > 0 else 0.0)
+    fin = (plans[k + 1]["debut"] + demi(k + 1)) if k + 1 < len(plans) else total
+    return max(0.0, debut), min(total, fin)
+
+
+def remplacer_plans(video: Path, ass: Path, plans: list[dict], total: float, remplacements: dict[int, Path],
+                    dossier: Path, dest: Path) -> Path:
+    """remplacements : numéro de plan → nouvelle image. Sous-titres du plan refaits (mêmes temps), barre de progression
+    redessinée (identique : sans effet là où elle existait déjà)."""
+    dossier.mkdir(parents=True, exist_ok=True)
+    if ass.resolve().parent != dossier.resolve():
+        shutil.copy(ass, dossier / ass.name)
+    video = video.resolve()
+    entrees, filtres, courant = ["-i", str(video)], [], "[0:v]"
+    fonts = str(FONTS).replace("\\", "/").replace(":", r"\:")
+    for i, (k, image) in enumerate(sorted(remplacements.items()), start=1):
+        t0, t1 = fenetre(plans, k, total)
+        n = max(2, round((t1 - t0) * FPS) + 1)
+        clip = montage._rendre_plan(Path(image).resolve(), plans[k]["mouvement"], n, dossier / f"retouche_plan_{k:02d}.mp4")
+        entrees += ["-i", str(clip.resolve())]
+        filtres.append(f"[{i}:v]setpts=PTS-STARTPTS+{t0:.3f}/TB,subtitles={ass.name}:fontsdir='{fonts}'[s{i}]")
+        filtres.append(f"{courant}[s{i}]overlay=enable='between(t,{t0:.3f},{t1:.3f})':eof_action=pass[o{i}]")
+        courant = f"[o{i}]"
+    filtres.append(f"color=c=0xFFD400:s={W}x12:r={FPS}:d={total + 1:.3f}[barre]")
+    filtres.append(f"{courant}[barre]overlay=x='-w+w*t/{total:.3f}':y=0:shortest=1,format=yuv420p[vid]")
+    montage.run(["ffmpeg", "-y", "-v", "error", *entrees, "-filter_complex", ";".join(filtres), "-map", "[vid]",
+                 "-map", "0:a", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-profile:v", "main",
+                 "-level", "4.0", "-pix_fmt", "yuv420p", "-r", str(FPS), "-c:a", "copy", "-t", f"{total:.3f}",
+                 "-movflags", "+faststart", str(dest.resolve())], cwd=dossier)
+    return dest
+
+
+def credits_ajoutes(description: str, credits: list[str]) -> str:
+    """Ajoute les crédits d'archives des images remplacées à la description (licence Wikimedia Commons)."""
+    neufs = [c for c in credits if c and c not in description]
+    if not neufs:
+        return description
+    return description.rstrip() + "\n\nArchives (Wikimedia Commons) :\n" + "\n".join(f"- {c}" for c in neufs)
+
+
+# ---------------------------------------------------------------------------------------------- l'outil complet
+def lire_commande(texte: str) -> dict:
+    """commandes/retouche.txt :
+        video=<id YouTube de la vidéo à retoucher>
+        artefact=video-74 et run=<n° du run>      (pour le workflow : où est la vidéo d'origine)
+        capture=2 | requête Commons | rang        (la capture n° 2 de la planche de relecture : nouvelle image)
+        capture=5 | fichier:chemin/image.jpg       (ou une image déjà sur le disque)"""
+    cmd: dict = {"video": "", "remplacements": []}
+    for ligne in texte.splitlines():
+        ligne = ligne.strip()
+        if not ligne or ligne.startswith("#") or "=" not in ligne:
+            continue
+        cle, _, val = ligne.partition("=")
+        cle = cle.strip().lower()
+        if cle == "video":
+            cmd["video"] = val.strip()
+        elif cle == "capture":
+            morceaux = [x.strip() for x in val.split("|")]
+            if len(morceaux) < 2 or not morceaux[0].isdigit() or not morceaux[1]:
+                raise ValueError(f"ligne capture illisible : {ligne}")
+            rang = int(morceaux[2]) if len(morceaux) > 2 and morceaux[2].isdigit() else 1
+            cmd["remplacements"].append((int(morceaux[0]), morceaux[1], rang))
+    if not cmd["video"] or not cmd["remplacements"]:
+        raise ValueError("retouche.txt : il faut video=… et au moins une ligne capture=…")
+    return cmd
+
+
+def trouver_origine(racine: Path, video_id: str) -> Path:
+    """Dossier d'un run (celui qui contient resume.json) dont la vidéo porte cet identifiant."""
+    import json
+
+    for f in sorted(racine.rglob("resume.json")):
+        try:
+            if json.loads(f.read_text(encoding="utf-8")).get("video_id") == video_id:
+                return f.parent
+        except ValueError:
+            continue
+    raise FileNotFoundError(f"vidéo {video_id} introuvable dans {racine} (artefact expiré ou mauvais run ?)")
+
+
+def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, chercher=None, maintenant=None) -> dict:
+    """Refait la vidéo avec les nouvelles images, l'envoie (même heure de sortie), supprime l'ancienne, met l'historique
+    et le dossier de relecture à jour. Rien n'est supprimé tant que le nouvel envoi n'a pas réussi."""
+    import datetime as dt
+    import json
+
+    from . import medias, sensibles
+    from .config import DATA, log, sur_disque
+
+    ancien = cmd["video"]
+    entree = next((h for h in histo if h.get("video_id") == ancien), None)
+    if entree is None:
+        raise LookupError(f"{ancien} n'est pas dans l'historique")
+    origine = trouver_origine(racine, ancien)
+    lire = lambda nom: json.loads((origine / nom).read_text(encoding="utf-8"))  # noqa: E731
+    plans = lire("montage_final.json")["plans"]
+    meta, script = lire("textes.json"), lire("script.json")
+    mp4 = next(iter(sorted(origine.glob("20*.mp4"))), None)
+    if mp4 is None:
+        raise FileNotFoundError(f"mp4 final absent de {origine}")
+    total = round(montage.duree(mp4), 3)
+    travail.mkdir(parents=True, exist_ok=True)
+
+    chercher = chercher or (lambda requete, ancre: medias.chercher(requete, "archive", "landscape", 6,
+                                                                   commons_seul=True, ancre=ancre))
+    remplacements, credits, notes = {}, [], []
+    for capture, requete, rang in cmd["remplacements"]:
+        k = plan_a_la_capture(plans, total, capture)
+        if requete.lower().startswith("fichier:"):
+            image = Path(requete.split(":", 1)[1].strip())
+        else:
+            trouves = [c for c in chercher(requete, entree.get("sujet") or "") if c.get("genre") == "image"]
+            if len(trouves) < rang:
+                raise LookupError(f"capture {capture} : « {requete} » ne donne que {len(trouves)} image(s) libre(s)")
+            image = medias.telecharger(trouves[rang - 1], travail / f"nouvelle_{capture}")
+            if image is None:
+                raise RuntimeError(f"capture {capture} : téléchargement impossible")
+            if trouves[rang - 1].get("credit"):
+                credits.append(trouves[rang - 1]["credit"])
+        for i in plans_de_l_image(plans, k):
+            remplacements[i] = image
+        notes.append(f"capture {capture} (plans {', '.join(str(i + 1) for i in plans_de_l_image(plans, k))}) : {requete}")
+
+    neuve = remplacer_plans(mp4, origine / "sous_titres.ass", plans, total, remplacements, travail / "rendu",
+                            travail / "video_retouchee.mp4")
+    if abs(montage.duree(neuve) - total) > 0.15 or neuve.stat().st_size < 20_000:
+        raise RuntimeError(f"vidéo retouchée anormale ({montage.duree(neuve):.2f} s au lieu de {total:.2f} s)")
+
+    meta = {**meta, "description": credits_ajoutes(meta["description"], credits)}
+    quand = entree.get("publication")
+    maintenant = maintenant or dt.datetime.now(dt.timezone.utc)
+    futur = bool(quand) and dt.datetime.fromisoformat(quand.replace("Z", "+00:00")) > maintenant + dt.timedelta(minutes=10)
+    nouveau = yt.televerser(neuve, meta, quand if futur else None, garder_prive=not futur)
+    if not nouveau or nouveau == ancien:
+        raise RuntimeError("l'envoi de la vidéo retouchée a échoué : l'ancienne reste en place")
+    # l'ancienne ne doit jamais sortir à côté de la nouvelle : suppression, sinon retrait (privée, sans date)
+    if not yt.supprimer(ancien):
+        yt.mettre_en_reserve(ancien)
+    entree.update(video_id=nouveau, url=f"https://youtube.com/shorts/{nouveau}", retouchee_de=ancien,
+                  retouches=[*(entree.get("retouches") or []), *notes], titre=meta.get("titre", entree.get("titre")))
+    if not futur:
+        entree["statut"] = "fabriquee"
+        entree.pop("publication", None)
+        entree["heure_prevue"] = quand
+    if entree.get("serie") and hasattr(yt, "ajouter_a_serie"):
+        yt.ajouter_a_serie(nouveau, f"{entree['serie']} | Faits Cachés", "Une série de Shorts Faits Cachés, présentée par le Gardien.")
+    ancien_dossier = sur_disque(DATA / "controle_claude" / ancien)
+    shutil.rmtree(ancien_dossier, ignore_errors=True)
+    sensibles.ecrire_dossier(entree, [], meta=meta, voix_off=script, video=neuve, plus={"retouches": notes})
+    entree["dossier_avance"] = f"data/controle_claude/{nouveau}"
+    log(f"  🔧 vidéo retouchée : {ancien} → {nouveau} ({'; '.join(notes)})")
+    return {"ancien": ancien, "nouveau": nouveau, "notes": notes, "futur": futur}

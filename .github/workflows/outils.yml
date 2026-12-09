@@ -13,6 +13,8 @@ name: Outils (diagnostic / tests)
 # controle-claude = applique data/controle_claude/decisions.json : feu vert ou refus de Claude pour les vidéos à sujet
 #                 sensible gardées en privé (Anthony, 06/12 : contrôle de Claude obligatoire avant publication)
 # liens-commentaires = réécrit nos commentaires sous les Shorts sans adresse (non cliquable) → data/liens_commentaires.json
+# retoucher     = remplace une ou deux images d'une vidéo déjà fabriquée (commandes/retouche.txt, vidéo d'origine = artefact
+#                 du run qui l'a faite, gardé 10 jours) ; renvoie la vidéo à la même heure et supprime l'ancienne
 # regarder      = Gemini regarde les vidéos de commandes/regarder.txt → data/connaissances/exemples_videos.json
 # Sans Chrome ni PC : écrire le nom de l'action sur la 1re ligne de commandes/outil.txt et pousser sur main.
 on:
@@ -24,12 +26,13 @@ on:
       action:
         description: "Que lancer ?"
         type: choice
-        options: [diagnostic, corriger, controle-claude, liens-commentaires, popularite, modeles, secours, verif-youtube, business, algorithme, telegram, test, test-longue, test-pannes, gardien, gardien-postures, gardien-vertical, bilan, message, regarder, archives]
+        options: [diagnostic, corriger, controle-claude, liens-commentaires, popularite, modeles, secours, verif-youtube, business, algorithme, telegram, retoucher, test, test-longue, test-pannes, gardien, gardien-postures, gardien-vertical, bilan, message, regarder, archives]
         default: diagnostic
 
 permissions:
   contents: write
   models: read                   # GitHub Models (modèles de secours gratuits)
+  actions: read                  # retoucher : télécharger l'artefact de la vidéo d'origine
 
 concurrency:
   group: outils
@@ -61,10 +64,20 @@ jobs:
           A="$CHOIX"
           if [ -z "$A" ]; then A=$(head -n 1 commandes/outil.txt | tr -cd 'a-z-'); fi
           case "$A" in
-            diagnostic|corriger|controle-claude|liens-commentaires|popularite|modeles|secours|verif-youtube|business|commentaires|statisticien|algorithme|telegram|test|test-longue|test-pannes|gardien|gardien-postures|gardien-vertical|bilan|message|regarder|archives) ;;
+            diagnostic|corriger|controle-claude|liens-commentaires|popularite|modeles|secours|verif-youtube|business|commentaires|statisticien|algorithme|telegram|retoucher|test|test-longue|test-pannes|gardien|gardien-postures|gardien-vertical|bilan|message|regarder|archives) ;;
             *) echo "Action inconnue : $A"; exit 1 ;;
           esac
           echo "ACTION=$A" >> "$GITHUB_ENV"
+
+      - name: Récupérer la vidéo d'origine (retoucher)
+        if: env.ACTION == 'retoucher'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          RUN=$(grep -m1 '^run=' commandes/retouche.txt | cut -d= -f2 | tr -cd '0-9')
+          NOM=$(grep -m1 '^artefact=' commandes/retouche.txt | cut -d= -f2 | tr -cd 'a-z0-9-')
+          gh run download "$RUN" -n "$NOM" -D sortie/reprise
+          find sortie/reprise -maxdepth 2 | head -5
 
       - name: Lancer
         env:
@@ -88,7 +101,7 @@ jobs:
           esac
 
       - name: Mémoriser (portraits, bilan, historique)
-        if: always() && (startsWith(env.ACTION, 'gardien') || env.ACTION == 'bilan' || env.ACTION == 'verif-youtube' || env.ACTION == 'modeles' || env.ACTION == 'secours' || env.ACTION == 'business' || env.ACTION == 'commentaires' || env.ACTION == 'corriger' || env.ACTION == 'controle-claude' || env.ACTION == 'liens-commentaires' || env.ACTION == 'popularite' || env.ACTION == 'statisticien' || env.ACTION == 'algorithme' || env.ACTION == 'regarder')
+        if: always() && (startsWith(env.ACTION, 'gardien') || env.ACTION == 'bilan' || env.ACTION == 'verif-youtube' || env.ACTION == 'modeles' || env.ACTION == 'secours' || env.ACTION == 'business' || env.ACTION == 'commentaires' || env.ACTION == 'corriger' || env.ACTION == 'retoucher' || env.ACTION == 'controle-claude' || env.ACTION == 'liens-commentaires' || env.ACTION == 'popularite' || env.ACTION == 'statisticien' || env.ACTION == 'algorithme' || env.ACTION == 'regarder')
         run: |
           git config user.name "pilote-youtube"
           git config user.email "pilote-youtube@users.noreply.github.com"
@@ -109,5 +122,6 @@ jobs:
             sortie/*/20*.mp4
             sortie/*/*.json
             sortie/*/*.jpg
+            sortie/retouche/*.mp4
             sortie/test_pannes/*/20*.mp4
             sortie/test_pannes/*/*.json
