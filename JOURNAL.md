@@ -416,3 +416,5 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - 08/12/2026 (22 h 45) — Anthony : corriger dès qu'un souci est vu ; il veut seulement un compte rendu « la vidéo est OK », sans les étapes intermédiaires. Directive 15 et tâche de contrôle mises à jour.
 
 - 08/12/2026 (23 h 50) — Anthony : « pas besoin de m'avertir pour ça car tu corrigeras avant ». Plus d'alerte sur les problèmes ; seulement le « OK » quand la vidéo est prête. Tâche de contrôle mise à jour.
+
+- 09/12/2026 (11 h) — Contrôle Claude demandé par Anthony : longue Orsay `wroWsttVbvc` refusée (image de mosquée d'Istanbul, « quais de 240 m » non vérifié, crédits sans rapport ; refus déjà posé à 10 h 45, confirmé) ; Short Louis XVI `pABXfo0dorY` validé (sort à son jour, 18 h 30).
