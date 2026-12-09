@@ -206,5 +206,59 @@
       ]
     ],
     "fait": "2026-12-09"
+  },
+  {
+    "video_id": "z2OCDatjmT8",
+    "raison": "09/12 : crédits d'archives coupés en plein mot (Duples, costum, Pari…) et mention Pexels/Pixabay inexacte (le Short n'a que des archives Wikimedia)",
+    "remplacer": [
+      [
+        "Vidéos : Pexels et Pixabay (licences libres). ",
+        ""
+      ],
+      [
+        "Joseph-Siffred Duples —",
+        "Joseph-Siffred Duplessis —"
+      ],
+      [
+        "donjon du Temple. 4è —",
+        "donjon du Temple —"
+      ],
+      [
+        "Convention Nationale, dans la  —",
+        "Convention Nationale —"
+      ],
+      [
+        "avant son e —",
+        "avant son exécution —"
+      ],
+      [
+        "revêtu du grand costum —",
+        "revêtu du grand costume royal en 1779 —"
+      ],
+      [
+        "divisions comparatives des an —",
+        "divisions comparatives des anciennes provinces —"
+      ],
+      [
+        "Valazé à l'assemblée de l —",
+        "Valazé à l'assemblée de la Convention —"
+      ],
+      [
+        "prison de Louis XVI. Pari —",
+        "prison de Louis XVI. Paris Musées —"
+      ],
+      [
+        "Translation de Louis XVI — Swebach-Desfontaines, Jacques François Joseph (Metz, 19–03–1769 - Paris, 10–02–1 (CC0)",
+        "Translation de Louis XVI et de la famille royale — Swebach-Desfontaines, Jacques François Joseph (CC0)"
+      ],
+      [
+        "le 20 janvi —",
+        "le 20 janvier 1793 —"
+      ],
+      [
+        "(Franço —",
+        "(François-Joseph Bosio) —"
+      ]
+    ]
   }
 ]
