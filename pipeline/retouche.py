@@ -211,6 +211,7 @@ def apercu(texte: str, racine: Path) -> int:
     dest = DATA / "controle_claude" / f"apercu_{vid}"
     dest.mkdir(parents=True, exist_ok=True)
     montage.planche_video(mp4, total, dest / "planche.jpg")
+    montage.planche_complete(mp4, total, dest / "planche_complete.jpg")  # 09/12 : toutes les images, pas seulement 6
     plans = json.loads((origine / "montage_final.json").read_text(encoding="utf-8"))["plans"]
     (dest / "plans.json").write_text(json.dumps(plans, ensure_ascii=False, indent=1), encoding="utf-8")
     return 0

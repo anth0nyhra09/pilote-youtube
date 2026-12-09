@@ -451,6 +451,31 @@ def planche_video(video: Path, total: float, dest: Path) -> Path:
     return dest
 
 
+def planche_complete(video: Path, total: float, dest: Path, pas: float = 2.0, colonnes: int = 6) -> Path:
+    """09/12 (Claude, relecture du Short Louis XVI) : les 6 captures de `planche_video` ne montrent que 6 des ~22 plans
+    d'un Short. Ici : une image toutes les `pas` secondes sur TOUTE la vidéo, chacune marquée de son instant (« 12.0s »),
+    en vertical, pour répondre « est-ce le sujet ? » à CHAQUE image et pas seulement à six."""
+    n = max(1, math.ceil(total / pas))
+    lignes = math.ceil(n / colonnes)
+    tw, th = 180, 320
+    police = str(FONTS / "Anton-Regular.ttf").replace(":", r"\:")
+    entrees, filtres = [], []
+    for k in range(n):
+        t = min(total - 0.05, (k + 0.5) * pas)
+        entrees += ["-ss", f"{max(0.0, t):.2f}", "-i", str(video)]
+        filtres.append(f"[{k}:v]scale={tw}:{th}:force_original_aspect_ratio=increase,crop={tw}:{th},setsar=1,"
+                       f"drawtext=fontfile='{police}':text='{t:.1f}s':x=6:y=6:fontsize=30:fontcolor=yellow:"
+                       f"borderw=3:bordercolor=black[i{k}]")
+    for k in range(n, lignes * colonnes):
+        filtres.append(f"color=c=black:s={tw}x{th}:d=1[i{k}]")
+    disposition = "|".join(f"{(k % colonnes) * tw}_{(k // colonnes) * th}" for k in range(lignes * colonnes))
+    filtres.append("".join(f"[i{k}]" for k in range(lignes * colonnes))
+                   + f"xstack=inputs={lignes * colonnes}:layout={disposition}[out]")
+    run(["ffmpeg", "-y", "-v", "error", *entrees, "-filter_complex", ";".join(filtres), "-map", "[out]",
+         "-frames:v", "1", "-q:v", "3", str(dest)])
+    return dest
+
+
 def planche_longue(video: Path, total: float, dest: Path, pas: float = 6.0) -> Path:
     """Planche de relecture d'une longue : une image toutes les 6 s sur TOUTE la vidéo (08/12 : 6 images ne montraient
     presque rien des 167 plans)."""

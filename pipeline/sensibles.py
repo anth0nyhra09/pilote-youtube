@@ -145,6 +145,8 @@ def ecrire_dossier(entree: dict, motifs: list[str], *, meta: dict, voix_off, vid
 
             planche = montage.planche_longue if entree.get("type") == "longue" else montage.planche_video
             planche(Path(video), montage.duree(Path(video)), dossier / "planche.jpg")
+            if entree.get("type") != "longue":  # 09/12 : un Short = ~22 plans, la planche n'en montre que 6 → toutes les images
+                montage.planche_complete(Path(video), montage.duree(Path(video)), dossier / "planche_complete.jpg")
         except Exception as e:  # noqa: BLE001
             log(f"  ! planche de relecture non faite : {str(e)[:120]}")
     return fiche

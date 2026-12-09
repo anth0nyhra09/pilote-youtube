@@ -1,9 +1,4 @@
-video=0ZJi-0lzEVI
+apercu=1
+video=pABXfo0dorY
 run=48259176087
 artefact=video-74
-capture=1 | Proclamation de l'abolition de la royauté, 21 Septembre 1792 | 1
-capture=2 | Louis XVI portrait Duplessis | 1
-capture=3 | Louis XVI Temple Henri-Pierre Danloux | 1
-capture=4 | Louis XVI Tour du Temple prisonnier 1793 estampe | 1
-capture=5 | Louis XVI à la barre de la Convention | 2
-capture=6 | Louis XVI guillotine place de la Révolution | 3
