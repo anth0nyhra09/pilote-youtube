@@ -438,3 +438,6 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - Contrôle final (Short et longue) : doit décrire chaque capture (`par_capture`) ; capture « hors_sujet » = remplacée, note ≤ 6, publication refusée ; trop d'images « ambiance » = note ≤ 8 ; sans description complète le contrôle n'est pas rendu (`exigences.durcir_controle`). Prompts `controle_final`, `controle_final_long`, `controle_image` durcis (objet réel dessiné par IA infidèle = rejet).
 - Phrases vagues détectées par le code (`exigences.phrases_molles`) = vidéo retenue.
 - Tâche « Contrôle des vidéos avant sortie » : 10 h 47, 13 h 47, 16 h 47 ; relecture capture par capture et phrase par phrase, décision « valider ». CLAUDE.md directive 16. Tests : `tests/test_controle_drastique.py`.
+
+## 09/12 (14 h 10) — relecture du Short Louis XVI (directive 16)
+- Planche regardée capture par capture, voix off phrase par phrase : une gravure avec légende lisible remplacée (3e retouche), mention Pexels/Pixabay inexacte retirée de la description. Short `UEMVAEQUSMA`, programmé 18 h 30, OK. Plan B Versailles inchangé.
