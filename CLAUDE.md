@@ -118,15 +118,17 @@
    « OK » pour une vidéo qui ne l'est pas.
    Corriger une image = outil `retoucher` (`commandes/retouche.txt`, voir `commandes/LISEZMOI.md`) : l'ancienne vidéo est
    remplacée, la date de sortie est gardée.
-   Plan B actuel : Short Versailles `aGX8NmQi-Gs`.
+   Plan B (09/12) : aucun Short ne mérite ce titre (Versailles `aGX8NmQi-Gs` = texte creux, château gothique et radiateur ;
+   Concorde `Ar62NpypfXg` = voix molle) ; si rien de parfait n'existe à 16 h 47, rien ne sort plutôt que l'un d'eux.
 
 16. **Contrôle drastique : aucune vidéo ne sort sans la relecture de Claude** (Anthony, 09/12, après le Short Concorde sorti avec
    5 images sans rapport et un faux avion : « une raison de ban de la chaîne et de décrédibilisation »). En code :
    `controle_publication.relecture_claude_toutes: true` (config.yaml) garde TOUTE vidéo en PRIVÉ (`controle_claude.etat =
    "en_attente"`) jusqu'à une décision `valider` de Claude (mécanisme de la directive 12) ; le contrôle final doit DÉCRIRE
    chaque capture (`par_capture`), toute capture hors sujet est remplacée et plafonne la note à 6 ; phrases vagues détectées
-   (`exigences.phrases_molles`). **Ma relecture, à chaque vidéo, sans exception** : (a) `git pull`, ouvrir `planche.jpg` et
-   répondre pour CHAQUE capture « est-ce le sujet ? » ; un objet réel (avion, navire, monument) dessiné par IA = refus ;
+   (`exigences.phrases_molles`). **Ma relecture, à chaque vidéo, sans exception** : (a) `git pull`, ouvrir `planche.jpg` ET, pour un Short, `planche_complete.jpg`
+   (une image toutes les 1,2 s : la planche seule ne montre que 6 plans sur ~22) et répondre pour CHAQUE image « est-ce le sujet ? » ;
+   un plan faux = ligne `plan=N | requête | rang` de l'outil `retoucher` ; un objet réel (avion, navire, monument) dessiné par IA = refus ;
    (b) lire la voix off PHRASE PAR PHRASE : un fait précis (date, nom, chiffre) dans chacune, aucune phrase molle, rien d'inventé ;
    (c) vérifier le titre, la description, les crédits ; (d) une seule capture ou phrase douteuse : corriger (`retoucher`
    pour une image) puis REVOIR la planche, sinon refuser ; (e) ne « valider » qu'après avoir tout vu, jamais en bloc ;

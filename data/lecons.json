@@ -90,9 +90,9 @@
       "source": "Claude, relecture du 08/12"
     },
     {
-      "regle": "Contrôle des Shorts : regarder CHAQUE capture de la planche et se demander « est-ce le sujet ? » (une femme qui se tient la tête, un arbre, un livre ou un avion généré qui ressemble à un vaisseau = hors sujet ou faux). Relire aussi la voix off : une phrase molle (« peut parfois être… », « s'est déroulé avec succès ») ou une affirmation vague = texte à refuser. Un seul plan faux suffit à ne pas publier.",
+      "regle": "Contrôle des Shorts : regarder CHAQUE capture de la planche et se demander « est-ce le sujet ? » (une femme qui se tient la tête, un arbre, un livre ou un avion généré qui ressemble à un vaisseau = hors sujet ou faux). Relire aussi la voix off : une phrase molle (« peut parfois être… », « s'est déroulé avec succès ») ou une affirmation vague = texte à refuser. Un seul plan faux suffit à ne pas publier. Pour un Short, la planche à 6 captures ne montre que 6 plans sur ~22 : ouvrir AUSSI planche_complete.jpg (une image toutes les 1,2 s, instant marqué) et répondre « est-ce le sujet ? » pour CHAQUE image ; un plan faux se remplace par la ligne `plan=N | requête | rang` de l'outil retoucher.",
       "pour": "controle",
-      "preuve": "Short Concorde du 08/12 (9Ha-wHQTcgw) sorti avec 5 images sans rapport dont un faux avion ; Anthony l'a vu avant Claude. Refait avec de vraies archives Commons, retenu en privé car le texte reste vague.",
+      "preuve": "Short Concorde du 08/12 (9Ha-wHQTcgw) sorti avec 5 images sans rapport dont un faux avion ; Anthony l'a vu avant Claude. Refait avec de vraies archives Commons, retenu en privé car le texte reste vague. 09/12 : Short Louis XVI jugé OK sur 6 captures ; la planche complète a montré 14 plans sur 22 en images IA génériques (œil, grille de jardin, homme IA censé être Louis XVI, lame, fleur dans la neige) : refait intégralement en archives Commons.",
       "depuis": "2026-12-09",
       "source": "Anthony, 09/12"
     }
