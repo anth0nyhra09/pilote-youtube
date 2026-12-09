@@ -121,6 +121,13 @@ with tempfile.TemporaryDirectory() as tmp:
     assert ("supprimer", "ANCIENNE") in yt.appels and ("serie", "NOUVELLE", "Avant / Après | Faits Cachés") in yt.appels
     assert h["dossier_avance"].endswith("NOUVELLE")
 
+    # deuxième retouche d'une vidéo déjà retouchée : on repart de l'artefact d'origine (id de la toute première vidéo)
+    histo = [{"video_id": "DEUXIEME", "retouchee_de": "ANCIENNE", "video_origine": "ANCIENNE", "type": "short", "sujet": "x", "statut": "programmee",
+              "publication": "2099-01-01T17:30:00Z"}]
+    retouche.retoucher(retouche.lire_commande(f"video=DEUXIEME\ncapture=3 | fichier:{tmp / 'magenta.jpg'}\n"),
+                       tmp / "reprise", histo, FauxYT(), tmp / "travail4")
+    assert histo[0]["video_id"] == "NOUVELLE" and histo[0]["retouchee_de"] == "DEUXIEME" and histo[0]["video_origine"] == "ANCIENNE", histo
+
     # heure de sortie déjà passée : la nouvelle reste PRIVÉE, jamais publiée par surprise
     histo = [{"video_id": "ANCIENNE", "type": "short", "sujet": "Louis XVI", "statut": "programmee",
               "publication": "2020-01-01T17:30:00Z"}]

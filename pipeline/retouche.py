@@ -126,7 +126,16 @@ def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, che
     entree = next((h for h in histo if h.get("video_id") == ancien), None)
     if entree is None:
         raise LookupError(f"{ancien} n'est pas dans l'historique")
-    origine = trouver_origine(racine, ancien)
+    origine = None  # déjà retouchée une fois : l'artefact d'origine porte l'identifiant de la toute première vidéo
+    for essai in (ancien, entree.get("video_origine"), entree.get("retouchee_de")):
+        try:
+            origine = trouver_origine(racine, essai) if essai else None
+        except FileNotFoundError:
+            origine = None
+        if origine:
+            break
+    if origine is None:
+        raise FileNotFoundError(f"vidéo {ancien} introuvable dans {racine} (artefact expiré ou mauvais run ?)")
     lire = lambda nom: json.loads((origine / nom).read_text(encoding="utf-8"))  # noqa: E731
     plans = lire("montage_final.json")["plans"]
     meta, script = lire("textes.json"), lire("script.json")
@@ -172,6 +181,7 @@ def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, che
     if not yt.supprimer(ancien):
         yt.mettre_en_reserve(ancien)
     entree.update(video_id=nouveau, url=f"https://youtube.com/shorts/{nouveau}", retouchee_de=ancien,
+                  video_origine=entree.get("video_origine") or ancien,
                   retouches=[*(entree.get("retouches") or []), *notes], titre=meta.get("titre", entree.get("titre")))
     if not futur:
         entree["statut"] = "fabriquee"
