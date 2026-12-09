@@ -676,5 +676,59 @@
   "agent": "controle_final",
   "type": "short",
   "remarque": "La capture 1 est totalement hors sujet et anachronique."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → À 18 000 mètres, la température extérieure et l'échauffement cinétique font monter la température de la structure de l'avion à plus de 100 degrés."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Image style dessin animé/illustration IA non pertinente pour une vidéo documentaire sérieuse"
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Personnes modernes au bord d'un plan d'eau sans rapport évident avec des ingénieurs aéronautiques de 1969"
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre des avions sur une piste, mais comporte une légende incrustée en bas à droite ('Concorde - ...') ce qui est interdit par les règles de contrôle quali"
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image comporte une légende en bas à droite incrustée dans l'archive originale, et la règle indique de rejeter les archives avec légende incrustée."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image comporte du texte et une légende en bas à droite (« Concorde - one of the production aircraft »)."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : La vidéo montre un couple qui se tient la main avec un paysage urbain moderne en arrière-plan, sans rapport pertinent et évident avec la phrase de conclusion."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Plusieurs captures sont hors sujet (Terre vue de l'espace, engrenages, oscilloscope au lieu du Concorde ou des détails techniques évoqués)."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Trop d'images ambiance/hors sujet par rapport au sujet principal."
  }
 ]
