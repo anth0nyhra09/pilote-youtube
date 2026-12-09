@@ -1,0 +1,5 @@
+video=pABXfo0dorY
+run=48259176087
+artefact=video-74
+capture=2 | Louis XVI portrait Duplessis | 1
+capture=5 | Louis XVI à la barre de la Convention | 1
