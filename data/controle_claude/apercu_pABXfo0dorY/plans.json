@@ -1,0 +1,178 @@
+[
+ {
+  "debut": 0.0,
+  "image": 0,
+  "mouvement": "zoom_avant",
+  "transition": "cut",
+  "sfx": "impact",
+  "fin": 1.45
+ },
+ {
+  "debut": 1.45,
+  "image": 1,
+  "mouvement": "secousse",
+  "transition": "cut",
+  "sfx": "aucun",
+  "fin": 2.797
+ },
+ {
+  "debut": 2.797,
+  "image": 0,
+  "mouvement": "punch",
+  "transition": "cut",
+  "sfx": "aucun",
+  "fin": 5.167
+ },
+ {
+  "debut": 5.167,
+  "image": 2,
+  "mouvement": "pan_haut",
+  "transition": "whip_gauche",
+  "sfx": "whoosh",
+  "fin": 7.645
+ },
+ {
+  "debut": 7.645,
+  "image": 3,
+  "mouvement": "zoom_avant",
+  "transition": "cut",
+  "sfx": "aucun",
+  "fin": 9.745
+ },
+ {
+  "debut": 9.745,
+  "image": 4,
+  "mouvement": "pan_droite",
+  "transition": "whip_droite",
+  "sfx": "whoosh",
+  "fin": 11.415
+ },
+ {
+  "debut": 11.415,
+  "image": 5,
+  "mouvement": "zoom_avant",
+  "transition": "cut",
+  "sfx": "impact",
+  "fin": 13.892
+ },
+ {
+  "debut": 13.892,
+  "image": 6,
+  "mouvement": "pan_gauche",
+  "transition": "whip_gauche",
+  "sfx": "whoosh",
+  "fin": 16.209
+ },
+ {
+  "debut": 16.209,
+  "image": 7,
+  "mouvement": "punch",
+  "transition": "cut",
+  "sfx": "impact",
+  "fin": 18.956
+ },
+ {
+  "debut": 18.956,
+  "image": 8,
+  "mouvement": "lent_avant",
+  "transition": "fondu",
+  "sfx": "aucun",
+  "fin": 21.272
+ },
+ {
+  "debut": 21.272,
+  "image": 9,
+  "mouvement": "zoom_avant",
+  "transition": "cut",
+  "sfx": "aucun",
+  "fin": 23.157
+ },
+ {
+  "debut": 23.157,
+  "image": 10,
+  "mouvement": "derive",
+  "transition": "cut",
+  "sfx": "aucun",
+  "fin": 24.88
+ },
+ {
+  "debut": 24.88,
+  "image": 11,
+  "mouvement": "zoom_avant",
+  "transition": "cut",
+  "sfx": "aucun",
+  "fin": 27.412
+ },
+ {
+  "debut": 27.412,
+  "image": 12,
+  "mouvement": "secousse",
+  "transition": "whip_droite",
+  "sfx": "whoosh",
+  "fin": 29.782
+ },
+ {
+  "debut": 29.782,
+  "image": 13,
+  "mouvement": "zoom_arriere",
+  "transition": "cut",
+  "sfx": "impact",
+  "fin": 31.559
+ },
+ {
+  "debut": 31.559,
+  "image": 14,
+  "mouvement": "punch",
+  "transition": "flash",
+  "sfx": "impact",
+  "fin": 33.983
+ },
+ {
+  "debut": 33.983,
+  "image": 15,
+  "mouvement": "zoom_avant",
+  "transition": "cut",
+  "sfx": "riser",
+  "fin": 35.814
+ },
+ {
+  "debut": 35.814,
+  "image": 16,
+  "mouvement": "derive",
+  "transition": "cut",
+  "sfx": "aucun",
+  "fin": 37.969
+ },
+ {
+  "debut": 37.969,
+  "image": 17,
+  "mouvement": "secousse",
+  "transition": "glitch",
+  "sfx": "glitch",
+  "fin": 40.393
+ },
+ {
+  "debut": 40.393,
+  "image": 18,
+  "mouvement": "lent_arriere",
+  "transition": "cut",
+  "sfx": "aucun",
+  "fin": 42.439
+ },
+ {
+  "debut": 42.439,
+  "image": 19,
+  "mouvement": "lent_avant",
+  "transition": "cut",
+  "sfx": "aucun",
+  "fin": 44.055
+ },
+ {
+  "debut": 44.055,
+  "image": 19,
+  "mouvement": "punch",
+  "transition": "cut",
+  "sfx": "aucun",
+  "fin": 45.463061
+ }
+]
