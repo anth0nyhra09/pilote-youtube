@@ -1607,8 +1607,8 @@
     "duree": 35.193,
     "plans": 17,
     "titre": "Concorde : quand l'avion a rattrapé la nuit ✈️",
-    "video_id": "-ei4D3_GkHU",
-    "url": "https://youtube.com/shorts/-ei4D3_GkHU",
+    "video_id": "OEqca-zGPus",
+    "url": "https://youtube.com/shorts/OEqca-zGPus",
     "temps_s": 574,
     "neurones": 2059,
     "en_ligne_verifie": true,
@@ -1621,16 +1621,18 @@
     "envoi": "processed",
     "rejet": null,
     "stats_le": "2026-12-09T09:16+00:00",
-    "retouchee_de": "9Ha-wHQTcgw",
+    "retouchee_de": "-ei4D3_GkHU",
     "video_origine": "9Ha-wHQTcgw",
     "retouches": [
       "capture 2 (plans 4) : Concorde 001 prototype Toulouse",
       "capture 4 (plans 9, 10) : Concorde Air France in flight",
       "capture 5 (plans 13, 14) : Concorde supersonic airliner flying",
-      "capture 6 (plans 16, 17) : Concorde cockpit"
+      "capture 6 (plans 16, 17) : Concorde cockpit",
+      "capture 4 (plans 9, 10) : Concorde in flight 1970s",
+      "capture 5 (plans 13, 14) : Concorde Air France takeoff"
     ],
-    "heure_prevue": "2026-12-08T17:59:09Z",
-    "dossier_avance": "data/controle_claude/-ei4D3_GkHU"
+    "heure_prevue": null,
+    "dossier_avance": "data/controle_claude/OEqca-zGPus"
   },
   {
     "type": "short",
