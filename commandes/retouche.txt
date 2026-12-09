@@ -1,4 +1,7 @@
 video=9Ha-wHQTcgw
-apercu=1
 run=48122794931
 artefact=video-71
+capture=2 | Concorde 001 prototype Toulouse | 1
+capture=4 | Concorde Air France in flight | 1
+capture=5 | Concorde supersonic airliner flying | 2
+capture=6 | Concorde cockpit | 1
