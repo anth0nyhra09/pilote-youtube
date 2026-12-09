@@ -1,7 +1,9 @@
-video=XZ0zCaPkYBo
-run=48122794931
-artefact=video-71
-capture=2 | Concorde 001 prototype Toulouse | 1
-capture=4 | Concorde Air France in flight | 5
-capture=5 | Concorde supersonic aircraft flight | 5
-capture=6 | Concorde cockpit | 1
+video=2n6NV2S7AdI
+run=48259176087
+artefact=video-74
+capture=1 | Proclamation de l'abolition de la royauté, 21 Septembre 1792 | 1
+capture=2 | Louis XVI portrait Duplessis | 1
+capture=3 | Louis XVI Temple Henri-Pierre Danloux | 1
+capture=4 | Louis XVI Temple Henri-Pierre Danloux | 2
+capture=5 | Louis XVI à la barre de la Convention | 2
+capture=6 | Les adieux de Louis XVI à sa femme et à sa famille | 1
