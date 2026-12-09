@@ -120,6 +120,18 @@
    remplacée, la date de sortie est gardée.
    Plan B actuel : Short Versailles `aGX8NmQi-Gs`.
 
+16. **Contrôle drastique : aucune vidéo ne sort sans la relecture de Claude** (Anthony, 09/12, après le Short Concorde sorti avec
+   5 images sans rapport et un faux avion : « une raison de ban de la chaîne et de décrédibilisation »). En code :
+   `controle_publication.relecture_claude_toutes: true` (config.yaml) garde TOUTE vidéo en PRIVÉ (`controle_claude.etat =
+   "en_attente"`) jusqu'à une décision `valider` de Claude (mécanisme de la directive 12) ; le contrôle final doit DÉCRIRE
+   chaque capture (`par_capture`), toute capture hors sujet est remplacée et plafonne la note à 6 ; phrases vagues détectées
+   (`exigences.phrases_molles`). **Ma relecture, à chaque vidéo, sans exception** : (a) `git pull`, ouvrir `planche.jpg` et
+   répondre pour CHAQUE capture « est-ce le sujet ? » ; un objet réel (avion, navire, monument) dessiné par IA = refus ;
+   (b) lire la voix off PHRASE PAR PHRASE : un fait précis (date, nom, chiffre) dans chacune, aucune phrase molle, rien d'inventé ;
+   (c) vérifier le titre, la description, les crédits ; (d) une seule capture ou phrase douteuse : corriger (`retoucher`
+   pour une image) puis REVOIR la planche, sinon refuser ; (e) ne « valider » qu'après avoir tout vu, jamais en bloc ;
+   (f) dire « OK » à Anthony seulement après. Vidéo d'avance non relue à temps : elle ne sort pas, le plan B prend le relais.
+
 ## Règles de travail
 - Tests en simulation : `PILOTE_MOCK=1 python main.py test`, `test-longue`, `python tests/test_pannes.py` ; les autres
   `tests/test_*.py` se lancent sans la variable. **Une seule exécution à la fois.** Vérifier `git status` : la
@@ -156,7 +168,7 @@
   demande à Anthony.
 
 ## Tâches programmées Claude
-- « Contrôle des vidéos avant sortie » : tous les jours 13 h 47 et 16 h 47 (directive 15 ; compte rendu « OK » en une ligne par vidéo).
+- « Contrôle des vidéos avant sortie » : tous les jours 13 h 47 et 16 h 47 (directives 15 et 16 : relecture complète puis décision `valider` ; compte rendu « OK » en une ligne par vidéo).
 - « Bilan hebdo chaîne Faits Cachés » : dimanche 19 h 47 + rattrapage lun/mar/mer (silencieuse si fait) ; procédure
   unique dans `BILAN_CLAUDE.md`. « Analyse vidIQ du mardi » : 8 h 20, 5 recherches au plus (150 crédits/mois).
 - Une tâche qui n'accède pas au dépôt prévient Anthony, elle ne finit jamais en silence.

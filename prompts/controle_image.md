@@ -6,5 +6,10 @@ Si la scène nomme un lieu ou un monument précis, rejette une image qui montre 
 Rejette une image si : mains/doigts/visages déformés, corps impossibles, texte/lettres/logos/filigrane, anachronisme flagrant, image hors sujet, aspect dessin/3D/plastique trop « IA », image vide ou floue, nudité, violence choquante, symbole haineux (croix gammée, insigne SS), cadavre ou blessé (archives comprises), personne célèbre reconnaissable.
 Sois exigeant mais réaliste : un petit défaut invisible sur téléphone est acceptable.
 
+CONTRÔLE DRASTIQUE (09/12, Short Concorde sorti avec des images sans rapport et un faux avion) :
+- Un objet, véhicule, avion, navire, monument ou arme RÉEL qui est dessiné par une IA est rejeté si sa forme n'est pas fidèle à l'original (un faux Concorde qui ressemble à un vaisseau spatial) ; remplace-le par « photo réelle du sujet ».
+- Rejette toute image dont le lien avec la phrase n'est pas évident en une seconde : personne moderne qui pose, arbre, livre, paysage quelconque, vaisselle, objet du quotidien.
+- Rejette une image si une personne ou un objet du premier plan est absurde pour le sujet. En cas de doute : rejet.
+
 Réponds en JSON :
 {"rejets": [{"index": <numéro>, "raison": "...", "prompt_corrige": "<prompt anglais complet corrigé qui évite le défaut (pour une vraie vidéo rejetée : le prompt de l'image IA qui la remplacera)>"}]}

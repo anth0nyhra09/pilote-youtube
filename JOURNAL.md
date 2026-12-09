@@ -432,3 +432,9 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - Retenue : la voix off est molle (« peut parfois être interceptée… », « s'est déroulé avec succès ») ; on ne la sort pas (directive 15). Elle sert de plan B de Short si besoin.
 - Piège : une retouche en chaîne repart de l'artefact d'origine ; il faut donner TOUTES les captures à chaque fois.
 - Leçon ajoutée dans `data/lecons.json` (contrôle : chaque capture + chaque phrase de la voix off).
+
+## 09/12 (14 h) — contrôle drastique (Anthony : « raison de ban de la chaîne »)
+- `controle_publication.relecture_claude_toutes: true` : TOUTE vidéo (Short et longue) reste en privé jusqu'à ma décision « valider ». Le Short de 18 h 30 n'est donc plus publié sans relecture ; sans relecture il ne sort pas (plan B).
+- Contrôle final (Short et longue) : doit décrire chaque capture (`par_capture`) ; capture « hors_sujet » = remplacée, note ≤ 6, publication refusée ; trop d'images « ambiance » = note ≤ 8 ; sans description complète le contrôle n'est pas rendu (`exigences.durcir_controle`). Prompts `controle_final`, `controle_final_long`, `controle_image` durcis (objet réel dessiné par IA infidèle = rejet).
+- Phrases vagues détectées par le code (`exigences.phrases_molles`) = vidéo retenue.
+- Tâche « Contrôle des vidéos avant sortie » : 10 h 47, 13 h 47, 16 h 47 ; relecture capture par capture et phrase par phrase, décision « valider ». CLAUDE.md directive 16. Tests : `tests/test_controle_drastique.py`.

@@ -9,6 +9,7 @@ from pipeline import exigences, reparation  # noqa: E402
 from pipeline.config import load_config  # noqa: E402
 
 CFG = load_config()
+CFG["controle_publication"] = {**CFG["controle_publication"], "relecture_claude_toutes": False}  # 09/12 : ces tests visent les autres motifs
 
 
 def motifs(qa=None, faits=None):

@@ -947,6 +947,8 @@ class PiloteLong(Pilote):
             if qa.get("publier") is None:  # 07/12 : pas d'avis = contrôle non rendu
                 qa["ia_impossible"] = True
             qa["publier"] = exigences.avis_publier(qa)
+            nb = len(montage_long.temps_planche(total))
+            qa = exigences.durcir_controle(qa, nb, max(1, nb // 4))
         except CleRefusee:
             raise
         except Exception as e:  # noqa: BLE001  (audit 30/11 : ne pas perdre une vidéo finie faute de quota)
@@ -1192,7 +1194,8 @@ class PiloteLong(Pilote):
                     # 06/12 (Anthony) : sujet sensible = contrôle de Claude OBLIGATOIRE avant toute mise en ligne
                     # 07/12 : et un contrôle qui n'a pas tourné n'est pas un feu vert
                     motifs = sensibles.detecter(self.cfg, sujet, entree.get("sujet"), meta, plan, textes) + (
-                        exigences.motifs_retenue(self.cfg, entree["pour"], qa, monet, self.faits, longue=True))
+                        exigences.motifs_retenue(self.cfg, entree["pour"], qa, monet, self.faits, longue=True,
+                                         phrases=[p for ch in textes for p in ch]))
                     garde = bool(motifs)
                     vid = self.yt.televerser(final, meta, None if garde else quand, garder_prive=garde)
                     if self.yt.verrou:

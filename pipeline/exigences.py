@@ -25,8 +25,62 @@ def avis_publier(qa: dict) -> bool:
     return v is None or bool(v)
 
 
+# 09/12 (Anthony : le Short Concorde est sorti avec des images sans rapport et un faux avion ; « une raison de ban de la
+# chaîne et de décrédibilisation ») : phrases creuses, sans fait vérifiable. Une seule suffit à retenir la vidéo.
+_MOLLES = (
+    r"peut parfois", r"peuvent parfois", r"peut arriver", r"de maniere exceptionnelle", r"s'est deroule avec succes",
+    r"s'est bien deroule", r"on dit que", r"il se dit que", r"certains pensent", r"certains disent", r"beaucoup pensent",
+    r"histoire fascinante", r"histoire incroyable", r"incroyable mais vrai", r"tu ne devineras jamais",
+    r"un evenement historique", r"un vol d'essai historique", r"vol d'essai supersonique", r"d'une maniere ou d'une autre",
+    r"quelque part", r"a un moment donne", r"de nombreux (?:experts|historiens|specialistes)", r"selon certains",
+)
+
+
+def phrases_molles(phrases: list[str] | None) -> list[str]:
+    """Phrases vagues qui n'apportent aucun fait (conditionnel mou, « certains disent », « succès » sans rien dire)."""
+    out = []
+    for p in phrases or []:
+        plat = _plat(p)
+        if any(re.search(m, plat) for m in _MOLLES):
+            out.append(str(p))
+    return out
+
+
+def durcir_controle(qa: dict, nb_captures: int, max_ambiance: int) -> dict:
+    """09/12 : le contrôle final doit DÉCRIRE chaque capture (par_capture). Sans description complète, le contrôle n'est
+    pas rendu ; une capture « hors_sujet » est remplacée et plafonne la note à 6 ; trop d'images « ambiance » plafonne à 8."""
+    qa = dict(qa or {})
+    if qa.get("ia_impossible"):
+        return qa
+    lignes = [x for x in qa.get("par_capture") or [] if isinstance(x, dict)]
+    if len(lignes) < nb_captures:
+        qa["ia_impossible"] = True
+        qa["problemes"] = list(qa.get("problemes") or []) + ["contrôle final sans description de chaque capture"]
+        return qa
+    hors = [x.get("n") for x in lignes if _plat(x.get("lien_sujet")) .startswith("hors")]
+    hors = [n for n in hors if str(n).isdigit()]
+    ambiance = sum(1 for x in lignes if _plat(x.get("lien_sujet")).startswith("ambiance"))
+    if hors:
+        qa["captures_hors_sujet"] = sorted({int(n) for n in hors} | {int(n) for n in captures_hors_sujet(qa) if str(n).isdigit()})
+        qa["captures_fautives"] = sorted({int(n) for n in qa["captures_hors_sujet"]}
+                                         | {int(n) for n in (qa.get("captures_fautives") or []) if str(n).isdigit()})
+        qa["publier"] = False
+        qa["note"] = min(float(qa.get("note") or 0), 6)
+        qa["problemes"] = list(qa.get("problemes") or []) + [f"capture(s) {hors} sans rapport avec le sujet"]
+    if ambiance > max_ambiance:
+        qa["note"] = min(float(qa.get("note") or 0), 8)
+        qa["problemes"] = list(qa.get("problemes") or []) + [f"trop d'images d'ambiance ({ambiance} sur {nb_captures})"]
+    return qa
+
+
+def captures_hors_sujet(qa: dict | None) -> list:
+    """Captures que le contrôle final juge sans rapport avec le sujet (liste vide si aucune)."""
+    v = (qa or {}).get("captures_hors_sujet") or []
+    return v if isinstance(v, list) else [v]
+
+
 def motifs_retenue(cfg: dict | None, date_jour: str, qa: dict | None, monet: dict | None, faits: dict | None, *,
-                   longue: bool) -> list[str]:
+                   longue: bool, phrases: list[str] | None = None) -> list[str]:
     """Raisons de garder la vidéo en PRIVÉ jusqu'au contrôle de Claude. Liste vide = elle peut sortir."""
     qa, monet, faits = qa or {}, monet or {}, faits or {}
     motifs = [texte for present, texte in (
@@ -40,9 +94,19 @@ def motifs_retenue(cfg: dict | None, date_jour: str, qa: dict | None, monet: dic
     note = qa.get("note")  # 08/12 (Anthony) : « parfaite ou on ne la sort pas »
     if isinstance(note, (int, float)) and note < 9:
         motifs.append(f"contrôle final : {note:g}/10, pas assez bon pour sortir sans relecture")
-    dates = ((cfg or {}).get("controle_publication") or {}).get("dates_relecture") or []
+    hors = captures_hors_sujet(qa)
+    if hors:
+        motifs.append(f"images sans rapport avec le sujet (captures {', '.join(str(x) for x in hors)})")
+    molles = phrases_molles(phrases)
+    if molles:
+        motifs.append(f"phrase(s) vague(s) sans fait : « {molles[0][:60]} »")
+    ctl = (cfg or {}).get("controle_publication") or {}
+    dates = ctl.get("dates_relecture") or []
     if longue and date_jour in [str(d) for d in dates]:
         motifs.append("relecture demandée avant publication")
+    # 09/12 (Anthony) : AUCUNE vidéo ne sort sans la relecture de Claude (images une par une, voix off phrase par phrase)
+    if ctl.get("relecture_claude_toutes"):
+        motifs.append("relecture de Claude obligatoire avant toute sortie")
     return motifs
 
 

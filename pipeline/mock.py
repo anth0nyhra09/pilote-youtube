@@ -128,7 +128,8 @@ def fake_llm(agent: str, user: str) -> str:
                 dernier, k = t, k + 1
         r = {"plans": plans, "mots_forts": [5, 13, 60], "intention": "test"}
     elif agent == "controle_final":
-        r = {"publier": True, "note": 8, "problemes": []}
+        r = {"par_capture": [{"n": k, "montre": "scène du sujet", "lien_sujet": "sujet"} for k in range(1, 7)],
+             "publier": True, "note": 8, "problemes": []}
     elif agent == "community_manager":
         r = {"titre": "Tu bâtis Notre-Dame en 1163 : tu ne la verras jamais finie",
              "description": "Plonge dans le chantier le plus long de Paris. #histoire #pov #shorts",
@@ -191,7 +192,8 @@ def fake_llm(agent: str, user: str) -> str:
                             "#histoire #notredame #paris",
              "tags": ["notre-dame", "histoire de paris", "cathédrale"], "commentaire": "Tu l'as déjà visitée ?"}
     elif agent == "controle_final_long":
-        r = {"publier": True, "note": 8, "problemes": []}
+        r = {"par_capture": [{"n": k, "montre": "scène du sujet", "lien_sujet": "sujet"} for k in range(1, 10)],
+             "publier": True, "note": 8, "problemes": []}
     elif agent == "stratege":
         r = {"constats": ["Les vidéos d'enquête retiennent mieux que les classements"],
              "lecons_titres": ["Une question précise dans le titre"], "lecons_miniatures": ["Un seul sujet, gros plan"],

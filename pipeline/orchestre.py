@@ -1096,6 +1096,7 @@ class Pilote:
             if qa.get("publier") is None:  # 07/12 : pas d'avis = contrôle non rendu
                 qa["ia_impossible"] = True
             qa["publier"] = exigences.avis_publier(qa)
+            qa = exigences.durcir_controle(qa, 6, 1)
         except CleRefusee:
             raise
         except Exception as e:  # noqa: BLE001  (contrôles techniques déjà passés ci-dessus)
@@ -1275,7 +1276,8 @@ class Pilote:
                     # 06/12 (Anthony) : sujet sensible = contrôle de Claude OBLIGATOIRE avant toute mise en ligne
                     # 07/12 : et un contrôle qui n'a pas tourné n'est pas un feu vert
                     motifs = sensibles.detecter(self.cfg, entree.get("sujet"), meta, script) + exigences.motifs_retenue(
-                        self.cfg, entree["pour"], qa, None, self.faits, longue=False)
+                        self.cfg, entree["pour"], qa, None, self.faits, longue=False,
+                        phrases=script.get("phrases"))
                     garde = bool(motifs)
                     vid = self.yt.televerser(final, meta, None if garde else quand, garder_prive=garde)
                     if self.yt.verrou:

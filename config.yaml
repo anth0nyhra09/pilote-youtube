@@ -459,6 +459,9 @@ controle_sensible:
 # sensibles). La date du 08/12 sert à essayer les nouvelles règles sur UNE vidéo avant de les laisser tourner seules.
 controle_publication:
   dates_relecture: ["2026-12-08", "2026-12-09"]
+  # 09/12 (Anthony, après le Short Concorde : faux avion, images sans rapport) : TOUTE vidéo, Short ou longue, reste en privé
+  # jusqu'à la relecture de Claude (décision « valider » dans data/controle_claude/decisions.json). Ne PAS désactiver sans lui.
+  relecture_claude_toutes: true
 
 # --- Cap des sujets FIGÉ (Anthony, 01/12) -------------------------------------------------------------
 # Jusqu'au 14/12 inclus : aucune règle automatique (stratège, autopsie, expert…) ne change le choix des

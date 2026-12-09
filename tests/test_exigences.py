@@ -26,6 +26,7 @@ def verifie(ok, texte: str) -> None:
 
 
 CFG = load_config()
+CFG["controle_publication"] = {**CFG["controle_publication"], "relecture_claude_toutes": False}  # 09/12 : ces tests visent les autres motifs
 SORTIE = ROOT / "sortie" / "test_exigences"
 shutil.rmtree(SORTIE, ignore_errors=True)
 
