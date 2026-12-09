@@ -195,3 +195,22 @@ def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, che
     entree["dossier_avance"] = f"data/controle_claude/{nouveau}"
     log(f"  🔧 vidéo retouchée : {ancien} → {nouveau} ({'; '.join(notes)})")
     return {"ancien": ancien, "nouveau": nouveau, "notes": notes, "futur": futur}
+
+
+def apercu(texte: str, racine: Path) -> int:
+    """commandes/retouche.txt avec `apercu=1` et `video=<id>` : ne change rien en ligne ; écrit la planche de relecture
+    et la liste des plans dans data/controle_claude/apercu_<id>/ pour que Claude puisse regarder une vidéo déjà sortie."""
+    import json
+
+    from .config import DATA
+
+    vid = next((l.split("=", 1)[1].strip() for l in texte.splitlines() if l.strip().lower().startswith("video=")), "")
+    origine = trouver_origine(racine, vid)
+    mp4 = next(iter(sorted(origine.glob("20*.mp4"))))
+    total = round(montage.duree(mp4), 3)
+    dest = DATA / "controle_claude" / f"apercu_{vid}"
+    dest.mkdir(parents=True, exist_ok=True)
+    montage.planche_video(mp4, total, dest / "planche.jpg")
+    plans = json.loads((origine / "montage_final.json").read_text(encoding="utf-8"))["plans"]
+    (dest / "plans.json").write_text(json.dumps(plans, ensure_ascii=False, indent=1), encoding="utf-8")
+    return 0

@@ -488,7 +488,10 @@ def cmd_retoucher() -> int:
     from pipeline.config import mock_mode
     from pipeline.orchestre import charger_historique, sauver_historique
 
-    cmd = retouche.lire_commande(Path("commandes/retouche.txt").read_text(encoding="utf-8"))
+    texte = Path("commandes/retouche.txt").read_text(encoding="utf-8")
+    if any(x.strip().lower().startswith("apercu=") for x in texte.splitlines()):
+        return retouche.apercu(texte, SORTIE / "reprise")  # 09/12 : voir la planche d'une vidéo déjà en ligne
+    cmd = retouche.lire_commande(texte)
     yt = None
     if not mock_mode():
         from pipeline.youtube import YouTube
