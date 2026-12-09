@@ -468,3 +468,8 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - Décision : le « OK » de 15 h 10 (même texte, « tournures d'ambiance gardées ») ne tenait pas face à la règle écrite. Texte non corrigeable (voix et sous-titres incrustés) → `refuser` (directive 17), outil `controle-claude`. Aucun Short ce soir (directive 15 : pas de plan B). Le message « OK » envoyé à Anthony à 15 h est corrigé par une notification.
 - Leçon ajoutée (`data/lecons.json`, pour le scénariste) : chaque phrase d'un Short = un fait vérifiable ; seules l'accroche et l'appel à s'abonner font exception.
 - Rappel de méthode : un Short retouché reste « programmé » sans état `en_attente` (la retouche garde la date), donc `valider` ne s'applique pas : seule ma relecture bloque ou laisse sortir.
+
+## 09/12 (17 h 55) — état des lieux de fin de journée (demande d'Anthony : « je ne veux rien perdre »)
+- Programmées : 0 ; en attente de correctif ou de relecture : 0 ; gardées en privé : 0. Aucun Short ce soir. Prochaine sortie prévue : jeudi 10/12 (longue 17 h 30, Short 18 h 30), rien de prêt ; dépend du pilote (20 h 47, puis 9 h 13) et de ma relecture (13 h 47, 16 h 47).
+- Supprimées le 09/12 : Louis XVI `z2OCDatjmT8` et ses 5 versions intermédiaires, Orsay `wroWsttVbvc`, Concorde `9Ha-wHQTcgw` et `Ar62NpypfXg`, Versailles `aGX8NmQi-Gs`, Michel-Ange `40HCLLjtBFU`. Le 08/12 : Orsay `xIp6Ib25e6g`, Notre-Dame Short `qYA2MYVzlJM`, béret `eihfCo8rTe8`. En ligne : 3 longues et 9 Shorts (dernier : Pearl Harbor le 07/12).
+- Relevé complet (motifs, identifiants) copié dans le doc du Projet « Faits Cachés » : `claude/releve-videos-09-12.md`.
