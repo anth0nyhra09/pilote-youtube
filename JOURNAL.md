@@ -425,3 +425,10 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - Longue Orsay `wroWsttVbvc` refusée (sources Wikipédia sans rapport dans la description) : le pilote la refait demain avec des quotas neufs.
 - Cause racine des sources hors sujet : `tendances.wikipedia_contexte` renvoie les 3 premiers résultats de recherche sans filtre. Correctif : `tendances.wiki_pertinentes` (un mot significatif commun avec le sujet) appliqué dans `longue.py`. Test : `tests/test_sources_wiki.py`.
 - Compte rendu à Anthony : une ligne « ✅ … : OK » par vidéo, rien d'autre (directive 15).
+
+## 09/12 (12 h) — Short Concorde : contrôle trop faible
+- Anthony : le Short Concorde (`9Ha-wHQTcgw`, sorti le 08/12 à 18 h 59) montrait un avion généré « vaisseau spatial » ; la planche montrait en plus une femme, un arbre, un livre sans rapport. Mon contrôle ne regardait pas assez.
+- Mis en privé tout de suite, puis 4 retouches (outil `retoucher`, nouveau mode `apercu=1` pour voir la planche d'une vidéo déjà en ligne) : vraies archives Commons (Concorde 001, Berlin-Tegel, 1977, cockpit). Nouvelle vidéo `Ar62NpypfXg`, PRIVÉE, non programmée. Les intermédiaires sont supprimés ; l'original `9Ha-wHQTcgw` reste en privé.
+- Retenue : la voix off est molle (« peut parfois être interceptée… », « s'est déroulé avec succès ») ; on ne la sort pas (directive 15). Elle sert de plan B de Short si besoin.
+- Piège : une retouche en chaîne repart de l'artefact d'origine ; il faut donner TOUTES les captures à chaque fois.
+- Leçon ajoutée dans `data/lecons.json` (contrôle : chaque capture + chaque phrase de la voix off).
