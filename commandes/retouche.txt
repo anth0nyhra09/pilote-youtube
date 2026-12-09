@@ -1,5 +1,7 @@
-video=-ei4D3_GkHU
+video=OEqca-zGPus
 run=48122794931
 artefact=video-71
-capture=4 | Concorde in flight 1970s | 1
-capture=5 | Concorde Air France takeoff | 1
+capture=2 | Concorde 001 prototype Toulouse | 1
+capture=4 | Concorde Air France in flight | 3
+capture=5 | Concorde supersonic aircraft flight | 5
+capture=6 | Concorde cockpit | 1
