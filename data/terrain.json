@@ -664,5 +664,17 @@
   "agent": "controle_image",
   "type": "short",
   "remarque": "image rejetée : Hors sujet partiel : la chaise au centre de la salle est vide, le personnage de Louis XVI est absent."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "La capture 1 montre une rue moderne avec des batiments contemporains et des feux de circulation au lieu du sujet historique."
+ },
+ {
+  "date": "2026-12-09",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "La capture 1 est totalement hors sujet et anachronique."
  }
 ]
