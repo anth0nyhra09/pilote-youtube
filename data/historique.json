@@ -1690,7 +1690,7 @@
     "type": "longue",
     "date": "2026-12-09",
     "heure": "09:16",
-    "statut": "fabriquee",
+    "statut": "reserve",
     "jour_utc": "2026-12-09",
     "pour": "2026-12-08",
     "format": "recit_documentaire",
@@ -1788,18 +1788,19 @@
     "hashtag": "#FaitsCachesMuseeDOrsay",
     "heure_prevue": "2026-12-09T16:30:00Z",
     "controle_claude": {
-      "etat": "en_attente",
+      "etat": "refuse",
       "motifs": [
         "extremis",
         "presidentielle",
         "relecture demandée avant publication"
       ],
       "dossier": "data/controle_claude/wroWsttVbvc",
-      "depuis": "2026-12-09T09:15:37Z"
+      "depuis": "2026-12-09T09:15:37Z",
+      "decide_le": "2026-12-09T13:21:50Z",
+      "note": "image d'une mosquée d'Istanbul hors sujet ; chiffre « quais de 240 m » non vérifié (le hall fait 138 m) ; crédits : sources Wikipédia sans rapport (Bazaine, Isis, Opéra Garnier) ; parfaite ou on ne la sort pas"
     },
     "miniature": true,
     "sous_titres": true,
-    "commentaire_en_attente": "D'après vous, Paris aurait-il la même allure aujourd'hui si ce bloc de béton avait remplacé la gare d'Orsay face au Louvre ?\n\nCrédits d'archives (Wikimedia Commons) :\n- Plan d'aménagement et d'organisation générale de la région parisienne  — France.. Ministère de la construction [Editeur commercial] [64] (Public domain), Wikimedia Commons\n- Black and white Paris landscape — David Shapinsky from Washington, D.C., United States (CC BY-SA 2.0), Wikimedia Commons\n- GD-FR-Paris-Maison de la Radio — auteur inconnu (CC BY-SA 2.5), Wikimedia Commons\n- Paris moderne. Les Tuileries, le Louvre, et la rue de Rivoli, vue pris — Charles Fichot (Public domain), Wikimedia Commons\n- Gare d'Orsay (9811786474) — Gary Todd from Xinzheng, China (CC0), Wikimedia Commons\n- Bibliothèque du palais de l'Élysée — Tangopaso (Public domain), Wikimedia Commons\n- Escrivaninha (Secretária) (1-05-03-000-05890-00-00-01), Acervo do Muse — José Rosael/Hélio Nobre/Museu Paulista da USP (CC BY-SA 4.0), Wikimedia Commons\n- Jacques Duhamel, French Minister for Agriculture, during the 1969 Euro — Christian Lambiotte / European Communities, 1969 / EC - Audiovisual Service (CC BY 4.0), Wikimedia Commons\n- Chambre des députés, EV0534 — AnonymousUnknown author (CC0), Wikimedia Commons\n- L'horloge et Le Louvre - Musée d'Orsay Paris - 1 sept 2016 — Marcok / it.wiki (CC BY-SA 4.0), Wikimedia Commons\n- Paris Gare d'Orsay Grande Horloge de la façade 1a interior — Simdaperce (CC BY-SA 3.0), Wikimedia Commons\n- Valéry Giscard d'Estaing (1975) — Christian Lambiotte (CC BY 4.0), Wikimedia Commons\n- Valéry Giscard d’Estaing 1978 — President (1977-1981 : Carter). White House Staff Photographers. (01/20/1977 - 0 (Public domain), Wikimedia Commons\n- Palais de l'Elysée, Journées du Patrimoine 2014 - Cour d'honneur, 01 — vostok 91 (CC BY-SA 2.0), Wikimedia Commons\n- 7.5.71. Voyage de G. Pompidou à Toulouse (1971) — André Cros (CC BY-SA 4.0), Wikimedia Commons\n- Paris 3e Hôtel Salé Musée Picasso Marguerite 113 — GFreihalter (Public domain), Wikimedia Commons\n- Valéry Giscard d'Estaing par Claude Truong-Ngoc février 2015 — Photo Claude TRUONG-NGOC (CC BY-SA 3.0), Wikimedia Commons\n- Conseil des Ministres : les ministres dans [illisible] : [photographie — Agence de presse Meurisse. Agence photographique (commanditaire) (Public domain), Wikimedia Commons\n- Meeting François MITTERRAND Caen 1981 — Jacques PAILLETTE (CC BY-SA 3.0), Wikimedia Commons\n- Portret van Francois Mitterrand, Bestanddeelnr 910-7485 — Anefo (CC0), Wikimedia Commons\n- Through the Looking Glass - Flickr - AlphaTangoBravo - Adam Baker — Adam Baker from Houston, TX (CC BY 2.0), Wikimedia Commons\n- Paris 7e - Musée d'Orsay - Grand hall - Liste des architectes dans l'e — Romainbehar (CC0), Wikimedia Commons\n- Gae Aulenti — Gorup de Besanez (CC BY-SA 3.0), Wikimedia Commons\n- Gae aulenti, sedia da giardino, 1964 — sailko (CC BY-SA 3.0), Wikimedia Commons\n- Gare d'Orsay vue générale du hall — Agence de presse Meurisse. Agence photographique (commanditaire) (Public domain), Wikimedia Commons\n- Musée d'Orsay, vue interne - GT 2024 08 28 — Terragio67 (CC BY-SA 4.0), Wikimedia Commons\n- Le Jeu de Paume, 1 place de la Concorde à Paris, juillet 2021 — Jean-Pierre Dalbéra (CC BY 2.0), Wikimedia Commons\n- German: Seerosen Water Liliestitle QS:P1476,de:\"Seerosen \"label QS:Lde — Claude Monet (Public domain), Wikimedia Commons\n- South facade of the Palais Royal, Paris — xiquinhosilva from Cacau (CC BY 2.0), Wikimedia Commons\n- Louvre Museum Wikimedia Commons — Benh LIEU SONG (Flickr) (CC BY-SA 3.0), Wikimedia Commons\n- A Burial at Ornans. — Gustave Courbet (Public domain), Wikimedia Commons\n- Self-Portraittitle QS:P1476,en:\"Self-Portrait\"label QS:Len,\"Self-Portr — Paul Cézanne (Public domain), Wikimedia Commons\n- Cour Carrée, Louvre Museum, 2 April 2009 — Benh LIEU SONG (CC BY-SA 3.0), Wikimedia Commons\n- Paris Montmartre Blick aufs Centre Georges-Pompidou — Zairon (CC BY-SA 4.0), Wikimedia Commons\n- Pont Royal and Musée d'Orsay, Paris 10 July 2020 — Pierre Blaché from Paris, France (CC0), Wikimedia Commons\n- Restaurant in The Musée d'Orsay — Ignis (CC BY-SA 3.0), Wikimedia Commons",
     "temps_s": 3617,
     "neurones": 4203,
     "vues": 0,
@@ -1810,7 +1811,10 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-09T09:16+00:00"
+    "stats_le": "2026-12-09T09:16+00:00",
+    "verrouillee": true,
+    "a_supprimer": true,
+    "supprimee": "2026-12-09T13:21:50Z"
   },
   {
     "type": "short",
