@@ -191,5 +191,19 @@
     "raison": "09/12 : Short Concorde, l'avion généré ressemble à un vaisseau spatial (Anthony) ; mis de côté en privé, à corriger",
     "statut": "prive",
     "fait": "2026-12-09"
+  },
+  {
+    "video_id": "UEMVAEQUSMA",
+    "raison": "09/12 : la description annonce des vidéos Pexels/Pixabay alors que le Short n'utilise que des archives Wikimedia",
+    "remplacer": [
+      [
+        "Vidéos : Pexels et Pixabay (licences libres).\n",
+        ""
+      ],
+      [
+        "Vidéos : Pexels et Pixabay (licences libres). ",
+        ""
+      ]
+    ]
   }
 ]
