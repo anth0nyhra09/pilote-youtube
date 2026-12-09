@@ -261,5 +261,29 @@
       ]
     ],
     "fait": "2026-12-09"
+  },
+  {
+    "video_id": "40HCLLjtBFU",
+    "statut": "supprimer",
+    "note": "Short Michel-Ange : voix ratée (95 s au lieu de 40), non corrigeable",
+    "raison": "09/12 (Anthony) : corrigeable → corrigée, sinon supprimée tout de suite, jamais gardée en privé"
+  },
+  {
+    "video_id": "aGX8NmQi-Gs",
+    "statut": "supprimer",
+    "note": "Short Versailles : texte creux, image d'un autre château, non corrigeable",
+    "raison": "09/12 (Anthony) : corrigeable → corrigée, sinon supprimée tout de suite, jamais gardée en privé"
+  },
+  {
+    "video_id": "Ar62NpypfXg",
+    "statut": "supprimer",
+    "note": "Short Concorde : voix off molle, non corrigeable",
+    "raison": "09/12 (Anthony) : corrigeable → corrigée, sinon supprimée tout de suite, jamais gardée en privé"
+  },
+  {
+    "video_id": "9Ha-wHQTcgw",
+    "statut": "supprimer",
+    "note": "Short Concorde d'origine (avion généré) : remplacé, plus aucun usage",
+    "raison": "09/12 (Anthony) : corrigeable → corrigée, sinon supprimée tout de suite, jamais gardée en privé"
   }
 ]

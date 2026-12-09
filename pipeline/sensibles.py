@@ -197,11 +197,12 @@ def retirer(histo: list[dict], h: dict, yt, horodate: str, note: str | None = No
         if x is h or not x.get("video_id") or h.get("video_id") not in (x.get("teaser_de"), x.get("satellite_de")) \
                 or not _a_venir(x, horodate):
             continue
-        if yt is None or yt.mettre_en_reserve(x["video_id"]):
-            _en_reserve(x, horodate, "sa vidéo longue a été retirée")
-            messages.append(f"↩️ Short « {x.get('titre')} » retiré aussi (sa longue ne sort plus).")
+        # 09/12 (Anthony) : « corrigeable → corrigée, sinon SUPPRIMÉE tout de suite » : ce Short renvoyait vers une longue
+        # qui ne sort plus, il ne sert plus à rien : supprimé, son jour redevient libre.
+        if supprimer_definitivement([x], x["video_id"], yt, horodate, "sa vidéo longue a été retirée"):
+            messages.append(f"↩️ Short « {x.get('titre')} » supprimé aussi (sa longue ne sort plus).")
         else:
-            messages.append(f"⚠️ Impossible de retirer le Short « {x.get('titre')} » : à passer en privé dans Studio.")
+            messages.append(f"⚠️ Short « {x.get('titre')} » : suppression ratée, nouvel essai au prochain passage.")
     return messages
 
 
@@ -218,6 +219,25 @@ def _supprimer(h: dict, yt, horodate: str) -> bool:
     return True
 
 
+def supprimer_definitivement(histo: list[dict], video_id: str, yt, horodate: str, note: str | None = None) -> bool:
+    """09/12 (Anthony) : une vidéo est soit CORRIGEABLE (on la corrige avant sa sortie), soit SUPPRIMÉE tout de suite :
+    jamais gardée en privé « au cas où » (hors vidéos d'avance du programme). Supprime de YouTube (privée seulement :
+    `YouTube.supprimer` refuse une vidéo publique), note la suppression et libère le jour et le sujet d'une vidéo qui n'est
+    jamais sortie. Échec : `a_supprimer` reste posé, `supprimer_refusees` réessaie au passage suivant. True si supprimée."""
+    h = next((x for x in histo if x.get("video_id") == video_id), None)
+    if h is None:  # vidéo hors historique (reste d'une retouche, d'un essai) : on la supprime quand même
+        return True if yt is None else bool(yt.supprimer(video_id))
+    h["a_supprimer"] = True
+    if not _supprimer(h, yt, horodate):
+        return False
+    sortie_un_jour = bool(h.get("publication")) and h["publication"] <= horodate
+    h["statut"], h["verrouillee"] = "reserve", True
+    if not sortie_un_jour:  # jamais en ligne : son jour et son sujet redeviennent libres
+        h.pop("publication", None)
+        h.setdefault("controle_claude", {}).update(etat="refuse", decide_le=horodate, note=note)
+    return True
+
+
 def supprimer_refusees(histo: list[dict], yt=None, maintenant: dt.datetime | None = None) -> tuple[int, list[str]]:
     """Nouvel essai pour les vidéos REFUSÉES par Claude (marque « a_supprimer ») encore sur YouTube. Une simple mise
     en réserve (outil corriger, Short d'une longue retirée) n'est jamais supprimée."""
@@ -225,6 +245,13 @@ def supprimer_refusees(histo: list[dict], yt=None, maintenant: dt.datetime | Non
     messages = [f"🗑 « {h.get('titre')} » supprimée de YouTube (vidéo refusée)." for h in histo
                 if h.get("video_id") and h.get("a_supprimer") and not h.get("supprimee")
                 and _supprimer(h, yt, horodate)]
+    for h in histo:  # 09/12 : anciennes versions d'une retouche dont la suppression avait échoué (restées privées)
+        for vid in list(h.get("orphelines") or []):
+            if yt is None or yt.supprimer(vid):
+                h["orphelines"].remove(vid)
+                messages.append(f"🗑 ancienne version {vid} de « {h.get('titre')} » supprimée de YouTube.")
+        if not h.get("orphelines"):
+            h.pop("orphelines", None)
     return len(messages), messages
 
 

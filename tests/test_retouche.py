@@ -157,6 +157,17 @@ with tempfile.TemporaryDirectory() as tmp:
     assert yt.appels[0][:3] == ("televerser", None, True), yt.appels
     assert histo[0]["statut"] == "fabriquee" and "publication" not in histo[0] and histo[0]["heure_prevue"], histo
 
+    # suppression de l'ancienne ratée (09/12) : elle est mise en réserve ET notée « orpheline » pour être retentée
+    class YTSuppRate(FauxYT):
+        def supprimer(self, vid):
+            self.appels.append(("supprimer", vid))
+            return False
+
+    histo = [{"video_id": "ANCIENNE", "type": "short", "sujet": "x", "statut": "programmee", "publication": "2099-01-01T17:30:00Z"}]
+    yt = YTSuppRate()
+    retouche.retoucher(cmd, tmp / "reprise", histo, yt, tmp / "travail7")
+    assert ("reserve", "ANCIENNE") in yt.appels and histo[0]["orphelines"] == ["ANCIENNE"], (yt.appels, histo)
+
     # envoi raté : l'ancienne vidéo n'est PAS supprimée
     class YTRate(FauxYT):
         def televerser(self, *a, **k):

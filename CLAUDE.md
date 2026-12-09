@@ -108,9 +108,8 @@
 
 15. **Parfaite ou elle ne sort pas** (Anthony, 08/12 : « ne jamais sortir une vidéo que tu trouves moyenne ; elle est
    parfaite ou on ne la sort pas » ; « tu la gardes de côté au cas où gros problème, c'est le plan B » ; « ton rôle est
-   de corriger ça »). Une vidéo moyenne vue par Claude : la corriger ; à défaut la mettre de côté SANS la supprimer
-   (`data/corrections.json`, `statut: prive`) : le pilote refait ce jour. Le plan B ne sort que si rien de mieux n'existe
-   (gros problème). Le code retient toute note finale sous 9/10 et tout texte largement réécrit à la vérification.
+   de corriger ça »). Une vidéo moyenne vue par Claude : la corriger ; à défaut la SUPPRIMER tout de suite (directive 17,
+   plus de « mise de côté » ni de plan B) : le pilote refait ce jour. Le code retient toute note finale sous 9/10 et tout texte largement réécrit à la vérification.
    Corriger dès qu'un souci est vu, AVANT la publication. Anthony (08/12) : « je veux juste un compte rendu comme quoi
    la vidéo est OK, les intermédiaires je m'en moque » : une ligne « ✅ … : OK » par vidéo, aucun détail des corrections
    (ils vont dans JOURNAL.md). Pas d'alerte sur les problèmes (08/12 : « pas besoin de
@@ -118,8 +117,7 @@
    « OK » pour une vidéo qui ne l'est pas.
    Corriger une image = outil `retoucher` (`commandes/retouche.txt`, voir `commandes/LISEZMOI.md`) : l'ancienne vidéo est
    remplacée, la date de sortie est gardée.
-   Plan B (09/12) : aucun Short ne mérite ce titre (Versailles `aGX8NmQi-Gs` = texte creux, château gothique et radiateur ;
-   Concorde `Ar62NpypfXg` = voix molle) ; si rien de parfait n'existe à 16 h 47, rien ne sort plutôt que l'un d'eux.
+   Plus de plan B (Anthony, 09/12, directive 17) : si rien de parfait n'existe à 16 h 47, rien ne sort ce jour-là.
 
 16. **Contrôle drastique : aucune vidéo ne sort sans la relecture de Claude** (Anthony, 09/12, après le Short Concorde sorti avec
    5 images sans rapport et un faux avion : « une raison de ban de la chaîne et de décrédibilisation »). En code :
@@ -132,7 +130,19 @@
    (b) lire la voix off PHRASE PAR PHRASE : un fait précis (date, nom, chiffre) dans chacune, aucune phrase molle, rien d'inventé ;
    (c) vérifier le titre, la description, les crédits ; (d) une seule capture ou phrase douteuse : corriger (`retoucher`
    pour une image) puis REVOIR la planche, sinon refuser ; (e) ne « valider » qu'après avoir tout vu, jamais en bloc ;
-   (f) dire « OK » à Anthony seulement après. Vidéo d'avance non relue à temps : elle ne sort pas, le plan B prend le relais.
+   (f) dire « OK » à Anthony seulement après. Vidéo d'avance non relue à temps : elle ne sort pas (elle reste dans la file de relecture).
+
+17. **Corrigeable ou supprimée, jamais gardée en privé** (Anthony, 09/12 : « une vidéo est soit corrigeable et tu la
+   corriges avant, ce qui fait qu'elle ne reste pas en privé, sauf si elle fait partie du programme d'avance de Shorts et
+   longues ; soit tu la supprimes immédiatement, car cela ne sert à rien de garder ce qu'on supprimera »). En pratique :
+   (a) défaut d'image ou de titre/description → `retoucher` / `corriger`, puis relecture ; (b) défaut de texte, de voix ou de
+   fait (non corrigeable par ces outils) → SUPPRESSION IMMÉDIATE : décision `refuser` (vidéo en attente ou programmée) ou
+   ligne `{"video_id", "statut": "supprimer", "note"}` dans `data/corrections.json` + outil `corriger` (vidéo en réserve ou
+   hors historique ; seulement si elle est privée) ; (c) ne restent en privé que les vidéos du programme d'avance
+   (programmées avec leur date, ou `en_attente` de ma relecture) ; (d) `statut: prive` = retrait d'URGENCE d'une vidéo déjà
+   en ligne, à suivre aussitôt d'une correction ou d'une suppression ; (e) code : `sensibles.supprimer_definitivement`
+   (libère le jour et, si la vidéo n'est jamais sortie, le sujet), Shorts d'une longue retirée supprimés avec elle, anciennes
+   versions d'une retouche retentées (`orphelines`). Plus de plan B ni de « réserve ».
 
 ## Règles de travail
 - Tests en simulation : `PILOTE_MOCK=1 python main.py test`, `test-longue`, `python tests/test_pannes.py` ; les autres

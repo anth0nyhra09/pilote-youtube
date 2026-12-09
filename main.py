@@ -646,7 +646,16 @@ def main() -> int:
 
                 ok = remplacer_renvoi(yt, c["video_id"], yt.chaine()["id"], c["commentaire"])
                 c["rendu"] = getattr(yt, "dernier_rendu", "")
-            if ok and c.get("statut") == "prive":  # 01/12 : mettre une vidéo en réserve (privée, rien supprimé)
+            if ok and c.get("statut") == "supprimer":  # 09/12 (Anthony) : non corrigeable → SUPPRIMÉE tout de suite
+                from pipeline import sensibles
+
+                fh = ROOT / "data" / "historique.json"
+                histo = json.loads(fh.read_text(encoding="utf-8"))
+                horodate = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                ok = sensibles.supprimer_definitivement(histo, c["video_id"], yt, horodate, c.get("note") or c.get("raison"))
+                fh.write_text(json.dumps(histo, ensure_ascii=False, indent=2), encoding="utf-8")
+            if ok and c.get("statut") == "prive":  # 01/12 : retrait d'URGENCE d'une vidéo déjà en ligne (privée, rien supprimé) ;
+                # 09/12 : à suivre aussitôt d'une correction (outil retoucher) ou d'une suppression, jamais laissée en privé
                 ok = yt.mettre_en_reserve(c["video_id"])
                 if ok:  # plus de bande-annonce, de satellite ni de lien vers elle ; le sujet reste « déjà traité »
                     fh = ROOT / "data" / "historique.json"

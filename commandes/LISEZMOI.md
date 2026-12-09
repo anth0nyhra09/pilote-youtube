@@ -17,3 +17,8 @@ Seule la **1re ligne** compte ; ajouter une 2e ligne (date, raison) pour que le 
 
 Suivi des lancements (dépôt public, aucun jeton nécessaire) :
 `curl -s "https://api.github.com/repos/anth0nyhra09/pilote-youtube/actions/runs?per_page=5"`
+
+Règle d'Anthony (09/12) : une vidéo est corrigeable (on la corrige avant sa sortie) ou supprimée tout de suite, jamais gardée
+en privé hors programme d'avance. `data/corrections.json` : `{"video_id": "…", "statut": "supprimer", "note": "…"}` puis outil
+`corriger` supprime la vidéo (privée seulement) et libère son jour ; `"statut": "prive"` reste un retrait d'URGENCE d'une vidéo
+déjà en ligne, à suivre aussitôt d'une correction (`retoucher`) ou d'une suppression.

@@ -70,6 +70,55 @@ sensibles.supprimer_refusees(h, yt)
 verifie("réserve sans refus explicite : jamais supprimée", yt.supprimees == [], yt.supprimees)
 
 
+# 09/12 (Anthony) : corrigeable → corrigée, sinon SUPPRIMÉE tout de suite (jamais gardée en privé « au cas où »)
+MAINT = "2026-12-09T13:00:00Z"
+h = [{"video_id": "ps", "type": "short", "statut": "reserve", "verrouillee": True, "sujet": "Concorde", "date": "2026-12-08"},
+     {"video_id": "fab", "type": "short", "statut": "fabriquee", "sujet": "Versailles", "pour": "2026-12-09",
+      "commentaire_en_attente": "?"}]
+yt = Yt()
+ok = sensibles.supprimer_definitivement(h, "ps", yt, MAINT, "voix ratée")
+verifie("réserve non corrigeable : supprimée tout de suite", ok and yt.supprimees == ["ps"] and h[0]["supprimee"] == MAINT, (ok, h[0]))
+verifie("jamais sortie : sujet et jour libérés (état « refuse », pas de date)",
+        h[0]["controle_claude"]["etat"] == "refuse" and "publication" not in h[0], h[0])
+from pipeline import doublons  # noqa: E402
+verifie("son sujet n'est plus « déjà traité »", not doublons.traites(h[:1]), doublons.traites(h[:1]))
+ok = sensibles.supprimer_definitivement(h, "fab", yt, MAINT)
+verifie("vidéo fabriquée en privé : supprimée aussi, plus de commentaire à poster",
+        ok and h[1].get("supprimee") and "commentaire_en_attente" not in h[1], h[1])
+pub = [{"video_id": "pub", "type": "short", "statut": "reserve", "publication": "2026-12-08T17:30:00Z"}]
+sensibles.supprimer_definitivement(pub, "pub", yt, MAINT, "retirée après sa sortie")
+verifie("déjà sortie un jour : son sujet reste pris (jamais de vidéo refaite toute seule)",
+        pub[0]["supprimee"] and "controle_claude" not in pub[0] and pub[0]["publication"], pub[0])
+yt = Yt(False)
+h = [{"video_id": "z", "type": "short", "statut": "reserve", "sujet": "x"}]
+ok = sensibles.supprimer_definitivement(h, "z", yt, MAINT)
+verifie("suppression ratée : a_supprimer reste posé pour le passage suivant",
+        not ok and h[0]["a_supprimer"] and not h[0].get("supprimee"), h[0])
+yt = Yt()
+n, _ = sensibles.supprimer_refusees(h, yt)
+verifie("rattrapage au passage suivant", n == 1 and yt.supprimees == ["z"], (n, yt.supprimees))
+verifie("vidéo hors historique (reste d'essai) : supprimée quand même",
+        sensibles.supprimer_definitivement([], "inconnue", yt, MAINT) and yt.supprimees[-1] == "inconnue", yt.supprimees)
+
+# Shorts d'une longue retirée : supprimés (plus gardés en privé)
+histo = [{"video_id": "L", "type": "longue", "statut": "programmee", "publication": "2026-12-11T16:30:00Z", "titre": "Longue"},
+         {"video_id": "S1", "type": "short", "titre": "Bande-annonce", "teaser_de": "L", "statut": "programmee",
+          "publication": "2026-12-11T17:30:00Z"},
+         {"video_id": "S2", "type": "short", "titre": "Autre", "statut": "programmee", "publication": "2026-12-11T17:30:00Z"}]
+yt = Yt()
+msgs = sensibles.retirer(histo, histo[0], yt, MAINT, "refus")
+verifie("Short de la longue retirée : supprimé, l'autre Short n'est pas touché",
+        yt.supprimees == ["S1"] and histo[1]["supprimee"] and not histo[2].get("supprimee") and "supprimé" in msgs[0], (yt.supprimees, msgs))
+verifie("son jour est libre", "publication" not in histo[1] and histo[1]["controle_claude"]["etat"] == "refuse", histo[1])
+
+# anciennes versions d'une retouche : retentées jusqu'à leur suppression
+histo = [{"video_id": "N", "titre": "T", "orphelines": ["vieille1", "vieille2"]}]
+yt = Yt()
+n, m = sensibles.supprimer_refusees(histo, yt)
+verifie("anciennes versions d'une retouche supprimées au passage suivant",
+        n == 2 and yt.supprimees == ["vieille1", "vieille2"] and "orphelines" not in histo[0], (n, yt.supprimees, histo))
+
+
 # YouTube : jamais une vidéo qui n'est pas en privé
 def essai(items):
     appels = []

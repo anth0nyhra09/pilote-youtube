@@ -455,3 +455,9 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - Deux sessions Claude ont retouché le même Short à quelques minutes d'écart (3e retouche de l'autre session = UEMVAEQUSMA). Pas de dégât, mais : une seule session à la fois sur `commandes/retouche.txt`.
 - Concorde `Ar62NpypfXg` et Versailles `aGX8NmQi-Gs` : restent en privé, non programmés (voix molle / texte creux). « OK » déjà annoncé à Anthony pour le Short de ce soir (`ok_annonce`) : pas de nouveau message.
 
+## 09/12 (15 h) — règle d'Anthony : corrigeable ou supprimée tout de suite (directive 17)
+- Anthony : une vidéo est corrigeable (corrigée avant sa sortie, donc jamais en privé hors programme d'avance) ou elle est supprimée immédiatement ; plus de mise de côté ni de plan B.
+- Supprimées : Versailles `aGX8NmQi-Gs`, Concorde `Ar62NpypfXg` et son original `9Ha-wHQTcgw`, Michel-Ange `40HCLLjtBFU` (outil `corriger`, `statut: supprimer`). Leurs sujets redeviennent libres (jamais sortis ; Concorde sorti ~16 h le 08/12 : à voir par le pilote).
+- Code : `sensibles.supprimer_definitivement` ; Shorts d'une longue retirée supprimés avec elle (avant : mis en réserve) ; anciennes versions d'une retouche non supprimées = `orphelines`, retentées par `controle-claude` ; `corriger` accepte `statut: supprimer`, `prive` = retrait d'urgence. Tests : `test_suppression`, `test_retouche`, `test_sensibles`.
+- CLAUDE.md : directive 17, plan B retiré (directives 15 et 16).
+

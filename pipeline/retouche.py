@@ -191,11 +191,14 @@ def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, che
     if not nouveau or nouveau == ancien:
         raise RuntimeError("l'envoi de la vidéo retouchée a échoué : l'ancienne reste en place")
     # l'ancienne ne doit jamais sortir à côté de la nouvelle : suppression, sinon retrait (privée, sans date)
-    if not yt.supprimer(ancien):
-        yt.mettre_en_reserve(ancien)
+    ancienne_restee = not yt.supprimer(ancien)
+    if ancienne_restee:
+        yt.mettre_en_reserve(ancien)  # au moins elle ne sort pas ; suppression retentée par `supprimer_refusees` (09/12)
     entree.update(video_id=nouveau, url=f"https://youtube.com/shorts/{nouveau}", retouchee_de=ancien,
                   video_origine=entree.get("video_origine") or ancien,
                   retouches=[*(entree.get("retouches") or []), *notes], titre=meta.get("titre", entree.get("titre")))
+    if ancienne_restee:
+        entree["orphelines"] = [*(entree.get("orphelines") or []), ancien]
     if not futur:
         entree["statut"] = "fabriquee"
         entree.pop("publication", None)
