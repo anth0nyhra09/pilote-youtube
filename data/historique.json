@@ -1570,7 +1570,6 @@
     "video_id": "40HCLLjtBFU",
     "ignorer": true,
     "url": "https://youtube.com/shorts/40HCLLjtBFU",
-    "publication": "2026-12-08T17:30:00Z",
     "temps_s": 710,
     "neurones": 0,
     "verrouillee": true,
@@ -1584,7 +1583,12 @@
     "rejet": null,
     "stats_le": "2026-12-09T09:16+00:00",
     "a_supprimer": true,
-    "supprimee": "2026-12-09T13:40:26Z"
+    "supprimee": "2026-12-09T13:40:26Z",
+    "controle_claude": {
+      "etat": "refuse",
+      "decide_le": "2026-12-09T13:40:26Z",
+      "note": "voix ratée (95 s), supprimée le 09/12 : jamais sortie"
+    }
   },
   {
     "type": "short",
