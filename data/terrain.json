@@ -1162,5 +1162,59 @@
   "agent": "controle_final",
   "type": "short",
   "remarque": "L'image 6 montre le même appareil Tupolev Tu-144 reconnaissable par sa livrée."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : La personne assise sur une souche ne correspond pas au contexte géant de la Californie."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Montre des racines entrelacées et non une coupe transversale de tronc massif."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Montre des branches arrangées de manière artificielle et non une branche brisée."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Montre une structure de sable ou un motif abstrait et non un cratère dans la forêt."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Montre de la glace brisée et non des débris d'impact au sol."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Montre une petite bûche coupée avec des feuilles vertes et non un bois ancien."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : La vidéo montre une cascade au lieu de se concentrer sur un arbre géant ou une personne à côté d'un arbre immense en Californie."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Image montrant une carte postale ancienne illustrée (aspect dessin/peinture) et non une photo réelle du General Sherman sur Wikimedia Commons."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image 13 montre simplement le tronc du General Sherman sans rapport visuel direct avec l'enveloppement par une bâche ignifugée en 2021 mentionné dans la phrase."
  }
 ]
