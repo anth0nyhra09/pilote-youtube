@@ -1924,7 +1924,7 @@
     "type": "short",
     "date": "2026-12-09",
     "heure": "21:01",
-    "statut": "fabriquee",
+    "statut": "reserve",
     "jour_utc": "2026-12-09",
     "pour": "2026-12-09",
     "format": "mystere",
@@ -1946,15 +1946,16 @@
     "video_id": "i7YSIkzVJPM",
     "url": "https://youtube.com/shorts/i7YSIkzVJPM",
     "controle_claude": {
-      "etat": "en_attente",
+      "etat": "refuse",
       "motifs": [
         "contrôle final : 8/10, pas assez bon pour sortir sans relecture",
         "relecture de Claude obligatoire avant toute sortie"
       ],
       "dossier": "data/controle_claude/i7YSIkzVJPM",
-      "depuis": "2026-12-09T20:10:36Z"
+      "depuis": "2026-12-09T20:10:36Z",
+      "decide_le": "2026-12-10T09:50:21Z",
+      "note": "Short Louis XVI armoire de fer : images toutes IA ou hors sujet (femme moderne en robe à fleurs qui tombe, faux Louis XVI en gilet, chaîne, portes modernes, maillet de juge) ; texte faux : armoire ouverte par le seul ministre Roland le 20/11/1792, pas « devant les ministres » ni découverte « par les députés » ; « coffre d'acier » (elle était en fer) ; « les lettres prouvent les liens avec les armées ennemies » exagéré ; titre terminé par « 10 déc. ». Non corrigeable"
     },
-    "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nTu serais monté à la barre ?",
     "temps_s": 551,
     "neurones": 1442,
     "vues": 0,
@@ -1965,13 +1966,16 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-10T09:17+00:00"
+    "stats_le": "2026-12-10T09:17+00:00",
+    "verrouillee": true,
+    "a_supprimer": true,
+    "supprimee": "2026-12-10T09:50:21Z"
   },
   {
     "type": "short",
     "date": "2026-12-09",
     "heure": "21:54",
-    "statut": "fabriquee",
+    "statut": "reserve",
     "jour_utc": "2026-12-09",
     "pour": "2026-12-09",
     "format": "fait_choc",
@@ -1993,15 +1997,16 @@
     "video_id": "GeRkAa1Nl80",
     "url": "https://youtube.com/shorts/GeRkAa1Nl80",
     "controle_claude": {
-      "etat": "en_attente",
+      "etat": "refuse",
       "motifs": [
         "contrôle final : 8/10, pas assez bon pour sortir sans relecture",
         "relecture de Claude obligatoire avant toute sortie"
       ],
       "dossier": "data/controle_claude/GeRkAa1Nl80",
-      "depuis": "2026-12-09T20:57:46Z"
+      "depuis": "2026-12-09T20:57:46Z",
+      "decide_le": "2026-12-10T09:50:21Z",
+      "note": "Short Concorde dilatation : texte faux ou inventé : « en 1969 les ingénieurs constatent que le métal se dilate » (prévu dès la conception) ; « commandes de vol entièrement électriques » (Concorde gardait une transmission mécanique de secours) ; « des câbles se seraient bloqués » (conditionnel spéculatif) ; « la température extérieure fait monter » (−56 °C). Images : hublot d'avion de ligne moderne, cockpit d'un autre avion, reflets d'eau ; une seule vraie photo de Concorde. Non corrigeable"
     },
-    "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nTu serais monté à bord ?",
     "temps_s": 221,
     "neurones": 967,
     "vues": 0,
@@ -2012,13 +2017,16 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-10T09:17+00:00"
+    "stats_le": "2026-12-10T09:17+00:00",
+    "verrouillee": true,
+    "a_supprimer": true,
+    "supprimee": "2026-12-10T09:50:21Z"
   },
   {
     "type": "longue",
     "date": "2026-12-10",
     "heure": "09:16",
-    "statut": "fabriquee",
+    "statut": "reserve",
     "jour_utc": "2026-12-10",
     "pour": "2026-12-10",
     "format": "enquete_mystere",
@@ -2114,7 +2122,7 @@
     "hashtag": "#FaitsCachesElisabethDeWittelsbach",
     "heure_prevue": "2026-12-10T16:30:00Z",
     "controle_claude": {
-      "etat": "en_attente",
+      "etat": "refuse",
       "motifs": [
         "attentat",
         "radicalis",
@@ -2124,11 +2132,12 @@
         "relecture de Claude obligatoire avant toute sortie"
       ],
       "dossier": "data/controle_claude/VBW7idYfqIk",
-      "depuis": "2026-12-10T09:17:13Z"
+      "depuis": "2026-12-10T09:17:13Z",
+      "decide_le": "2026-12-10T09:50:21Z",
+      "note": "Longue Sissi (relecture 10 h 47) : miniature = lac Seneca à Geneva (New York), sans Sissi ; plans hors sujet (cathédrale de Milan sous « corset : 40 cm », forêts, carte de l'Antarctique, journal anglais « Extra », chaises, verre) et scènes IA de corset ; hôtels Beau-Rivage de Lausanne et Neuchâtel crédités au lieu de Genève. Texte faux : « pendant que Sissi vit une enfance idyllique, Lucheni… » (Lucheni naît en 1873, Sissi a 35 ans) ; « au même moment » (1889) Lucheni « se radicalise en Suisse » (il a 16 ans, arrive en Suisse vers 1897) ; tour de taille 40 cm (50 cm couramment cité) ; « lime de 10 cm pour 12 sous » douteux. Non corrigeable : parfaite ou on ne la sort pas"
     },
     "miniature": true,
     "sous_titres": true,
-    "commentaire_en_attente": "À ton avis, est-ce l'étiquette de la cour de Vienne ou les tragédies personnelles qui ont poussé l'impératrice Sissi dans cette obsession de la fuite ?\n\nCrédits d'archives (Wikimedia Commons) :\n- Gipsmodelle Wiener Historismus Hofburg-Keller 2015 Cicero Karl Sterrer — Manfred Werner - Tsui (CC BY-SA 3.0), Wikimedia Commons\n- Interior of a Working Class Home, rue de Romainville — Eugène Atget (CC0), Wikimedia Commons\n- Empress Elisabeth of Austria as a young girl — Unknown authorUnknown author (Public domain), Wikimedia Commons\n- Austria-03276 - Augustinian Church (32894968956) — Dennis G. Jarvis (CC BY-SA 2.0), Wikimedia Commons\n- A young girl in a white dress with a green sash, kneeling by a bird… — Jeanne-Élisabeth Chaudet (Public domain), Wikimedia Commons\n- Monumento al emperador Francisco I y Amalienburg, Hofburg, Viena… — Diego Delso (CC BY-SA 4.0), Wikimedia Commons\n- Princess Sophie of Bavaria, Archduchess of Austria 07 — Unknown authorUnknown author (CC BY-SA 4.0), Wikimedia Commons\n- Rudolf Krziwanek - Gisela, Ezherzogin von Österreich - 02 (2) — Rudolf Krziwanek (Public domain), Wikimedia Commons\n- The Diet at Ónod — Mór Than (Public domain), Wikimedia Commons\n- Portret van Elisabeth, keizerin van Oostenrijk (reproductie) 1860… — Unknown (Public domain), Wikimedia Commons\n- German: Hofball in WienCourt ball in Viennatitle QS:P1476,de:\"Hofball… — Wilhelm Gause (Public domain), Wikimedia Commons\n- Building of Empress Elisabeth Gymnasium in Sambor (1892)a — Unknown authorUnknown author (Public domain), Wikimedia Commons\n- Empress Elisabeth of Austria in Courtly Gala Dress with Diamond Stars… — Franz Xaver Winterhalter (Public domain), Wikimedia Commons\n- Wien, Hofburg -- 2018 -- 3187 — Dietmar Rabich (CC BY-SA 4.0), Wikimedia Commons\n- Korfu (GR), Gastouri, Achilleion -- 2018 -- 1324 — Dietmar Rabich (CC BY-SA 4.0), Wikimedia Commons\n- Empress Elisabeth of Austria statue, 2018 Pesterzsébet — Globetrotter19 (CC BY-SA 3.0), Wikimedia Commons\n- Isabel da Áustria 1867 — Emil Rabending (Public domain), Wikimedia Commons\n- Hungarian: HonfoglalásConquest (The entry of the Hungarians in the… — Mihály Munkácsy (Public domain), Wikimedia Commons\n- Coronation of Emperor Franz Joseph and Empress Elisabeth of Austria… — Edmund Tull / After Francis Hayman (Public domain), Wikimedia Commons\n- Elisabeth, impératrice d'Autriche, reine de Hongrie — Henri Meyer (Public domain), Wikimedia Commons\n- Missale: Fol. 3r: January Calendar Page — Bartolomeo Caporali (CC0), Wikimedia Commons\n- Wiener Zeitung 31. Jänner 1889 - Kronprinz Erzherzog Rudolph… — Henry Kellner (CC BY-SA 4.0), Wikimedia Commons\n- Kronprinz Rudolf Brustbildnis in Uniform — unbekannten Künstlers (Public domain), Wikimedia Commons\n- Imperial Chancellory Wing - Hofburg Palace — MrPanyGoff (CC BY-SA 3.0), Wikimedia Commons\n- Empress Elisabeth of Austria Sept. 2006 001 — Franz Russ the Younger (Public domain), Wikimedia Commons\n- Grand Hotel Caux sur Montreux — Photoglob Zürich, reprinted by Detroit Publishing Co. (Public domain), Wikimedia Commons\n- PSM V55 D212 Luigi Luccheni — Unknown authorUnknown author (Public domain), Wikimedia Commons\n- Lake Geneva and Mont Blanc at sunrise (1918) by Ferdinand Hodler — Paradise Chronicle (Public domain), Wikimedia Commons\n- Lake Geneva from Chillon Castle — Dmitry A. Mottl (CC BY-SA 4.0), Wikimedia Commons\n- Elisabeth in Kutsche mit Franz Joseph 1897 nach Koller — Studio of Károly Koller (Public domain), Wikimedia Commons\n- Hôtel Rivage - Quai du Mont-Blanc à Genève — Benoît Prieur (CC0), Wikimedia Commons\n- German: Landschaft am Genfer See Landscape at Lake Genevalabel… — Ferdinand Hodler (Public domain), Wikimedia Commons\n- Orléans, famille d' (Gazette de Paris illustrée, 1886-06-26) — Unknown authorUnknown author (Public domain), Wikimedia Commons\n- Luigi Lucheni — Unknown authorUnknown author (Public domain), Wikimedia Commons\n- Hotel beau rivage palace — Panoramasuisse (CC BY-SA 3.0), Wikimedia Commons\n- Neuenburg Hotel Beau-rivage — Ikiwaner (CC BY-SA 3.0), Wikimedia Commons\n- Kaisergruft Wien 20091006 001 — Politikaner (CC BY-SA 3.0), Wikimedia Commons\n- Assassination of Empress Elisabeth of Austria by Luigi Lucheni, 1898 — Unknown authorUnknown author (Public domain), Wikimedia Commons\n- Romy Schneider 1955 — Unknown (Mondadori Publisher), published in magazine Bolero Teletutto (Public domain), Wikimedia Commons\n- Broschüre - Sissi - Erinnerungen an Romy Schneider — Sammlung Viktor Kabelka (CC BY-SA 4.0), Wikimedia Commons",
     "temps_s": 3662,
     "neurones": 4246,
     "vues": 0,
@@ -2139,7 +2148,10 @@
     "pour_enfants": false,
     "envoi": "uploaded",
     "rejet": null,
-    "stats_le": "2026-12-10T09:17+00:00"
+    "stats_le": "2026-12-10T09:17+00:00",
+    "verrouillee": true,
+    "a_supprimer": true,
+    "supprimee": "2026-12-10T09:50:21Z"
   },
   {
     "type": "short",
