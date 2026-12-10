@@ -19,7 +19,11 @@ from pipeline.orchestre import Pilote  # noqa: E402
 ia_dispo = [False]
 
 
+appels_ia: list[str] = []
+
+
 def pas_ia(cfg, compteur, prompt, dest, *a, **k):
+    appels_ia.append(prompt)
     if ia_dispo[0]:  # image factice, sans toucher au compteur de quota réel
         return fake_image(prompt, dest, 540, 960)
     raise QuotaEpuise("Budget images du jour atteint (0/148 neurones)")
@@ -52,12 +56,14 @@ demandes_qa: list[str] = []
 rejeter: list[int] = []  # numéros refusés au 1er tour du contrôle image
 toujours: list[int] = []  # numéros refusés aussi aux tours suivants
 precis: list[str] = []  # recherche d'archive précise donnée par le directeur artistique
+par_plan: list[str] = []  # 10/12 : recherche Commons propre à chaque plan (« commons »)
 
 
 def ask(agent, demande, **k):
     if agent == "directeur_artistique":
-        return {"style": "", "archive": precis[0] if precis else "", "images": [{"phrase": i // 2 + 1, "stock": stock_demande[0], "prompt": CONSIGNE}
-                                        for i in range(16)]}
+        return {"style": "", "archive": precis[0] if precis else "",
+                "images": [{"phrase": i // 2 + 1, "stock": stock_demande[0], "prompt": CONSIGNE,
+                            "commons": par_plan[i] if i < len(par_plan) else ""} for i in range(16)]}
     if agent == "controle_image":
         demandes_qa.append(demande)
         refus = rejeter if len(demandes_qa) == 1 else toujours
@@ -72,6 +78,7 @@ p.cfg["images"]["paralleles"] = 1  # ordre fixe : la photo n° 0 va au plan n° 
 p._ask = ask
 SUJET = {"format": "pov", "sujet": "Concorde", "wiki": "concorde (avion)"}
 SCRIPT = {"phrases": phrases, "epoque_lieu": "1976, Paris", "titre_ecran": "Concorde"}
+MODERNE = {"phrases": phrases, "epoque_lieu": "Paris aujourd'hui", "titre_ecran": "Concorde"}
 erreurs: list[str] = []
 
 
@@ -81,12 +88,13 @@ def verifie(nom: str, ok: bool):
         erreurs.append(nom)
 
 
-def fabrique(nb_archives: int, stock: str = ""):
+def fabrique(nb_archives: int, stock: str = "", script: dict | None = None):
     appels.clear()
     demandes_qa.clear()
+    appels_ia.clear()
     archives[0], stock_demande[0] = nb_archives, stock
     try:
-        return p.branche_images(dict(SUJET), SCRIPT)
+        return p.branche_images(dict(SUJET), script or SCRIPT)
     except RuntimeError as e:
         return str(e)
 
@@ -130,10 +138,11 @@ verifie("refus avec peu de photos : toutes les copies de la photo refusée dispa
         isinstance(imgs, list) and len(imgs) == 16
         and not any(str(x.get("media_id", "")).endswith("-0") for x in imgs))
 # 07/12 (Orsay, Inception) : les images refaites au dernier tour partaient à l'écran sans être revérifiées
+# (sujet moderne : les images IA restent permises ; un sujet d'époque n'en a plus du tout, voir plus bas)
 ia_dispo[0] = True
 rejeter[:] = [3]
 toujours[:] = [3]
-imgs = fabrique(16)
+imgs = fabrique(16, script=MODERNE)
 fichiers = [str(x["fichier"]) for x in imgs] if isinstance(imgs, list) else []
 verifie("l'image refaite au dernier tour est revérifiée", len(demandes_qa) == 3)
 verifie("encore refusée : remplacée par une image déjà validée",
@@ -154,6 +163,83 @@ imgs = fabrique(16)
 cherches = [q for q, s, _ in appels if s == "archive"]
 verifie("l'événement précis du directeur artistique est cherché en premier",
         bool(cherches) and cherches[0] == "Attack on Pearl Harbor")
+precis.clear()
+
+# 10/12 (Shorts Louis XVI et Jean Gabin refusés : 100 % d'images IA, faux visages, char et paquebot inventés)
+ia_dispo[0] = True
+imgs = fabrique(16)
+verifie("sujet d'époque, IA disponible : aucune image IA demandée, 16 photos d'archive",
+        not appels_ia and isinstance(imgs, list) and len(imgs) == 16
+        and all(x.get("genre") == "photo" and x.get("archive") and x.get("credit") for x in imgs))
+if isinstance(imgs, list):
+    texte = p.textes(dict(SUJET), SCRIPT, {}, "", imgs)["description"]
+    verifie("description d'un Short tout en archives : ni « certaines images IA » ni Pixabay",
+            "certaines images" not in texte and "Voix générée par IA." in texte and "Pixabay" not in texte)
+imgs = fabrique(0)
+verifie("sujet d'époque sans aucune archive : échec franc, jamais d'image IA de secours",
+        isinstance(imgs, str) and not appels_ia)
+imgs = fabrique(3)
+verifie("sujet d'époque avec 3 photos seulement : échec franc (trop peu), jamais d'image IA",
+        isinstance(imgs, str) and not appels_ia)
+
+par_plan[:] = [f"Concorde Air France {1969 + i}" for i in range(16)]
+imgs = fabrique(16)
+cherches = [q for q, s, _ in appels if s == "archive"]
+verifie("la recherche Commons propre à chaque plan est faite (Wikimedia seul)",
+        ("Concorde Air France 1969", "archive", True) in appels and ("Concorde Air France 1984", "archive", True) in appels)
+verifie("plan illustré par sa recherche précise, notée pour le contrôle image",
+        isinstance(imgs, list) and imgs[0].get("archive_requete") == "Concorde Air France 1969"
+        and bool(demandes_qa) and "photo réelle « Concorde Air France 1969 »" in demandes_qa[0])
+vides.update(par_plan[:8])
+imgs = fabrique(16)
+verifie("recherche précise vide : photo du sujet à la place, jamais d'IA",
+        isinstance(imgs, list) and len(imgs) == 16 and not appels_ia
+        and not imgs[0].get("archive_requete") and imgs[0].get("archive"))
+vides.clear()
+par_plan.clear()
+
+# audit 10/12 : après les refus du contrôle image, un Short d'époque garde assez de photos DIFFÉRENTES
+rejeter[:] = [0, 1, 2]
+toujours[:] = [0]
+imgs = fabrique(5)
+verifie("sujet d'époque : trop de photos refusées → échec franc, jamais 1 photo pour 16 plans ni d'IA",
+        isinstance(imgs, str) and not appels_ia)
+rejeter[:] = list(range(16))
+toujours[:] = list(range(16))
+imgs = fabrique(16)
+verifie("sujet d'époque : toutes les photos refusées → échec franc, jamais gardées faute de mieux",
+        isinstance(imgs, str) and not appels_ia)
+rejeter.clear()
+toujours.clear()
+
+
+def ask_sans_prompt(agent, demande, **k):
+    if agent == "directeur_artistique":
+        demandes_da.append(demande)
+        return {"style": "", "archive": "", "images": [{"phrase": i // 2 + 1, "stock": "", "commons": f"Concorde {i}"}
+                                                       for i in range(16)]}
+    return ask(agent, demande, **k)
+
+
+demandes_da: list[str] = []
+p._ask = ask_sans_prompt
+imgs = fabrique(16)
+verifie("sujet d'époque : le directeur artistique est prévenu (SUJET HISTORIQUE, « commons » partout)",
+        bool(demandes_da) and "SUJET HISTORIQUE" in demandes_da[0])
+verifie("sujet d'époque : plans avec « commons » sans « prompt » gardés (16 photos d'archive)",
+        isinstance(imgs, list) and len(imgs) == 16 and all(x.get("archive") for x in imgs))
+demandes_da.clear()
+fabrique(16, script=MODERNE)
+verifie("sujet moderne : pas de consigne SUJET HISTORIQUE", bool(demandes_da) and "SUJET HISTORIQUE" not in demandes_da[0])
+p._ask = ask
+
+imgs = fabrique(16, script=MODERNE)
+verifie("sujet moderne : les images IA restent utilisées", bool(appels_ia))
+if isinstance(imgs, list):
+    texte = p.textes(dict(SUJET), MODERNE, {}, "", imgs)["description"]
+    verifie("description avec des images IA : « certaines images générées par IA »",
+            "Voix et certaines images générées par IA." in texte)
+ia_dispo[0] = False
 
 shutil.rmtree(dossier, ignore_errors=True)
 sys.exit(1 if erreurs else 0)

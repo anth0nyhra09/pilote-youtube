@@ -109,6 +109,13 @@
       "preuve": "09/12 : Short Louis XVI z2OCDatjmT8, 22 plans en archives Commons tous justes, mais 5 phrases sur 10 sans fait précis ou inventées ; refusé à la relecture de 16 h 47 (les sources lues ne mentionnent ni silence ni habit ; population 1789 = 28 millions selon Hérodote, la voix disait 26).",
       "depuis": "2026-12-09",
       "source": "Claude, relecture du 09/12 (directive 16)"
+    },
+    {
+      "regle": "Short sur un sujet d'époque (avant 1990) : UNIQUEMENT des photos d'archive Wikimedia Commons, une recherche « commons » par plan avec un nom propre lié à la phrase (personne + année, lieu exact, titre du film, modèle exact d'avion, de navire ou de char) ; jamais d'image IA (faux visage d'une personne réelle, faux char, faux paquebot) ni de vidéo de banque. Trop peu de photos justes = pas de Short, jamais de remplissage.",
+      "pour": "directeur_artistique",
+      "preuve": "10/12 : Shorts Louis XVI i7YSIkzVJPM et Jean Gabin hiirSdFALrU refusés à la relecture (100 % d'images IA : faux Louis XVI, faux Gabin, char générique, paquebot moderne, marquise « Cinema Paradiso ») ; le seul Short entièrement en archives Commons (z2OCDatjmT8, 09/12) avait 22 images sur 22 justes.",
+      "depuis": "2026-12-10",
+      "source": "Claude, relecture du 10/12 (directive 16)"
     }
   ]
 }

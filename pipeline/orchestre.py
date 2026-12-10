@@ -869,23 +869,36 @@ class Pilote:
 
     # ------------------------------------------------------------------ 8-9. images
     def branche_images(self, sujet: dict, script: dict) -> list[dict]:
+        from . import securite
+
         phrases = script["phrases"]
+        # audit 06/12 : sujet d'époque = jamais de vidéo de stock pour une scène datée (la banque est moderne) ;
+        # 10/12 : ni aucune image IA (voir gen_historique)
+        historique = securite.est_historique(sujet.get("sujet"), script.get("epoque_lieu"))
         demande_da = (f"Format : {sujet['format']}\nÉpoque/lieu : {script.get('epoque_lieu', '')}\nScript :\n"
-                      + "\n".join(f"{i}. {p}" for i, p in enumerate(phrases, 1)))
+                      + "\n".join(f"{i}. {p}" for i, p in enumerate(phrases, 1))
+                      + ("\n\nSUJET HISTORIQUE : photos d'archive Wikimedia Commons UNIQUEMENT. Donne « commons » "
+                         "(recherche avec un nom propre lié à la phrase) pour CHAQUE image ; « stock » vide."
+                         if historique else ""))
+
+        def avec_visuel(x) -> bool:
+            return isinstance(x, dict) and bool(x.get("prompt") or (historique and x.get("commons")))
+
         da = self._ask("directeur_artistique", demande_da)
-        imgs = [x for x in da.get("images", []) if isinstance(x, dict) and x.get("prompt")]
+        imgs = [x for x in da.get("images", []) if avec_visuel(x)]
         if len(imgs) < len(phrases):
             log("  ! directeur artistique : pas assez d'images, je redemande")
             # audit 30/11 : on redonne tout le contexte (format, époque/lieu), sinon risque d'anachronisme
             da = self._ask("directeur_artistique", f"Il faut EXACTEMENT 2 images par phrase ({2 * len(phrases)} au "
                            f"total).\n{demande_da}")
-            imgs = [x for x in da.get("images", []) if isinstance(x, dict) and x.get("prompt")]
+            imgs = [x for x in da.get("images", []) if avec_visuel(x)]
         imgs = imgs[: 2 * len(phrases)]
         style = da.get("style", "")
         self._sauve("direction_artistique", da)
         for k, x in enumerate(imgs):
             x["index"] = k
             x["phrase"] = max(0, min(_entier(x.get("phrase"), 1) - 1, len(phrases) - 1))
+            x["prompt"] = str(x.get("prompt") or x.get("commons") or "")
             if style and style[:25].lower() not in x["prompt"].lower():
                 x["prompt"] = f"{x['prompt']}. {style}"
 
@@ -898,7 +911,7 @@ class Pilote:
             return self.dossier / f"{prefixe}_{x['index']:02d}_{x['essais']}"
 
         def poser(x: dict, **infos) -> None:
-            for cle in ("media_id", "credit", "archive"):
+            for cle in ("media_id", "credit", "archive", "archive_requete"):
                 x.pop(cle, None)
             x.update(infos)
 
@@ -950,22 +963,41 @@ class Pilote:
                     trouves: dict[str, dict] = {}
                     for nom in noms:
                         for c in medias.chercher(nom, "archive", "portrait", 2 * len(phrases), commons_seul=True,
-                                                 ancre=f"{sujet.get('wiki') or ''} {sujet.get('sujet') or ''}"):
+                                                 ancre=ancre):
                             trouves.setdefault(c["id"], c)
-                        if len(trouves) >= len(phrases):
+                        if len(trouves) >= (len(imgs) if historique else len(phrases)):
                             break
                     archives.append(list(trouves.values()))
             return prendre(x, archives[0], archive=True)
 
-        from . import securite
+        ancre = f"{sujet.get('wiki') or ''} {sujet.get('sujet') or ''}"
 
-        # audit 06/12 : sujet d'époque = jamais de vidéo de stock pour une scène datée (la banque est moderne)
-        historique = securite.est_historique(sujet.get("sujet"), script.get("epoque_lieu"))
+        def archive_precise(x: dict) -> bool:
+            """Photo Commons cherchée pour CE plan (« commons » du directeur artistique, avec un nom propre)."""
+            q = " ".join(str(x.get("commons") or "").split())
+            if not q:
+                return False
+            return prendre(x, medias.chercher(q, "archive", "portrait", 3, commons_seul=True, ancre=ancre),
+                           archive=True, archive_requete=q)
+
+        def gen_historique(x: dict) -> dict:
+            """10/12 (Shorts Louis XVI et Jean Gabin refusés : 100 % d'images IA, faux visages de personnes réelles,
+            char et paquebot inventés) : sujet d'époque = UNIQUEMENT des photos d'archive Wikimedia (la photo du plan,
+            sinon une photo du sujet). Jamais d'image IA ni de vidéo de banque. Plan sans photo : il reprend la photo
+            voisine (completer) ; trop peu de photos : échec franc plutôt qu'une vidéo refusée à la relecture."""
+            for essai in (archive_precise, archive):
+                try:
+                    if essai(x):
+                        return x
+                except Exception as e:  # noqa: BLE001
+                    log(f"  ! photo d'archive {x['index']} : {str(e)[:100]}")
+            poser(x, fichier=None, genre="photo", vignette=None)
+            return x
 
         def gen(x: dict) -> dict:
+            if historique:
+                return gen_historique(x)
             requete = (x.get("stock") or "").strip()
-            if historique and securite.requete_datee(requete):
-                requete = ""
             if requete and not x.get("forcer_ia"):
                 try:
                     if stock(x, requete):
@@ -988,7 +1020,7 @@ class Pilote:
                 if not x.get("fichier") and bons:
                     q = min(bons, key=lambda y: abs(y["index"] - x["index"]))
                     poser(x, **{k: q[k] for k in ("fichier", "genre", "vignette", "media_id", "credit", "archive",
-                                                  "stock") if k in q})
+                                                  "archive_requete", "stock") if k in q})
 
         with ThreadPoolExecutor(max_workers=self.cfg["images"]["paralleles"]) as ex:
             imgs = list(ex.map(gen, imgs))
@@ -1004,6 +1036,10 @@ class Pilote:
         for tour in range(tours + 1):  # le dernier passage ne fait que vérifier les images refaites (07/12)
             planche = montage.planche_images([x["vignette"] for x in imgs], self.dossier / f"planche_images_{tour}.jpg")
             def voulu(x: dict) -> str:
+                if x.get("archive") and x.get("archive_requete"):
+                    return (f"photo réelle « {x['archive_requete']} » (archive Wikimedia), sujet « {sujet.get('sujet')} » : "
+                            "accepte-la seulement si elle montre bien cela ET appartient à ce sujet (rejette un autre "
+                            "avion, navire, lieu, monument ou une autre personne, ou un objet moderne)")
                 if x.get("archive"):
                     return (f"photo réelle du sujet « {sujet.get('sujet')} » (archive Wikimedia) : accepte-la si "
                             "elle montre bien ce sujet")
@@ -1034,6 +1070,8 @@ class Pilote:
             mauvaises = {str(x["fichier"]) for x in imgs if x.get("rejetee")}
             if tour == tours:  # encore refusée : plus de nouvel essai, une image déjà validée à sa place
                 bons = [x for x in imgs if str(x["fichier"]) not in mauvaises]
+                if historique and not bons:  # 10/12 : jamais une photo refusée à l'écran faute de mieux
+                    raise RuntimeError("toutes les photos d'archive refusées par le contrôle image")
                 if bons:
                     for x in imgs:
                         if str(x["fichier"]) in mauvaises:
@@ -1051,6 +1089,12 @@ class Pilote:
                 list(ex.map(gen, a_refaire))
             completer(imgs)
             imgs = [x for x in imgs if x.get("fichier")]
+            if historique and not imgs:  # 10/12 (audit n° 2) : message clair plutôt qu'une erreur ffmpeg
+                raise RuntimeError("toutes les photos d'archive refusées par le contrôle image")
+        if historique:  # 10/12 (audit) : après les refus du contrôle, assez de photos DIFFÉRENTES, sinon échec franc
+            differentes = len({str(x["fichier"]) for x in imgs if x.get("fichier")})
+            if differentes < max(4, len(phrases) // 2):
+                raise RuntimeError(f"trop peu de photos d'archive différentes après contrôle ({differentes})")
         if sujet.get("format") == "teaser":  # la bande-annonce se termine sur le Gardien qui referme le dossier
             from . import gardien
 
@@ -1066,7 +1110,8 @@ class Pilote:
         mots = v["mots"]
         liste_mots = "\n".join(f"{i} | {m['debut']:.2f}s | phrase {m['phrase'] + 1} | {m['mot']}"
                                for i, m in enumerate(mots))
-        liste_imgs = "\n".join(f"{k} | phrase {x['phrase'] + 1} | {x['prompt'][:110]}" for k, x in enumerate(imgs))
+        liste_imgs = "\n".join(f"{k} | phrase {x['phrase'] + 1} | {(x.get('archive_requete') or x['prompt'])[:110]}"
+                               for k, x in enumerate(imgs))
         try:
             edl = self._ask("monteur", f"Durée totale : {v['duree']:.2f} s\nMots forts suggérés par le scénariste : "
                             f"{script.get('mots_forts', [])}\n\nMots (numéro | début | phrase | mot) :\n{liste_mots}\n\n"
@@ -1122,10 +1167,17 @@ class Pilote:
         t["commentaire"] = str(t.get("commentaire") or "")
         titre = str(t.get("titre") or script.get("titre_ecran") or sujet.get("sujet") or "").strip()
         t["titre"] = titre_short(titre)
-        banque = imgs is None or any(str(x.get("media_id") or "").startswith(("pexels", "pixabay")) for x in imgs)
+        de_banque = [x for x in imgs or [] if str(x.get("media_id") or "").startswith(("pexels", "pixabay"))]
+        banque = imgs is None or bool(de_banque)
+        # 10/12 (Short Jean Gabin) : « Vidéos : Pexels… » écrit sans aucune vidéo ; « certaines images générées par
+        # IA » écrit pour un Short tout en archives. La mention dit ce qui est vraiment à l'écran.
+        genres = {x.get("genre") for x in de_banque}
+        genre_banque = ("Vidéos" if imgs is None or genres == {"video"} else
+                        "Vidéos et photos" if "video" in genres else "Photos")
+        ia = imgs is None or sujet.get("format") == "teaser" or any(x.get("genre") == "ia" for x in imgs)
         t["description"] = (description_short(t.get("description", "")) + "\n\n" + (credit + "\n" if credit else "")
-                            + ("Vidéos : Pexels et Pixabay (licences libres). " if banque else "")
-                            + "Voix et certaines images générées par IA.").strip()
+                            + (f"{genre_banque} : Pexels et Pixabay (licences libres). " if banque else "")
+                            + ("Voix et certaines images générées par IA." if ia else "Voix générée par IA.")).strip()
         t["tags"] = [str(x)[:30] for x in (t.get("tags") if isinstance(t.get("tags"), list) else [])][:15]
         nom_serie = serie(self.cfg, sujet.get("style") or sujet.get("format", ""), False)  # satellite : série du style
         if nom_serie:
