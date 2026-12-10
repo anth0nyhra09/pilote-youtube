@@ -1072,5 +1072,95 @@
   "agent": "controle_final",
   "type": "short",
   "remarque": "Captures 2, 3, 4 et 6 considerees comme hors sujet."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Ne montre pas le Concorde cloué au sol à Paris CDG, mais une personne assise devant un porche de bâtiment."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Ne montre pas le Concorde, mais un parc urbain avec des arbres et une tour moderne au loin."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Montre un autre type d'avion (Airbus gros porteur) sur une piste, pas le Concorde ni le vol 4590."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Ne montre pas le site du crash du Concorde ou un mémorial, mais des débris de carton ou de papier froissé sur un sol clair."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Montre un avion Emirates qui n'a aucun rapport avec le Concorde ou les liaisons Paris-New York historiques."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Montre une vue de Paris (Tour Montparnasse) sans lien direct avec le Concorde."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre des quais de Seine à Paris avec des bateaux, mais pas le Concorde cloué au sol ou mis en cause lors de son arrêt, ce qui est hors sujet par rapport à"
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un avion de ligne Boeing aux couleurs de United Airlines, ce qui correspond à un Boeing 777 moderne et non au sujet spécifique du Concorde demandé."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre une vue panoramique générale d'une ville (skyline moderne), sans aucun rapport direct évident avec le Concorde ou son époque."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre une personne de dos prenant une photo au bord d'un fleuve, aucun rapport direct visible avec le Concorde cloué au sol au premier coup d'œil."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Doublon quasi parfait avec l'image 14 (même angle, même plan sur le train d'atterrissage du Concorde)."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un Boeing d'Air France en phase d'atterrissage et non le contexte du crash du vol 4590 du Concorde."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un avion United Airlines sur le tarmac, sans lien évident avec la ligne Paris-New York du Concorde."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "L'image 1 montre un avion avec une inscription cyrillique AEROFLOT qui est un Tupolev Tu-144 et non le Concorde français."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "L'image 6 montre le même appareil Tupolev Tu-144 reconnaissable par sa livrée."
  }
 ]
