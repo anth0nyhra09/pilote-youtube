@@ -30,10 +30,17 @@ jobs:
           M=$((10#$(TZ=Europe/Paris date +%H) * 60 + 10#$(TZ=Europe/Paris date +%M)))
           echo "Paris : jour $J, $(TZ=Europe/Paris date +%H:%M)"
           dans() { [ "$M" -ge $(( $1 * 60 + $2 )) ] && [ "$M" -lt $(( $1 * 60 + $2 + 15 )) ]; }
+          # 3 essais : le 10/12 à 15 h 30, un seul appel refusé par GitHub a fait sauter le passage de 15 h 17
           lancer() {
             echo "→ $1 $2"
-            curl -sf -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
-              "https://api.github.com/repos/$DEPOT/actions/workflows/$1/dispatches" -d "$2" || echo "  ! échec de l'appel"
+            for essai in 1 2 3; do
+              curl -sS -f --max-time 15 -X POST -H "Authorization: Bearer $GH_TOKEN" \
+                -H "Accept: application/vnd.github+json" \
+                "https://api.github.com/repos/$DEPOT/actions/workflows/$1/dispatches" -d "$2" && return 0
+              echo "  ! échec de l'appel (essai $essai/3)"
+              [ "$essai" -lt 3 ] && sleep $((essai * 10))
+            done
+            return 0
           }
           # un seul lancement « auto » : la prochaine vidéo manquante, sinon de l'avance avec le rab (calendrier.py)
           if dans 9 13 || dans 11 53 || dans 13 13 || dans 15 17 || dans 16 33 || dans 20 47; then
