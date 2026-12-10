@@ -2184,7 +2184,7 @@
     "type": "short",
     "date": "2026-12-10",
     "heure": "11:14",
-    "statut": "fabriquee",
+    "statut": "reserve",
     "jour_utc": "2026-12-10",
     "pour": "2026-12-10",
     "format": "avant_apres",
@@ -2207,15 +2207,19 @@
     "url": "https://youtube.com/shorts/hiirSdFALrU",
     "heure_prevue": "2026-12-10T17:30:00Z",
     "controle_claude": {
-      "etat": "en_attente",
+      "etat": "refuse",
       "motifs": [
         "relecture de Claude obligatoire avant toute sortie"
       ],
       "dossier": "data/controle_claude/hiirSdFALrU",
-      "depuis": "2026-12-10T10:21:13Z"
+      "depuis": "2026-12-10T10:21:13Z",
+      "decide_le": "2026-12-10T12:50:50Z",
+      "note": "Short Jean Gabin (relecture 13 h 47) : 16 plans sur 16 en images IA, aucune archive. Faux Jean Gabin IA présentés comme lui (jeune homme sur scène, homme à casquette en studio « parlants », homme en imperméable sur un paquebot, tankiste en casquette) ; marquise « Cinema Paradiso » (film italien de 1988) ; paquebot de croisière moderne pour son retour en guerre ; char générique dans la boue (Gabin commandait le chasseur de chars M10 « Souffleur II ») ; liasses « CASH », bureau à lampe verte, bobines et projecteurs sans rapport. Texte : phrase 7 « son physique imposant lui permet d'incarner les plus grands truands et commissaires » sans aucun fait précis (ni film, ni date) ; « 161 millions de spectateurs après la guerre » non sourcé ; description : mention « Vidéos : Pexels et Pixabay » fausse (0 vidéo) et aucun crédit d'image. Voix non corrigeable : parfaite ou on ne la sort pas"
     },
-    "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nTu as vu son meilleur film ?",
     "temps_s": 383,
-    "neurones": 2059
+    "neurones": 2059,
+    "verrouillee": true,
+    "a_supprimer": true,
+    "supprimee": "2026-12-10T12:50:50Z"
   }
 ]
