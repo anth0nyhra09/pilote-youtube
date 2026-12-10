@@ -946,5 +946,23 @@
   "agent": "controle_final",
   "type": "short",
   "remarque": "La capture 5 montre un abri en bois ou des branchages au sol en noir et blanc sans rapport direct avec l'emballage en aluminium du General Sherman en 2021."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Pendant la Seconde Guerre mondiale, il quitte Hollywood pour s'engager dans les Forces françaises combattantes."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Presence de popcorn anachronique par rapport a l'epoque du sujet"
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Trop d'images d'ambiance ou generiques au lieu de se concentrer sur Jean Gabin"
  }
 ]
