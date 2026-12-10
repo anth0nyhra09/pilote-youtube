@@ -964,5 +964,113 @@
   "agent": "controle_final",
   "type": "short",
   "remarque": "Trop d'images d'ambiance ou generiques au lieu de se concentrer sur Jean Gabin"
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Pendant près de vingt-sept ans d'exploitation commerciale, Air France a assuré des liaisons supersoniques régulières avant le drame de 2000."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre la célèbre catastrophe ferroviaire de la Gare Montparnasse de 1895 et non le crash du Concorde de 2000."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre des voitures de Formule 1 Red Bull et non un musée aéronautique ou un avion d'exception."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre le grand atrium du British Museum et non une plaque commémorative avec des visiteurs regardant un avion."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre le remplissage du réservoir d'une voiture moderne avec une pompe à essence classique, pas du kérosène d'avion."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un homme en tenue en cuir bizarre devant un petit avion monomoteur de tourisme, sans rapport avec la fin de carrière du Concorde."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre une jeune femme consultant son smartphone dans un lieu public, sans lien évident avec le contenu de la phrase."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Le Concorde en vol ne correspond pas au sujet réel, silhouette fausse ou non identifiable clairement comme un Concorde classique"
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre une aile générique et non un appareil Air France en liaison supersonique"
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'appareil montré n'est pas un Concorde (nez pointu caractéristique absent, forme générale d'un avion subsonique classique)"
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'avion dans le hangar n'est pas un Concorde (nez court, fuselage d'avion d'affaires ou de ligne standard)"
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : La vraie vidéo montre un faux avion généré par IA qui ne ressemble pas à un Concorde (ailes et forme incorrectes, texte numérique incrusté en bas à droite)."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image comporte du texte moderne incrusté (« Supessurio Travel », « Air France Concorde ») et un collage de type affiche/graphisme IA, non conforme à une vraie arc"
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Images d'avions non conformes au Concorde (3)"
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Prise de vue mobile moderne (6)"
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Trop d'images d'ambiance hors sujet"
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Utilisation d'images stock generiques et repetees (bras dans le cockpit, pompier, vue aerienne) sans rapport direct avec le Concorde reel"
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Captures 2, 3, 4 et 6 considerees comme hors sujet."
  }
 ]
