@@ -730,5 +730,221 @@
   "agent": "controle_final",
   "type": "short",
   "remarque": "Trop d'images ambiance/hors sujet par rapport au sujet principal."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Née à la toute fin de l'année 1837 à Munich, la petite Élisabeth grandit aux beaux jours au château de Possenhofen, bien loin du protocole des grandes cours royal"
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase faux → Ramenée d'urgence à l'hôtel Beau-Rivage après avoir perdu connaissance à bord, son cœur finit par lâcher."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucun plan ne montre le quai."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Moderne et piétons anachroniques."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Chaussures modernes inacceptables."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Bateau moderne inadapté."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Vues aériennes de lacs sans rapport."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Grains de café hors sujet."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Objet du quotidien sans rapport direct avec la balance"
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Cour de bâtiment moderne, hors sujet historique"
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Bricolage moderne avec outil électrique, anachronique"
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Couloir de métro moderne avec foule, anachronique"
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Coiffure moderne avec sèche-cheveux, anachronique"
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Pissenlits en studio sans lien avec le sujet"
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Mains modernes et livres génériques non pertinents."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Documents modernes sans rapport avec l'époque."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Répétition d'un portrait hors contexte de l'anarchiste."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Vues modernes de rues et vagues sans rapport."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Outils et machines industrielles modernes inappropriés."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Bricolage moderne avec outils électriques inadaptés."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Image composite en grille 4 cases, non conforme aux standards."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Image composite en deux parties (split-screen), non conforme."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un éléphant au lieu d'une personne se tenant à côté d'un tronc d'arbre massif."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre des racines à la surface au lieu de la lumière du soleil filtrant à travers les arbres anciens d'une forêt."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre une tasse, un livre et des objets sur un lit, ce qui ne correspond pas à une couverture de survie en aluminium."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un lézard vert sur une branche au lieu d'une grosse branche d'arbre tombant sur le sol de la forêt."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un hublot d'avion au lieu d'un arbre géant ou d'un tronc tel que requis par le contexte de la phrase."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Les mains sur l'image présentent des déformations anatomiques typiques des créations par IA (doigts surnuméraires ou mal formés)."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre des branches en forêt alors que la phrase mentionne une branche tombant sur le bitume et creusant un cratère."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre de larges racines et un arbre exotique au lieu de bois ou de bourgeons de séquoia."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'écran du smartphone est flou et ne montre pas clairement un bouton d'abonnement explicite."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : La main et les doigts ont une forme anormale et déformée, aspect IA raté."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "La capture 4 montre un pompier dans un interieur moderne avec un escalier metallique au lieu du General Sherman ou d une intervention en foret."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Le texte mentionne l emballage en aluminium en 2021 mais l image ne le montre pas de maniere claire."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "La capture 4 est un doublon exact de la capture 1."
+ },
+ {
+  "date": "2026-12-10",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "La capture 5 montre un abri en bois ou des branchages au sol en noir et blanc sans rapport direct avec l'emballage en aluminium du General Sherman en 2021."
  }
 ]
