@@ -165,7 +165,8 @@ def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, che
         if requete.lower().startswith("fichier:"):
             image = Path(requete.split(":", 1)[1].strip())
         else:
-            trouves = [c for c in chercher(requete, entree.get("sujet") or "") if c.get("genre") == "image"]
+            trouves = [c for c in chercher(requete, f"{entree.get('wiki') or ''} | {entree.get('sujet') or ''}")
+                       if c.get("genre") == "image"]
             if len(trouves) < rang:
                 raise LookupError(f"capture {capture} : « {requete} » ne donne que {len(trouves)} image(s) libre(s)")
             image = medias.telecharger(trouves[rang - 1], travail / f"nouvelle_{capture}")
@@ -187,7 +188,9 @@ def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, che
     quand = entree.get("publication")
     maintenant = maintenant or dt.datetime.now(dt.timezone.utc)
     futur = bool(quand) and dt.datetime.fromisoformat(quand.replace("Z", "+00:00")) > maintenant + dt.timedelta(minutes=10)
-    nouveau = yt.televerser(neuve, meta, quand if futur else None, garder_prive=not futur)
+    # 2e audit 11/12 (directive 16 d) : une vidéo retouchée n'est JAMAIS reprogrammée d'office ; elle repart en privé,
+    # sans date, en attente d'une nouvelle relecture de Claude (la nouvelle image peut être fausse elle aussi)
+    nouveau = yt.televerser(neuve, meta, None, garder_prive=True)
     if not nouveau or nouveau == ancien:
         raise RuntimeError("l'envoi de la vidéo retouchée a échoué : l'ancienne reste en place")
     # l'ancienne ne doit jamais sortir à côté de la nouvelle : suppression, sinon retrait (privée, sans date)
@@ -199,10 +202,14 @@ def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, che
                   retouches=[*(entree.get("retouches") or []), *notes], titre=meta.get("titre", entree.get("titre")))
     if ancienne_restee:
         entree["orphelines"] = [*(entree.get("orphelines") or []), ancien]
-    if not futur:
-        entree["statut"] = "fabriquee"
-        entree.pop("publication", None)
-        entree["heure_prevue"] = quand
+    entree["statut"] = "fabriquee"
+    entree.pop("publication", None)
+    # l'heure prévue est gardée même si la vidéo attendait déjà la relecture (« publication » déjà retirée) : sinon
+    # la validation la publierait sur-le-champ (calendrier.apres_validation)
+    entree["heure_prevue"] = quand or entree.get("heure_prevue")
+    entree["controle_claude"] = {"etat": "en_attente", "motifs": ["vidéo retouchée : nouvelle relecture obligatoire"],
+                                 "dossier": f"data/controle_claude/{nouveau}",
+                                 "depuis": maintenant.strftime("%Y-%m-%dT%H:%M:%SZ")}
     if entree.get("serie") and hasattr(yt, "ajouter_a_serie"):
         yt.ajouter_a_serie(nouveau, f"{entree['serie']} | Faits Cachés", "Une série de Shorts Faits Cachés, présentée par le Gardien.")
     ancien_dossier = sur_disque(DATA / "controle_claude" / ancien)

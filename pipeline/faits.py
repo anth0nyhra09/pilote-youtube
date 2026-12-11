@@ -1,0 +1,321 @@
+"""Contrôle DÉTERMINISTE du texte (11/12, Anthony : « à chaque erreur… audit du code et tu corriges tout ; à terme tout
+devra être 100 % fiable dès le début »).
+
+Refus de Claude du 09 au 11/12 : chiffres faux (« vingt ans de service » pour 27, « 3 h 20 de combat », « des milliers
+de maisons » pour 120), phrases sans aucun fait, scènes inventées, phrases en double entre deux chapitres. Le
+vérificateur (un LLM) les laissait passer. Ces règles, en code, ne dépendent d'aucun modèle :
+- chaque nombre de la voix off figure dans les SOURCES fournies (article Wikipédia complet + actualités) ; s'il porte une
+  unité (ans, heures, mètres, mois de l'année, Mach…), la source porte le même nombre avec la même unité ;
+- « des milliers / centaines / millions de » seulement si la source emploie ce mot ;
+- hors accroche, question et appel final, chaque phrase porte un fait précis : chiffre, date ou nom propre ;
+- aucune scène reconstituée ni attribution vague (« imagine la scène », « il est minuit », « selon certains ») ;
+- aucune phrase en double."""
+from __future__ import annotations
+
+import re
+import unicodedata
+from datetime import datetime
+from difflib import SequenceMatcher
+
+from . import exigences
+
+
+def _plat(t: str) -> str:
+    t = unicodedata.normalize("NFKD", str(t or "").replace("’", "'").replace("‑", "-"))
+    return "".join(c for c in t if not unicodedata.combining(c)).lower()
+
+
+# ---------------------------------------------------------------------------------------------- nombres
+_UNITES = {
+    "an": "an", "ans": "an", "annee": "an", "annees": "an",
+    "h": "h", "heure": "h", "heures": "h",
+    "min": "min", "minute": "min", "minutes": "min",
+    "seconde": "s", "secondes": "s",
+    "m": "m", "metre": "m", "metres": "m", "km": "km", "kilometre": "km", "kilometres": "km", "kmh": "km/h",
+    "cm": "cm", "centimetre": "cm", "centimetres": "cm", "mm": "mm",
+    "t": "t", "tonne": "t", "tonnes": "t", "kg": "kg", "kilo": "kg", "kilos": "kg", "kilogramme": "kg",
+    "kilogrammes": "kg",
+    "%": "%", "pourcent": "%",
+    "jour": "j", "jours": "j", "semaine": "sem", "semaines": "sem", "siecle": "siecle", "siecles": "siecle",
+    "euro": "eur", "euros": "eur", "eur": "eur", "dollar": "usd", "dollars": "usd",
+    "degre": "deg", "degres": "deg",
+    "pied": "ft", "pieds": "ft", "noeud": "kt", "noeuds": "kt",
+}
+_MOIS = ("janvier", "fevrier", "mars", "avril", "mai", "juin", "juillet", "aout", "septembre", "octobre", "novembre",
+         "decembre")
+for _m in _MOIS:
+    _UNITES[_m] = _m
+
+_MOTS_NB = {
+    "zero": 0, "deux": 2, "trois": 3, "quatre": 4, "cinq": 5, "six": 6, "sept": 7, "huit": 8, "neuf": 9, "dix": 10,
+    "onze": 11, "douze": 12, "treize": 13, "quatorze": 14, "quinze": 15, "seize": 16, "vingt": 20, "vingts": 20,
+    "trente": 30, "quarante": 40, "cinquante": 50, "soixante": 60, "cent": 100, "cents": 100, "mille": 1000,
+    "un": 1, "une": 1,
+}
+_MULT = {"million": 10 ** 6, "millions": 10 ** 6, "milliard": 10 ** 9, "milliards": 10 ** 9}
+_VAGUES = ("dizaines", "centaines", "milliers", "millions", "milliards")
+
+# la ponctuation est un jeton : une unité n'est jamais cherchée au-delà (« En 2003, c'est la fin » ≠ « 2003 °C »)
+_JETON = re.compile(r"\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?:,\d+)?|\d+(?:[.,]\d+)?|%|[a-z]+(?:-[a-z]+)*|[.,;:!?()«»]")
+_ROMAINS = {"i": 1, "v": 5, "x": 10, "l": 50, "c": 100}
+
+
+def _romain(r: str) -> int:
+    total = 0
+    for a, b in zip(r, r[1:] + " "):
+        v = _ROMAINS[a]
+        total += -v if b != " " and _ROMAINS.get(b, 0) > v else v
+    return total
+
+
+def _canon(v: float) -> str:
+    return f"{v:.6f}".rstrip("0").rstrip(".")
+
+
+def _valeur_chiffres(tok: str) -> float:
+    t = re.sub(r"[   ]", "", tok).replace(",", ".")
+    return float(t)
+
+
+def _atomes(tok: str) -> list[str] | None:
+    """« vingt-et-un » → [vingt, un] ; None si le jeton n'est pas un nombre écrit en lettres."""
+    parties = [p for p in tok.split("-") if p != "et"]
+    if not parties or any(p not in _MOTS_NB for p in parties):
+        return None
+    return parties
+
+
+def _valeur_atomes(parties: list[str]) -> float:
+    """[trois, cents] → 300, [deux, cent, mille] → 200 000, [mille, neuf, cent, soixante, neuf] → 1969,
+    [quatre, vingt, dix] → 90."""
+    total, courant = 0, 0
+    for p in parties:
+        n = _MOTS_NB[p]
+        if n == 1000:
+            total += max(courant, 1) * 1000
+            courant = 0
+        elif n == 100:
+            courant = (courant // 100) * 100 + max(courant % 100, 1) * 100 if courant % 100 else max(courant, 1) * 100
+        elif p in ("vingt", "vingts") and courant % 100 == 4:  # quatre-vingt(s)
+            courant += 76
+        else:
+            courant += n
+    return float(total + courant)
+
+
+def _valeur_mots(tok: str) -> float | None:
+    """« vingt-sept » → 27, « quatre-vingt-dix » → 90 ; None si ce n'est pas un nombre (« un » seul = article)."""
+    a = _atomes(tok)
+    if a is None or a in (["un"], ["une"]):
+        return None
+    return _valeur_atomes(a)
+
+
+def _jetons(texte: str) -> list[str]:
+    t = _plat(texte).replace("km/h", "kmh").replace("pour cent", "pourcent").replace("°", " degres ")
+    t = re.sub(r"\b(?:qu|[cdjlmnst])'", " ", t)  # élisions : « c'est », « d'or », « t'imagines » ne sont pas des unités
+    # siècles en chiffres romains : « XVIe siècle » = « 16e siècle »
+    t = re.sub(r"\b([ivxlc]+)(?:e|eme|er)\b(?=\s+(?:et\s+[ivxlc]+(?:e|eme)\s+)?siecles?)",
+               lambda m: m.group(0) if m.group(1) in ("l", "c") else str(_romain(m.group(1))), t)  # « le siècle »
+    t = re.sub(r"(\d)(er|e|eme)\b", r"\1", t)  # 1er, 2e
+    t = re.sub(r"(\d)\s?h\s?(\d{2})\b", r"\1 h \2", t)
+    t = re.sub(r"(\d)(h|m|km|kg|t|cm|mm|min)\b", r"\1 \2", t)
+    return _JETON.findall(t)
+
+
+def _nombres(texte: str) -> list[tuple[str, str | None, int]]:
+    """[(valeur canonique, unité ou None, position)] dans l'ordre du texte. « Mach 2,04 » → unité « mach »."""
+    toks = _jetons(texte)
+    out = []
+    i = 0
+    while i < len(toks):
+        tok = toks[i]
+        val = None
+        if tok[0].isdigit():
+            val = _valeur_chiffres(tok)
+            j = i + 1
+        else:
+            # suite de mots-nombres (« trois cents », « deux cent mille », « trente et un »)
+            j, atomes = i, []
+            while j < len(toks):
+                a = _atomes(toks[j])
+                if a is None:
+                    if toks[j] == "et" and atomes and j + 1 < len(toks) and _atomes(toks[j + 1]):
+                        j += 1
+                        continue
+                    break
+                if not atomes and a in (["un"], ["une"]):
+                    break  # article
+                atomes += a
+                j += 1
+            if atomes:
+                val = _valeur_atomes(atomes)
+        if val is None:
+            i += 1
+            continue
+        if j < len(toks) and toks[j] in _MULT:
+            val *= _MULT[toks[j]]
+            j += 1
+        unite = None
+        if i > 0 and toks[i - 1] == "mach":
+            unite = "mach"
+        else:
+            for k in range(j, min(j + 2, len(toks))):  # « 27 ans », « 18 000 metres d'altitude », « 2 mars »
+                if toks[k] in _UNITES:
+                    unite = _UNITES[toks[k]]
+                    break
+                if toks[k] not in ("de", "d"):
+                    break
+        out.append((_canon(val), unite, i))
+        i = max(j, i + 1)
+    return out
+
+
+def _index_source(sources: str) -> dict[str, set]:
+    """valeur → unités vues à côté dans la source (None = nombre seul)."""
+    idx: dict[str, set] = {}
+    toks = _jetons(sources)
+    for val, unite, pos in _nombres(sources):
+        s = idx.setdefault(val, set())
+        s.add(unite)
+        # unité un peu plus loin (« 27 années de service », « 18 300 m (60 000 pieds) »)
+        for k in range(pos + 1, min(pos + 6, len(toks))):
+            if toks[k] in _UNITES:
+                s.add(_UNITES[toks[k]])
+    return idx
+
+
+def nombres_absents(phrases: list[str], sources: str) -> list[str]:
+    """Défauts « nombre absent des sources » (liste vide = tout est sourcé)."""
+    if not (sources or "").strip():
+        return ["aucune source disponible pour vérifier les chiffres"]
+    idx = _index_source(sources)
+    src = _plat(sources)
+    out = []
+    annee = datetime.now().year
+    for n, p in enumerate(phrases or [], 1):
+        plat = _plat(p)
+        toks = _jetons(p)
+        for mot in _VAGUES:
+            if re.search(rf"\bdes {mot} d", plat) and mot not in src:
+                out.append(f"phrase {n} : « des {mot} de » ne figure pas dans les sources (donne le chiffre exact)")
+        for val, unite, pos in _nombres(p):
+            v = float(val)
+            if unite is None and v <= 12 and v == int(v):
+                continue  # « deux pilotes », « trois zones » : trop courant pour être vérifié ainsi
+            if unite == "an" and toks[max(0, pos - 3):pos] == ["il", "y", "a"] and any(
+                    _canon(annee - v + d) in idx for d in (-1, 0)):
+                continue  # « il y a 462 ans » : calculé depuis une année des sources
+            if val not in idx:
+                out.append(f"phrase {n} : le nombre {val}{' ' + unite if unite else ''} n'est pas dans les sources")
+            elif unite and unite not in idx[val] and not (1000 <= v <= 2100 and unite in _MOIS):
+                out.append(f"phrase {n} : « {val} {unite} » ne figure pas dans les sources (le nombre y est, "
+                           f"mais pas avec cette unité)")
+    return out
+
+
+# ---------------------------------------------------------------------------------------------- phrases sans fait
+_DEBUTS = {"le", "la", "les", "un", "une", "des", "il", "elle", "ils", "elles", "on", "ce", "cet", "cette", "ces",
+           "mais", "et", "pourtant", "alors", "puis", "ensuite", "aujourd'hui", "aujourd", "en", "a", "au", "aux",
+           "dans", "pour", "par", "sur", "sous", "avec", "sans", "son", "sa", "ses", "leur", "leurs", "chaque",
+           "tout", "toute", "tous", "toutes", "personne", "rien", "aucun", "aucune", "car", "donc", "ici", "la-bas",
+           "derriere", "devant", "apres", "avant", "pendant", "depuis", "quand", "lorsque", "si", "comme", "c'est",
+           "c", "d", "l", "qu", "j", "n", "s", "regarde", "imagine", "abonne-toi", "abonne", "voici", "voila",
+           "enfin", "finalement", "soudain", "meme", "plus", "moins", "tres", "trop", "ni", "ou", "que", "qui",
+           "quoi", "dont", "pas", "jamais", "toujours", "encore", "deja", "vers", "chez", "entre", "contre", "selon"}
+_NON_FAITS = {"gardien", "faits", "caches", "dieu", "histoire", "tu", "toi", "je", "nous", "vous"}
+
+
+def _mots_sujet(sujet: str) -> set[str]:
+    return {m for m in re.findall(r"[a-z]+", _plat(sujet)) if len(m) >= 3}
+
+
+def porte_un_fait(phrase: str, sujet: str = "", sources: str = "") -> bool:
+    """Chiffre, date, mois ou nom propre (autre que le sujet lui-même) dans la phrase."""
+    if re.search(r"\d", phrase):
+        return True
+    plat = _plat(phrase)
+    if any(re.search(rf"\b{m}\b", plat) for m in _MOIS):
+        return True
+    if any(_valeur_mots(t) is not None and t not in ("un", "une") for t in re.findall(r"[a-z]+(?:-[a-z]+)*", plat)):
+        return True
+    sujet_mots = _mots_sujet(sujet)
+    mots = re.findall(r"[A-Za-zÀ-ÖØ-öø-ÿ]+", str(phrase).replace("’", "'"))
+    # découpe sur l'apostrophe et le tiret : « d'Europe », « Saint-Exupéry »
+    src_maj = set(re.findall(r"(?<=[a-zà-ÿ,;:] )([A-ZÀ-Ö][\wÀ-ÿ-]+)", sources or ""))
+    for k, m in enumerate(mots):
+        if not m[:1].isupper() or len(m) < 2:
+            continue
+        pm = _plat(m)
+        if pm in _NON_FAITS or pm in sujet_mots or (k == 0 and pm in _DEBUTS):
+            continue
+        if k == 0 and m not in src_maj:
+            continue  # majuscule de début de phrase : nom propre seulement si la source l'écrit ainsi au milieu
+        return True
+    return False
+
+
+def phrases_sans_fait(phrases: list[str], sujet: str = "", sources: str = "") -> list[str]:
+    """Phrases du milieu (ni la 1re, ni une question, ni la dernière) sans aucun fait précis."""
+    out = []
+    ph = list(phrases or [])
+    for n, p in enumerate(ph, 1):
+        if n == 1 or n == len(ph) or str(p).strip().endswith("?"):
+            continue
+        if not porte_un_fait(p, sujet, sources):
+            out.append(f"phrase {n} : aucun fait précis (ni date, ni chiffre, ni nom propre) : « {str(p)[:70]} »")
+    return out
+
+
+# ---------------------------------------------------------------------------------------------- scènes inventées
+_INVENTE = (
+    r"imagine(?:z)? la scene", r"\bil est minuit\b", r"\ble silence regne\b", r"\bsilence de mort\b",
+    r"\bodeur\b", r"\bselon certains\b", r"\bon raconte que\b",
+    r"\bon dit que\b", r"\bil se dit que\b", r"\bcertains (?:pensent|disent|affirment)\b",
+    r"\bde nombreux (?:experts|historiens|specialistes)\b", r"\bdes recits rapportent\b",
+)
+# Shorts seulement (directive 16 : « aucun conditionnel flou ») ; une longue peut exposer une hypothèse (directive 8)
+_FLOU = (r"\bsoudain(?:ement)?\b", r"\baurai(?:t|ent) pu\b", r"\bse serai(?:t|ent)\b")
+
+
+def scenes_inventees(phrases: list[str], depuis: int = 2, strict: bool = True) -> list[str]:
+    """Scène reconstituée ou attribution vague, à partir de la phrase n° `depuis` (l'accroche peut dire « imagine »)."""
+    motifs = _INVENTE + (_FLOU if strict else ())
+    out = []
+    for n, p in enumerate(phrases or [], 1):
+        if n < depuis:
+            continue
+        plat = _plat(p)
+        m = next((x for x in motifs if re.search(x, plat)), None)
+        if m:
+            out.append(f"phrase {n} : scène inventée ou source vague : « {str(p)[:70]} »")
+    return out
+
+
+# ---------------------------------------------------------------------------------------------- doublons
+def doublons(phrases: list[str], seuil: float = 0.85) -> list[str]:
+    """Phrases répétées. Deux faits parallèles aux chiffres différents (« la première fois en 1969 » / « la dernière
+    fois en 2003 ») ne sont pas un doublon (3e audit 11/12)."""
+    ph = [(_plat(p).strip(), n, {v for v, _, _ in _nombres(p)}) for n, p in enumerate(phrases or [], 1)]
+    ph = [x for x in ph if len(x[0]) >= 20]
+    out = []
+    for a in range(len(ph)):
+        for b in range(a + 1, len(ph)):
+            if ph[a][2] != ph[b][2]:
+                continue
+            if SequenceMatcher(None, ph[a][0], ph[b][0]).ratio() >= seuil:
+                out.append(f"phrases {ph[a][1]} et {ph[b][1]} : la même phrase répétée")
+    return out
+
+
+# ---------------------------------------------------------------------------------------------- tout
+def defauts_texte(phrases: list[str], sources: str, sujet: str = "", *, sans_fait: bool = True) -> list[str]:
+    """Tous les défauts du texte, dans l'ordre des phrases. Liste vide = texte conforme. `sans_fait` = règles d'un
+    Short (un fait par phrase, aucun conditionnel) ; une longue garde les autres règles."""
+    d = nombres_absents(phrases, sources) + scenes_inventees(phrases, strict=sans_fait) + doublons(phrases)
+    # phrases creuses (exigences._MOLLES) : vues AVANT la fabrication, plus seulement à l'envoi (audit 11/12)
+    molles = set(exigences.phrases_molles(phrases))
+    d += [f"phrase {n} : phrase vague « {str(p)[:70]} »" for n, p in enumerate(phrases or [], 1) if p in molles]
+    if sans_fait:
+        d += phrases_sans_fait(phrases, sujet, sources)
+    return d

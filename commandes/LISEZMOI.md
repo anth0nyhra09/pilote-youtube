@@ -13,7 +13,8 @@ Seule la **1re ligne** compte ; ajouter une 2e ligne (date, raison) pour que le 
   gardée en privé, ou retrait d'une vidéo programmée pas encore sortie ; voir CLAUDE.md, directive 12),
   `retoucher` (remplace une image dans une vidéo déjà envoyée, sans tout refaire ; `commandes/retouche.txt` :
   `video=<id>`, `run=<n° du run d'origine>`, `artefact=video-<n°>`, puis une ligne par image :
-  `capture=N | requête Wikimedia | rang`).
+  `capture=N | requête Wikimedia | rang`). Depuis le 11/12, la vidéo retouchée repart en privé « en_attente » avec son
+  heure prévue : la revoir (planche) puis la valider (`controle-claude`).
 
 Suivi des lancements (dépôt public, aucun jeton nécessaire) :
 `curl -s "https://api.github.com/repos/anth0nyhra09/pilote-youtube/actions/runs?per_page=5"`

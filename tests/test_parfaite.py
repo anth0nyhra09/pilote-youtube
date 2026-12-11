@@ -26,8 +26,10 @@ assert reparation.a_retoucher({"publier": False, "captures_fautives": []})
 assert not reparation.a_retoucher({"publier": True, "captures_fautives": []})
 
 orchestre = (RACINE / "pipeline/orchestre.py").read_text(encoding="utf-8")
-assert "wikipedia_passages" in orchestre[orchestre.index("def ecrire_script"):orchestre.index("def _actus_recentes")], \
+# 11/12 : une seule base de faits (`_sources`) pour le scénariste, le vérificateur et le contrôle des chiffres
+assert "self._sources(sujet)" in orchestre[orchestre.index("def ecrire_script"):orchestre.index("def _actus_recentes")], \
     "le scénariste écrit à partir des mêmes sources que le vérificateur"
+assert "self._sources(sujet)" in orchestre[orchestre.index("def verifier"):orchestre.index("def reecrire")]
 assert 'self.faits["texte_vide"] = True' in orchestre
 assert "gemini-3.5-flash-lite" not in CFG["avance"]["modeles_requis"], "pas d'avance avec les petits modèles"
 for nom, mot in (("controle_final", "répète"), ("controle_final", "autre lieu"), ("controle_image", "autre lieu"),

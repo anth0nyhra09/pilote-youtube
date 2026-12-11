@@ -11,13 +11,13 @@ from pathlib import Path
 
 PHRASES = [
     "Tu as 14 ans et tu portes des pierres de 200 kilos.",
-    "Nous sommes en 1163, sur une petite île au milieu de Paris.",
-    "Autour de toi, des centaines d'ouvriers taillent, hissent et chantent pour tenir le rythme.",
-    "Ici, pas de grue : une roue géante actionnée par des hommes qui marchent dedans.",
-    "Chaque pierre porte la marque secrète de son tailleur, pour être payé à la pièce.",
-    "Chaque hiver, le chantier s'arrête : le gel ferait éclater le mortier encore frais.",
-    "Le chantier va durer près de 200 ans, bien plus que ta propre vie.",
-    "Tu ne verras jamais la cathédrale terminée, et pourtant tu y laisses ta trace.",
+    "Nous sommes en 1163, sur l'île de la Cité, au milieu de Paris.",
+    "Des centaines d'ouvriers taillent le calcaire pour l'évêque Maurice de Sully.",
+    "Ici, pas de grue : une roue de 4 mètres actionnée par des hommes qui marchent dedans.",
+    "Chaque pierre porte la marque de son tailleur, payé à la pièce par le chapitre de Paris.",
+    "Chaque hiver, de novembre à mars, le chantier s'arrête : le gel ferait éclater le mortier.",
+    "Le chantier va durer près de 200 ans, jusqu'en 1345.",
+    "Tu ne verras jamais la fin, mais ta marque est encore là en 2024.",
     "Toi, tu aurais accepté de bâtir un monument que tu ne verrais jamais fini ?",
 ]  # 9 phrases, ~120 mots : le format Short de ~40 s (config.yaml → format)
 CHAPITRES = [
@@ -53,6 +53,20 @@ CHAPITRES = [
     ]),
 ]
 _ETAT = {"controle_image": 0, "verificateur": 0}
+
+
+def fake_sources() -> str:
+    """Article de référence de la simulation : il contient chaque fait des textes simulés (11/12 : chaque nombre de la
+    voix off doit figurer dans les sources, `pipeline/faits.py`)."""
+    return ("[Wikipédia — Notre-Dame de Paris]\nNotre-Dame de Paris est une cathédrale de l'île de la Cité, à Paris. "
+            "Sa construction commence en 1163 à l'initiative de l'évêque Maurice de Sully ; des arbres de la charpente "
+            "ont été abattus vers 1160. Des centaines d'ouvriers, dont des apprentis de 14 ans, taillent le calcaire "
+            "extrait des carrières de Paris, en blocs de 200 kilos. Les charges montent grâce à des roues de 4 mètres "
+            "de diamètre. Le chapitre de Notre-Dame paie les tailleurs à la pièce. De novembre à mars, le gel arrête le "
+            "chantier. Le chantier dure près de 200 ans et s'achève vers 1345 : près de deux siècles. La charpente, la "
+            "« forêt », compte plus de 1 300 chênes. Pendant huit siècles, la cathédrale traverse guerres et "
+            "révolutions, construite par des milliers de mains. Le 15 avril 2019, un incendie détruit la charpente. "
+            "Cinq ans plus tard, en 2024, la cathédrale rouvre, plus de 800 ans après le début du chantier.")
 
 
 def _run(cmd: list[str]) -> None:
@@ -128,8 +142,10 @@ def fake_llm(agent: str, user: str) -> str:
                 dernier, k = t, k + 1
         r = {"plans": plans, "mots_forts": [5, 13, 60], "intention": "test"}
     elif agent == "controle_final":
-        r = {"par_capture": [{"n": k, "montre": "scène du sujet", "lien_sujet": "sujet"} for k in range(1, 7)],
-             "publier": True, "note": 8, "problemes": []}
+        m = re.search(r"Nombre de captures : (\d+)", user)
+        n = int(m.group(1)) if m else 6
+        r = {"par_capture": [{"n": k, "montre": "scène du sujet", "lien_sujet": "sujet"} for k in range(1, n + 1)],
+             "publier": True, "note": 9, "problemes": []}
     elif agent == "community_manager":
         r = {"titre": "Tu bâtis Notre-Dame en 1163 : tu ne la verras jamais finie",
              "description": "Plonge dans le chantier le plus long de Paris. #histoire #pov #shorts",
@@ -161,7 +177,7 @@ def fake_llm(agent: str, user: str) -> str:
         plans = []
         for k in _lignes(user, r"^(\d+) \| [\d.]+ s \|"):
             src = "ia" if k % 7 == 3 else ("archive" if k % 5 == 1 else "stock")
-            plans.append({"k": k, "source": src, "requete": "" if src == "ia" else f"cathedral scene {k}",
+            plans.append({"k": k, "source": src, "requete": "" if src == "ia" else f"Notre-Dame de Paris scene {k}",
                           "prompt_ia": f"medieval builders lifting stones, shot {k}" if src == "ia" else "",
                           "secours": "old stone cathedral", "intention": f"plan {k}"})
         # crash test 30/11 : la vraie IA renvoie parfois la liste seule → on simule ce cas au chapitre 1
@@ -178,6 +194,7 @@ def fake_llm(agent: str, user: str) -> str:
     elif agent == "controle_monetisation":
         r = {"note": 8, "risques": [{"type": "titre_trompeur", "gravite": "faible", "detail": "test",
                                      "correction": "test"}], "titre_corrige": "",
+             "preuve_promesse": "Au-dessus des voûtes se cache une charpente faite de plus de 1 300 chênes.",
              "ajout_description": "Sources : Wikipédia (test).", "valeur_originale": "test"}
     elif agent == "miniaturiste":
         r = {"concepts": [{"idee": "flèche en feu", "prompt": "burning cathedral spire at night, dramatic",
@@ -192,8 +209,10 @@ def fake_llm(agent: str, user: str) -> str:
                             "#histoire #notredame #paris",
              "tags": ["notre-dame", "histoire de paris", "cathédrale"], "commentaire": "Tu l'as déjà visitée ?"}
     elif agent == "controle_final_long":
-        r = {"par_capture": [{"n": k, "montre": "scène du sujet", "lien_sujet": "sujet"} for k in range(1, 10)],
-             "publier": True, "note": 8, "problemes": []}
+        m = re.search(r"Nombre de captures : (\d+)", user)
+        n = int(m.group(1)) if m else 9
+        r = {"par_capture": [{"n": k, "montre": "scène du sujet", "lien_sujet": "sujet"} for k in range(1, n + 1)],
+             "publier": True, "note": 9, "problemes": []}
     elif agent == "stratege":
         r = {"constats": ["Les vidéos d'enquête retiennent mieux que les classements"],
              "lecons_titres": ["Une question précise dans le titre"], "lecons_miniatures": ["Un seul sujet, gros plan"],
@@ -266,7 +285,7 @@ def fake_candidats(requete: str, source: str, n: int, orientation: str = "landsc
         genre = "image" if source == "archive" or i == 2 else "video"
         cid = hashlib.md5(f"{requete}|{source}|{i}".encode()).hexdigest()[:10]
         out.append({"id": f"mock-{cid}", "genre": genre, "apercu": "mock", "url": "mock", "duree": 12,
-                    "credit": f"Archive test {cid} — auteur (Public domain), Wikimedia Commons"
+                    "credit": f"{requete} (archive test {cid}) — auteur (Public domain), Wikimedia Commons"
                     if source == "archive" else None, "graine": f"{requete}{i}", "orientation": orientation})
     return out
 

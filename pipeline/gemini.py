@@ -165,6 +165,12 @@ class Gemini:
     def secours(model: str) -> bool:
         return model.startswith(("gemma", "github:"))
 
+    @classmethod
+    def faible(cls, model: str) -> bool:
+        """11/12 : modèle « lite » ou de secours. Interdit aux agents qui écrivent ou vérifient les faits
+        (`modeles.agents_forts`) : le Short Concorde écrit par 3.5-flash-lite disait « vingt ans de service » pour 27."""
+        return "lite" in model or cls.secours(model)
+
     def _gemma(self, model: str, system: str, user: str, json_mode: bool, temperature: float) -> str:
         """Gemma via la même clé Gemini (quota séparé, bien plus large). Gemma ne prend ni consigne système ni mode
         JSON forcé : tout passe dans le message, le JSON est relu par extract_json comme d'habitude."""
@@ -252,10 +258,13 @@ class Gemini:
 
         if self.economiser(agent):
             raise QuotaEpuise(f"{agent} sauté pour économiser le quota (meilleurs modèles épuisés)")
+        fort = agent in (self.cfg.get("modeles") or {}).get("agents_forts", [])
         derniere = None
         for model in self._chaine("recherche" if web else "texte"):
             if self.secours(model) and (fichiers or videos):
                 continue  # les secours ne lisent ni image, ni son, ni vidéo : ces agents restent sur Gemini
+            if fort and self.faible(model):
+                continue  # 11/12 : jamais un modèle faible pour écrire ou vérifier les faits
             try:
                 if model.startswith("github:"):
                     txt = self._github(model, system, user, json_mode, temperature)
@@ -289,6 +298,9 @@ class Gemini:
             log("  ↪ recherche Google indisponible, vérification sur les sources fournies")
             return self.ask(agent, system, user, web=False, json_mode=json_mode, fichiers=fichiers,
                             temperature=temperature, videos=videos)  # audit n°4 : garder la température (vérificateur 0,2)
+        if fort:
+            raise RuntimeError(f"{agent} : aucun modèle fort disponible (les « lite » et secours lui sont interdits : "
+                               f"la vidéo attend des quotas frais) ({derniere})")
         raise RuntimeError(f"{agent} : aucun modèle Gemini disponible ({derniere})")
 
     # agents qui renvoient {"<clé>": [...]} : si l'IA renvoie directement la liste, on la remet sous sa clé

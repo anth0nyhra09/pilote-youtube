@@ -395,6 +395,12 @@ modeles:
   # GitHub Models répond « OK » en texte brut à tout appel depuis Actions (service inactif) → retiré ; le code reste
   # prêt (préfixe github:), à remettre si l'outil « secours » le trouve un jour fonctionnel.
   secours: [gemma-4-31b-it, gemma-4-26b-a4b-it]
+  # 11/12 (audit : Short Concorde écrit et « vérifié » par 3.5-flash-lite après une longue de rattrapage qui avait épuisé
+  # les flash ; « vingt ans de service » au lieu de 27) : ces agents n'utilisent JAMAIS un modèle « lite » ni de secours.
+  # Plus de modèle fort = la vidéo attend des quotas frais (9 h) au lieu de sortir un texte faux.
+  # 2e audit 11/12 : les CONTRÔLES aussi (un contrôle « lite » laissait passer le Tu-144 et le Colisée)
+  agents_forts: [scenariste, verificateur, redacteur, documentaliste, controle_medias, controle_image, controle_final,
+                 controle_final_long, controle_monetisation, controle_miniature]
   # 2.5-flash-preview-tts en tête (Charon 10/10 au crash test) ; 3.1-flash-tts-preview répondait sans audio : en dernier
   voix: [gemini-2.5-flash-preview-tts, gemini-3.8-flash-tts, gemini-3.8-flash-lite-tts, gemini-3.1-flash-tts-preview]
   image: "@cf/black-forest-labs/flux-2-klein-4b"
@@ -462,6 +468,14 @@ controle_publication:
   # 09/12 (Anthony, après le Short Concorde : faux avion, images sans rapport) : TOUTE vidéo, Short ou longue, reste en privé
   # jusqu'à la relecture de Claude (décision « valider » dans data/controle_claude/decisions.json). Ne PAS désactiver sans lui.
   relecture_claude_toutes: true
+  # 11/12 (Anthony : « à chaque erreur… audit du code et tu corriges tout ; 100 % fiable dès le début », directive 18) :
+  # le code est FERMÉ par défaut. Contrôle final en panne ou sous `note_minimale`, capture hors sujet, contrôle des
+  # images ou de la monétisation impossible, phrase molle : la vidéo est BLOQUÉE avant l'envoi (aucun quota YouTube
+  # gaspillé, le pilote refait le jour), au lieu d'être envoyée en privé pour une relecture qui la refuserait.
+  bloquer_avant_envoi: true
+  note_minimale: 9
+  # contrôle monétisation d'une longue : 7 = « petits défauts corrigés » ; en dessous, ou un risque « grave » = bloquée
+  note_monetisation_minimale: 7
 
 # --- Cap des sujets FIGÉ (Anthony, 01/12) -------------------------------------------------------------
 # Jusqu'au 14/12 inclus : aucune règle automatique (stratège, autopsie, expert…) ne change le choix des

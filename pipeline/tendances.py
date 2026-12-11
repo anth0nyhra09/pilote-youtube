@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import re
 import xml.etree.ElementTree as ET
 
 import requests
@@ -110,6 +111,56 @@ def wikipedia_passages(requete: str, maxi: int = 9000) -> str:
     except Exception as e:  # noqa: BLE001
         log(f"  ! Wikipédia (passages) indisponible : {str(e)[:100]}")
         return ""
+
+
+def _article(requete: str, voulu: str | None = None) -> tuple[str, str]:
+    """(titre, texte complet) de l'article Wikipédia du sujet. 11/12 (audit) : on visait le 1er résultat d'une
+    recherche sur le seul nom ; l'article exact du sujet (`sujet["wiki"]`) passe désormais en premier."""
+    r = requests.get("https://fr.wikipedia.org/w/api.php", headers=UA, timeout=20, params={
+        "action": "query", "list": "search", "srsearch": voulu or requete, "srlimit": 5, "format": "json"})
+    titres = [x["title"] for x in r.json()["query"]["search"]]
+    if not titres and voulu:
+        return _article(requete)
+    if not titres:
+        return "", ""
+    cle = exigences._plat(voulu or "").strip()
+    titre = next((t for t in titres if exigences._plat(t).strip() == cle), titres[0])
+    r = requests.get("https://fr.wikipedia.org/w/api.php", headers=UA, timeout=30, params={
+        "action": "query", "prop": "extracts", "explaintext": 1, "titles": titre, "format": "json", "redirects": 1})
+    page = next(iter(r.json()["query"]["pages"].values()))
+    return page.get("title", titre), page.get("extract", "") or ""
+
+
+def sources_sujet(sujet: dict, maxi: int = 9000) -> dict:
+    """11/12 (audit, directive 18) : UNE seule base de faits pour le scénariste, le vérificateur et le contrôle
+    déterministe des chiffres (`pipeline/faits.py`).
+    - "llm" : introductions pertinentes + passages de l'article qui parlent de l'ANGLE (pas seulement du nom : le
+      paragraphe « retiré en 2003 » manquait au Short Concorde) ;
+    - "complet" : introductions + article ENTIER + fiche de la longue (satellites) : sert à vérifier chaque nombre."""
+    if mock_mode():
+        from .mock import fake_sources
+
+        txt = fake_sources()
+        return {"llm": txt, "complet": txt, "titre": "Notre-Dame de Paris"}
+    nom = str(sujet.get("sujet") or "")
+    requete = " ".join(str(sujet.get(k) or "") for k in ("sujet", "angle", "titre_ecran", "accroche", "promesse"))
+    blocs = [b.strip() for b in re.split(r"(?=\[Wikipédia — )", wikipedia_contexte(nom)) if b.strip()]
+    titres = [m.group(1) for b in blocs for m in [re.match(r"\[Wikipédia — ([^\]]+)\]", b)] if m]
+    gardes = set(wiki_pertinentes(nom, titres))  # 11/12 : introductions sans rapport écartées (déjà le cas des longues)
+    intros = "\n\n".join(b for b in blocs if (re.match(r"\[Wikipédia — ([^\]]+)\]", b) or [None, ""])[1] in gardes)
+    titre, texte = "", ""
+    try:
+        wiki = str(sujet.get("wiki") or "").strip()
+        titre, texte = _article(nom, wiki if len(wiki) > 1 else None)  # « - » = aucun article (doublons.AUCUN)
+    except Exception as e:  # noqa: BLE001
+        log(f"  ! Wikipédia (article) indisponible : {str(e)[:100]}")
+    passages = exigences.passages_utiles(texte, requete, maxi) if texte else ""
+    fiche = str(sujet.get("contexte") or "")
+    llm = intros + (f"\n\n[Passages de l'article « {titre} »]\n{passages}" if passages else "") \
+        + (f"\n\n[Fiche de la vidéo longue]\n{fiche}" if fiche else "")
+    complet = intros + (f"\n\n[Article « {titre} »]\n{texte}" if texte else "") \
+        + (f"\n\n[Fiche de la vidéo longue]\n{fiche}" if fiche else "")
+    return {"llm": llm.strip(), "complet": complet.strip(), "titre": titre}
 
 
 def collecter(youtube=None) -> dict:

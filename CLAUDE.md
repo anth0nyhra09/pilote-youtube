@@ -117,7 +117,7 @@
    m'avertir pour ça car tu corrigeras avant ») ; écrire seulement si une action de sa part est indispensable. Jamais
    « OK » pour une vidéo qui ne l'est pas.
    Corriger une image = outil `retoucher` (`commandes/retouche.txt`, voir `commandes/LISEZMOI.md`) : l'ancienne vidéo est
-   remplacée, la date de sortie est gardée.
+   remplacée, l'heure prévue est gardée, mais la nouvelle repart en PRIVÉ « en_attente » (11/12) : la revoir puis `valider`.
    Plus de plan B (Anthony, 09/12, directive 17) : si rien de parfait n'existe à 16 h 47, rien ne sort ce jour-là.
 
 16. **Contrôle drastique : aucune vidéo ne sort sans la relecture de Claude** (Anthony, 09/12, après le Short Concorde sorti avec
@@ -144,6 +144,13 @@
    en ligne, à suivre aussitôt d'une correction ou d'une suppression ; (e) code : `sensibles.supprimer_definitivement`
    (libère le jour et, si la vidéo n'est jamais sortie, le sujet), Shorts d'une longue retirée supprimés avec elle, anciennes
    versions d'une retouche retentées (`orphelines`). Plus de plan B ni de « réserve ».
+
+18. **Chaque erreur = audit du code + corrections, dans la même session** (Anthony, 11/12 : « à chaque erreur je veux que
+   tu fasses un audit du code et que tu corriges tout ! À terme tout devra être 100 % fiable dès le début »). Toute vidéo
+   refusée ou retenue (relecture, contrôle, échec) : chercher la CAUSE dans le code (sous-agent en lecture seule), corriger,
+   ajouter le test qui l'aurait arrêtée, simuler, nouvel audit (directive 2), puis JOURNAL.md. Jamais « constat à traiter plus
+   tard ». Le code doit être FERMÉ par défaut : un contrôle en panne, « impossible » ou sous 9/10 = vidéo bloquée AVANT
+   l'envoi sur YouTube, jamais un simple motif pour la relecture.
 
 ## Règles de travail
 - Tests en simulation : `PILOTE_MOCK=1 python main.py test`, `test-longue`, `python tests/test_pannes.py` ; les autres

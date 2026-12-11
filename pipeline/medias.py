@@ -136,19 +136,48 @@ def _mots(texte: str) -> list[str]:
     return re.findall(r"[a-z0-9]+", plat)
 
 
-def pertinent(texte: str, requete: str, ancre: str = "") -> bool:
-    """Le fichier (titre, description, catégories, auteur) nomme-t-il un nom propre de la requête ou le sujet ?"""
+def _trouve(reperes: set[str], texte: str) -> bool:
+    presents = set(_mots(texte))
+    # même mot au singulier ou au pluriel (« pyramids » / « pyramid »), ou dans une autre langue (« Michel » / « Michelangelo »)
+    return any(r in presents or (len(r) >= 5 and any(len(p) >= 5 and (p.startswith(r) or r.startswith(p))
+                                                     for p in presents)) for r in reperes)
+
+
+def _nomme(mots: list[str], texte: str) -> bool:
+    """Tous les mots du nom (« michel », « ange ») dans le texte, ou le nom soudé en tête d'un mot (« Michelangelo »)."""
+    presents = set(_mots(texte))
+    if all(_trouve({m}, texte) for m in mots):
+        return True
+    soude = "".join(mots)
+    return len(mots) > 1 and len(soude) >= 6 and any(p.startswith(soude) for p in presents)
+
+
+def pertinent(texte: str, requete: str, ancre: str = "", principal: str | None = None) -> bool:
+    """Le fichier (titre, description, catégories, auteur) nomme-t-il un nom propre de la requête ou le sujet ?
+    11/12 (audit) : un seul mot commun suffisait (« Seneca Lake…, Geneva, New York » passait pour Sissi via « Geneva »,
+    « Tupolev Tu-144 Sinsheim » pour « Concorde Sinsheim »). Quand le SUJET (`ancre`) est connu, son nom doit figurer
+    dans le TITRE ou la DESCRIPTION du fichier (`principal`), pas seulement dans une catégorie ; le mot entre
+    parenthèses d'un article Wikipédia (« Concorde (avion) ») ne compte pas."""
     def precis(mots):
         return {m for m in mots if len(m) >= 3 and not re.fullmatch(r"\d+s?", m) and m not in _GENERIQUES}
 
+    # 11/12 (2e audit) : un seul mot du sujet suffisait encore (« Mont-Saint-Michel » pour Michel-Ange, « Louis XIV »
+    # pour Louis XVI, « Jean Jaurès » pour Jean Gabin). `ancre` = un ou plusieurs NOMS séparés par « | » (l'ancre du
+    # documentaliste, le sujet) : le titre ou la description du fichier doit nommer l'un d'eux EN ENTIER.
+    noms = []
+    for alt in (ancre or "").split("|"):
+        alt = re.sub(r"\([^)]*\)", " ", alt).split(":")[0]  # « Concorde (avion) », « Michel-Ange : les secrets… »
+        mots = [m for m in _mots(alt) if len(m) >= 3 and not re.fullmatch(r"\d+s?", m) and m not in _GENERIQUES]
+        if mots:
+            noms.append(mots)
+    if noms and principal is not None and not any(_nomme(n, principal) for n in noms):
+        return False
+    sujet = {m for n in noms for m in n}
     propres = " ".join(w for w in re.findall(r"[^\W\d_][\w'’-]*", requete or "") if w[0].isupper())
-    reperes = precis(_mots(propres)) | precis(_mots(ancre)) or precis(_mots(requete))
+    reperes = precis(_mots(propres)) | sujet or precis(_mots(requete))
     if not reperes:
         return True
-    presents = set(_mots(texte))
-    # même mot au singulier ou au pluriel (« pyramids » / « pyramid »)
-    return any(r in presents or (len(r) >= 5 and any(len(p) >= 5 and (p.startswith(r) or r.startswith(p))
-                                                     for p in presents)) for r in reperes)
+    return _trouve(reperes, texte)
 
 
 def court(texte: str, n: int) -> str:
@@ -183,12 +212,13 @@ def commons(requete: str, n: int = 4, exige: str = "", ancre: str = "") -> list[
         apercu = re.sub(r"/\d+px-", "/330px-", url) if "/thumb/" in url else url
         auteur = court(_nettoie((meta.get("Artist") or {}).get("value", "")), 80) or "auteur inconnu"
         titre = _nettoie((meta.get("ObjectName") or {}).get("value", "")) or p.get("title", "").replace("File:", "")
-        tout = " ".join([p.get("title", ""), titre, auteur] + [
-            _nettoie((meta.get(k) or {}).get("value", "")) for k in ("ImageDescription", "Categories")])
+        description = _nettoie((meta.get("ImageDescription") or {}).get("value", ""))
+        tout = " ".join([p.get("title", ""), titre, auteur, description,
+                         _nettoie((meta.get("Categories") or {}).get("value", ""))])
         if securite.fichier_interdit(tout):
             log(f"  ! archive interdite écartée : {titre[:70]}")
             continue
-        if not pertinent(tout, exige or requete, ancre):
+        if not pertinent(tout, exige or requete, ancre, principal=" ".join([p.get("title", ""), titre, description])):
             continue
         out.append({"id": f"commons-{p.get('pageid')}", "genre": "image", "apercu": apercu, "url": url,
                     "titre": titre[:90], "credit": f"{court(titre, 70)} — {auteur} ({lic}), Wikimedia Commons"})

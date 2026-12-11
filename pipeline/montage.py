@@ -476,6 +476,44 @@ def planche_complete(video: Path, total: float, dest: Path, pas: float = 1.2, co
     return dest
 
 
+def temps_plans(plans: list[dict], total: float, maxi: int = 35) -> list[float]:
+    """11/12 (audit) : le contrôle final ne voyait que 6 instants sur ~21 plans (Tu-144 et Téhéran passés entre deux
+    captures). Un instant au MILIEU de chaque plan, au plus `maxi`."""
+    debuts = sorted(float(p.get("debut", 0)) for p in plans or [])
+    if not debuts:
+        return temps_planche(total)
+    fins = debuts[1:] + [total]
+    t = [round(min(total - 0.1, (a + b) / 2), 2) for a, b in zip(debuts, fins) if b - a > 0.05]
+    if len(t) > maxi:
+        pas = len(t) / maxi
+        t = [t[int(k * pas)] for k in range(maxi)]
+    return t or temps_planche(total)
+
+
+def planche_numerotee(video: Path, temps: list[float], dest: Path, colonnes: int = 7, premier: int = 1,
+                      taille: tuple[int, int] = (180, 320)) -> Path:
+    """Une capture par instant, numérotée « premier », « premier + 1 »… (le contrôle final décrit chacune).
+    `taille` = vignette (180×320 pour un Short vertical, 256×144 pour une longue)."""
+    n = len(temps)
+    lignes = math.ceil(n / colonnes)
+    tw, th = taille
+    police = str(FONTS / "Anton-Regular.ttf").replace(":", r"\:")
+    entrees, filtres = [], []
+    for k, t in enumerate(temps):
+        entrees += ["-ss", f"{max(0.0, t):.2f}", "-i", str(video)]
+        filtres.append(f"[{k}:v]scale={tw}:{th}:force_original_aspect_ratio=increase,crop={tw}:{th},setsar=1,"
+                       f"drawtext=fontfile='{police}':text='{k + premier}':x=6:y=6:fontsize=34:fontcolor=yellow:"
+                       f"borderw=3:bordercolor=black[i{k}]")
+    for k in range(n, lignes * colonnes):
+        filtres.append(f"color=c=black:s={tw}x{th}:d=1[i{k}]")
+    disposition = "|".join(f"{(k % colonnes) * tw}_{(k // colonnes) * th}" for k in range(lignes * colonnes))
+    filtres.append("".join(f"[i{k}]" for k in range(lignes * colonnes))
+                   + f"xstack=inputs={lignes * colonnes}:layout={disposition}[out]")
+    run(["ffmpeg", "-y", "-v", "error", *entrees, "-filter_complex", ";".join(filtres), "-map", "[out]",
+         "-frames:v", "1", "-q:v", "3", str(dest)])
+    return dest
+
+
 def planche_longue(video: Path, total: float, dest: Path, pas: float = 6.0) -> Path:
     """Planche de relecture d'une longue : une image toutes les 6 s sur TOUTE la vidéo (08/12 : 6 images ne montraient
     presque rien des 167 plans)."""

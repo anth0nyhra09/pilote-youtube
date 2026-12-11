@@ -42,21 +42,38 @@ g = nouveau(set())
 assert g.ask_json("redacteur", "s", "u") == {"ok": texte[0]}
 print("✅ Gemini disponible : modèle habituel", texte[0])
 
-# 2. tous les Gemini épuisés : Gemma prend le relais
+# 2. tous les Gemini épuisés : Gemma prend le relais (agents qui n'écrivent ni ne vérifient les faits)
 g = nouveau(set(texte))
-r = g.ask_json("verificateur", "s", "u")
+r = g.ask_json("community_manager", "s", "u")
 assert r == {"ok": secours[0]}, r
 print("✅ Gemini épuisés : relais par", secours[0])
+
+# 2 bis. 11/12 : scénariste, vérificateur et rédacteur n'utilisent JAMAIS un modèle « lite » ni de secours
+forts = cfg["modeles"]["agents_forts"]
+assert {"scenariste", "verificateur", "redacteur"} <= set(forts), forts
+legers = {m for m in texte if "lite" in m}
+for agent in forts:
+    g = nouveau(set(texte) - legers)  # seuls les « lite » (et les secours) répondent encore
+    appels.clear()
+    try:
+        g.ask_json(agent, "s", "u")
+        raise SystemExit(f"❌ {agent} a répondu avec un modèle faible")
+    except RuntimeError as e:
+        assert "modèle fort" in str(e), e
+        assert not any(Gemini.faible(m) for m in appels), appels
+g = nouveau(set(texte) - legers)
+assert "lite" in g.ask_json("community_manager", "s", "u")["ok"], "les autres agents gardent les « lite »"
+print("✅ agents des faits : jamais de modèle « lite » ni de secours")
 
 # 3. Gemini + Gemma épuisés : GitHub Models s'il est dans la liste, sinon erreur claire comme avant
 g = nouveau(set(texte) | {m for m in secours if m.startswith("gemma")})
 if any(m.startswith("github:") for m in secours):
-    r = g.ask_json("verificateur", "s", "u")
+    r = g.ask_json("community_manager", "s", "u")
     assert r["ok"].startswith("github:"), r
     print("✅ Gemini + Gemma épuisés : relais par", r["ok"])
 else:
     try:
-        g.ask_json("verificateur", "s", "u")
+        g.ask_json("community_manager", "s", "u")
         raise SystemExit("❌ aucun modèle ne devait répondre")
     except RuntimeError:
         print("✅ Gemini + Gemma épuisés : erreur claire (rattrapages prévus par le calendrier)")

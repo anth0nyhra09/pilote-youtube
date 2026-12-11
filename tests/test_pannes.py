@@ -115,12 +115,15 @@ def teaser_trop_vieux():
 
 
 def short_sans_stock_sans_gemini():
-    r, d = lancer("short_pannes", False, pannes="medias,voix")
-    assert r["statut"] == "test", r
-    assert r.get("vraies_videos", 0) == 0
-    assert r["voix"].startswith("Edge"), r["voix"]
-    assert 20 < _duree(_video(d)) <= 90
-    return f"Short sans banque vidéo ni voix Gemini : {r['duree']:.0f} s, voix {r['voix']}"
+    """11/12 (directive 18) : le Short simulé est d'époque (Notre-Dame 1163) = photos Commons seules (directive 11).
+    Sans aucune banque d'images, il n'y a donc rien de vrai à montrer : arrêt franc AVANT le rendu (avant le 10/12 :
+    images IA de remplacement). La voix de secours est testée par longue_pannes et tests/test_voix.py."""
+    try:
+        r, d = lancer("short_pannes", False, pannes="medias,voix")
+    except RuntimeError as e:
+        assert "images" in str(e), e
+        return f"Short d'époque sans aucune archive : arrêt franc ({str(e)[:50]})"
+    raise AssertionError(f"Short d'époque monté sans archives : {r}")
 
 
 def short_sans_images_ia():
@@ -144,20 +147,24 @@ def longue_pannes():
 
 
 def longue_sans_stock():
+    """11/12 (directive 18) : sujet d'époque sans aucune archive Commons = arrêt franc (avant : 6 images IA reprises
+    en boucle et le Gardien pour boucher les trous, comme la longue Michel-Ange refusée)."""
     def peu_ia(cfg):
         cfg["longue"]["images_ia_max"] = 6
-    r, d = lancer("longue_sans_stock", True, pannes="medias", reglages=peu_ia)
-    assert r["statut"] == "test", r
-    return f"longue sans aucune banque vidéo, 6 images IA max : {r['duree']:.0f} s, {r['plans']} plans"
+    try:
+        r, d = lancer("longue_sans_stock", True, pannes="medias", reglages=peu_ia)
+    except RuntimeError as e:
+        assert "visuel" in str(e), e
+        return f"arrêt franc sans archive : {str(e)[:100]}"
+    raise AssertionError(f"une longue sans aucune archive a été montée : {r.get('statut')}")
 
 
 def longue_sans_rien():
     try:
         r, _ = lancer("longue_sans_rien", True, pannes="medias,images")
-    except Exception as e:  # noqa: BLE001 — un arrêt propre (et une alerte) est acceptable ici
-        return f"arrêt propre sans aucun visuel possible : {type(e).__name__} {str(e)[:100]}"
-    assert r["statut"] == "test", r
-    return f"longue sans aucun visuel possible, montée quand même : {r['duree']:.0f} s"
+    except RuntimeError as e:  # 11/12 : arrêt franc obligatoire, jamais une vidéo montée sans visuel
+        return f"arrêt propre sans aucun visuel possible : {str(e)[:100]}"
+    raise AssertionError(f"longue sans aucun visuel montée quand même : {r.get('statut')}")
 
 
 SCENARIOS = [teaser, teaser_trop_vieux, satellite, satellite_epuise, short_sans_stock_sans_gemini, short_sans_images_ia, longue_pannes,

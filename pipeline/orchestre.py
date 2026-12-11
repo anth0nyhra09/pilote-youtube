@@ -16,7 +16,7 @@ import requests
 
 import threading
 
-from . import calendrier, cloudflare, doublons, exigences, medias, modeles, montage, musique, reparation, sensibles, tendances, voix
+from . import calendrier, cloudflare, doublons, exigences, faits, medias, modeles, montage, musique, reparation, sensibles, tendances, voix
 from .config import (DATA, CleRefusee, Compteur, QuotaEpuise, log, mock_mode, nb_mots, prompt, secret)
 from .gemini import Gemini
 from . import terrain
@@ -125,6 +125,8 @@ class Pilote:
         self.gemini = Gemini(cfg, self.compteur)
         self.creneau_courant = 0
         self.faits: dict = {}  # état de la vérification des faits (07/12)
+        self.alertes: list[str] = []  # 11/12 : contrôles qui n'ont pas pu tourner = vidéo bloquée avant l'envoi
+        self._src: dict = {}
         self.chronos: dict[str, float] = {}
         self.yt = None
         if mock_mode():
@@ -634,6 +636,17 @@ class Pilote:
         return sujet
 
     # ------------------------------------------------------------------ 4-5. script + vérification
+    def _sources(self, sujet: dict) -> dict:
+        """11/12 (audit) : une seule base de faits (Wikipédia : article exact + passages de l'angle) pour le scénariste,
+        le vérificateur et le contrôle déterministe des chiffres ; enregistrée pour la relecture (sources.json)."""
+        cle = str(sujet.get("sujet")) + "|" + str(sujet.get("angle"))
+        if self._src.get("cle") != cle:
+            src = tendances.sources_sujet(sujet)
+            src["complet"] = (src.get("complet") or "") + self._actus_recentes(sujet)
+            self._src = {"cle": cle, **src}
+            self._sauve("sources", {"titre": src.get("titre"), "llm": src.get("llm", "")[:20000]})
+        return self._src
+
     def _raccourcir(self, script: dict) -> dict:
         """Audit 02/12 : plus aucun contrôle ne bloquait un Short trop long après les 2 tours de corrections (ancien
         réflexe de 12-15 phrases → plus de 45 s, voire plus de 60 s, ce qui fausserait l'expérience shorts_duree).
@@ -725,8 +738,7 @@ class Pilote:
 
         demande += securite.texte_cadre(sujet)  # sujet de guerre / nazisme : cadre éducatif (audit 06/12)
         # 08/12 : écrit sans sources, le texte était vidé par le vérificateur (Versailles : 6 phrases sur 8 creuses)
-        sources = tendances.wikipedia_contexte(sujet.get("sujet", "")) + tendances.wikipedia_passages(
-            sujet.get("sujet", ""))
+        sources = self._sources(sujet).get("llm", "")
         if sources:
             demande += ("\n\nSources (chaque phrase apporte un fait précis et DIFFÉRENT tiré d'elles : date, chiffre, "
                         "nom, scène ; aucune généralité, aucune redite, rien d'inventé) :\n" + sources)
@@ -776,51 +788,120 @@ class Pilote:
 
     def verifier(self, sujet: dict, script: dict, contexte: str | None = None, nom: str = "verification",
                  minimum: int | None = None) -> dict:
+        """11/12 (audit, directive 18) : FERMÉ par défaut. Un verdict par phrase est exigé (sinon on redemande une fois),
+        une panne ou une réponse invalide à N'IMPORTE QUEL tour = vérification impossible, et les corrections du
+        dernier tour ne sont jamais gardées sans relecture : la phrase encore douteuse est retirée."""
         if contexte is None:
-            contexte = tendances.wikipedia_contexte(sujet.get("sujet", "")) + tendances.wikipedia_passages(
-                sujet.get("sujet", ""))
+            contexte = self._sources(sujet).get("llm", "")
         contexte = (contexte or "") + self._actus_recentes(sujet)
-        self.faits = {}
         minimum_phrases = minimum if minimum is not None else self.cfg["format"]["phrases_min"] - 1
-        for tour in range(self.cfg["garde_fous"]["tours_verification"] + 1):
-            script["phrases"] = [p for p in script.get("phrases") or [] if isinstance(p, str)]
+        tours = self.cfg["garde_fous"]["tours_verification"]
+        for tour in range(tours + 1):
+            script["phrases"] = [p for p in script.get("phrases") or [] if isinstance(p, str) and p.strip()]
+            n = len(script["phrases"])
             texte = "\n".join(f"{i}. {p}" for i, p in enumerate(script["phrases"], 1))
-            try:
-                v = self._ask("verificateur", f"Sujet : {sujet.get('sujet')}\n\nScript :\n{texte}\n\n"
-                              f"Sources de référence :\n{contexte or '(aucune)'}", web=True, temperature=0.2)
-            except CleRefusee:
-                raise
-            except Exception as e:  # noqa: BLE001  (audit 30/11 n°2 : quota épuisé ≠ Short perdu)
-                log(f"  ! vérificateur indisponible ({str(e)[:100]}) : texte gardé tel quel")
-                if not tour:  # 07/12 : jamais vérifié = pas de sortie sans le contrôle de Claude
-                    self.faits["impossible"] = True
+            demande = (f"Sujet : {sujet.get('sujet')}\n\nScript :\n{texte}\n\nSources de référence :\n"
+                       f"{contexte or '(aucune)'}\n\nDonne exactement {n} verdicts, un par phrase (1 à {n}).")
+            v = None
+            for essai in range(2):
+                try:
+                    v = self._ask("verificateur", demande if not essai else demande + "\n\nATTENTION : ta réponse "
+                                  f"précédente ne donnait pas un verdict pour CHACUNE des {n} phrases.",
+                                  web=True, temperature=0.2)
+                except CleRefusee:
+                    raise
+                except Exception as e:  # noqa: BLE001
+                    log(f"  ! vérificateur indisponible ({str(e)[:100]})")
+                    v = None
+                    break
+                vus = {_entier(x.get("phrase"), 0) for x in v.get("verdicts") or [] if isinstance(x, dict)}
+                if isinstance(v.get("verdicts"), list) and set(range(1, n + 1)) <= vus:
+                    break
+                log(f"  ! vérificateur : verdicts incomplets ({len(vus & set(range(1, n + 1)))}/{n})")
+                v = {**v, "incomplet": True}
+            if v is None or v.get("incomplet"):
+                self.faits["impossible"] = True
                 break
             self._sauve(f"{nom}_{tour + 1}", v)
-            if not tour:
-                if not isinstance(v.get("verdicts"), list):
-                    self.faits["impossible"] = True
-                if str(v.get("premisse_confirmee")).lower() == "false":
-                    self.faits["premisse_douteuse"] = True
+            if str(v.get("premisse_confirmee")).lower() == "false":
+                self.faits["premisse_douteuse"] = True
             pb = [x for x in v.get("verdicts") or [] if isinstance(x, dict) and x.get("verdict") in ("imprecis", "faux")]
             if not pb:
                 log(f"  ✓ faits vérifiés (tour {tour + 1})")
                 break
-            log(f"  vérificateur : {len(pb)} phrase(s) corrigée(s)")
-            if not tour and minimum is None and 2 * len(pb) >= len(script["phrases"]):
+            log(f"  vérificateur : {len(pb)} phrase(s) à corriger (tour {tour + 1})")
+            if not tour and minimum is None and 2 * len(pb) >= n:
                 self.faits["texte_vide"] = True
             for x in pb:
                 i = _entier(x.get("phrase"), 0) - 1
-                if 0 <= i < len(script["phrases"]):
-                    if x.get("correction"):
-                        script["phrases"][i] = x["correction"].strip()
-                    elif x.get("verdict") == "faux":
+                if 0 <= i < n:
+                    if tour < tours and x.get("correction"):
+                        script["phrases"][i] = str(x["correction"]).strip()
+                    else:  # faux sans correction, ou dernier tour : la correction ne serait jamais relue
                         script["phrases"][i] = ""
             script["phrases"] = [p for p in script["phrases"] if p]
-        if len(script["phrases"]) < minimum_phrases and not self.faits.get("impossible"):
+        if self.faits.get("impossible"):
+            raise RuntimeError("vérification des faits impossible (vérificateur en panne ou réponse incomplète)")
+        if len(script["phrases"]) < minimum_phrases:
             raise RuntimeError("faits impossibles à valider : sujet abandonné par prudence")
         script["phrases"], reste = exigences.retirer_preuves(script["phrases"], minimum_phrases)
         if reste:
             self.faits["preuve_inventee"] = True
+        return script
+
+    def reecrire(self, sujet: dict, script: dict, defauts: list[str]) -> dict:
+        """11/12 : le scénariste corrige les phrases que le contrôle DÉTERMINISTE refuse (nombre absent des sources,
+        phrase sans fait, scène inventée, doublon), avec les sources sous les yeux."""
+        ph = script.get("phrases") or []
+        r = self._ask("scenariste", f"Sujet : {sujet.get('sujet')}\nAngle : {sujet.get('angle', '')}\n\nTon script :\n"
+                      + "\n".join(f"{i}. {p}" for i, p in enumerate(ph, 1))
+                      + "\n\nCes phrases sont REFUSÉES par le contrôle des faits :\n- " + "\n- ".join(defauts)
+                      + "\n\nRéécris SEULEMENT ces phrases, les autres restent mot pour mot. Règles : un nombre absent "
+                        "des sources est remplacé par le nombre EXACT de la source (même unité) ou retiré ; une phrase "
+                        "sans fait reçoit un fait précis TIRÉ DES SOURCES (date, nom propre, chiffre) ; une scène "
+                        "inventée ou un « selon certains » devient un fait sourcé ; une phrase répétée est remplacée par "
+                        "un fait nouveau. Garde l'accroche (phrase 1) et la dernière phrase. Même nombre de phrases, "
+                        "même format JSON."
+                      + f"\n\nSources (seule base autorisée) :\n{self._sources(sujet).get('llm', '')}")
+        nouv = [p.strip() for p in r.get("phrases") or [] if isinstance(p, str) and p.strip()]
+        if len(nouv) < self.cfg["format"]["phrases_min"] - 1:
+            raise RuntimeError("le scénariste n'a pas renvoyé de script corrigé")
+        return {**script, "phrases": nouv}
+
+    def texte_fiable(self, sujet: dict, analyse: dict) -> dict:
+        """11/12 (directive 18) : texte écrit, vérifié, complété, puis contrôlé par le CODE (`faits.defauts_texte`).
+        Au plus 2 réécritures, chacune revérifiée ; sinon le Short est abandonné AVANT voix, images et envoi."""
+        self.faits = {}
+        if not (self._sources(sujet).get("complet") or "").strip():  # audit 11/12 : rien pour vérifier = rien n'est écrit
+            raise RuntimeError("aucune source (Wikipédia, actualités) pour vérifier le texte : sujet abandonné")
+        script = self.ecrire_script(sujet, analyse)
+        nom_sujet = str(sujet.get("sujet") or "")
+        for essai in range(3):
+            script = self.verifier(sujet, script, nom=f"verification_{essai + 1}")
+            avant = list(script["phrases"])
+            script = self.completer(sujet, script)
+            if any(p not in avant for p in script["phrases"]):  # phrases ajoutées : jamais sans vérification
+                script = self.verifier(sujet, script, nom=f"verification_complement_{essai + 1}")
+            bloquants = [k for k in ("premisse_douteuse", "texte_vide", "preuve_inventee") if self.faits.get(k)]
+            if bloquants and (self.cfg.get("controle_publication") or {}).get("bloquer_avant_envoi", True):
+                raise RuntimeError(f"texte refusé avant fabrication : {', '.join(bloquants)}")
+            defauts = faits.defauts_texte(script["phrases"], self._sources(sujet).get("complet", ""), nom_sujet)
+            self._sauve(f"controle_texte_{essai + 1}", {"phrases": script["phrases"], "defauts": defauts})
+            if not defauts:
+                log(f"  ✓ contrôle du texte par le code : chaque chiffre sourcé, un fait par phrase")
+                src = self._sources(sujet).get("complet", "")
+                te = str(script.get("titre_ecran") or "")
+                if te and faits.nombres_absents([te], src):  # 2e audit 11/12 : le titre à l'écran aussi
+                    alt = str(sujet.get("titre_ecran") or "")
+                    if not alt or faits.nombres_absents([alt], src):
+                        raise RuntimeError(f"titre écran avec un chiffre absent des sources : « {te} »")
+                    log(f"  titre écran « {te} » remplacé par « {alt} » (chiffre non sourcé)")
+                    script = {**script, "titre_ecran": alt}
+                return script
+            log(f"  ! contrôle du texte par le code : {len(defauts)} défaut(s) — {defauts[0][:120]}")
+            if essai == 2:
+                raise RuntimeError(f"texte non conforme après 2 réécritures : {defauts[0][:200]}")
+            script = self.reecrire(sujet, script, defauts)
         return script
 
     # ------------------------------------------------------------------ 6-7. voix
@@ -843,8 +924,12 @@ class Pilote:
                 voix.run(["ffmpeg", "-y", "-i", str(wav), "-b:a", "96k", str(mp3)])
                 try:
                     qa = self._ask("controle_voix", "Texte attendu :\n" + "\n".join(phrases), fichiers=[mp3])
+                except CleRefusee:
+                    raise
                 except Exception as e:  # noqa: BLE001
-                    log(f"  ! contrôle voix impossible ({str(e)[:100]}), voix acceptée")
+                    log(f"  ! contrôle voix impossible ({str(e)[:100]}) : vidéo bloquée avant l'envoi")
+                    if "contrôle de la voix impossible" not in self.alertes:  # 11/12 (directive 18)
+                        self.alertes.append("contrôle de la voix impossible")
             log(f"  voix {moteur} : note {qa.get('note')}/10 {qa.get('problemes') or ''}")
             if meilleur is None or _entier(qa.get("note"), 0) > _entier(meilleur[2].get("note"), 0):
                 meilleur = (wav, moteur, qa, tempo)
@@ -854,6 +939,10 @@ class Pilote:
                 direction["consigne"] = (str(direction.get("consigne") or "") + " " + str(qa.get("conseil") or "")).strip()
                 log("  ↻ nouvelle prise de voix")
         wav, moteur, qa, tempo = meilleur
+        # 11/12 (audit, directive 18) : une voix refusée deux fois ne part plus « faute de mieux »
+        controlee = moteur.startswith("Gemini") or mock_mode()
+        if controlee and qa.get("ok") is not True and "contrôle de la voix impossible" not in self.alertes:
+            self.alertes.append(f"voix refusée par le contrôle ({qa.get('note')}/10)")
         final = self.dossier / "voix.wav"
         shutil.copy(wav, final)
         mots, score = voix.horodater(self.cfg, self.compteur, final, phrases, score=True)
@@ -863,7 +952,14 @@ class Pilote:
                                             self.dossier, nom="voix_secours")
             wav, _ = voix.preparer(self.cfg, brut, phrases, self.dossier / "voix_prise3.wav")
             shutil.copy(wav, final)
-            mots = voix.horodater(self.cfg, self.compteur, final, phrases)
+            mots, score = voix.horodater(self.cfg, self.compteur, final, phrases, score=True)
+            controlee = False
+        if 0 <= score < 0.6:
+            self.alertes.append(f"voix incomplète ou déformée ({score:.0%} des mots entendus)")
+        elif score < 0:  # transcription indisponible : contrôle par le débit (une voix coupée a un débit absurde)
+            debit = sum(nb_mots(p) for p in phrases) / max(voix.duree(final), 0.1)
+            if not 1.6 <= debit <= 3.6:
+                self.alertes.append(f"voix non transcrite et débit anormal ({debit:.1f} mots/s)")
         return {"wav": final, "moteur": moteur, "qa": qa, "mots": mots, "duree": voix.duree(final),
                 "voix": direction.get("voix")}
 
@@ -974,7 +1070,8 @@ class Pilote:
                     archives.append(list(trouves.values()))
             return prendre(x, archives[0], archive=True)
 
-        ancre = f"{sujet.get('wiki') or ''} {sujet.get('sujet') or ''}"
+        # noms complets acceptés (medias.pertinent) : le nom anglais exact du directeur artistique, l'article, le sujet
+        ancre = f"{da.get('archive') or ''} | {sujet.get('wiki') or ''} | {sujet.get('sujet') or ''}"
 
         def archive_precise(x: dict) -> bool:
             """Photo Commons cherchée pour CE plan (« commons » du directeur artistique, avec un nom propre)."""
@@ -1058,7 +1155,12 @@ class Pilote:
             except CleRefusee:
                 raise
             except Exception as e:  # noqa: BLE001
-                log(f"  ! contrôle image impossible ({str(e)[:100]}) : images gardées")
+                log(f"  ! contrôle image impossible ({str(e)[:100]}) : vidéo bloquée avant l'envoi")
+                self.alertes.append("contrôle des images impossible")  # 11/12 : jamais d'images non contrôlées
+                break
+            if not isinstance(qa.get("rejets"), list):  # 3e audit 11/12 : réponse vide ou illisible ≠ « aucun rejet »
+                log("  ! contrôle image : réponse sans liste de rejets : vidéo bloquée avant l'envoi")
+                self.alertes.append("contrôle des images impossible")
                 break
             rejets = [r for r in qa.get("rejets") or [] if isinstance(r, dict)
                       and str(r.get("index", "")).isdigit() and int(r["index"]) < len(imgs)]
@@ -1133,19 +1235,22 @@ class Pilote:
         return propre
 
     # ------------------------------------------------------------------ 11-12. contrôles + textes
-    def controle_final(self, video: Path, total: float, script: dict) -> dict:
+    def controle_final(self, video: Path, total: float, script: dict, temps: list[float] | None = None) -> dict:
         inf = montage.infos(video)
         if (inf["largeur"], inf["hauteur"]) != (1080, 1920) or max(abs(inf["duree"] - total),
                                                                   abs(inf["duree_image"] - total)) > 0.3:
             raise RuntimeError(f"vidéo hors format : {inf}")
-        planche = montage.planche_video(video, total, self.dossier / "planche_video.jpg")
+        temps = temps or montage.temps_planche(total)
+        # 11/12 (audit) : une capture par PLAN (et non plus 6 instants sur ~21 plans)
+        planche = montage.planche_numerotee(video, temps, self.dossier / "planche_video.jpg")
         try:
-            qa = self._ask("controle_final", f"Titre écran : {script.get('titre_ecran')}\nTexte :\n"
+            qa = self._ask("controle_final", f"Nombre de captures : {len(temps)} (numérotées de 1 à {len(temps)}, "
+                           f"une par plan, dans l'ordre du temps)\nTitre écran : {script.get('titre_ecran')}\nTexte :\n"
                            + "\n".join(script["phrases"]), fichiers=[planche])
             if qa.get("publier") is None:  # 07/12 : pas d'avis = contrôle non rendu
                 qa["ia_impossible"] = True
             qa["publier"] = exigences.avis_publier(qa)
-            qa = exigences.durcir_controle(qa, 6, 1)
+            qa = exigences.durcir_controle(qa, len(temps), max(1, len(temps) // 6))
         except CleRefusee:
             raise
         except Exception as e:  # noqa: BLE001  (contrôles techniques déjà passés ci-dessus)
@@ -1206,22 +1311,36 @@ class Pilote:
             t["description"] += bloc
         return t
 
+    def _raison_titre(self, titre: str, recents: list[str]) -> str | None:
+        """Titre à refaire : même moule que les précédents (07/12), ou chiffre absent des sources (2e audit 11/12 :
+        un titre « 800 ans » ou « 20 ans » non sourcé est une promesse fausse)."""
+        r = exigences.titre_repete(titre, recents)
+        src = str((getattr(self, "_src", None) or {}).get("complet") or "")
+        if not r and src.strip():
+            faux = faits.nombres_absents([titre], src)
+            if faux:
+                r = "chiffre absent des sources : " + faux[0].split(" : ", 1)[-1]
+        return r
+
     def _titre_varie(self, agent: str, demande: str, t: dict, type_: str) -> dict:
-        """Un 2e essai si le titre sort du même moule que les précédents (07/12, « contenu répétitif »)."""
+        """Un 2e essai si le titre sort du même moule que les précédents (07/12, « contenu répétitif ») ou porte un
+        chiffre non sourcé ; un chiffre encore faux au 2e essai BLOQUE la vidéo (alerte)."""
         recents = exigences.titres_recents(self.histo, type_)
-        raison = exigences.titre_repete(str(t.get("titre") or ""), recents)
+        raison = self._raison_titre(str(t.get("titre") or ""), recents)
         if not raison:
             return t
         log(f"  titre refusé ({raison}) : « {t.get('titre')} »")
         try:
             autre = self._ask(agent, demande + f"\n\nTitre REFUSÉ : « {t.get('titre')} » ({raison}). "
-                              "Propose une autre construction.")
-            if autre.get("titre") and not exigences.titre_repete(str(autre["titre"]), recents):
+                              "Propose une autre construction, avec seulement des chiffres présents dans le texte.")
+            if autre.get("titre") and not self._raison_titre(str(autre["titre"]), recents):
                 return autre
         except CleRefusee:
             raise
         except Exception as e:  # noqa: BLE001
             log(f"  ! second titre impossible : {str(e)[:100]}")
+        if raison.startswith("chiffre absent"):
+            self.alertes.append(f"titre : {raison}")
         return t
 
     def horaire(self, creneau: int) -> str | None:
@@ -1280,8 +1399,7 @@ class Pilote:
                     entree.update(satellite_de=sujet["satellite_de"], satellite_type=sujet.get("satellite_type"),
                                   style=sujet.get("style"))
             with self.etape("3/9 Scénariste + vérificateur"):
-                script = self.verifier(sujet, self.ecrire_script(sujet, analyse))
-                script = self.completer(sujet, script)
+                script = self.texte_fiable(sujet, analyse)
                 self._sauve("script", script)
                 entree["titre_ecran"] = script.get("titre_ecran")
             with self.etape("4/9 Voix (directeur + contrôle) ∥ images (directeur artistique + contrôle)"):
@@ -1303,13 +1421,14 @@ class Pilote:
                                        v["wav"], piste, total, self.cfg, self.dossier)
                 entree.update(duree=total, plans=len(edl["plans"]))
             with self.etape("7/9 Contrôle final"):
-                qa = reparation.nettoyer(self.controle_final(video, total, script))
+                temps = montage.temps_plans(edl["plans"], total)
+                qa = reparation.nettoyer(self.controle_final(video, total, script, temps))
                 log(f"  contrôle final : {qa.get('note')}/10 {qa.get('problemes') or ''}")
-                if reparation.a_retoucher(qa) and reparation.reparer_short(edl, montage.temps_planche(total), qa):
+                if reparation.a_retoucher(qa) and reparation.reparer_short(edl, temps, qa):
                     log("  🔧 image refusée remplacée : nouveau montage et nouveau contrôle")
                     video = montage.monter([x["fichier"] for x in imgs], edl, v["mots"], script.get("titre_ecran", ""),
                                            v["wav"], piste, total, self.cfg, self.dossier)
-                    qa = {**reparation.nettoyer(self.controle_final(video, total, script)), "repare": True}
+                    qa = {**reparation.nettoyer(self.controle_final(video, total, script, temps)), "repare": True}
                     log(f"  contrôle final après réparation : {qa.get('note')}/10 {qa.get('problemes') or ''}")
                 self._sauve("controle_final", qa)
             with self.etape("8/9 Community manager"):
@@ -1321,10 +1440,13 @@ class Pilote:
             with self.etape("9/9 Publication YouTube"):
                 final = self.dossier / f"{entree['date']}_{entree['format']}.mp4"
                 shutil.move(video, final)
-                if not qa.get("publier", True):
+                # 11/12 (directive 18) : un contrôle en panne ou imparfait BLOQUE avant l'envoi (plus de « motif »)
+                bloque = exigences.motifs_bloquants(self.cfg, qa, None, self.faits, longue=False,
+                                                    phrases=script.get("phrases"), alertes=self.alertes)
+                if not qa.get("publier", True) or bloque:
                     entree["statut"] = "bloquee"
-                    entree["raison"] = "; ".join(str(x) for x in qa.get("problemes") or [])[:300]
-                    log("  ✋ vidéo bloquée par le contrôle final, non publiée")
+                    entree["raison"] = "; ".join(bloque + [str(x) for x in qa.get("problemes") or []])[:300]
+                    log(f"  ✋ vidéo bloquée avant l'envoi, non publiée : {entree['raison']}")
                 elif not self.cfg["publication"]["publier"] or not self.yt:
                     entree["statut"] = "fabriquee"
                 else:

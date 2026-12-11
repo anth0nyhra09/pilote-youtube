@@ -218,11 +218,18 @@ def a_produire(cfg: dict, histo: list[dict], maintenant: dt.datetime, type_voulu
     histo = [h for h in histo if all(h is not e for e in ecartees)]
     vides = [(j, heure(cfg, t), t) for t in actifs if type_voulu in (None, t)
              for j in jours_vides(cfg, histo, t, maintenant)]
-    vides.sort()  # la sortie la plus proche d'abord
+    # la sortie la plus proche d'abord ; 11/12 (audit, directive 1) : la longue MANQUÉE d'hier (jour de secours) passe
+    # APRÈS les vidéos d'aujourd'hui. Le 11/12, deux longues « pour le 10/12 » (70 min, tous les Gemini « flash »
+    # épuisés) sont passées avant le Short du jour, écrit puis « vérifié » par un modèle « lite » : faits faux.
+    vides.sort(key=lambda x: (0 if x[0] == auj else (1 if x[0] < auj else 2), x))
     for jour, _, t in vides:
         # la sortie du jour passe toujours ; celle de demain attend des quotas frais s'il n'en reste pas assez
-        if jour <= auj:
+        if jour == auj:
             return t, jour
+        if jour < auj:  # jour de secours : seulement avec assez de quotas (sinon elle ne ferait qu'affamer le reste)
+            if manque_de_quotas(cfg, histo, t, maintenant, epuises) is None:
+                return t, jour
+            continue
         if jour == demain and not attend_sa_longue(cfg, histo, t, jour) \
                 and manque_de_quotas(cfg, histo, t, maintenant, epuises) is None:
             return t, jour

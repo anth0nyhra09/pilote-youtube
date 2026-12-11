@@ -33,6 +33,9 @@ _MOLLES = (
     r"histoire fascinante", r"histoire incroyable", r"incroyable mais vrai", r"tu ne devineras jamais",
     r"un evenement historique", r"un vol d'essai historique", r"vol d'essai supersonique", r"d'une maniere ou d'une autre",
     r"quelque part", r"a un moment donne", r"de nombreux (?:experts|historiens|specialistes)", r"selon certains",
+    # 11/12 (longue Michel-Ange, Short Concorde) : scènes reconstituées et généralités refusées à la relecture
+    r"imagine(?:z)? la scene", r"\bil est minuit\b", r"\ble silence regne\b", r"\bsilence de mort\b",
+    r"\bdes recits rapportent\b", r"\bpour battre tous les records\b",
 )
 
 
@@ -79,6 +82,59 @@ def captures_hors_sujet(qa: dict | None) -> list:
     return v if isinstance(v, list) else [v]
 
 
+def _note(v) -> float | None:
+    """Note numérique, même écrite en texte (« 9 », « 8,5 ») ; None si absente ou illisible."""
+    if isinstance(v, bool):
+        return None
+    if isinstance(v, (int, float)):
+        return float(v)
+    try:
+        return float(str(v).strip().replace(",", ".").split("/")[0])
+    except (TypeError, ValueError):
+        return None
+
+
+def motifs_bloquants(cfg: dict | None, qa: dict | None, monet: dict | None, faits: dict | None, *,
+                     longue: bool, phrases: list[str] | None = None, alertes: list[str] | None = None) -> list[str]:
+    """11/12 (directive 18, « 100 % fiable dès le début ») : raisons de NE PAS envoyer la vidéo sur YouTube du tout.
+    Avant : tout cela n'était qu'un « motif » de mise en privé, la vidéo partait quand même et Claude la refusait
+    (Short Concorde h7UeKQcFLt8 envoyé à 8/10 ; longue Michel-Ange envoyée avec « contrôle final IA impossible »).
+    Un contrôle qui n'a pas tourné, ou qui n'est pas parfait, BLOQUE. Liste vide = la vidéo peut partir en relecture."""
+    ctl = (cfg or {}).get("controle_publication") or {}
+    if not ctl.get("bloquer_avant_envoi", True):
+        return []
+    qa, monet, faits = qa or {}, monet or {}, faits or {}
+    m = [texte for present, texte in (
+        (qa.get("ia_impossible"), "contrôle final IA impossible"),
+        (longue and monet.get("impossible"), "contrôle monétisation impossible"),
+        (faits.get("impossible"), "vérification des faits impossible"),
+        (faits.get("premisse_douteuse"), "événement central non confirmé par les sources"),
+        (faits.get("preuve_inventee"), "preuve inventée restée dans le texte"),
+        (faits.get("texte_vide"), "texte largement réécrit à la vérification"),
+    ) if present]
+    note = _note(qa.get("note"))
+    seuil = float(ctl.get("note_minimale", 9))
+    if note is None:
+        m.append("contrôle final sans note")
+    elif note < seuil:
+        m.append(f"contrôle final : {note:g}/10 (il faut {seuil:g})")
+    if longue and not monet.get("impossible"):  # audit 11/12 : la note de monétisation compte aussi
+        n_monet, mini = _note(monet.get("note")), float(ctl.get("note_monetisation_minimale", 7))
+        graves = [x for x in monet.get("risques") or [] if isinstance(x, dict) and _plat(x.get("gravite")) == "grave"]
+        if monet.get("bloquer") or n_monet is None or n_monet < mini:
+            m.append(f"contrôle monétisation : {monet.get('note')}/10 (il faut {mini:g})")
+        if graves:
+            m.append(f"risque grave pour la monétisation : {str(graves[0].get('detail') or graves[0].get('type'))[:80]}")
+    hors = captures_hors_sujet(qa)
+    if hors:
+        m.append(f"images sans rapport avec le sujet (captures {', '.join(str(x) for x in hors)})")
+    molles = phrases_molles(phrases)
+    if molles:
+        m.append(f"phrase vague sans fait : « {molles[0][:60]} »")
+    m += [str(a) for a in alertes or [] if a]
+    return m
+
+
 def motifs_retenue(cfg: dict | None, date_jour: str, qa: dict | None, monet: dict | None, faits: dict | None, *,
                    longue: bool, phrases: list[str] | None = None) -> list[str]:
     """Raisons de garder la vidéo en PRIVÉ jusqu'au contrôle de Claude. Liste vide = elle peut sortir."""
@@ -91,8 +147,8 @@ def motifs_retenue(cfg: dict | None, date_jour: str, qa: dict | None, monet: dic
         (faits.get("preuve_inventee"), "preuve inventée restée dans le texte"),
         (faits.get("texte_vide"), "texte largement réécrit à la vérification (risque de texte creux)"),
     ) if present]
-    note = qa.get("note")  # 08/12 (Anthony) : « parfaite ou on ne la sort pas »
-    if isinstance(note, (int, float)) and note < 9:
+    note = _note(qa.get("note"))  # 08/12 (Anthony) : « parfaite ou on ne la sort pas »
+    if note is not None and note < float(((cfg or {}).get("controle_publication") or {}).get("note_minimale", 9)):
         motifs.append(f"contrôle final : {note:g}/10, pas assez bon pour sortir sans relecture")
     hors = captures_hors_sujet(qa)
     if hors:

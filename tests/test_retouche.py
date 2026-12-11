@@ -124,8 +124,11 @@ with tempfile.TemporaryDirectory() as tmp:
     res = retouche.retoucher(cmd, tmp / "reprise", histo, yt, tmp / "travail")
     h = histo[0]
     assert res["nouveau"] == "NOUVELLE" and h["video_id"] == "NOUVELLE" and h["retouchee_de"] == "ANCIENNE", h
-    assert h["statut"] == "programmee" and h["publication"] == "2099-01-01T17:30:00Z" and h["retouches"], h
-    assert yt.appels[0][:3] == ("televerser", "2099-01-01T17:30:00Z", False), yt.appels
+    # 2e audit 11/12 (directive 16 d) : la vidéo retouchée repart en PRIVÉ sans date, en attente d'une nouvelle
+    # relecture de Claude ; son heure de sortie est gardée pour la validation
+    assert h["statut"] == "fabriquee" and "publication" not in h and h["retouches"], h
+    assert h["heure_prevue"] == "2099-01-01T17:30:00Z" and h["controle_claude"]["etat"] == "en_attente", h
+    assert yt.appels[0][:3] == ("televerser", None, True), yt.appels
     assert ("supprimer", "ANCIENNE") in yt.appels and ("serie", "NOUVELLE", "Avant / Après | Faits Cachés") in yt.appels
     assert h["dossier_avance"].endswith("NOUVELLE")
 
@@ -156,6 +159,12 @@ with tempfile.TemporaryDirectory() as tmp:
     retouche.retoucher(cmd, tmp / "reprise", histo, yt, tmp / "travail2")
     assert yt.appels[0][:3] == ("televerser", None, True), yt.appels
     assert histo[0]["statut"] == "fabriquee" and "publication" not in histo[0] and histo[0]["heure_prevue"], histo
+
+    # vidéo déjà en attente de relecture (« publication » retirée) : l'heure prévue n'est jamais perdue (2e audit 11/12)
+    histo = [{"video_id": "ANCIENNE", "type": "short", "sujet": "x", "statut": "fabriquee",
+              "heure_prevue": "2099-01-01T17:30:00Z", "controle_claude": {"etat": "en_attente"}}]
+    retouche.retoucher(cmd, tmp / "reprise", histo, FauxYT(), tmp / "travail8")
+    assert histo[0]["heure_prevue"] == "2099-01-01T17:30:00Z", histo
 
     # suppression de l'ancienne ratée (09/12) : elle est mise en réserve ET notée « orpheline » pour être retentée
     class YTSuppRate(FauxYT):

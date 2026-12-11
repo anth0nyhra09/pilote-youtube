@@ -4,6 +4,7 @@ passage, mentions exactes, et vidéo gardée en privé de bout en bout quand un 
 from __future__ import annotations
 
 import os
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -54,9 +55,10 @@ verifie(not exigences.motifs_retenue(cfg_date, "2026-12-08", {}, {}, {}, longue=
         "la relecture datée ne touche pas les Shorts")
 verifie("2026-12-08" in CFG["controle_publication"]["dates_relecture"], "config : longue du 08/12 relue avant sa sortie")
 
-vrais = (montage.infos, montage.planche_video, montage_long.infos, montage_long.planche)
+vrais = (montage.infos, montage.planche_video, montage_long.infos, montage_long.planche, montage.planche_numerotee)
 montage.infos = lambda v: {"largeur": 1080, "hauteur": 1920, "duree": 40.0, "duree_image": 40.0}
 montage.planche_video = lambda *a: SORTIE / "p.jpg"
+montage.planche_numerotee = lambda *a, **k: SORTIE / "p.jpg"
 montage_long.infos = lambda v: {"largeur": 1920, "hauteur": 1080, "duree": 600.0, "duree_image": 600.0}
 montage_long.planche = lambda *a: SORTIE / "p.jpg"
 vrai_notifier = (longue.notifier, orchestre.notifier)
@@ -84,7 +86,7 @@ try:
                                               []).get("impossible") is True,
             "longue : réponse vide du contrôle monétisation = non rendu")
 finally:
-    montage.infos, montage.planche_video, montage_long.infos, montage_long.planche = vrais
+    montage.infos, montage.planche_video, montage_long.infos, montage_long.planche, montage.planche_numerotee = vrais
     longue.notifier, orchestre.notifier = vrai_notifier
 
 # --- 2. le Gardien n'invente aucune preuve --------------------------------------------------------------------------
@@ -124,13 +126,31 @@ verifie("légèrement la cathédrale" in extrait and extrait.startswith("Introdu
 script = {"phrases": [f"Phrase numéro {i}." for i in range(1, 9)]}
 p = Pilote(CFG, SORTIE / "verif", forcer=True)
 p._ask = panne
-p.verifier({"sujet": "x"}, dict(script), contexte="")
-verifie(p.faits.get("impossible") is True, "Short : vérificateur en panne signalé")
+try:  # 11/12 (directive 18) : fermé par défaut, plus de Short « non vérifié » qui continue
+    p.verifier({"sujet": "x"}, dict(script), contexte="")
+    verifie(False, "Short : vérificateur en panne = arrêt")
+except RuntimeError:
+    verifie(p.faits.get("impossible") is True, "Short : vérificateur en panne = arrêt avant la voix")
+
+
+def tous_ok(n, **extra):
+    return lambda *a, **k: {"verdicts": [{"phrase": i, "verdict": "ok"} for i in range(1, n + 1)], **extra}
+
+
+p.faits = {}
 p._ask = lambda *a, **k: {"verdicts": [], "premisse_confirmee": False}
+try:
+    p.verifier({"sujet": "x"}, dict(script), contexte="source")
+    verifie(False, "Short : verdicts manquants = arrêt")
+except RuntimeError:
+    verifie(p.faits.get("impossible") is True, "Short : verdicts manquants = vérification impossible")
+p.faits = {}
+p._ask = tous_ok(8, premisse_confirmee=False)
 p.verifier({"sujet": "x"}, dict(script), contexte="source")
 verifie(p.faits.get("premisse_douteuse") is True and not p.faits.get("impossible"),
         "Short : événement central non confirmé signalé")
-p._ask = lambda *a, **k: {"verdicts": []}
+p.faits = {}
+p._ask = tous_ok(9)
 s = p.verifier({"sujet": "x"}, {"phrases": script["phrases"] + ["Mes dossiers prouvent tout."]}, contexte="source")
 verifie("Mes dossiers prouvent tout." not in s["phrases"], "preuve inventée retirée du Short")
 
@@ -138,10 +158,28 @@ pl = PiloteLong(CFG, SORTIE / "verif_long", forcer=True)
 textes = [[f"Chapitre {c} phrase {i}." for i in range(5)] for c in range(3)]
 textes[1].append("Mes registres de 1860 prouvent qu'il mentait.")
 pl._ask = panne
-pl.verifier_tout({"sujet": "x"}, textes)
-verifie(pl.faits.get("impossible") is True, "longue : vérificateur en panne signalé")
-pl._ask = lambda *a, **k: {"verdicts": []}
-r = pl.verifier_tout({"sujet": "x"}, textes)
+try:  # 11/12 (directive 18) : fermé par défaut
+    pl.verifier_tout({"sujet": "x"}, textes)
+    verifie(False, "longue : vérificateur en panne = arrêt")
+except RuntimeError:
+    verifie(pl.faits.get("impossible") is True, "longue : vérificateur en panne = arrêt avant la voix")
+
+
+def tous_long(*a, **k):
+    n = int(re.search(r"Script long \((\d+) phrases\)", a[1]).group(1))
+    return {"verdicts": [{"phrase": i, "verdict": "ok"} for i in range(1, n + 1)]}
+
+
+pl._ask = tous_long
+_variees = ["En 1860, Lyon compte ses ponts.", "Le maire signe un décret en 1860.", "Un orage frappe Paris en 1860.",
+            "La gare ouvre ses portes en 1860.", "Victor écrit à sa sœur en 1860.", "Les ouvriers réclament un salaire.",
+            "Un navire quitte Marseille en 1860.", "Le préfet visite les quais du Rhône.", "La foule envahit la place.",
+            "Un incendie détruit trois maisons en 1860.", "Le journal titre sur la crue.", "Napoléon III reçoit le maire.",
+            "Les cloches sonnent à minuit pile.", "Un pont suspendu cède sous le poids.", "Le chantier reprend en 1860."]
+textes_sources = [_variees[c * 5:(c + 1) * 5] for c in range(3)]
+textes_sources[1].append("Mes registres de 1860 prouvent qu'il mentait.")
+pl._src = {"cle": "x|None", "llm": "En 1860.", "complet": "En 1860.", "titre": "x"}
+r = pl.verifier_tout({"sujet": "x"}, textes_sources)
 verifie(all("prouvent" not in ph for ch in r for ph in ch), "preuve inventée retirée de la longue")
 verifie(not pl.faits.get("impossible"), "longue : vérification rendue = pas de retenue")
 

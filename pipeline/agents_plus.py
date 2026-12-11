@@ -79,7 +79,10 @@ def controle_monetisation(orch, sujet: dict, plan: dict, textes: list[list[str]]
         note = r.get("note")
         if note is None:  # 07/12 : pas de note = contrôle non rendu
             return {"constats": constats, "impossible": True}
-        note = int(note) if isinstance(note, (int, float)) or str(note).isdigit() else 7
+        try:  # audit 11/12 : une note illisible n'est plus un « 7 » inventé, c'est un contrôle non rendu
+            note = int(float(str(note).replace(",", ".")))
+        except ValueError:
+            return {"constats": constats, "impossible": True}
         risques = [x for x in r.get("risques") or [] if isinstance(x, dict)]
         titre = re.sub(r"\s+", " ", re.sub(r"#\w+", "", str(r.get("titre_corrige") or ""))).strip()
         if titre and titre != meta.get("titre") and 40 <= len(titre) <= 70:
