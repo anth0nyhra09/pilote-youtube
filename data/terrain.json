@@ -1672,5 +1672,47 @@
   "agent": "controle_image",
   "type": "short",
   "remarque": "image rejetée : L'image 13 montre des avions militaires en plein ravitaillement en vol, totalement hors sujet pour une piste d'aéroport vide."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → En 1879, le naturaliste James Wolverton aurait baptisé le séquoia du nom du général Sherman, bien que l'authenticité de ce récit reste incertaine."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre des ruines romaines (Colisée) et non pas l'arbre géant demandé (sujet General Sherman), hors sujet."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un bâtiment/centre d'accueil du parc au lieu d'un gros plan spécifique sur le tronc du séquoia géant."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un portrait de Karl Marx, hors sujet par rapport au sujet principal de la vidéo qui est l'arbre General Sherman."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre des ruines urbaines de nuit qui n'ont aucun rapport avec le sujet de l'arbre géant ou l'Empire romain de manière pertinente."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre Karl Marx, qui est hors sujet par rapport à l'arbre géant General Sherman (bien qu'il y ait eu un lien de nom, le sujet principal demandé est l'arbre"
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image 0 montre des ruines et des gens rassemblés de nuit (Empire romain), ce qui est complètement hors sujet pour l'arbre General Sherman."
  }
 ]
