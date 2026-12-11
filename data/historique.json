@@ -2253,7 +2253,7 @@
     "type": "short",
     "date": "2026-12-10",
     "heure": "21:02",
-    "statut": "fabriquee",
+    "statut": "reserve",
     "jour_utc": "2026-12-10",
     "pour": "2026-12-10",
     "format": "avant_apres",
@@ -2275,14 +2275,15 @@
     "video_id": "n7XoI4cj2UA",
     "url": "https://youtube.com/shorts/n7XoI4cj2UA",
     "controle_claude": {
-      "etat": "en_attente",
+      "etat": "refuse",
       "motifs": [
         "relecture de Claude obligatoire avant toute sortie"
       ],
       "dossier": "data/controle_claude/n7XoI4cj2UA",
-      "depuis": "2026-12-10T20:08:02Z"
+      "depuis": "2026-12-10T20:08:02Z",
+      "decide_le": "2026-12-11T09:52:59Z",
+      "note": "Short Concorde « du triomphe à l'oubli » (prévu le 10/12, fabriqué après l'heure) : capture 33-35 s = photo « City of Tehran » sous « Paris et New York » ; phrases sans aucun fait (« ne verra jamais ses innovations survivre au siècle suivant », « Paris et New York se traversent de nouveau au ralenti », « oiseau d'acier », alliage d'aluminium) ; « brise net le destin » alors que les vols reprennent en novembre 2001 jusqu'en 2003 ; titre « l'oubli » non tenu. Voix non corrigeable : supprimée"
     },
-    "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nTu serais monté à bord ?",
     "temps_s": 373,
     "neurones": 30,
     "vues": 0,
@@ -2293,13 +2294,16 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-11T09:35+00:00"
+    "stats_le": "2026-12-11T09:35+00:00",
+    "verrouillee": true,
+    "a_supprimer": true,
+    "supprimee": "2026-12-11T09:52:59Z"
   },
   {
     "type": "short",
     "date": "2026-12-10",
     "heure": "21:57",
-    "statut": "fabriquee",
+    "statut": "reserve",
     "jour_utc": "2026-12-10",
     "pour": "2026-12-10",
     "format": "fait_choc",
@@ -2321,15 +2325,16 @@
     "video_id": "-dWkmWWs1-o",
     "url": "https://youtube.com/shorts/-dWkmWWs1-o",
     "controle_claude": {
-      "etat": "en_attente",
+      "etat": "refuse",
       "motifs": [
         "contrôle final : 8/10, pas assez bon pour sortir sans relecture",
         "relecture de Claude obligatoire avant toute sortie"
       ],
       "dossier": "data/controle_claude/-dWkmWWs1-o",
-      "depuis": "2026-12-10T20:59:29Z"
+      "depuis": "2026-12-10T20:59:29Z",
+      "decide_le": "2026-12-11T09:52:59Z",
+      "note": "Short General Sherman (prévu le 10/12, fabriqué après l'heure) : « assez de bois pour bâtir des milliers de maisons » faux (NPS : 120 maisons) ; titre « l'arbre le plus grand » faux (le plus gros en volume ; le plus haut est Hyperion) ; captures hors sujet : arbre moussu de forêt humide sous « 2 200 ans », pompier générique de banque d'images sous l'incendie de 2021 (photos NPS réelles existent), forêts quelconques. Voix non corrigeable : supprimée"
     },
-    "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nTu serais allé le voir ?",
     "temps_s": 158,
     "neurones": 25,
     "vues": 0,
@@ -2340,7 +2345,10 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-11T09:35+00:00"
+    "stats_le": "2026-12-11T09:35+00:00",
+    "verrouillee": true,
+    "a_supprimer": true,
+    "supprimee": "2026-12-11T09:52:59Z"
   },
   {
     "type": "longue",
@@ -2441,7 +2449,7 @@
     "type": "short",
     "date": "2026-12-11",
     "heure": "10:35",
-    "statut": "fabriquee",
+    "statut": "reserve",
     "jour_utc": "2026-12-11",
     "pour": "2026-12-11",
     "format": "fait_choc",
@@ -2464,16 +2472,20 @@
     "url": "https://youtube.com/shorts/LouD2792gK0",
     "heure_prevue": "2026-12-11T17:30:00Z",
     "controle_claude": {
-      "etat": "en_attente",
+      "etat": "refuse",
       "motifs": [
         "contrôle final : 8/10, pas assez bon pour sortir sans relecture",
         "relecture de Claude obligatoire avant toute sortie"
       ],
       "dossier": "data/controle_claude/LouD2792gK0",
-      "depuis": "2026-12-11T09:45:39Z"
+      "depuis": "2026-12-11T09:45:39Z",
+      "decide_le": "2026-12-11T09:52:59Z",
+      "note": "Short Florence Arthaud (relecture 10 h 47, prévu ce soir) : chiffres faux : « après 3 heures et 20 minutes de combat » (elle a passé environ 1 h 30 à 2 h dans l'eau : chute vers 23 h-0 h 30, repérée vers 1 h 55, Europe 1, Corse Net Infos ; 3 h 20 = délai depuis l'appel selon la seule Wikipédia anglaise) ; « l'eau est glaciale » (18 °C) ; « soudain elle sent un objet dur dans sa poche » inventé. Images 100 % IA : fausse Florence Arthaud (2 portraits, 6 captures), plongeur à masque sous le titre, vieux voilier à voile aurique au lieu de son Argade II de 10 m, orage avec éclairs (mer plutôt calme), écran « Emgegmorvices Call Now ». Description : faute « Revds ». Voix non corrigeable : supprimée"
     },
-    "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nTu serais resté calme ?",
     "temps_s": 627,
-    "neurones": 3155
+    "neurones": 3155,
+    "verrouillee": true,
+    "a_supprimer": true,
+    "supprimee": "2026-12-11T09:52:59Z"
   }
 ]
