@@ -3,36 +3,6 @@
   "date": "2026-12-08",
   "agent": "verificateur",
   "type": "longue",
-  "remarque": "phrase imprecis → C'est près de 1,6 fois plus de métal que dans la charpente de la tour Eiffel."
- },
- {
-  "date": "2026-12-08",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → En 1973, les pièces de ce dossier se distinguent par la précision chirurgicale de leurs relevés structurels."
- },
- {
-  "date": "2026-12-08",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Les comptes rendus de 1977 montrent à quel point ce sauvetage s'est joué à quelques jours près."
- },
- {
-  "date": "2026-12-08",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → En 1979, un concours d'architecture confie la reconversion au cabinet ACT Architecture, rejoint ensuite par l'architecte Gae Aulenti."
- },
- {
-  "date": "2026-12-08",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Les photographies de ces convois nocturnes témoignent de la précision chirurgicale de ce transfert hautement sécurisé."
- },
- {
-  "date": "2026-12-08",
-  "agent": "verificateur",
-  "type": "longue",
   "remarque": "phrase faux → Le 1er décembre 1986, le président François Mitterrand inaugure officiellement le musée d'Orsay."
  },
  {
@@ -1714,5 +1684,119 @@
   "agent": "controle_image",
   "type": "short",
   "remarque": "image rejetée : L'image 0 montre des ruines et des gens rassemblés de nuit (Empire romain), ce qui est complètement hors sujet pour l'arbre General Sherman."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un avion Aeroflot et non un Concorde Air France au décollage."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un paysage urbain avec un parc et une tour moderne (Place Victoria à Montréal), absolument pas l'intérieur de la cabine d'un Concorde."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre une statue en bronze d'un homme dans une rue, ce n'est pas l'aéroport de Roissy-Charles de Gaulle dans les années 1970."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image est un collage (multitude de petites photos sans rapport) et ne montre pas une photo claire du Concorde."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre des débris de carton froissé sur un sol, ce qui ne correspond pas à un Concorde en vol."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image est un collage d'actualités variées et non une photo unique du sujet."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Montre un Boeing 747 et non un Concorde, complètement hors sujet."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Montre un Boeing 747 vu de face et non un Concorde ou un aéroport des années 70 pertinent pour le Concorde."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Montre de la vaisselle avec des assiettes et des tasses, totalement hors sujet."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Montre un gros plan d'un autre avion de ligne (Airbus ou Boeing) et non un Concorde."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Montre un avion subsonique classique avec une inscription moderne, ce n'est pas un Concorde."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre une carte géographique de vol et non un Concorde ou une scène de vol de 1976."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un monument commémoratif avec des fleurs et non l'aéroport de Charles de Gaulle des années 1970 avec un Concorde."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un avion militaire jaune (type Harvard/T-6) et non un Concorde ou en rapport avec son accident."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un Boeing 747 quadriacteur classique et non un Concorde."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre une carte géographique de vol en italien/anglais identique au style de l'image 2."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre une page de texte manuscrit en anglais au lieu d'une foule observant le Concorde."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Présence de deux images hors-sujet (capture 2 et station spatiale qui s'est glissée dans le montage)."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Trop d'images d'ambiance non pertinentes par rapport au sujet central du Concorde."
  }
 ]
