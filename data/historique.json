@@ -2649,7 +2649,7 @@
     "type": "short",
     "date": "2026-12-11",
     "heure": "15:31",
-    "statut": "fabriquee",
+    "statut": "reserve",
     "jour_utc": "2026-12-11",
     "pour": "2026-12-11",
     "format": "avant_apres",
@@ -2672,17 +2672,21 @@
     "url": "https://youtube.com/shorts/zJLJctm0D6c",
     "heure_prevue": "2026-12-11T17:30:00Z",
     "controle_claude": {
-      "etat": "en_attente",
+      "etat": "refuse",
       "motifs": [
         "contrôle final : 8/10, pas assez bon pour sortir sans relecture",
         "phrase(s) vague(s) sans fait : « Chaque monument cache une histoire fascinante : abonne-toi p »",
         "relecture de Claude obligatoire avant toute sortie"
       ],
       "dossier": "data/controle_claude/zJLJctm0D6c",
-      "depuis": "2026-12-11T14:35:06Z"
+      "depuis": "2026-12-11T14:35:06Z",
+      "decide_le": "2026-12-11T15:53:50Z",
+      "note": "Short General Sherman « l'arbre survivant » (relecture 16 h 47, prévu ce soir 18 h 30) : fait faux « l'organisme vivant survit même aux violentes flammes de l'incendie de 2021 » (KNP Complex : l'arbre a été épargné, base enveloppée d'une couverture ignifuge et arrosée, les flammes n'ont touché qu'une petite partie de Giant Forest ; Wikipédia « left unharmed », Fox Weather, Yahoo) ; « Planté en Californie » (jamais planté) ; deux phrases sans aucun fait : la question « comment a-t-il traversé les millénaires sans jamais tomber ? » et la fin « Chaque monument cache une histoire fascinante » (relevée aussi par le code). Images : 0-9 s, sous « Le secret du General Sherman », un autre séquoia (Mariposa Grove, Yosemite, photo Dietmar Rabich), autre arbre et autre parc ; 41-44 s guérite de péage d'un parc (fichier « HFCA 1607_Fee Collection_028 ») sans rapport. Description : « le plus grand séquoia du monde » (le plus gros en volume ; le plus haut est Hyperion) et « survit aux pires incendies ». Voix non corrigeable : supprimée"
     },
-    "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nTu serais allé le voir ?",
     "temps_s": 218,
-    "neurones": 34
+    "neurones": 34,
+    "verrouillee": true,
+    "a_supprimer": true,
+    "supprimee": "2026-12-11T15:53:50Z"
   }
 ]
