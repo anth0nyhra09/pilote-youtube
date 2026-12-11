@@ -166,7 +166,11 @@ def _nombres(texte: str) -> list[tuple[str, str | None, int]]:
                     break
                 if toks[k] not in ("de", "d"):
                     break
-        out.append((_canon(val), unite, i))
+        canon = _canon(val)
+        if unite == "h" and k + 1 < len(toks) and re.fullmatch(r"[0-5]\d", toks[k + 1]):
+            # « 3 h 30 » est UNE durée : « en 3 heures » ne la confirme pas (Short Concorde refusé le 11/12)
+            canon, j = f"{canon}:{toks[k + 1]}", k + 2
+        out.append((canon, unite, i))
         i = max(j, i + 1)
     return out
 
@@ -200,7 +204,7 @@ def nombres_absents(phrases: list[str], sources: str) -> list[str]:
             if re.search(rf"\bdes {mot} d", plat) and mot not in src:
                 out.append(f"phrase {n} : « des {mot} de » ne figure pas dans les sources (donne le chiffre exact)")
         for val, unite, pos in _nombres(p):
-            v = float(val)
+            v = float(val.split(":")[0])
             if unite is None and v <= 12 and v == int(v):
                 continue  # « deux pilotes », « trois zones » : trop courant pour être vérifié ainsi
             if unite == "an" and toks[max(0, pos - 3):pos] == ["il", "y", "a"] and any(

@@ -48,8 +48,9 @@ ok("Concorde : phrase 5 sans fait refusée", any(x.startswith("phrase 5 : aucun 
 ok("Concorde : phrase 7 sans fait refusée", any(x.startswith("phrase 7 : aucun fait") for x in d), d)
 ok("Concorde : accroche, question et appel final jamais refusés pour absence de fait",
    not any(x.startswith(("phrase 1 : aucun", "phrase 2 : aucun", "phrase 8 : aucun")) for x in d), d)
-ok("Concorde : « 2 mars 1969 » et « trois heures » (3 h 30) acceptés",
-   not any(x.startswith(("phrase 3", "phrase 1 ")) for x in d), d)
+ok("Concorde : « 2 mars 1969 » accepté", not any(x.startswith("phrase 3") for x in d), d)
+# 16 h 47 : le Short Concorde 02_WoY0WqxM a été refusé pour « en 3 heures » (la source dit 3 h 30) : refusé aussi ici
+ok("Concorde : « trois heures » refusé (la source dit 3 h 30)", any(x.startswith("phrase 1 ") and "3 h" in x for x in d), d)
 
 d = faits.defauts_texte(["Le General Sherman pèse 1 200 tonnes.", "Son bois suffirait à bâtir des milliers de maisons.",
                          "Il pousse dans le parc de Sequoia depuis 2 200 ans.", "Abonne-toi."],
@@ -82,7 +83,8 @@ ok("écritures équivalentes acceptées (1 487 m³ / 1487 m3, 2,04 / 2.04, vingt
 
 # 2e audit 11/12 : ni faux refus sur les tournures courantes, ni nombres en lettres mal lus
 SRC = ("Le Concorde vole de 1976 à 2003, soit 27 ans de service. Michel-Ange naît en 1475 et peint la chapelle "
-       "Sixtine au XVIe siècle. Le 25 juillet 2000, un Concorde s'écrase. Bilan : 300 000 morts. 31 passagers.")
+       "Sixtine au XVIe siècle. Le 25 juillet 2000, un Concorde s'écrase. Bilan : 300 000 morts. 31 passagers. "
+       "Paris-New York en 3 h 30. Louis XIV.")
 for phrase, attendu, nom in (
         ("En 2003, c'est la fin du Concorde.", True, "« En 2003, c'est… » n'est pas « 2003 °C »"),
         ("Le 25 juillet 2000, jour noir pour Air France.", True, "« 2000, jour » n'est pas « 2000 jours »"),
@@ -92,7 +94,11 @@ for phrase, attendu, nom in (
         ("Il y a 551 ans naît Michel-Ange.", True, "« il y a 551 ans » calculé depuis 1475"),
         ("Trois cents morts.", False, "« trois cents » = 300 ≠ 300 000"),
         ("Trente et un passagers.", True, "« trente et un » = 31"),
-        ("Vingt-sept ans de service.", True, "« vingt-sept ans » = 27 ans")):
+        ("Vingt-sept ans de service.", True, "« vingt-sept ans » = 27 ans"),
+        ("Le Concorde relie Paris à New York en 3 heures.", False,
+         "« 3 heures » ≠ « 3 h 30 » de la source (Short Concorde 02_WoY0WqxM refusé à 16 h 47)"),
+        ("Le Concorde relie Paris à New York en 3 h 30.", True, "« 3 h 30 » = « 3 h 30 »"),
+        ("Le siècle de Louis XIV est celui du Concorde.", True, "« Le siècle » n'est pas « L siècle »")):
     d = faits.nombres_absents([phrase], SRC)
     ok("chiffres : " + nom, (not d) is attendu, d)
 ok("phrase vague vue AVANT la fabrication", any("vague" in d for d in faits.defauts_texte(
@@ -150,7 +156,7 @@ p = Pilote(CFG, SORTIE / "fiable", forcer=True)
 p._src = {"cle": "Concorde|None", "llm": SOURCE, "complet": SOURCE, "titre": "Concorde"}
 p.completer = lambda sujet, sc: sc
 appels: list[str] = []
-BON = ["Traverser l'Atlantique en trois heures semblait impossible avant l'arrivée du Concorde.",
+BON = ["Traverser l'Atlantique en 3 h 30 semblait impossible avant l'arrivée du Concorde.",
        "Comment cet avion supersonique a-t-il pu disparaître des pistes ?",
        "Le 2 mars 1969, le prototype décolle de Toulouse.",
        "En croisière, il vole à Mach 2,02 à 18 300 mètres d'altitude.",
