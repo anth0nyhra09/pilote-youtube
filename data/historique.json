@@ -2693,7 +2693,7 @@
     "type": "short",
     "date": "2026-12-11",
     "heure": "16:48",
-    "statut": "fabriquee",
+    "statut": "reserve",
     "jour_utc": "2026-12-11",
     "pour": "2026-12-11",
     "format": "avant_apres",
@@ -2716,15 +2716,19 @@
     "url": "https://youtube.com/shorts/02_WoY0WqxM",
     "heure_prevue": "2026-12-11T17:30:00Z",
     "controle_claude": {
-      "etat": "en_attente",
+      "etat": "refuse",
       "motifs": [
         "relecture de Claude obligatoire avant toute sortie"
       ],
       "dossier": "data/controle_claude/02_WoY0WqxM",
-      "depuis": "2026-12-11T15:53:49Z"
+      "depuis": "2026-12-11T15:53:49Z",
+      "decide_le": "2026-12-11T15:57:04Z",
+      "note": "Short Concorde « 3 heures pour traverser l'Atlantique » (relecture 16 h 47, fabriqué à 16 h 48 pour ce soir 18 h 30, 9/10 au contrôle final) : fait faux « Tu montes à bord en 1976 pour relier Paris à New York en 3 heures » (Paris-New York ouvert le 22/11/1977 ; en 1976 : Rio, Caracas, Washington ; vol d'environ 3 h 30) ; reprise mot pour mot du défaut refusé à 13 h 47 : « La consommation géante de kérosène avait déjà rendu son exploitation très déficitaire » (aucun fait précis, faux pour British Airways) ; « s'écrase à Gonesse avec 113 personnes » (109 à bord et 4 au sol) ; fin sans fait « Chaque grand exploit technologique a ses limites ». Images : 10 s puis 18-23 s, sous « 20 exemplaires sortent des usines » et « le 25 juillet 2000, le vol Air France 4590 », photo de 1900 du chantier du métro place de la Concorde (« Station Champs-Élysées… côté Concorde », Charles Maindron) : homonyme, sans rapport. Description : faute « Revors ». Voix non corrigeable : supprimée"
     },
-    "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nTu serais monté à bord ?",
     "temps_s": 351,
-    "neurones": 32
+    "neurones": 32,
+    "verrouillee": true,
+    "a_supprimer": true,
+    "supprimee": "2026-12-11T15:57:04Z"
   }
 ]
