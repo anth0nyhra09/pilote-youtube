@@ -1216,5 +1216,323 @@
   "agent": "controle_image",
   "type": "short",
   "remarque": "image rejetée : L'image 13 montre simplement le tronc du General Sherman sans rapport visuel direct avec l'enveloppement par une bâche ignifugée en 2021 mentionné dans la phrase."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase faux → Aucune affaire personnelle de Patrick Gache n'a été retrouvée au bord de la route après sa disparition."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase faux → Le jeune appelé a mystérieusement disparu sans laisser le moindre indice ni objet derrière lui."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → En mai 1981, Pascal Trevisan s'évapore brusquement sans laisser la moindre trace."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Quelques mois plus tard, en août 1981, Bernard Levacher disparaît à son tour sur les mêmes routes désertes de la Marne."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase faux → Les familles des disparus tentent de faire regrouper les fiches de recherches oubliées par les enquêteurs."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase faux → Les proches des victimes comprennent alors une vérité terrible."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase faux → Des affaires personnelles de Patrick Gache ont été retrouvées au bord de la route après sa disparition."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase faux → Le jeune appelé a mystérieusement disparu, ne laissant derrière lui que son sac abandonné sur le bas-côté."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Des affaires ont été recherchées suite à la disparition d'un appelé du contingent."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Le jeune appelé a mystérieusement disparu sans laisser de trace lors de son trajet."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_voix",
+  "type": "longue",
+  "remarque": "Mot manquant : 'mai' a été omis dans la phrase 'En mai 1981, Pascal Trevisan s'évapore...' (la voix dit 'En 1981')"
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Animaux ou clavier moderne sans rapport avec la justice."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Paysages de coucher de soleil trop génériques et sans lien."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Répétition d'images déjà utilisées dans les plans précédents."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Images de ville moderne ou tunnel anachroniques pour 1980."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Photos de tombes ou de rochers sans rapport direct."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Balançoire, sport ou bacon sans aucun rapport avec la victime."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Photos aériennes historiques de la Seconde Guerre mondiale non pertinentes."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Images de bureaux modernes avec technologie anachronique pour 2003."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Images de mer ou drapeau étranger sans rapport avec l'État."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Scènes de bureau modernes ne représentant pas une réforme institutionnelle."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Laboratoires scientifiques sans lien avec les unités de gendarmerie spécialisées."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Images d'animaux totalement hors sujet pour la police nationale."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucune image ne montre la disparition ni la Marne."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Scènes de bureau et smartphones modernes hors sujet."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Répétition d'archives et couloir délabré sans rapport direct."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Bouton avec texte incrusté interdit par la consigne."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Archives militaires étrangères du début du siècle inadaptées."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Visuels abstraits et festifs sans rapport avec l'armée."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Visages des soldats en arrière-plan fortement déformés."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Texte du tampon illisible et incohérent (gibberish)."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Texte sur le tableau noir déformé et sans sens."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Uniformes et casquettes non conformes (ressemblent à l'armée allemande ou soviétique)."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Inscriptions textuelles déformées et mal orthographiées sur le mobilier."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Le sujet est un homme alors que le texte demande une femme."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_final_long",
+  "type": "longue",
+  "remarque": "Anachronisme majeur en capture 4 : ordinateur moderne pour une affaire des années 80."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_final_long",
+  "type": "longue",
+  "remarque": "Trop d'images hors-sujet ou génériques (6, 7, 9) sans rapport avec Mourmelon."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_final_long",
+  "type": "longue",
+  "remarque": "Quota d'images d'ambiance largement dépassé (plus de 1/4)."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_final_long",
+  "type": "longue",
+  "remarque": "Style IA trop générique et peu réaliste pour un documentaire historique."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_final_long",
+  "type": "longue",
+  "remarque": "Les captures 5 et 8 sont hors-sujet : style IA générique type Sherlock Holmes sans rapport avec une affaire militaire française des années 80."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_final_long",
+  "type": "longue",
+  "remarque": "Trop d'images d'ambiance (1, 3, 6, 9), dépassant largement le quota autorisé de 25%."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_monetisation",
+  "type": "longue",
+  "remarque": "contenu_reutilise : 68 % des plans proviennent de banques d'images génériques (Pixabay/Pexels), ce qui dépasse le seuil de 50 % et risque de catégoriser la vidéo comme contenu répé"
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Elle parvient à appeler sa mère alors qu'elle lutte contre l'hypothermie."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Un destin hors du commun : abonne-toi pour découvrir le prochain."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Scène diurne avec pots de peinture, hors sujet pour une tempête nocturne en mer."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Pose sous-marine stylisée dénudée, hors sujet par rapport à une chute en mer en veste de quart."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Vidéo d'un chat levant la patte, totalement hors sujet."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Femme dans son lit, totalement déconnecté de la situation de détresse en mer."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Texte moderne en anglais 'CALLING JANE DOE' incohérent et artificiel."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Silhouette en montagne sous les étoiles, hors sujet maritime."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Image quasi totalement noire et illisible."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Montre un homme barbu au lieu de la navigatrice Florence Arthaud."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Montre des débris de naufrage de cargo inadaptés au sauvetage en mer d'une navigatrice."
  }
 ]

@@ -55,7 +55,7 @@
     "likes": 21,
     "commentaires": 7,
     "visibilite": "public",
-    "stats_le": "2026-12-10T20:57+00:00",
+    "stats_le": "2026-12-11T09:35+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
     "mots_cles": "Été 98, Coupe du monde 1998, Mondial 98, France 98",
@@ -86,7 +86,7 @@
     "likes": 28,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-10T20:57+00:00",
+    "stats_le": "2026-12-11T09:35+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
     "mots_cles": "Tour Eiffel, Gustave Eiffel, Exposition universelle 1889",
@@ -117,7 +117,7 @@
     "likes": 7,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-10T20:57+00:00",
+    "stats_le": "2026-12-11T09:35+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
     "mots_cles": "Gladiateur, Colisée, Rome antique, arène",
@@ -148,7 +148,7 @@
     "likes": 9,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-10T20:57+00:00",
+    "stats_le": "2026-12-11T09:35+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
     "mots_cles": "Black Friday 1961, Philadelphie, policier",
@@ -208,7 +208,7 @@
     "likes": 32,
     "commentaires": 3,
     "visibilite": "public",
-    "stats_le": "2026-12-10T20:57+00:00",
+    "stats_le": "2026-12-11T09:35+00:00",
     "wiki": "tunnel sous la manche",
     "synthetique": null,
     "pour_enfants": false,
@@ -286,7 +286,7 @@
     "likes": 4,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-10T20:57+00:00",
+    "stats_le": "2026-12-11T09:35+00:00",
     "wiki": "barrage de malpasset",
     "synthetique": null,
     "pour_enfants": false,
@@ -608,7 +608,7 @@
     "likes": 0,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-10T20:57+00:00",
+    "stats_le": "2026-12-11T09:35+00:00",
     "en_ligne_verifie": true,
     "synthetique": null,
     "pour_enfants": false,
@@ -680,7 +680,7 @@
     "likes": 1,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-10T20:57+00:00",
+    "stats_le": "2026-12-11T09:35+00:00",
     "synthetique": null,
     "pour_enfants": false,
     "envoi": "processed",
@@ -731,7 +731,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-10T20:57+00:00",
+    "stats_le": "2026-12-11T09:35+00:00",
     "duree_moy_s": 22,
     "retention_pct": 37.1,
     "abonnes_gagnes": 2,
@@ -835,7 +835,7 @@
     "traductions": false,
     "temps_s": 4394,
     "neurones": 3547,
-    "vues": 66,
+    "vues": 69,
     "likes": 1,
     "commentaires": 1,
     "visibilite": "public",
@@ -843,7 +843,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-10T20:57+00:00",
+    "stats_le": "2026-12-11T09:35+00:00",
     "en_ligne_verifie": true,
     "hashtag": "#FaitsCachesMontSaintMichel",
     "verrouillee": true,
@@ -891,7 +891,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-10T20:57+00:00",
+    "stats_le": "2026-12-11T09:35+00:00",
     "duree_moy_s": 26,
     "retention_pct": 62.8,
     "abonnes_gagnes": 0,
@@ -930,7 +930,7 @@
     "temps_s": 272,
     "neurones": 1910,
     "en_ligne_verifie": true,
-    "vues": 543,
+    "vues": 546,
     "likes": 18,
     "commentaires": 1,
     "visibilite": "public",
@@ -938,7 +938,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-10T20:57+00:00",
+    "stats_le": "2026-12-11T09:35+00:00",
     "duree_moy_s": 26,
     "retention_pct": 58.1,
     "abonnes_gagnes": 2,
@@ -1050,7 +1050,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-10T20:57+00:00",
+    "stats_le": "2026-12-11T09:35+00:00",
     "en_ligne_verifie": true,
     "hashtag": "#FaitsCachesNotreDameDeParis",
     "verrouillee": true,
@@ -1106,12 +1106,12 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-10T20:57+00:00",
+    "stats_le": "2026-12-11T09:35+00:00",
     "duree_moy_s": 20,
     "retention_pct": 50.1,
     "abonnes_gagnes": 3,
-    "vues_engagees": 411,
-    "minutes_regardees": 155.0
+    "vues_engagees": 409,
+    "minutes_regardees": 154.0
   },
   {
     "type": "short",
@@ -1153,11 +1153,11 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-10T20:57+00:00",
+    "stats_le": "2026-12-11T09:35+00:00",
     "duree_moy_s": 13,
     "retention_pct": 36.7,
     "abonnes_gagnes": 2,
-    "vues_engagees": 554,
+    "vues_engagees": 552,
     "minutes_regardees": 146.0
   },
   {
@@ -1422,7 +1422,7 @@
     "temps_s": 909,
     "neurones": 0,
     "en_ligne_verifie": true,
-    "vues": 1269,
+    "vues": 1271,
     "likes": 10,
     "commentaires": 1,
     "visibilite": "public",
@@ -1430,7 +1430,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-10T20:57+00:00",
+    "stats_le": "2026-12-11T09:35+00:00",
     "duree_moy_s": 26,
     "retention_pct": 71.4,
     "abonnes_gagnes": 1,
@@ -2293,7 +2293,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-10T20:57+00:00"
+    "stats_le": "2026-12-11T09:35+00:00"
   },
   {
     "type": "short",
@@ -2331,6 +2331,149 @@
     },
     "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nTu serais allé le voir ?",
     "temps_s": 158,
-    "neurones": 25
+    "neurones": 25,
+    "vues": 0,
+    "likes": 0,
+    "commentaires": 0,
+    "visibilite": "private",
+    "synthetique": null,
+    "pour_enfants": false,
+    "envoi": "processed",
+    "rejet": null,
+    "stats_le": "2026-12-11T09:35+00:00"
+  },
+  {
+    "type": "longue",
+    "date": "2026-12-11",
+    "heure": "09:16",
+    "statut": "bloquee",
+    "jour_utc": "2026-12-11",
+    "pour": "2026-12-10",
+    "format": "recit_documentaire",
+    "theme": "Disparus de Mourmelon",
+    "sujet": "Affaire des disparus de Mourmelon",
+    "signal": "Sujet numéro 1 des consultations Wikipédia France ce mois-ci avec 374 257 lectures.",
+    "serie": "Histoires vraies",
+    "modele": "mystere",
+    "wiki": "affaire des disparus de mourmelon",
+    "structure": "enquete_indices",
+    "voix": "Gemini Charon",
+    "note_voix": 10,
+    "musique": "Club Diver, Dentaneosuchus Hunt, Unlight",
+    "flash_abonnement_s": 25.6,
+    "duree": 620.842,
+    "plans": 169,
+    "chapitres": 7,
+    "chapitres_debuts": [
+      {
+        "t": 0,
+        "titre": "L'ombre du camp militaire"
+      },
+      {
+        "t": 62,
+        "titre": "Le motif des disparitions"
+      },
+      {
+        "t": 139,
+        "titre": "La piste d'une gendarmette"
+      },
+      {
+        "t": 241,
+        "titre": "La fausse piste du réseau"
+      },
+      {
+        "t": 312,
+        "titre": "Le contrôle de routine"
+      },
+      {
+        "t": 434,
+        "titre": "Le silence d'une institution"
+      },
+      {
+        "t": 522,
+        "titre": "Le scandale et l'héritage"
+      }
+    ],
+    "vraies_videos": 124,
+    "monetisation": {
+      "note": 6,
+      "constats": [
+        "titre corrigé : « 8 disparus à Mourmelon et le silence de la Grande Muette » → « L'affaire des disparus de Mourmelon : le poids du silence »",
+        "précision ajoutée à la description"
+      ]
+    },
+    "titre": "L'affaire des disparus de Mourmelon : le poids du silence",
+    "fiche": {
+      "promesse": "Comprendre comment huit disparitions mystérieuses au cœur d'un camp militaire ont été étouffées par l'armée jusqu'à la traque solitaire d'une gendarmette.",
+      "chapitres": [
+        "L'ombre du camp militaire",
+        "Le motif des disparitions",
+        "La piste d'une gendarmette",
+        "La fausse piste du réseau",
+        "Le contrôle de routine",
+        "Le silence d'une institution",
+        "Le scandale et l'héritage"
+      ],
+      "extraits": [
+        "4 février 1980, le soldat Patrick Gache, 19 ans, s'évapore à la sortie du camp militaire de Mourmelon. Il vient de quitter sa garnison pour une permission.",
+        "Entre 1981 et 1984, le même scénario macabre se répète avec une régularité effrayante autour du camp de Mourmelon. En mai 1981, Pascal Trevisan s'évapore brusquement sans laisser la moindre trace.",
+        "En 1985, une femme décide de briser ce silence obstiné. Les familles des disparus tentent de faire regrouper les fiches de recherches oubliées par les enquêteurs.",
+        "Au lieu de traquer un prédateur interne au camp, les autorités privilégient une explication nettement moins embarrassante pour l'institution. Les enquêteurs explorent l'hypothèse d'une filière de désertion clandestine organisée vers l'étranger.",
+        "9 août 1988, au petit matin, dans un coin isolé de Saône-et-Loire. Deux gendarmes en patrouille remarquent un camion aménagé stationné à l'écart, dans l'obscurité d'un chemin creux.",
+        "Dans le fourgon aménagé de Pierre Chanal, les gendarmes saisissent des carnets de bord minutieusement remplis. La comparaison de ces notes avec les dossiers d'instruction révèle une coïncidence systématique.",
+        "En 2003, après 15 ans d'une éprouvante bataille judiciaire, le procès de Pierre Chanal s'ouvre enfin à Reims. Dans la salle d'audience, les familles espèrent enfin briser plus de 20 ans de silence et d'impunité."
+      ],
+      "points": [
+        "4 février 1980, le soldat Patrick Gache, 19 ans, s'évapore à la sortie du camp militaire de Mourmelon. Il vient de quitter sa garnison pour une permission. Des affaires ont été recherchées suite à la disparition d'un appelé du contingent. Le jeune appelé a mystérieusement disparu sans laisser de trace lors de son trajet. Pourtant, sans mener la moi … n terrifiante hante désormais les familles des conscrits. Comment des hommes jeunes et entraînés peuvent-ils s'évanouir sans laisser le moindre indice ? Je suis le Gardien des Faits Cachés, et j'ouvre ce soir le dossier de cette ombre militaire. Mais alors que les dossiers s'entassent sur les bureaux, un détail anormal attire l'attention.",
+        "Entre 1981 et 1984, le même scénario macabre se répète avec une régularité effrayante autour du camp de Mourmelon. En mai 1981, Pascal Trevisan s'évapore brusquement sans laisser la moindre trace. Quelques mois plus tard, en août 1981, Bernard Levacher disparaît à son tour sur les mêmes routes désertes de la Marne. Rapidement, d'autres jeunes consc … ité. On ferme les dossiers administratifs les uns après les autres sans ordonner la moindre recherche. Les familles se retrouvent désemparées face au déni obstiné d'une hiérarchie inflexible. Le piège semble se refermer à jamais sur le secret des conscrits perdus. Jusqu'au jour où une femme décide d'ignorer la consigne de fermer les yeux.",
+        "En 1985, une femme décide de briser ce silence obstiné. Les familles des disparus tentent de faire regrouper les fiches de recherches oubliées par les enquêteurs. 7 jeunes hommes ont déjà disparu autour du camp militaire. Pour l'institution, ce sont de simples déserteurs sans valeur. Mais l'adjudante refuse cette explication simpliste. Sur une gran … assant pour le commandement. Ils refusent catégoriquement de transmettre ce document de travail aux juges d'instruction civils. L'analyse révolutionnaire de l'adjudante est immédiatement classée et oubliée. Le tueur conserve une liberté totale pour continuer sa traque. Pourtant, un nouvel indice surgit à des centaines de kilomètres de là.",
+        "Au lieu de traquer un prédateur interne au camp, les autorités privilégient une explication nettement moins embarrassante pour l'institution. Les enquêteurs explorent l'hypothèse d'une filière de désertion clandestine organisée vers l'étranger. Dans toute la région de Châlons-sur-Marne, les gendarmes passent au peigne fin les points de rassemblemen … il observe ces conscrits vulnérables qui cherchent un moyen de rentrer chez eux. Le piège reste grand ouvert, dans l'indifférence générale. En refusant de regrouper ces procédures, l'administration offre huit années d'impunité totale au suspect. Il faudra un simple contrôle nocturne sur une route secondaire pour faire basculer le mystère.",
+        "9 août 1988, au petit matin, dans un coin isolé de Saône-et-Loire. Deux gendarmes en patrouille remarquent un camion aménagé stationné à l'écart, dans l'obscurité d'un chemin creux. Le véhicule reste immobile, phares éteints, au milieu de la nuit. Les patrouilleurs s'avancent vers l'habitacle pour effectuer un simple contrôle de routine. Au volant  … autres victimes sont soigneusement conservés dans l'habitacle. Les faits rattrapent enfin l'adjudant-chef après des années de soupçons étouffés. Avec la découverte des objets retrouvés dans le camion, la traque prend soudain un tournant décisif. Le suspect est enfin démasqué, et l'armée doit désormais faire face à ses propres manquements.",
+        "Dans le fourgon aménagé de Pierre Chanal, les gendarmes saisissent des carnets de bord minutieusement remplis. La comparaison de ces notes avec les dossiers d'instruction révèle une coïncidence systématique. Chaque disparition d'appelé à Mourmelon correspond exactement aux jours de permission ou de service de l'adjudant-chef. De 1980 à 1987, l'empl … e des indices découverts. L'homme ne concédera jamais la moindre explication sur les objets retrouvés en sa possession. Les enquêteurs mesurent la froideur absolue de ce profil face à l'accumulation des scellés. En observant ces cartes de patrouille, une question brûlante demeure : comment a-t-il pu agir pendant 8 ans sans être inquiété ?",
+        "En 2003, après 15 ans d'une éprouvante bataille judiciaire, le procès de Pierre Chanal s'ouvre enfin à Reims. Dans la salle d'audience, les familles espèrent enfin briser plus de 20 ans de silence et d'impunité. Elles exigent des réponses concrètes sur le sort de leurs enfants évaporés aux abords du camp militaire. Sauf que le 15 octobre 2003, au q … rvent le souvenir amer d'une institution qui a préféré nier l'évidence plutôt que de protéger ses hommes. Je referme la séquence de ce chapitre pour vous préparer une autre enquête aux résonances tout aussi troublantes. Selon vous, les failles des enquêtes militaires de l'époque auraient-elles pu être évitées dès la première disparition ?"
+      ]
+    },
+    "raison": "Les captures 5 et 8 sont hors-sujet : style IA générique type Sherlock Holmes sans rapport avec une affaire militaire française des années 80.; Trop d'images d'ambiance (1, 3, 6, 9), dépassant largement le quota autorisé de 25%.; capture(s) [5, 8] sans rapport avec le sujet; trop d'images d'ambiance",
+    "temps_s": 4742,
+    "neurones": 4164
+  },
+  {
+    "type": "short",
+    "date": "2026-12-11",
+    "heure": "10:35",
+    "statut": "fabriquee",
+    "jour_utc": "2026-12-11",
+    "pour": "2026-12-11",
+    "format": "fait_choc",
+    "theme": "histoire",
+    "sujet": "Florence Arthaud",
+    "signal": "Pic d'intérêt massif avec 547 823 lectures Wikipédia ce mois-ci.",
+    "serie": "Le fait caché du jour",
+    "modele": "destin",
+    "wiki": "florence arthaud",
+    "titre_ecran": "Florence Arthaud : le miracle",
+    "voix": "Gemini Charon",
+    "note_voix": 10,
+    "images": 18,
+    "vraies_videos": 0,
+    "musique": "Stormfront",
+    "duree": 38.151,
+    "plans": 18,
+    "titre": "Quand Florence Arthaud survit en pleine mer 🌊",
+    "video_id": "LouD2792gK0",
+    "url": "https://youtube.com/shorts/LouD2792gK0",
+    "heure_prevue": "2026-12-11T17:30:00Z",
+    "controle_claude": {
+      "etat": "en_attente",
+      "motifs": [
+        "contrôle final : 8/10, pas assez bon pour sortir sans relecture",
+        "relecture de Claude obligatoire avant toute sortie"
+      ],
+      "dossier": "data/controle_claude/LouD2792gK0",
+      "depuis": "2026-12-11T09:45:39Z"
+    },
+    "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nTu serais resté calme ?",
+    "temps_s": 627,
+    "neurones": 3155
   }
 ]
