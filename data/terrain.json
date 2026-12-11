@@ -1534,5 +1534,143 @@
   "agent": "controle_image",
   "type": "short",
   "remarque": "image rejetée : Montre des débris de naufrage de cargo inadaptés au sauvetage en mer d'une navigatrice."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase faux → Florence, 1504, un jeune sculpteur nommé Michel-Ange achève son monumental David."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Son immense bloc de marbre, le David, présente une anatomie saisissante et détaillée."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase faux → Des récits rapportent ses méthodes exigeantes et son souci constant de la perfection."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Comment le sculpteur a-t-il atteint une telle maîtrise artistique ?"
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → D'abord, son étude minutieuse de l'anatomie humaine."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Mais pour comprendre comment ses statues respirent la vie, il faut se tourner vers ses années d'apprentissage à Florence."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre des débris de bois et de carton au sol et non un Concorde ou sa traversée de l'Atlantique."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre deux touristes posant devant un Concorde, pas le musée ou l'avion seul."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un avion Tupolev (Aeroflot) sur un terrain herbeux, et non l'intérieur d'une cabine du Concorde."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un musée avec divers avions (dont un Trident et un autre jet), ce n'est pas le premier vol du prototype à Toulouse en 1969."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image est un collage composite totalement hors sujet montrant des hommes politiques, un hôtel new-yorkais de nuit et la station spatiale internationale."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un Concorde en phase d'atterrissage, ce qui ne correspond pas au comptoir de billets British Airways demandé."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image ne montre pas un Concorde mais un bâtiment moderne et un jardin."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image est un collage inadéquat montrant des hommes politiques, une rue la nuit et des scènes sans rapport avec le ravitaillement du Concorde."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un Concorde en train de décoller, ce qui ne correspond pas au comptoir de billets British Airways demandé."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un Boeing quadrimacteur classique (Air France ou similaire) et non l'accident du Concorde."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un parc urbain avec des arbres en automne et un gratte-ciel, aucun lien visuel avec le Concorde."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un avion à turbopropulseurs à hélices au sol et non une piste vide ou un Concorde."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image 0 montre de la vaisselle avec des tasses et des assiettes, sans rapport avec le Concorde."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image 8 est un collage composite contenant des images politiques sans rapport avec le Concorde ou son ravitaillement."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image 9 montre des gratte-ciels de New York avec un petit bateau, pas un comptoir de billet British Airways Concorde."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image 10 montre un petit avion jaune de type militaire au-dessus d'un lac, complètement hors sujet par rapport au Concorde."
+ },
+ {
+  "date": "2026-12-11",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image 13 montre des avions militaires en plein ravitaillement en vol, totalement hors sujet pour une piste d'aéroport vide."
  }
 ]
