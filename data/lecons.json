@@ -111,11 +111,25 @@
       "source": "Claude, relecture du 09/12 (directive 16)"
     },
     {
-      "regle": "Short sur un sujet d'époque (avant 1990) : UNIQUEMENT des photos d'archive Wikimedia Commons, une recherche « commons » par plan avec un nom propre lié à la phrase (personne + année, lieu exact, titre du film, modèle exact d'avion, de navire ou de char) ; jamais d'image IA (faux visage d'une personne réelle, faux char, faux paquebot) ni de vidéo de banque. Trop peu de photos justes = pas de Short, jamais de remplissage.",
+      "regle": "Short sur un sujet d'époque (avant 1990) OU sur un fait réel daté, même récent (naufrage de 2011, crash de 2000 : « SUJET HISTORIQUE » dans la demande, depuis le 11/12) : UNIQUEMENT des photos d'archive Wikimedia Commons, une recherche « commons » par plan avec un nom propre lié à la phrase (personne + année, lieu exact, titre du film, modèle exact d'avion, de navire ou de char) ; jamais d'image IA (faux visage d'une personne réelle, faux char, faux paquebot) ni de vidéo de banque. Trop peu de photos justes = pas de Short, jamais de remplissage.",
       "pour": "directeur_artistique",
       "preuve": "10/12 : Shorts Louis XVI i7YSIkzVJPM et Jean Gabin hiirSdFALrU refusés à la relecture (100 % d'images IA : faux Louis XVI, faux Gabin, char générique, paquebot moderne, marquise « Cinema Paradiso ») ; le seul Short entièrement en archives Commons (z2OCDatjmT8, 09/12) avait 22 images sur 22 justes.",
       "depuis": "2026-12-10",
       "source": "Claude, relecture du 10/12 (directive 16)"
+    },
+    {
+      "regle": "Short : un chiffre (durée, quantité, record) n'entre dans le texte que s'il est donné tel quel par la source principale (article Wikipédia français, site officiel) ; sources en désaccord = pas de chiffre, la date seule. Jamais d'ordre de grandeur gonflé (« des milliers » pour 120), jamais d'adjectif démenti par un fait (eau « glaciale » à 18 °C), jamais de geste inventé (« soudain elle sent un objet dur dans sa poche »). Titre exact : « le plus gros » n'est pas « le plus grand ».",
+      "pour": "scenariste",
+      "preuve": "11/12 : Shorts Florence Arthaud LouD2792gK0 (« 3 heures et 20 minutes » pour environ 1 h 30 à 2 h dans l'eau ; « eau glaciale » à 18 °C), General Sherman -dWkmWWs1-o (« des milliers de maisons » ; NPS : 120) et Concorde n7XoI4cj2UA refusés à la relecture de 10 h 47.",
+      "depuis": "2026-12-11",
+      "source": "Claude, relecture du 11/12 (directive 16)"
+    },
+    {
+      "regle": "Vérification d'un Short : contrôler CHAQUE chiffre et chaque superlatif contre la source (durée, volume, nombre, « le plus grand ») ; un chiffre absent de la source ou contredit, un ordre de grandeur exagéré ou un adjectif démenti par un fait (eau « glaciale » à 18 °C) = phrase à réécrire avec le chiffre sourcé, ou à supprimer.",
+      "pour": "verificateur",
+      "preuve": "11/12 : Shorts Florence Arthaud LouD2792gK0 (« 3 heures et 20 minutes » pour environ 1 h 30 à 2 h dans l'eau ; « eau glaciale » à 18 °C), General Sherman -dWkmWWs1-o (« des milliers de maisons » ; NPS : 120) et Concorde n7XoI4cj2UA refusés à la relecture de 10 h 47.",
+      "depuis": "2026-12-11",
+      "source": "Claude, relecture du 11/12 (directive 16)"
     }
   ]
 }

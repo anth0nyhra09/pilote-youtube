@@ -112,6 +112,16 @@ for t in ["Pomp\u00e9i en 79", "L\u2019\u00c9gypte des pharaons", "Les Vikings",
     verifie(securite.est_historique(t, "", ""), f"historique : {t}")
 for t in ["Le naufrage a fait 1500 morts", "Un chantier de 1200 ouvriers", "Le viaduc de Millau en 2004"]:
     verifie(not securite.est_historique(t, "", ""), f"pas historique : {t}")
+# 11/12 : Short sur un fait r\u00e9el dat\u00e9, m\u00eame r\u00e9cent = photos d'archive seules (jamais une fausse personne r\u00e9elle en IA)
+for args in [("Florence Arthaud", "29 octobre 2011, au large du Cap Corse"), ("Concorde", "Paris et Londres, de 1976 \u00e0 2003"),
+             ("Concorde", "Gonesse, 25 juillet 2000"), ("Le D\u00e9barquement", "Normandie, 1944"), ("Les Vikings", ""), ("La Coupe du monde", "France, années 90")]:
+    verifie(securite.archives_seules(*args), f"archives seules : {args}")
+for args in [("General Sherman (arbre)", "Giant Forest, parc national de Sequoia, Californie"),
+             ("Le naufrage", "2000 morts en mer"), ("Le budget", "2024 euros par an"), ("La Lune", "l'an 2050"), ("Le record", "il y a 2000 ans"), ("La foule", "2000 spectateurs"), ("Le prix", "2000 €"),
+             ("Les flamants roses", "")]:
+    verifie(not securite.archives_seules(*args), f"pas archives seules : {args}")
+# est_historique inchang\u00e9 : un sujet de 2011 reste \u00ab r\u00e9cent \u00bb pour le blocage des sujets r\u00e9cents (risque_sujet)
+verifie(not securite.est_historique("Florence Arthaud", "29 octobre 2011"), "2011 reste r\u00e9cent pour est_historique")
 verifie("SUJET SENSIBLE" in securite.texte_cadre({"sujet": "D\u00e9barquement 1944 : le pi\u00e8ge d\u2019Hitler"}), "texte_cadre pour un sujet de guerre")
 verifie(securite.texte_cadre({"sujet": "Le viaduc de Millau"}) == "", "texte_cadre vide pour un sujet courant")
 

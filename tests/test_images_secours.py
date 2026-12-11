@@ -231,6 +231,14 @@ verifie("sujet d'époque : plans avec « commons » sans « prompt » gardés (1
 demandes_da.clear()
 fabrique(16, script=MODERNE)
 verifie("sujet moderne : pas de consigne SUJET HISTORIQUE", bool(demandes_da) and "SUJET HISTORIQUE" not in demandes_da[0])
+# 11/12 (Short Florence Arthaud 2011 refusé : fausse Florence Arthaud dessinée par l'IA) : fait réel daté RÉCENT = archives
+demandes_da.clear()
+ia_dispo[0] = True
+RECENT = {"phrases": phrases, "epoque_lieu": "Gonesse, 25 juillet 2000", "titre_ecran": "Concorde"}
+imgs = fabrique(16, script=RECENT)
+verifie("fait réel daté de 2000 : consigne SUJET HISTORIQUE, aucune image IA, 16 photos d'archive",
+        bool(demandes_da) and "SUJET HISTORIQUE" in demandes_da[0] and not appels_ia
+        and isinstance(imgs, list) and len(imgs) == 16 and all(x.get("archive") for x in imgs))
 p._ask = ask
 
 imgs = fabrique(16, script=MODERNE)

@@ -873,11 +873,15 @@ class Pilote:
 
         phrases = script["phrases"]
         # audit 06/12 : sujet d'époque = jamais de vidéo de stock pour une scène datée (la banque est moderne) ;
-        # 10/12 : ni aucune image IA (voir gen_historique)
-        historique = securite.est_historique(sujet.get("sujet"), script.get("epoque_lieu"))
+        # 10/12 : ni aucune image IA (voir gen_historique) ; 11/12 : de même pour un fait réel daté récent (archives_seules)
+        # (jamais moins strict qu'avant : un sujet d'époque au sens d'est_historique le reste)
+        historique = (securite.est_historique(sujet.get("sujet"), script.get("epoque_lieu"))
+                      or securite.archives_seules(sujet.get("sujet"), sujet.get("angle"), script.get("epoque_lieu"),
+                                                  script.get("titre_ecran")))
         demande_da = (f"Format : {sujet['format']}\nÉpoque/lieu : {script.get('epoque_lieu', '')}\nScript :\n"
                       + "\n".join(f"{i}. {p}" for i, p in enumerate(phrases, 1))
-                      + ("\n\nSUJET HISTORIQUE : photos d'archive Wikimedia Commons UNIQUEMENT. Donne « commons » "
+                      + ("\n\nSUJET HISTORIQUE (époque ou fait réel daté) : photos d'archive Wikimedia Commons "
+                         "UNIQUEMENT. Donne « commons » "
                          "(recherche avec un nom propre lié à la phrase) pour CHAQUE image ; « stock » vide."
                          if historique else ""))
 

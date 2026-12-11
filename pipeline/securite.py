@@ -17,6 +17,7 @@ Trois barrières de CODE (gratuites, sans IA), en plus de celles de l'IA :
 """
 from __future__ import annotations
 
+import datetime as dt
 import re
 import unicodedata
 
@@ -141,6 +142,24 @@ def est_historique(*textes) -> bool:
     if any(int(a) <= 1989 for a in _ANNEE.findall(t)):
         return True
     return bool(_EPOQUE.search(t))
+
+
+# même règle que _ANNEE (une année qui quantifie ne compte pas), pour les années 1000-2099
+# (audit 11/12 : quantités en plus, propres à cette règle : « 2000 kg », « il y a 2000 ans », « 2000 spectateurs »)
+_ANNEE_RECENTE = re.compile(_ANNEE.pattern.replace("(1[0-9]{3})", "((?:1[0-9]|20)[0-9]{2})", 1)
+                            .replace(r"(?!\s*(?:", r"(?!\s*(?:kg\b|m3\b|ans\b|spectateurs?|points?\b|fois\b|%|\$|", 1))
+_DECENNIE_RECENTE = re.compile(r"\bannees (?:90|2000|2010|2020)\b")
+
+
+def archives_seules(*textes) -> bool:
+    """Short illustré UNIQUEMENT par des photos d'archive Wikimedia (jamais d'image IA ni de banque) : sujet d'époque
+    OU fait réel DATÉ jusqu'à aujourd'hui (une année dans le sujet ou l'époque/lieu). 11/12 : Short Florence Arthaud
+    (naufrage de 2011) refusé avec une fausse Florence Arthaud dessinée par l'IA ; Concorde (2000) et Jean Gabin avant
+    lui. Fonction distincte d'est_historique, qui décide aussi quels sujets récents sont bloqués (risque_sujet)."""
+    t = _norm(*(str(x or "").replace("€", " euros") for x in textes))
+    if _EPOQUE.search(t) or _DECENNIE_RECENTE.search(t):
+        return True
+    return any(int(a) <= dt.date.today().year for a in _ANNEE_RECENTE.findall(t))
 
 
 # Mots de requête de stock qui désignent une scène d'ÉPOQUE : la banque ne montre que du moderne, des jouets, des

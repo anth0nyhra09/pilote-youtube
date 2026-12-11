@@ -69,7 +69,7 @@
 11. **Sécurité des sujets et des images** (`pipeline/securite.py`, `tests/test_securite.py`) : sujets non monétisables
     (armes, drogue, terrorisme, suicide, sexe, torture, négationnisme) écartés avant le choix ; sujets « à cadre »
     (Hitler, guerre, génocide) gardés avec cadre éducatif ; sujet d'avant 1990 = archives Wikimedia, jamais de vidéo de
-    banque pour une scène datée ; **Short d'époque = photos Commons seules, aucune image IA** (10/12, `gen_historique`,
+    banque pour une scène datée ; **Short d'époque ou sur un fait réel daté, même récent = photos Commons seules, aucune image IA** (10/12 et 11/12, `gen_historique`, `securite.archives_seules`,
     `tests/test_images_secours.py` ; les longues restent à traiter). Tout nouveau mot de risque s'ajoute avec son test.
 12. **Sujet sensible = contrôle de CLAUDE obligatoire avant publication** (`pipeline/sensibles.py`) : la vidéo reste en
     PRIVÉ sans date (`controle_claude.etat = "en_attente"`). Quand Anthony écrit « contrôle », ou à chaque session et

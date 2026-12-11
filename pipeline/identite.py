@@ -68,8 +68,11 @@ def lecons_texte(pour: str = "tous") -> str:
               and (pour == "tous" or r.get("pour", "tous") in proches)]
     if not regles:
         return ""
-    return ("Carnet de leçons (règles apprises, à respecter absolument) :\n- "
-            + "\n- ".join(r["regle"] for r in regles[-25:]))[:3000]
+    textes = [r["regle"] for r in regles[-25:]]
+    tete = "Carnet de leçons (règles apprises, à respecter absolument) :\n- "
+    while len(textes) > 1 and len(tete + "\n- ".join(textes)) > 3000:
+        textes.pop(0)  # audit 11/12 : trop long → on retire les plus ANCIENNES, jamais les leçons du jour
+    return (tete + "\n- ".join(textes))[:3000]
 
 
 AGENTS_SUJETS = {"veilleur", "veilleur_long", "programmateur", "programmateur_long", "programmateur_satellite"}
