@@ -2492,7 +2492,7 @@
     "type": "longue",
     "date": "2026-12-11",
     "heure": "10:58",
-    "statut": "fabriquee",
+    "statut": "reserve",
     "jour_utc": "2026-12-11",
     "pour": "2026-12-10",
     "format": "comment_ca_marche",
@@ -2573,7 +2573,7 @@
     "hashtag": "#FaitsCachesMichelAnge",
     "heure_prevue": "2026-12-11T16:30:00Z",
     "controle_claude": {
-      "etat": "en_attente",
+      "etat": "refuse",
       "motifs": [
         "contrôle final IA impossible",
         "contrôle monétisation impossible",
@@ -2581,11 +2581,12 @@
         "relecture de Claude obligatoire avant toute sortie"
       ],
       "dossier": "data/controle_claude/x9IjH9VrOOI",
-      "depuis": "2026-12-11T11:08:27Z"
+      "depuis": "2026-12-11T11:08:27Z",
+      "decide_le": "2026-12-11T12:51:04Z",
+      "note": "Longue Michel-Ange « techniques interdites » (relecture 13 h 47, refaite pour le 10/12) : images hors sujet sur toute la vidéo : Colisée de Rome vu du ciel, Theatinerkirche de Munich (église baroque du XVIIe s.) répétée sur une trentaine de captures, puis le Gardien seul ; aucun David, aucune chapelle Sixtine, aucune carrière de Carrare. Texte inventé ou faux : « imperfections… pièges tendus aux experts », « les critiques de l'époque s'acharnaient », « quitte à mentir sur sa provenance » (jamais traité), non finito « pour gagner du temps », « coups de ciseau invisibles sous les bras du David confirment un calcul géométrique », « les musées d'art moderne » (le David est à la Galleria dell'Accademia), scène inventée « il est minuit… odeur de putréfaction », « il refuse toute aide extérieure » (il avait des assistants), « endommager durablement ses yeux » ; contradiction « il aurait pu observer des dissections » puis « Vasari confirme cette obsession… nocturne » ; deux phrases répétées à la fin du chapitre 2 et au début du chapitre 3 ; phrases molles (« il travaillait avec application », « surface considérable ») ; titre « techniques interdites » non tenu. Contrôle final IA et monétisation impossibles. Non corrigeable : supprimée"
     },
     "miniature": true,
     "sous_titres": true,
-    "commentaire_en_attente": "",
     "temps_s": 4204,
     "neurones": 358,
     "vues": 0,
@@ -2596,13 +2597,16 @@
     "pour_enfants": false,
     "envoi": "uploaded",
     "rejet": null,
-    "stats_le": "2026-12-11T11:08+00:00"
+    "stats_le": "2026-12-11T11:08+00:00",
+    "verrouillee": true,
+    "a_supprimer": true,
+    "supprimee": "2026-12-11T12:51:04Z"
   },
   {
     "type": "short",
     "date": "2026-12-11",
     "heure": "12:08",
-    "statut": "fabriquee",
+    "statut": "reserve",
     "jour_utc": "2026-12-11",
     "pour": "2026-12-11",
     "format": "avant_apres",
@@ -2625,16 +2629,20 @@
     "url": "https://youtube.com/shorts/h7UeKQcFLt8",
     "heure_prevue": "2026-12-11T17:30:00Z",
     "controle_claude": {
-      "etat": "en_attente",
+      "etat": "refuse",
       "motifs": [
         "contrôle final : 8/10, pas assez bon pour sortir sans relecture",
         "relecture de Claude obligatoire avant toute sortie"
       ],
       "dossier": "data/controle_claude/h7UeKQcFLt8",
-      "depuis": "2026-12-11T11:11:43Z"
+      "depuis": "2026-12-11T11:11:43Z",
+      "decide_le": "2026-12-11T12:51:04Z",
+      "note": "Short Concorde « la fin du vol supersonique » (relecture 13 h 47, prévu ce soir 18 h 30) : fait faux « la fin de ses vingt ans de service » (service commercial du 21/01/1976 à 2003, soit 27 ans ; 24 ans au moment de l'accident de juillet 2000) ; phrase sans aucun fait précis et en partie fausse « sa consommation excessive rend rapidement son exploitation lourdement déficitaire » (British Airways l'exploitait avec bénéfice dès les années 1980) ; « en croisière Mach 2,04 » (2,04 = vitesse maximale, croisière Mach 2,02) et « pour battre tous les records » vague ; « en trois heures » arrondi (3 h 30 environ). Images : Commons, Concorde partout, sauf 35-38 s : Tupolev Tu-144 de Sinsheim (bande bleue Aeroflot) sous « aucun avion de ligne ne dépasse le mur du son ». Voix non corrigeable : supprimée"
     },
-    "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nTu serais monté à bord ?",
     "temps_s": 173,
-    "neurones": 33
+    "neurones": 33,
+    "verrouillee": true,
+    "a_supprimer": true,
+    "supprimee": "2026-12-11T12:51:04Z"
   }
 ]
