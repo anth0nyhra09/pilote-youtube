@@ -110,6 +110,8 @@ def jours_vides(cfg: dict, histo: list[dict], type_video: str, maintenant: dt.da
 
 # ------------------------------------------------------------------ rab des quotas gratuits
 def modeles_epuises(fenetre: str, dossier: Path | None = None) -> set[str]:
+    from .gemini import epuises_actifs
+
     morts: set[str] = set()
     for f in sorted((dossier or DATA / "quotas").glob("*.json")):
         try:
@@ -117,7 +119,7 @@ def modeles_epuises(fenetre: str, dossier: Path | None = None) -> set[str]:
         except Exception:  # noqa: BLE001
             continue
         if q.get("fenetre") == fenetre:
-            morts |= set(q.get("epuises") or [])
+            morts |= epuises_actifs(q)
     return morts
 
 

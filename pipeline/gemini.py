@@ -21,6 +21,26 @@ MIME = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png",
         ".wav": "audio/wav", ".mp3": "audio/mp3"}
 
 
+# 12/12 : un 429 « du jour » ne vaut pas jusqu'au lendemain. Les 5 bons modèles « épuisés » entre 9 h 46 et 10 h 35
+# répondaient tous à 12 h 02 (outil modeles) : on les réessaie après ce délai au lieu de perdre la journée.
+REPRISE_APRES_H = 2
+
+
+def epuises_actifs(q: dict, maintenant=None) -> set[str]:
+    """Modèles d'un fichier de quotas signalés épuisés depuis moins de REPRISE_APRES_H heures."""
+    import datetime as _dt
+
+    maintenant = maintenant or _dt.datetime.now(_dt.timezone.utc)
+    depuis, actifs = q.get("epuises_a") or {}, set()
+    for m in q.get("epuises") or []:
+        try:
+            if maintenant - _dt.datetime.fromisoformat(depuis[m]) < _dt.timedelta(hours=REPRISE_APRES_H):
+                actifs.add(m)
+        except (KeyError, TypeError, ValueError):
+            continue
+    return actifs
+
+
 class Gemini:
     def __init__(self, cfg: dict, compteur: Compteur):
         self.cfg = cfg
@@ -71,7 +91,7 @@ class Gemini:
                     continue
                 if f == self._fichier_quotas():
                     self.quotas = {**self.quotas, **q}
-                self.morts |= set(q.get("epuises") or [])
+                self.morts |= epuises_actifs(q)
             if self.morts:
                 log(f"  gardien des quotas : déjà épuisés aujourd'hui → {', '.join(sorted(self.morts))}")
         except Exception as e:  # noqa: BLE001
@@ -91,6 +111,10 @@ class Gemini:
                 if epuise:
                     if model not in self.quotas["epuises"]:
                         self.quotas["epuises"].append(model)
+                    import datetime as _dt
+
+                    self.quotas.setdefault("epuises_a", {})[model] = _dt.datetime.now(_dt.timezone.utc).isoformat(
+                        timespec="seconds")
                 else:
                     self.quotas["appels"][model] = self.quotas["appels"].get(model, 0) + 1
                 sur_disque(self._fichier_quotas()).write_text(json.dumps(self.quotas, ensure_ascii=False, indent=1),
@@ -142,7 +166,8 @@ class Gemini:
                 raise QuotaEpuise(f"{model} : recherche Google refusée ({raison})")
             if r.status_code == 429:
                 if "PerDay" in txt or "per day" in txt.lower() or "limit: 0" in txt:
-                    raise QuotaEpuise(f"{model} : quota gratuit du jour épuisé")
+                    detail = re.findall(r'"quota(?:Id|Value)":\s*"([^"]+)"', r.text)[:4]  # 12/12 : quel quota ?
+                    raise QuotaEpuise(f"{model} : quota gratuit du jour épuisé ({' '.join(detail) or 'non précisé'})")
                 m = re.search(r'"retryDelay":\s*"(\d+)', txt)
                 attente = min(int(m.group(1)) + 2 if m else 20 * (essai + 1), 70)
                 log(f"  ⏳ {model} : limite par minute, pause {attente}s")

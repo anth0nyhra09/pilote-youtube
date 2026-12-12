@@ -530,3 +530,7 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - Corrections : délai 300 s et demande jamais renvoyée (`gemini._post`) ; aucun lancement sans modèle fort (`orchestre.creneau`) ; longue d'époque : un fichier proposé à un seul plan, réserve d'archives qui nomment le sujet (`medias.reservoir`, 2 tours), tout fichier passe au contrôle avant usage (plus de secours non regardé), verdict accepté seulement pour un plan montré, vignette absente = fichier écarté ; plans de 3,5 à 6,5 s après la 1re minute (`config.yaml → longue.plan_archives`) ; outil `modeles` : essaie aussi les gemini-4.
 - Vérifié : `tests/test_quotas_et_reserve.py` (reproduit la panne du jour), 2 relectures du code par un sous-agent.
 - **À juger à la prochaine longue d'époque** : la recherche Commons réelle n'est pas testable d'ici (réseau) et le rythme plus lent se voit à l'écran.
+
+## 12/12 (12 h) — Les quotas « épuisés » ne l'étaient pas pour la journée
+- Outil `modeles` à 12 h 02 : les 5 bons modèles signalés « épuisés pour la journée » entre 9 h 46 et 10 h 35 répondent tous, ainsi que `gemini-4-hydrogen` (offre gratuite). Cause exacte du 429 non connue (le détail n'était pas noté).
+- Corrections : un signalement « épuisé » expire après 2 h (`gemini.epuises_actifs`, lu aussi par le calendrier) ; le 429 note désormais le nom du quota ; `gemini-4-hydrogen` ajouté en dernier des modèles forts (`config.yaml`).

@@ -6,10 +6,12 @@ renvoyés après 150 s) : python tests/test_quotas_et_reserve.py
 from __future__ import annotations
 
 import contextlib
+import datetime as dt
 import io
 import os
 import shutil
 import sys
+import tempfile
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
@@ -18,7 +20,7 @@ os.environ["PILOTE_MOCK"] = "1"
 
 import requests  # noqa: E402
 
-from pipeline import gemini, medias, mock  # noqa: E402
+from pipeline import calendrier, gemini, medias, mock  # noqa: E402
 from pipeline.config import ROOT, Compteur, load_config  # noqa: E402
 from pipeline.longue import PiloteLong  # noqa: E402
 from pipeline.orchestre import Pilote, chemin_historique  # noqa: E402
@@ -73,6 +75,21 @@ with contextlib.redirect_stdout(io.StringIO()):
     creneau = p.creneau()
 verifie(creneau == 0, "une demande « forcer » reste exécutée")
 shutil.rmtree(ROOT / "sortie" / "test_reserve_creneau", ignore_errors=True)
+
+# 2 ter. un signalement « épuisé » expire : le 12/12 les mêmes modèles répondaient 1 h 30 plus tard
+maintenant = dt.datetime(2026, 12, 12, 11, 0, tzinfo=dt.timezone.utc)
+q = {"epuises": ["a", "b", "c"], "epuises_a": {"a": "2026-12-12T08:30:00+00:00", "b": "2026-12-12T10:00:00+00:00"}}
+verifie(gemini.epuises_actifs(q, maintenant) == {"b"}, "épuisé depuis moins de 2 h = écarté ; plus vieux = réessayé")
+ecrit = gemini.Gemini(CFG, Compteur(10000))
+vrai_mode_g, gemini.mock_mode = gemini.mock_mode, lambda: False
+with tempfile.TemporaryDirectory() as d:
+    ecrit._fichier_quotas = lambda: Path(d) / "essai.json"
+    try:
+        ecrit._noter("gemini-test", epuise=True)
+        relu = calendrier.modeles_epuises(ecrit.quotas["fenetre"], Path(d))
+    finally:
+        gemini.mock_mode = vrai_mode_g
+verifie(relu == {"gemini-test"}, f"un épuisement noté est daté et relu par le calendrier ({relu})")
 
 # 2 bis. la réserve réelle (sans simulation) : page après page, sans les fichiers déjà pris
 vrai_commons, vrai_mode, pages = medias.commons, medias.mock_mode, []
