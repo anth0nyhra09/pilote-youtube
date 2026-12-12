@@ -259,8 +259,10 @@ def cmd_modeles() -> int:
             break
     exclus = ("tts", "image", "live", "audio", "embedding", "robotics", "computer-use", "veo", "imagen", "lyria",
               "learnlm", "gemma", "aqa", "nano", "exp")
-    texte = [n for n in noms if "flash" in n and not any(x in n for x in exclus)]
-    a_essayer = list(dict.fromkeys(load_config()["modeles"]["texte"] + texte))[:14]
+    # 12/12 : les modèles sans « flash » dans leur nom (gemini-4-hydrogen…) n'étaient jamais essayés
+    texte = [n for n in noms if ("flash" in n or n.startswith("gemini-4")) and not any(x in n for x in exclus)]
+    nouveaux = [n for n in texte if n.startswith("gemini-4")]
+    a_essayer = list(dict.fromkeys(load_config()["modeles"]["texte"] + nouveaux + texte))[:18]
     essais = {}
     for m in a_essayer:
         r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",

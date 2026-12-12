@@ -422,6 +422,11 @@ class Pilote:
         choix = calendrier.a_produire(self.cfg, self.histo, maintenant, self.type_video)
         if choix is None:
             return None
+        if Gemini.forts_epuises(self.cfg, getattr(getattr(self, "gemini", None), "morts", set())):
+            # 12/12 : sans aucun modèle fort, la vidéo échouerait à coup sûr, et ces échecs à répétition arrêtaient
+            # ensuite la production pour la journée. Rien n'est lancé : on reprend aux quotas de 9 h.
+            log("  plus aucun modèle fort libre aujourd'hui : rien n'est lancé (quotas neufs à 9 h)")
+            return None
         self.jour_cible = choix[1]
         self.remplacement = self.jour_cible == auj and calendrier.remplacement(self.histo, self.type_video, maintenant)
         log(f"  → vidéo pour le {self.jour_cible:%d/%m}")

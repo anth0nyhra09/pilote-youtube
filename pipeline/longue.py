@@ -584,7 +584,15 @@ class PiloteLong(Pilote):
         phrases = v["phrases"]
         chap_de = [c for c, ch in enumerate(textes) for _ in ch]
         total = v["duree"] + 0.6
-        plans = montage_long.decouper(v["mots"], len(phrases), total, self.L["plan_min"], self.L["plan_max"],
+        # 06/12 (crash test Débarquement 1944, bloqué à 3/10) : sur un sujet d'époque, jamais de vidéo de stock pour une
+        # scène datée (banque = moderne, jouets, décors de Noël) ; un plan non contrôlé n'est pas gardé
+        historique = securite.est_historique(sujet.get("sujet"), sujet.get("angle"), plan.get("epoque_lieu")) \
+            or securite.archives_seules(sujet.get("sujet"), sujet.get("angle"), plan.get("epoque_lieu"),
+                                        plan.get("titre_travail"))
+        self.historique = historique
+        # 12/12 : archives seules = beaucoup moins d'images qu'en banque → plans un peu plus longs après la 1re minute
+        rythme = {**self.L, **((self.L.get("plan_archives") or {}) if historique else {})}
+        plans = montage_long.decouper(v["mots"], len(phrases), total, rythme["plan_min"], rythme["plan_max"],
                                       intro=self.L.get("plan_intro"))
         for k, p in enumerate(plans):
             p["k"], p["chapitre"] = k, chap_de[p["phrase"]]
@@ -593,13 +601,10 @@ class PiloteLong(Pilote):
         ia_restantes = [self.L["images_ia_max"]]
         secours_ia = [self.L.get("images_ia_secours", 8)]  # en plus, si aucune vraie image n'est trouvée
         utilises: set[str] = set()
+        proposes: set[str] = set()  # 12/12 : un fichier n'est proposé qu'à UN plan (sinon tous prenaient les mêmes)
+        relais: list[dict] = []      # archives trouvées pour des plans refusés : passent par le contrôle avant usage
+        reserve_en_cours = [False]
         verrou = threading.Lock()
-        # 06/12 (crash test Débarquement 1944, bloqué à 3/10) : sur un sujet d'époque, jamais de vidéo de stock pour une
-        # scène datée (banque = moderne, jouets, décors de Noël) ; un plan non contrôlé n'est pas gardé
-        historique = securite.est_historique(sujet.get("sujet"), sujet.get("angle"), plan.get("epoque_lieu")) \
-            or securite.archives_seules(sujet.get("sujet"), sujet.get("angle"), plan.get("epoque_lieu"),
-                                        plan.get("titre_travail"))
-        self.historique = historique
         if historique:
             # 11/12 (audit, directive 18 ; longue Michel-Ange : Colisée et église de Munich ; longue Sissi : faux corset
             # IA, lac Seneca) : comme les Shorts depuis le 10/12, une longue d'époque ou sur un fait réel daté n'utilise
@@ -664,7 +669,8 @@ class PiloteLong(Pilote):
                 if p["source"] == "ia":
                     p["candidats"] = []
                     continue
-                cands = medias.chercher(p["requete"], p["source"], "landscape", 3, historique=historique, ancre=p["repere"])
+                cands = medias.chercher(p["requete"], p["source"], "landscape", 12 if historique else 3,
+                                        historique=historique, ancre=p["repere"])
                 if len(cands) < 2 and historique:
                     # sujet d'époque : le renfort vient de l'archive du SUJET (Wikimedia seul), jamais d'un plan de stock
                     cands += medias.chercher(p.get("ancre") or p["secours"], "archive", "landscape", 3 - len(cands),
@@ -672,12 +678,19 @@ class PiloteLong(Pilote):
                 elif len(cands) < 2 and p["secours"]:
                     cands += medias.chercher(p["secours"], "stock", "landscape", 3 - len(cands))
                 with verrou:
-                    p["candidats"] = [x for x in cands if x["id"] not in utilises][:3]
-            groupes = [(str(p["k"]), p["candidats"]) for p in mes if p["candidats"]]
+                    p["candidats"] = [x for x in cands if x["id"] not in utilises
+                                      and not (historique and x["id"] in proposes)][:3]
+                    proposes.update(x["id"] for x in p["candidats"])
+            preparer(c, mes, f"planche_ch{c:02d}.jpg")
+
+        def preparer(c: int, mes: list[dict], fichier_planche: str) -> None:
             etat[c] = {"mes": mes}
+            medias.apercus([x for p in mes for x in p["candidats"]], dossier / "apercus")
+            for p in mes:  # 12/12 : vignette non chargée = le contrôle ne la voit pas = jamais proposée
+                p["candidats"] = [x for x in p["candidats"] if x.get("apercu_fichier")]
+            groupes = [(str(p["k"]), p["candidats"]) for p in mes if p["candidats"]]
             if groupes:
-                medias.apercus([x for _, g in groupes for x in g], dossier / "apercus")
-                etat[c]["planche"] = medias.planche_candidats(groupes, dossier / f"planche_ch{c:02d}.jpg")
+                etat[c]["planche"] = medias.planche_candidats(groupes, dossier / fichier_planche)
                 # 08/12 : le contrôle d'images voit aussi le NOM des fichiers d'archive (la vignette seule ne dit pas
                 # qu'un plan vient d'une affaire criminelle ou d'un autre lieu)
                 def noms(p):
@@ -699,10 +712,12 @@ class PiloteLong(Pilote):
                            f"{plan.get('epoque_lieu')}\n{len(cs)} planche(s), dans l'ordre : chapitres {cs}.\n\n"
                            + "\n\n".join(f"Planche {i + 1} — plans :\n{etat[c]['lignes']}" for i, c in enumerate(cs))
                            + suite, fichiers=[etat[c]["planche"] for c in cs], temperature=0.1)
+            # 12/12 : un verdict ne vaut que pour un plan montré sur les planches de CET appel
+            montres = {p["k"] for c in cs for p in etat[c]["mes"] if p.get("candidats")}
             with verrou:
                 # audit 11/12 : choix absent, « Aucun », « none » ou inconnu = AUCUN (jamais le 1er candidat par défaut)
                 for x in qa.get("choix") or []:
-                    if isinstance(x, dict) and str(x.get("k")).strip().isdigit():
+                    if isinstance(x, dict) and str(x.get("k")).strip().isdigit() and int(str(x["k"]).strip()) in montres:
                         l = str(x.get("choix") or "").strip().lower().strip(")").strip()
                         choix[int(str(x["k"]).strip())] = l if l in ("a", "b", "c") else "aucun"
 
@@ -738,7 +753,7 @@ class PiloteLong(Pilote):
                 if p["source"] == "ia":
                     continue
                 lettre = choix.get(p["k"], "a")
-                p["verdict"] = lettre if p["k"] in choix else "sans"
+                p["verdict"] = lettre if p["k"] in choix else ("sans" if p["candidats"] else "aucun")
                 # sujet d'époque : un plan de stock que le contrôle n'a pas validé (contrôle en panne, ou plan oublié
                 # dans sa réponse) est traité comme refusé
                 if p["k"] not in choix and p["candidats"]:  # 11/12 : tout plan non contrôlé est refusé
@@ -755,8 +770,13 @@ class PiloteLong(Pilote):
                     # 06/12 : Commons SEUL (vraies archives) ; les photos de banque d'images remplaçaient le plan refusé
                     # sans aucun contrôle (crash test 06/12 bloqué à 3/10) → sans archive : IA contrôlée ou plan repris
                     refuses = {y["id"] for y in p["candidats"]}
-                    ordre = [x for x in medias.chercher(p.get("ancre") or p["secours"], "archive", "landscape", 6,
-                                                        commons_seul=True, ancre=p["repere"]) if x["id"] not in refuses]
+                    ordre = [] if reserve_en_cours[0] else [
+                        x for x in medias.chercher(p.get("ancre") or p["secours"], "archive", "landscape", 6,
+                                                   commons_seul=True, ancre=p["repere"]) if x["id"] not in refuses]
+                    if historique:  # 12/12 : sujet d'époque = rien n'est pris sans avoir été regardé
+                        with verrou:
+                            relais.extend(ordre)
+                        ordre = []
                 for cand in ordre:
                     with verrou:
                         if cand["id"] in utilises:
@@ -866,6 +886,39 @@ class PiloteLong(Pilote):
             with ThreadPoolExecutor(max_workers=self.cfg["images"]["paralleles"]) as ex:
                 list(ex.map(ia, refaire))
             faites = [p for p in refaire if p.get("fichier")]
+
+        # 12/12 (longue Marie Curie : 98 plans réutilisés sur 143) : les plans d'époque restés sans image reçoivent des
+        # fichiers NOUVEAUX (archives qui nomment le sujet), contrôlés comme les autres. 2 tours au plus, seulement tant
+        # qu'il manque plus d'un plan sur dix (le contrôle coûte du quota)
+        for tour in range(2 if historique else 0):
+            manquants = [p for p in plans if not p.get("fichier")]
+            if len(manquants) <= 0.1 * len(plans):
+                break
+            ancres = [p["ancre"] for p in manquants if p.get("ancre")]
+            stock, vus = [], set(utilises) | proposes
+            for x in relais + medias.reservoir(str(sujet.get("sujet") or ""),
+                                               max(set(ancres), key=ancres.count) if ancres else "",
+                                               n=3 * len(manquants), exclus=utilises | proposes):
+                if x["id"] not in vus:
+                    vus.add(x["id"])
+                    stock.append(x)
+            relais.clear()
+            if not stock:
+                break
+            log(f"  réserve d'archives (tour {tour + 1}) : {len(stock)} fichiers nouveaux pour {len(manquants)} plans")
+            for i, p in enumerate(manquants):  # chacun son 1er candidat d'abord, puis un 2e et un 3e
+                p["source"], p["candidats"] = "archive", stock[i::len(manquants)][:3]
+                proposes.update(x["id"] for x in p["candidats"])
+                choix.pop(p["k"], None)
+            etat.clear()
+            concernes = sorted({p["chapitre"] for p in manquants if p["candidats"]})
+            for c in concernes:
+                preparer(c, [p for p in manquants if p["chapitre"] == c], f"planche_reserve{tour}_ch{c:02d}.jpg")
+            reserve_en_cours[0] = True
+            with ThreadPoolExecutor(max_workers=2) as ex:  # contrôle en panne = vidéo bloquée (directive 18)
+                list(ex.map(controle, [concernes[i:i + 3] for i in range(0, len(concernes), 3)]))
+            with ThreadPoolExecutor(max_workers=2) as ex:
+                list(ex.map(telecharger_ch, concernes))
 
         # trous éventuels : on reprend le visuel le plus proche du même chapitre (autre passage / autre cadrage)
         def visuel(q: dict) -> bool:  # 11/12 : le Gardien ne bouche jamais un trou (Michel-Ange : la moitié de la vidéo)

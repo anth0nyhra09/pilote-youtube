@@ -98,6 +98,12 @@ class Gemini:
         except Exception:  # noqa: BLE001
             pass
 
+    @classmethod
+    def forts_epuises(cls, cfg: dict, epuises: set[str]) -> bool:
+        """12/12 : plus un seul modèle fort aujourd'hui → aucune vidéo ne peut être écrite ni contrôlée."""
+        forts = [m for m in cfg["modeles"]["texte"] if not cls.faible(m)]
+        return bool(forts) and all(m in epuises for m in forts)
+
     def economiser(self, agent: str) -> bool:
         """Agent facultatif + 2 meilleurs modèles texte épuisés → on le saute pour garder le quota aux vidéos."""
         fac = (self.cfg.get("quotas") or {}).get("facultatifs") or []
@@ -105,12 +111,18 @@ class Gemini:
         return agent in fac and all(m in self.morts for m in meilleurs)
 
     # ------------------------------------------------------------------ bas niveau
-    def _post(self, model: str, body: dict, timeout: int = 150) -> dict:
+    def _post(self, model: str, body: dict, timeout: int = 300) -> dict:
         """Un appel generateContent, avec gestion fine des quotas gratuits."""
         for essai in range(4):
             try:
                 r = requests.post(f"{BASE}/{model}:generateContent", json=body, timeout=(15, timeout),
                                   headers={"x-goog-api-key": self.cle})
+            except requests.exceptions.ReadTimeout as e:
+                # 12/12 : la demande est arrivée chez Google et compte dans le quota du jour (≈ 20 par modèle).
+                # Renvoyée 3 fois après 150 s, elle avait vidé tous les bons modèles avec un seul Short : on attend
+                # plus longtemps, UNE fois, puis on passe au modèle suivant.
+                self._noter(model)
+                raise RuntimeError(f"{model} : pas de réponse en {timeout} s (demande comptée, pas renvoyée)") from e
             except requests.RequestException as e:
                 if essai == 3:
                     raise

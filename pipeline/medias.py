@@ -191,11 +191,12 @@ def court(texte: str, n: int) -> str:
     return coupe.rstrip(" ,;:-—–(.") + "…"
 
 
-def commons(requete: str, n: int = 4, exige: str = "", ancre: str = "") -> list[dict]:
+def commons(requete: str, n: int = 4, exige: str = "", ancre: str = "", offset: int = 0) -> list[dict]:
     """Archives et photos libres de Wikimedia Commons (licences domaine public, CC0, CC BY, CC BY-SA)."""
     j = _get("https://commons.wikimedia.org/w/api.php", headers=UA, params={
         "action": "query", "format": "json", "generator": "search", "gsrsearch": f"{requete} filetype:bitmap",
         "gsrnamespace": 6, "gsrlimit": min(50, n * 5), "prop": "imageinfo", "iiprop": "url|size|extmetadata|mime",
+        **({"gsroffset": offset} if offset else {}),
         "iiurlwidth": 1280, "iiextmetadatafilter": "LicenseShortName|Artist|ObjectName|ImageDescription|Categories"})
     pages = sorted((j.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
     out = []
@@ -262,6 +263,39 @@ def chercher(requete: str, source: str, orientation: str = "landscape", n: int =
         if len(vus) >= n:
             break
     return vus[:n]
+
+
+def reservoir(sujet: str, ancre: str, n: int = 150, exclus: set[str] | None = None) -> list[dict]:
+    """12/12 (longue Marie Curie : 30 fichiers différents pour 143 plans, les mêmes résultats proposés à tous les
+    plans) : toutes les archives Commons qui NOMMENT le sujet, page après page, pour les plans restés sans image.
+    Ces candidats repassent au contrôle médias : rien n'est pris sans avoir été regardé."""
+    vus = set(exclus or ())
+    if mock_mode():
+        from .mock import fake_candidats
+
+        if panne("medias"):
+            return []
+        return [c for c in fake_candidats(f"réserve {sujet}", "archive", n, "landscape") if c["id"] not in vus]
+    noms = [re.sub(r"\([^)]*\)", " ", x or "").split(":")[0].strip() for x in (sujet, ancre)]
+    out: list[dict] = []
+    for nom in dict.fromkeys(x for x in noms if x):
+        vides = 0
+        for page in range(5):
+            try:
+                lot = commons(nom, 50, nom, f"{ancre} | {sujet}", offset=page * 50)
+            except Exception as e:  # noqa: BLE001
+                log(f"  ! réserve d'archives ({nom[:40]}) : {str(e)[:100]}")
+                break
+            vides = 0 if lot else vides + 1
+            if vides >= 2:  # le filtre peut vider une page sans que la recherche soit finie
+                break
+            for c in lot:
+                if c["id"] not in vus:
+                    vus.add(c["id"])
+                    out.append(c)
+            if len(out) >= n:
+                return out[:n]
+    return out
 
 
 # ---------------------------------------------------------------------- téléchargement

@@ -171,6 +171,7 @@ longue:
   pause_gardee: 0.24
   plan_min: 2.2
   plan_max: 5.0
+  plan_archives: {plan_min: 3.5, plan_max: 6.5}   # 12/12 : sujet d'époque (archives seules), plans plus longs après la 1re minute
   plan_intro: {secondes: 60, plan_min: 1.8, plan_max: 3.4}   # 06/12 (Anthony : « pas assez dynamique ») : plans plus courts dans la 1re minute
   flash_abonnement:               # 06/12 (Anthony) : annonce flash du Gardien (2-3 s) dans l'introduction, avant le départ massif (−36 pts à 0:36)
     actif: true
