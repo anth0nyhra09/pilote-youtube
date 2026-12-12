@@ -91,6 +91,16 @@ with tempfile.TemporaryDirectory() as d:
         gemini.mock_mode = vrai_mode_g
 verifie(relu == {"gemini-test"}, f"un épuisement noté est daté et relu par le calendrier ({relu})")
 
+# 2 quater. un jour de longue : la longue d'abord ; après un essai raté, le Short d'abord
+midi = dt.datetime(2026, 12, 12, 9, 13, tzinfo=calendrier.PARIS)
+c = calendrier.a_produire(CFG, [], midi, None, set())
+verifie(c == ("longue", midi.date()), f"samedi matin : la longue d'abord ({c})")
+ratee = [{"type": "longue", "date": "2026-12-12", "pour": "2026-12-12", "statut": "echec"}]
+c = calendrier.a_produire(CFG, ratee, midi, None, set())
+verifie(c == ("short", midi.date()), f"longue déjà ratée ce jour : le Short d'abord ({c})")
+c = calendrier.a_produire(CFG, ratee, midi, "longue", set())
+verifie(c == ("longue", midi.date()), f"et la longue garde son essai ensuite ({c})")
+
 # 2 bis. la réserve réelle (sans simulation) : page après page, sans les fichiers déjà pris
 vrai_commons, vrai_mode, pages = medias.commons, medias.mock_mode, []
 

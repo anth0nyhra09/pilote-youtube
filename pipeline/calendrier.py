@@ -223,7 +223,12 @@ def a_produire(cfg: dict, histo: list[dict], maintenant: dt.datetime, type_voulu
     # la sortie la plus proche d'abord ; 11/12 (audit, directive 1) : la longue MANQUÉE d'hier (jour de secours) passe
     # APRÈS les vidéos d'aujourd'hui. Le 11/12, deux longues « pour le 10/12 » (70 min, tous les Gemini « flash »
     # épuisés) sont passées avant le Short du jour, écrit puis « vérifié » par un modèle « lite » : faits faux.
-    vides.sort(key=lambda x: (0 if x[0] == auj else (1 if x[0] < auj else 2), x))
+    # 12/12 : une longue déjà ratée aujourd'hui repasse APRÈS le Short du jour (directive 1 : le Short n'est jamais
+    # rogné) ; sinon son nouvel essai prend les dernières demandes du jour et les deux sont perdus
+    longue_ratee = any(h.get("type") == "longue" and h.get("date") == auj.isoformat() and h.get("statut") in RATE
+                       for h in histo)
+    vides.sort(key=lambda x: (0 if x[0] == auj else (1 if x[0] < auj else 2),
+                              longue_ratee and x[0] == auj and x[2] == "longue", x))
     for jour, _, t in vides:
         # la sortie du jour passe toujours ; celle de demain attend des quotas frais s'il n'en reste pas assez
         if jour == auj:
