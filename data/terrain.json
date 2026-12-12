@@ -1,101 +1,5 @@
 [
  {
-  "date": "2026-12-08",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Malgré son faste, la vie quotidienne à la cour n'échappait pas aux contraintes sanitaires de l'Ancien Régime."
- },
- {
-  "date": "2026-12-08",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un portrait d'homme moderne et sale au lieu d'une flaque d'eau sale sur un sol en pierre."
- },
- {
-  "date": "2026-12-08",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre une forêt enchantée et magique avec un ruisseau au lieu d'un effet de lumière dorée traversant une fenêtre."
- },
- {
-  "date": "2026-12-08",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre une bague moderne avec un gros diamant au lieu d'un détail ornemental en or ancien."
- },
- {
-  "date": "2026-12-08",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre une double porte en bois fixe avec des heurtoirs en forme de lion au lieu d'une porte en bois lourde qui s'ouvre."
- },
- {
-  "date": "2026-12-08",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un paysage urbain automnal avec des arbres aux feuilles rouges et des promeneurs sous la pluie au lieu d'un homme se couvrant le nez avec un mouchoir"
- },
- {
-  "date": "2026-12-08",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre l'intérieur d'une pièce avec une fenêtre lumineuse au lieu de lourds rideaux bougeant sous l'effet du vent."
- },
- {
-  "date": "2026-12-08",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : La main et les doigts sont déformés de manière anormale, non conforme à la réalité."
- },
- {
-  "date": "2026-12-08",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : La main est anormale avec des doigts déformés, l'index présente une structure étrange et ratée."
- },
- {
-  "date": "2026-12-09",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → En 1971, la gare d'Orsay manque de peu d'être entièrement démolie pour un projet immobilier."
- },
- {
-  "date": "2026-12-09",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Le 1er décembre 1986, le chef de l'État inaugure enfin le musée métamorphosé après des années d'aménagement."
- },
- {
-  "date": "2026-12-09",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → En 1979, le cabinet d'architectes français ACT Architecture gagne le concours officiel de réhabilitation."
- },
- {
-  "date": "2026-12-09",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Le 1er décembre 1986, le président François Mitterrand inaugure officiellement le musée sous les yeux des journalistes du monde entier."
- },
- {
-  "date": "2026-12-09",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Photo moderne du musée, ne montre pas la gare en 1971."
- },
- {
-  "date": "2026-12-09",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Vue moderne du musée, pas de la gare d'époque."
- },
- {
-  "date": "2026-12-09",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Vues modernes ou hors sujet (skyscrapers) ne correspondant pas à 1971."
- },
- {
   "date": "2026-12-09",
   "agent": "controle_medias",
   "type": "longue",
@@ -1798,5 +1702,101 @@
   "agent": "verificateur",
   "type": "short",
   "remarque": "phrase imprecis → Mais après la découverte de ses vertus thérapeutiques contre le cancer, le radium est utilisé dans des crèmes rajeunissantes, des cigarettes et des réveils."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Puis, le 26 décembre 1898, elle annonce avec Gustave Bémont la découverte du radium."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → En France, Marie Curie est la première femme à enseigner à la Sorbonne."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Une partie de ses cahiers d'expérience est conservée à la Bibliothèque nationale de France et accessible sous forme numérisée."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : "
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : "
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : "
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : "
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Plaque commémorative textuelle au lieu d'une vue du hangar ou du laboratoire de Marie Curie en 1898."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Montre Pierre Curie (M. Curie) et non Marie Curie donnant un cours à la Sorbonne."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Panneau didactique moderne d'exposition rempli de texte au lieu de la cérémonie de transfert ou du tombeau au Panthéon."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Panneau moderne d'horaires d'ouverture et d'informations pratiques saturé de texte."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : La photo montre Pierre Curie seul à son appareil de laboratoire et non Marie Curie."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Image hors sujet montrant un squelette d'animal en plastique au lieu de Marie Curie enseignant à la Sorbonne."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Promesse du titre non tenue : le texte n'explique jamais la radioactivité actuelle des carnets."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Conclusion inadaptée (« lieu célèbre ») pour un récit sur des carnets."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Répétition excessive des mêmes portraits et photos de laboratoire."
  }
 ]
