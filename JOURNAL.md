@@ -534,3 +534,8 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 ## 12/12 (12 h) — Les quotas « épuisés » ne l'étaient pas pour la journée
 - Outil `modeles` à 12 h 02 : les 5 bons modèles signalés « épuisés pour la journée » entre 9 h 46 et 10 h 35 répondent tous, ainsi que `gemini-4-hydrogen` (offre gratuite). Cause exacte du 429 non connue (le détail n'était pas noté).
 - Corrections : un signalement « épuisé » expire après 2 h (`gemini.epuises_actifs`, lu aussi par le calendrier) ; le 429 note désormais le nom du quota ; `gemini-4-hydrogen` ajouté en dernier des modèles forts (`config.yaml`).
+
+## 12/12 (13 h) — Relance de 12 h 31 : quota réellement vide, longue refusée au texte
+- Le 429 dit « GenerateRequestsPerDayPerProjectPerModel-FreeTier 20 » : 20 demandes par jour et par modèle. Les 5 « flash » étaient bien vides à 12 h 31 (le « ok » de 12 h 02 ne valait que pour une demande).
+- Longue « Marie Curie et la radiofolie » (écrite et vérifiée par gemini-4-hydrogen) : 76 phrases refusées à la vérification → arrêt avant la voix. Cause probable (non prouvée, fichiers du run inaccessibles d'ici) : le plan était fait SANS les sources (chapitres « Radium Girls », « mesures du Panthéon »…). Short « avant/après l'interdiction des produits au radium » : événement non confirmé → arrêt (contrôle voulu) ; le sujet était une phrase qui supposait un fait.
+- Corrections : l'architecte reçoit les sources ; les phrases refusées en masse sont notées dans le journal du run ; le sujet demandé aux veilleurs et au programmateur est le nom exact de la chose, sans date ni fait supposé.

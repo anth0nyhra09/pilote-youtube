@@ -27,4 +27,4 @@ Interdits (le CODE écarte aussi ces sujets) : fabrication ou usage d'armes, dro
 Format conseillé : au moins 3 idées dans ce format.
 
 Réponds en JSON :
-{"idees": [{"format": "<id>", "sujet": "<sujet précis>", "signal": "<signal d'actu ou de recherche exact>", "pourquoi_maintenant": "...", "promesse": "<ce que le spectateur aura appris ou ressenti à la fin>", "titre_provisoire": "<titre YouTube 45-65 caractères>", "matiere": "<3 à 5 faits forts qui portent la vidéo>", "illustrable": "<quelles vraies images/vidéos et archives on peut utiliser>", "potentiel": <1 à 10>, "risque": "<faible|moyen|élevé> + pourquoi"}]}
+{"idees": [{"format": "<id>", "sujet": "<le nom exact de la chose, avec au plus quelques mots d'angle ; aucune date ni fait supposé>", "signal": "<signal d'actu ou de recherche exact>", "pourquoi_maintenant": "...", "promesse": "<ce que le spectateur aura appris ou ressenti à la fin>", "titre_provisoire": "<titre YouTube 45-65 caractères>", "matiere": "<3 à 5 faits forts qui portent la vidéo>", "illustrable": "<quelles vraies images/vidéos et archives on peut utiliser>", "potentiel": <1 à 10>, "risque": "<faible|moyen|élevé> + pourquoi"}]}

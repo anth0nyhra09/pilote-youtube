@@ -13,4 +13,4 @@ Tu peux améliorer l'accroche et le titre écran choisis.
 Classe enfin le sujet choisi dans UN modèle de la liste « Modèles », d'après sa NATURE (pas d'après le format) : le modèle décide de l'accroche, du ton et de l'appel à l'abonnement.
 
 Réponds en JSON :
-{"choix": <index de l'idée>, "format": "<id>", "theme": "<thème court, 1 à 3 mots, ex. histoire, espace, sport, cinéma>", "sujet": "...", "angle": "<l'angle précis et le fil narratif en 2 phrases>", "accroche": "...", "titre_ecran": "...", "signal": "...", "modele": "<id du modèle>", "raison": "<1 phrase>"}
+{"choix": <index de l'idée>, "format": "<id>", "theme": "<thème court, 1 à 3 mots, ex. histoire, espace, sport, cinéma>", "sujet": "<le nom exact de la chose, sans date ni fait supposé>", "angle": "<l'angle précis et le fil narratif en 2 phrases>", "accroche": "...", "titre_ecran": "...", "signal": "...", "modele": "<id du modèle>", "raison": "<1 phrase>"}

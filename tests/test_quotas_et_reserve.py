@@ -146,6 +146,9 @@ vrai_planche, vrai_dl, vus_au_controle, pris = medias.planche_candidats, medias.
 medias.planche_candidats = lambda groupes, dest: (vus_au_controle.update(x["id"] for _, g in groupes for x in g),
                                                   vrai_planche(groupes, dest))[1]
 medias.telecharger = lambda c, dest, max_mo=90: (pris.append(c["id"]), vrai_dl(c, dest))[1]
+demandes_plan, vrai_llm = [], mock.fake_llm
+mock.fake_llm = lambda agent, user: (demandes_plan.append(user) if agent == "architecte" else None,
+                                     vrai_llm(agent, user))[1]
 medias.chercher = chercher_pauvre
 try:
     medias.reservoir = lambda *a, **k: []  # sans réserve : la panne d'aujourd'hui
@@ -158,6 +161,9 @@ try:
 finally:
     medias.chercher, medias.reservoir = vrai_chercher, vraie_reserve
     medias.planche_candidats, medias.telecharger = vrai_planche, vrai_dl
+    mock.fake_llm = vrai_llm
+verifie(bool(demandes_plan) and "Sources disponibles" in demandes_plan[0],
+        "le plan de la longue est fait avec les sources sous les yeux")
 verifie("sujet historique ou daté" in journal, "la simulation porte bien sur un sujet d'époque")
 verifie(bool(reserves) and reserves[0][1] > 0, f"la réserve d'archives est appelée ({len(reserves)} tour(s))")
 verifie("visuels insuffisants" not in journal and "ÉCHEC" not in journal, "avec la réserve : la longue va au bout")

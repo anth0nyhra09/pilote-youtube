@@ -117,6 +117,12 @@ class PiloteLong(Pilote):
                    + modeles.consigne(getattr(self, "modele", {"id": "libre"}), True) + self._ctx("architecte")
                    + securite.texte_cadre(sujet))
         self.cadre_txt = securite.texte_cadre(sujet)  # donné aussi au rédacteur et au miniaturiste (audit 06/12)
+        # 12/12 (longue Marie Curie : 76 phrases sur 133 non confirmées) : le plan était fait SANS les sources, avec des
+        # chapitres qu'elles ne couvrent peut-être pas, que le rédacteur devait alors remplir de mémoire
+        sources = self._sources_longue(sujet).get("llm", "")
+        if sources:
+            demande += ("\n\nSources disponibles (chaque chapitre doit pouvoir être raconté avec elles seules : aucun "
+                        "chapitre sur un épisode dont elles ne parlent pas) :\n" + sources)
         plan = self._ask("architecte", demande)
         for _ in range(2):
             ch = [c for c in plan.get("chapitres", []) if isinstance(c, dict) and c.get("titre")]
@@ -406,6 +412,12 @@ class PiloteLong(Pilote):
             if not pb:
                 log(f"  ✓ faits vérifiés (tour {tour + 1})")
                 break
+            if not tour and 4 * len(pb) >= n_depart:  # 12/12 : dire LESQUELLES, pour corriger la cause
+                for x in pb[:8]:
+                    k = int(str(x["phrase"]).strip()) - 1
+                    if 0 <= k < len(a_verifier):
+                        c, j = a_verifier[k]
+                        log(f"    ({x.get('verdict')}) chapitre {c} : « {textes[c][j][:110]} »")
             corrigees = []
             for x in pb:
                 k = int(str(x["phrase"]).strip()) - 1

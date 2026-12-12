@@ -20,4 +20,4 @@ PRIORITÉ N° 1 (Anthony, 01/12) : partir des TOP RECHERCHES DU MOMENT. Les sign
 - Format conseillé : au moins 3 idées dans ce format ; les autres peuvent explorer.
 
 Réponds en JSON :
-{"idees": [{"format": "<id du format>", "sujet": "<sujet précis en une phrase>", "signal": "<le signal d'actu exact qui le justifie>", "pourquoi_maintenant": "...", "accroche": "<la première phrase choc de la vidéo, 12 mots max>", "titre_ecran": "<4 à 7 mots affichés en gros au début>", "potentiel": <1 à 10>, "risque": "<faible|moyen|élevé> + pourquoi"}]}
+{"idees": [{"format": "<id du format>", "sujet": "<le nom exact de la chose, comme le titre de son article Wikipédia ; ni phrase, ni date, ni fait supposé>", "signal": "<le signal d'actu exact qui le justifie>", "pourquoi_maintenant": "...", "accroche": "<la première phrase choc de la vidéo, 12 mots max>", "titre_ecran": "<4 à 7 mots affichés en gros au début>", "potentiel": <1 à 10>, "risque": "<faible|moyen|élevé> + pourquoi"}]}
