@@ -1,114 +1,6 @@
 [
  {
   "date": "2026-12-08",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre la Tour Eiffel à Paris au lieu de la statue de David."
- },
- {
-  "date": "2026-12-08",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Tu es à bord du prototype Concorde 001 lors de sa campagne d'essais au début des années 1970."
- },
- {
-  "date": "2026-12-08",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Soudain, une éclipse totale de Soleil peut parfois être interceptée ou observée de manière exceptionnelle en altitude."
- },
- {
-  "date": "2026-12-08",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Pendant un vol d'essai historique, le Concorde a poursuivi l'ombre de la Lune lors d'une éclipse en juin 1973 pendant près de 74 minutes."
- },
- {
-  "date": "2026-12-08",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → L'appareil file à Mach 2,04 à 16 000 ou 18 000 mètres d'altitude."
- },
- {
-  "date": "2026-12-08",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → À environ 2 172 kilomètres par heure, la nuit rattrape brutalement le cockpit."
- },
- {
-  "date": "2026-12-08",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase faux → Pendant un vol d'essai historique, le Concorde a poursuivi l'ombre de la Lune lors d'une éclipse en juin 1973."
- },
- {
-  "date": "2026-12-08",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Ce vol d'essai supersonique s'est déroulé avec succès."
- },
- {
-  "date": "2026-12-08",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'avion représenté n'est pas un Concorde (il a des hélices et une forme de fuselage incorrecte)."
- },
- {
-  "date": "2026-12-08",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'avion représenté n'est pas un Concorde (forme de fuselage et d'empennage totalement incorrecte)."
- },
- {
-  "date": "2026-12-08",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Présence claire du logo de la compagnie Ryanair sur l'avion, ce qui est un anachronisme et une marque visible."
- },
- {
-  "date": "2026-12-08",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image vidéo est complètement corrompue et étirée horizontalement avec des artefacts numériques majeurs."
- },
- {
-  "date": "2026-12-08",
-  "agent": "controle_voix",
-  "type": "short",
-  "remarque": "\"peut parfois êtres interceptée\" au lieu de \"est interceptée ou observée\" (modification mineure du texte)"
- },
- {
-  "date": "2026-12-08",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Versailles souffrait de graves problèmes d'hygiène et d'odeurs en raison de l'afflux massif de personnes dans le château."
- },
- {
-  "date": "2026-12-08",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Faute de latrines en nombre suffisant pour toute la cour, la propreté laissait grandement à désirer dans les espaces communs."
- },
- {
-  "date": "2026-12-08",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Les problèmes d'insalubrité et les odeurs incommodaient régulièrement les occupants et les visiteurs du château."
- },
- {
-  "date": "2026-12-08",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → L'évacuation des déchets et l'entretien des espaces extérieurs constituaient un défi permanent pour le personnel du château."
- },
- {
-  "date": "2026-12-08",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → L'entretien d'un tel complexe architectural représentait une charge énorme pour les équipes de service de l'époque."
- },
- {
-  "date": "2026-12-08",
   "agent": "verificateur",
   "type": "short",
   "remarque": "phrase imprecis → Malgré son faste, la vie quotidienne à la cour n'échappait pas aux contraintes sanitaires de l'Ancien Régime."
@@ -1798,5 +1690,113 @@
   "agent": "controle_image",
   "type": "short",
   "remarque": "image rejetée : Journal d'époque illustré au lieu de la photo réelle du laboratoire / Musée Curie demandé."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → À Paris, le souvenir des travaux de Marie Curie sur la radioactivité reste très présent."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Des dossiers liés à son parcours sont aujourd'hui conservés aux Archives nationales."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Les recherches menées sur les corps radioactifs nécessitent aujourd'hui des mesures de protection adaptées."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Plus d'un siècle après ses recherches de 1898, le rayonnement des corps radioactifs continue d'intriguer."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → En cause, le radium 226, un élément fortement radioactif étudié par la scientifique."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Dans le corps humain, sa demi-vie biologique est de 900 jours, et de 5,5 ans dans les os."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Comment le rayonnement étudié par Marie Curie se distingue-t-il d'une propriété chimique ordinaire ?"
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Les travaux du couple et de leurs collaborateurs ouvrent la voie à une exploitation industrielle du radium."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → La découverte attire l'attention d'acteurs industriels en France."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Dans son laboratoire, Marie Curie souffre d'une trop grande exposition aux rayonnements qu'elle étudie depuis 1898."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Le radium est alors intégré à des produits du quotidien malgré les risques liés aux rayonnements."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Dans les dernières années de sa vie, les mesures de protection sont améliorées dans le laboratoire de Marie Curie."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase faux → Le radium 226 reste un élément radioactif qui peut être éliminé biologiquement d'un organisme vivant, avec une demi-vie de 900 jours dans le corps entier."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Comment Marie Curie finit-elle dans une sépulture plombée ?"
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → En 1898, Pierre et Marie Curie découvrent deux éléments, le polonium et le radium."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → La danseuse Loïe Fuller leur demande de l'aider à faire un costume phosphorescent au radium, ils refusent."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Le 20 avril 1995, son corps est transféré au Panthéon et placé dans une sépulture plombée contre tout risque d'irradiation résiduelle."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Mais après la découverte de ses vertus thérapeutiques contre le cancer, le radium est utilisé dans des crèmes rajeunissantes, des cigarettes et des réveils."
  }
 ]

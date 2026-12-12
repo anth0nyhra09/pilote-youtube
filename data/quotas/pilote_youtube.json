@@ -3,11 +3,13 @@
  "appels": {
   "gemini-3.5-flash": 24,
   "gemini-2.5-flash-preview-tts": 6,
-  "gemini-3-flash-preview": 7,
+  "gemini-3-flash-preview": 8,
   "gemini-3.8-flash": 6,
   "gemini-3.7-flash": 1,
   "gemini-3.5-flash-lite": 5,
-  "gemini-3.1-flash-lite": 1
+  "gemini-3.1-flash-lite": 1,
+  "gemini-3.6-flash": 1,
+  "gemini-4-hydrogen": 18
  },
  "epuises": [
   "gemini-3.5-flash",
@@ -15,5 +17,12 @@
   "gemini-3.6-flash",
   "gemini-3-flash-preview",
   "gemini-3.8-flash"
- ]
+ ],
+ "epuises_a": {
+  "gemini-3.5-flash": "2026-12-12T11:31:34+00:00",
+  "gemini-3-flash-preview": "2026-12-12T11:31:56+00:00",
+  "gemini-3.8-flash": "2026-12-12T11:31:57+00:00",
+  "gemini-3.7-flash": "2026-12-12T11:31:57+00:00",
+  "gemini-3.6-flash": "2026-12-12T11:32:53+00:00"
+ }
 }
