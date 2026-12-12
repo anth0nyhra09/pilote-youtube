@@ -261,8 +261,8 @@ modeles_sujet:
     structures: [trois_questions, mythe_realite, enquete_indices]
     ton: "curieux et émerveillé, explications claires, chiffres concrets"
     miniature: "le lieu ou l'objet célèbre vu sous un angle jamais vu (coupe, coulisse, dessous)"
-    accroche_short: "le lieu reconnaissable en 1 seconde + le secret qu'on n'y voit pas"
-    appel: "chaque lieu célèbre a ses coulisses : s'abonner pour découvrir le suivant"
+    accroche_short: "le lieu ou l'objet reconnaissable en 1 seconde + le secret qu'on n'y voit pas"
+    appel: "tout ce qu'on croit connaître a ses coulisses : s'abonner pour découvrir les prochaines"
   - id: classement
     nature: "top, classement, liste de records ou de faits surprenants"
     structures: [crescendo]
@@ -375,6 +375,7 @@ voix:
   consigne_defaut: "Raconte comme un narrateur de documentaire captivant, rythme rapide et énergique, appuie sur les dates et les mots choc, pauses très courtes"
   secours_edge: fr-FR-HenriNeural
   debit_cible: 3.0               # mots par seconde après accélération (voix rapide de Shorts)
+  debit_reel: 2.7                # débit vraiment atteint (2,4 à 3,0 du 05 au 12/12) → mots MAXIMUM d'un Short (53 s le 12/12)
   tempo_max: 1.15
   pause_max: 0.22                # toute pause plus longue est raccourcie…
   pause_gardee: 0.12             # …à cette durée

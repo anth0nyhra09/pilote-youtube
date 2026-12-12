@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from pipeline import calendrier, exigences, faits  # noqa: E402
 from pipeline.config import load_config  # noqa: E402
 from pipeline.medias import pertinent  # noqa: E402
-from pipeline.orchestre import Pilote  # noqa: E402
+from pipeline.orchestre import Pilote, nb_mots  # noqa: E402
 
 CFG = load_config()
 SORTIE = Path(__file__).resolve().parents[1] / "sortie" / "test_ferme"
@@ -191,6 +191,95 @@ try:
     ok("texte jamais conforme = Short abandonné avant la voix", False)
 except RuntimeError as e:
     ok("texte jamais conforme = Short abandonné avant la voix et les images", "non conforme" in str(e), e)
+
+# --- 3 bis. Short Marie Curie bloqué le 12/12 à 15 h 31 (5/10 : titre non tenu, « lieu célèbre », images répétées) ----
+for m in CFG["modeles_sujet"]:
+    if "objet" in m["nature"]:
+        ok(f"modèle {m['id']} : l'appel final ne suppose pas un lieu (le sujet peut être un objet)",
+           "lieu" not in m["appel"] and "monument" not in m["appel"], m["appel"])
+        ok(f"modèle {m['id']} : l'accroche prévoit aussi l'objet (pas seulement le lieu)",
+           "lieu" not in m["accroche_short"] or "objet" in m["accroche_short"], m["accroche_short"])
+
+demandes: list[str] = []
+MUET = {"phrases": list(BON), "titre_ecran": "Concorde : pourquoi il fait peur"}
+TENU = "Concorde : 27 ans de service"
+
+
+def ask_titre(jamais_tenu):
+    def ask(agent, user, **k):
+        demandes.append(f"{agent}|{user}")
+        if agent == "verificateur":
+            n = sum(1 for l in user.split("\n") if l[:2].strip(". ").isdigit() and ". " in l[:4])
+            tenu = not jamais_tenu and TENU in user
+            return tous(n, titre_tenu=tenu, manque="" if tenu else "rien ne dit pourquoi il fait peur")
+        return {"phrases": list(BON), "titre_ecran": TENU}
+    return ask
+
+
+p.faits = {}
+p._ask = ask_titre(False)
+p.ecrire_script = lambda sujet, analyse: dict(MUET)
+r = p.texte_fiable({"sujet": "Concorde", "format": "fait_choc"}, {})
+ok("titre à l'écran donné au vérificateur", any(d.startswith("verificateur|") and MUET["titre_ecran"] in d for d in demandes))
+ok("titre non tenu → réécrit AVANT la voix et les images (nouveau titre repris)", r["titre_ecran"] == TENU, r)
+ok("titre non tenu : le scénariste reçoit ce qui manque",
+   any(d.startswith("scenariste|") and "pourquoi il fait peur" in d for d in demandes))
+p._ask = ask_titre(True)
+r = p.texte_fiable({"sujet": "Concorde", "format": "fait_choc"}, {})
+ok("titre jamais tenu, texte conforme → titre neutre (le nom du sujet), Short gardé", r["titre_ecran"] == "Concorde", r)
+p._ask = lambda agent, user, **k: (tous(sum(1 for l in user.split("\n") if l[:2].strip(". ").isdigit() and ". " in l[:4]),
+                                        titre_tenu="non") if agent == "verificateur"
+                                   else {"phrases": list(BON), "titre_ecran": "Concorde, 800 ans de mystère"})
+p.ecrire_script = lambda sujet, analyse: dict(MUET)
+r = p.texte_fiable({"sujet": "Concorde", "format": "fait_choc", "titre_ecran": MUET["titre_ecran"]}, {})
+ok("« titre_tenu » : « non » compte comme faux ; jamais de repli sur un titre déjà refusé",
+   r["titre_ecran"] == "Concorde", r["titre_ecran"])
+
+# audit : la phrase qui tient le titre ne doit pas être retirée APRÈS la vérification (raccourcissement)
+REPONSE = ("Le 25 juillet 2000, le vol 4590 d'Air France s'écrase à Gonesse et ce vol Paris New York ne se pose jamais "
+           "là-bas.")
+LONG = [BON[0], "Le 2 mars 1969, le prototype décolle de Toulouse devant la France entière.", REPONSE,
+        "En croisière, il vole à Mach 2,02 à 18 300 mètres d'altitude au-dessus de tous.",
+        "En 2003, il est retiré du service après 27 ans d'exploitation commerciale complète.",
+        "Seuls vingt exemplaires du Concorde ont été construits dans toute son histoire.",
+        "Le prototype 001 effectue son premier vol depuis Toulouse le 2 mars 1969.",
+        "Le vol de Paris à New York dure environ 3 h 30 à bord.",
+        "Le vol 4590 était assuré par la compagnie Air France en juillet 2000.",
+        "Chaque légende a ses vérités cachées : abonne-toi pour la suivante."]
+vus: list[list[str]] = []
+
+
+def ask_long(agent, user, **k):
+    if agent == "verificateur":
+        bloc = user.split("Script :\n", 1)[1].split("\n\nSources", 1)[0]
+        ph = [l.split(". ", 1)[1] for l in bloc.split("\n")]
+        vus.append(ph)
+        return tous(len(ph), titre_tenu=REPONSE in ph, manque="")
+    return {"phrases": list(LONG), "titre_ecran": "Concorde"}
+
+
+p._ask = ask_long
+p.ecrire_script = lambda sujet, analyse: {"phrases": list(LONG), "titre_ecran": "Concorde : le crash"}
+r = p.texte_fiable({"sujet": "Concorde", "format": "fait_choc"}, {})
+ok("texte final = le texte que le vérificateur a vu en dernier (aucun retrait après vérification)",
+   r["phrases"] == vus[-1], (len(r["phrases"]), len(vus[-1])))
+ok("texte final sous le maximum de mots", sum(map(nb_mots, r["phrases"])) <= p._mots_maxi(),
+   sum(map(nb_mots, r["phrases"])))
+ok("titre neutre jamais coupé au milieu d'une phrase (satellite)",
+   p._titre_neutre({"sujet": "Avant d'accueillir des millions de touristes, le pont a failli disparaître"}) == "Faits Cachés")
+ajuste = p._raccourcir({"phrases": ["Une accroche courte ici."] + ["mot " * 11 + "fin."] * 5 + ["mot " * 29 + "fin."]
+                        + ["mot " * 11 + "fin."] + ["La chute arrive ici, simple et nette.", "Abonne-toi pour la suite."]})
+ok("raccourcir : si retirer la plus longue passe sous le minimum, une plus courte est retirée",
+   len(ajuste["phrases"]) == 9, len(ajuste["phrases"]))
+
+f = CFG["format"]
+maxi = int(CFG["voix"]["debit_reel"] * f["duree_max"] * 0.95)
+trop = {"phrases": ["Le Concorde décolle de Toulouse en mars 1969."] + ["En 1976 il relie Paris à Rio de Janeiro avec ses cent passagers."] * 9}
+ok("Short de 126 mots refusé (53 s le 12/12 : 2,4 mots/s réels)",
+   any(f"{maxi} maximum" in x for x in p._defauts(trop)), (maxi, p._defauts(trop)))
+ok("mots maximum compatibles avec 45 s à la voix la plus lente vue (2,4 mots/s : 48 s au plus)", maxi / 2.4 <= 48, maxi)
+ok("la fenêtre de mots reste praticable (au moins 10 mots de marge)",
+   maxi - int(CFG["voix"]["debit_cible"] * f["duree_min"] * 0.97) >= 10, maxi)
 
 # --- 4. blocage AVANT l'envoi sur YouTube ---------------------------------------------------------------------------
 mb = exigences.motifs_bloquants

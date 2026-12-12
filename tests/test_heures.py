@@ -188,7 +188,7 @@ for texte, attendu in [("Les Shorts doivent durer au moins 1 minute", True), ("V
 p8 = Pilote.__new__(Pilote)
 p8.cfg = load_config()
 f8 = p8.cfg["format"]
-maxi8 = int(p8.cfg["voix"]["debit_cible"] * f8["duree_max"] * 0.95)
+maxi8 = p8._mots_maxi()
 long_ = ["Tu as 14 ans et tu portes des pierres de 200 kilos aujourd'hui."] + \
         [f"Phrase {i} " + "mot " * (i + 8) + "fin du développement." for i in range(1, 11)] + \
         ["La chute arrive ici, simple et nette pour finir.", "Abonne-toi pour ne rien rater de la suite."]

@@ -13,13 +13,13 @@ PHRASES = [
     "Tu as 14 ans et tu portes des pierres de 200 kilos.",
     "Nous sommes en 1163, sur l'île de la Cité, au milieu de Paris.",
     "Des centaines d'ouvriers taillent le calcaire pour l'évêque Maurice de Sully.",
-    "Ici, pas de grue : une roue de 4 mètres actionnée par des hommes qui marchent dedans.",
-    "Chaque pierre porte la marque de son tailleur, payé à la pièce par le chapitre de Paris.",
+    "Ici, pas de grue : une roue de 4 mètres tournée par des hommes.",
+    "Chaque pierre porte la marque de son tailleur, payé à Paris.",
     "Chaque hiver, de novembre à mars, le chantier s'arrête : le gel ferait éclater le mortier.",
     "Le chantier va durer près de 200 ans, jusqu'en 1345.",
     "Tu ne verras jamais la fin, mais ta marque est encore là en 2024.",
     "Toi, tu aurais accepté de bâtir un monument que tu ne verrais jamais fini ?",
-]  # 9 phrases, ~120 mots : le format Short de ~40 s (config.yaml → format)
+]  # 9 phrases, ~114 mots : le format Short de ~40 s (config.yaml → format)
 CHAPITRES = [
     ("Le chantier impossible", [
         "Paris, 1163 : un évêque décide de bâtir la plus grande église jamais vue.",

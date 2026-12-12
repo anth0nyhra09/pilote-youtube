@@ -652,25 +652,30 @@ class Pilote:
             self._sauve("sources", {"titre": src.get("titre"), "llm": src.get("llm", "")[:20000]})
         return self._src
 
+    def _mots_maxi(self) -> int:
+        """12/12 : compté avec le débit RÉEL de la voix (2,7 mots/s), pas le débit visé (3,0) : 126 mots « permis »
+        ont donné 53 s, 26 plans et les mêmes portraits répétés."""
+        v = self.cfg["voix"]
+        return int(v.get("debit_reel", v["debit_cible"]) * self.cfg["format"]["duree_max"] * 0.95)
+
     def _raccourcir(self, script: dict) -> dict:
         """Audit 02/12 : plus aucun contrôle ne bloquait un Short trop long après les 2 tours de corrections (ancien
         réflexe de 12-15 phrases → plus de 45 s, voire plus de 60 s, ce qui fausserait l'expérience shorts_duree).
         On retire alors, parmi les phrases du MILIEU (l'accroche et les 2 dernières, chute + appel, restent), la plus
         longue, jusqu'à rentrer dans le format. Retirer une phrase déjà vérifiée n'ajoute aucun fait faux."""
         f = self.cfg["format"]
-        debit = self.cfg["voix"]["debit_cible"]
-        maxi = int(debit * f["duree_max"] * 0.95)
-        mini = int(debit * f.get("duree_min", 30) * 0.97)
+        maxi = self._mots_maxi()
+        mini = int(self.cfg["voix"]["debit_cible"] * f.get("duree_min", 30) * 0.97)
         ph = list(script.get("phrases") or [])
         total = sum(nb_mots(p) for p in ph)
         avant = (len(ph), total)
         while (len(ph) > f["phrases_max"] or total > maxi) and len(ph) > 4:
-            milieu = range(1, len(ph) - 2)
-            i = max(milieu, key=lambda k: nb_mots(ph[k]))
-            reste = total - nb_mots(ph[i])
-            if len(ph) - 1 < f["phrases_min"] or reste < mini:
+            # la plus longue parmi celles dont le retrait laisse le texte au-dessus du minimum
+            retirables = [k for k in range(1, len(ph) - 2) if total - nb_mots(ph[k]) >= mini]
+            if len(ph) - 1 < f["phrases_min"] or not retirables:
                 break  # on préfère un Short un peu long à un Short trop court
-            total = reste
+            i = max(retirables, key=lambda k: nb_mots(ph[k]))
+            total -= nb_mots(ph[i])
             del ph[i]
         if (len(ph), total) != avant:
             log(f"  ! texte trop long après vérification ({avant[0]} phrases, {avant[1]} mots) → {len(ph)} phrases, "
@@ -695,7 +700,8 @@ class Pilote:
             r = self._ask("scenariste", f"Sujet : {sujet.get('sujet')}\nVoici un script VÉRIFIÉ, trop court ({total} mots, "
                           f"il en faut au moins {mini}, et {f['phrases_min']} à {f['phrases_max']} phrases). Ajoute "
                           "1 à 3 phrases de développement VRAIES et sûres (aucun chiffre ni date douteux) avant "
-                          "l'avant-dernière phrase, sans modifier les autres. Renvoie le script complet au même format.\n\n"
+                          "l'avant-dernière phrase, sans modifier les autres. Au plus "
+                          f"{self._mots_maxi()} mots au total. Renvoie le script complet au même format.\n\n"
                           + "\n".join(f"{i}. {p}" for i, p in enumerate(ph, 1)))
             nouv = [p for p in r.get("phrases") or [] if isinstance(p, str) and p.strip()]
             if len(nouv) > len(ph) and sum(nb_mots(p) for p in nouv) > total and all(p in nouv for p in ph[-2:]):
@@ -717,7 +723,7 @@ class Pilote:
         if ph and nb_mots(ph[0]) > 12:
             d.append("l'accroche (phrase 1) doit faire 12 mots maximum")
         total = sum(nb_mots(p) for p in ph)
-        maxi = int(self.cfg["voix"]["debit_cible"] * f["duree_max"] * 0.95)
+        maxi = self._mots_maxi()
         if total > maxi:
             d.append(f"texte trop long ({total} mots), {maxi} maximum")
         mini = int(self.cfg["voix"]["debit_cible"] * f.get("duree_min", 30) * 0.97)
@@ -753,7 +759,8 @@ class Pilote:
             demande += ("\n\nContenu de la vidéo longue (fiche) :\n" + sujet.get("contexte", "")
                         + "\n\nRègle spéciale bande-annonce : raconte le moment le plus fort en gardant le mystère, et "
                         "la DERNIÈRE phrase renvoie vers la vidéo complète sur la chaîne (au lieu de l'appel à l'abonnement), "
-                        "par exemple « La suite de l'histoire est dans la vidéo complète sur la chaîne. »")
+                        "par exemple « La suite de l'histoire est dans la vidéo complète sur la chaîne. » "
+                        "Le « titre_ecran » ne pose pas une question à laquelle seule la vidéo longue répond.")
         if sujet["format"] == "satellite":
             genre = ("RÉSUMÉ d'un point fort de la vidéo (raconte-le autrement, sans dévoiler sa révélation finale)"
                      if sujet.get("satellite_type") == "resume" else
@@ -807,6 +814,10 @@ class Pilote:
             texte = "\n".join(f"{i}. {p}" for i, p in enumerate(script["phrases"], 1))
             demande = (f"Sujet : {sujet.get('sujet')}\n\nScript :\n{texte}\n\nSources de référence :\n"
                        f"{contexte or '(aucune)'}\n\nDonne exactement {n} verdicts, un par phrase (1 à {n}).")
+            titre = str(script.get("titre_ecran") or "") if sujet.get("format") != "teaser" else ""
+            if titre:
+                demande += (f"\n\nTitre à l'écran : « {titre} ». C'est une promesse : réponds aussi « titre_tenu » "
+                            "et, si false, « manque ».")
             v = None
             for essai in range(2):
                 try:
@@ -830,6 +841,11 @@ class Pilote:
             self._sauve(f"{nom}_{tour + 1}", v)
             if str(v.get("premisse_confirmee")).lower() == "false":
                 self.faits["premisse_douteuse"] = True
+            self.faits.pop("titre_non_tenu", None)  # seul le dernier avis compte
+            if titre and str(v.get("titre_tenu")).strip().lower() in ("false", "non", "faux"):
+                self.faits["titre_non_tenu"] = str(v.get("manque") or "aucune phrase n'y répond")[:200]
+            elif titre and v.get("titre_tenu") is None:
+                log("  ! vérificateur : pas d'avis sur le titre à l'écran (le contrôle final juge)")
             pb = [x for x in v.get("verdicts") or [] if isinstance(x, dict) and x.get("verdict") in ("imprecis", "faux")]
             if not pb:
                 log(f"  ✓ faits vérifiés (tour {tour + 1})")
@@ -867,11 +883,24 @@ class Pilote:
                         "inventée ou un « selon certains » devient un fait sourcé ; une phrase répétée est remplacée par "
                         "un fait nouveau. Garde l'accroche (phrase 1) et la dernière phrase. Même nombre de phrases, "
                         "même format JSON."
+                      + f"\nTitre à l'écran actuel : « {script.get('titre_ecran', '')} ». S'il est refusé : remplace une "
+                        "phrase du milieu par la réponse tirée des sources ; si elles ne la donnent pas, écris un "
+                        "autre « titre_ecran » que le texte tient."
+                      + ("\nShort satellite : ne dévoile pas la révélation de la vidéo longue, change plutôt le titre."
+                         if sujet.get("format") == "satellite" else "")
+                      + f"\nAu plus {self._mots_maxi()} mots au total."
                       + f"\n\nSources (seule base autorisée) :\n{self._sources(sujet).get('llm', '')}")
         nouv = [p.strip() for p in r.get("phrases") or [] if isinstance(p, str) and p.strip()]
         if len(nouv) < self.cfg["format"]["phrases_min"] - 1:
             raise RuntimeError("le scénariste n'a pas renvoyé de script corrigé")
-        return {**script, "phrases": nouv}
+        titre = str(r.get("titre_ecran") or "").strip() or script.get("titre_ecran")
+        return {**script, "phrases": nouv, "titre_ecran": titre}
+
+    @staticmethod
+    def _titre_neutre(sujet: dict) -> str:
+        """Titre à l'écran sans promesse : le nom du sujet, jamais coupé (un satellite a une phrase pour sujet)."""
+        nom = str(sujet.get("sujet") or "").split(" : ")[0].strip()
+        return nom if nom and len(nom.split()) <= 7 else "Faits Cachés"
 
     def texte_fiable(self, sujet: dict, analyse: dict) -> dict:
         """11/12 (directive 18) : texte écrit, vérifié, complété, puis contrôlé par le CODE (`faits.defauts_texte`).
@@ -881,16 +910,27 @@ class Pilote:
             raise RuntimeError("aucune source (Wikipédia, actualités) pour vérifier le texte : sujet abandonné")
         script = self.ecrire_script(sujet, analyse)
         nom_sujet = str(sujet.get("sujet") or "")
+        titres_refuses: set[str] = set()
         for essai in range(3):
+            script = self._raccourcir(script)  # 12/12 : avant la vérification, pour ne rien retirer après
             script = self.verifier(sujet, script, nom=f"verification_{essai + 1}")
             avant = list(script["phrases"])
             script = self.completer(sujet, script)
-            if any(p not in avant for p in script["phrases"]):  # phrases ajoutées : jamais sans vérification
+            if script["phrases"] != avant:  # ajout OU retrait (le retrait peut ôter la réponse au titre) : revérifié
                 script = self.verifier(sujet, script, nom=f"verification_complement_{essai + 1}")
             bloquants = [k for k in ("premisse_douteuse", "texte_vide", "preuve_inventee") if self.faits.get(k)]
             if bloquants and (self.cfg.get("controle_publication") or {}).get("bloquer_avant_envoi", True):
                 raise RuntimeError(f"texte refusé avant fabrication : {', '.join(bloquants)}")
             defauts = faits.defauts_texte(script["phrases"], self._sources(sujet).get("complet", ""), nom_sujet)
+            if self.faits.get("titre_non_tenu"):  # 12/12 : vu seulement au contrôle final, voix et images perdues
+                titres_refuses.add(str(script.get("titre_ecran") or ""))
+                if essai == 2 and not defauts:  # seul le titre reste : titre sans promesse plutôt qu'un Short perdu
+                    log(f"  titre « {script.get('titre_ecran')} » jamais tenu → titre neutre")
+                    script = {**script, "titre_ecran": self._titre_neutre(sujet)}
+                    self.faits.pop("titre_non_tenu")
+                else:
+                    defauts.append(f"titre à l'écran « {script.get('titre_ecran')} » : promesse non tenue "
+                                   f"({self.faits['titre_non_tenu']})")
             self._sauve(f"controle_texte_{essai + 1}", {"phrases": script["phrases"], "defauts": defauts})
             if not defauts:
                 log(f"  ✓ contrôle du texte par le code : chaque chiffre sourcé, un fait par phrase")
@@ -898,6 +938,8 @@ class Pilote:
                 te = str(script.get("titre_ecran") or "")
                 if te and faits.nombres_absents([te], src):  # 2e audit 11/12 : le titre à l'écran aussi
                     alt = str(sujet.get("titre_ecran") or "")
+                    if alt in titres_refuses:  # jamais de retour à un titre déjà refusé
+                        alt = self._titre_neutre(sujet)
                     if not alt or faits.nombres_absents([alt], src):
                         raise RuntimeError(f"titre écran avec un chiffre absent des sources : « {te} »")
                     log(f"  titre écran « {te} » remplacé par « {alt} » (chiffre non sourcé)")

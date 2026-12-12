@@ -14,7 +14,8 @@ Si tu ne peux pas chercher sur le web, les « Sources de référence » fournies
 - n'utilise jamais tes souvenirs anciens pour « corriger » une actualité récente.
 L'ÉVÉNEMENT CENTRAL (ce que le sujet promet : « a failli disparaître », « incendie », « sauvé par… ») doit être confirmé par les sources. Si elles le contredisent (« légèrement endommagé » n'est pas « presque détruit »), ou si c'est un événement précis et extraordinaire dont elles ne disent rien : "premisse_confirmee": false. Sinon true.
 Corrige aussi toute phrase où le narrateur prétend détenir ou avoir trouvé une preuve (« mes registres prouvent », « j'ai retrouvé »).
+Si la demande donne un « Titre à l'écran », c'est une PROMESSE au spectateur : "titre_tenu": false seulement si AUCUNE phrase du script n'y répond par un fait (« pourquoi ils font peur » sans dire ce qu'ils ont de dangereux), avec "manque": ce qu'il faudrait dire. Sinon true.
 Signale aussi tout risque juridique ou éthique (diffamation, personne réelle accusée, contenu choquant).
 
 Réponds en JSON :
-{"verdicts": [UN objet par phrase du script, de 1 à N, y compris les phrases "ok" : {"phrase": <numéro>, "verdict": "ok|imprecis|faux", "correction": "<phrase corrigée ou vide>", "source": "<source consultée>"}], "risque": "<aucun ou description>", "premisse_confirmee": true}
+{"verdicts": [UN objet par phrase du script, de 1 à N, y compris les phrases "ok" : {"phrase": <numéro>, "verdict": "ok|imprecis|faux", "correction": "<phrase corrigée ou vide>", "source": "<source consultée>"}], "risque": "<aucun ou description>", "premisse_confirmee": true, "titre_tenu": true, "manque": ""}
