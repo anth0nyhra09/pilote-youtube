@@ -64,7 +64,7 @@ def abandon(histo: list[dict], type_video: str, maintenant: dt.datetime) -> bool
     rates = [h["statut"] for h in histo if h.get("date") == auj and h.get("type", "short") == type_video
              and h.get("statut") in RATE]
     # après 15 h, un dernier essai si la vidéo du jour manque encore (la panne du matin est peut-être finie)
-    limite = 4 if maintenant.hour >= LIMITE_RELECTURE and not rempli(histo, type_video, maintenant.date()) else 3
+    limite = 3 if maintenant.hour >= LIMITE_RELECTURE and not rempli(histo, type_video, maintenant.date()) else 2
     return len(rates) >= limite or (type_video == "longue" and rates.count("bloquee") >= 2)
 
 

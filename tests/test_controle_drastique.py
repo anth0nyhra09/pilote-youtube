@@ -45,8 +45,8 @@ verifie("2 ambiances sur 6 : note ≤ 8", qa["note"] <= 8)
 # --- vidéo irréprochable : seule la relecture de Claude la retient
 qa = exigences.durcir_controle({"publier": True, "note": 10, "par_capture": cap("sujet", "sujet", "ambiance", "sujet", "sujet", "sujet")}, 6, 1)
 m = exigences.motifs_retenue(CFG, "2026-12-10", qa, {}, {}, longue=False, phrases=["Le 30 juin 1973, le Concorde suit l'ombre."])
-verifie("irréprochable : seul motif = relecture de Claude", m == ["relecture de Claude obligatoire avant toute sortie"], m)
-verifie("config : relecture de Claude pour toutes les vidéos", CFG["controle_publication"]["relecture_claude_toutes"] is True)
+verifie("irréprochable : sort sans relecture de Claude (12/12)", m == [], m)
+verifie("config : relecture de Claude réservée aux sujets sensibles (12/12)", CFG["controle_publication"]["relecture_claude_toutes"] is False)
 verifie("phrase vague → motif", any("vague" in x for x in exigences.motifs_retenue(CFG, "2026-12-10", qa, {}, {}, longue=False, phrases=["Il peut parfois arriver que."])))
 
 print("\nÉCHECS : " + ", ".join(echecs) if echecs else "\nTout est vert.")

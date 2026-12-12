@@ -469,14 +469,14 @@ controle_sensible:
 controle_publication:
   dates_relecture: ["2026-12-08", "2026-12-09"]
   # 09/12 (Anthony, après le Short Concorde : faux avion, images sans rapport) : TOUTE vidéo, Short ou longue, reste en privé
-  # jusqu'à la relecture de Claude (décision « valider » dans data/controle_claude/decisions.json). Ne PAS désactiver sans lui.
-  relecture_claude_toutes: true
+  # jusqu'à la relecture de Claude (décision « valider » dans data/controle_claude/decisions.json). Désactivée le 12/12 avec son accord.
+  relecture_claude_toutes: false   # 12/12 (Anthony) : seuls les sujets sensibles attendent Claude
   # 11/12 (Anthony : « à chaque erreur… audit du code et tu corriges tout ; 100 % fiable dès le début », directive 18) :
   # le code est FERMÉ par défaut. Contrôle final en panne ou sous `note_minimale`, capture hors sujet, contrôle des
   # images ou de la monétisation impossible, phrase molle : la vidéo est BLOQUÉE avant l'envoi (aucun quota YouTube
   # gaspillé, le pilote refait le jour), au lieu d'être envoyée en privé pour une relecture qui la refuserait.
   bloquer_avant_envoi: true
-  note_minimale: 9
+  note_minimale: 8                  # 12/12 (Anthony) : 9 → 8
   # contrôle monétisation d'une longue : 7 = « petits défauts corrigés » ; en dessous, ou un risque « grave » = bloquée
   note_monetisation_minimale: 7
 

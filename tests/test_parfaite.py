@@ -16,8 +16,8 @@ def motifs(qa=None, faits=None):
     return exigences.motifs_retenue(CFG, "2026-12-20", qa, None, faits, longue=False)
 
 
-assert motifs({"note": 10}) == [] and motifs({"note": 9}) == [] and motifs({}) == []
-assert motifs({"note": 8}) == ["contrôle final : 8/10, pas assez bon pour sortir sans relecture"]
+assert motifs({"note": 10}) == [] and motifs({"note": 9}) == [] and motifs({"note": 8}) == [] and motifs({}) == []
+assert motifs({"note": 7}) == ["contrôle final : 7/10, pas assez bon pour sortir sans relecture"]
 assert motifs(faits={"texte_vide": True}) == ["texte largement réécrit à la vérification (risque de texte creux)"]
 
 # une capture signalée est remplacée même si le contrôle laisse publier

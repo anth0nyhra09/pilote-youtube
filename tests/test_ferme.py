@@ -283,7 +283,7 @@ ok("la fenêtre de mots reste praticable (au moins 10 mots de marge)",
 
 # --- 4. blocage AVANT l'envoi sur YouTube ---------------------------------------------------------------------------
 mb = exigences.motifs_bloquants
-ok("note 8/10 = bloquée (Short Concorde envoyé à 8/10 le 11/12)", bool(mb(CFG, {"note": 8}, None, {}, longue=False)))
+ok("note 7/10 = bloquée (seuil à 8 depuis le 12/12)", bool(mb(CFG, {"note": 7}, None, {}, longue=False)))
 ok("contrôle final impossible = bloquée", bool(mb(CFG, {"note": None, "ia_impossible": True}, None, {}, longue=False)))
 ok("contrôle final sans note = bloquée", bool(mb(CFG, {}, None, {}, longue=False)))
 ok("contrôle monétisation impossible = longue bloquée", bool(mb(CFG, {"note": 9}, {"impossible": True}, {}, longue=True)))
@@ -295,7 +295,7 @@ ok("tout parfait (9/10, contrôles rendus) = part en relecture", mb(CFG, {"note"
 ok("interrupteur bloquer_avant_envoi respecté",
    mb({"controle_publication": {"bloquer_avant_envoi": False}}, {"note": 2}, None, {}, longue=False) == [])
 ok("config : blocage avant envoi actif, note minimale 9",
-   CFG["controle_publication"].get("bloquer_avant_envoi") is True and CFG["controle_publication"].get("note_minimale") == 9)
+   CFG["controle_publication"].get("bloquer_avant_envoi") is True and CFG["controle_publication"].get("note_minimale") == 8)
 
 # 2e audit 11/12 : monétisation imparfaite, note en texte
 ok("monétisation 5/10 = longue bloquée", bool(mb(CFG, {"note": 9}, {"note": 5}, {}, longue=True)))

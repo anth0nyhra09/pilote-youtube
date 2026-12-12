@@ -552,3 +552,8 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - Corrections : le vérificateur juge le titre (`titre_tenu`) avant la voix, réécriture ciblée, au pire titre neutre (nom du sujet) sans perdre le Short ; texte raccourci AVANT la vérification (la réponse au titre ne disparaît plus après) ; maximum 115 mots (`voix.debit_reel: 2.7`), rappelé aux réécritures ; appel et accroche « coulisses » valables pour un objet.
 - Vérifié : tests des 3 défauts ajoutés (`test_ferme`), tous les `tests/test_*.py`, simulations Short et longue, `data/` intact. 1er audit en lecture seule : 10 points, corrigés (sauf le « trop long » non bloquant après réécriture, laissé pour économiser le quota) ; 2e audit : 3 points (simulation cassée, consigne de bande-annonce, titre coupé), corrigés et revérifiés par les tests, sans 3e audit. Ces 2 audits ont été faits avant l'arrivée de la directive 19 ; plus de sous-agent ensuite.
 - À voir sur le prochain Short : durée réelle (35 à 48 s attendues).
+
+## 12/12 (17 h 55) — Plus de sorties (Anthony : « OK passe à 8 », « épuiser les quotas Gemini c'est impensable »)
+- `note_minimale` 9 → 8 ; `relecture_claude_toutes: false` : seuls les sujets sensibles attendent Claude (directive 20).
+- Quota Gemini : 8 essais ratés le 12/12 (4 longues, 4 Shorts), 0 vidéo. Limite par jour et par type : 3 (4 après 15 h) → 2 (3 après 15 h).
+- Risque accepté : erreurs en ligne possibles (les Shorts à 8/10 refusés le 11/12 avaient des faits faux).

@@ -91,6 +91,11 @@
    sous-agent ni audit complet sans sa demande (remplace cette partie des directives 2 et 18) : corriger la cause
    soi-même, un test ciblé, une ligne au journal. Ne lire que ce qui est utile à la demande.
 
+20. **Plus de sorties** (Anthony, 12/12 : « OK passe à 8 »). Prime sur les directives 15, 16 et 18 : une vidéo notée
+   **8/10 ou plus** sort **sans relecture de Claude**, sauf sujet sensible (directive 12, inchangée). Les autres
+   blocages du code restent (images hors sujet, faits, contrôle impossible). Ne pas rétablir sans sa demande.
+   Quota Gemini : 2 essais ratés au plus par jour et par type (un 3e après 15 h si la vidéo du jour manque), au lieu de 4.
+
 ## Règles de contenu
 - Les 4 premiers Shorts (`"ignorer": true`) sont **exclus de toute analyse** ; leurs sujets restent interdits.
 - Ne jamais juger une vidéo trop jeune : **Shorts 24 h, longues 72 h**.

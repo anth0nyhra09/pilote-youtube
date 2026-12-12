@@ -76,10 +76,10 @@ m = calendrier.etat_du_soir(CFG, [tard], a(J, "15:20"))
 assert "⏳ Vidéo longue : en attente du contrôle de Claude" in m, m
 
 rate = {"type": "short", "date": J, "statut": "echec"}
-assert calendrier.abandon([rate] * 3, "short", a(J, "13:13"))
-assert not calendrier.abandon([rate] * 3, "short", a(J, "15:17")), "un dernier essai l'après-midi"
-assert calendrier.abandon([rate] * 4, "short", a(J, "16:33"))
-assert calendrier.abandon([rate] * 3 + [prog("short", J, f"{J}T17:30:00Z")], "short", a(J, "15:17"))
+assert calendrier.abandon([rate] * 2, "short", a(J, "13:13"))
+assert not calendrier.abandon([rate] * 2, "short", a(J, "15:17")), "un dernier essai l'après-midi"
+assert calendrier.abandon([rate] * 3, "short", a(J, "16:33"))
+assert calendrier.abandon([rate] * 2 + [prog("short", J, f"{J}T17:30:00Z")], "short", a(J, "15:17"))
 
 att = {"video_id": "A", "statut": "fabriquee", "controle_claude": {"etat": "en_attente"}}
 val = {"video_id": "A", "statut": "programmee", "publication": "x", "controle_claude": {"etat": "valide"}}
