@@ -1,216 +1,6 @@
 [
  {
   "date": "2026-12-08",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase faux → Le 1er décembre 1986, le président François Mitterrand inaugure officiellement le musée d'Orsay."
- },
- {
-  "date": "2026-12-08",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → En 1973, le bâtiment est inscrit à l'inventaire supplémentaire des monuments historiques, ce qui le sauve de la démolition."
- },
- {
-  "date": "2026-12-08",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → En 1977, la décision est officiellement prise par le gouvernement de transformer l'ancienne gare en musée."
- },
- {
-  "date": "2026-12-08",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Le transfert des collections vers le nouveau musée s'effectue dans le cadre d'une opération hautement sécurisée."
- },
- {
-  "date": "2026-12-08",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : "
- },
- {
-  "date": "2026-12-08",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : "
- },
- {
-  "date": "2026-12-08",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : "
- },
- {
-  "date": "2026-12-08",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : "
- },
- {
-  "date": "2026-12-08",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : "
- },
- {
-  "date": "2026-12-08",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : "
- },
- {
-  "date": "2026-12-08",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucune image ne montre l'état de gare abandonnée mentionné."
- },
- {
-  "date": "2026-12-08",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucune image ne montre la verrière spécifique du musée d'Orsay."
- },
- {
-  "date": "2026-12-08",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucune image ne montre le volume architectural grandiose du musée."
- },
- {
-  "date": "2026-12-08",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucune image ne montre de peinture impressionniste ou ses couleurs."
- },
- {
-  "date": "2026-12-08",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucune image ne montre de tableau de Monet ou Renoir."
- },
- {
-  "date": "2026-12-08",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucune image ne montre les dorures ou stucs d'Orsay."
- },
- {
-  "date": "2026-12-08",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucune image ne montre des engins de chantier en 1971."
- },
- {
-  "date": "2026-12-08",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Le bâtiment montré n'est pas la gare d'Orsay."
- },
- {
-  "date": "2026-12-08",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Les propositions sont trop modernes ou hors sujet."
- },
- {
-  "date": "2026-12-08",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Images de vacances modernes sans rapport avec le projet hôtelier."
- },
- {
-  "date": "2026-12-08",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Montre une passerelle moderne au lieu d'un projet d'hôtel."
- },
- {
-  "date": "2026-12-08",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Chantier moderne ou ville de nuit sans rapport historique."
- },
- {
-  "date": "2026-12-08",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Présence de logos de marques (Liebherr) et texte incohérent sur les machines."
- },
- {
-  "date": "2026-12-08",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Texte en anglais ('Hidden Files') inadapté au contexte historique français."
- },
- {
-  "date": "2026-12-08",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Visages et bouches fortement déformés avec un aspect surnaturel."
- },
- {
-  "date": "2026-12-08",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Hors-sujet : montre la Tour Eiffel au lieu de la Gare d'Orsay."
- },
- {
-  "date": "2026-12-08",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Visages de la foule déformés et silhouettes fusionnées (artefacts IA)."
- },
- {
-  "date": "2026-12-08",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Hors-sujet : montre la Tour Eiffel au lieu de la Gare d'Orsay."
- },
- {
-  "date": "2026-12-08",
-  "agent": "controle_final_long",
-  "type": "longue",
-  "remarque": "Incohérence de numérotation : le carton affiche 'Chapitre 6' pour 'Le triomphe de la mémoire', alors qu'il s'agit du 7ème chapitre selon le plan fourni."
- },
- {
-  "date": "2026-12-08",
-  "agent": "controle_final_long",
-  "type": "longue",
-  "remarque": "L'illustration du dernier chapitre utilise une plaque de la Maison d'Izieu, ce qui constitue un hors-sujet géographique par rapport au Musée d'Orsay, même si le thème de la mémoire"
- },
- {
-  "date": "2026-12-08",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Sous ses boucles de marbre blanc, un détail anatomique remarquable suscite de nombreuses interprétations artistiques."
- },
- {
-  "date": "2026-12-08",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Certains observateurs notent des particularités dans le regard qui témoignent de la maîtrise technique du sculpteur."
- },
- {
-  "date": "2026-12-08",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase faux → Cet aspect reflète le génie et le souci du détail de l'artiste dans la représentation de ses sujets."
- },
- {
-  "date": "2026-12-08",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Présence de texte vertical sur le bâtiment (lettres 'HOTEL')"
- },
- {
-  "date": "2026-12-08",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un peintre avec un pinceau au lieu d'un sculpteur taillant la pierre."
- },
- {
-  "date": "2026-12-08",
   "agent": "controle_image",
   "type": "short",
   "remarque": "image rejetée : L'image montre la Tour Eiffel à Paris au lieu de la statue de David."
@@ -1798,5 +1588,215 @@
   "agent": "controle_final",
   "type": "short",
   "remarque": "Trop d'images d'ambiance non pertinentes par rapport au sujet central du Concorde."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Ce récit dévoile un engouement aveugle et un violent scandale médiatique en 1911."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Marie Curie naît Maria Skłodowska le 7 novembre 1867 à Varsovie."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → En 1895, Maria Skłodowska épouse le physicien Pierre Curie à Sceaux."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → L'industrie développe des gammes de produits ménagers et cosmétiques enrichis au radium."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Le 19 avril 1906, Pierre Curie meurt brutalement renversé par une voiture à cheval à Paris."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Le 1er mai 1906, Marie Curie est chargée de remplacer Pierre Curie à la Sorbonne."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucune image ne montre les opérations ou chirurgiens militaires."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Images proposées sans rapport avec les amputations ou blessés."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucune proposition ne montre le moteur ou la dynamo."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Images proposées hors sujet par rapport au mécanisme technique."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucune image ne présente le matériel de radiologie fixe."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucune image du certificat de permis de conduire."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Hors sujet, montre le Panthéon au lieu de la BnF."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Hors sujet, ne montre ni carnets ni boîtes blindées."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Hors sujet, ne montre pas de combinaison de protection."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Hors sujet, ne montre aucune signature de formulaire."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Hors sujet, ne montre pas François Mitterrand ni le transfert."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Hors sujet, ne montre pas la façade extérieure du Panthéon."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Ne montre pas de chercheurs en combinaison moderne."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Ne montre pas l'entrée des coffres fort de la BnF."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Ne montre pas de mains gantées manipulant des documents."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Ne montre pas de fiole phosphorescente lumineuse."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Ne montre pas de sablier évoquant le temps."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Ne montre pas d'affiche publicitaire ancienne sur le radium."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Comment les carnets de Marie Curie sont-ils devenus radioactifs pour si longtemps ?"
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Une partie de ses cahiers d'expérience est aujourd'hui conservée à la Bibliothèque nationale de France."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Ces documents historiques sont désormais accessibles au public sous forme numérisée."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Un destin qui continue d'inspirer le monde entier : abonne-toi pour le prochain."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → En 1898, elle touchait ces pages ; aujourd'hui, elles sont conservées à la Bibliothèque nationale de France."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Graphique abstrait ('Fig. 2') incompréhensible sans contexte, ne montrant pas de carnet de notes radioactif."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Vue aérienne d'un aéroport moderne avec des avions, totalement hors sujet pour le hangar de 1898."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Doublon exact de l'image 1."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Doublon exact de l'image 2."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Bâtiment moderne vert, totalement hors sujet pour une ambulance radiologique de 1914."
+ },
+ {
+  "date": "2026-12-12",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Journal d'époque illustré au lieu de la photo réelle du laboratoire / Musée Curie demandé."
  }
 ]
