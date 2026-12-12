@@ -540,3 +540,8 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - Longue « Marie Curie et la radiofolie » (écrite et vérifiée par gemini-4-hydrogen) : 76 phrases refusées à la vérification → arrêt avant la voix. Cause probable (non prouvée, fichiers du run inaccessibles d'ici) : le plan était fait SANS les sources (chapitres « Radium Girls », « mesures du Panthéon »…). Short « avant/après l'interdiction des produits au radium » : événement non confirmé → arrêt (contrôle voulu) ; le sujet était une phrase qui supposait un fait.
 - Corrections : l'architecte reçoit les sources ; les phrases refusées en masse sont notées dans le journal du run ; le sujet demandé aux veilleurs et au programmateur est le nom exact de la chose, sans date ni fait supposé.
 - 13 h 45 : après une longue ratée dans la journée, le Short du jour passe AVANT le nouvel essai de la longue (`calendrier.a_produire`, directive 1 : sinon l'essai de 15 h 17 prenait les dernières demandes et les deux étaient perdus). Suite complète verte (33 lancements).
+
+## 12/12 (17 h 50) — Mode économe (Anthony : « les contrôles me prennent tous mes quota Claude, aucune vidéo ne sort »)
+- Tâche de contrôle : 3 passages (10 h 47, 13 h 47, 16 h 47) → 1 seul à 16 h 47, arrêt immédiat s'il n'y a rien à relire.
+- Plus de sous-agents ni d'audits complets sans sa demande (directive 19).
+- Blocage du 12/12 : quota gratuit Gemini épuisé (20 demandes/jour/modèle) et Short noté 5/10 ; aucune vidéo arrivée jusqu'à la relecture Claude.

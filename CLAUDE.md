@@ -87,6 +87,10 @@
 13. **Une semaine d'avance, construite avec le rab** (07/12 : « après avoir fait tout ce qu'il faut pour notre
     prochaine vidéo, on utilise le rab ») : voir « Comment ça tourne ».
 
+19. **Économiser le quota Claude** (Anthony, 12/12 : « tous ces contrôles me prennent tous mes quota Claude »). Aucun
+   sous-agent ni audit complet sans sa demande (remplace cette partie des directives 2 et 18) : corriger la cause
+   soi-même, un test ciblé, une ligne au journal. Ne lire que ce qui est utile à la demande.
+
 ## Règles de contenu
 - Les 4 premiers Shorts (`"ignorer": true`) sont **exclus de toute analyse** ; leurs sujets restent interdits.
 - Ne jamais juger une vidéo trop jeune : **Shorts 24 h, longues 72 h**.
@@ -188,7 +192,7 @@
   demande à Anthony.
 
 ## Tâches programmées Claude
-- « Contrôle des vidéos avant sortie » : tous les jours 13 h 47 et 16 h 47 (directives 15 et 16 : relecture complète puis décision `valider` ; compte rendu « OK » en une ligne par vidéo).
+- « Contrôle des vidéos avant sortie » : une fois par jour à 16 h 47 (12/12, mode économe : arrêt immédiat s'il n'y a rien à relire ; directives 15 et 16 sinon).
 - « Bilan hebdo chaîne Faits Cachés » : dimanche 19 h 47 + rattrapage lun/mar/mer (silencieuse si fait) ; procédure
   unique dans `BILAN_CLAUDE.md`. « Analyse vidIQ du mardi » : 8 h 20, 5 recherches au plus (150 crédits/mois).
 - Une tâche qui n'accède pas au dépôt prévient Anthony, elle ne finit jamais en silence.
