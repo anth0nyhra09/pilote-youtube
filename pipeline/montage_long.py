@@ -64,6 +64,27 @@ def decouper(mots: list[dict], n_phrases: int, total: float, pmin: float, pmax: 
     return plans
 
 
+def fondre_reprises(plans: list[dict], plan_maxi: float = 10.0) -> list[dict]:
+    """13/12 (longue Concorde refusée : 42 plans sur 122 en reprise) : au lieu de remontrer un visuel, le plan voisin du
+    même chapitre dure plus longtemps (jusqu'à `plan_maxi` secondes). Sinon la reprise reste."""
+    garde: list[dict] = []
+    attente = None  # début à donner au plan suivant du même chapitre
+    for i, p in enumerate(plans):
+        if attente is not None:
+            p["debut"], attente = attente, None
+        if p.get("source") == "reprise":
+            avant = garde[-1] if garde else None
+            if avant and avant["chapitre"] == p["chapitre"] and p["fin"] - avant["debut"] <= plan_maxi:
+                avant["fin"] = p["fin"]
+                continue
+            apres = plans[i + 1] if i + 1 < len(plans) else None
+            if apres and apres["chapitre"] == p["chapitre"] and apres["fin"] - p["debut"] <= plan_maxi:
+                attente = p["debut"]
+                continue
+        garde.append(p)
+    return garde
+
+
 def normaliser(plans: list[dict], decisions: list[dict], est_video: list[bool]) -> None:
     """Applique (et sécurise) les choix du monteur : transition, mouvement, bruitage de chaque plan."""
     for k, p in enumerate(plans):

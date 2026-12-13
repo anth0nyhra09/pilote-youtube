@@ -962,6 +962,7 @@ class PiloteLong(Pilote):
                   f"{par_reprise} par un plan déjà validé")
         # 11/12 (audit, directive 18) : longue Michel-Ange = 120 plans réutilisés sur 132 (3 vidéos de banque + le
         # Gardien). Trop peu de visuels différents ou trop de reprises = échec franc, jamais une vidéo en boucle.
+        plans = montage_long.fondre_reprises(plans)  # 13/12 : plan plus long plutôt que visuel remontré
         propres = [p for p in plans if visuel(p)]
         differents = len({str(p["fichier"]) for p in propres})
         reprises = sum(1 for p in plans if p.get("source") == "reprise")

@@ -557,3 +557,8 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - `note_minimale` 9 → 8 ; `relecture_claude_toutes: false` : seuls les sujets sensibles attendent Claude (directive 20).
 - Quota Gemini : 8 essais ratés le 12/12 (4 longues, 4 Shorts), 0 vidéo. Limite par jour et par type : 3 (4 après 15 h) → 2 (3 après 15 h).
 - Risque accepté : erreurs en ligne possibles (les Shorts à 8/10 refusés le 11/12 avaient des faits faux).
+
+## 13/12 (19 h 35) — 0 vidéo : répétitions d'images corrigées
+- 5 essais : Short Concorde 5/10 puis 7/10 (« plans identiques répétés », 24 plans pour 18 photos) ; longue Concorde « 42 plans réutilisés sur 122 » ; longue Peugeot 205 (vérificateur en panne) ; Short Miss France (prémisse douteuse).
+- Corrigé : Short = jamais deux plans avec la même image (`montage.sans_repetition`, plans jusqu'à 4,5 s) ; longue = une reprise allonge le plan voisin (`montage_long.fondre_reprises`, jusqu'à 10 s). Test `test_sans_repetition`, simulations Short et longue OK.
+- Non traité : vérificateur en panne, sujet à prémisse douteuse.

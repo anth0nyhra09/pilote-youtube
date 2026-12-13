@@ -169,6 +169,32 @@ def normaliser(edl: dict, mots: list[dict], images_phrase: list[int], total: flo
     return {"plans": plans, "mots_forts": sorted(forts)}
 
 
+def sans_repetition(edl: dict, fichiers: list, total: float, plan_maxi: float = 4.5, exclus=()) -> dict:
+    """13/12 (Short Concorde 7/10 « plans identiques répétés » : 24 plans pour 18 photos) : jamais deux plans avec la
+    même image. S'il manque des images, les plans les plus courts sont fondus (plan plus long), jusqu'à `plan_maxi`."""
+    plans = edl["plans"]
+    dispo: dict[str, int] = {}
+    for i, f in enumerate(fichiers):
+        if str(f) not in exclus:
+            dispo.setdefault(str(f), i)
+    while len(plans) > max(1, len(dispo)):
+        fins = [p["debut"] for p in plans[1:]] + [total]
+        k = min(range(1, len(plans)), key=lambda j: fins[j] - plans[j - 1]["debut"])
+        if fins[k] - plans[k - 1]["debut"] > plan_maxi:
+            break
+        del plans[k]
+    pris: set[str] = set()
+    for p in plans:
+        if str(fichiers[p["image"]]) in pris or str(fichiers[p["image"]]) in exclus:
+            libres = [i for f, i in dispo.items() if f not in pris]
+            if libres:
+                p["image"] = min(libres, key=lambda i: abs(i - p["image"]))
+        pris.add(str(fichiers[p["image"]]))
+    for k, p in enumerate(plans):
+        p["fin"] = plans[k + 1]["debut"] if k + 1 < len(plans) else total
+    return edl
+
+
 # ====================================================================== rendu image/vidéo → plan animé
 VIDEO = (".mp4", ".mov", ".webm", ".m4v")
 

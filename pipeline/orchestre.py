@@ -1464,6 +1464,8 @@ class Pilote:
                 piste, credit = musique.choisir(script.get("ambiance", "dynamique"), deja, self.dossier)
                 entree["musique"] = credit.split("«")[1].split("»")[0].strip() if "«" in credit else None
                 total = round(v["duree"] + 0.45, 3)
+                fichiers = [x["fichier"] for x in imgs]
+                montage.sans_repetition(edl, fichiers, total)
                 video = montage.monter([x["fichier"] for x in imgs], edl, v["mots"], script.get("titre_ecran", ""),
                                        v["wav"], piste, total, self.cfg, self.dossier)
                 entree.update(duree=total, plans=len(edl["plans"]))
@@ -1471,7 +1473,11 @@ class Pilote:
                 temps = montage.temps_plans(edl["plans"], total)
                 qa = reparation.nettoyer(self.controle_final(video, total, script, temps))
                 log(f"  contrôle final : {qa.get('note')}/10 {qa.get('problemes') or ''}")
+                avant = [p["image"] for p in edl["plans"]]
                 if reparation.a_retoucher(qa) and reparation.reparer_short(edl, temps, qa):
+                    refusees = {str(fichiers[a]) for a, p in zip(avant, edl["plans"]) if p["image"] != a}
+                    montage.sans_repetition(edl, fichiers, total, exclus=refusees)  # l'image refusée ne revient pas
+                    temps = montage.temps_plans(edl["plans"], total)
                     log("  🔧 image refusée remplacée : nouveau montage et nouveau contrôle")
                     video = montage.monter([x["fichier"] for x in imgs], edl, v["mots"], script.get("titre_ecran", ""),
                                            v["wav"], piste, total, self.cfg, self.dossier)
