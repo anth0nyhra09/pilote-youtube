@@ -1,13 +1,13 @@
 {
  "fenetre": "2026-12-13",
  "appels": {
-  "gemini-3.5-flash": 25,
-  "gemini-2.5-flash-preview-tts": 7,
-  "gemini-3-flash-preview": 27,
-  "gemini-3.8-flash": 23,
+  "gemini-3.5-flash": 27,
+  "gemini-2.5-flash-preview-tts": 9,
+  "gemini-3-flash-preview": 30,
+  "gemini-3.8-flash": 25,
   "gemini-3.7-flash": 3,
   "gemini-3.6-flash": 3,
-  "gemini-4-hydrogen": 4
+  "gemini-4-hydrogen": 12
  },
  "epuises": [
   "gemini-3.5-flash",
@@ -17,10 +17,10 @@
   "gemini-3.6-flash"
  ],
  "epuises_a": {
-  "gemini-3.5-flash": "2026-12-13T14:32:30+00:00",
-  "gemini-3-flash-preview": "2026-12-13T14:38:56+00:00",
-  "gemini-3.8-flash": "2026-12-13T14:50:31+00:00",
-  "gemini-3.7-flash": "2026-12-13T14:44:16+00:00",
-  "gemini-3.6-flash": "2026-12-13T14:58:21+00:00"
+  "gemini-3.5-flash": "2026-12-13T18:39:02+00:00",
+  "gemini-3-flash-preview": "2026-12-13T18:39:39+00:00",
+  "gemini-3.8-flash": "2026-12-13T18:40:39+00:00",
+  "gemini-3.7-flash": "2026-12-13T18:40:39+00:00",
+  "gemini-3.6-flash": "2026-12-13T18:40:39+00:00"
  }
 }

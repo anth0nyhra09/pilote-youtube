@@ -1,191 +1,5 @@
 [
  {
-  "date": "2026-12-10",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Images d'avions non conformes au Concorde (3)"
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Prise de vue mobile moderne (6)"
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Trop d'images d'ambiance hors sujet"
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Utilisation d'images stock generiques et repetees (bras dans le cockpit, pompier, vue aerienne) sans rapport direct avec le Concorde reel"
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Captures 2, 3, 4 et 6 considerees comme hors sujet."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Ne montre pas le Concorde cloué au sol à Paris CDG, mais une personne assise devant un porche de bâtiment."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Ne montre pas le Concorde, mais un parc urbain avec des arbres et une tour moderne au loin."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Montre un autre type d'avion (Airbus gros porteur) sur une piste, pas le Concorde ni le vol 4590."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Ne montre pas le site du crash du Concorde ou un mémorial, mais des débris de carton ou de papier froissé sur un sol clair."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Montre un avion Emirates qui n'a aucun rapport avec le Concorde ou les liaisons Paris-New York historiques."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Montre une vue de Paris (Tour Montparnasse) sans lien direct avec le Concorde."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre des quais de Seine à Paris avec des bateaux, mais pas le Concorde cloué au sol ou mis en cause lors de son arrêt, ce qui est hors sujet par rapport à"
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un avion de ligne Boeing aux couleurs de United Airlines, ce qui correspond à un Boeing 777 moderne et non au sujet spécifique du Concorde demandé."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre une vue panoramique générale d'une ville (skyline moderne), sans aucun rapport direct évident avec le Concorde ou son époque."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre une personne de dos prenant une photo au bord d'un fleuve, aucun rapport direct visible avec le Concorde cloué au sol au premier coup d'œil."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Doublon quasi parfait avec l'image 14 (même angle, même plan sur le train d'atterrissage du Concorde)."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un Boeing d'Air France en phase d'atterrissage et non le contexte du crash du vol 4590 du Concorde."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un avion United Airlines sur le tarmac, sans lien évident avec la ligne Paris-New York du Concorde."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "L'image 1 montre un avion avec une inscription cyrillique AEROFLOT qui est un Tupolev Tu-144 et non le Concorde français."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "L'image 6 montre le même appareil Tupolev Tu-144 reconnaissable par sa livrée."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : La personne assise sur une souche ne correspond pas au contexte géant de la Californie."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Montre des racines entrelacées et non une coupe transversale de tronc massif."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Montre des branches arrangées de manière artificielle et non une branche brisée."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Montre une structure de sable ou un motif abstrait et non un cratère dans la forêt."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Montre de la glace brisée et non des débris d'impact au sol."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Montre une petite bûche coupée avec des feuilles vertes et non un bois ancien."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : La vidéo montre une cascade au lieu de se concentrer sur un arbre géant ou une personne à côté d'un arbre immense en Californie."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Image montrant une carte postale ancienne illustrée (aspect dessin/peinture) et non une photo réelle du General Sherman sur Wikimedia Commons."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image 13 montre simplement le tronc du General Sherman sans rapport visuel direct avec l'enveloppement par une bâche ignifugée en 2021 mentionné dans la phrase."
- },
- {
-  "date": "2026-12-11",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase faux → Aucune affaire personnelle de Patrick Gache n'a été retrouvée au bord de la route après sa disparition."
- },
- {
-  "date": "2026-12-11",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase faux → Le jeune appelé a mystérieusement disparu sans laisser le moindre indice ni objet derrière lui."
- },
- {
   "date": "2026-12-11",
   "agent": "verificateur",
   "type": "longue",
@@ -1798,5 +1612,191 @@
   "agent": "controle_final",
   "type": "short",
   "remarque": "Plusieurs plans identiques répétés dans le montage."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'écharpe indique 'Miss Earth France' et non 'Miss France', dans une photo amateur de groupe scolaire."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Hors sujet complet : femme en combinaison de pilote militaire sur une plage."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Hors sujet : tableau montrant une acrobate de cirque suspendue sous une coupole (Miss Lala au cirque Fernando)."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Hors sujet : acteurs anglais dans une automobile ancienne au début du XXe siècle, aucun rapport avec Maurice de Waleffe."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Hors sujet : portrait d'une femme inconnue sans rapport évident avec les candidates de 1920."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Hors sujet complet : joueuse de tennis (Suzanne Lenglen) sur un court de tennis."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_voix",
+  "type": "short",
+  "remarque": "Mot ajouté : 'simple' avant 'vote'"
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_voix",
+  "type": "short",
+  "remarque": "Mot ajouté : 'enfin' avant 'en direct'"
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_voix",
+  "type": "short",
+  "remarque": "'Souret' prononcé 'Suret'"
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_voix",
+  "type": "short",
+  "remarque": "'Hinaupoko' prononcé 'Inaopoko'"
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_voix",
+  "type": "short",
+  "remarque": "'Devèze' prononcé 'Devès'"
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Hors sujet : montre une femme en uniforme sur une plage, pas une couronne Miss France."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Hors sujet : tableau d'une femme du XIXe siècle sans lien avec Miss France."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Ne montre pas le plateau TF1 de Miss France mais un petit concours régional."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Hors sujet : archive montrant des hommes en train de lire à des bureaux."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Hors sujet : photo d'un match de tennis ancien."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Ne montre pas d'urne de vote de 1920."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Page d'album majoritairement blanche avec une petite photo hors sujet sans lien évident avec Miss France."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Page d'album majoritairement blanche avec une petite photo sans rapport avec le sujet (vote au cinéma en 1920)."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Page d'album blanche avec une petite photo hors sujet (femmes devant un camion militaire)."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Tableau du XVIIIe siècle (Julie Le Brun par Vigée Le Brun) totalement hors sujet par rapport à Agnès Souret en 1920."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Tableau du XVIIIe siècle totalement hors sujet par rapport à l'élection télévisée du 31 décembre 1986."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Image hors sujet pour 2026 : montre Geneviève de Fontenay (décédée en 2023) et une écharpe Miss Prestige au lieu d'un couronnement en 2026."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_voix",
+  "type": "short",
+  "remarque": "Ajout du mot 'simple' avant 'vote'"
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_voix",
+  "type": "short",
+  "remarque": "Ajout du mot 'enfin' après 'débarque'"
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Même photo de Geneviève de Fontenay répétée 9 fois de suite (plans 5 à 13)."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Image 3 montre une femme au lieu de Maurice de Waleffe."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Plans 5 et 9 à 12 hors sujet par rapport au texte (1920 et 2026/2027)."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Écharpe très chargée en texte parasite derrière le titre et le sous-titre au plan 1."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Seulement 4 images recyclées sur 13 plans, rendu répétitif."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Anachronismes fréquents entre époques citées et photos affichées (1920, 1986, 2026-2027)."
  }
 ]
