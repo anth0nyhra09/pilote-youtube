@@ -1,353 +1,5 @@
 [
  {
-  "date": "2026-12-09",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : The model's scale is inconsistent and the background looks like a miniature water set, lacking realism."
- },
- {
-  "date": "2026-12-09",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : The glass pyramid was built in the 1980s; its presence in a scene supposed to be 1900-1986 feels anachronistic for the start of the period."
- },
- {
-  "date": "2026-12-09",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : The image shows a large ship instead of the requested metallic nave of the train station."
- },
- {
-  "date": "2026-12-09",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : The image shows a generic modern street with confusing architectural elements and a strange tower in the center."
- },
- {
-  "date": "2026-12-09",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : The text on the banner is gibberish/AI-distorted text."
- },
- {
-  "date": "2026-12-09",
-  "agent": "controle_final_long",
-  "type": "longue",
-  "remarque": "La capture 1 montre le Musée du Louvre (avec la Pyramide), ce qui est un lieu différent du sujet principal (Musée d'Orsay)."
- },
- {
-  "date": "2026-12-09",
-  "agent": "controle_final_long",
-  "type": "longue",
-  "remarque": "La capture 3 montre le Ministère de l'Économie et des Finances à Bercy, un bâtiment moderne sans rapport direct avec l'architecture du Musée d'Orsay."
- },
- {
-  "date": "2026-12-09",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Le 21 septembre 1792, Louis XVI n'est plus roi : il est devenu un simple citoyen."
- },
- {
-  "date": "2026-12-09",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Devant ses juges, on l'appelle Louis Capet, un nom qui sonne comme une insulte."
- },
- {
-  "date": "2026-12-09",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Un destin tragique qui a marqué l'Histoire : abonne-toi pour le prochain."
- },
- {
-  "date": "2026-12-09",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un cadre de miroir brisé au lieu d'un sceau de cire antique."
- },
- {
-  "date": "2026-12-09",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Anachronisme flagrant (cigarette moderne) et l'image ne montre pas un gros plan sur les mains."
- },
- {
-  "date": "2026-12-09",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre une tête de tigre en sequins au lieu d'un tissu brodé d'or royal."
- },
- {
-  "date": "2026-12-09",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Texte IA incohérent et déformé sur le pupitre ('ASEELLE NATIONALE...')."
- },
- {
-  "date": "2026-12-09",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un cracheur de feu moderne au lieu d'une foule avec des torches révolutionnaires."
- },
- {
-  "date": "2026-12-09",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un paquet de spaghettis au lieu de mains liées par une corde."
- },
- {
-  "date": "2026-12-09",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Anachronisme vestimentaire flagrant : les députés portent des costumes et cravates du XXe siècle."
- },
- {
-  "date": "2026-12-09",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Anachronisme : vêtements, coiffures et affiches évoquant le milieu du XXe siècle au lieu de 1792."
- },
- {
-  "date": "2026-12-09",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Anachronisme : le personnage porte une veste et une chemise modernes au lieu d'une tenue d'époque."
- },
- {
-  "date": "2026-12-09",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Anachronisme vestimentaire flagrant : costumes, cravates et coupes de cheveux du XXe siècle au lieu de tenues de 1792."
- },
- {
-  "date": "2026-12-09",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Anachronisme architectural : immeubles de style haussmannien du XIXe siècle dans une scène de 1792."
- },
- {
-  "date": "2026-12-09",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Hors sujet partiel : la chaise au centre de la salle est vide, le personnage de Louis XVI est absent."
- },
- {
-  "date": "2026-12-09",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "La capture 1 montre une rue moderne avec des batiments contemporains et des feux de circulation au lieu du sujet historique."
- },
- {
-  "date": "2026-12-09",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "La capture 1 est totalement hors sujet et anachronique."
- },
- {
-  "date": "2026-12-09",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → À 18 000 mètres, la température extérieure et l'échauffement cinétique font monter la température de la structure de l'avion à plus de 100 degrés."
- },
- {
-  "date": "2026-12-09",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Image style dessin animé/illustration IA non pertinente pour une vidéo documentaire sérieuse"
- },
- {
-  "date": "2026-12-09",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Personnes modernes au bord d'un plan d'eau sans rapport évident avec des ingénieurs aéronautiques de 1969"
- },
- {
-  "date": "2026-12-09",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre des avions sur une piste, mais comporte une légende incrustée en bas à droite ('Concorde - ...') ce qui est interdit par les règles de contrôle quali"
- },
- {
-  "date": "2026-12-09",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image comporte une légende en bas à droite incrustée dans l'archive originale, et la règle indique de rejeter les archives avec légende incrustée."
- },
- {
-  "date": "2026-12-09",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image comporte du texte et une légende en bas à droite (« Concorde - one of the production aircraft »)."
- },
- {
-  "date": "2026-12-09",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : La vidéo montre un couple qui se tient la main avec un paysage urbain moderne en arrière-plan, sans rapport pertinent et évident avec la phrase de conclusion."
- },
- {
-  "date": "2026-12-09",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Plusieurs captures sont hors sujet (Terre vue de l'espace, engrenages, oscilloscope au lieu du Concorde ou des détails techniques évoqués)."
- },
- {
-  "date": "2026-12-09",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Trop d'images ambiance/hors sujet par rapport au sujet principal."
- },
- {
-  "date": "2026-12-10",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Née à la toute fin de l'année 1837 à Munich, la petite Élisabeth grandit aux beaux jours au château de Possenhofen, bien loin du protocole des grandes cours royal"
- },
- {
-  "date": "2026-12-10",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase faux → Ramenée d'urgence à l'hôtel Beau-Rivage après avoir perdu connaissance à bord, son cœur finit par lâcher."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucun plan ne montre le quai."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Moderne et piétons anachroniques."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Chaussures modernes inacceptables."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Bateau moderne inadapté."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Vues aériennes de lacs sans rapport."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Grains de café hors sujet."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Objet du quotidien sans rapport direct avec la balance"
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Cour de bâtiment moderne, hors sujet historique"
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Bricolage moderne avec outil électrique, anachronique"
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Couloir de métro moderne avec foule, anachronique"
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Coiffure moderne avec sèche-cheveux, anachronique"
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Pissenlits en studio sans lien avec le sujet"
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Mains modernes et livres génériques non pertinents."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Documents modernes sans rapport avec l'époque."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Répétition d'un portrait hors contexte de l'anarchiste."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Vues modernes de rues et vagues sans rapport."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Outils et machines industrielles modernes inappropriés."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Bricolage moderne avec outils électriques inadaptés."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Image composite en grille 4 cases, non conforme aux standards."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Image composite en deux parties (split-screen), non conforme."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un éléphant au lieu d'une personne se tenant à côté d'un tronc d'arbre massif."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre des racines à la surface au lieu de la lumière du soleil filtrant à travers les arbres anciens d'une forêt."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre une tasse, un livre et des objets sur un lit, ce qui ne correspond pas à une couverture de survie en aluminium."
- },
- {
   "date": "2026-12-10",
   "agent": "controle_image",
   "type": "short",
@@ -1798,5 +1450,353 @@
   "agent": "controle_final",
   "type": "short",
   "remarque": "Trop de captures d'ambiance / hors sujet au total par rapport au ratio maximal de 1 pour 6."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Pourquoi le plus ancien concours de beauté au monde est-il un succès d'audience ?"
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Depuis le 31 décembre 1986, TF1 diffuse l'élection en direct chaque année."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Le concours est réservé aux Françaises de plus de 18 ans mesurant au moins 1,70 m."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Geneviève de Fontenay a présidé le comité Miss France de 1981 à 2010."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase faux → En 2022, JKN rachète l'organisation Miss Univers pour 14 millions de dollars."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Le 6 décembre 2025, le Zénith d'Amiens accueille l'élection de Miss France 2026."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Depuis le 31 décembre 1986, la télévision diffuse l'élection en direct chaque année."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → À 28 ans, R'Bonney Gabriel gagne avec une couronne estimée à 5 millions de dollars."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → En 1920, le concours Miss France a été fondé sous le titre de La plus belle femme de France."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Après 1 500 mètres de course, l'appareil se cabre avec une assiette de dix degrés sans actionner son nez articulé."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Le projet coûte des milliards et les 200 options d'achat initiales restent des prévisions incertaines."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → L'énorme consommation de carburant menace déjà la future rentabilité de son exploitation commerciale."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Le pilote d'essai André Turcat déclare à la sortie : « La machine vole, et je peux ajouter qu’elle vole bien ! »"
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Le Tupolev Tu-144 ne transportera finalement des passagers réguliers que pendant quelques mois."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Même la compagnie américaine Braniff est contrainte d'exploiter l'appareil à vitesse subsonique sur ses liaisons intérieures."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → L'unique accident majeur de juillet 2000 entraîne la mort de 113 personnes et précipite son déclin."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Gravure d'un boulevard parisien totalement hors sujet."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Photos récentes de musée au lieu d'archives de 1976."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Hôtel homonyme ou mémorial au lieu de l'avion en vol."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Gros plans d'un avion exposé, sans rapport avec le crash."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Hôtel à Québec totalement hors sujet malgré le nom identique."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Photos de musée moderne au lieu de la foule."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Vues modernes d'un musée sans caméras de télévision."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Appareils statiques au sol, aucun décollage visible."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Détail de roue ou lettre manuscrite sans pertinence."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Stylos publicitaires modernes hors sujet sur les coûts."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Touristes modernes devant un musée, anachronique pour 1962."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Plans historiques de Paris et Commune, totalement hors sujet."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucune image ne montre le choc pétrolier de 1973."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Plans hors sujet pour illustrer la crise du pétrole."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucun plan ne montre les réchauffeurs en plein vol."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Montre Londres-Heathrow au lieu de Paris-Charles-de-Gaulle."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Ne montre pas le DC-10 mentionné dans le texte."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucun plan n'illustre la lamelle métallique perdue."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucune proposition ne montre l'appareil décollant ou roulant."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucun plan ne montre le décollage ou la cabrée."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucune proposition ne montre l'envol du supersonique."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucune image ne correspond au décollage de l'appareil."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucune image de diplomates ni de célébration officielle."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucune proposition n'illustre les options d'achat commerciales."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Présentoir de musée moderne, hors sujet pour un vol Mach 2."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Détail d'un musée new-yorkais, pas l'aéroport de Roissy."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Photo générique en doublon ne montrant pas de DC-10."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Avion statique sur pylône de musée, pas de débris."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Image en doublon ne montrant aucun impact de débris."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Exposition muséale statique sans rapport avec l'éclatement du pneu."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Ne montre pas le décollage à Toulouse."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Barge moderne et moteur de musée hors sujet."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Manhattan moderne et canon de musée hors sujet."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Paysage moderne ou panneau hors propos pour décollage."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucune célébration officielle visible sur ces images."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Ne montre pas la signature du traité de 1962."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Vue sous l'aile au musée, pas de poste de pilotage"
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Confusion homonymique avec la place de la Concorde"
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Fontaine de la place de la Concorde, hors sujet"
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Photo touristique de musée sans rapport avec les futurs projets"
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Avion au musée au lieu du programme hypersonique LAPCAT"
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Moteur sous vitrine au lieu d'un concept hypersonique"
  }
 ]
