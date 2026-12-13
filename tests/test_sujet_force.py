@@ -12,7 +12,7 @@ w = tendances.wiki_coherent
 assert not w("Miss France", "miss univers") and not w("Peugeot 205", "peugeot")
 assert w("Concorde", "concorde (avion)") and w("Peugeot 205", "Peugeot 205")
 
-for classe, t in ((Pilote, "short"), (PiloteLong, "longue")):
+for classe, t in ((PiloteLong, "longue"),):
     p = classe.__new__(classe)
     p.cfg, p.type_video, p.histo = load_config(), t, []
     s = p.choisir_sujet({})

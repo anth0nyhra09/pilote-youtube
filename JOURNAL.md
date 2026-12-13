@@ -567,3 +567,7 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - Cause commune : vérification faite sur le mauvais article (« miss univers » pour Miss France, « peugeot » pour la 205). Corrigé : `tendances.wiki_coherent`.
 - `data/sujets_forces.json` : sujet demandé, avant le veilleur, jusqu'à la date indiquée (Short jusqu'au 16/12, longue jusqu'au 19/12). Gagnante vérifiée : Shana Mendes (France 24, 13/12).
 - Short lancé le 13/12 au soir ; longue au créneau du mardi 15/12.
+
+## 13/12 (20 h 05) — Short Miss France fabriqué puis bloqué à 4/10
+- Bonne page vérifiée, mais seulement 4 photos Commons différentes sur 13 plans (14 rejets sur 18 au contrôle image), voix 6/10. Non publié.
+- Retiré des sujets demandés pour ne pas brûler le quota demain avec le même résultat. Longue Peugeot 205 toujours demandée.
