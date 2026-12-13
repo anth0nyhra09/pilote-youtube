@@ -1,168 +1,6 @@
 [
  {
   "date": "2026-12-10",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un lézard vert sur une branche au lieu d'une grosse branche d'arbre tombant sur le sol de la forêt."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un hublot d'avion au lieu d'un arbre géant ou d'un tronc tel que requis par le contexte de la phrase."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Les mains sur l'image présentent des déformations anatomiques typiques des créations par IA (doigts surnuméraires ou mal formés)."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre des branches en forêt alors que la phrase mentionne une branche tombant sur le bitume et creusant un cratère."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre de larges racines et un arbre exotique au lieu de bois ou de bourgeons de séquoia."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'écran du smartphone est flou et ne montre pas clairement un bouton d'abonnement explicite."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : La main et les doigts ont une forme anormale et déformée, aspect IA raté."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "La capture 4 montre un pompier dans un interieur moderne avec un escalier metallique au lieu du General Sherman ou d une intervention en foret."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Le texte mentionne l emballage en aluminium en 2021 mais l image ne le montre pas de maniere claire."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "La capture 4 est un doublon exact de la capture 1."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "La capture 5 montre un abri en bois ou des branchages au sol en noir et blanc sans rapport direct avec l'emballage en aluminium du General Sherman en 2021."
- },
- {
-  "date": "2026-12-10",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Pendant la Seconde Guerre mondiale, il quitte Hollywood pour s'engager dans les Forces françaises combattantes."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Presence de popcorn anachronique par rapport a l'epoque du sujet"
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Trop d'images d'ambiance ou generiques au lieu de se concentrer sur Jean Gabin"
- },
- {
-  "date": "2026-12-10",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Pendant près de vingt-sept ans d'exploitation commerciale, Air France a assuré des liaisons supersoniques régulières avant le drame de 2000."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre la célèbre catastrophe ferroviaire de la Gare Montparnasse de 1895 et non le crash du Concorde de 2000."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre des voitures de Formule 1 Red Bull et non un musée aéronautique ou un avion d'exception."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre le grand atrium du British Museum et non une plaque commémorative avec des visiteurs regardant un avion."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre le remplissage du réservoir d'une voiture moderne avec une pompe à essence classique, pas du kérosène d'avion."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un homme en tenue en cuir bizarre devant un petit avion monomoteur de tourisme, sans rapport avec la fin de carrière du Concorde."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre une jeune femme consultant son smartphone dans un lieu public, sans lien évident avec le contenu de la phrase."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Le Concorde en vol ne correspond pas au sujet réel, silhouette fausse ou non identifiable clairement comme un Concorde classique"
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre une aile générique et non un appareil Air France en liaison supersonique"
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'appareil montré n'est pas un Concorde (nez pointu caractéristique absent, forme générale d'un avion subsonique classique)"
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'avion dans le hangar n'est pas un Concorde (nez court, fuselage d'avion d'affaires ou de ligne standard)"
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : La vraie vidéo montre un faux avion généré par IA qui ne ressemble pas à un Concorde (ailes et forme incorrectes, texte numérique incrusté en bas à droite)."
- },
- {
-  "date": "2026-12-10",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image comporte du texte moderne incrusté (« Supessurio Travel », « Air France Concorde ») et un collage de type affiche/graphisme IA, non conforme à une vraie arc"
- },
- {
-  "date": "2026-12-10",
   "agent": "controle_final",
   "type": "short",
   "remarque": "Images d'avions non conformes au Concorde (3)"
@@ -1798,5 +1636,167 @@
   "agent": "controle_medias",
   "type": "longue",
   "remarque": "plan sans image valable : Moteur sous vitrine au lieu d'un concept hypersonique"
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → En 1969, le Concorde prend son envol pour atteindre bientôt les 2 172 km/h."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Au total, 20 exemplaires ont été produits, dont 14 pour Air France et British Airways."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Pour stabiliser l'appareil, le carburant circule entre 3 réservoirs du fuselage."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Ce transfert de carburant vers l'arrière commence dès Mach 0,93."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_voix",
+  "type": "short",
+  "remarque": "Mot ajouté : 'seulement' ('en seulement trois heures et demie')"
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_voix",
+  "type": "short",
+  "remarque": "Mot ajouté : 'tout' ('son tout premier vol')"
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_voix",
+  "type": "short",
+  "remarque": "Mot ajouté : 'stratégiques' ('entre trois réservoirs stratégiques du fuselage')"
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_voix",
+  "type": "short",
+  "remarque": "Mot ajouté : 'précieusement' ('restent précieusement préservés')"
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_voix",
+  "type": "short",
+  "remarque": "Mot ajouté : « seulement » (« en seulement trois heures et demie »)"
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_voix",
+  "type": "short",
+  "remarque": "Mot ajouté : « tout » (« son tout premier vol d'essai »)"
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_voix",
+  "type": "short",
+  "remarque": "Mot ajouté : « stratégiques » (« trois réservoirs stratégiques du fuselage »)"
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_voix",
+  "type": "short",
+  "remarque": "Mot ajouté : « précieusement » (« restent précieusement préservés »)"
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un musée avec des biplans et avions à hélice au premier plan, pas le Concorde survolant l'Atlantique."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Ce cockpit appartient à un avion de transport militaire (avec collimateur tête haute HUD), pas au Concorde."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un meuble d'appareils de mesure d'essai au sol ou en cabine de test, ce qui ne montre pas le vol à haute altitude."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre le cockpit d'un avion de chasse militaire ancien en musée, pas le système de carburant du Concorde."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un parc urbain avec une tour en arrière-plan (Québec) sans aucun rapport avec le Concorde d'Air France."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre la silhouette d'une tour/bâtiment au coucher du soleil sans aucun Concorde visible."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre une vue aérienne d'un aérodrome militaire avec un autre avion, pas le Concorde."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un Tupolev Tu-144 soviétique (marqué Aeroflot) au sol lors d'un meeting, et non un Concorde en vol à haute altitude."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un vieil avion de chasse militaire de la RAF dans un hangar, aucun rapport avec le système de carburant du Concorde."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre des débris métalliques déchiquetés au sol au lieu d'un Concorde d'Air France en service."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre des avions à hélice d'époque au sol et non le Concorde à haute altitude."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un autre modèle d'avion au lieu du Concorde."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Captures 2 et 3 : grand panneau de musée en allemand (« WAS IST WAS - Der Überschall »), écriteau et vélos accrochés au mur visibles en arrière-plan (texte parasite et décor distra"
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Plusieurs plans identiques répétés consécutivement (2-3, 11-13, 14-15) et proportion d'images d'ambiance légèrement élevée (6 captures sur 24)."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Plusieurs plans identiques répétés dans le montage."
  }
 ]
