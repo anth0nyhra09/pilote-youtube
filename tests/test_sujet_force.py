@@ -1,0 +1,22 @@
+"""13/12 : sujet demandé par Anthony, et article Wikipédia cohérent avec le sujet. Sans réseau."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from pipeline import tendances  # noqa: E402
+from pipeline.config import load_config  # noqa: E402
+from pipeline.longue import PiloteLong  # noqa: E402
+from pipeline.orchestre import Pilote  # noqa: E402
+
+w = tendances.wiki_coherent
+assert not w("Miss France", "miss univers") and not w("Peugeot 205", "peugeot")
+assert w("Concorde", "concorde (avion)") and w("Peugeot 205", "Peugeot 205")
+
+for classe, t in ((Pilote, "short"), (PiloteLong, "longue")):
+    p = classe.__new__(classe)
+    p.cfg, p.type_video, p.histo = load_config(), t, []
+    s = p.choisir_sujet({})
+    assert s["sujet"] == ("Miss France" if t == "short" else "Peugeot 205") and s["modele"], s
+    p.histo = [{"sujet": s["sujet"], "statut": "programmee", "type": t, "video_id": "X1", "titre": s["sujet"], "wiki": s["wiki"].lower()}]
+    assert p.sujet_force() is None, "déjà fait : plus forcé"
+print("OK")

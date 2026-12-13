@@ -607,7 +607,26 @@ class Pilote:
             return sujet
         return None
 
+    def sujet_force(self) -> dict | None:
+        """13/12 (Anthony : « corrige le short Miss France et sors-le ») : sujet demandé, data/sujets_forces.json.
+        Il passe avant le veilleur jusqu'à `jusqu_au`, tant qu'aucune vidéo de ce sujet n'est faite."""
+        fichier = DATA / "sujets_forces.json"
+        if mock_mode() or not fichier.exists():
+            return None
+        s = json.loads(fichier.read_text(encoding="utf-8")).get(self.type_video)
+        if not s or str(s.get("jusqu_au", "")) < dt.datetime.now(PARIS).date().isoformat() \
+                or doublons.doublon_de(s, self.histo):
+            return None
+        sujet = {k: v for k, v in s.items() if k != "jusqu_au"}
+        self.modele = modeles.choisir(self.cfg, sujet)
+        sujet["modele"] = self.modele["id"]
+        log(f"  → sujet demandé [{sujet['format']}] {sujet['sujet']}")
+        return sujet
+
     def choisir_sujet(self, analyse: dict) -> dict:
+        force = self.sujet_force()
+        if force:
+            return force
         t = self.teaser() or self.satellite()
         if t:
             return t

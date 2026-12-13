@@ -131,6 +131,16 @@ def _article(requete: str, voulu: str | None = None) -> tuple[str, str]:
     return page.get("title", titre), page.get("extract", "") or ""
 
 
+def wiki_coherent(nom: str, wiki: str) -> str:
+    """13/12 (« miss univers » pour Miss France, « peugeot » pour Peugeot 205 : vérification faite sur le mauvais
+    article) : la clé d'article ne sert que si elle couvre le nom du sujet, ou en est un extrait d'au moins 2 mots."""
+    def mots(t: str) -> set[str]:
+        return {m for m in re.findall(r"\w+", t.lower()) if len(m) > 2}
+
+    n, w = mots(nom), mots(wiki)
+    return wiki if w and (n <= w or (len(w) > 1 and w <= n)) else ""
+
+
 def sources_sujet(sujet: dict, maxi: int = 9000) -> dict:
     """11/12 (audit, directive 18) : UNE seule base de faits pour le scénariste, le vérificateur et le contrôle
     déterministe des chiffres (`pipeline/faits.py`).
@@ -150,7 +160,7 @@ def sources_sujet(sujet: dict, maxi: int = 9000) -> dict:
     intros = "\n\n".join(b for b in blocs if (re.match(r"\[Wikipédia — ([^\]]+)\]", b) or [None, ""])[1] in gardes)
     titre, texte = "", ""
     try:
-        wiki = str(sujet.get("wiki") or "").strip()
+        wiki = wiki_coherent(nom, str(sujet.get("wiki") or "").strip())
         titre, texte = _article(nom, wiki if len(wiki) > 1 else None)  # « - » = aucun article (doublons.AUCUN)
     except Exception as e:  # noqa: BLE001
         log(f"  ! Wikipédia (article) indisponible : {str(e)[:100]}")

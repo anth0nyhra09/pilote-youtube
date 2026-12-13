@@ -54,6 +54,9 @@ class PiloteLong(Pilote):
 
     # ------------------------------------------------------------------ 2. veille + programmation
     def choisir_sujet(self, analyse: dict) -> dict:
+        force = self.sujet_force()
+        if force:
+            return force
         signaux = tendances.collecter(self.yt)
         self._sauve("signaux", signaux)
         bloc = "\n\n".join(f"## {k}\n" + "\n".join(f"- {x}" for x in v[:25]) for k, v in signaux.items() if v)

@@ -562,3 +562,8 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - 5 essais : Short Concorde 5/10 puis 7/10 (« plans identiques répétés », 24 plans pour 18 photos) ; longue Concorde « 42 plans réutilisés sur 122 » ; longue Peugeot 205 (vérificateur en panne) ; Short Miss France (prémisse douteuse).
 - Corrigé : Short = jamais deux plans avec la même image (`montage.sans_repetition`, plans jusqu'à 4,5 s) ; longue = une reprise allonge le plan voisin (`montage_long.fondre_reprises`, jusqu'à 10 s). Test `test_sans_repetition`, simulations Short et longue OK.
 - Non traité : vérificateur en panne, sujet à prémisse douteuse.
+
+## 13/12 (19 h 55) — Demande d'Anthony : sortir le Short Miss France, puis la longue Peugeot 205
+- Cause commune : vérification faite sur le mauvais article (« miss univers » pour Miss France, « peugeot » pour la 205). Corrigé : `tendances.wiki_coherent`.
+- `data/sujets_forces.json` : sujet demandé, avant le veilleur, jusqu'à la date indiquée (Short jusqu'au 16/12, longue jusqu'au 19/12). Gagnante vérifiée : Shana Mendes (France 24, 13/12).
+- Short lancé le 13/12 au soir ; longue au créneau du mardi 15/12.
