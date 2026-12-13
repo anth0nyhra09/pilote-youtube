@@ -1,96 +1,6 @@
 [
  {
   "date": "2026-12-09",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Vues modernes de nuit ou paysages naturels non parisiens."
- },
- {
-  "date": "2026-12-09",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Photos du musée moderne au lieu d'un livre ancien."
- },
- {
-  "date": "2026-12-09",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Peinture de mains sans aucun rapport avec le Louvre."
- },
- {
-  "date": "2026-12-09",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucune image ne montre un hall d'exposition vide."
- },
- {
-  "date": "2026-12-09",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucune image ne montre un cadre vide sur un mur."
- },
- {
-  "date": "2026-12-09",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucune image ne montre une foule dans une galerie."
- },
- {
-  "date": "2026-12-09",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Les images proposées sont hors sujet ou abstraites."
- },
- {
-  "date": "2026-12-09",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Anachronismes (clavier, laptop) ou document d'aspect trop moderne."
- },
- {
-  "date": "2026-12-09",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Tableaux peints avant 1848, anachroniques par rapport à la phrase."
- },
- {
-  "date": "2026-12-09",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Sujets et époques des fichiers (1925, Saint-Lazare) totalement hors sujet."
- },
- {
-  "date": "2026-12-09",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Objets modernes (lunettes, appareil photo, clavier) créant un anachronisme flagrant."
- },
- {
-  "date": "2026-12-09",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Lieux non identifiables comme Paris ou les berges d'Orsay."
- },
- {
-  "date": "2026-12-09",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucune proposition ne montre le portrait de Jacques Duhamel demandé."
- },
- {
-  "date": "2026-12-09",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Anachronismes (clavier, mains modernes) ou hors sujet total (fleurs)."
- },
- {
-  "date": "2026-12-09",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Les images montrent le musée fini, pas des plans d'architecte."
- },
- {
-  "date": "2026-12-09",
   "agent": "controle_image",
   "type": "longue",
   "remarque": "image rejetée : The model's scale is inconsistent and the background looks like a miniature water set, lacking realism."
@@ -1798,5 +1708,95 @@
   "agent": "controle_final",
   "type": "short",
   "remarque": "Répétition excessive des mêmes portraits et photos de laboratoire."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Avant Concorde, traverser l'Atlantique prenait environ huit heures en avion subsonique."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Seuls 20 exemplaires sont fabriqués, dont 14 exploités par Air France et British Airways."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Après l'accident de juillet 2000, Air France arrête ses vols le 31 mai 2003."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un schéma de parachute et non un dessin technique de l'avion Concorde."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un avion Tupolev Tu-144 de la compagnie Aeroflot au lieu de la signature de l'accord de 1962."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Hors sujet : l'image montre un bâtiment (Hôtel Le Concorde à Québec) au lieu de l'avion Concorde d'Air France."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Hors sujet : l'image montre un immeuble au coucher du soleil au lieu de la silhouette d'un Concorde en vol."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre la fontaine de la Place de la Concorde à Paris au lieu de l'avion supersonique Concorde (erreur d'homonymie)."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre des débris de papier et carton au sol, totalement hors sujet."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre l'intérieur d'un avion gros-porteur moderne au lieu de la cabine étroite (rangées de 2x2 sièges) du Concorde."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un Tupolev Tu-144 (l'avion supersonique soviétique reconnaissable à sa livrée Aeroflot à bande bleue au musée de Sinsheim) et non un Concorde."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "La capture 16 utilise exactement la même image que la capture 15 à la suite."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "La capture 12 montre un intérieur d’avion commercial moderne avec des sièges récents, non conforme à la cabine historique du Concorde (hors sujet)."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "La capture 10 est un doublon exact de l'image du cockpit de la capture 2."
+ },
+ {
+  "date": "2026-12-13",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Trop de captures d'ambiance / hors sujet au total par rapport au ratio maximal de 1 pour 6."
  }
 ]
