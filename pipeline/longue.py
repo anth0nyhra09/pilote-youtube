@@ -77,6 +77,8 @@ class PiloteLong(Pilote):
         sujet = self._verifier_choix({**base, **{k: v for k, v in choix.items() if v}}, liste, base)
         if sujet.get("format") not in [f["id"] for f in self.formats]:
             sujet["format"] = analyse["format_conseille"]
+        if sujet.get("sujet") != base.get("sujet") and not medias.assez_de_photos(sujet, True):
+            sujet = {**base, "format": sujet["format"]}
         self.modele = modeles.choisir(self.cfg, sujet)
         sujet["modele"] = self.modele["id"]
         log(f"  → [{sujet['format']} / modèle {sujet['modele']}] {sujet.get('sujet')}")

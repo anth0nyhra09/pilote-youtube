@@ -253,6 +253,9 @@ class Pilote:
             ecartees: list[dict] = []
             if liste:
                 liste, ecartees = popularite.filtrer(liste, self.cfg, log, yt=self.yt)
+            pauvres = [i for i in liste if not medias.assez_de_photos(i, agent.endswith("_long"))]
+            liste = [i for i in liste if i not in pauvres]
+            refus += [str(i.get("sujet")) for i in pauvres]
             peu_cherches += ecartees
             self._sauve("popularite" if not essai else f"popularite_relance{essai}",
                         {"retenues": liste, "ecartees": ecartees})
@@ -261,7 +264,8 @@ class Pilote:
             if essai < 2:
                 log(f"  ! aucune idée neuve, sûre ET assez recherchée → veilleur relancé ({essai + 1}/2)")
         meilleure = popularite.secours(peu_cherches)
-        if meilleure and not doublons.doublon_de(meilleure, self.histo):
+        if meilleure and not doublons.doublon_de(meilleure, self.histo) \
+                and medias.assez_de_photos(meilleure, agent.endswith("_long")):
             log(f"  ! dernier recours : « {meilleure.get('sujet')} » (la plus recherchée des idées refusées)")
             return [meilleure]
         raise RuntimeError("le veilleur ne propose aucun sujet neuf, sûr et assez recherché")
@@ -621,6 +625,8 @@ class Pilote:
         sujet = {k: v for k, v in s.items() if k != "jusqu_au"}
         self.modele = modeles.choisir(self.cfg, sujet)
         sujet["modele"] = self.modele["id"]
+        if not medias.assez_de_photos(sujet, self.type_video == "longue"):
+            return None
         log(f"  → sujet demandé [{sujet['format']}] {sujet['sujet']}")
         return sujet
 
@@ -656,6 +662,8 @@ class Pilote:
         sujet = self._verifier_choix({**base, **{k: v for k, v in choix.items() if v}}, liste, base)
         if impose or sujet.get("format") not in [f["id"] for f in self.formats]:
             sujet["format"] = impose or analyse["format_conseille"]
+        if sujet.get("sujet") != base.get("sujet") and not medias.assez_de_photos(sujet, False):
+            sujet = {**base, "format": sujet["format"]}  # sujet réécrit sans photos : l'idée vérifiée
         sujet["modele"] = modeles.choisir(self.cfg, sujet)["id"]
         log(f"  → [{sujet['format']} / modèle {sujet['modele']}] {sujet.get('sujet')}")
         return sujet
@@ -1266,7 +1274,7 @@ class Pilote:
                 raise RuntimeError("toutes les photos d'archive refusées par le contrôle image")
         if historique:  # 10/12 (audit) : après les refus du contrôle, assez de photos DIFFÉRENTES, sinon échec franc
             differentes = len({str(x["fichier"]) for x in imgs if x.get("fichier")})
-            if differentes < max(4, len(phrases) // 2):
+            if differentes < 10:  # 13/12 : 4 photos « suffisaient » (Short Miss France, 4/10)
                 raise RuntimeError(f"trop peu de photos d'archive différentes après contrôle ({differentes})")
         if sujet.get("format") == "teaser":  # la bande-annonce se termine sur le Gardien qui referme le dossier
             from . import gardien

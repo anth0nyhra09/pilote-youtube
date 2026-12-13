@@ -265,6 +265,19 @@ def chercher(requete: str, source: str, orientation: str = "landscape", n: int =
     return vus[:n]
 
 
+def assez_de_photos(sujet: dict, longue: bool) -> bool:
+    """13/12 (Short Miss France : 4 photos pour 13 plans, découvert APRÈS le texte et la voix) : un sujet illustré par
+    les seules archives est compté AVANT de dépenser le quota Gemini. Recherche Commons, gratuite."""
+    if not securite.archives_seules(sujet.get("sujet"), sujet.get("angle"), sujet.get("accroche"),
+                                    sujet.get("titre_ecran")):
+        return True
+    nom, mini = str(sujet.get("sujet") or ""), 40 if longue else 15  # marge : le contrôle image en refuse ensuite
+    n = len(reservoir(nom, str(sujet.get("wiki") or ""), mini))
+    if n < mini:
+        log(f"  ! « {nom} » écarté : {n} photos libres, il en faut {mini}")
+    return n >= mini
+
+
 def reservoir(sujet: str, ancre: str, n: int = 150, exclus: set[str] | None = None) -> list[dict]:
     """12/12 (longue Marie Curie : 30 fichiers différents pour 143 plans, les mêmes résultats proposés à tous les
     plans) : toutes les archives Commons qui NOMMENT le sujet, page après page, pour les plans restés sans image.

@@ -583,3 +583,8 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 
 ## 13/12/2026 — Cap des sujets gardé jusqu'à nouvel ordre
 - Anthony : « Oui on garde jusqu'à nouvel ordre ». `gel_sujets.jusqu_au` = 2099-12-31 (sans fin). Rythme inchangé. Lui seul lève le cap.
+
+## 13/12 (20 h 30) — Photos comptées AVANT de dépenser le quota
+- Un sujet illustré par les seules archives est écarté s'il n'a pas 15 photos libres (Short) ou 40 (longue) : `medias.assez_de_photos` (veilleur, programmateur, sujet demandé). Gratuit, sans Gemini.
+- Après le contrôle image, un Short d'époque avec moins de 10 photos différentes s'arrête (avant : 4).
+- Vérifié en tests et simulations seulement : Commons est inaccessible d'ici, premier essai réel le 14/12.

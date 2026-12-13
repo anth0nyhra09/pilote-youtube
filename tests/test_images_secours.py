@@ -117,9 +117,9 @@ if isinstance(imgs, list):
 else:
     verifie("crédits Wikimedia dans la description, sans mention de Pixabay", False)
 
-imgs = fabrique(5)
-verifie("5 photos seulement : les plans restants reprennent une photo du sujet",
-        isinstance(imgs, list) and len(imgs) == 16 and len({str(x["fichier"]) for x in imgs}) == 5)
+imgs = fabrique(11)
+verifie("11 photos seulement : les plans restants reprennent une photo du sujet",
+        isinstance(imgs, list) and len(imgs) == 16 and len({str(x["fichier"]) for x in imgs}) == 11)
 
 verifie("aucune photo du sujet : échec franc, pas de remplissage hors sujet",
         isinstance(fabrique(0), str))
@@ -128,12 +128,14 @@ fabrique(0, "vintage 1970s airport crowd")
 verifie("sujet d'époque : la requête de stock datée n'est jamais utilisée, même en secours",
         not any(s == "stock" for _, s, _ in appels))
 
+verifie("4 photos (Short Miss France) : échec franc", isinstance(fabrique(4), str))
+
 rejeter.append(0)
 imgs = fabrique(16)
 verifie("photo refusée par le contrôle : remplacée par une autre, sans doublon d'elle ailleurs",
         isinstance(imgs, list) and len(imgs) == 16
         and not any(str(x.get("media_id", "")).endswith("-0") for x in imgs))
-imgs = fabrique(5)
+imgs = fabrique(11)
 verifie("refus avec peu de photos : toutes les copies de la photo refusée disparaissent",
         isinstance(imgs, list) and len(imgs) == 16
         and not any(str(x.get("media_id", "")).endswith("-0") for x in imgs))

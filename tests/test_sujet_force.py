@@ -3,11 +3,12 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from pipeline import tendances  # noqa: E402
+from pipeline import medias, tendances  # noqa: E402
 from pipeline.config import load_config  # noqa: E402
 from pipeline.longue import PiloteLong  # noqa: E402
 from pipeline.orchestre import Pilote  # noqa: E402
 
+medias.assez_de_photos = lambda sujet, longue: True  # compté à part (test_assez_de_photos)
 w = tendances.wiki_coherent
 assert not w("Miss France", "miss univers") and not w("Peugeot 205", "peugeot")
 assert w("Concorde", "concorde (avion)") and w("Peugeot 205", "Peugeot 205")
