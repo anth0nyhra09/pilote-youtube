@@ -481,11 +481,11 @@ controle_publication:
   note_monetisation_minimale: 7
 
 # --- Cap des sujets FIGÉ (Anthony, 01/12) -------------------------------------------------------------
-# Jusqu'au 14/12 inclus : aucune règle automatique (stratège, autopsie, expert…) ne change le choix des
-# sujets, et le bilan garde sujets_porteurs / a_eviter ci-dessous. Au bilan du dimanche 13/12, Claude juge sur les longues de plus de 72 h
-# et propose à Anthony de prolonger ou d'ajuster. Rythme inchangé (3 longues/semaine + 1 Short/jour).
+# Jusqu'à nouvel ordre d'Anthony (13/12) : aucune règle automatique (stratège, autopsie, expert…) ne change le choix des
+# sujets, et le bilan garde sujets_porteurs / a_eviter ci-dessous. Seul Anthony lève le cap.
+# Rythme inchangé (3 longues/semaine + 1 Short/jour).
 gel_sujets:
-  jusqu_au: "2026-12-14"
+  jusqu_au: "2099-12-31"   # sans fin : « jusqu'à nouvel ordre » (Anthony, 13/12)
   sujets_porteurs:
     - "Sujets que TOUT Français connaît : monuments (tour Eiffel, Versailles, Notre-Dame…), grands événements (Titanic, Coupe du monde 98, Concorde…), objets et marques du quotidien, grandes catastrophes et affaires françaises célèbres, figures historiques célèbres (Napoléon, Louis XIV…)."
     - "Parmi eux, les plus recherchés du moment sur YouTube (contrôle de popularité)."

@@ -57,9 +57,9 @@
    `data/corrections.json` puis outil `corriger`.
 6. **Le bon sujet dès la 1re vidéo, jamais de vidéo refaite** : sujet tiré des tendances et recherches YouTube, validé
    par `pipeline/popularite.py` AVANT fabrication. Refaire une vidéo en ligne seulement si Anthony le demande.
-7. **Cap des sujets figé jusqu'au 14/12 inclus** (`config.yaml → gel_sujets`) : sujets que tout Français connaît, parmi
-   les plus recherchés, pas de niches. Rythme : 3 longues/semaine + 1 Short/jour, jamais de publication en masse. Au
-   bilan du 13/12, juger sur les longues de plus de 72 h puis PROPOSER de prolonger ou d'ajuster.
+7. **Cap des sujets figé jusqu'à nouvel ordre** (Anthony, 13/12 ; `config.yaml → gel_sujets`) : sujets que tout Français connaît, parmi
+   les plus recherchés, pas de niches. Rythme : 3 longues/semaine + 1 Short/jour, jamais de publication en masse. Ne pas rouvrir la
+   question à chaque bilan : seul Anthony lève le cap.
 8. **Anti « contenu IA de masse »** : vrai apport dans chaque longue (angle, archives réelles, analyse), aucun plan hors
    sujet, titre à promesse tenue, théorie débattue = hypothèse.
 9. **Abonnés ×2 chaque semaine** (base : dimanche 06/12 ; 13/12 = 2N, 20/12 = 4N…). Chaque bilan : cible / réel / écart ;

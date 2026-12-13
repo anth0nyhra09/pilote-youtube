@@ -51,7 +51,7 @@ Règles de rigueur :
   Statisticien, pas par toi), YouTube seul, un sujet ne sert qu'une fois (Short et longue confondus, sauf bande-annonce),
   IA toujours déclarée, aucune dépense, horaires de publication suivis par l'expérience « horaires » (tu peux proposer
   un créneau, pas l'imposer), le Gardien ne dit jamais s'il est une IA ou un humain en commentaire.
-- CAP DES SUJETS FIGÉ (Anthony, 01/12, jusqu'au bilan du 14/12) : sujets très connus de tous les Français, pas de niche,
+- CAP DES SUJETS FIGÉ (Anthony, 01/12, jusqu'à nouvel ordre) : sujets très connus de tous les Français, pas de niche,
   pas de diversification. AUCUNE consigne sur le CHOIX des sujets (veilleur, programmateur : le code les supprime) et
   aucun « public cible » plus étroit (pas de « public d'histoire ») : tu peux dire ce que YouTube nous attribue, pas
   changer le cap.

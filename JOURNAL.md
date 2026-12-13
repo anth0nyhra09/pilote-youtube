@@ -580,3 +580,6 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - Code : `pipeline/algorithme.py` relève aussi l'âge du public des Shorts, des longues et des abonnés (question du 06/12) ; `test_algorithme` OK. Simulations non relancées (fabrication inchangée).
 - Bilan GitHub lancé à la main à 19 h 48 (Short du jour bloqué : il n'attendait que le filet de 21 h 15). `verif-youtube` : OK, autorisation durable.
 - Vu : autopsie avec vidéos refusée par Gemini (403), repli sur les chiffres, cause non cherchée. Étude vidIQ des tendances non refaite (facultative).
+
+## 13/12/2026 — Cap des sujets gardé jusqu'à nouvel ordre
+- Anthony : « Oui on garde jusqu'à nouvel ordre ». `gel_sujets.jusqu_au` = 2099-12-31 (sans fin). Rythme inchangé. Lui seul lève le cap.
