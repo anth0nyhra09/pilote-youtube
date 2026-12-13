@@ -615,7 +615,8 @@ class Pilote:
             return None
         s = json.loads(fichier.read_text(encoding="utf-8")).get(self.type_video)
         if not s or str(s.get("jusqu_au", "")) < dt.datetime.now(PARIS).date().isoformat() \
-                or doublons.doublon_de(s, self.histo):
+                or any(h.get("sujet") == s["sujet"] and h.get("type", "short") == self.type_video
+                       for h in doublons.traites(self.histo)):  # même nom = déjà fait (« Miss France » : mots trop communs)
             return None
         sujet = {k: v for k, v in s.items() if k != "jusqu_au"}
         self.modele = modeles.choisir(self.cfg, sujet)
