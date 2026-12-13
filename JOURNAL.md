@@ -595,3 +595,4 @@ Chaque session Claude ajoute ses décisions en bas, datées.
   plus ; phrases non sourcées retirées ; 2 réparations d'images ; photos minimum 4 (Short) / 15 (longue).
 - Conservé : sujets sensibles, faits vérifiés, pas de vidéo de banque sur un sujet daté, modèles forts, 2 essais par jour.
 - Tests ciblés et simulations Short + longue OK. Aucune preuve en réel : 1er essai le 14/12 à 9 h 13. Pas d'audit (directive 19).
+- 13/12 23 h 26 : Anthony autorise le contrôle à 14 h 47 et 16 h 47 (avant la limite de 15 h) ; tâche programmée modifiée.
