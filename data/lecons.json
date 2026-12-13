@@ -130,6 +130,51 @@
       "preuve": "11/12 : Shorts Florence Arthaud LouD2792gK0 (« 3 heures et 20 minutes » pour environ 1 h 30 à 2 h dans l'eau ; « eau glaciale » à 18 °C), General Sherman -dWkmWWs1-o (« des milliers de maisons » ; NPS : 120) et Concorde n7XoI4cj2UA refusés à la relecture de 10 h 47.",
       "depuis": "2026-12-11",
       "source": "Claude, relecture du 11/12 (directive 16)"
+    },
+    {
+      "regle": "Garder la durée des Shorts autour de 40 s (entre 35 et 45 s, strictement moins d'1 min ; proscrire 60 s et plus).",
+      "pour": "scenariste",
+      "preuve": "6 Shorts < 1 min (médiane 39.5 s) : 5.4 abonnés/1 000 vues, 90.3 vues publiques/jour, 59.6 % regardé ; 3 Shorts >= 1 min (médiane 76 s) : 0.0 abonnés/1 000 vues, 3.4 vues publiques/jour, 54.9 % regardé.",
+      "depuis": "2026-12-13",
+      "source": "statisticien (chiffres du bilan)"
+    },
+    {
+      "regle": "Annoncer dans le titre un fait historique précis et un enjeu concret plutôt qu'une formule mystère ou une question floue.",
+      "pour": "redacteur",
+      "preuve": "« Notre-Dame : la bombe oubliée de 1914 💣 » obtient 49,9 % regardé et 3,84 abos/1k vues (+3 abos), contre 36,6 % et 1,99 abo/1k pour « Notre-Dame 1914 : le drapeau, vraiment ? 🚩 » et 15 vues (+0 abo) pour « Titanic : la terrible faille cachée 🚨 ».",
+      "depuis": "2026-12-13",
+      "source": "autopsie (meilleure contre moins bonne vidéo)"
+    },
+    {
+      "regle": "Sur les vidéos longues, retravailler en priorité le duo titre/miniature pour déclencher le clic et l'accroche des premières secondes pour stopper l'abandon précoce.",
+      "pour": "architecte",
+      "preuve": "« Mont-Saint-Michel : quand la Bastille des Mers terrifiait la France » (9 min) attire 88 vues mais chute à 14,9 % regardé (+0 abo), tandis que « Titanic » (13 vues, 36,3 %) et « Notre-Dame » (6 vues, 34,2 %) restent bloquées à 1 vue/jour.",
+      "depuis": "2026-12-13",
+      "source": "autopsie (meilleure contre moins bonne vidéo)"
+    },
+    {
+      "regle": "Chaque plan visuel doit correspondre exactement à l'époque, au lieu et au sujet cités dans la phrase (sans homonymie ni réutilisation répétée sur des plans consécutifs), sous peine de rejet immédiat avant assemblage.",
+      "pour": "tous",
+      "depuis": "2026-12-13",
+      "source": "stratège (bilan du lundi)"
+    },
+    {
+      "regle": "Vérifier avant l'export audio la prononciation exacte de chaque nom propre et interdire tout ajout de mot non écrit dans le script validé (16 remarques controle_voix et blocage à 6/10 cette semaine).",
+      "pour": "tous",
+      "depuis": "2026-12-13",
+      "source": "stratège (bilan du lundi)"
+    },
+    {
+      "regle": "Terminer chaque Short lié à un dossier long par un renvoi explicite vers la vidéo longue et épingler le lien en commentaire pour combattre les 0 % de trafic venant des Shorts.",
+      "pour": "scenariste",
+      "depuis": "2026-12-13",
+      "source": "stratège (bilan du lundi)"
+    },
+    {
+      "regle": "Garantir que le corps du texte traite et démontre explicitement le fait précis annoncé dans le titre dès les premières séquences (échec bloquant sur Marie Curie et perte de rétention sur Mont-Saint-Michel).",
+      "pour": "redacteur",
+      "depuis": "2026-12-13",
+      "source": "stratège (bilan du lundi)"
     }
   ]
 }

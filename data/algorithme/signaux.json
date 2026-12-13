@@ -1,95 +1,93 @@
 {
-  "date": "2026-12-06",
+  "date": "2026-12-13",
   "videos": [
     {
       "id": "6y2tOBizjc4",
       "titre": "Tunnel sous la Manche : la fin d'un calvaire maritime #Shorts",
       "type": "short",
       "publie": "2026-11-29",
-      "age_h": 173.1,
-      "age_j": 7.2,
+      "age_h": 341.3,
+      "age_j": 14.2,
       "duree_s": 37,
       "format": "avant_apres",
       "modele": null,
       "serie": null,
       "structure": null,
-      "vues_publiques": 1162,
-      "vues_engagees": 525,
+      "vues_publiques": 1164,
+      "vues_engagees": 526,
       "engagees_sur_vues_pct": 45.2,
-      "heures_reelles": 4.48,
-      "heures_calcul_vues": 9.04,
-      "duree_moy_s": 28,
-      "pct_regarde": 75.7,
+      "heures_reelles": 4.5,
+      "heures_calcul_vues": 8.73,
+      "duree_moy_s": 27,
+      "pct_regarde": 75.5,
       "abonnes_nets": 11,
-      "abonnes_1000_engagees": 20.95,
-      "likes_1000": 61.0,
+      "abonnes_1000_engagees": 20.91,
+      "likes_1000": 60.8,
       "commentaires_1000": 3.8,
       "partages_1000": 0.0,
       "sources_pct": {
-        "SHORTS": 97.0,
-        "YT_SEARCH": 2.0,
+        "SHORTS": 96.8,
+        "YT_SEARCH": 2.1,
         "YT_OTHER_PAGE": 0.9,
         "SOUND_PAGE": 0.1,
         "NO_LINK_OTHER": 0.0
       },
       "vitesse": {
-        "total": 525,
-        "jours_suivis": 5,
+        "total": 526,
+        "jours_suivis": 6,
         "pic_le": "2026-11-29",
         "pic_jour_n": 1,
-        "pic_part_pct": 78.1,
+        "pic_part_pct": 77.9,
         "part_3_derniers_jours_pct": 0.0,
         "deuxieme_vague": false
       },
-      "impressions": 110,
-      "ctr_pct": 0.0,
-      "ctr_par_surface": {
-        "5": 0.0
-      }
+      "impressions": 145,
+      "ctr_pct": 0.69,
+      "ctr_par_surface": {}
     },
     {
       "id": "YEf92IGN1S0",
       "titre": "Malpasset : le barrage cède sous tes yeux 🌊 #Shorts",
       "type": "short",
       "publie": "2026-11-30",
-      "age_h": 145.1,
-      "age_j": 6.0,
+      "age_h": 313.3,
+      "age_j": 13.1,
       "duree_s": 77,
       "format": "pov_immersif",
       "modele": "catastrophe",
       "serie": "POV : tu y es",
       "structure": null,
-      "vues_publiques": 42,
-      "vues_engagees": 20,
-      "engagees_sur_vues_pct": 47.6,
-      "heures_reelles": 0.23,
-      "heures_calcul_vues": 0.49,
+      "vues_publiques": 44,
+      "vues_engagees": 21,
+      "engagees_sur_vues_pct": 47.7,
+      "heures_reelles": 0.25,
+      "heures_calcul_vues": 0.51,
       "duree_moy_s": 42,
-      "pct_regarde": 55.5,
+      "pct_regarde": 54.9,
       "abonnes_nets": 0,
       "abonnes_1000_engagees": 0.0,
-      "likes_1000": 200.0,
-      "commentaires_1000": 50.0,
+      "likes_1000": 190.5,
+      "commentaires_1000": 47.6,
       "partages_1000": 0.0,
       "sources_pct": {
-        "SHORTS": 73.8,
-        "YT_SEARCH": 9.5,
-        "YT_CHANNEL": 7.1,
-        "SUBSCRIBER": 4.8,
-        "YT_OTHER_PAGE": 4.8,
+        "SHORTS": 70.5,
+        "YT_SEARCH": 13.6,
+        "YT_CHANNEL": 6.8,
+        "SUBSCRIBER": 4.5,
+        "YT_OTHER_PAGE": 4.5,
         "NO_LINK_OTHER": 0.0
       },
       "vitesse": {
-        "total": 20,
-        "jours_suivis": 3,
+        "total": 21,
+        "jours_suivis": 4,
         "pic_le": "2026-11-30",
         "pic_jour_n": 1,
-        "pic_part_pct": 80.0,
+        "pic_part_pct": 76.2,
         "part_3_derniers_jours_pct": 0.0,
         "deuxieme_vague": false
       },
-      "impressions": 57,
-      "ctr_pct": 7.02,
+      "impressions": 87,
+      "ctr_pct": 4.6,
       "ctr_par_surface": {}
     },
     {
@@ -97,43 +95,43 @@
       "titre": "Titanic : la terrible faille cachée 🚨",
       "type": "short",
       "publie": "2026-12-01",
-      "age_h": 121.2,
-      "age_j": 5.0,
+      "age_h": 289.3,
+      "age_j": 12.1,
       "duree_s": 76,
       "format": "teaser",
       "modele": "teaser",
       "serie": null,
       "structure": null,
-      "vues_publiques": 10,
-      "vues_engagees": 4,
-      "engagees_sur_vues_pct": 40.0,
-      "heures_reelles": 1.23,
-      "heures_calcul_vues": 3.11,
-      "duree_moy_s": 1118,
-      "pct_regarde": 1471.4,
+      "vues_publiques": 15,
+      "vues_engagees": 9,
+      "engagees_sur_vues_pct": 60.0,
+      "heures_reelles": 1.25,
+      "heures_calcul_vues": 2.08,
+      "duree_moy_s": 499,
+      "pct_regarde": 657.0,
       "abonnes_nets": 0,
       "abonnes_1000_engagees": 0.0,
-      "likes_1000": 250.0,
-      "commentaires_1000": 250.0,
+      "likes_1000": 111.1,
+      "commentaires_1000": 111.1,
       "partages_1000": 0.0,
       "sources_pct": {
-        "SUBSCRIBER": 50.0,
-        "YT_SEARCH": 20.0,
+        "SUBSCRIBER": 53.3,
         "SHORTS": 20.0,
-        "YT_CHANNEL": 10.0,
+        "YT_CHANNEL": 13.3,
+        "YT_SEARCH": 13.3,
         "NO_LINK_OTHER": 0.0
       },
       "vitesse": {
-        "total": 4,
-        "jours_suivis": 3,
-        "pic_le": "2026-12-01",
-        "pic_jour_n": 1,
-        "pic_part_pct": 75.0,
+        "total": 9,
+        "jours_suivis": 4,
+        "pic_le": "2026-12-07",
+        "pic_jour_n": 7,
+        "pic_part_pct": 55.6,
         "part_3_derniers_jours_pct": 0.0,
         "deuxieme_vague": false
       },
-      "impressions": 30,
-      "ctr_pct": 6.67,
+      "impressions": 59,
+      "ctr_pct": 6.78,
       "ctr_par_surface": {}
     },
     {
@@ -141,39 +139,41 @@
       "titre": "Titanic : l'économie secrète qui a causé 1 500 morts",
       "type": "longue",
       "publie": "2026-12-01",
-      "age_h": 122.1,
-      "age_j": 5.1,
+      "age_h": 290.3,
+      "age_j": 12.1,
       "duree_s": 516,
       "format": "recit_documentaire",
       "modele": "catastrophe",
       "serie": "Histoires vraies",
       "structure": "thriller_chronologique",
-      "vues_publiques": 11,
-      "vues_engagees": 9,
-      "engagees_sur_vues_pct": 81.8,
+      "vues_publiques": 12,
+      "vues_engagees": 6,
+      "engagees_sur_vues_pct": 50.0,
       "heures_reelles": 0.3,
-      "heures_calcul_vues": 0.6,
-      "duree_moy_s": 198,
-      "pct_regarde": 38.5,
-      "abonnes_nets": 0,
-      "abonnes_1000_engagees": 0.0,
+      "heures_calcul_vues": 0.62,
+      "duree_moy_s": 187,
+      "pct_regarde": 36.3,
+      "abonnes_nets": 1,
+      "abonnes_1000_engagees": 166.67,
       "likes_1000": 0.0,
-      "commentaires_1000": 222.2,
+      "commentaires_1000": 333.3,
       "partages_1000": 0.0,
       "sources_pct": {
-        "SUBSCRIBER": 60.0,
-        "YT_CHANNEL": 20.0,
-        "YT_SEARCH": 20.0,
+        "SUBSCRIBER": 41.7,
+        "YT_SEARCH": 25.0,
+        "RELATED_VIDEO": 25.0,
+        "YT_CHANNEL": 8.3,
         "NO_LINK_OTHER": 0.0
       },
       "minutes_par_surface": {
         "SUBSCRIBER": 8,
-        "YT_CHANNEL": 1
+        "YT_CHANNEL": 1,
+        "RELATED_VIDEO": 8
       },
       "accueil_detail": [
         {
           "detail": "/my_subscriptions",
-          "vues": 2,
+          "vues": 4,
           "minutes": 0
         },
         {
@@ -183,86 +183,61 @@
         }
       ],
       "vitesse": {
-        "total": 9,
-        "jours_suivis": 3,
-        "pic_le": "2026-12-02",
-        "pic_jour_n": 2,
-        "pic_part_pct": 66.7,
-        "part_3_derniers_jours_pct": 11.1,
-        "deuxieme_vague": false
+        "total": 6,
+        "jours_suivis": 7,
+        "pic_le": "2026-12-01",
+        "pic_jour_n": 1,
+        "pic_part_pct": 33.3,
+        "part_3_derniers_jours_pct": 0.0,
+        "deuxieme_vague": true
       },
-      "impressions": 40,
-      "ctr_pct": 10.0,
+      "impressions": 105,
+      "ctr_pct": 6.67,
       "ctr_par_surface": {}
-    },
-    {
-      "id": "eihfCo8rTe8",
-      "titre": "Béret basque : d'où vient le plus grand mensonge français ?",
-      "type": "longue",
-      "publie": "2026-12-01",
-      "age_h": 127.9,
-      "age_j": 5.3,
-      "duree_s": 585,
-      "format": "recit_documentaire",
-      "modele": "idee_recue",
-      "serie": "Histoires vraies",
-      "structure": "mythe_realite",
-      "vues_publiques": 0,
-      "vues_engagees": null,
-      "engagees_sur_vues_pct": null,
-      "heures_reelles": null,
-      "heures_calcul_vues": null,
-      "duree_moy_s": null,
-      "pct_regarde": null,
-      "abonnes_nets": 0,
-      "abonnes_1000_engagees": null,
-      "likes_1000": null,
-      "commentaires_1000": null,
-      "partages_1000": null,
-      "sources_pct": {},
-      "vitesse": {}
     },
     {
       "id": "pgJk-6DlQBM",
       "titre": "Titanic : le calvaire de la clé oubliée",
       "type": "short",
       "publie": "2026-12-02",
-      "age_h": 97.1,
-      "age_j": 4.0,
+      "age_h": 265.3,
+      "age_j": 11.1,
       "duree_s": 61,
       "format": "satellite",
       "modele": "coulisses",
       "serie": "POV : tu y es",
       "structure": null,
-      "vues_publiques": 101,
-      "vues_engagees": 47,
-      "engagees_sur_vues_pct": 46.5,
+      "vues_publiques": 104,
+      "vues_engagees": 50,
+      "engagees_sur_vues_pct": 48.1,
       "heures_reelles": 0.33,
-      "heures_calcul_vues": 0.65,
-      "duree_moy_s": 23,
-      "pct_regarde": 39.0,
+      "heures_calcul_vues": 0.64,
+      "duree_moy_s": 22,
+      "pct_regarde": 37.1,
       "abonnes_nets": 2,
-      "abonnes_1000_engagees": 42.55,
-      "likes_1000": 106.4,
-      "commentaires_1000": 0.0,
+      "abonnes_1000_engagees": 40.0,
+      "likes_1000": 100.0,
+      "commentaires_1000": 20.0,
       "partages_1000": 0.0,
       "sources_pct": {
-        "SHORTS": 91.0,
-        "YT_SEARCH": 7.0,
-        "EXT_URL": 2.0,
+        "SHORTS": 88.5,
+        "YT_SEARCH": 6.7,
+        "SUBSCRIBER": 1.9,
+        "EXT_URL": 1.9,
+        "YT_CHANNEL": 1.0,
         "NO_LINK_OTHER": 0.0
       },
       "vitesse": {
-        "total": 47,
-        "jours_suivis": 2,
+        "total": 50,
+        "jours_suivis": 3,
         "pic_le": "2026-12-02",
         "pic_jour_n": 1,
-        "pic_part_pct": 91.5,
-        "part_3_derniers_jours_pct": 8.5,
+        "pic_part_pct": 86.0,
+        "part_3_derniers_jours_pct": 0.0,
         "deuxieme_vague": false
       },
-      "impressions": 64,
-      "ctr_pct": 4.69,
+      "impressions": 102,
+      "ctr_pct": 3.92,
       "ctr_par_surface": {}
     },
     {
@@ -270,42 +245,44 @@
       "titre": "Mont-Saint-Michel : La prison des mers 🌊",
       "type": "short",
       "publie": "2026-12-03",
-      "age_h": 73.1,
-      "age_j": 3.0,
+      "age_h": 241.3,
+      "age_j": 10.1,
       "duree_s": 42,
       "format": "teaser",
       "modele": "teaser",
       "serie": null,
       "structure": null,
-      "vues_publiques": 233,
-      "vues_engagees": 117,
-      "engagees_sur_vues_pct": 50.2,
-      "heures_reelles": 0.9,
-      "heures_calcul_vues": 1.68,
+      "vues_publiques": 285,
+      "vues_engagees": 140,
+      "engagees_sur_vues_pct": 49.1,
+      "heures_reelles": 1.07,
+      "heures_calcul_vues": 2.06,
       "duree_moy_s": 26,
-      "pct_regarde": 63.6,
+      "pct_regarde": 62.4,
       "abonnes_nets": 0,
       "abonnes_1000_engagees": 0.0,
-      "likes_1000": 51.3,
-      "commentaires_1000": 8.5,
-      "partages_1000": 8.5,
+      "likes_1000": 42.9,
+      "commentaires_1000": 7.1,
+      "partages_1000": 7.1,
       "sources_pct": {
-        "SHORTS": 98.3,
-        "YT_SEARCH": 1.3,
+        "SHORTS": 96.1,
+        "YT_SEARCH": 2.8,
         "SUBSCRIBER": 0.4,
+        "YT_CHANNEL": 0.4,
+        "YT_OTHER_PAGE": 0.4,
         "NO_LINK_OTHER": 0.0
       },
       "vitesse": {
-        "total": 117,
-        "jours_suivis": 1,
+        "total": 140,
+        "jours_suivis": 8,
         "pic_le": "2026-12-03",
         "pic_jour_n": 1,
-        "pic_part_pct": 100.0,
-        "part_3_derniers_jours_pct": 100.0,
+        "pic_part_pct": 83.6,
+        "part_3_derniers_jours_pct": 0.0,
         "deuxieme_vague": false
       },
-      "impressions": 43,
-      "ctr_pct": 2.33,
+      "impressions": 97,
+      "ctr_pct": 3.09,
       "ctr_par_surface": {}
     },
     {
@@ -313,59 +290,67 @@
       "titre": "Mont-Saint-Michel : quand la Bastille des Mers terrifiait la France",
       "type": "longue",
       "publie": "2026-12-03",
-      "age_h": 74.1,
-      "age_j": 3.1,
+      "age_h": 242.3,
+      "age_j": 10.1,
       "duree_s": 599,
       "format": "recit_documentaire",
       "modele": "coulisses",
       "serie": "Histoires vraies",
       "structure": "enquete_indices",
-      "vues_publiques": 15,
-      "vues_engagees": 11,
-      "engagees_sur_vues_pct": 73.3,
-      "heures_reelles": 0.43,
-      "heures_calcul_vues": 0.59,
-      "duree_moy_s": 142,
-      "pct_regarde": 23.7,
+      "vues_publiques": 69,
+      "vues_engagees": 25,
+      "engagees_sur_vues_pct": 36.2,
+      "heures_reelles": 0.63,
+      "heures_calcul_vues": 1.71,
+      "duree_moy_s": 89,
+      "pct_regarde": 14.9,
       "abonnes_nets": 0,
       "abonnes_1000_engagees": 0.0,
-      "likes_1000": 0.0,
-      "commentaires_1000": 90.9,
+      "likes_1000": 40.0,
+      "commentaires_1000": 40.0,
       "partages_1000": 0.0,
       "sources_pct": {
-        "RELATED_VIDEO": 73.3,
-        "SUBSCRIBER": 26.7,
+        "SUBSCRIBER": 71.0,
+        "RELATED_VIDEO": 23.2,
+        "YT_SEARCH": 2.9,
+        "YT_OTHER_PAGE": 2.9,
         "NO_LINK_OTHER": 0.0
       },
       "minutes_par_surface": {
-        "SUBSCRIBER": 10,
-        "RELATED_VIDEO": 16
+        "SUBSCRIBER": 15,
+        "RELATED_VIDEO": 22
       },
       "accueil_detail": [
         {
+          "detail": "what-to-watch",
+          "vues": 42,
+          "minutes": 14
+        },
+        {
           "detail": "/my_subscriptions",
-          "vues": 3,
+          "vues": 6,
           "minutes": 0
         },
         {
-          "detail": "what-to-watch",
+          "detail": "PP",
           "vues": 1,
-          "minutes": 9
+          "minutes": 0
         }
       ],
       "vitesse": {
-        "total": 11,
-        "jours_suivis": 1,
+        "total": 25,
+        "jours_suivis": 8,
         "pic_le": "2026-12-03",
         "pic_jour_n": 1,
-        "pic_part_pct": 100.0,
-        "part_3_derniers_jours_pct": 100.0,
+        "pic_part_pct": 44.0,
+        "part_3_derniers_jours_pct": 12.0,
         "deuxieme_vague": false
       },
-      "impressions": 906,
-      "ctr_pct": 1.1,
+      "impressions": 1286,
+      "ctr_pct": 1.4,
       "ctr_par_surface": {
-        "7": 1.03
+        "3": 1.43,
+        "7": 1.39
       }
     },
     {
@@ -373,111 +358,242 @@
       "titre": "Mont-Saint-Michel : de l'abbaye au bagne ⛓️",
       "type": "short",
       "publie": "2026-12-04",
-      "age_h": 49.1,
-      "age_j": 2.0,
+      "age_h": 217.3,
+      "age_j": 9.1,
       "duree_s": 46,
       "format": "satellite",
       "modele": "idee_recue",
       "serie": "Avant / Après",
       "structure": null,
-      "vues_publiques": 490,
-      "vues_engagees": null,
-      "engagees_sur_vues_pct": null,
-      "heures_reelles": null,
-      "heures_calcul_vues": null,
-      "duree_moy_s": null,
-      "pct_regarde": null,
-      "abonnes_nets": 0,
-      "abonnes_1000_engagees": null,
-      "likes_1000": null,
-      "commentaires_1000": null,
-      "partages_1000": null,
-      "sources_pct": {},
-      "vitesse": {},
-      "impressions": 60,
-      "ctr_pct": 3.33,
-      "ctr_par_surface": {}
+      "vues_publiques": 547,
+      "vues_engagees": 278,
+      "engagees_sur_vues_pct": 50.8,
+      "heures_reelles": 2.18,
+      "heures_calcul_vues": 3.95,
+      "duree_moy_s": 26,
+      "pct_regarde": 56.8,
+      "abonnes_nets": 2,
+      "abonnes_1000_engagees": 7.19,
+      "likes_1000": 64.7,
+      "commentaires_1000": 3.6,
+      "partages_1000": 0.0,
+      "sources_pct": {
+        "SHORTS": 93.0,
+        "YT_SEARCH": 5.3,
+        "YT_OTHER_PAGE": 0.9,
+        "YT_CHANNEL": 0.6,
+        "SOUND_PAGE": 0.2,
+        "NO_LINK_OTHER": 0.0
+      },
+      "vitesse": {
+        "total": 278,
+        "jours_suivis": 7,
+        "pic_le": "2026-12-04",
+        "pic_jour_n": 1,
+        "pic_part_pct": 75.2,
+        "part_3_derniers_jours_pct": 2.9,
+        "deuxieme_vague": false
+      },
+      "impressions": 290,
+      "ctr_pct": 4.83,
+      "ctr_par_surface": {
+        "5": 5.17
+      }
     },
     {
       "id": "0-LEeu2unok",
-      "titre": "Notre-Dame : l'incendie secret de 1914 💣",
+      "titre": "Notre-Dame : la bombe oubliée de 1914 💣",
       "type": "short",
       "publie": "2026-12-05",
-      "age_h": 25.2,
-      "age_j": 1.1,
+      "age_h": 193.3,
+      "age_j": 8.1,
       "duree_s": 41,
       "format": "teaser",
       "modele": "teaser",
       "serie": null,
       "structure": null,
-      "vues_publiques": 659,
-      "vues_engagees": null,
-      "engagees_sur_vues_pct": null,
-      "heures_reelles": null,
-      "heures_calcul_vues": null,
-      "duree_moy_s": null,
-      "pct_regarde": null,
-      "abonnes_nets": 0,
-      "abonnes_1000_engagees": null,
-      "likes_1000": null,
-      "commentaires_1000": null,
-      "partages_1000": null,
-      "sources_pct": {},
-      "vitesse": {}
+      "vues_publiques": 780,
+      "vues_engagees": 409,
+      "engagees_sur_vues_pct": 52.4,
+      "heures_reelles": 2.57,
+      "heures_calcul_vues": 4.33,
+      "duree_moy_s": 20,
+      "pct_regarde": 49.9,
+      "abonnes_nets": 3,
+      "abonnes_1000_engagees": 7.33,
+      "likes_1000": 63.6,
+      "commentaires_1000": 2.4,
+      "partages_1000": 0.0,
+      "sources_pct": {
+        "SHORTS": 95.4,
+        "YT_SEARCH": 3.5,
+        "YT_OTHER_PAGE": 0.6,
+        "YT_CHANNEL": 0.4,
+        "SUBSCRIBER": 0.1,
+        "NO_LINK_OTHER": 0.0
+      },
+      "vitesse": {
+        "total": 409,
+        "jours_suivis": 5,
+        "pic_le": "2026-12-05",
+        "pic_jour_n": 1,
+        "pic_part_pct": 74.8,
+        "part_3_derniers_jours_pct": 0.0,
+        "deuxieme_vague": false
+      },
+      "impressions": 126,
+      "ctr_pct": 3.17,
+      "ctr_par_surface": {
+        "5": 6.02
+      }
     },
     {
       "id": "uncTDv-BVeM",
-      "titre": "Notre-Dame de Paris : l'incendie de 1914 que l'histoire a oublié",
+      "titre": "Notre-Dame de Paris : la bombe de 1914 qui a failli tout détruire",
       "type": "longue",
       "publie": "2026-12-05",
-      "age_h": 26.1,
-      "age_j": 1.1,
+      "age_h": 194.3,
+      "age_j": 8.1,
       "duree_s": 499,
       "format": "recit_documentaire",
       "modele": "catastrophe",
       "serie": "Histoires vraies",
       "structure": "compte_a_rebours",
-      "vues_publiques": 4,
-      "vues_engagees": null,
-      "engagees_sur_vues_pct": null,
-      "heures_reelles": null,
-      "heures_calcul_vues": null,
-      "duree_moy_s": null,
-      "pct_regarde": null,
+      "vues_publiques": 6,
+      "vues_engagees": 3,
+      "engagees_sur_vues_pct": 50.0,
+      "heures_reelles": 0.27,
+      "heures_calcul_vues": 0.28,
+      "duree_moy_s": 170,
+      "pct_regarde": 34.2,
       "abonnes_nets": 0,
-      "abonnes_1000_engagees": null,
-      "likes_1000": null,
-      "commentaires_1000": null,
-      "partages_1000": null,
-      "sources_pct": {},
-      "vitesse": {}
+      "abonnes_1000_engagees": 0.0,
+      "likes_1000": 0.0,
+      "commentaires_1000": 333.3,
+      "partages_1000": 0.0,
+      "sources_pct": {
+        "RELATED_VIDEO": 66.7,
+        "SUBSCRIBER": 16.7,
+        "YT_SEARCH": 16.7,
+        "NO_LINK_OTHER": 0.0
+      },
+      "minutes_par_surface": {
+        "RELATED_VIDEO": 16
+      },
+      "accueil_detail": [
+        {
+          "detail": "what-to-watch",
+          "vues": 1,
+          "minutes": 0
+        }
+      ],
+      "vitesse": {
+        "total": 3,
+        "jours_suivis": 3,
+        "pic_le": "2026-12-05",
+        "pic_jour_n": 1,
+        "pic_part_pct": 66.7,
+        "part_3_derniers_jours_pct": 0.0,
+        "deuxieme_vague": false
+      },
+      "impressions": 291,
+      "ctr_pct": 1.03,
+      "ctr_par_surface": {}
     },
     {
       "id": "jEHA7MIvEE4",
-      "titre": "Notre-Dame 1914 : le drapeau secret 🚩",
+      "titre": "Notre-Dame 1914 : le drapeau, vraiment ? 🚩",
       "type": "short",
       "publie": "2026-12-06",
-      "age_h": 1.2,
-      "age_j": 0.0,
+      "age_h": 169.3,
+      "age_j": 7.1,
       "duree_s": 38,
       "format": "satellite",
       "modele": "catastrophe",
       "serie": "POV : tu y es",
       "structure": null,
-      "vues_publiques": 5,
-      "vues_engagees": null,
-      "engagees_sur_vues_pct": null,
-      "heures_reelles": null,
-      "heures_calcul_vues": null,
-      "duree_moy_s": null,
-      "pct_regarde": null,
-      "abonnes_nets": 0,
-      "abonnes_1000_engagees": null,
-      "likes_1000": null,
-      "commentaires_1000": null,
-      "partages_1000": null,
-      "sources_pct": {},
-      "vitesse": {}
+      "vues_publiques": 1006,
+      "vues_engagees": 552,
+      "engagees_sur_vues_pct": 54.9,
+      "heures_reelles": 2.43,
+      "heures_calcul_vues": 3.63,
+      "duree_moy_s": 13,
+      "pct_regarde": 36.6,
+      "abonnes_nets": 2,
+      "abonnes_1000_engagees": 3.62,
+      "likes_1000": 32.6,
+      "commentaires_1000": 1.8,
+      "partages_1000": 0.0,
+      "sources_pct": {
+        "SHORTS": 95.2,
+        "YT_SEARCH": 2.9,
+        "YT_OTHER_PAGE": 1.2,
+        "YT_CHANNEL": 0.4,
+        "SUBSCRIBER": 0.2,
+        "EXT_URL": 0.1,
+        "NO_LINK_OTHER": 0.0
+      },
+      "vitesse": {
+        "total": 552,
+        "jours_suivis": 5,
+        "pic_le": "2026-12-06",
+        "pic_jour_n": 1,
+        "pic_part_pct": 72.1,
+        "part_3_derniers_jours_pct": 0.0,
+        "deuxieme_vague": false
+      },
+      "impressions": 231,
+      "ctr_pct": 1.3,
+      "ctr_par_surface": {
+        "5": 1.39
+      }
+    },
+    {
+      "id": "4izt2WTXL1M",
+      "titre": "Quand Pearl Harbor bascule en enfer 🔥",
+      "type": "short",
+      "publie": "2026-12-07",
+      "age_h": 145.5,
+      "age_j": 6.1,
+      "duree_s": 37,
+      "format": "avant_apres",
+      "modele": "catastrophe",
+      "serie": "Avant / Après",
+      "structure": null,
+      "vues_publiques": 1271,
+      "vues_engagees": 653,
+      "engagees_sur_vues_pct": 51.4,
+      "heures_reelles": 5.1,
+      "heures_calcul_vues": 9.18,
+      "duree_moy_s": 26,
+      "pct_regarde": 71.2,
+      "abonnes_nets": 1,
+      "abonnes_1000_engagees": 1.53,
+      "likes_1000": 15.3,
+      "commentaires_1000": 1.5,
+      "partages_1000": 0.0,
+      "sources_pct": {
+        "SHORTS": 97.2,
+        "YT_SEARCH": 1.5,
+        "YT_OTHER_PAGE": 0.7,
+        "SUBSCRIBER": 0.3,
+        "YT_CHANNEL": 0.2,
+        "NO_LINK_OTHER": 0.0
+      },
+      "vitesse": {
+        "total": 653,
+        "jours_suivis": 4,
+        "pic_le": "2026-12-07",
+        "pic_jour_n": 1,
+        "pic_part_pct": 96.8,
+        "part_3_derniers_jours_pct": 0.5,
+        "deuxieme_vague": false
+      },
+      "impressions": 222,
+      "ctr_pct": 0.9,
+      "ctr_par_surface": {
+        "5": 0.0
+      }
     }
   ],
   "recherche_28j": [
@@ -485,6 +601,11 @@
       "detail": "musiala vs bellingham",
       "vues": 10,
       "minutes": 0
+    },
+    {
+      "detail": "notre dame de paris",
+      "vues": 5,
+      "minutes": 1
     },
     {
       "detail": "sonic en français",
@@ -502,8 +623,43 @@
       "minutes": 0
     },
     {
+      "detail": "justin bieber",
+      "vues": 2,
+      "minutes": 0
+    },
+    {
+      "detail": "love me",
+      "vues": 2,
+      "minutes": 0
+    },
+    {
+      "detail": "notre-dame",
+      "vues": 2,
+      "minutes": 0
+    },
+    {
+      "detail": "sexy nana",
+      "vues": 2,
+      "minutes": 0
+    },
+    {
+      "detail": "youtube",
+      "vues": 2,
+      "minutes": 0
+    },
+    {
       "detail": "العزاوي فاميلي",
       "vues": 2,
+      "minutes": 0
+    },
+    {
+      "detail": "2eme guerre mondiale film complet en francais",
+      "vues": 1,
+      "minutes": 0
+    },
+    {
+      "detail": "7 decembre 1941",
+      "vues": 1,
       "minutes": 0
     },
     {
@@ -512,47 +668,7 @@
       "minutes": 1
     },
     {
-      "detail": "chasse au cerf",
-      "vues": 1,
-      "minutes": 0
-    },
-    {
-      "detail": "coven academy",
-      "vues": 1,
-      "minutes": 0
-    },
-    {
-      "detail": "documentaire titanic",
-      "vues": 1,
-      "minutes": 0
-    },
-    {
-      "detail": "doors vs garten of banban",
-      "vues": 1,
-      "minutes": 0
-    },
-    {
-      "detail": "filme complet en français",
-      "vues": 1,
-      "minutes": 0
-    },
-    {
-      "detail": "films pour enfants",
-      "vues": 1,
-      "minutes": 0
-    },
-    {
-      "detail": "foot",
-      "vues": 1,
-      "minutes": 0
-    },
-    {
-      "detail": "gerra abbe pierre",
-      "vues": 1,
-      "minutes": 0
-    },
-    {
-      "detail": "helluva boss fizzarolli x asmodeus comic dub",
+      "detail": "big bank challenge🍩😋 1 hour comp",
       "vues": 1,
       "minutes": 0
     }
@@ -564,7 +680,31 @@
       "chaine": "Le Calcul du Prédateur",
       "chaine_id": "UCWVkifEueb6A51JoWjdTK8A",
       "duree_s": 1795,
-      "vues": 28100
+      "vues": 34547
+    },
+    {
+      "vues_apportees": 2,
+      "titre": "L'incroyable évasion de la prison la plus sécurisée de France",
+      "chaine": "Jamy - Epicurieux",
+      "chaine_id": "UCG9G2dyRv04FDSH1FSYuLBg",
+      "duree_s": 653,
+      "vues": 3595829
+    },
+    {
+      "vues_apportees": 2,
+      "titre": "WorkHorses / a fun video",
+      "chaine": "DVDphoto_ca",
+      "chaine_id": "UCRjOTVXrlHzVThrfi3ZJSNQ",
+      "duree_s": 451,
+      "vues": 232128
+    },
+    {
+      "vues_apportees": 1,
+      "titre": "Photos réelles et mystérieuses du Titanic avant son naufrage !",
+      "chaine": "La Liste Inconnue",
+      "chaine_id": "UCTulPQPMY3zGVSDZS8Q5rZQ",
+      "duree_s": 842,
+      "vues": 567390
     },
     {
       "vues_apportees": 1,
@@ -572,7 +712,7 @@
       "chaine": "RetroMakersLab",
       "chaine_id": "UCuz30MY3yH6Geh_kLyLy8jg",
       "duree_s": 716,
-      "vues": 22549
+      "vues": 66586
     },
     {
       "vues_apportees": 1,
@@ -580,7 +720,7 @@
       "chaine": "Hakken",
       "chaine_id": "UCMAl5COofDCZZ_Kp-8CgKnQ",
       "duree_s": 1898,
-      "vues": 15473
+      "vues": 15833
     },
     {
       "vues_apportees": 1,
@@ -588,7 +728,23 @@
       "chaine": "Europe 1",
       "chaine_id": "UCIMGfEAERXjmWwQeg15BFsg",
       "duree_s": 2328,
-      "vues": 13548
+      "vues": 13702
+    },
+    {
+      "vues_apportees": 1,
+      "titre": "[TARTARIA] *TOUT* savoir - 1h30 (Histoire cachée)",
+      "chaine": "TARTARIA *FRANCOPHONE* ",
+      "chaine_id": "UCXmNCrmEHcMo6gsni5OFqCg",
+      "duree_s": 5687,
+      "vues": 133772
+    },
+    {
+      "vues_apportees": 1,
+      "titre": "[Livre Audio] LE BOUFFON ET L'ARTISAN | Conte Dark Fantasy | Horreur | FR",
+      "chaine": "Silent Legacy",
+      "chaine_id": "UCTISpiF0do66f8WEn-hrX3A",
+      "duree_s": 1202,
+      "vues": 4081
     },
     {
       "vues_apportees": 1,
@@ -596,7 +752,7 @@
       "chaine": "Echoes of History",
       "chaine_id": "UC6mUzslWRTFnNAA-_NocSSA",
       "duree_s": 673,
-      "vues": 148685
+      "vues": 167311
     },
     {
       "vues_apportees": 1,
@@ -604,7 +760,7 @@
       "chaine": "The Montreal Agent ",
       "chaine_id": "UChLyw8p3QEwEmKKt48RZ0eA",
       "duree_s": 571,
-      "vues": 6123
+      "vues": 6310
     },
     {
       "vues_apportees": 1,
@@ -612,61 +768,29 @@
       "chaine": "La Maison des Histoires FR",
       "chaine_id": "UCetrwfF5tADTLq5eWZLvH4w",
       "duree_s": 1781,
-      "vues": 11389
-    },
-    {
-      "vues_apportees": 1,
-      "titre": "Paris City Tours | AI Satire",
-      "chaine": "Wytse Koetse",
-      "chaine_id": "UC8cP97HnL7k4ipeqYEHqFHQ",
-      "duree_s": 79,
-      "vues": 2318646
-    },
-    {
-      "vues_apportees": 1,
-      "titre": "LA FRANCE DES ANNÉES 60 QUI A PRESQUE DISPARU : QUAND LA VIE ÉTAIT PLUS SIMPLE",
-      "chaine": "La France d’autrefois",
-      "chaine_id": "UCTqritWPjIU04uF4fhEzpIA",
-      "duree_s": 1294,
-      "vues": 49334
-    },
-    {
-      "vues_apportees": 1,
-      "titre": "Fatemeh Pahlavi : La sœur du Shah qui pilotait des hélicoptères | Documentaire",
-      "chaine": "Heritage & Fortune",
-      "chaine_id": "UCI3koQHixROR5FoCjOvpH3w",
-      "duree_s": 4443,
-      "vues": 6158
-    },
-    {
-      "vues_apportees": 1,
-      "titre": "SCIENCE : les grandes idées expliquées en douceur pour vous endormir",
-      "chaine": "SECRETS DU COSMOS",
-      "chaine_id": "UC1ay9J7A_hgB-uwxLCXn5bQ",
-      "duree_s": 7814,
-      "vues": 1599
+      "vues": 16781
     }
   ],
   "public_28j": {
-    "non_abonnes_pct": 98.9,
+    "non_abonnes_pct": 99.0,
     "ages_pct": {
-      "65-": 30.0,
-      "35-44": 21.5,
-      "55-64": 16.5,
-      "45-54": 15.8
+      "65-": 36.6,
+      "55-64": 19.4,
+      "35-44": 16.8,
+      "45-54": 14.1
     },
     "pays_pct": {
-      "FR": 82.4,
-      "DZ": 5.8,
-      "CI": 4.4,
-      "SN": 3.2,
-      "BE": 2.9,
-      "CD": 1.4
+      "FR": 81.8,
+      "DZ": 6.8,
+      "CI": 4.1,
+      "SN": 2.9,
+      "BE": 2.8,
+      "CA": 1.6
     }
   },
   "portee": {
     "etat": "ok",
-    "rapports_lus": 63
+    "rapports_lus": 69
   },
   "dispersion": {
     "videos": 10,
@@ -677,6 +801,7 @@
       "teaser"
     ],
     "formats": [
+      "avant_apres",
       "recit_documentaire",
       "satellite",
       "teaser"
@@ -689,19 +814,22 @@
   },
   "titres_semblables": [],
   "medianes_longues": {
-    "heures_reelles": 0.365,
+    "heures_reelles": 0.3,
     "videos": 3
   },
   "diagnostics": [
     "Short « Tunnel sous la Manche : la fin d'un calvaire marit » : seulement 45.2 % des lectures deviennent des vues engagées → accroche (1re seconde) à revoir.",
-    "Short « Malpasset : le barrage cède sous tes yeux 🌊 #Short » : seulement 47.6 % des lectures deviennent des vues engagées → accroche (1re seconde) à revoir.",
-    "Short « Titanic : la terrible faille cachée 🚨 » : seulement 40.0 % des lectures deviennent des vues engagées → accroche (1re seconde) à revoir.",
-    "Short « Titanic : la terrible faille cachée 🚨 » : 1471.4 % regardé (> 100 %) → revu en boucle, excellent signal.",
+    "Short « Malpasset : le barrage cède sous tes yeux 🌊 #Short » : seulement 47.7 % des lectures deviennent des vues engagées → accroche (1re seconde) à revoir.",
+    "Short « Titanic : la terrible faille cachée 🚨 » : 657.0 % regardé (> 100 %) mais seulement 9 vues engagées → échantillon trop petit, rien à conclure.",
     "Longue « Titanic : l'économie secrète qui a causé 1 500 mor » : 0 vue venue des Shorts → les passerelles Short → longue ne marchent pas.",
-    "Short « Titanic : le calvaire de la clé oubliée » : seulement 46.5 % des lectures deviennent des vues engagées → accroche (1re seconde) à revoir.",
+    "« Titanic : l'économie secrète qui a causé 1 500 mor » : 2e vague de diffusion → l'algorithme l'a relancée ; refaire ce sujet/angle.",
+    "Short « Titanic : le calvaire de la clé oubliée » : seulement 48.1 % des lectures deviennent des vues engagées → accroche (1re seconde) à revoir.",
+    "Short « Mont-Saint-Michel : La prison des mers 🌊 » : seulement 49.1 % des lectures deviennent des vues engagées → accroche (1re seconde) à revoir.",
     "Longue « Mont-Saint-Michel : quand la Bastille des Mers ter » : 0 vue venue des Shorts → les passerelles Short → longue ne marchent pas.",
-    "7 vidéo(s) où « vues × durée moyenne » surestime les heures de plus de 15 % (vues comptées dès la 1re image depuis le 24/08/2026) : ne juger qu'avec les heures réelles (estimatedMinutesWatched).",
-    "98.9 % des vues (28 j) viennent de NON-abonnés."
+    "Longue « Notre-Dame de Paris : la bombe de 1914 qui a faill » : 0 vue venue des Shorts → les passerelles Short → longue ne marchent pas.",
+    "11 vidéo(s) où « vues × durée moyenne » surestime les heures de plus de 15 % (vues comptées dès la 1re image depuis le 24/08/2026) : ne juger qu'avec les heures réelles (estimatedMinutesWatched).",
+    "99.0 % des vues (28 j) viennent de NON-abonnés.",
+    "Dispersion : 4 modèles et 4 formats sur les 10 dernières vidéos → risque que l'algorithme ne trouve pas UN public."
   ],
   "manques": []
 }

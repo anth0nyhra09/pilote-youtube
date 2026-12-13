@@ -31,6 +31,50 @@
       ],
       "message": "Les vidéos révélant la face cachée de monuments extrêmement connus fonctionnent très bien quand l'accroche remet en cause ce que le spectateur croit savoir. Attention aux premières secondes : les visuels génériques (comme des ciels étoilés) font décrocher l'audience immédiatement. En gardant un visuel explicite dès 0:00 et une promesse forte, la rétention reste supérieure à 60 %.",
       "le": "2026-12-06"
+    },
+    {
+      "meilleure": "Tunnel sous la Manche : la fin d'un calvaire maritime #Shorts",
+      "moins_bonne": "Titanic : la terrible faille cachée 🚨",
+      "pourquoi_meilleure": [
+        "Conversion record en abonnés sur un volume solide : +11 abonnés pour 1 164 vues publiques (9,45 abonnés pour 1 000 vues), soit plus de la moitié des abonnés générés par l'ensemble des Shorts de la période.",
+        "Forte rétention (75,5 % regardé, 4,5 h regardées) montrant que le sujet tient sa promesse du début à la fin.",
+        "Sujet intemporel d'ingénierie et d'histoire européenne bien moins saturé que le Titanic ou Pearl Harbor, porté par un titre concret (« la fin d'un calvaire maritime ») qui donne une raison claire de regarder."
+      ],
+      "pourquoi_moins_bonne": [
+        "Angle vague et purement sensationnaliste (« la terrible faille cachée 🚨 ») qui ne précise aucun fait concret pour se démarquer sur un sujet déjà ultra-traité.",
+        "Distribution quasi nulle : seulement 15 vues publiques (1/jour) et 9 vues engagées, pour +0 abonné (les 657,0 % regardés sont un artefact statistique lié aux lectures en boucle sur un échantillon minuscule).",
+        "Concurrence écrasante sur la thématique du Titanic : les trois formats sur ce sujet peinent à décoller (15 et 104 vues en Shorts, 13 vues en vidéo longue)."
+      ],
+      "regles": [
+        {
+          "regle": "Privilégier des anecdotes méconnues d'histoire, de patrimoine ou d'ingénierie française/européenne plutôt que les grands sujets hyper-saturés (Titanic, grandes batailles américaines).",
+          "pour": "veilleur",
+          "preuve": "Tunnel sous la Manche (+11 abos, 9,45/1k vues), Notre-Dame bombe 1914 (+3 abos, 3,84/1k) et Mont-Saint-Michel bagne (+2 abos, 3,62/1k) contre Titanic faille (15 vues, +0 abo), Titanic clé (104 vues) et Pearl Harbor (+1 abo pour 1 271 vues, soit 0,79/1k)."
+        },
+        {
+          "regle": "Annoncer dans le titre un fait historique précis et un enjeu concret plutôt qu'une formule mystère ou une question floue.",
+          "pour": "redacteur",
+          "preuve": "« Notre-Dame : la bombe oubliée de 1914 💣 » obtient 49,9 % regardé et 3,84 abos/1k vues (+3 abos), contre 36,6 % et 1,99 abo/1k pour « Notre-Dame 1914 : le drapeau, vraiment ? 🚩 » et 15 vues (+0 abo) pour « Titanic : la terrible faille cachée 🚨 »."
+        },
+        {
+          "regle": "Ne pas compter sur les dates anniversaires d'événements célèbres pour recruter des abonnés : elles génèrent des vues éphémères mais convertissent très peu.",
+          "pour": "veilleur",
+          "preuve": "« Quand Pearl Harbor bascule en enfer 🔥 » (publiée le 7 décembre) atteint 1 271 vues (210/jour) et 71,2 % regardé mais ne rapporte que +1 abonné (0,79/1k), loin derrière « Tunnel sous la Manche » (9,45/1k) et « Notre-Dame : la bombe oubliée de 1914 💣 » (3,84/1k)."
+        },
+        {
+          "regle": "Sur les vidéos longues, retravailler en priorité le duo titre/miniature pour déclencher le clic et l'accroche des premières secondes pour stopper l'abandon précoce.",
+          "pour": "architecte",
+          "preuve": "« Mont-Saint-Michel : quand la Bastille des Mers terrifiait la France » (9 min) attire 88 vues mais chute à 14,9 % regardé (+0 abo), tandis que « Titanic » (13 vues, 36,3 %) et « Notre-Dame » (6 vues, 34,2 %) restent bloquées à 1 vue/jour."
+        }
+      ],
+      "principes_concurrents": [],
+      "a_tester": [
+        "Comparer la publication des Shorts le week-end en début d'après-midi (ex. dimanche 13:33 comme « Tunnel sous la Manche ») avec ou sans #Shorts face au créneau habituel de 17:30 en semaine.",
+        "Tester en Short une série axée sur les grands défis d'ingénierie ou d'accidents oubliés européens pour vérifier si ce thème reproduit une conversion supérieure à 4 abonnés pour 1 000 vues.",
+        "Tester sur la prochaine vidéo longue un sujet européen inédit (type Tunnel sous la Manche) avec une promesse titre très concrète et une entrée directe dans l'histoire dès les 15 premières secondes afin de dépasser les 35 % de rétention sur plus de 100 vues."
+      ],
+      "message": "Ton meilleur Short est « Tunnel sous la Manche » (+11 abonnés, soit 9,45 pour 1 000 vues et 75,5 % regardé), alors que « Pearl Harbor » a fait plus de vues le jour anniversaire (1 271) mais n'a ramené qu'un seul abonné. Les sujets trop rebattus et les titres vagues (« Titanic : la terrible faille cachée » à 15 vues) ne décollent pas : ton public s'abonne clairement pour des faits concrets et méconnus, surtout liés à l'histoire française ou européenne. Côté vidéos longues, le trafic reste très faible (6 à 88 vues) et la rétention s'effondre à 14,9 % sur le Mont-Saint-Michel, ce qui pointe un vrai travail à faire sur l'accroche du début et le packaging titre/miniature. Pour la suite, on mise sur des histoires précises moins vues ailleurs et on teste le créneau du dimanche début d'après-midi.",
+      "le": "2026-12-13"
     }
   ]
 }

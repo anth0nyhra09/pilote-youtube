@@ -1,20 +1,19 @@
 {
   "constats": [
-    "Le Short 'Tunnel sous la Manche' est notre moteur de croissance avec +11 abonnés et 75,7 % de rétention.",
-    "Vidéos longues : 0,6 h en 12 mois (0,01 %). Mont-Saint-Michel : 1,1 % de clic sur 906 impressions et 36 points de spectateurs perdus à 0:36 (11 vues engagées, à confirmer).",
-    "Décrochage massif de 36 points de rétention à 0:36 sur la vidéo longue du Mont-Saint-Michel.",
-    "L'audience est majoritairement senior (46,5 % de +55 ans), validant les sujets patrimoniaux et historiques.",
-    "Shorts de ~40 s contre 60 s et plus : 11 abonnés sur le Tunnel (37 s) contre 2 en tout sur 3 Shorts de 60 s et plus (Malpasset 0, Titanic teaser 0, Titanic « clé oubliée » 2) ; 1 Short contre 3, expérience shorts_duree non concluable."
+    "Aucune nouvelle vidéo n'a été publiée depuis le 07/12 (Pearl Harbor, âgé de 145.5 h) à cause des blocages en chaîne et des manques de quotas API (109 remarques sur controle_image, 78 sur controle_medias, 72 sur verificateur, 16 sur controle_voix, 18 sur controle_final, 6 sur controle_final_long), ce qui explique le ralentissement de la semaine : 2 594 vues et +3 abonnés en Shorts, 40 vues (17 minutes regardées) et +1 abonné en longues.",
+    "Sur le chemin de la monétisation, la chaîne compte 22 abonnés sur 1 000 (2.2 %) et 1.2 h regardée sur les vidéos longues sur 365 jours (0.03 % de l'objectif de 4 000 h) ; la passerelle Short vers longue est à 0 % sur les 3 vidéos longues publiées.",
+    "Sur les 6 Shorts d'au moins 140 vues engagées, le fil Shorts apporte de 93.0 % à 97.2 % des vues publiques, mais seulement 45.2 % à 54.9 % des vues publiques deviennent des vues engagées et la diffusion s'arrête presque totalement après le jour 1 (0.0 % à 2.9 % sur les 3 derniers jours).",
+    "Les 2 Shorts au format avant_apres (Tunnel sous la Manche et Pearl Harbor, 37 s chacun) obtiennent les meilleures rétentions sur grand échantillon (75.5 % sur 526 vues engagées et 71.2 % sur 653 vues engagées), mais Tunnel sous la Manche convertit nettement plus d'abonnés (+11 abonnés, soit 20.91 pour 1 000 vues engagées) que Pearl Harbor (+1 abonné, soit 1.53 pour 1 000 vues engagées).",
+    "Sur les vidéos longues, Mont-Saint-Michel a reçu 1 286 impressions (71.0 % via Accueil et fil Abonnements, dont 42 vues depuis what-to-watch) pour un taux de clic de 1.4 % et 25 vues engagées (échantillon trop petit pour la rétention, avec un décrochage de −41.7 points relevé à 0:12)."
   ],
   "lecons_titres": [
-    "Le nom que tout le monde cherche au début du titre, puis une construction différente à chaque fois (question, affirmation, chiffre, date)",
-    "Ancrage temporel ou chiffré exact, repris tel quel dans la voix off",
-    "La promesse du titre est un fait confirmé par les sources : pas de « secret », « caché » ou « preuve » sans preuve, pas d'événement grossi"
+    "Placer dès les 3 premiers mots le nom exact que les spectateurs recherchent (monument, navire, événement), suivi d'un fait historique précis et daté sans formule floue ni sensationnalisme non prouvé.",
+    "Varier la structure des titres d'une vidéo à l'autre (affirmation factuelle, contraste avant/après, question ciblée sur un détail réel) pour éviter l'impression de moule répétitif.",
+    "Reprendre les mots-clés exacts du titre dans la première phrase de la description et dans les premiers mots prononcés à l'oral."
   ],
   "lecons_miniatures": [
-    "Utiliser des visuels d'archives avec un élément de mystère entouré ou pointé (cercle/flèche).",
-    "Intégrer une silhouette humaine pour donner l'échelle face à un monument ou une catastrophe.",
-    "Contraste visuel fort entre une image d'époque et une menace (ex: feu, fissure)."
+    "Montrer une photo d'archive ou un visuel historique net et fidèle à l'époque (sans anachronisme ni style IA générique), avec un seul point de tension visuel facilement lisible en petit format.",
+    "Assurer une promesse visuelle identique au titre et à la première scène de la vidéo afin d'éviter l'abandon dès les premières secondes."
   ],
   "sujets_porteurs": [
     "Sujets que TOUT Français connaît : monuments (tour Eiffel, Versailles, Notre-Dame…), grands événements (Titanic, Coupe du monde 98, Concorde…), objets et marques du quotidien, grandes catastrophes et affaires françaises célèbres, figures historiques célèbres (Napoléon, Louis XIV…).",
@@ -36,40 +35,50 @@
   ],
   "chaines_a_suivre": [
     {
+      "id": "UCn95ug79ZlvLFKRWzyc5Lew",
+      "nom": "Club60Secondes",
+      "pourquoi": "Revient 3 fois dans les succès récents avec des Shorts clairs à forte accroche posée dès la première seconde."
+    },
+    {
       "id": "UCNxmsWPUrh9w3VSqgJnOyew",
       "nom": "Enquête Choc",
-      "pourquoi": "Maîtrise du rythme et des accroches sur des faits de société."
+      "pourquoi": "Revient 2 fois dans les succès récents avec une narration tendue et directe sur le format Short."
     },
     {
-      "id": "UCoFxU7v0xVzmWFmhE_SDF8Q",
-      "nom": "SNIR",
-      "pourquoi": "Utilisation efficace des boucles ouvertes pour maintenir la curiosité."
-    },
-    {
-      "id": "UCd4Bn4Bdfr97_TRU9fuDgqw",
-      "nom": "Un soir, Un conte Africain",
-      "pourquoi": "Excellente narration immersive qui captive l'audience."
+      "id": "UCpCKpsnySuTVsXr0wpdf6PQ",
+      "nom": "Flick Pulse",
+      "pourquoi": "Revient 2 fois dans les succès récents avec des formats documentaires courts centrés sur l'envers réel d'un sujet connu."
     }
   ],
   "regles_apprises": [
     {
-      "regle": "Hypothèse à tester : amorcer le récit par la déconstruction d'une certitude sur un lieu ou événement célèbre ('Tu penses connaître X...').",
-      "pour": "scenariste"
+      "regle": "Chaque plan visuel doit correspondre exactement à l'époque, au lieu et au sujet cités dans la phrase (sans homonymie ni réutilisation répétée sur des plans consécutifs), sous peine de rejet immédiat avant assemblage.",
+      "pour": "tous",
+      "depuis": "2026-12-13",
+      "source": "stratège (bilan du lundi)"
     },
     {
-      "regle": "Hypothèse à tester : bannir les plans visuels d'introduction abstraits au profit d'images d'action ou du sujet explicite dès la première seconde.",
-      "pour": "architecte"
+      "regle": "Vérifier avant l'export audio la prononciation exacte de chaque nom propre et interdire tout ajout de mot non écrit dans le script validé (16 remarques controle_voix et blocage à 6/10 cette semaine).",
+      "pour": "tous",
+      "depuis": "2026-12-13",
+      "source": "stratège (bilan du lundi)"
     },
     {
-      "regle": "Hypothèse à tester : en vidéo longue, ré-accrocher avant le premier changement de chapitre (vers 0:35).",
+      "regle": "Terminer chaque Short lié à un dossier long par un renvoi explicite vers la vidéo longue et épingler le lien en commentaire pour combattre les 0 % de trafic venant des Shorts.",
+      "pour": "scenariste",
+      "depuis": "2026-12-13",
+      "source": "stratège (bilan du lundi)"
+    },
+    {
+      "regle": "Garantir que le corps du texte traite et démontre explicitement le fait précis annoncé dans le titre dès les premières séquences (échec bloquant sur Marie Curie et perte de rétention sur Mont-Saint-Michel).",
       "pour": "redacteur",
-      "depuis": "2026-12-06",
-      "source": "bilan Claude du 06/12"
+      "depuis": "2026-12-13",
+      "source": "stratège (bilan du lundi)"
     }
   ],
-  "objectif_semaine": "Objectif ×2 (directive 9) : 36 abonnés au bilan du dimanche 13/12 (18 aujourd'hui). Jalon business 31/12 : 50 abonnés + 25 h de longues. Priorité : accroche des 3 premières secondes des Shorts, clic et rétention des longues.",
-  "message": "On tient quelque chose avec le patrimoine français (Tunnel, Mont-Saint-Michel). Notre audience est plus âgée que prévu, ce qui est une excellente nouvelle pour la fidélité. Le gros point noir, c'est la chute de rétention à 36 secondes sur les formats longs : le rédacteur doit absolument ré-accrocher le spectateur avant chaque changement de chapitre. On arrête les sujets trop 'niche' comme le béret basque et on se concentre sur les icônes que tout le monde connaît pour faire grimper le CTR.",
-  "semaine": "2026-12-06",
+  "objectif_semaine": "Débloquer la chaîne de fabrication (0 sortie depuis le 07/12) pour publier au moins 5 Shorts et 1 vidéo longue, passer de 22 à 35 abonnés et doubler les heures longues de 1.2 h à 2.5 h.",
+  "message": "Cette semaine, aucune vidéo n'a pu sortir depuis le 7 décembre : nos contrôles ont bloqué les projets à cause d'images hors sujet ou répétées, d'erreurs de prononciation de la voix et de limites de quotas. C'est la priorité numéro 1 à corriger dès maintenant pour relancer la chaîne.\nCôté chiffres, nos Shorts de moins d'une minute continuent de prouver qu'ils amènent des abonnés (notamment le Tunnel sous la Manche avec +11 abonnés), mais la moitié des gens balayent dès la première seconde. Sur les vidéos longues, YouTube a commencé à tester Mont-Saint-Michel en page d'accueil (1 286 affichages), mais avec seulement 1.4 % de clic et aucun spectateur venant des Shorts (0 %).\nPour la semaine qui vient, on renforce les contrôles sur les archives et la voix avant l'assemblage, on attaque chaque vidéo dès la première seconde sur le fait concret, et on prépare des miniatures d'époque plus contrastées.\nDeux petites actions de ton côté dans YouTube Studio : relier nos meilleurs Shorts à leur vidéo longue via le bouton « Vidéo associée », et lancer un test « Tester et comparer » de titres/miniatures sur la prochaine vidéo longue.",
+  "semaine": "2026-12-13",
   "consignes": [
     "Priorité n° 1 : réussir la 1re vraie vidéo longue mardi 1/12 (fabriquée 9 h 13, publiée 17 h 30). Sujet français reconnaissable, 8 à 12 min, ouverture à froid (scène forte), puis le Gardien annonce la promesse et le chemin du dossier ; chapitres YouTube dans la description.",
     "Shorts : ~40 s (35 à 45 s, 8 à 10 phrases) dès le Short du 03/12 (décision d'Anthony, 02/12 : les 3 Shorts de 60 s et plus ont fait 41, 9 et 0 vue contre 1 153 pour le Tunnel de 36 s ; expérience shorts_duree). Ils tournent autour des vidéos longues (bande-annonce le jour J, puis satellites résumé / complément) ; chaque satellite est écrit en POV « tu… » ou en « avant/après », à parts égales, pour mesurer les deux styles (expérience styles_short ; les 4 Shorts de l'ancien modèle ne comptent plus ; verdict au 3e Short de plus de 24 h de chaque style).",
