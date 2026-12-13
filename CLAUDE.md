@@ -96,6 +96,15 @@
    blocages du code restent (images hors sujet, faits, contrôle impossible). Ne pas rétablir sans sa demande.
    Quota Gemini : 2 essais ratés au plus par jour et par type (un 3e après 15 h si la vidéo du jour manque), au lieu de 4.
 
+21. **Retour aux réglages du début décembre, avec contrôle et réparation** (Anthony, 13/12 soir). Prime sur 11, 14, 15,
+   16, 18 et 20 quand elles se contredisent ; la directive 12 (sujets sensibles) est inchangée.
+   (a) **Images IA rétablies** sur les sujets datés (« OK du moment qu'elles sont correctes ») : photos d'archive d'abord,
+   IA pour les plans sans photo, **jamais une personne réelle**, jamais de vidéo de banque. Une vidéo datée avec images IA
+   attend la relecture de Claude : remplacer SEULEMENT l'image fausse (Short : `retoucher` ; longue : pas de retouche).
+   (b) `controle_publication.reparer_au_lieu_de_bloquer: true` : note, phrase vague, voix moyenne ne bloquent plus ; phrase
+   non sourcée retirée, image refusée remplacée. Bloquent encore : contrôle en panne, « publier: false », fait central non
+   confirmé, preuve inventée, image hors sujet après réparation, risque grave.
+
 ## Règles de contenu
 - Les 4 premiers Shorts (`"ignorer": true`) sont **exclus de toute analyse** ; leurs sujets restent interdits.
 - Ne jamais juger une vidéo trop jeune : **Shorts 24 h, longues 72 h**.
@@ -197,7 +206,7 @@
   demande à Anthony.
 
 ## Tâches programmées Claude
-- « Contrôle des vidéos avant sortie » : une fois par jour à 16 h 47 (12/12, mode économe : arrêt immédiat s'il n'y a rien à relire ; directives 15 et 16 sinon).
+- « Contrôle des vidéos avant sortie » : à 14 h 47 et 16 h 47 (13/12, mode économe : arrêt immédiat s'il n'y a rien à relire ; directives 15 et 16 sinon).
 - « Bilan hebdo chaîne Faits Cachés » : dimanche 19 h 47 + rattrapage lun/mar/mer (silencieuse si fait) ; procédure
   unique dans `BILAN_CLAUDE.md`. « Analyse vidIQ du mardi » : 8 h 20, 5 recherches au plus (150 crédits/mois).
 - Une tâche qui n'accède pas au dépôt prévient Anthony, elle ne finit jamais en silence.

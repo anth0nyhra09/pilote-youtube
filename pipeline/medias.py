@@ -271,7 +271,7 @@ def assez_de_photos(sujet: dict, longue: bool) -> bool:
     if not securite.archives_seules(sujet.get("sujet"), sujet.get("angle"), sujet.get("accroche"),
                                     sujet.get("titre_ecran")):
         return True
-    nom, mini = str(sujet.get("sujet") or ""), 40 if longue else 15  # marge : le contrôle image en refuse ensuite
+    nom, mini = str(sujet.get("sujet") or ""), 15 if longue else 4  # 13/12 : l'IA complète, il faut des photos du sujet
     n = len(reservoir(nom, str(sujet.get("wiki") or ""), mini))
     if n < mini:
         log(f"  ! « {nom} » écarté : {n} photos libres, il en faut {mini}")

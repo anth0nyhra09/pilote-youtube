@@ -16,7 +16,7 @@ import requests
 
 import threading
 
-from . import calendrier, cloudflare, doublons, exigences, faits, medias, modeles, montage, musique, reparation, sensibles, tendances, voix
+from . import calendrier, cloudflare, doublons, exigences, faits, medias, modeles, montage, musique, reparation, securite, sensibles, tendances, voix
 from .config import (DATA, CleRefusee, Compteur, QuotaEpuise, log, mock_mode, nb_mots, prompt, secret)
 from .gemini import Gemini
 from . import terrain
@@ -946,7 +946,9 @@ class Pilote:
             script = self.completer(sujet, script)
             if script["phrases"] != avant:  # ajout OU retrait (le retrait peut ôter la réponse au titre) : revérifié
                 script = self.verifier(sujet, script, nom=f"verification_complement_{essai + 1}")
-            bloquants = [k for k in ("premisse_douteuse", "texte_vide", "preuve_inventee") if self.faits.get(k)]
+            souple = exigences.reparer_au_lieu_de_bloquer(self.cfg)
+            bloquants = [k for k in ("premisse_douteuse", "texte_vide", "preuve_inventee")
+                         if self.faits.get(k) and not (souple and k == "texte_vide")]
             if bloquants and (self.cfg.get("controle_publication") or {}).get("bloquer_avant_envoi", True):
                 raise RuntimeError(f"texte refusé avant fabrication : {', '.join(bloquants)}")
             defauts = faits.defauts_texte(script["phrases"], self._sources(sujet).get("complet", ""), nom_sujet)
@@ -960,6 +962,19 @@ class Pilote:
                     defauts.append(f"titre à l'écran « {script.get('titre_ecran')} » : promesse non tenue "
                                    f"({self.faits['titre_non_tenu']})")
             self._sauve(f"controle_texte_{essai + 1}", {"phrases": script["phrases"], "defauts": defauts})
+            if defauts and essai == 2 and souple:
+                # 13/12 : réparer plutôt que jeter — la phrase encore refusée est retirée, s'il en reste assez
+                propres = list(script["phrases"])
+                for _ in range(3):
+                    d2 = faits.defauts_texte(propres, self._sources(sujet).get("complet", ""), nom_sujet)
+                    n = {int(x) for d in d2 for x in re.findall(r"\d+", d.split(":")[0])[-1:]}
+                    if not n:
+                        break
+                    propres = [p for i, p in enumerate(propres, 1) if i not in n]
+                if not faits.defauts_texte(propres, self._sources(sujet).get("complet", ""), nom_sujet) \
+                        and len(propres) >= self.cfg["format"]["phrases_min"] - 1:
+                    log(f"  réparation du texte : {len(script['phrases']) - len(propres)} phrase(s) retirée(s)")
+                    script, defauts = {**script, "phrases": propres}, []
             if not defauts:
                 log(f"  ✓ contrôle du texte par le code : chaque chiffre sourcé, un fait par phrase")
                 src = self._sources(sujet).get("complet", "")
@@ -1051,9 +1066,10 @@ class Pilote:
                                                   script.get("titre_ecran")))
         demande_da = (f"Format : {sujet['format']}\nÉpoque/lieu : {script.get('epoque_lieu', '')}\nScript :\n"
                       + "\n".join(f"{i}. {p}" for i, p in enumerate(phrases, 1))
-                      + ("\n\nSUJET HISTORIQUE (époque ou fait réel daté) : photos d'archive Wikimedia Commons "
-                         "UNIQUEMENT. Donne « commons » "
-                         "(recherche avec un nom propre lié à la phrase) pour CHAQUE image ; « stock » vide."
+                      + ("\n\nSUJET HISTORIQUE (époque ou fait réel daté) : photos d'archive Wikimedia Commons d'abord. "
+                         "Donne « commons » (recherche avec un nom propre lié à la phrase) pour CHAQUE image ; « stock » "
+                         "vide. « prompt » (image IA si la photo manque) : lieu, objet ou ambiance fidèle à l'époque, "
+                         "JAMAIS la personne réelle."
                          if historique else ""))
 
         def avec_visuel(x) -> bool:
@@ -1074,6 +1090,8 @@ class Pilote:
             x["index"] = k
             x["phrase"] = max(0, min(_entier(x.get("phrase"), 1) - 1, len(phrases) - 1))
             x["prompt"] = str(x.get("prompt") or x.get("commons") or "")
+            if historique and securite.IA_SANS_PERSONNE not in x["prompt"]:
+                x["prompt"] += securite.IA_SANS_PERSONNE
             if style and style[:25].lower() not in x["prompt"].lower():
                 x["prompt"] = f"{x['prompt']}. {style}"
 
@@ -1157,17 +1175,19 @@ class Pilote:
                            archive=True, archive_requete=q)
 
         def gen_historique(x: dict) -> dict:
-            """10/12 (Shorts Louis XVI et Jean Gabin refusés : 100 % d'images IA, faux visages de personnes réelles,
-            char et paquebot inventés) : sujet d'époque = UNIQUEMENT des photos d'archive Wikimedia (la photo du plan,
-            sinon une photo du sujet). Jamais d'image IA ni de vidéo de banque. Plan sans photo : il reprend la photo
-            voisine (completer) ; trop peu de photos : échec franc plutôt qu'une vidéo refusée à la relecture."""
+            """Sujet d'époque ou fait réel daté : la photo d'archive Wikimedia du plan, sinon une photo du sujet, sinon
+            une image IA SANS personne réelle (13/12, Anthony). Jamais de vidéo de banque."""
             for essai in (archive_precise, archive):
                 try:
                     if essai(x):
                         return x
                 except Exception as e:  # noqa: BLE001
                     log(f"  ! photo d'archive {x['index']} : {str(e)[:100]}")
-            poser(x, fichier=None, genre="photo", vignette=None)
+            if securite.IA_SANS_PERSONNE not in x["prompt"]:  # « prompt_corrige » du contrôle image
+                x["prompt"] += securite.IA_SANS_PERSONNE
+            gen_ia(x)
+            if not x.get("fichier"):
+                poser(x, fichier=None, genre="photo", vignette=None)
             return x
 
         def gen(x: dict) -> dict:
@@ -1274,8 +1294,9 @@ class Pilote:
                 raise RuntimeError("toutes les photos d'archive refusées par le contrôle image")
         if historique:  # 10/12 (audit) : après les refus du contrôle, assez de photos DIFFÉRENTES, sinon échec franc
             differentes = len({str(x["fichier"]) for x in imgs if x.get("fichier")})
-            if differentes < 10:  # 13/12 : 4 photos « suffisaient » (Short Miss France, 4/10)
-                raise RuntimeError(f"trop peu de photos d'archive différentes après contrôle ({differentes})")
+            if differentes < 6:  # 13/12 : l'IA complète les photos ; la répétition est traitée par montage.sans_repetition
+                raise RuntimeError(f"trop peu d'images différentes après contrôle ({differentes})")
+        self.sujet_date = historique
         if sujet.get("format") == "teaser":  # la bande-annonce se termine sur le Gardien qui referme le dossier
             from . import gardien
 
@@ -1502,7 +1523,9 @@ class Pilote:
                 qa = reparation.nettoyer(self.controle_final(video, total, script, temps))
                 log(f"  contrôle final : {qa.get('note')}/10 {qa.get('problemes') or ''}")
                 avant = [p["image"] for p in edl["plans"]]
-                if reparation.a_retoucher(qa) and reparation.reparer_short(edl, temps, qa):
+                for _ in range(2 if exigences.reparer_au_lieu_de_bloquer(self.cfg) else 1):  # 13/12 : 2 réparations
+                    if not (reparation.a_retoucher(qa) and reparation.reparer_short(edl, temps, qa)):
+                        break
                     refusees = {str(fichiers[a]) for a, p in zip(avant, edl["plans"]) if p["image"] != a}
                     montage.sans_repetition(edl, fichiers, total, exclus=refusees)  # l'image refusée ne revient pas
                     temps = montage.temps_plans(edl["plans"], total)
@@ -1537,6 +1560,8 @@ class Pilote:
                     motifs = sensibles.detecter(self.cfg, entree.get("sujet"), meta, script) + exigences.motifs_retenue(
                         self.cfg, entree["pour"], qa, None, self.faits, longue=False,
                         phrases=script.get("phrases"))
+                    if getattr(self, "sujet_date", False) and any(x.get("genre") == "ia" for x in montrees):
+                        motifs.append(securite.MOTIF_IA_FAIT_REEL)
                     garde = bool(motifs)
                     vid = self.yt.televerser(final, meta, None if garde else quand, garder_prive=garde)
                     if self.yt.verrou:

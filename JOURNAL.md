@@ -588,3 +588,10 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - Un sujet illustré par les seules archives est écarté s'il n'a pas 15 photos libres (Short) ou 40 (longue) : `medias.assez_de_photos` (veilleur, programmateur, sujet demandé). Gratuit, sans Gemini.
 - Après le contrôle image, un Short d'époque avec moins de 10 photos différentes s'arrête (avant : 4).
 - Vérifié en tests et simulations seulement : Commons est inaccessible d'ici, premier essai réel le 14/12.
+
+## 13/12/2026 23 h 30 — Retour aux réglages du début décembre, avec contrôle et réparation (Anthony)
+- Demande : remettre les images IA « si elles sont correctes » et les paramètres d'avant le blocage, avec contrôle et réparation.
+- Fait (directive 21) : IA sur sujets datés (sans personne réelle, relecture Claude) ; note / phrase vague / voix ne bloquent
+  plus ; phrases non sourcées retirées ; 2 réparations d'images ; photos minimum 4 (Short) / 15 (longue).
+- Conservé : sujets sensibles, faits vérifiés, pas de vidéo de banque sur un sujet daté, modèles forts, 2 essais par jour.
+- Tests ciblés et simulations Short + longue OK. Aucune preuve en réel : 1er essai le 14/12 à 9 h 13. Pas d'audit (directive 19).

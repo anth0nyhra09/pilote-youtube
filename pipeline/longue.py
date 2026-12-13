@@ -439,6 +439,8 @@ class PiloteLong(Pilote):
             a_verifier = corrigees  # le tour suivant ne relit que les phrases corrigées
         if self.faits.get("impossible"):
             raise RuntimeError("vérification des faits impossible (vérificateur en panne ou réponse incomplète)")
+        if exigences.reparer_au_lieu_de_bloquer(self.cfg):
+            self.faits.pop("texte_vide", None)  # 13/12 : les phrases fausses sont corrigées ou retirées (plus bas)
         if self.faits.get("premisse_douteuse") or self.faits.get("texte_vide"):
             raise RuntimeError("texte refusé avant fabrication : " + ", ".join(
                 k for k in ("premisse_douteuse", "texte_vide") if self.faits.get(k)))
@@ -623,11 +625,9 @@ class PiloteLong(Pilote):
         reserve_en_cours = [False]
         verrou = threading.Lock()
         if historique:
-            # 11/12 (audit, directive 18 ; longue Michel-Ange : Colisée et église de Munich ; longue Sissi : faux corset
-            # IA, lac Seneca) : comme les Shorts depuis le 10/12, une longue d'époque ou sur un fait réel daté n'utilise
-            # que des archives Wikimedia Commons du SUJET : ni vidéo de banque, ni image IA
-            ia_restantes[0] = secours_ia[0] = 0
-            log("  sujet historique ou daté : archives Wikimedia Commons seules (ni banque, ni IA)")
+            # 11/12 (longue Michel-Ange : Colisée et église de Munich) : jamais de vidéo de banque sur un sujet daté.
+            # 13/12 (Anthony) : images IA rétablies, sans personne réelle ; la vidéo passe alors par la relecture
+            log("  sujet historique ou daté : archives Wikimedia et images IA sans personne réelle, jamais de banque")
         dossier = self.dossier / "medias"
         dossier.mkdir(exist_ok=True)
 
@@ -677,7 +677,7 @@ class PiloteLong(Pilote):
                     p["source"] = "stock"
                 if p["source"] != "ia" and not p["requete"]:
                     p["requete"] = p["secours"] or "cinematic landscape"
-                if historique and p["source"] != "archive":
+                if historique and p["source"] == "stock":
                     p["source"] = "archive"
                     p["requete"] = p["requete"] or p["ancre"]
             securite.forcer_archive(mes, historique)
@@ -857,6 +857,8 @@ class PiloteLong(Pilote):
         # images IA (reconstitutions) en parallèle
         def ia(p: dict) -> None:
             try:
+                if historique and securite.IA_SANS_PERSONNE not in p["prompt_ia"]:
+                    p["prompt_ia"] += securite.IA_SANS_PERSONNE
                 f = cloudflare.generer_image(self.cfg, self.compteur, p["prompt_ia"], dossier / f"ia_{p['k']:03d}",
                                              paysage=True)
                 p.update(fichier=f, est_video=False, credit=None, media="ia")
@@ -978,6 +980,7 @@ class PiloteLong(Pilote):
         n_vid = sum(1 for p in plans if p["est_video"])
         n_rep = sum(1 for p in plans if p.get("source") == "reprise")
         n_ia = sum(1 for p in plans if p.get("media") == "ia" and p.get("source") != "reprise")
+        self.ia_sur_fait_reel = bool(historique and any(p.get("media") == "ia" for p in plans))
         n_photo = sum(1 for p in plans if not p["est_video"] and p.get("media") != "ia" and p.get("source") != "reprise")
         log(f"  visuels : {n_vid} plans en vraie vidéo ({100 * n_vid // len(plans)} %), {n_photo} photos/archives, "
             f"{n_ia} images IA" + (f", {n_rep} plans réutilisés (autre passage)" if n_rep else ""))
@@ -1437,6 +1440,8 @@ class PiloteLong(Pilote):
                     motifs = sensibles.detecter(self.cfg, sujet, entree.get("sujet"), meta, plan, textes) + (
                         exigences.motifs_retenue(self.cfg, entree["pour"], qa, monet, self.faits, longue=True,
                                          phrases=[p for ch in textes for p in ch]))
+                    if getattr(self, "ia_sur_fait_reel", False):
+                        motifs.append(securite.MOTIF_IA_FAIT_REEL)
                     garde = bool(motifs)
                     vid = self.yt.televerser(final, meta, None if garde else quand, garder_prive=garde)
                     if self.yt.verrou:

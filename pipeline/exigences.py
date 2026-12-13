@@ -17,6 +17,13 @@ def _plat(t: str) -> str:
 
 
 # ---------------------------------------------------------------------------------------------- retenue avant sortie
+def reparer_au_lieu_de_bloquer(cfg: dict | None) -> bool:
+    """13/12 (Anthony : « revenir aux paramètres que nous avions quand tout marchait, avec un contrôle et une réparation
+    des incohérences ») : une note, une phrase vague ou une voix moyenne ne jettent plus la vidéo. Restent bloquants :
+    contrôle non rendu, « publier: false », faits non confirmés, image hors sujet après réparation, risque grave."""
+    return bool(((cfg or {}).get("controle_publication") or {}).get("reparer_au_lieu_de_bloquer", False))
+
+
 def avis_publier(qa: dict) -> bool:
     """« publier » du contrôle final, même écrit en toutes lettres (« false », « non »)."""
     v = (qa or {}).get("publier", True)
@@ -104,34 +111,35 @@ def motifs_bloquants(cfg: dict | None, qa: dict | None, monet: dict | None, fait
     if not ctl.get("bloquer_avant_envoi", True):
         return []
     qa, monet, faits = qa or {}, monet or {}, faits or {}
+    souple = reparer_au_lieu_de_bloquer(cfg)
     m = [texte for present, texte in (
         (qa.get("ia_impossible"), "contrôle final IA impossible"),
         (longue and monet.get("impossible"), "contrôle monétisation impossible"),
         (faits.get("impossible"), "vérification des faits impossible"),
         (faits.get("premisse_douteuse"), "événement central non confirmé par les sources"),
         (faits.get("preuve_inventee"), "preuve inventée restée dans le texte"),
-        (faits.get("texte_vide"), "texte largement réécrit à la vérification"),
+        (faits.get("texte_vide") and not souple, "texte largement réécrit à la vérification"),
     ) if present]
     note = _note(qa.get("note"))
     seuil = float(ctl.get("note_minimale", 9))
     if note is None:
         m.append("contrôle final sans note")
-    elif note < seuil:
+    elif note < seuil and not souple:
         m.append(f"contrôle final : {note:g}/10 (il faut {seuil:g})")
     if longue and not monet.get("impossible"):  # audit 11/12 : la note de monétisation compte aussi
         n_monet, mini = _note(monet.get("note")), float(ctl.get("note_monetisation_minimale", 7))
         graves = [x for x in monet.get("risques") or [] if isinstance(x, dict) and _plat(x.get("gravite")) == "grave"]
-        if monet.get("bloquer") or n_monet is None or n_monet < mini:
+        if monet.get("bloquer") or n_monet is None or (n_monet < mini and not souple):
             m.append(f"contrôle monétisation : {monet.get('note')}/10 (il faut {mini:g})")
         if graves:
             m.append(f"risque grave pour la monétisation : {str(graves[0].get('detail') or graves[0].get('type'))[:80]}")
     hors = captures_hors_sujet(qa)
     if hors:
         m.append(f"images sans rapport avec le sujet (captures {', '.join(str(x) for x in hors)})")
-    molles = phrases_molles(phrases)
+    molles = [] if souple else phrases_molles(phrases)
     if molles:
         m.append(f"phrase vague sans fait : « {molles[0][:60]} »")
-    m += [str(a) for a in alertes or [] if a]
+    m += [str(a) for a in alertes or [] if a and not (souple and str(a).startswith("voix refusée"))]
     return m
 
 
@@ -148,12 +156,12 @@ def motifs_retenue(cfg: dict | None, date_jour: str, qa: dict | None, monet: dic
         (faits.get("texte_vide"), "texte largement réécrit à la vérification (risque de texte creux)"),
     ) if present]
     note = _note(qa.get("note"))  # 08/12 (Anthony) : « parfaite ou on ne la sort pas »
-    if note is not None and note < float(((cfg or {}).get("controle_publication") or {}).get("note_minimale", 9)):
+    if not reparer_au_lieu_de_bloquer(cfg) and note is not None and note < float(((cfg or {}).get("controle_publication") or {}).get("note_minimale", 9)):
         motifs.append(f"contrôle final : {note:g}/10, pas assez bon pour sortir sans relecture")
     hors = captures_hors_sujet(qa)
     if hors:
         motifs.append(f"images sans rapport avec le sujet (captures {', '.join(str(x) for x in hors)})")
-    molles = phrases_molles(phrases)
+    molles = [] if reparer_au_lieu_de_bloquer(cfg) else phrases_molles(phrases)
     if molles:
         motifs.append(f"phrase(s) vague(s) sans fait : « {molles[0][:60]} »")
     ctl = (cfg or {}).get("controle_publication") or {}

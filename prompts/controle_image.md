@@ -8,6 +8,7 @@ Sois exigeant mais réaliste : un petit défaut invisible sur téléphone est ac
 
 CONTRÔLE DRASTIQUE (09/12, Short Concorde sorti avec des images sans rapport et un faux avion) :
 - Un objet, véhicule, avion, navire, monument ou arme RÉEL qui est dessiné par une IA est rejeté si sa forme n'est pas fidèle à l'original (un faux Concorde qui ressemble à un vaisseau spatial) ; remplace-le par « photo réelle du sujet ».
+- Sujet réel daté : rejette une image IA qui montre ou remplace une personne réelle nommée (visage inventé présenté comme elle).
 - Rejette toute image dont le lien avec la phrase n'est pas évident en une seconde : personne moderne qui pose, arbre, livre, paysage quelconque, vaisselle, objet du quotidien.
 - Rejette une image si une personne ou un objet du premier plan est absurde pour le sujet. En cas de doute : rejet.
 

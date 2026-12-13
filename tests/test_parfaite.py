@@ -9,6 +9,7 @@ from pipeline import exigences, reparation  # noqa: E402
 from pipeline.config import load_config  # noqa: E402
 
 CFG = load_config()
+CFG["controle_publication"] = {**CFG["controle_publication"], "reparer_au_lieu_de_bloquer": False}  # 13/12 : ces tests visent le mode strict
 CFG["controle_publication"] = {**CFG["controle_publication"], "relecture_claude_toutes": False}  # 09/12 : ces tests visent les autres motifs
 
 

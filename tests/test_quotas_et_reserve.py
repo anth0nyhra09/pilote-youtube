@@ -162,6 +162,13 @@ mock.fake_llm = lambda agent, user: (demandes_plan.append(user) if agent == "arc
 medias.chercher = chercher_pauvre
 try:
     medias.reservoir = lambda *a, **k: []  # sans réserve : la panne d'aujourd'hui
+    from pipeline import cloudflare
+    from pipeline.config import QuotaEpuise
+
+    def sans_ia(*a, **k):  # 13/12 : les images IA complètent désormais ; ce cas vise le quota IA vide
+        raise QuotaEpuise("plus d'images IA")
+
+    vraie_ia, cloudflare.generer_image = cloudflare.generer_image, sans_ia
     journal = lancer_longue()
     verifie("visuels insuffisants" in journal, "sans réserve : la longue échoue bien (comme le 12/12)")
     medias.reservoir = reserve_espion
@@ -169,6 +176,7 @@ try:
     vus_au_controle.clear()
     journal = lancer_longue()
 finally:
+    cloudflare.generer_image = vraie_ia
     medias.chercher, medias.reservoir = vrai_chercher, vraie_reserve
     medias.planche_candidats, medias.telecharger = vrai_planche, vrai_dl
     mock.fake_llm = vrai_llm

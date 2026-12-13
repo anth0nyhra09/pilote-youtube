@@ -189,6 +189,13 @@ def requete_datee(requete: str) -> bool:
     return bool(_STOCK_DATE.search(requete or ""))
 
 
+# 13/12 (Anthony : « il faut remettre les images IA, elles sont OK du moment qu'elles sont correctes ») : sur un sujet
+# daté, l'IA complète les plans sans photo, mais ne dessine JAMAIS une personne réelle (faux Louis XVI, faux Gabin).
+IA_SANS_PERSONNE = (". No recognizable real person, no face of any named, famous or historical individual, "
+                    "no text, no logo")
+MOTIF_IA_FAIT_REEL = "images IA sur un fait réel : relecture de Claude (13/12)"
+
+
 def forcer_archive(plans: list[dict], historique: bool, log=_log) -> int:
     """Sujet historique : un plan « stock » dont la requête décrit une scène d'époque passe en « archive » (Wikimedia),
     jamais en vidéo de banque. Renvoie le nombre de plans changés."""

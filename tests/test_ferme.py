@@ -17,6 +17,7 @@ from pipeline.medias import pertinent  # noqa: E402
 from pipeline.orchestre import Pilote, nb_mots  # noqa: E402
 
 CFG = load_config()
+CFG["controle_publication"] = {**CFG["controle_publication"], "reparer_au_lieu_de_bloquer": False}  # 13/12 : ces tests visent le mode strict
 SORTIE = Path(__file__).resolve().parents[1] / "sortie" / "test_ferme"
 ratés: list[str] = []
 

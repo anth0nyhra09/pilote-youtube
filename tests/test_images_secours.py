@@ -167,22 +167,28 @@ verifie("l'événement précis du directeur artistique est cherché en premier",
         bool(cherches) and cherches[0] == "Attack on Pearl Harbor")
 precis.clear()
 
-# 10/12 (Shorts Louis XVI et Jean Gabin refusés : 100 % d'images IA, faux visages, char et paquebot inventés)
+# 10/12 (faux Louis XVI, faux Gabin) puis 13/12 (Anthony : « il faut remettre les images IA ») : sur un sujet daté,
+# les photos passent d'abord, l'IA complète, jamais avec une personne réelle
+from pipeline import securite
+
 ia_dispo[0] = True
 imgs = fabrique(16)
-verifie("sujet d'époque, IA disponible : aucune image IA demandée, 16 photos d'archive",
+verifie("sujet d'époque, assez de photos : 16 photos d'archive, aucune image IA",
         not appels_ia and isinstance(imgs, list) and len(imgs) == 16
         and all(x.get("genre") == "photo" and x.get("archive") and x.get("credit") for x in imgs))
 if isinstance(imgs, list):
     texte = p.textes(dict(SUJET), SCRIPT, {}, "", imgs)["description"]
     verifie("description d'un Short tout en archives : ni « certaines images IA » ni Pixabay",
             "certaines images" not in texte and "Voix générée par IA." in texte and "Pixabay" not in texte)
-imgs = fabrique(0)
-verifie("sujet d'époque sans aucune archive : échec franc, jamais d'image IA de secours",
-        isinstance(imgs, str) and not appels_ia)
 imgs = fabrique(3)
-verifie("sujet d'époque avec 3 photos seulement : échec franc (trop peu), jamais d'image IA",
-        isinstance(imgs, str) and not appels_ia)
+verifie("sujet d'époque avec 3 photos : l'IA complète les 13 autres plans, sans personne réelle",
+        isinstance(imgs, list) and len(imgs) == 16 and sum(x.get("genre") == "ia" for x in imgs) == 13
+        and len(appels_ia) == 13 and all(securite.IA_SANS_PERSONNE in a for a in appels_ia))
+verifie("sujet d'époque : le Short est marqué « sujet daté » (relecture si image IA)", p.sujet_date is True)
+ia_dispo[0] = False
+imgs = fabrique(3)
+verifie("sujet d'époque, 3 photos et quota IA épuisé : échec franc", isinstance(imgs, str))
+ia_dispo[0] = True
 
 par_plan[:] = [f"Concorde Air France {1969 + i}" for i in range(16)]
 imgs = fabrique(16)
@@ -200,17 +206,14 @@ verifie("recherche précise vide : photo du sujet à la place, jamais d'IA",
 vides.clear()
 par_plan.clear()
 
-# audit 10/12 : après les refus du contrôle image, un Short d'époque garde assez de photos DIFFÉRENTES
-rejeter[:] = [0, 1, 2]
-toujours[:] = [0]
-imgs = fabrique(5)
-verifie("sujet d'époque : trop de photos refusées → échec franc, jamais 1 photo pour 16 plans ni d'IA",
-        isinstance(imgs, str) and not appels_ia)
+# audit 10/12 + 13/12 : une photo refusée par le contrôle est remplacée (autre photo ou IA), jamais gardée
+ia_dispo[0] = False
 rejeter[:] = list(range(16))
 toujours[:] = list(range(16))
 imgs = fabrique(16)
-verifie("sujet d'époque : toutes les photos refusées → échec franc, jamais gardées faute de mieux",
-        isinstance(imgs, str) and not appels_ia)
+verifie("sujet d'époque : toutes les photos refusées, quota IA épuisé → échec franc, jamais gardées faute de mieux",
+        isinstance(imgs, str))
+ia_dispo[0] = True
 rejeter.clear()
 toujours.clear()
 
