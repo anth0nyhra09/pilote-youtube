@@ -1,0 +1,65 @@
+{
+ "titre": "Bilan hebdo — Faits Cachés",
+ "sous_titre": "Dimanche 13/12/2026, semaine du 07 au 13/12",
+ "kpis": [
+  {"label": "Abonnés", "valeur": "22", "detail": "Cible 13/12 : 36 (manquée de 14)"},
+  {"label": "Vidéos sorties", "valeur": "1 sur 10", "detail": "Rien depuis le 07/12"},
+  {"label": "Palier 1", "valeur": "4,4 %", "detail": "22 / 500 abonnés"},
+  {"label": "Heures de longues", "valeur": "1,2 h", "detail": "sur 3 000 h (12 mois)"}
+ ],
+ "verdict": "<b>Verdict :</b> la chaîne est à l'arrêt depuis lundi. Du 08 au 13/12 : <b>33 essais, 0 vidéo en ligne</b>. C'est la cause n° 1 de la cible manquée. Priorité : ressortir des vidéos.",
+ "sections": [
+  {"titre": "1. Objectif ×2", "blocs": [
+    {"type": "tableau", "entetes": ["Dimanche", "Cible", "Réel"], "largeurs": [0.4, 0.3, 0.3],
+     "lignes": [["06/12 (base)", "—", "18"], ["13/12", "36", "<b>22</b> (−14)"], ["20/12", "72", ""], ["27/12", "144", ""]]},
+    {"type": "p", "texte": "<b>Cause principale chiffrée : la diffusion, faute de vidéos.</b> 1 sortie sur 10 prévues (Short Pearl Harbor du 07/12). +4 abonnés cette semaine."},
+    {"type": "p", "texte": "Sur 33 essais du 08 au 13/12 : <b>14</b> refusés à ma relecture, <b>8</b> bloqués par le contrôle automatique, <b>11</b> en échec (quotas gratuits, visuels insuffisants, texte refusé…)."},
+    {"type": "p", "texte": "Pour la cible du 20/12 (72), il faudrait +50 abonnés en une semaine. Ce n'est pas réaliste après cet arrêt."}
+  ]},
+  {"titre": "2. Ce qui a marché, ce qui n'a pas marché", "blocs": [
+    {"type": "tableau", "entetes": ["Short", "Durée", "Vues", "Abo.", "% vu"], "largeurs": [0.40, 0.14, 0.16, 0.14, 0.16],
+     "lignes": [["Tunnel (avant/après)", "37 s", "1 164", "11", "75,5 %"], ["Pearl Harbor", "37 s", "1 271", "1", "71,2 %"], ["Notre-Dame drapeau", "38 s", "1 007", "2", "36,6 %"], ["Notre-Dame bombe", "41 s", "781", "3", "49,9 %"], ["Mont-Saint-Michel satellite", "46 s", "553", "2", "56,8 %"], ["Mont-Saint-Michel teaser", "42 s", "286", "0", "62,4 %"]]},
+    {"type": "liste", "items": [
+      "<b>Marché :</b> le Tunnel convertit 21 abonnés pour 1 000 vues engagées, contre 1,5 pour Pearl Harbor.",
+      "<b>Durée :</b> moins d'1 min (6 Shorts) : 5,4 abonnés / 1 000 vues. 1 min et plus (3 Shorts) : 0. On garde 35 à 45 s.",
+      "<b>Accroche :</b> 45 à 55 % des vues deviennent des vues engagées. Environ une sur deux est zappée.",
+      "<b>Satellites contre bandes-annonces :</b> 7,2 contre 0 abonné / 1 000 vues (3 vidéos de chaque, petit échantillon)."]}
+  ]},
+  {"titre": "3. Vidéos longues (toutes de plus de 72 h)", "blocs": [
+    {"type": "tableau", "entetes": ["Longue", "Vues", "% vu", "Affichages / clic"], "largeurs": [0.40, 0.14, 0.16, 0.30],
+     "lignes": [["Mont-Saint-Michel", "88", "14,9 %", "1 286 / 1,4 %"], ["Titanic", "13", "36,3 %", "105 / 6,7 %"], ["Notre-Dame", "6", "34,2 %", "291 / 1,0 %"]]},
+    {"type": "liste", "items": [
+      "<b>Trop peu de vues</b> pour juger le cap des sujets ou la qualité des longues.",
+      "<b>Flash d'abonnement :</b> effet non mesurable. YouTube ne donne pas de courbe de rétention à ce volume, et aucune longue n'est sortie depuis le 05/12.",
+      "<b>Shorts vers longues :</b> aucune vue de longue attribuée aux Shorts."]},
+    {"type": "p", "texte": "<b>Âge du public (28 j, tout confondu) :</b> 65 ans et plus 36,6 %, 55-64 ans 19,4 %, 35-44 ans 16,8 %, 45-54 ans 14,1 %. La séparation Shorts / longues / abonnés n'était pas relevée : je l'ai ajoutée, réponse dimanche prochain si YouTube fournit les chiffres."}
+  ]},
+  {"titre": "4. Monétisation et jalons", "blocs": [
+    {"type": "barre", "label": "Abonnés, palier 1", "pct": 4.4, "detail": "22 / 500"},
+    {"type": "barre", "label": "Heures de longues, palier 1", "pct": 0.04, "detail": "1,2 / 3 000 h"},
+    {"type": "tableau", "entetes": ["Jalon 31/12", "Objectif", "Réel"], "largeurs": [0.4, 0.3, 0.3], "lignes": [["Abonnés", "50", "22"], ["Heures de longues", "25 h", "1,2 h"]]},
+    {"type": "alerte", "texte": "<b>Jalon du 31/12 : en retard.</b> Les 50 abonnés restent possibles si les sorties reprennent cette semaine. Les 25 h sont hors de portée au rythme actuel. Revenus 0 €, coûts 0 €."}
+  ]},
+  {"titre": "5. Changements de la semaine", "blocs": [
+    {"type": "liste", "items": [
+      "<b>Sujets montrables :</b> parmi les sujets très connus, ceux qui ont beaucoup de photos libres (monuments, véhicules, avions, navires, lieux). Consigne ajoutée aux veilleurs et programmateurs.",
+      "<b>Images :</b> plus jamais deux plans avec la même image (corrigé le 13/12, pas encore éprouvé sur une vraie sortie).",
+      "<b>Accroche des Shorts :</b> nom du sujet et fait daté dès la 1re phrase.",
+      "<b>Abonnement :</b> appel final lié à un dossier précis, ou titre de la longue du même sujet.",
+      "<b>Longues :</b> plus d'introduction abstraite, on entre directement dans la scène."]}
+  ]},
+  {"titre": "6. Corrections de mon bilan automatique", "blocs": [
+    {"type": "liste", "items": [
+      "Il parlait d'un « rejet à l'examen de monétisation » : <b>aucun examen n'a eu lieu</b>, c'est un risque à éviter.",
+      "Il proposait des histoires moins connues et un Short le dimanche début d'après-midi : <b>non appliqué</b> (cap des sujets et horaires inchangés).",
+      "Il demandait d'épingler un lien sous les Shorts : impossible, retiré.",
+      "Il visait 35 abonnés le 20/12 : la cible de ta règle ×2 est 72."]}
+  ]},
+  {"titre": "7. Plan et décisions", "blocs": [
+    {"type": "p", "texte": "<b>Plan :</b> 1 Short par jour, longue mardi (Peugeot 205), jeudi et samedi. Aucune vidéo d'avance pour l'instant : la réserve est vide."},
+    {"type": "alerte", "texte": "<b>Ta décision :</b> prolonger le cap « sujets très connus » jusqu'au 31/12 ? Je le recommande : on n'a pas assez de chiffres pour en changer. Sans réponse, il s'arrête le 14/12 au soir."},
+    {"type": "p", "texte": "<b>Flash d'abonnement sur les Shorts :</b> je propose d'attendre que les sorties aient repris, sinon on ne pourra rien mesurer."},
+    {"type": "p", "texte": "<b>Facultatif :</b> lien « vidéo associée » dans Studio sur les Shorts liés à une longue (1 min chacun). Effet non prouvé."}
+  ]}
+ ]
+}

@@ -165,7 +165,7 @@
       "source": "stratège (bilan du lundi)"
     },
     {
-      "regle": "Terminer chaque Short lié à un dossier long par un renvoi explicite vers la vidéo longue et épingler le lien en commentaire pour combattre les 0 % de trafic venant des Shorts.",
+      "regle": "Quand une longue du même sujet existe, le Short la nomme par son titre (aucun lien n'est cliquable sous un Short).",
       "pour": "scenariste",
       "depuis": "2026-12-13",
       "source": "stratège (bilan du lundi)"

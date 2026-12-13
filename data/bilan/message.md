@@ -1,16 +1,15 @@
-📊 Bilan Claude du dimanche 06/12 (PDF complet : data/bilan/rapports/2026-12-06.pdf)
+📊 Bilan Claude du dimanche 13/12 (PDF : data/bilan/rapports/2026-12-13.pdf)
 
-🎯 Objectif ×2 : 18 abonnés aujourd'hui (base). Cible 13/12 : 36, puis 72, 144.
-Cette semaine : +13 gagnés, 4 perdus. 11 des 13 viennent d'un seul Short (Tunnel).
+🎯 Abonnés : 22 pour 36 visés (manqué de 14). Cible du 20/12 : 72, pas réaliste après cet arrêt.
 
-📉 Cause principale (hypothèse) : l'accroche des Shorts. 40 à 48 % seulement des vues deviennent des vues engagées. Longues : clic 1,1 % (906 impressions), 0,6 h en 12 mois.
+📉 Cause : 1 vidéo sortie sur 10, rien depuis le 07/12. 33 essais du 08 au 13/12 : 14 refusés par moi, 8 bloqués, 11 en échec.
 
-🔧 3 changements : accroche dès la 1re image (Shorts, test dès le 07/12) ; ré-accroche avant 0:35 dans les longues (test dès le 08/12) ; miniatures et titres des longues plus nets.
+💰 Palier 1 : 22/500 abonnés, 1,2/3 000 h. Jalon 31/12 (50 abonnés, 25 h) : en retard.
 
-⚠️ Corrections de mon bilan automatique :
-• « 42,6 abonnés/1 000 vues sur les Shorts de ~40 s » était faux : c'est un Short de 61 s, 2 abonnés sur 47 vues.
-• Tour Eiffel prévue mardi = sujet déjà traité : retirée, garde ajoutée dans le code.
-• 2 règles sans preuve retirées ou requalifiées en hypothèses.
+🔧 Cette semaine : sujets connus ET riches en photos libres ; plus d'images répétées ; nom + fait daté dès la 1re phrase ; longues sans intro.
 
-🗓 Mardi : sujet choisi par le contrôle de popularité · jeudi : Masque de Fer · samedi : Joconde 1911.
-🙋 Facultatif : lien « vidéo associée » dans Studio sur les 3 Shorts bande-annonce (≈ 3 min). Effet non prouvé.
+⚠️ Dans le message automatique : aucun « rejet de monétisation » n'a eu lieu (c'est un risque). Cap des sujets et horaires inchangés.
+
+❓ Prolonger le cap « sujets très connus » jusqu'au 31/12 ? Je le recommande. Sans réponse, fin le 14/12 au soir.
+
+✅ Autorisation YouTube : OK.

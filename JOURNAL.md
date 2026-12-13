@@ -571,3 +571,12 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 ## 13/12 (20 h 05) — Short Miss France fabriqué puis bloqué à 4/10
 - Bonne page vérifiée, mais seulement 4 photos Commons différentes sur 13 plans (14 rejets sur 18 au contrôle image), voix 6/10. Non publié.
 - Retiré des sujets demandés pour ne pas brûler le quota demain avec le même résultat. Longue Peugeot 205 toujours demandée.
+
+## 13/12/2026 (bilan hebdo Claude) — chaîne à l'arrêt depuis le 07/12
+- Chiffres : 22 abonnés (cible ×2 36, écart −14 ; cible 20/12 : 72) ; palier 1 : 22/500, 1,2 h/3 000 h ; jalon 31/12 en retard. Shorts 7 j : 2 594 vues, +3 ; longues : 40 vues, +1.
+- Production : 1 sortie sur 10 prévues. 33 essais du 08 au 13/12 : 14 refusés à la relecture, 8 bloqués par le contrôle, 11 échecs. Réserve vide (0/7 Shorts, 0/3 longues), rien en attente.
+- Longues de plus de 72 h (MSM, Titanic, Notre-Dame : 88, 13, 6 vues) : trop peu pour juger le cap des sujets et `qualite_longues`. Proposé à Anthony : prolonger `gel_sujets` jusqu'au 31/12 (non appliqué sans sa réponse). Flash : pas de courbe de rétention ; flash sur les Shorts proposé après la reprise des sorties.
+- Consignes (`data/algorithme/analyse.json`) : veilleur, programmateur, programmateur_satellite complétés (sujets connus ET riches en photos libres) ; corrigé « rejet de monétisation » (risque seulement), « épingler le lien » (impossible), « publier moins ».
+- Code : `pipeline/algorithme.py` relève aussi l'âge du public des Shorts, des longues et des abonnés (question du 06/12) ; `test_algorithme` OK. Simulations non relancées (fabrication inchangée).
+- Bilan GitHub lancé à la main à 19 h 48 (Short du jour bloqué : il n'attendait que le filet de 21 h 15). `verif-youtube` : OK, autorisation durable.
+- Vu : autopsie avec vidéos refusée par Gemini (403), repli sur les chiffres, cause non cherchée. Étude vidIQ des tendances non refaite (facultative).

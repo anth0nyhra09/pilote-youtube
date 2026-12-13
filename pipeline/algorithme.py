@@ -188,6 +188,16 @@ def _voisins(yt, details: list[dict], nos_ids: set[str]) -> list[dict]:
     return out
 
 
+def _ages(lignes: list[dict]) -> dict[str, float]:
+    """Les 4 tranches d'âge les plus présentes (hommes et femmes additionnés)."""
+    ages: dict[str, float] = {}
+    for r in lignes:
+        if r.get("ageGroup"):
+            cle = r["ageGroup"].replace("age", "")
+            ages[cle] = round(ages.get(cle, 0) + _num(r.get("viewerPercentage")), 1)
+    return dict(sorted(ages.items(), key=lambda x: -x[1])[:4])
+
+
 def _public(lec: Lecteur, debut: str, fin: str) -> dict:
     abo = lec.lignes("abonnés / non-abonnés", [{"debut": debut, "fin": fin, "metrics": "views,estimatedMinutesWatched",
                                                "dimensions": "subscribedStatus"}])
@@ -196,14 +206,21 @@ def _public(lec: Lecteur, debut: str, fin: str) -> dict:
     pays = lec.lignes("pays", [{"debut": debut, "fin": fin, "metrics": "views,estimatedMinutesWatched",
                                 "dimensions": "country", "sort": "-views", "n": 6}])
     tot = sum(_num(r.get("views")) for r in abo) or 0
-    ages: dict[str, float] = {}
-    for r in age:
-        if r.get("ageGroup"):
-            ages[r["ageGroup"].replace("age", "")] = round(ages.get(r["ageGroup"].replace("age", ""), 0)
-                                                           + _num(r.get("viewerPercentage")), 1)
+    # question d'Anthony (06/12) : âge du public des Shorts, des longues et des abonnés, séparément. Trop peu de vues :
+    # YouTube ne renvoie rien, on n'écrit alors rien.
+    par_public = {}
+    for cle, filtre in (("ages_shorts_pct", "creatorContentType==SHORTS"),
+                        ("ages_longues_pct", "creatorContentType==VIDEO_ON_DEMAND"),
+                        ("ages_abonnes_pct", "subscribedStatus==SUBSCRIBED")):
+        lignes = lec.lignes(f"âge ({filtre})", [{"debut": debut, "fin": fin, "metrics": "viewerPercentage",
+                                                 "dimensions": "ageGroup,gender", "filters": filtre}])
+        groupes = _ages(lignes)
+        if groupes:
+            par_public[cle] = groupes
     tot_p = sum(_num(r.get("views")) for r in pays) or 0
-    return {"non_abonnes_pct": _pct(sum(_num(r.get("views")) for r in abo if r.get("subscribedStatus") == "UNSUBSCRIBED"), tot),
-            "ages_pct": dict(sorted(ages.items(), key=lambda x: -x[1])[:4]),
+    return {**par_public,
+            "non_abonnes_pct": _pct(sum(_num(r.get("views")) for r in abo if r.get("subscribedStatus") == "UNSUBSCRIBED"), tot),
+            "ages_pct": _ages(age),
             "pays_pct": {r.get("country"): _pct(_num(r.get("views")), tot_p) for r in pays if r.get("country")}}
 
 

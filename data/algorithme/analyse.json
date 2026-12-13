@@ -101,7 +101,7 @@
   ],
   "risques": [
     {
-      "risque": "Rejet à l'examen de monétisation pour contenu générique ou répétitif (usage excessif de banques génériques à 68 %, plans dupliqués et style IA anachronique).",
+      "risque": "Risque de rejet à un futur examen de monétisation (aucun examen n'a eu lieu) : contenu générique ou répétitif (banques génériques, plans répétés).",
       "gravite": "grave",
       "parade": "Imposer des archives datées et sourcées par nom propre, supprimer les doublons de plans et limiter strictement les plans d'ambiance."
     },
@@ -177,7 +177,7 @@
     {
       "agent": "community_manager",
       "type": "short",
-      "consigne": "Placer le nom exact recherché dans les 3 premiers mots d'un titre court factuel (sans question vague) et épingler en commentaire le lien vers la vidéo longue correspondante dès qu'il existe.",
+      "consigne": "Placer le nom exact recherché dans les 3 premiers mots d'un titre court factuel (sans question vague) ; quand une longue du même sujet existe, la nommer par son titre (aucun lien n'est cliquable sous un Short).",
       "pourquoi": "metadonnees_shorts et historiques_separes (Tunnel 20.91 abonnés/1 000 engagées contre Notre-Dame drapeau 36.6 % regardé).",
       "priorite": 2
     },
@@ -205,7 +205,7 @@
     {
       "agent": "scenariste",
       "type": "short",
-      "consigne": "Ouvrir la toute première phrase par le nom propre du sujet et une tension factuelle immédiate (sans « Saviez-vous » ni mise en ambiance inventée), et conclure par un renvoi explicite vers la vidéo longue associée lorsqu'elle existe.",
+      "consigne": "Ouvrir la toute première phrase par le nom propre du sujet et un fait concret daté (sans « Saviez-vous » ni mise en ambiance inventée) ; finir par un appel à l'abonnement lié à un dossier précis, ou au titre de la longue du même sujet quand elle existe.",
       "pourquoi": "shorts_regarde_ou_balaye et historiques_separes (45.2 % à 54.9 % de vues engagées et 0 % de trafic Short → longue).",
       "priorite": 1
     },
@@ -240,7 +240,7 @@
     {
       "agent": "tous",
       "type": "tous",
-      "consigne": "Maintenir la déclaration d'usage d'IA, n'intégrer aucun fait non sourcé et privilégier la publication de vidéos visuellement irréprochables plutôt que de forcer le volume.",
+      "consigne": "Maintenir la déclaration d'usage d'IA et n'écrire aucun fait non sourcé.",
       "pourquoi": "label_ia et frequence_neutre.",
       "priorite": 1
     },
@@ -250,13 +250,35 @@
       "consigne": "Renforcer les vérifications pré-export sur trois points bloquants : absence de répétition de plans consécutifs, cohérence chronologique et homonymique de chaque visuel, et conformité stricte de la prononciation audio au script.",
       "pourquoi": "contenu_repetitif et total des rejets Terrain de la semaine (18 controle_final, 6 controle_final_long, 16 controle_voix).",
       "priorite": 1
+    },
+    {
+      "agent": "veilleur",
+      "type": "tous",
+      "consigne": "Parmi les sujets très connus, préférer ceux dont les photos libres sont abondantes (monuments, véhicules, avions, navires, machines, lieux, faits anciens) ; éviter ceux dont les photos sont presque toutes protégées (émissions, concours, personnalités récentes).",
+      "pourquoi": "Aucune sortie depuis le 07/12 ; Miss France le 13/12 : 4 photos libres utilisables pour 13 plans.",
+      "priorite": 1
+    },
+    {
+      "agent": "programmateur",
+      "type": "tous",
+      "consigne": "Avant de retenir un sujet, vérifier qu'il se montre avec au moins une vingtaine de vraies photos différentes de LUI (pas d'un homonyme) et qu'il repose sur des faits datés faciles à sourcer.",
+      "pourquoi": "0 vidéo sortie sur 33 essais du 08 au 13/12 (images hors sujet ou répétées, faits, quotas).",
+      "priorite": 1
+    },
+    {
+      "agent": "programmateur_satellite",
+      "type": "short",
+      "consigne": "Choisir pour chaque satellite un angle porté par un fait daté et par un objet ou un lieu photographié (pas une émotion ni une anecdote sans image).",
+      "pourquoi": "Satellites : 7,2 abonnés/1 000 vues contre 0 pour les bandes-annonces (3 vidéos de chaque, petit échantillon).",
+      "priorite": 2
     }
   ],
-  "sans_consigne": [
-    "veilleur",
-    "programmateur",
-    "programmateur_satellite"
-  ],
+  "sans_consigne": [],
   "date": "2026-12-13",
-  "portee": "ok"
+  "portee": "ok",
+  "corrections_claude": [
+    "13/12 : « rejet à l'examen de monétisation » reformulé en risque (aucun examen n'a eu lieu).",
+    "13/12 : « épingler le lien » retiré (liens non cliquables sous un Short, épinglage impossible par l'API) ; « publier moins plutôt que forcer le volume » retiré.",
+    "13/12 : consignes ajoutées pour veilleur, programmateur, programmateur_satellite."
+  ]
 }

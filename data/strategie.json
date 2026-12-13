@@ -64,7 +64,7 @@
       "source": "stratège (bilan du lundi)"
     },
     {
-      "regle": "Terminer chaque Short lié à un dossier long par un renvoi explicite vers la vidéo longue et épingler le lien en commentaire pour combattre les 0 % de trafic venant des Shorts.",
+      "regle": "Quand une longue du même sujet existe, le Short la nomme par son titre (aucun lien n'est cliquable sous un Short).",
       "pour": "scenariste",
       "depuis": "2026-12-13",
       "source": "stratège (bilan du lundi)"
@@ -92,6 +92,6 @@
   "priorites_business": [
     "architecte et redacteur : restructurer les 60 premières secondes des vidéos longues avec une scène d'action immédiate et supprimer toute introduction abstraite pour stopper la perte de rétention à 0:36.",
     "miniaturiste et community_manager_long : miniatures à fort contraste (un seul élément de mystère visible, texte de moins de 4 mots) ; titre qui promet ce que la vidéo tient (directive 8). Cible : dépasser 1,1 % de clic sur les longues, mesuré sur au moins 500 impressions.",
-    "scenariste et community_manager : produire des Shorts de 35 à 45 secondes servant explicitement de bande-annonce à la vidéo longue, avec renvoi systématique dans la chute et en commentaire épinglé."
+    "scenariste et community_manager : produire des Shorts de 35 à 45 secondes servant explicitement de bande-annonce à la vidéo longue, avec renvoi à la longue par son titre quand elle existe."
   ]
 }
