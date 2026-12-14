@@ -605,3 +605,9 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - À surveiller le 15/12 : la longue n’est pas prête (quota) ; la double source peut retirer trop de phrases. Manchots (homonyme « rocher Tour de Pise ») écartés par le code : `tests/test_homonyme.py`.
 - 14/12 17 h 35 : cadrage corrigé (Short Tour de Pise : plans sur la seule cathédrale) : pour un Short, photos Commons verticales d'abord, recherche et retouche. `tests/test_cadrage.py` + simulation Short OK, pas encore vu en réel.
 - Tests déjà en échec avant ce correctif, non traités : `test_parfaite.py`, `test_quotas_et_reserve.py` (cas « sans modèle fort »).
+
+## 14/12/2026 19 h — Réussites du jour appliquées aux prochaines productions (Anthony, directive 23)
+- `pipeline/reprise.py` : sujet et texte déjà vérifiés repris après une panne (Short et longue), 2 fois au plus, 3 jours.
+- Texte corrigé par Claude (`script_claude`) utilisable n'importe quel jour, toujours avec relecture.
+- Drapeau de dépannage du 14/12 retiré ; 2 tests rendus indépendants de ce drapeau.
+- Tests et simulations OK. La reprise n'a pas encore été vue en réel.

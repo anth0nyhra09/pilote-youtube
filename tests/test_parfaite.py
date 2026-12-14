@@ -10,6 +10,7 @@ from pipeline.config import load_config  # noqa: E402
 
 CFG = load_config()
 CFG["controle_publication"] = {**CFG["controle_publication"], "reparer_au_lieu_de_bloquer": False}  # 13/12 : ces tests visent le mode strict
+CFG["modeles"] = {**CFG["modeles"], "depannage": ""}  # le dépannage d'un jour ne doit pas casser ce test
 CFG["controle_publication"] = {**CFG["controle_publication"], "relecture_claude_toutes": False}  # 09/12 : ces tests visent les autres motifs
 
 

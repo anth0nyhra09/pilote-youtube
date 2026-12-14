@@ -64,6 +64,7 @@ verifie("pas de réponse" in erreur, "et une erreur claire, traitée comme un mo
 forts = [m for m in CFG["modeles"]["texte"] if not gemini.Gemini.faible(m)]
 verifie(gemini.Gemini.forts_epuises(CFG, set(forts)), "tous les forts épuisés = détecté (même si les « lite » restent)")
 verifie(not gemini.Gemini.forts_epuises(CFG, set(forts[1:])), "un fort libre = on produit")
+CFG["modeles"] = {**CFG["modeles"], "depannage": ""}  # le dépannage d'un jour ne doit pas casser ce test
 p = Pilote(CFG, ROOT / "sortie" / "test_reserve_creneau")
 p.histo = []
 p.gemini.morts = set(forts)

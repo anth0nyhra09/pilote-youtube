@@ -16,7 +16,7 @@ import requests
 
 import threading
 
-from . import calendrier, cloudflare, doublons, exigences, faits, medias, modeles, montage, musique, reparation, securite, sensibles, tendances, voix
+from . import calendrier, cloudflare, doublons, exigences, faits, medias, modeles, montage, musique, reparation, reprise, securite, sensibles, tendances, voix
 from .config import (DATA, CleRefusee, Compteur, QuotaEpuise, log, mock_mode, nb_mots, prompt, secret)
 from .gemini import Gemini
 from . import terrain
@@ -638,6 +638,11 @@ class Pilote:
         force = self.sujet_force()
         if force:
             return force
+        garde = reprise.sujet(self.type_video, doublons.traites(self.histo))
+        if garde:
+            log(f"  → reprise du sujet d'un essai interrompu : {garde['sujet']}")
+            self.modele = modeles.choisir(self.cfg, garde)
+            return garde
         t = self.teaser() or self.satellite()
         if t:
             return t
@@ -942,9 +947,12 @@ class Pilote:
         Au plus 2 réécritures, chacune revérifiée ; sinon le Short est abandonné AVANT voix, images et envoi."""
         self.faits = {}
         ecrit = sujet.get("script_claude")  # 14/12 : texte écrit et vérifié par Claude (data/sujets_forces.json)
-        if ecrit and exigences.depannage(self.cfg):  # relecture de Claude obligatoire avant toute sortie
+        if ecrit:  # 14/12 : tout jour ; la vidéo attend alors la relecture de Claude (voir la publication)
             log("  texte fourni par Claude : ni scénariste ni vérificateur")
             return {**ecrit, "phrases": list(ecrit["phrases"])}
+        deja = reprise.contenu(self.type_video, sujet.get("sujet"))
+        if deja:
+            return deja["script"]
         if not (self._sources(sujet).get("complet") or "").strip():  # audit 11/12 : rien pour vérifier = rien n'est écrit
             raise RuntimeError("aucune source (Wikipédia, actualités) pour vérifier le texte : sujet abandonné")
         script = self.ecrire_script(sujet, analyse)
@@ -998,6 +1006,7 @@ class Pilote:
                         raise RuntimeError(f"titre écran avec un chiffre absent des sources : « {te} »")
                     log(f"  titre écran « {te} » remplacé par « {alt} » (chiffre non sourcé)")
                     script = {**script, "titre_ecran": alt}
+                reprise.garder(self.type_video, sujet, {"script": script})
                 return script
             log(f"  ! contrôle du texte par le code : {len(defauts)} défaut(s) — {defauts[0][:120]}")
             if essai == 2:
@@ -1571,10 +1580,13 @@ class Pilote:
                     motifs = sensibles.detecter(self.cfg, entree.get("sujet"), meta, script) + exigences.motifs_retenue(
                         self.cfg, entree["pour"], qa, None, self.faits, longue=False,
                         phrases=script.get("phrases"))
+                    if sujet.get("script_claude"):
+                        motifs.append("texte fourni par Claude : relecture")
                     if getattr(self, "sujet_date", False) and any(x.get("genre") == "ia" for x in montrees):
                         motifs.append(securite.MOTIF_IA_FAIT_REEL)
                     garde = bool(motifs)
                     vid = self.yt.televerser(final, meta, None if garde else quand, garder_prive=garde)
+                    reprise.oublier(self.type_video)
                     if self.yt.verrou:
                         entree["verrouillee"] = True
                         notifier(f"⚠️ YouTube a gardé en privé : {meta['titre']}. Audit de l'API à demander "

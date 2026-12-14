@@ -12,7 +12,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from . import calendrier, cloudflare, doublons, exigences, faits, medias, modeles, montage, montage_long, musique, reparation, securite, sensibles, tendances, voix
+from . import calendrier, cloudflare, doublons, exigences, faits, medias, modeles, montage, montage_long, musique, reparation, reprise, securite, sensibles, tendances, voix
 from .config import DATA, CleRefusee, casse_titre, log, mock_mode, nb_mots
 from .identite import serie
 from .orchestre import PARIS, Pilote, notifier, sauver_historique
@@ -57,6 +57,11 @@ class PiloteLong(Pilote):
         force = self.sujet_force()
         if force:
             return force
+        garde = reprise.sujet(self.type_video, doublons.traites(self.histo))
+        if garde:
+            log(f"  → reprise du sujet d'un essai interrompu : {garde['sujet']}")
+            self.modele = modeles.choisir(self.cfg, garde)
+            return garde
         signaux = tendances.collecter(self.yt)
         self._sauve("signaux", signaux)
         bloc = "\n\n".join(f"## {k}\n" + "\n".join(f"- {x}" for x in v[:25]) for k, v in signaux.items() if v)
@@ -1330,6 +1335,37 @@ class PiloteLong(Pilote):
         return {"titre": titre, "description": description, "tags": tags, "commentaire": commentaire,
                 "categorie": self.L["categorie_youtube"]}
 
+    def texte_long(self, sujet: dict, analyse: dict, entree: dict) -> tuple[dict, list[list[str]]]:
+        """Plan et texte vérifié ; repris tels quels d'un essai interrompu après la vérification (14/12, reprise.py)."""
+        self.sujet_courant = sujet
+        deja = None if self.essai else reprise.contenu("longue", sujet.get("sujet"))
+        if deja:
+            e = deja["etat"]
+            self.structure_choisie, self.cadre_txt, self.flash_phrase = e["structure"], e["cadre"], e["flash"]
+            self.apparitions = {int(k): x for k, x in e["apparitions"].items()}
+            self.poses_gardien = {int(k): x for k, x in e["poses"].items()}
+            self.faits = e["faits"]
+            self._sources_longue(sujet)  # sources gratuites (Wikipédia), utiles à la description
+            entree["structure"] = self.structure_choisie["id"]
+            self._sauve("plan", deja["plan"])
+            return deja["plan"], deja["textes"]
+        with self.etape("3/12 Architecte + rédacteur"):
+            plan = self.plan(sujet, analyse)
+            entree["structure"] = self.structure_choisie["id"]
+            self._sauve("plan", plan)
+            textes = self.rediger(plan)
+        with self.etape("4/12 Vérificateur"):
+            textes = self.verifier_tout(sujet, textes)
+            textes = self.inserer_flash(textes)
+            self._sauve("script", {"chapitres": [{"titre": c["titre"], "phrases": t}
+                                                 for c, t in zip(plan["chapitres"], textes)]})
+        if not self.essai:
+            reprise.garder("longue", sujet, {"plan": plan, "textes": textes, "etat": {
+                "structure": self.structure_choisie, "cadre": getattr(self, "cadre_txt", ""),
+                "flash": getattr(self, "flash_phrase", None), "apparitions": getattr(self, "apparitions", {}),
+                "poses": getattr(self, "poses_gardien", {}), "faits": self.faits}})
+        return plan, textes
+
     # ------------------------------------------------------------------ lancement
     def lancer(self) -> dict:
         t0 = time.time()
@@ -1354,17 +1390,7 @@ class PiloteLong(Pilote):
                               modele=sujet.get("modele"))
                 if sujet.get("wiki"):  # anti-doublon : article Wikipédia du sujet
                     entree["wiki"] = sujet["wiki"]
-            with self.etape("3/12 Architecte + rédacteur"):
-                self.sujet_courant = sujet
-                plan = self.plan(sujet, analyse)
-                entree["structure"] = self.structure_choisie["id"]
-                self._sauve("plan", plan)
-                textes = self.rediger(plan)
-            with self.etape("4/12 Vérificateur"):
-                textes = self.verifier_tout(sujet, textes)
-                textes = self.inserer_flash(textes)
-                self._sauve("script", {"chapitres": [{"titre": c["titre"], "phrases": t}
-                                                     for c, t in zip(plan["chapitres"], textes)]})
+            plan, textes = self.texte_long(sujet, analyse, entree)
             with self.etape("5/12 Voix off"):
                 v = self.voix_longue(sujet, textes)
                 self._sauve("mots", v["mots"])
@@ -1447,6 +1473,7 @@ class PiloteLong(Pilote):
                         motifs.append(securite.MOTIF_IA_FAIT_REEL)
                     garde = bool(motifs)
                     vid = self.yt.televerser(final, meta, None if garde else quand, garder_prive=garde)
+                    reprise.oublier(self.type_video)
                     if self.yt.verrou:
                         entree["verrouillee"] = True
                         notifier(f"⚠️ YouTube a gardé en privé : {meta['titre']}. Audit de l'API à demander "

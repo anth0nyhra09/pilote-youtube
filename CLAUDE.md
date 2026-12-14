@@ -176,6 +176,14 @@
    soi-même (ni sous-agent ni audit complet, directive 19), ajouter le test qui l'aurait arrêtée, journal. Refuser la
    vidéo ne suffit jamais.
 
+23. **Le contrôle doit devenir une formalité** (Anthony, 14/12 : « à chaque erreur, tu corriges toi-même les vidéos et
+   appliques les corrections dans le code ; chaque erreur ne doit survenir qu'une fois »). Complète la 22. À chaque
+   erreur, contrôles programmés compris : (a) **réparer la vidéo**, pas seulement la refuser : image → `retoucher`
+   (Short) ; texte ou fait faux → refuser puis écrire la voix off corrigée et vérifiée phrase par phrase sur 2 sources
+   dans `data/sujets_forces.json` (`short.script_claude`, avec `jusqu_au`) et relancer (`commandes/lancer.txt`, « short
+   forcer ») : la vidéo revient en relecture ; (b) corriger la cause dans le code avec un test qui l'aurait arrêtée ;
+   (c) journal. Un texte vérifié survit à une panne (`pipeline/reprise.py`) : ne pas le réécrire à la main.
+
 ## Règles de travail
 - Tests en simulation : `PILOTE_MOCK=1 python main.py test`, `test-longue`, `python tests/test_pannes.py` ; les autres
   `tests/test_*.py` se lancent sans la variable. **Une seule exécution à la fois.** Vérifier `git status` : la
