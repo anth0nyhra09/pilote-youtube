@@ -1,8 +1,8 @@
 video=8E21BH_r17k
 run=49324604736
 artefact=video-122
-plan=2 | Leaning Tower of Pisa | 1
-plan=3 | Leaning Tower of Pisa | 2
-plan=6 | Leaning Tower of Pisa | 3
-plan=12 | Torre di Pisa | 1
-plan=16 | Torre di Pisa | 2
+plan=2 | Tour de Pise | 1
+plan=3 | Tour de Pise | 2
+plan=6 | Tour de Pise | 3
+plan=12 | Tour de Pise | 4
+plan=16 | Tour de Pise | 5
