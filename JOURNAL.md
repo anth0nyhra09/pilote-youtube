@@ -601,3 +601,5 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - Cause probable : faits repris de la page Wikipédia française sans 2e source. À traiter (pas d’audit en mode économe).
 - 14/12 15 h 25 : cause corrigée (Tour de Pise) : le vérificateur (Short et longue) reçoit aussi Wikipédia anglais ; détail contesté entre les deux = retiré. Test `tests/test_source_croisee.py` + simulations OK, pas encore vu en réel.
 - 14/12 : directive 22 (Anthony) : toute erreur qui bloque la publication est corrigée dans le code, aussi pendant les contrôles.
+- 14/12 17 h : Short Tour de Pise (nydxtIH-3rE) validé, programmé 18 h 30 : dépannage d’un jour (modèles légers, voix off écrite par Claude), 3 passes de retouche (cathédrale, manchots).
+- À surveiller le 15/12 : la longue n’est pas prête (quota) ; la double source peut retirer trop de phrases. La retouche doit refuser une image sans la tour (manchots : « rocher Tour de Pise »), pas encore codé.
