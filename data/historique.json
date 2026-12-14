@@ -3261,20 +3261,29 @@
     "duree": 37.47,
     "plans": 18,
     "titre": "Tour de Pise : comment on l'a sauvée 🗼",
-    "video_id": "8E21BH_r17k",
-    "url": "https://youtube.com/shorts/8E21BH_r17k",
+    "video_id": "D117QOMTp3o",
+    "url": "https://youtube.com/shorts/D117QOMTp3o",
     "heure_prevue": "2026-12-14T17:30:00Z",
     "controle_claude": {
       "etat": "en_attente",
       "motifs": [
-        "dépannage (modèles légers) : relecture de Claude obligatoire",
-        "images IA sur un fait réel : relecture de Claude (13/12)"
+        "vidéo retouchée : nouvelle relecture obligatoire"
       ],
-      "dossier": "data/controle_claude/8E21BH_r17k",
-      "depuis": "2026-12-14T15:45:19Z"
+      "dossier": "data/controle_claude/D117QOMTp3o",
+      "depuis": "2026-12-14T15:51:14Z"
     },
     "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nTu aurais osé y monter en 1989 ?",
     "temps_s": 160,
-    "neurones": 185
+    "neurones": 185,
+    "retouchee_de": "8E21BH_r17k",
+    "video_origine": "8E21BH_r17k",
+    "retouches": [
+      "plan 2 (plans 2) : Tour de Pise",
+      "plan 3 (plans 3) : Tour de Pise",
+      "plan 6 (plans 6) : Tour de Pise",
+      "plan 12 (plans 12) : Tour de Pise",
+      "plan 16 (plans 16) : Tour de Pise"
+    ],
+    "dossier_avance": "data/controle_claude/D117QOMTp3o"
   }
 ]
