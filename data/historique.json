@@ -3097,7 +3097,7 @@
     "type": "short",
     "date": "2026-12-14",
     "heure": "09:16",
-    "statut": "fabriquee",
+    "statut": "reserve",
     "jour_utc": "2026-12-14",
     "pour": "2026-12-14",
     "format": "avant_apres",
@@ -3120,14 +3120,15 @@
     "url": "https://youtube.com/shorts/xiSmRb_o6M8",
     "heure_prevue": "2026-12-14T17:30:00Z",
     "controle_claude": {
-      "etat": "en_attente",
+      "etat": "refuse",
       "motifs": [
         "images IA sur un fait réel : relecture de Claude (13/12)"
       ],
       "dossier": "data/controle_claude/xiSmRb_o6M8",
-      "depuis": "2026-12-14T08:22:46Z"
+      "depuis": "2026-12-14T08:22:46Z",
+      "decide_le": "2026-12-14T13:51:38Z",
+      "note": "Short « Tour de Pise » (relecture 14 h 47) : faits faux dans la voix off, non corrigeables. « En 1998 une armature interne en acier » (en 1998 : câbles d'acier extérieurs provisoires) ; « des pieux de 15 m de profondeur stabilisent la structure » (aucun pieu : extraction de sol sous la fondation) ; « 60 m3 d'argile » (38 m3 selon les sources d'ingénierie) ; « 31 millions de personnes » non fiable. Ne pas reprendre ces affirmations."
     },
-    "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nTu aurais osé y monter avant 1990 ?",
     "temps_s": 415,
     "neurones": 1125,
     "vues": 0,
@@ -3138,7 +3139,10 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-14T11:01+00:00"
+    "stats_le": "2026-12-14T11:01+00:00",
+    "verrouillee": true,
+    "a_supprimer": true,
+    "supprimee": "2026-12-14T13:51:38Z"
   },
   {
     "type": "longue",
