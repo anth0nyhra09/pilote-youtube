@@ -3,18 +3,6 @@
   "date": "2026-12-11",
   "agent": "controle_medias",
   "type": "longue",
-  "remarque": "plan sans image valable : Répétition d'archives et couloir délabré sans rapport direct."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Bouton avec texte incrusté interdit par la consigne."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_medias",
-  "type": "longue",
   "remarque": "plan sans image valable : Archives militaires étrangères du début du siècle inadaptées."
  },
  {
@@ -1798,5 +1786,17 @@
   "agent": "controle_medias",
   "type": "longue",
   "remarque": "plan sans image valable : Voiture de rallye récente et non un prototype de 1981"
+ },
+ {
+  "date": "2026-12-14",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Un chantier de 28 millions d’euros permet de redresser l’ouvrage de plusieurs dizaines de centimètres."
+ },
+ {
+  "date": "2026-12-14",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Le 15 décembre 2001, le public retrouve enfin l’accès à ses centaines de marches."
  }
 ]
