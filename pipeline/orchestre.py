@@ -941,6 +941,10 @@ class Pilote:
         """11/12 (directive 18) : texte écrit, vérifié, complété, puis contrôlé par le CODE (`faits.defauts_texte`).
         Au plus 2 réécritures, chacune revérifiée ; sinon le Short est abandonné AVANT voix, images et envoi."""
         self.faits = {}
+        ecrit = sujet.get("script_claude")  # 14/12 : texte écrit et vérifié par Claude (data/sujets_forces.json)
+        if ecrit and exigences.depannage(self.cfg):  # relecture de Claude obligatoire avant toute sortie
+            log("  texte fourni par Claude : ni scénariste ni vérificateur")
+            return {**ecrit, "phrases": list(ecrit["phrases"])}
         if not (self._sources(sujet).get("complet") or "").strip():  # audit 11/12 : rien pour vérifier = rien n'est écrit
             raise RuntimeError("aucune source (Wikipédia, actualités) pour vérifier le texte : sujet abandonné")
         script = self.ecrire_script(sujet, analyse)
