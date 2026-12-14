@@ -1,84 +1,6 @@
 [
  {
   "date": "2026-12-11",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Archives militaires étrangères du début du siècle inadaptées."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Visuels abstraits et festifs sans rapport avec l'armée."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Visages des soldats en arrière-plan fortement déformés."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Texte du tampon illisible et incohérent (gibberish)."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Texte sur le tableau noir déformé et sans sens."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Uniformes et casquettes non conformes (ressemblent à l'armée allemande ou soviétique)."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Inscriptions textuelles déformées et mal orthographiées sur le mobilier."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Le sujet est un homme alors que le texte demande une femme."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_final_long",
-  "type": "longue",
-  "remarque": "Anachronisme majeur en capture 4 : ordinateur moderne pour une affaire des années 80."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_final_long",
-  "type": "longue",
-  "remarque": "Trop d'images hors-sujet ou génériques (6, 7, 9) sans rapport avec Mourmelon."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_final_long",
-  "type": "longue",
-  "remarque": "Quota d'images d'ambiance largement dépassé (plus de 1/4)."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_final_long",
-  "type": "longue",
-  "remarque": "Style IA trop générique et peu réaliste pour un documentaire historique."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_final_long",
-  "type": "longue",
-  "remarque": "Les captures 5 et 8 sont hors-sujet : style IA générique type Sherlock Holmes sans rapport avec une affaire militaire française des années 80."
- },
- {
-  "date": "2026-12-11",
   "agent": "controle_final_long",
   "type": "longue",
   "remarque": "Trop d'images d'ambiance (1, 3, 6, 9), dépassant largement le quota autorisé de 25%."
@@ -1798,5 +1720,83 @@
   "agent": "verificateur",
   "type": "short",
   "remarque": "phrase imprecis → Le 15 décembre 2001, le public retrouve enfin l’accès à ses centaines de marches."
+ },
+ {
+  "date": "2026-12-14",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Le site avait déjà reçu plusieurs millions de visiteurs au cours des soixante années précédentes."
+ },
+ {
+  "date": "2026-12-14",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → En septembre 1995, un système cryogénique a fait pencher la tour."
+ },
+ {
+  "date": "2026-12-14",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → L'année suivante, de l'argile a été extraite sous la tour."
+ },
+ {
+  "date": "2026-12-14",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → D'un montant de 28 millions d'euros, les travaux ont permis de redresser la tour de 40 cm."
+ },
+ {
+  "date": "2026-12-14",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Tu penses tout savoir de ce monument, mais connais-tu l'histoire de sa fermeture ?"
+ },
+ {
+  "date": "2026-12-14",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Le site avait déjà reçu de nombreux visiteurs au cours des soixante années précédentes."
+ },
+ {
+  "date": "2026-12-14",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase faux → En septembre 1995, un système cryogénique a été installé pour refroidir le sol."
+ },
+ {
+  "date": "2026-12-14",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → L'année suivante, de l'argile a été extraite sous la tour pendant que les fondations étaient renforcées."
+ },
+ {
+  "date": "2026-12-14",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Abonne-toi pour découvrir les prochaines vidéos."
+ },
+ {
+  "date": "2026-12-14",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Le monument avait alors été visité par plusieurs millions de personnes au cours des soixante années précédentes."
+ },
+ {
+  "date": "2026-12-14",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → En septembre 1995, un système cryogénique a été installé pour refroidir le sol."
+ },
+ {
+  "date": "2026-12-14",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → L'année suivante, de l'argile a été extraite sous la tour pendant que les fondations étaient renforcées."
+ },
+ {
+  "date": "2026-12-14",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → D'un montant de 28 millions d'euros, les travaux ont permis de redresser la tour."
  }
 ]
