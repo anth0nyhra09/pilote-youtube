@@ -1,8 +1,9 @@
-video=8E21BH_r17k
+video=D117QOMTp3o
 run=49324604736
 artefact=video-122
 plan=2 | Tour de Pise | 1
-plan=3 | Tour de Pise | 2
-plan=6 | Tour de Pise | 3
+plan=3 | Tour de Pise 2017 | 1
+plan=6 | Pise Inclinaison entree de la tour | 1
 plan=12 | Tour de Pise | 4
-plan=16 | Tour de Pise | 5
+plan=16 | Tour Pise depuis Musee | 1
+plan=17 | Tour pise vue de nuit | 1
