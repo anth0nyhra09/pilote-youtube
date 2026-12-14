@@ -1,78 +1,6 @@
 [
  {
   "date": "2026-12-11",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → En mai 1981, Pascal Trevisan s'évapore brusquement sans laisser la moindre trace."
- },
- {
-  "date": "2026-12-11",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Quelques mois plus tard, en août 1981, Bernard Levacher disparaît à son tour sur les mêmes routes désertes de la Marne."
- },
- {
-  "date": "2026-12-11",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase faux → Les familles des disparus tentent de faire regrouper les fiches de recherches oubliées par les enquêteurs."
- },
- {
-  "date": "2026-12-11",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase faux → Les proches des victimes comprennent alors une vérité terrible."
- },
- {
-  "date": "2026-12-11",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase faux → Des affaires personnelles de Patrick Gache ont été retrouvées au bord de la route après sa disparition."
- },
- {
-  "date": "2026-12-11",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase faux → Le jeune appelé a mystérieusement disparu, ne laissant derrière lui que son sac abandonné sur le bas-côté."
- },
- {
-  "date": "2026-12-11",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Des affaires ont été recherchées suite à la disparition d'un appelé du contingent."
- },
- {
-  "date": "2026-12-11",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Le jeune appelé a mystérieusement disparu sans laisser de trace lors de son trajet."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_voix",
-  "type": "longue",
-  "remarque": "Mot manquant : 'mai' a été omis dans la phrase 'En mai 1981, Pascal Trevisan s'évapore...' (la voix dit 'En 1981')"
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Animaux ou clavier moderne sans rapport avec la justice."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Paysages de coucher de soleil trop génériques et sans lien."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Répétition d'images déjà utilisées dans les plans précédents."
- },
- {
-  "date": "2026-12-11",
   "agent": "controle_medias",
   "type": "longue",
   "remarque": "plan sans image valable : Images de ville moderne ou tunnel anachroniques pour 1980."
@@ -1798,5 +1726,77 @@
   "agent": "controle_final",
   "type": "short",
   "remarque": "Anachronismes fréquents entre époques citées et photos affichées (1920, 1986, 2026-2027)."
+ },
+ {
+  "date": "2026-12-14",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Comment ce monument de 14 500 tonnes a-t-il été sauvé d'un effondrement imminent ?"
+ },
+ {
+  "date": "2026-12-14",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase faux → En 1998, les ingénieurs posent d'abord une armature interne en acier."
+ },
+ {
+  "date": "2026-12-14",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Ce chantier de 28 millions d'euros la redresse de 40 centimètres avant sa réouverture le 15 décembre 2001."
+ },
+ {
+  "date": "2026-12-14",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Image montrant des manchots au lieu de la Tour de Pise."
+ },
+ {
+  "date": "2026-12-14",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Photo standard au lieu d'un dessin d'ingénierie."
+ },
+ {
+  "date": "2026-12-14",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Visuel sombre, flou et très peu lisible."
+ },
+ {
+  "date": "2026-12-14",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Présence d'un logo Adidas visible au premier plan."
+ },
+ {
+  "date": "2026-12-14",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Image de rue hors sujet sans la Tour de Pise."
+ },
+ {
+  "date": "2026-12-14",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre la cathédrale de Pise et non la Tour de Pise."
+ },
+ {
+  "date": "2026-12-14",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre la façade de la cathédrale et non la tour."
+ },
+ {
+  "date": "2026-12-14",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Incrustation de texte scanné à l'envers en haut de l'image."
+ },
+ {
+  "date": "2026-12-14",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Déformation IA avec un angle d'inclinaison irréaliste et base altérée."
  }
 ]
