@@ -596,3 +596,6 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - Conservé : sujets sensibles, faits vérifiés, pas de vidéo de banque sur un sujet daté, modèles forts, 2 essais par jour.
 - Tests ciblés et simulations Short + longue OK. Aucune preuve en réel : 1er essai le 14/12 à 9 h 13. Pas d'audit (directive 19).
 - 13/12 23 h 26 : Anthony autorise le contrôle à 14 h 47 et 16 h 47 (avant la limite de 15 h) ; tâche programmée modifiée.
+
+- 14/12 14 h 50 : Short Tour de Pise REFUSÉ et supprimé (voix off : « armature interne en acier » en 1998, « pieux de 15 m », 60 m3, 31 millions — faux ou non fiables). Jour libéré, le pilote le refait.
+- Cause probable : faits repris de la page Wikipédia française sans 2e source. À traiter (pas d’audit en mode économe).
