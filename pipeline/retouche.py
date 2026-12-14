@@ -152,7 +152,8 @@ def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, che
     total = round(montage.duree(mp4), 3)
     travail.mkdir(parents=True, exist_ok=True)
 
-    chercher = chercher or (lambda requete, ancre: medias.chercher(requete, "archive", "landscape", 6,
+    cadre = "portrait" if entree.get("type") == "short" else "landscape"
+    chercher = chercher or (lambda requete, ancre: medias.chercher(requete, "archive", cadre, 6,
                                                                    commons_seul=True, ancre=ancre))
     remplacements, credits, notes = {}, [], []
     for capture, requete, rang in cmd["remplacements"]:

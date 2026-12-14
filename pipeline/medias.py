@@ -195,7 +195,8 @@ def court(texte: str, n: int) -> str:
     return coupe.rstrip(" ,;:-—–(.") + "…"
 
 
-def commons(requete: str, n: int = 4, exige: str = "", ancre: str = "", offset: int = 0) -> list[dict]:
+def commons(requete: str, n: int = 4, exige: str = "", ancre: str = "", offset: int = 0,
+            vertical: bool = False) -> list[dict]:
     """Archives et photos libres de Wikimedia Commons (licences domaine public, CC0, CC BY, CC BY-SA)."""
     j = _get("https://commons.wikimedia.org/w/api.php", headers=UA, params={
         "action": "query", "format": "json", "generator": "search", "gsrsearch": f"{requete} filetype:bitmap",
@@ -203,7 +204,7 @@ def commons(requete: str, n: int = 4, exige: str = "", ancre: str = "", offset: 
         **({"gsroffset": offset} if offset else {}),
         "iiurlwidth": 1280, "iiextmetadatafilter": "LicenseShortName|Artist|ObjectName|ImageDescription|Categories"})
     pages = sorted((j.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
-    out = []
+    out, larges = [], []
     for p in pages:
         ii = (p.get("imageinfo") or [{}])[0]
         meta = ii.get("extmetadata") or {}
@@ -227,9 +228,12 @@ def commons(requete: str, n: int = 4, exige: str = "", ancre: str = "", offset: 
             continue
         out.append({"id": f"commons-{p.get('pageid')}", "genre": "image", "apercu": apercu, "url": url,
                     "titre": titre[:90], "credit": f"{court(titre, 70)} — {auteur} ({lic}), Wikimedia Commons"})
-        if len(out) >= n:
+        larges.append(ii.get("width", 0) > 1.2 * (ii.get("height") or ii.get("width", 0)))
+        if len(out) >= n and not vertical:
             break
-    return out
+    if vertical:  # 14/12 : un Short recadre au centre ; « cathédrale + tour » en large perdait la tour
+        out = [c for _, c in sorted(zip(larges, out), key=lambda x: x[0])]
+    return out[:n]
 
 
 def chercher(requete: str, source: str, orientation: str = "landscape", n: int = 3,
@@ -246,12 +250,13 @@ def chercher(requete: str, source: str, orientation: str = "landscape", n: int =
         if panne("medias"):
             return []
         return fake_candidats(requete, source, n, orientation)
+    cadre = {"vertical": True} if orientation == "portrait" else {}
     if source == "archive" and (commons_seul or historique):
         mots = requete.split()
-        ordre = [lambda: commons(requete, n, requete, ancre)] + (
-            [lambda: commons(" ".join(mots[:3]), n, requete, ancre)] if len(mots) > 3 else [])
+        ordre = [lambda: commons(requete, n, requete, ancre, **cadre)] + (
+            [lambda: commons(" ".join(mots[:3]), n, requete, ancre, **cadre)] if len(mots) > 3 else [])
     elif source == "archive":
-        ordre = [lambda: commons(requete, n, requete, ancre), lambda: pexels(requete, "image", orientation, n),
+        ordre = [lambda: commons(requete, n, requete, ancre, **cadre), lambda: pexels(requete, "image", orientation, n),
                  lambda: pixabay(requete, "image", orientation, n)]
     else:
         # 01/12 : Pexels ne délivre plus de nouvelle clé (pas de PEXELS_API_KEY) → Pixabay images en dernier recours

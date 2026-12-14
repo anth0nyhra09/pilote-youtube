@@ -603,3 +603,5 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - 14/12 : directive 22 (Anthony) : toute erreur qui bloque la publication est corrigée dans le code, aussi pendant les contrôles.
 - 14/12 17 h : Short Tour de Pise (nydxtIH-3rE) validé, programmé 18 h 30 : dépannage d’un jour (modèles légers, voix off écrite par Claude), 3 passes de retouche (cathédrale, manchots).
 - À surveiller le 15/12 : la longue n’est pas prête (quota) ; la double source peut retirer trop de phrases. Manchots (homonyme « rocher Tour de Pise ») écartés par le code : `tests/test_homonyme.py`.
+- 14/12 17 h 35 : cadrage corrigé (Short Tour de Pise : plans sur la seule cathédrale) : pour un Short, photos Commons verticales d'abord, recherche et retouche. `tests/test_cadrage.py` + simulation Short OK, pas encore vu en réel.
+- Tests déjà en échec avant ce correctif, non traités : `test_parfaite.py`, `test_quotas_et_reserve.py` (cas « sans modèle fort »).
