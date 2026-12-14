@@ -3,72 +3,6 @@
   "date": "2026-12-11",
   "agent": "controle_medias",
   "type": "longue",
-  "remarque": "plan sans image valable : Images de ville moderne ou tunnel anachroniques pour 1980."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Photos de tombes ou de rochers sans rapport direct."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Balançoire, sport ou bacon sans aucun rapport avec la victime."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Photos aériennes historiques de la Seconde Guerre mondiale non pertinentes."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Images de bureaux modernes avec technologie anachronique pour 2003."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Images de mer ou drapeau étranger sans rapport avec l'État."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Scènes de bureau modernes ne représentant pas une réforme institutionnelle."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Laboratoires scientifiques sans lien avec les unités de gendarmerie spécialisées."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Images d'animaux totalement hors sujet pour la police nationale."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucune image ne montre la disparition ni la Marne."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Scènes de bureau et smartphones modernes hors sujet."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_medias",
-  "type": "longue",
   "remarque": "plan sans image valable : Répétition d'archives et couloir délabré sans rapport direct."
  },
  {
@@ -1798,5 +1732,71 @@
   "agent": "controle_image",
   "type": "short",
   "remarque": "image rejetée : Déformation IA avec un angle d'inclinaison irréaliste et base altérée."
+ },
+ {
+  "date": "2026-12-14",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Le design est prêt, mais le constructeur doit encore convaincre des acheteurs dans un contexte économique tendu."
+ },
+ {
+  "date": "2026-12-14",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → L'envolée de ces cadences record concrétise le redressement spectaculaire de la marque au lion."
+ },
+ {
+  "date": "2026-12-14",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Ce parcours illustre la force d'une vitrine sportive : chaque victoire sur les pistes fait bondir les ventes de la berline."
+ },
+ {
+  "date": "2026-12-14",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Sur le site industriel de Mulhouse, le rythme d'assemblage s'accélère sans relâche."
+ },
+ {
+  "date": "2026-12-14",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Le 9 décembre 1985 marque une étape historique confirmant la réussite totale du projet M24."
+ },
+ {
+  "date": "2026-12-14",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Voiture de rallye victorieuse incohérente avec l'effondrement annoncé"
+ },
+ {
+  "date": "2026-12-14",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Bâtiment industriel moderne sans aucun rapport avec Sochaux 1980"
+ },
+ {
+  "date": "2026-12-14",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Archives trop anciennes du début du siècle pour l'année 1977"
+ },
+ {
+  "date": "2026-12-14",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucune proposition ne montre le profil net de la 205"
+ },
+ {
+  "date": "2026-12-14",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Il s'agit d'une camionnette Estafette et non d'une R5"
+ },
+ {
+  "date": "2026-12-14",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Voiture de rallye récente et non un prototype de 1981"
  }
 ]
