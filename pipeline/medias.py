@@ -172,6 +172,10 @@ def pertinent(texte: str, requete: str, ancre: str = "", principal: str | None =
             noms.append(mots)
     if noms and principal is not None and not any(_nomme(n, principal) for n in noms):
         return False
+    # 14/12 : un rocher d'Antarctique s'appelle « Tour de Pise » (photo de manchots posée sur le Short) : homonyme écarté
+    polaire = r"(?i)antarcti|terre ad[eé]lie|penguin|manchot"
+    if re.search(polaire, texte or "") and not re.search(polaire, f"{requete} {ancre}"):
+        return False
     sujet = {m for n in noms for m in n}
     propres = " ".join(w for w in re.findall(r"[^\W\d_][\w'’-]*", requete or "") if w[0].isupper())
     reperes = precis(_mots(propres)) | sujet or precis(_mots(requete))
