@@ -841,7 +841,8 @@ class Pilote:
             n = len(script["phrases"])
             texte = "\n".join(f"{i}. {p}" for i, p in enumerate(script["phrases"], 1))
             demande = (f"Sujet : {sujet.get('sujet')}\n\nScript :\n{texte}\n\nSources de référence :\n"
-                       f"{contexte or '(aucune)'}\n\nDonne exactement {n} verdicts, un par phrase (1 à {n}).")
+                       f"{contexte or '(aucune)'}" + tendances.bloc_croise(self._sources(sujet), script["phrases"])
+                       + f"\n\nDonne exactement {n} verdicts, un par phrase (1 à {n}).")
             titre = str(script.get("titre_ecran") or "") if sujet.get("format") != "teaser" else ""
             if titre:
                 demande += (f"\n\nTitre à l'écran : « {titre} ». C'est une promesse : réponds aussi « titre_tenu » "

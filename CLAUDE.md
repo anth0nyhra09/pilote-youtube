@@ -170,6 +170,12 @@
    tard ». Le code doit être FERMÉ par défaut : un contrôle en panne, « impossible » ou sous 9/10 = vidéo bloquée AVANT
    l'envoi sur YouTube, jamais un simple motif pour la relecture.
 
+22. **Chaque erreur qui bloque la publication = correction du code** (Anthony, 14/12 : « à chaque erreur qui bloque la
+   publication je veux une correction du code pour que le problème qui vient de survenir ne se produise plus »). Dans la
+   même session, contrôles programmés compris : vidéo refusée, retenue ou manquante → trouver la cause, corriger le code
+   soi-même (ni sous-agent ni audit complet, directive 19), ajouter le test qui l'aurait arrêtée, journal. Refuser la
+   vidéo ne suffit jamais.
+
 ## Règles de travail
 - Tests en simulation : `PILOTE_MOCK=1 python main.py test`, `test-longue`, `python tests/test_pannes.py` ; les autres
   `tests/test_*.py` se lancent sans la variable. **Une seule exécution à la fois.** Vérifier `git status` : la

@@ -131,6 +131,36 @@ def _article(requete: str, voulu: str | None = None) -> tuple[str, str]:
     return page.get("title", titre), page.get("extract", "") or ""
 
 
+def _article_anglais(titre_fr: str) -> str:
+    """14/12 (Tour de Pise) : texte de l'article Wikipédia ANGLAIS lié à l'article français (2e source gratuite)."""
+    if not titre_fr:
+        return ""
+    r = requests.get("https://fr.wikipedia.org/w/api.php", headers=UA, timeout=20, params={
+        "action": "query", "prop": "langlinks", "lllang": "en", "titles": titre_fr, "format": "json", "redirects": 1})
+    liens = next(iter(r.json()["query"]["pages"].values())).get("langlinks") or []
+    if not liens:
+        return ""
+    r = requests.get("https://en.wikipedia.org/w/api.php", headers=UA, timeout=30, params={
+        "action": "query", "prop": "extracts", "explaintext": 1, "titles": liens[0]["*"], "format": "json",
+        "redirects": 1})
+    return next(iter(r.json()["query"]["pages"].values())).get("extract", "") or ""
+
+
+def bloc_croise(src: dict, phrases: list[str], maxi: int = 8000) -> str:
+    """14/12 : un vérificateur qui n'a qu'une source confirme ses erreurs. Passages de l'article anglais qui parlent
+    du script, avec la règle en cas de désaccord. N'entre PAS dans « complet » : ne valide aucun chiffre."""
+    texte = str(src.get("anglais") or "")
+    passages = exigences.passages_utiles(texte, f"{src.get('titre', '')} " + " ".join(phrases), maxi) if texte else ""
+    if not passages:
+        return ""
+    return ("\n\n[SECONDE SOURCE — Wikipédia anglais, à confronter avec les sources françaises]\n" + passages
+            + "\n\nRÈGLE des deux sources : si elles se contredisent (chiffre, quantité, méthode, matériau, cause), ou si "
+              "la source anglaise raconte le même épisode sans ce détail technique précis ou autrement, la phrase est "
+              "« imprecis » même si la source française la confirme ; la correction RETIRE le détail contesté (ne choisis "
+              "aucune des deux valeurs, n'ajoute aucun chiffre venu de l'anglais). Une conversion d'unité ou un arrondi "
+              "n'est pas un désaccord.")
+
+
 def wiki_coherent(nom: str, wiki: str) -> str:
     """13/12 (« miss univers » pour Miss France, « peugeot » pour Peugeot 205 : vérification faite sur le mauvais
     article) : la clé d'article ne sert que si elle couvre le nom du sujet, ou en est un extrait d'au moins 2 mots."""
@@ -165,12 +195,17 @@ def sources_sujet(sujet: dict, maxi: int = 9000) -> dict:
     except Exception as e:  # noqa: BLE001
         log(f"  ! Wikipédia (article) indisponible : {str(e)[:100]}")
     passages = exigences.passages_utiles(texte, requete, maxi) if texte else ""
+    anglais = ""
+    try:
+        anglais = _article_anglais(titre)
+    except Exception as e:  # noqa: BLE001
+        log(f"  ! Wikipédia anglais (2e source) indisponible : {str(e)[:100]}")
     fiche = str(sujet.get("contexte") or "")
     llm = intros + (f"\n\n[Passages de l'article « {titre} »]\n{passages}" if passages else "") \
         + (f"\n\n[Fiche de la vidéo longue]\n{fiche}" if fiche else "")
     complet = intros + (f"\n\n[Article « {titre} »]\n{texte}" if texte else "") \
         + (f"\n\n[Fiche de la vidéo longue]\n{fiche}" if fiche else "")
-    return {"llm": llm.strip(), "complet": complet.strip(), "titre": titre}
+    return {"llm": llm.strip(), "complet": complet.strip(), "titre": titre, "anglais": anglais}
 
 
 def collecter(youtube=None) -> dict:

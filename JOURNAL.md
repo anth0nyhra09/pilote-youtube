@@ -599,3 +599,5 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 
 - 14/12 14 h 50 : Short Tour de Pise REFUSÉ et supprimé (voix off : « armature interne en acier » en 1998, « pieux de 15 m », 60 m3, 31 millions — faux ou non fiables). Jour libéré, le pilote le refait.
 - Cause probable : faits repris de la page Wikipédia française sans 2e source. À traiter (pas d’audit en mode économe).
+- 14/12 15 h 25 : cause corrigée (Tour de Pise) : le vérificateur (Short et longue) reçoit aussi Wikipédia anglais ; détail contesté entre les deux = retiré. Test `tests/test_source_croisee.py` + simulations OK, pas encore vu en réel.
+- 14/12 : directive 22 (Anthony) : toute erreur qui bloque la publication est corrigée dans le code, aussi pendant les contrôles.

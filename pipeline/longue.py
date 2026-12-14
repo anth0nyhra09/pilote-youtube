@@ -380,7 +380,8 @@ class PiloteLong(Pilote):
             lignes = "\n".join(f"{k}. {textes[c][j]}" for k, (c, j) in enumerate(a_verifier, 1))
             inventees = [str(k) for k, (c, j) in enumerate(a_verifier, 1) if exigences.preuve_inventee(textes[c][j])]
             demande = (f"Sujet : {sujet.get('sujet')}\n\nScript long ({n} phrases) :\n{lignes}\n\n"
-                       f"Sources de référence :\n{contexte or '(aucune)'}\n\n"
+                       f"Sources de référence :\n{contexte or '(aucune)'}"
+                       + tendances.bloc_croise(src, [textes[c][j] for c, j in a_verifier], 12000) + "\n\n"
                        + (f"À RÉÉCRIRE d'office (le narrateur fictif prétend détenir une preuve), verdict "
                           f"« imprecis » : phrases {', '.join(inventees)}.\n" if inventees else "")
                        + "VIDÉO LONGUE : une phrase de transition ou de relance sans fait (« Sauf que… », « Et ce "
