@@ -500,7 +500,16 @@ def cmd_retoucher() -> int:
 
         yt = YouTube()
     histo = charger_historique()
-    retouche.retoucher(cmd, SORTIE / "reprise", histo, yt, SORTIE / "retouche")
+    from pipeline.config import DATA  # 14/12 : échec illisible depuis Claude (journaux bloqués) → la cause est gardée
+
+    trace = DATA / "retouche_erreur.txt"
+    try:
+        retouche.retoucher(cmd, SORTIE / "reprise", histo, yt, SORTIE / "retouche")
+    except Exception as e:
+        if not mock_mode():
+            trace.write_text(f"{type(e).__name__} : {str(e)[:800]}\n", encoding="utf-8")
+        raise
+    trace.unlink(missing_ok=True)
     sauver_historique(histo)
     return 0
 
