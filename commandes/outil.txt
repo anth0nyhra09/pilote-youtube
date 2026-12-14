@@ -1,2 +1,2 @@
-verif-youtube
-2026-12-13 20h05 bilan hebdo : autorisation de plus de 7 jours
+controle-claude
+2026-12-14 14h55 : refus du Short Tour de Pise (faits faux)
