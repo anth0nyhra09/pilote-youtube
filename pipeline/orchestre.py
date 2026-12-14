@@ -857,6 +857,7 @@ class Pilote:
                     raise
                 except Exception as e:  # noqa: BLE001
                     log(f"  ! vérificateur indisponible ({str(e)[:100]})")
+                    self.faits["cause_panne"] = str(e)[-250:]
                     v = None
                     break
                 vus = {_entier(x.get("phrase"), 0) for x in v.get("verdicts") or [] if isinstance(x, dict)}
@@ -891,7 +892,8 @@ class Pilote:
                         script["phrases"][i] = ""
             script["phrases"] = [p for p in script["phrases"] if p]
         if self.faits.get("impossible"):
-            raise RuntimeError("vérification des faits impossible (vérificateur en panne ou réponse incomplète)")
+            raise RuntimeError("vérification des faits impossible (vérificateur en panne ou réponse incomplète) : "
+                               + str(self.faits.get("cause_panne") or "verdicts incomplets"))
         if len(script["phrases"]) < minimum_phrases:
             raise RuntimeError("faits impossibles à valider : sujet abandonné par prudence")
         script["phrases"], reste = exigences.retirer_preuves(script["phrases"], minimum_phrases)

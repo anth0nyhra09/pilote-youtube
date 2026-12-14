@@ -399,6 +399,7 @@ class PiloteLong(Pilote):
                     raise
                 except Exception as e:  # noqa: BLE001
                     log(f"  ! vérification impossible ({str(e)[:100]})")
+                    self.faits["cause_panne"] = str(e)[-250:]
                     v = None
                     break
                 vus = {int(str(x.get("phrase")).strip()) for x in v.get("verdicts") or []
@@ -439,7 +440,8 @@ class PiloteLong(Pilote):
                 self.faits["texte_vide"] = True
             a_verifier = corrigees  # le tour suivant ne relit que les phrases corrigées
         if self.faits.get("impossible"):
-            raise RuntimeError("vérification des faits impossible (vérificateur en panne ou réponse incomplète)")
+            raise RuntimeError("vérification des faits impossible (vérificateur en panne ou réponse incomplète) : "
+                               + str(self.faits.get("cause_panne") or "verdicts incomplets"))
         if exigences.reparer_au_lieu_de_bloquer(self.cfg):
             self.faits.pop("texte_vide", None)  # 13/12 : les phrases fausses sont corrigées ou retirées (plus bas)
         if self.faits.get("premisse_douteuse") or self.faits.get("texte_vide"):
