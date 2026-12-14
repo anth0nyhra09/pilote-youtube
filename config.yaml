@@ -391,6 +391,7 @@ modeles:
   texte: [gemini-3.5-flash, gemini-3-flash-preview, gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-4-hydrogen, gemini-flash-latest, gemini-3.5-flash-lite, gemini-3.1-flash-lite, gemini-3.1-flash-lite-preview, gemini-flash-lite-latest]
   # 12/12 : gemini-4-hydrogen répond en offre gratuite (outil modeles) → modèle fort (quota à part)
   # 14/12 : les 5 flash saturés, le Short du soir échouait → gemini-flash-latest (gratuit, « ok » à l'outil modeles) en réserve forte
+  depannage: "2026-12-14"  # ce jour SEULEMENT, Short seulement : modèles légers permis, relecture de Claude obligatoire
   recherche: []  # audit n°5 : refusée en gratuit → plus tentée (vérification sur les sources fournies)
   # SECOURS (Anthony, 30/11 : « plus de marge sans dégrader la qualité ») : utilisés SEULEMENT quand tous les modèles
   # « texte » ci-dessus sont épuisés ou en panne, et jamais pour les agents qui regardent une image, un son ou une

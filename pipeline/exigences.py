@@ -7,8 +7,10 @@ Barrières de CODE, gratuites. Les règles officielles sont résumées dans data
 - le vérificateur lit le passage de Wikipédia qui parle du fait, pas seulement l'introduction."""
 from __future__ import annotations
 
+import datetime as dt
 import re
 import unicodedata
+from zoneinfo import ZoneInfo
 
 
 def _plat(t: str) -> str:
@@ -143,6 +145,13 @@ def motifs_bloquants(cfg: dict | None, qa: dict | None, monet: dict | None, fait
     return m
 
 
+def depannage(cfg: dict | None) -> bool:
+    """14/12 (Anthony : « une vidéo doit sortir ce soir ») : modèles légers autorisés pour le SHORT, ce jour-là
+    seulement (`modeles.depannage`), et la vidéo attend alors forcément la relecture de Claude."""
+    jour = str(((cfg or {}).get("modeles") or {}).get("depannage") or "")
+    return bool(jour) and jour == dt.datetime.now(ZoneInfo("Europe/Paris")).date().isoformat()
+
+
 def motifs_retenue(cfg: dict | None, date_jour: str, qa: dict | None, monet: dict | None, faits: dict | None, *,
                    longue: bool, phrases: list[str] | None = None) -> list[str]:
     """Raisons de garder la vidéo en PRIVÉ jusqu'au contrôle de Claude. Liste vide = elle peut sortir."""
@@ -168,6 +177,8 @@ def motifs_retenue(cfg: dict | None, date_jour: str, qa: dict | None, monet: dic
     dates = ctl.get("dates_relecture") or []
     if longue and date_jour in [str(d) for d in dates]:
         motifs.append("relecture demandée avant publication")
+    if not longue and depannage(cfg):
+        motifs.append("dépannage (modèles légers) : relecture de Claude obligatoire")
     # 09/12 (Anthony) : AUCUNE vidéo ne sort sans la relecture de Claude (images une par une, voix off phrase par phrase)
     if ctl.get("relecture_claude_toutes"):
         motifs.append("relecture de Claude obligatoire avant toute sortie")

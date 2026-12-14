@@ -42,6 +42,8 @@ def epuises_actifs(q: dict, maintenant=None) -> set[str]:
 
 
 class Gemini:
+    depannage = False  # 14/12 : posé par le Short du soir seulement (exigences.depannage)
+
     def __init__(self, cfg: dict, compteur: Compteur):
         self.cfg = cfg
         self.compteur = compteur
@@ -295,7 +297,7 @@ class Gemini:
 
         if self.economiser(agent):
             raise QuotaEpuise(f"{agent} sauté pour économiser le quota (meilleurs modèles épuisés)")
-        fort = agent in (self.cfg.get("modeles") or {}).get("agents_forts", [])
+        fort = agent in (self.cfg.get("modeles") or {}).get("agents_forts", []) and not self.depannage
         derniere = None
         for model in self._chaine("recherche" if web else "texte"):
             if self.secours(model) and (fichiers or videos):

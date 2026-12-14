@@ -1,11 +1,20 @@
 {
- "longue": {
-  "jusqu_au": "2026-12-19",
-  "sujet": "Peugeot 205",
-  "format": "recit_documentaire",
-  "theme": "Automobile",
-  "wiki": "Peugeot 205",
-  "angle": "Comment la 205, lancée en 1983, a redressé Peugeot",
-  "signal": "Nostalgie intacte autour de la voiture populaire préférée des Français"
- }
+  "longue": {
+    "jusqu_au": "2026-12-19",
+    "sujet": "Peugeot 205",
+    "format": "recit_documentaire",
+    "theme": "Automobile",
+    "wiki": "Peugeot 205",
+    "angle": "Comment la 205, lancée en 1983, a redressé Peugeot",
+    "signal": "Nostalgie intacte autour de la voiture populaire préférée des Français"
+  },
+  "short": {
+    "jusqu_au": "2026-12-14",
+    "sujet": "Tour de Pise",
+    "format": "fait_choc",
+    "theme": "architecture",
+    "wiki": "tour de pise",
+    "angle": "Fermée le 7 janvier 1990, sauvée en retirant de la terre sous le côté relevé, rouverte le 15 décembre 2001",
+    "signal": "Anniversaire de la réouverture du 15 décembre 2001"
+  }
 }

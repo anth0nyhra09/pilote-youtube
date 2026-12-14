@@ -123,6 +123,9 @@ class Pilote:
         if deja:
             log(f"  budget images du jour : {deja:.0f} neurones déjà utilisés, {max(0.0, plafond):.0f} disponibles")
         self.gemini = Gemini(cfg, self.compteur)
+        if self.type_video == "short" and exigences.depannage(cfg):
+            self.gemini.depannage = True
+            self.gemini.morts.add("gemini-4-hydrogen")  # 14/12 : 2 × 300 s sans réponse, l'heure presse
         self.creneau_courant = 0
         self.faits: dict = {}  # état de la vérification des faits (07/12)
         self.alertes: list[str] = []  # 11/12 : contrôles qui n'ont pas pu tourner = vidéo bloquée avant l'envoi
@@ -426,7 +429,8 @@ class Pilote:
         choix = calendrier.a_produire(self.cfg, self.histo, maintenant, self.type_video)
         if choix is None:
             return None
-        if Gemini.forts_epuises(self.cfg, getattr(getattr(self, "gemini", None), "morts", set())):
+        if Gemini.forts_epuises(self.cfg, getattr(getattr(self, "gemini", None), "morts", set())) \
+                and not getattr(getattr(self, "gemini", None), "depannage", False):
             # 12/12 : sans aucun modèle fort, la vidéo échouerait à coup sûr, et ces échecs à répétition arrêtaient
             # ensuite la production pour la journée. Rien n'est lancé : on reprend aux quotas de 9 h.
             log("  plus aucun modèle fort libre aujourd'hui : rien n'est lancé (quotas neufs à 9 h)")
