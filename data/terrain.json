@@ -1,42 +1,6 @@
 [
  {
   "date": "2026-12-11",
-  "agent": "controle_final_long",
-  "type": "longue",
-  "remarque": "Trop d'images d'ambiance (1, 3, 6, 9), dépassant largement le quota autorisé de 25%."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_monetisation",
-  "type": "longue",
-  "remarque": "contenu_reutilise : 68 % des plans proviennent de banques d'images génériques (Pixabay/Pexels), ce qui dépasse le seuil de 50 % et risque de catégoriser la vidéo comme contenu répé"
- },
- {
-  "date": "2026-12-11",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Elle parvient à appeler sa mère alors qu'elle lutte contre l'hypothermie."
- },
- {
-  "date": "2026-12-11",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Un destin hors du commun : abonne-toi pour découvrir le prochain."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Scène diurne avec pots de peinture, hors sujet pour une tempête nocturne en mer."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Pose sous-marine stylisée dénudée, hors sujet par rapport à une chute en mer en veste de quart."
- },
- {
-  "date": "2026-12-11",
   "agent": "controle_image",
   "type": "short",
   "remarque": "image rejetée : Vidéo d'un chat levant la patte, totalement hors sujet."
@@ -1798,5 +1762,41 @@
   "agent": "verificateur",
   "type": "short",
   "remarque": "phrase imprecis → D'un montant de 28 millions d'euros, les travaux ont permis de redresser la tour."
+ },
+ {
+  "date": "2026-12-14",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Répétition visuelle quasi-identique avec l'image 4 et d'autres plans généraux de la Tour de Pise dans la même séquence."
+ },
+ {
+  "date": "2026-12-14",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Répétition excessive d'un plan similaire de la Tour de Pise sans lien direct avec l'action spécifique de l'année 1995."
+ },
+ {
+  "date": "2026-12-14",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Planche présentant trop de plans consécutifs identiques de la tour en pied (redondance visuelle bloquante)."
+ },
+ {
+  "date": "2026-12-14",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Répétition visuelle d'une vue générale de la tour déjà utilisée à de multiples reprises dans la planche."
+ },
+ {
+  "date": "2026-12-14",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Encore une fois la même vue générale de la Tour de Pise, provoquant un contenu répétitif inacceptable."
+ },
+ {
+  "date": "2026-12-14",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Répétition d'un plan général déjà vu plusieurs fois pour la conclusion."
  }
 ]
