@@ -1,2 +1,2 @@
-short
-2026-12-14 16h25 : remplacer le Short Tour de Pise refusé
+short forcer
+2026-12-14 16h29 : Short du soir en dépannage
