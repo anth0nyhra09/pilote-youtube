@@ -198,11 +198,21 @@ def court(texte: str, n: int) -> str:
 def commons(requete: str, n: int = 4, exige: str = "", ancre: str = "", offset: int = 0,
             vertical: bool = False) -> list[dict]:
     """Archives et photos libres de Wikimedia Commons (licences domaine public, CC0, CC BY, CC BY-SA)."""
-    j = _get("https://commons.wikimedia.org/w/api.php", headers=UA, params={
+    params = {
         "action": "query", "format": "json", "generator": "search", "gsrsearch": f"{requete} filetype:bitmap",
         "gsrnamespace": 6, "gsrlimit": min(50, n * 5), "prop": "imageinfo", "iiprop": "url|size|extmetadata|mime",
         **({"gsroffset": offset} if offset else {}),
-        "iiurlwidth": 1280, "iiextmetadatafilter": "LicenseShortName|Artist|ObjectName|ImageDescription|Categories"})
+        "iiurlwidth": 1280, "iiextmetadatafilter": "LicenseShortName|Artist|ObjectName|ImageDescription|Categories"}
+    for essai in range(3):
+        j = _get("https://commons.wikimedia.org/w/api.php", headers=UA, params=params)
+        # 15/12 (retouches du Short guillotine : 0 résultat sur une requête qui en donnait 6 une minute avant, 5 essais de
+        # suite) : Commons répond parfois HTTP 200 avec une erreur ou un avertissement (« recherche trop occupée ») et
+        # aucune page : on le dit dans le journal et on réessaie, au lieu de passer pour « aucune image libre »
+        if not ("error" in j or "warnings" in j) or (j.get("query") or {}).get("pages"):
+            break
+        log(f"  ! Commons : {str(j.get('error') or j.get('warnings'))[:160]} (essai {essai + 1}/3)")
+        if essai < 2:
+            time.sleep(4.0 * (essai + 1))
     pages = sorted((j.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
     out, larges = [], []
     for p in pages:
