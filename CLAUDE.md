@@ -1,6 +1,6 @@
 # CLAUDE.md — chaîne « Faits Cachés » (Pilote YouTube)
 
-À lire en premier. Détails et historique : `JOURNAL.md` (récent), `docs/journal_archive.md` (avant le 06/12),
+À lire en premier. Détails et historique : `JOURNAL.md` (récent depuis le 12/12 + index de tout l'ancien), `docs/journal_archive.md` (texte intégral avant le 12/12 17 h 50),
 `docs/CLAUDE_avant_07-12.md` (ancienne version longue de ce fichier, avec les mots d'Anthony et les chiffres).
 
 ## L'essentiel
