@@ -12,7 +12,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from . import calendrier, cloudflare, doublons, exigences, faits, medias, modeles, montage, montage_long, musique, reparation, reprise, securite, sensibles, tendances, voix
+from . import calendrier, cloudflare, doublons, exigences, faits, medias, modeles, montage, montage_long, musique, rattrapage, reparation, reprise, securite, sensibles, tendances, voix
 from .config import DATA, CleRefusee, casse_titre, log, mock_mode, nb_mots
 from .identite import serie
 from .orchestre import PARIS, Pilote, notifier, sauver_historique
@@ -1400,7 +1400,12 @@ class PiloteLong(Pilote):
                               modele=sujet.get("modele"))
                 if sujet.get("wiki"):  # anti-doublon : article Wikipédia du sujet
                     entree["wiki"] = sujet["wiki"]
-            plan, textes = self.texte_long(sujet, analyse, entree)
+            try:
+                plan, textes = self.texte_long(sujet, analyse, entree)
+            except RuntimeError as e:
+                if rattrapage.cause_quota(e):  # 15/12 : plus de quota = la longue attend Claude, elle n'est pas jetée
+                    rattrapage.demander("longue", sujet, str(e))
+                raise
             with self.etape("5/12 Voix off"):
                 v = self.voix_longue(sujet, textes)
                 self._sauve("mots", v["mots"])
@@ -1484,6 +1489,7 @@ class PiloteLong(Pilote):
                     garde = bool(motifs)
                     vid = self.yt.televerser(final, meta, None if garde else quand, garder_prive=garde)
                     reprise.oublier(self.type_video)
+                    rattrapage.effacer(self.type_video)
                     if self.yt.verrou:
                         entree["verrouillee"] = True
                         notifier(f"⚠️ YouTube a gardé en privé : {meta['titre']}. Audit de l'API à demander "

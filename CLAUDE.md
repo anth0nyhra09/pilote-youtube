@@ -184,6 +184,8 @@
    forcer ») : la vidéo revient en relecture ; (b) corriger la cause dans le code avec un test qui l'aurait arrêtée ;
    (c) journal. Un texte vérifié survit à une panne (`pipeline/reprise.py`) : ne pas le réécrire à la main.
 
+24. **Quota Gemini épuisé = Claude rattrape, aucune vidéo jetée** (Anthony, 15/12 : « si Gemini n'a plus de quota, tu rattrapes toi les vidéos ; on essaie au maximum de ne plus jeter de vidéos ; petits problèmes corrigeables = tu gardes et tu corriges »). Une vidéo qui échoue faute de quota dépose sujet + brouillon dans `data/a_rattraper.json` (`pipeline/rattrapage.py`). À chaque contrôle programmé ou session : lire ce fichier ; pour chaque entrée, écrire la voix off vérifiée phrase par phrase sur 2 sources dans `data/sujets_forces.json` (`script_claude`, directive 23), relancer (`commandes/lancer.txt`) si les quotas le permettent. Un défaut mineur = corriger (retoucher / corriger / texte), jamais supprimer.
+
 ## Règles de travail
 - Tests en simulation : `PILOTE_MOCK=1 python main.py test`, `test-longue`, `python tests/test_pannes.py` ; les autres
   `tests/test_*.py` se lancent sans la variable. **Une seule exécution à la fois.** Vérifier `git status` : la

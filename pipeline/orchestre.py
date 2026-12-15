@@ -16,7 +16,7 @@ import requests
 
 import threading
 
-from . import calendrier, cloudflare, doublons, exigences, faits, medias, modeles, montage, musique, reparation, reprise, securite, sensibles, tendances, voix
+from . import calendrier, cloudflare, doublons, exigences, faits, medias, modeles, montage, musique, rattrapage, reparation, reprise, securite, sensibles, tendances, voix
 from .config import (DATA, CleRefusee, Compteur, QuotaEpuise, log, mock_mode, nb_mots, prompt, secret)
 from .gemini import Gemini
 from . import terrain
@@ -966,6 +966,7 @@ class Pilote:
         nom_sujet = str(sujet.get("sujet") or "")
         titres_refuses: set[str] = set()
         for essai in range(3):
+            self._brouillon = script
             script = self._raccourcir(script)  # 12/12 : avant la vérification, pour ne rien retirer après
             script = self.verifier(sujet, script, nom=f"verification_{essai + 1}")
             avant = list(script["phrases"])
@@ -1522,7 +1523,12 @@ class Pilote:
                     entree.update(satellite_de=sujet["satellite_de"], satellite_type=sujet.get("satellite_type"),
                                   style=sujet.get("style"))
             with self.etape("3/9 Scénariste + vérificateur"):
-                script = self.texte_fiable(sujet, analyse)
+                try:
+                    script = self.texte_fiable(sujet, analyse)
+                except RuntimeError as e:
+                    if rattrapage.cause_quota(e):  # 15/12 : plus de quota Gemini = rattrapage par Claude, pas une vidéo jetée
+                        rattrapage.demander(self.type_video, sujet, str(e), getattr(self, "_brouillon", None))
+                    raise
                 self._sauve("script", script)
                 entree["titre_ecran"] = script.get("titre_ecran")
             with self.etape("4/9 Voix (directeur + contrôle) ∥ images (directeur artistique + contrôle)"):
@@ -1594,6 +1600,7 @@ class Pilote:
                     garde = bool(motifs)
                     vid = self.yt.televerser(final, meta, None if garde else quand, garder_prive=garde)
                     reprise.oublier(self.type_video)
+                    rattrapage.effacer(self.type_video)
                     if self.yt.verrou:
                         entree["verrouillee"] = True
                         notifier(f"⚠️ YouTube a gardé en privé : {meta['titre']}. Audit de l'API à demander "
