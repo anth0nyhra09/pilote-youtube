@@ -177,3 +177,8 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 
 ## 15/12/2026 (11 h 55) — CLAUDE.md allégé (demande d'Anthony : « gagne le maximum de place sans perdre de données »)
 - Directives 15 et 18 résumées (leurs parties dépassées par 19, 20, 21 retirées du texte courant) ; textes intégraux d'origine gardés mot pour mot dans `docs/CLAUDE_directives_integrales.md`. Autres directives inchangées.
+
+## 15/12/2026 (12 h 20) — Audit des tâches programmées Claude (demande d'Anthony)
+- 5 tâches actives liées à la chaîne ou au compte : Contrôle des vidéos (14 h 47 et 16 h 47), Short du 15/12 (15 h 30, unique), Bilan hebdo (dim. à mer. 19 h 47), rappel clé cron-job.org (15/11/2027), Récap cours DSCG (hors chaîne, à garder). « Analyse vidIQ du mardi » contredit la directive 25 : suppression acceptée par Anthony, en attente de son accord pour l'outil (le mode automatique a bloqué la suppression). Le fichier `data/vidiq_sujets.json` ne sera plus rafraîchi : `popularite.py` doit se rabattre sur les autres sources.
+- Le bilan hebdo du 14/12 a échoué (quota Claude atteint) alors que celui du 13/12 était fait : sans conséquence.
+- Fiche mémoire du Projet fusionnée (anciennes fiches faits-caches et videos-ia).
