@@ -3,12 +3,6 @@
   "date": "2026-12-12",
   "agent": "controle_image",
   "type": "short",
-  "remarque": "image rejetée : Graphique abstrait ('Fig. 2') incompréhensible sans contexte, ne montrant pas de carnet de notes radioactif."
- },
- {
-  "date": "2026-12-12",
-  "agent": "controle_image",
-  "type": "short",
   "remarque": "image rejetée : Vue aérienne d'un aéroport moderne avec des avions, totalement hors sujet pour le hangar de 1898."
  },
  {
@@ -1798,5 +1792,11 @@
   "agent": "controle_medias",
   "type": "longue",
   "remarque": "plan sans image valable : Modèle WRC 1985 blanc et non la Grand Raid 1987"
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_voix",
+  "type": "longue",
+  "remarque": "Accélération anormale et brutale de la vitesse de lecture à partir de 01:31 jusqu'à la fin de l'audio (effet accéléré / glitch de débit, totalement contraire au rythme posé de docu"
  }
 ]
