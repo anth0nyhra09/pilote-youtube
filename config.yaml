@@ -182,9 +182,9 @@ longue:
       - "Abonne-toi : chaque semaine, un nouveau dossier caché."
       - "Si tu aimes les histoires cachées, abonne-toi."
       - "Abonne-toi, les archives ont encore beaucoup à révéler."
-  images_ia_max: 16              # le reste : vraies vidéos et photos libres (Pexels, Pixabay, Wikimedia)
+  images_ia_max: 24              # 15/12 : Peugeot 205 = 94 plans refusés sur 110, 16 IA ne suffisaient pas ; le reste : vraies vidéos et photos libres
   images_ia_secours: 8           # images IA en plus seulement si aucune vraie image n'est trouvée pour un plan
-  neurones_max: 3800
+  neurones_max: 5000             # 15/12 : plafond atteint à 3800 (Peugeot 205) ; reste sous 9500 - 4500 de réserve du Short
   # structures de récit tirées au sort (jamais la même que les 3 dernières) : pas deux vidéos construites pareil
   structures:
     - id: enquete_indices
