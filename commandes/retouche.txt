@@ -1,9 +1,6 @@
-video=D117QOMTp3o
-run=49324604736
-artefact=video-122
-plan=2 | Tour de Pise | 1
-plan=3 | Tour de Pise 2017 | 1
-plan=6 | Pise Inclinaison entree de la tour | 1
-plan=12 | Tour de Pise | 4
-plan=16 | Tour Pise depuis Musee | 1
-plan=17 | Tour pise vue de nuit | 1
+video=O8GsgD7A8dA
+run=49515618373
+artefact=video-127
+plan=6 | Présentation de la guillotine 1792 | 1
+plan=8 | machine proposée à l'Assemblée nationale supplice des condamnés guillotine | 1
+plan=10 | guillotine 1977 | 2
