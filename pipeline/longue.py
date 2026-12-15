@@ -983,6 +983,16 @@ class PiloteLong(Pilote):
         reprises = sum(1 for p in plans if p.get("source") == "reprise")
         mini = max(20, len(plans) // 5)
         if differents < mini or reprises > 0.2 * len(plans):
+            from .config import noter_echec
+
+            par_chap: dict = {}
+            for p in plans:
+                c = par_chap.setdefault(p["chapitre"], {"plans": 0, "reprises": 0})
+                c["plans"] += 1
+                c["reprises"] += p.get("source") == "reprise"
+            noter_echec("longue", {"sujet": sujet.get("sujet"), "raison": "visuels insuffisants",
+                                   "differents": differents, "mini": mini, "reprises": reprises, "plans": len(plans),
+                                   "verdicts": verdicts, "par_chapitre": par_chap})
             raise RuntimeError(f"visuels insuffisants : {differents} fichiers différents (il en faut {mini}), "
                                f"{reprises} plans réutilisés sur {len(plans)}")
         n_vid = sum(1 for p in plans if p["est_video"])

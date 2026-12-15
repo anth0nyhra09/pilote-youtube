@@ -62,6 +62,18 @@ def mock_mode() -> bool:
     return os.environ.get("PILOTE_MOCK", "") == "1"
 
 
+def noter_echec(genre: str, detail: dict) -> None:
+    """15/12 : les journaux d'Actions sont illisibles depuis Claude ; le détail d'un échec de fabrication est gardé dans
+    data/echecs_detail.json (12 derniers), validé par le workflow avec l'historique. Ne fait jamais échouer la vidéo."""
+    try:
+        f = sur_disque(DATA / "echecs_detail.json")
+        liste = json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
+        liste.append({"quand": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "genre": genre, **detail})
+        f.write_text(json.dumps(liste[-12:], ensure_ascii=False, indent=1), encoding="utf-8")
+    except Exception:  # noqa: BLE001
+        pass
+
+
 def sur_disque(f) -> Path:
     """Chemin d'écriture. En simulation, tout ce qui vise data/ part dans sortie/simulation/data/ :
     une répétition ne doit jamais modifier la mémoire réelle de la chaîne."""

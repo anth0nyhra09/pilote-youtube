@@ -898,12 +898,19 @@ class Pilote:
                     if tour < tours and x.get("correction"):
                         script["phrases"][i] = str(x["correction"]).strip()
                     else:  # faux sans correction, ou dernier tour : la correction ne serait jamais relue
+                        self.faits.setdefault("retirees", []).append(
+                            f"[{x.get('verdict')}] {script['phrases'][i][:90]} — {str(x.get('source') or '')[:60]}")
                         script["phrases"][i] = ""
             script["phrases"] = [p for p in script["phrases"] if p]
         if self.faits.get("impossible"):
             raise RuntimeError("vérification des faits impossible (vérificateur en panne ou réponse incomplète) : "
                                + str(self.faits.get("cause_panne") or "verdicts incomplets"))
         if len(script["phrases"]) < minimum_phrases:
+            from .config import noter_echec
+
+            noter_echec("short", {"sujet": sujet.get("sujet"), "raison": "faits impossibles à valider",
+                                  "phrases_restantes": len(script["phrases"]), "minimum": minimum_phrases,
+                                  "retirees": self.faits.get("retirees", [])[:12]})
             raise RuntimeError("faits impossibles à valider : sujet abandonné par prudence")
         script["phrases"], reste = exigences.retirer_preuves(script["phrases"], minimum_phrases)
         if reste:
