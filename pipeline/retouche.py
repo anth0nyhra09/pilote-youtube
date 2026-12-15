@@ -14,12 +14,12 @@ from .config import FONTS
 FPS, W, H = montage.FPS, montage.W, montage.H
 
 
-ESSAIS_RECHERCHE, ATTENTE_RECHERCHE = 3, 3.0
+ESSAIS_RECHERCHE, ATTENTE_RECHERCHE = 5, 6.0
 
 
 def chercher_images(chercher, requete: str, ancre: str, rang: int) -> list[dict]:
     """15/12 : la recherche Commons renvoie parfois 0 résultat alors que la même requête en donne 6 une minute plus tard
-    (retouche du Short guillotine refusée : « guillotine 1977 » → 0 image libre). Jusqu'à 3 essais avant d'échouer."""
+    (retouche du Short guillotine refusée : « guillotine 1977 » → 0 image libre). Jusqu'à 5 essais espacés de 6 s avant d'échouer (3 essais de 3 s n'ont pas suffi le 15/12)."""
     trouves: list[dict] = []
     for essai in range(ESSAIS_RECHERCHE):
         trouves = [c for c in chercher(requete, ancre) if c.get("genre") == "image"]
@@ -231,7 +231,8 @@ def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, che
         yt.ajouter_a_serie(nouveau, f"{entree['serie']} | Faits Cachés", "Une série de Shorts Faits Cachés, présentée par le Gardien.")
     ancien_dossier = sur_disque(DATA / "controle_claude" / ancien)
     shutil.rmtree(ancien_dossier, ignore_errors=True)
-    sensibles.ecrire_dossier(entree, [], meta=meta, voix_off=script, video=neuve, plus={"retouches": notes})
+    sensibles.ecrire_dossier(entree, [], meta=meta, voix_off=script, video=neuve, plus={"retouches": notes},
+                             plans=plans)
     entree["dossier_avance"] = f"data/controle_claude/{nouveau}"
     log(f"  🔧 vidéo retouchée : {ancien} → {nouveau} ({'; '.join(notes)})")
     return {"ancien": ancien, "nouveau": nouveau, "notes": notes, "futur": futur}

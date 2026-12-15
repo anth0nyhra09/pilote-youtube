@@ -112,8 +112,14 @@ def extraits(texte: str, motifs: list[str], largeur: int = 90, maxi: int = 12) -
     return out
 
 
+def numeros_de_plans(plans: list[dict]) -> str:
+    """15/12 (retouche du Short guillotine : plans 6, 8, 10 demandés, les 3 voisins remplacés) : le numéro d'un plan ne se
+    devine pas sur la planche. Une ligne par plan, avec son instant de début : « plan 7 : 11.4 s »."""
+    return "\n".join(f"plan {k + 1} : {float(p.get('debut', 0)):.1f} s" for k, p in enumerate(plans or [])) + "\n"
+
+
 def ecrire_dossier(entree: dict, motifs: list[str], *, meta: dict, voix_off, video: Path | None,
-                   miniature: Path | None = None, plus: dict | None = None) -> dict:
+                   miniature: Path | None = None, plus: dict | None = None, plans: list[dict] | None = None) -> dict:
     """Dossier de relecture de Claude (data/controle_claude/<video_id>/ : fiche, voix off, miniature, planche)."""
     vid = entree.get("video_id") or "sans_id"
     dossier = sur_disque(DOSSIER / vid / "fiche.json").parent
@@ -137,6 +143,13 @@ def ecrire_dossier(entree: dict, motifs: list[str], *, meta: dict, voix_off, vid
         fiche.update(plus)
     (dossier / "fiche.json").write_text(json.dumps(fiche, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
     (dossier / "voix_off.txt").write_text(texte, encoding="utf-8")
+    try:  # plans.txt : numéro et début de chaque plan, pour la ligne « plan=N » de l'outil retoucher
+        if plans is None and video and (Path(video).parent / "montage_final.json").exists():
+            plans = json.loads((Path(video).parent / "montage_final.json").read_text(encoding="utf-8")).get("plans")
+        if plans:
+            (dossier / "plans.txt").write_text(numeros_de_plans(plans), encoding="utf-8")
+    except (OSError, ValueError) as e:
+        log(f"  ! numéros de plans non écrits : {str(e)[:100]}")
     if miniature and Path(miniature).exists():
         shutil.copy(miniature, dossier / "miniature.jpg")
     if video and Path(video).exists():

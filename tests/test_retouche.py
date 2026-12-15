@@ -203,7 +203,7 @@ def recherche_capricieuse(requete, ancre):
 assert [c["id"] for c in retouche.chercher_images(recherche_capricieuse, "guillotine 1977", "guillotine", 1)] == ["a"]
 assert len(appels_recherche) == 3, appels_recherche
 appels_recherche.clear()
-assert retouche.chercher_images(lambda r, a: appels_recherche.append(r) or [], "x", "x", 1) == [] and len(appels_recherche) == 3
+assert retouche.chercher_images(lambda r, a: appels_recherche.append(r) or [], "x", "x", 1) == [] and len(appels_recherche) == retouche.ESSAIS_RECHERCHE
 
 # nettoyage du dossier de relecture écrit en simulation
 import shutil  # noqa: E402
