@@ -186,6 +186,8 @@
 
 24. **Quota Gemini épuisé = Claude rattrape, aucune vidéo jetée** (Anthony, 15/12 : « si Gemini n'a plus de quota, tu rattrapes toi les vidéos ; on essaie au maximum de ne plus jeter de vidéos ; petits problèmes corrigeables = tu gardes et tu corriges »). Une vidéo qui échoue faute de quota dépose sujet + brouillon dans `data/a_rattraper.json` (`pipeline/rattrapage.py`). À chaque contrôle programmé ou session : lire ce fichier ; pour chaque entrée, écrire la voix off vérifiée phrase par phrase sur 2 sources dans `data/sujets_forces.json` (`script_claude`, directive 23), relancer (`commandes/lancer.txt`) si les quotas le permettent. Un défaut mineur = corriger (retoucher / corriger / texte), jamais supprimer.
 
+25. **vidIQ = production seulement** (Anthony, 15/12 : « nous avons de nouveau quota vidIQ, je ne veux pas l'épuiser inutilement »). N'appeler vidIQ que pour PRODUIRE (génération vidéo, voix, miniature…), jamais pour répondre à une question, faire de la recherche, de l'analyse ou un bilan : ne pas baser les réponses sur vidIQ. Valable partout (conversations, tâches programmées, bilans). Prime sur toute consigne qui prévoit une recherche vidIQ.
+
 ## Règles de travail
 - Tests en simulation : `PILOTE_MOCK=1 python main.py test`, `test-longue`, `python tests/test_pannes.py` ; les autres
   `tests/test_*.py` se lancent sans la variable. **Une seule exécution à la fois.** Vérifier `git status` : la
