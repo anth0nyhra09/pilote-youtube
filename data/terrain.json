@@ -1,371 +1,5 @@
 [
  {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Vidéo d'un chat levant la patte, totalement hors sujet."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Femme dans son lit, totalement déconnecté de la situation de détresse en mer."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Texte moderne en anglais 'CALLING JANE DOE' incohérent et artificiel."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Silhouette en montagne sous les étoiles, hors sujet maritime."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Image quasi totalement noire et illisible."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Montre un homme barbu au lieu de la navigatrice Florence Arthaud."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Montre des débris de naufrage de cargo inadaptés au sauvetage en mer d'une navigatrice."
- },
- {
-  "date": "2026-12-11",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase faux → Florence, 1504, un jeune sculpteur nommé Michel-Ange achève son monumental David."
- },
- {
-  "date": "2026-12-11",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Son immense bloc de marbre, le David, présente une anatomie saisissante et détaillée."
- },
- {
-  "date": "2026-12-11",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase faux → Des récits rapportent ses méthodes exigeantes et son souci constant de la perfection."
- },
- {
-  "date": "2026-12-11",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Comment le sculpteur a-t-il atteint une telle maîtrise artistique ?"
- },
- {
-  "date": "2026-12-11",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → D'abord, son étude minutieuse de l'anatomie humaine."
- },
- {
-  "date": "2026-12-11",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Mais pour comprendre comment ses statues respirent la vie, il faut se tourner vers ses années d'apprentissage à Florence."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre des débris de bois et de carton au sol et non un Concorde ou sa traversée de l'Atlantique."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre deux touristes posant devant un Concorde, pas le musée ou l'avion seul."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un avion Tupolev (Aeroflot) sur un terrain herbeux, et non l'intérieur d'une cabine du Concorde."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un musée avec divers avions (dont un Trident et un autre jet), ce n'est pas le premier vol du prototype à Toulouse en 1969."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image est un collage composite totalement hors sujet montrant des hommes politiques, un hôtel new-yorkais de nuit et la station spatiale internationale."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un Concorde en phase d'atterrissage, ce qui ne correspond pas au comptoir de billets British Airways demandé."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image ne montre pas un Concorde mais un bâtiment moderne et un jardin."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image est un collage inadéquat montrant des hommes politiques, une rue la nuit et des scènes sans rapport avec le ravitaillement du Concorde."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un Concorde en train de décoller, ce qui ne correspond pas au comptoir de billets British Airways demandé."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un Boeing quadrimacteur classique (Air France ou similaire) et non l'accident du Concorde."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un parc urbain avec des arbres en automne et un gratte-ciel, aucun lien visuel avec le Concorde."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un avion à turbopropulseurs à hélices au sol et non une piste vide ou un Concorde."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image 0 montre de la vaisselle avec des tasses et des assiettes, sans rapport avec le Concorde."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image 8 est un collage composite contenant des images politiques sans rapport avec le Concorde ou son ravitaillement."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image 9 montre des gratte-ciels de New York avec un petit bateau, pas un comptoir de billet British Airways Concorde."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image 10 montre un petit avion jaune de type militaire au-dessus d'un lac, complètement hors sujet par rapport au Concorde."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image 13 montre des avions militaires en plein ravitaillement en vol, totalement hors sujet pour une piste d'aéroport vide."
- },
- {
-  "date": "2026-12-11",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → En 1879, le naturaliste James Wolverton aurait baptisé le séquoia du nom du général Sherman, bien que l'authenticité de ce récit reste incertaine."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre des ruines romaines (Colisée) et non pas l'arbre géant demandé (sujet General Sherman), hors sujet."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un bâtiment/centre d'accueil du parc au lieu d'un gros plan spécifique sur le tronc du séquoia géant."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un portrait de Karl Marx, hors sujet par rapport au sujet principal de la vidéo qui est l'arbre General Sherman."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre des ruines urbaines de nuit qui n'ont aucun rapport avec le sujet de l'arbre géant ou l'Empire romain de manière pertinente."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre Karl Marx, qui est hors sujet par rapport à l'arbre géant General Sherman (bien qu'il y ait eu un lien de nom, le sujet principal demandé est l'arbre"
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image 0 montre des ruines et des gens rassemblés de nuit (Empire romain), ce qui est complètement hors sujet pour l'arbre General Sherman."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un avion Aeroflot et non un Concorde Air France au décollage."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un paysage urbain avec un parc et une tour moderne (Place Victoria à Montréal), absolument pas l'intérieur de la cabine d'un Concorde."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre une statue en bronze d'un homme dans une rue, ce n'est pas l'aéroport de Roissy-Charles de Gaulle dans les années 1970."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image est un collage (multitude de petites photos sans rapport) et ne montre pas une photo claire du Concorde."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre des débris de carton froissé sur un sol, ce qui ne correspond pas à un Concorde en vol."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image est un collage d'actualités variées et non une photo unique du sujet."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Montre un Boeing 747 et non un Concorde, complètement hors sujet."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Montre un Boeing 747 vu de face et non un Concorde ou un aéroport des années 70 pertinent pour le Concorde."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Montre de la vaisselle avec des assiettes et des tasses, totalement hors sujet."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Montre un gros plan d'un autre avion de ligne (Airbus ou Boeing) et non un Concorde."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Montre un avion subsonique classique avec une inscription moderne, ce n'est pas un Concorde."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre une carte géographique de vol et non un Concorde ou une scène de vol de 1976."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un monument commémoratif avec des fleurs et non l'aéroport de Charles de Gaulle des années 1970 avec un Concorde."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un avion militaire jaune (type Harvard/T-6) et non un Concorde ou en rapport avec son accident."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un Boeing 747 quadriacteur classique et non un Concorde."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre une carte géographique de vol en italien/anglais identique au style de l'image 2."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre une page de texte manuscrit en anglais au lieu d'une foule observant le Concorde."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Présence de deux images hors-sujet (capture 2 et station spatiale qui s'est glissée dans le montage)."
- },
- {
-  "date": "2026-12-11",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Trop d'images d'ambiance non pertinentes par rapport au sujet central du Concorde."
- },
- {
-  "date": "2026-12-12",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Ce récit dévoile un engouement aveugle et un violent scandale médiatique en 1911."
- },
- {
-  "date": "2026-12-12",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Marie Curie naît Maria Skłodowska le 7 novembre 1867 à Varsovie."
- },
- {
-  "date": "2026-12-12",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → En 1895, Maria Skłodowska épouse le physicien Pierre Curie à Sceaux."
- },
- {
-  "date": "2026-12-12",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → L'industrie développe des gammes de produits ménagers et cosmétiques enrichis au radium."
- },
- {
-  "date": "2026-12-12",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Le 19 avril 1906, Pierre Curie meurt brutalement renversé par une voiture à cheval à Paris."
- },
- {
   "date": "2026-12-12",
   "agent": "verificateur",
   "type": "longue",
@@ -1798,5 +1432,371 @@
   "agent": "controle_image",
   "type": "short",
   "remarque": "image rejetée : Répétition d'un plan général déjà vu plusieurs fois pour la conclusion."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → En 1982, le conflit social chez Talbot fragilise l'avenir de la production."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → L'entreprise fonde pourtant toute sa relance sur le projet d'une nouvelle citadine."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Étudié dès 1977, ce projet de citadine porte le nom de code M24."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Dans mon montage, tu vas comprendre la métamorphose de ce modèle populaire produit à plus de 5,2 millions d'exemplaires."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → En février 1983, la Peugeot 205 est officiellement lancée sur le marché français."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → La voiture est dotée de quatre roues motrices pour maximiser l'adhérence."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase faux → La version Turbo 16 est dotée de quatre roues motrices pour maximiser l'adhérence."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Voitures de rallye hors sujet pour évoquer la faillite de 1982"
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Foire de Leipzig en RDA, sans rapport direct avec la faillite"
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Version Rallye de série, pas le prototype d'étude M24"
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Vue extérieure depuis l'autoroute, pas de ligne d'assemblage d'époque"
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Rassemblement moderne, ne montre pas l'inauguration officielle de 1983"
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Anachronisme visible avec voiture moderne stationnée juste derrière"
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : aucun visuel ne montre la Volkswagen Golf GTI rivale"
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : aucun plan ne montre la moquette rouge de l'habitacle"
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : concession moderne au Royaume-Uni totalement anachronique"
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : modèles de compétition présentés au lieu du modèle route"
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : aucun plan ne montre la structure du moteur central"
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : véhicules hors sujet sans rapport avec la transmission intégrale"
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Image composite divisée en plusieurs panneaux."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Image composite divisée en deux panneaux distincts."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Image composite divisée en deux visuels juxtaposés."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Hors-sujet : montre une course de rallye au lieu du début de l'étude M24 en 1977."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Visage IA inventé utilisé pour représenter la personne réelle nommée Gérard Welter."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Hors-sujet : montre un véhicule de rallye en action au lieu du profil dessiné de la citadine."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucune image ne présente la 205 GTI 1.6"
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucune image ne montre la Volkswagen Golf GTI rivale"
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucune image ne montre le moteur de 105 chevaux"
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucune image ne montre l'habitacle et sa moquette"
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Voitures garées ne traduisant pas l'agilité sur route"
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucune image d'une concession ou du succès commercial"
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucune image ne montre Chrysler Europe ni la crise financière."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Ne montre pas l'usine de Poissy ni les grèves Talbot."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Ne montre aucune ligne de production à l'arrêt ni grève."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucune image ne présente le prototype d'étude M24."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Ne montre aucun marquage ni document du code M24."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Simples voitures en stationnement, sans notion d'urgence ni vitesse."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → En atteignant Mach 2,04, l'appareil volait à plus de deux fois la vitesse du son."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Le 30 juin 1973, l'appareil a même été utilisé pour suivre une éclipse solaire totale."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Sous la chaleur, le fuselage en alliage d'aluminium s'allongeait de plusieurs centimètres."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → À cette vitesse, il effectuait la liaison vers New York en un temps record."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → L'avion volait à une altitude de croisière située entre 16 000 et 18 000 mètres."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Le Concorde est un avion de ligne supersonique conçu conjointement par la France et le Royaume-Uni."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Entre 1976 et 2003, cet avion de ligne volait à plus de deux mille kilomètres par heure."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → À sa vitesse de croisière, l'appareil volait à plus de deux fois la vitesse du son."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Sous la chaleur, le fuselage en alliage d'aluminium s'allongeait de façon notable."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → À cette vitesse, il effectuait la liaison vers New York en environ trois heures et demie."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → L'avion volait à une altitude de croisière pouvant atteindre 18 000 mètres."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → L'appareil ne fut produit qu'à vingt exemplaires, dont quatorze furent exploités commercialement."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Entre 1976 et 2003, cet avion de ligne volait à une vitesse de croisière supersonique."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → À sa vitesse de croisière, l'appareil dépasse Mach 2."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Le 30 juin 1973, l'appareil a suivi une éclipse solaire totale lors d'un vol scientifique."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → En plein vol, l'échauffement cinétique provoque une dilatation du fuselage en alliage d'aluminium."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → L'avion volait à une altitude de croisière bien plus élevée que les jets classiques."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → À sa vitesse de croisière, l'appareil vole à une vitesse supersonique."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → En plein vol, la vitesse élevée provoque un échauffement de la structure de l'appareil."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → L'avion volait à une altitude de croisière comprise entre 16 000 et 18 000 mètres."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → L'avion a commencé ses liaisons régulières entre Paris et l'aéroport John F. Kennedy en novembre 1977."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → À sa vitesse de croisière de Mach 2,04, l'appareil vole à environ 2 172 km/h."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → En plein vol, le frottement de l'air fait monter la température du nez de l'appareil à 127 °C."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → L'avion a commencé ses liaisons régulières entre Paris et l'aéroport John F. Kennedy le 22 novembre 1977."
  }
 ]
