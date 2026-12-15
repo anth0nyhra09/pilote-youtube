@@ -519,8 +519,12 @@ def cmd_archives() -> int:
     from pipeline import medias
 
     lignes = [x.strip() for x in Path("commandes/archives.txt").read_text(encoding="utf-8").splitlines() if x.strip()]
+    # 15/12 : « portrait: sujet » reproduit l'ordre d'un Short (vertical d'abord) pour choisir le rang d'une retouche
+    portrait = lignes[0].lower().startswith("portrait:")
+    ancre = lignes[0].split(":", 1)[1].strip() if portrait else lignes[0]
     for requete in lignes[1:]:
-        trouves = medias.chercher(requete, "archive", "landscape", 6, commons_seul=True, ancre=lignes[0])
+        trouves = medias.chercher(requete, "archive", "portrait" if portrait else "landscape", 6, commons_seul=True,
+                                  ancre=ancre)
         log(f"{requete} → {len(trouves)} : " + " | ".join(c.get("titre", "") for c in trouves))
     return 0
 
