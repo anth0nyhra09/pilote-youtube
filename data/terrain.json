@@ -1,150 +1,6 @@
 [
  {
   "date": "2026-12-12",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Le 1er mai 1906, Marie Curie est chargée de remplacer Pierre Curie à la Sorbonne."
- },
- {
-  "date": "2026-12-12",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucune image ne montre les opérations ou chirurgiens militaires."
- },
- {
-  "date": "2026-12-12",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Images proposées sans rapport avec les amputations ou blessés."
- },
- {
-  "date": "2026-12-12",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucune proposition ne montre le moteur ou la dynamo."
- },
- {
-  "date": "2026-12-12",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Images proposées hors sujet par rapport au mécanisme technique."
- },
- {
-  "date": "2026-12-12",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucune image ne présente le matériel de radiologie fixe."
- },
- {
-  "date": "2026-12-12",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucune image du certificat de permis de conduire."
- },
- {
-  "date": "2026-12-12",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Hors sujet, montre le Panthéon au lieu de la BnF."
- },
- {
-  "date": "2026-12-12",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Hors sujet, ne montre ni carnets ni boîtes blindées."
- },
- {
-  "date": "2026-12-12",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Hors sujet, ne montre pas de combinaison de protection."
- },
- {
-  "date": "2026-12-12",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Hors sujet, ne montre aucune signature de formulaire."
- },
- {
-  "date": "2026-12-12",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Hors sujet, ne montre pas François Mitterrand ni le transfert."
- },
- {
-  "date": "2026-12-12",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Hors sujet, ne montre pas la façade extérieure du Panthéon."
- },
- {
-  "date": "2026-12-12",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Ne montre pas de chercheurs en combinaison moderne."
- },
- {
-  "date": "2026-12-12",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Ne montre pas l'entrée des coffres fort de la BnF."
- },
- {
-  "date": "2026-12-12",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Ne montre pas de mains gantées manipulant des documents."
- },
- {
-  "date": "2026-12-12",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Ne montre pas de fiole phosphorescente lumineuse."
- },
- {
-  "date": "2026-12-12",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Ne montre pas de sablier évoquant le temps."
- },
- {
-  "date": "2026-12-12",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Ne montre pas d'affiche publicitaire ancienne sur le radium."
- },
- {
-  "date": "2026-12-12",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Comment les carnets de Marie Curie sont-ils devenus radioactifs pour si longtemps ?"
- },
- {
-  "date": "2026-12-12",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Une partie de ses cahiers d'expérience est aujourd'hui conservée à la Bibliothèque nationale de France."
- },
- {
-  "date": "2026-12-12",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Ces documents historiques sont désormais accessibles au public sous forme numérisée."
- },
- {
-  "date": "2026-12-12",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Un destin qui continue d'inspirer le monde entier : abonne-toi pour le prochain."
- },
- {
-  "date": "2026-12-12",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → En 1898, elle touchait ces pages ; aujourd'hui, elles sont conservées à la Bibliothèque nationale de France."
- },
- {
-  "date": "2026-12-12",
   "agent": "controle_image",
   "type": "short",
   "remarque": "image rejetée : Graphique abstrait ('Fig. 2') incompréhensible sans contexte, ne montrant pas de carnet de notes radioactif."
@@ -1798,5 +1654,149 @@
   "agent": "verificateur",
   "type": "short",
   "remarque": "phrase imprecis → L'avion a commencé ses liaisons régulières entre Paris et l'aéroport John F. Kennedy le 22 novembre 1977."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → La première exécution officielle par guillotine a lieu le 25 avril 1792."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Le docteur Joseph-Ignace Guillotin propose ce mode d'exécution à l'Assemblée dès 1789."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Déguisements modernes de carnaval hors contexte historique."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Maquette artisanale moderne tenue par des passants."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Archive erronée montrant l'exécution de Louis XVI au lieu de Nicolas Jacques Pelletier."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Maquette sommaire en contreplaqué dans une rue contemporaine."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Parodie contemporaine avec faux objet de carte bancaire et marques modernes."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Image hors sujet montrant une simple faille rocheuse."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Image hors sujet montrant un immeuble résidentiel moderne et une voiture sans lien visible avec la guillotine."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Présente une maquette ou modèle réduit, expressément interdit par les consignes d'archives."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Doublon quasi identique de l'image 2, montrant le même objet sous le même angle."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre une maquette ou un modèle réduit de guillotine sur fond neutre."
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Archives des années 1910 ou immeuble moderne, pas le siège 1980"
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Simples photos de 205 sans lien avec la faillite de 1982"
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Anciens modèles Peugeot sans lien avec le lancement d'étude en 1977"
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : 205 Rallye des années 1990 étrangère au dessin initial de Godfroy"
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Vue autoroutière moderne et floue, éloignée des lignes d'assemblage de 1982"
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Concessions britanniques des années 2000 vides, sans public ni 205"
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Versions 1.9, restomod Tolman ou vue arrière inadaptée"
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Photo de groupe 1979 sans Jean Todt clairement identifiable"
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Versions routières grises garées, pas de 205 T16 de course"
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Répétition du même véhicule sur asphalte que le plan 91"
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Réplique de Peugeot 504 garée, hors sujet désert et 205"
+ },
+ {
+  "date": "2026-12-15",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Modèle WRC 1985 blanc et non la Grand Raid 1987"
  }
 ]
