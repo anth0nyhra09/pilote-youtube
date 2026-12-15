@@ -183,3 +183,7 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 - Le bilan hebdo du 14/12 a échoué (quota Claude atteint) alors que celui du 13/12 était fait : sans conséquence.
 - Fiche mémoire du Projet fusionnée (anciennes fiches faits-caches et videos-ia).
 - 15/12 12 h 15 : tâche « Analyse vidIQ du mardi » supprimée sur ordre explicite d'Anthony (directive 25). CLAUDE.md mis à jour.
+
+## 15/12/2026 (16 h 30) — Short guillotine : retouché et validé (programmé 18 h 30)
+- 3 images IA fausses (potence « 1792 », mur de prison avec voiture « Assemblée 1789 », cour en pierre « 1977 ») remplacées par 3 gravures d'époque (Guillotin 1789) et une photo de lame ; 1re retouche ratée : mauvais n° de plans (les voisins remplacés). Une retouche repart TOUJOURS de la vidéo d'origine : la 2e reprend tous les remplacements. Causes corrigées : `plans.txt` (n° et début de chaque plan) dans chaque dossier de relecture (`tests/test_numeros_plans.py`) ; Commons « recherche trop occupée » (HTTP 200 + erreur, vu comme « 0 image ») journalisé et réessayé (`tests/test_commons_erreur.py`, 5 essais dans `retouche.chercher_images`, `tests/test_retouche.py`) ; outil `archives` mode « portrait: » pour choisir le rang. Pas encore vu en production courante.
+- Décision `controle-claude` : ne PAS écrire le champ « fait » (le code ignore alors la décision). Réserve notée : Star Wars sorti en France le 19/10/1977 (25/05/1977 aux États-Unis), phrase « à cet instant… cartonne » vraie pour les États-Unis.
