@@ -613,3 +613,4 @@ Chaque session Claude ajoute ses décisions en bas, datées.
 - Tests et simulations OK. La reprise n'a pas encore été vue en réel.
 
 - 15/12 11h : longue Peugeot 205 en échec « visuels insuffisants » (94 plans refusés sur 110 par le contrôle médias, plafond Cloudflare 3800 atteint, 16 images IA seulement). Correctif : `longue.images_ia_max` 24, `neurones_max` 5000 (reste sous 9500 − 4500 de réserve Short), test `tests/test_budget_longue.py`. Concorde (Short) : faits non validés, Gemini quasi épuisé (gemini-3.5-flash à sec, 9 appels restants sur gemini-3-flash-preview) : pas de relance en série, le pilote retente aux passages auto.
+- 15/12 10 h 50 : longue Peugeot 205 (visuels insuffisants, 44/87 réutilisés) et Short Concorde (faits impossibles) en échec ; détail désormais dans data/echecs_detail.json ; nouvel essai du pilote dès 11 h 53 ; rappel de contrôle à 15 h 30.
