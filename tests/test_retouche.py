@@ -190,6 +190,21 @@ with tempfile.TemporaryDirectory() as tmp:
     except RuntimeError:
         assert not [a for a in yt.appels if a[0] in ("supprimer", "reserve")] and histo[0]["video_id"] == "ANCIENNE"
 
+# 15/12 : recherche Commons vide au 1er essai (retouche guillotine) : nouvel essai avant d'échouer
+retouche.ATTENTE_RECHERCHE = 0
+appels_recherche = []
+
+
+def recherche_capricieuse(requete, ancre):
+    appels_recherche.append(requete)
+    return [] if len(appels_recherche) < 3 else [{"genre": "image", "id": "a"}, {"genre": "video", "id": "b"}]
+
+
+assert [c["id"] for c in retouche.chercher_images(recherche_capricieuse, "guillotine 1977", "guillotine", 1)] == ["a"]
+assert len(appels_recherche) == 3, appels_recherche
+appels_recherche.clear()
+assert retouche.chercher_images(lambda r, a: appels_recherche.append(r) or [], "x", "x", 1) == [] and len(appels_recherche) == 3
+
 # nettoyage du dossier de relecture écrit en simulation
 import shutil  # noqa: E402
 

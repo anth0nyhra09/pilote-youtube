@@ -5,12 +5,29 @@ et posé sur la vidéo d'origine ; le son est copié tel quel. Aucun appel rése
 from __future__ import annotations
 
 import shutil
+import time
 from pathlib import Path
 
 from . import montage
 from .config import FONTS
 
 FPS, W, H = montage.FPS, montage.W, montage.H
+
+
+ESSAIS_RECHERCHE, ATTENTE_RECHERCHE = 3, 3.0
+
+
+def chercher_images(chercher, requete: str, ancre: str, rang: int) -> list[dict]:
+    """15/12 : la recherche Commons renvoie parfois 0 résultat alors que la même requête en donne 6 une minute plus tard
+    (retouche du Short guillotine refusée : « guillotine 1977 » → 0 image libre). Jusqu'à 3 essais avant d'échouer."""
+    trouves: list[dict] = []
+    for essai in range(ESSAIS_RECHERCHE):
+        trouves = [c for c in chercher(requete, ancre) if c.get("genre") == "image"]
+        if len(trouves) >= rang:
+            break
+        if essai < ESSAIS_RECHERCHE - 1:
+            time.sleep(ATTENTE_RECHERCHE)
+    return trouves
 
 
 def plan_a_la_capture(plans: list[dict], total: float, n: int) -> int:
@@ -166,8 +183,7 @@ def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, che
         if requete.lower().startswith("fichier:"):
             image = Path(requete.split(":", 1)[1].strip())
         else:
-            trouves = [c for c in chercher(requete, f"{entree.get('wiki') or ''} | {entree.get('sujet') or ''}")
-                       if c.get("genre") == "image"]
+            trouves = chercher_images(chercher, requete, f"{entree.get('wiki') or ''} | {entree.get('sujet') or ''}", rang)
             if len(trouves) < rang:
                 raise LookupError(f"capture {capture} : « {requete} » ne donne que {len(trouves)} image(s) libre(s)")
             image = medias.telecharger(trouves[rang - 1], travail / f"nouvelle_{capture}")
