@@ -3365,7 +3365,7 @@
     "type": "short",
     "date": "2026-12-15",
     "heure": "11:11",
-    "statut": "fabriquee",
+    "statut": "programmee",
     "jour_utc": "2026-12-15",
     "pour": "2026-12-15",
     "format": "fait_choc",
@@ -3388,12 +3388,14 @@
     "url": "https://youtube.com/shorts/JMreP4WV-WY",
     "heure_prevue": "2026-12-15T17:30:00Z",
     "controle_claude": {
-      "etat": "en_attente",
+      "etat": "valide",
       "motifs": [
         "vidéo retouchée : nouvelle relecture obligatoire"
       ],
       "dossier": "data/controle_claude/JMreP4WV-WY",
-      "depuis": "2026-12-15T14:13:01Z"
+      "depuis": "2026-12-15T14:13:01Z",
+      "decide_le": "2026-12-15T14:16:29Z",
+      "note": "Short guillotine (15/12) : 9 phrases relues (25/04/1792 Pelletier, Guillotin 1789, 10/09/1977 Djandoubi aux Baumettes, abolition 1981 : justes) ; 3 images IA fausses remplacées par des gravures d'époque et une photo de lame, planche complète relue image par image. Réserve : Star Wars sorti en France le 19/10/1977 (sortie américaine 25/05/1977)."
     },
     "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nTu savais pour 1977 et Star Wars ?",
     "temps_s": 2847,
@@ -3418,7 +3420,8 @@
       "plan 9 (plans 9) : Présentation de la guillotine 1792",
       "plan 11 (plans 11) : guillotine abolition 1981 Badinter"
     ],
-    "dossier_avance": "data/controle_claude/JMreP4WV-WY"
+    "dossier_avance": "data/controle_claude/JMreP4WV-WY",
+    "publication": "2026-12-15T17:30:00Z"
   },
   {
     "type": "longue",
