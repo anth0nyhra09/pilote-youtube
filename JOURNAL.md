@@ -174,3 +174,6 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 ## 15/12/2026 (11 h 50) — Journal compacté sans perte (demande d'Anthony : « compresse, sans perdre aucune donnée »)
 - JOURNAL.md : 92 Ko → ~22 Ko. Les entrées du 06/12 au 12/12 matin (508 lignes) ont été déplacées MOT POUR MOT en bas de `docs/journal_archive.md` (vérifié : aucune ligne perdue) ; un index des titres reste en tête de JOURNAL.md. Rien d'autre n'a été touché (code, données, config, directives CLAUDE.md, fiches du Projet).
 - Lecture de départ d'une session : CLAUDE.md + JOURNAL.md ≈ 45 Ko au lieu de ≈ 115 Ko. Pour un détail ancien : `grep -n "titre" docs/journal_archive.md` puis lire l'entrée seule.
+
+## 15/12/2026 (11 h 55) — CLAUDE.md allégé (demande d'Anthony : « gagne le maximum de place sans perdre de données »)
+- Directives 15 et 18 résumées (leurs parties dépassées par 19, 20, 21 retirées du texte courant) ; textes intégraux d'origine gardés mot pour mot dans `docs/CLAUDE_directives_integrales.md`. Autres directives inchangées.

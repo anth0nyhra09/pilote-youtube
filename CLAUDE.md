@@ -125,18 +125,13 @@
    exigences YouTube). En place : avance ; passages jusqu'à 16 h 33 ; un 4e essai après 15 h ; Short retenu non relu à
    15 h remplacé ; message Telegram « Ce soir : prêt ou pas » à 15 h 17.
 
-15. **Parfaite ou elle ne sort pas** (Anthony, 08/12 : « ne jamais sortir une vidéo que tu trouves moyenne ; elle est
-   parfaite ou on ne la sort pas » ; « tu la gardes de côté au cas où gros problème, c'est le plan B » ; « ton rôle est
-   de corriger ça »). Une vidéo moyenne vue par Claude : la corriger ; à défaut la SUPPRIMER tout de suite (directive 17,
-   plus de « mise de côté » ni de plan B) : le pilote refait ce jour. Le code retient toute note finale sous 9/10 et tout texte largement réécrit à la vérification.
-   Corriger dès qu'un souci est vu, AVANT la publication. Anthony (08/12) : « je veux juste un compte rendu comme quoi
-   la vidéo est OK, les intermédiaires je m'en moque » : une ligne « ✅ … : OK » par vidéo, aucun détail des corrections
-   (ils vont dans JOURNAL.md). Pas d'alerte sur les problèmes (08/12 : « pas besoin de
-   m'avertir pour ça car tu corrigeras avant ») ; écrire seulement si une action de sa part est indispensable. Jamais
-   « OK » pour une vidéo qui ne l'est pas.
-   Corriger une image = outil `retoucher` (`commandes/retouche.txt`, voir `commandes/LISEZMOI.md`) : l'ancienne vidéo est
-   remplacée, l'heure prévue est gardée, mais la nouvelle repart en PRIVÉ « en_attente » (11/12) : la revoir puis `valider`.
-   Plus de plan B (Anthony, 09/12, directive 17) : si rien de parfait n'existe à 16 h 47, rien ne sort ce jour-là.
+15. **Parfaite ou elle ne sort pas** (Anthony, 08/12). Vidéo moyenne vue par Claude : la corriger, à défaut la SUPPRIMER tout de
+   suite (directive 17) ; plus de plan B ni de « mise de côté ». Corriger AVANT la publication. Compte rendu à Anthony : une
+   ligne « ✅ … : OK » par vidéo, aucun détail des corrections (elles vont dans JOURNAL.md), aucune alerte sur les problèmes
+   (écrire seulement si une action de sa part est indispensable) ; jamais « OK » pour une vidéo qui ne l'est pas.
+   Corriger une image = outil `retoucher` (`commandes/retouche.txt`, `commandes/LISEZMOI.md`) : l'heure prévue est gardée, la
+   nouvelle vidéo repart en PRIVÉ « en_attente » : la revoir puis `valider`. Seuils de note : directives 20 et 21.
+   (Texte intégral d'origine : `docs/CLAUDE_directives_integrales.md`.)
 
 16. **Contrôle drastique : aucune vidéo ne sort sans la relecture de Claude** (Anthony, 09/12, après le Short Concorde sorti avec
    5 images sans rapport et un faux avion : « une raison de ban de la chaîne et de décrédibilisation »). En code :
@@ -163,12 +158,11 @@
    (libère le jour et, si la vidéo n'est jamais sortie, le sujet), Shorts d'une longue retirée supprimés avec elle, anciennes
    versions d'une retouche retentées (`orphelines`). Plus de plan B ni de « réserve ».
 
-18. **Chaque erreur = audit du code + corrections, dans la même session** (Anthony, 11/12 : « à chaque erreur je veux que
-   tu fasses un audit du code et que tu corriges tout ! À terme tout devra être 100 % fiable dès le début »). Toute vidéo
-   refusée ou retenue (relecture, contrôle, échec) : chercher la CAUSE dans le code (sous-agent en lecture seule), corriger,
-   ajouter le test qui l'aurait arrêtée, simuler, nouvel audit (directive 2), puis JOURNAL.md. Jamais « constat à traiter plus
-   tard ». Le code doit être FERMÉ par défaut : un contrôle en panne, « impossible » ou sous 9/10 = vidéo bloquée AVANT
-   l'envoi sur YouTube, jamais un simple motif pour la relecture.
+18. **Chaque erreur = corriger la CAUSE dans le code, dans la même session** (Anthony, 11/12 : « à terme tout devra être 100 % fiable
+   dès le début »). Vidéo refusée, retenue ou en échec : chercher la cause, corriger, ajouter le test qui l'aurait arrêtée, simuler,
+   journaliser ; jamais « à traiter plus tard ». Code FERMÉ par défaut : contrôle en panne, « impossible » ou note insuffisante =
+   vidéo bloquée AVANT l'envoi sur YouTube. Sous-agent et audit complet : seulement sur demande d'Anthony (directive 19).
+   (Texte intégral d'origine : `docs/CLAUDE_directives_integrales.md`.)
 
 22. **Chaque erreur qui bloque la publication = correction du code** (Anthony, 14/12 : « à chaque erreur qui bloque la
    publication je veux une correction du code pour que le problème qui vient de survenir ne se produise plus »). Dans la
