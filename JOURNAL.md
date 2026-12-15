@@ -182,3 +182,4 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 - 5 tâches actives liées à la chaîne ou au compte : Contrôle des vidéos (14 h 47 et 16 h 47), Short du 15/12 (15 h 30, unique), Bilan hebdo (dim. à mer. 19 h 47), rappel clé cron-job.org (15/11/2027), Récap cours DSCG (hors chaîne, à garder). « Analyse vidIQ du mardi » contredit la directive 25 : suppression acceptée par Anthony, en attente de son accord pour l'outil (le mode automatique a bloqué la suppression). Le fichier `data/vidiq_sujets.json` ne sera plus rafraîchi : `popularite.py` doit se rabattre sur les autres sources.
 - Le bilan hebdo du 14/12 a échoué (quota Claude atteint) alors que celui du 13/12 était fait : sans conséquence.
 - Fiche mémoire du Projet fusionnée (anciennes fiches faits-caches et videos-ia).
+- 15/12 12 h 15 : tâche « Analyse vidIQ du mardi » supprimée sur ordre explicite d'Anthony (directive 25). CLAUDE.md mis à jour.
