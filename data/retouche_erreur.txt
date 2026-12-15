@@ -1,1 +1,0 @@
-LookupError : capture -10 : « guillotine 1977 » ne donne que 0 image(s) libre(s)

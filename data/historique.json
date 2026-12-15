@@ -3384,16 +3384,16 @@
     "duree": 37.572,
     "plans": 16,
     "titre": "La guillotine fonctionnait encore en 1977 ⚔️",
-    "video_id": "O8GsgD7A8dA",
-    "url": "https://youtube.com/shorts/O8GsgD7A8dA",
+    "video_id": "EpY0N4HnkJ4",
+    "url": "https://youtube.com/shorts/EpY0N4HnkJ4",
     "heure_prevue": "2026-12-15T17:30:00Z",
     "controle_claude": {
       "etat": "en_attente",
       "motifs": [
-        "images IA sur un fait réel : relecture de Claude (13/12)"
+        "vidéo retouchée : nouvelle relecture obligatoire"
       ],
-      "dossier": "data/controle_claude/O8GsgD7A8dA",
-      "depuis": "2026-12-15T10:58:19Z"
+      "dossier": "data/controle_claude/EpY0N4HnkJ4",
+      "depuis": "2026-12-15T14:00:02Z"
     },
     "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nTu savais pour 1977 et Star Wars ?",
     "temps_s": 2847,
@@ -3406,7 +3406,15 @@
     "pour_enfants": false,
     "envoi": "uploaded",
     "rejet": null,
-    "stats_le": "2026-12-15T10:58+00:00"
+    "stats_le": "2026-12-15T10:58+00:00",
+    "retouchee_de": "O8GsgD7A8dA",
+    "video_origine": "O8GsgD7A8dA",
+    "retouches": [
+      "plan 6 (plans 6) : Présentation de la guillotine 1792",
+      "plan 8 (plans 8) : machine proposée à l'Assemblée nationale supplice des condamnés guillotine",
+      "plan 10 (plans 10) : guillotine 1977"
+    ],
+    "dossier_avance": "data/controle_claude/EpY0N4HnkJ4"
   },
   {
     "type": "longue",
