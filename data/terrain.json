@@ -1,401 +1,5 @@
 [
  {
-  "date": "2026-12-12",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Vue aérienne d'un aéroport moderne avec des avions, totalement hors sujet pour le hangar de 1898."
- },
- {
-  "date": "2026-12-12",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Doublon exact de l'image 1."
- },
- {
-  "date": "2026-12-12",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Doublon exact de l'image 2."
- },
- {
-  "date": "2026-12-12",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Bâtiment moderne vert, totalement hors sujet pour une ambulance radiologique de 1914."
- },
- {
-  "date": "2026-12-12",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Journal d'époque illustré au lieu de la photo réelle du laboratoire / Musée Curie demandé."
- },
- {
-  "date": "2026-12-12",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → À Paris, le souvenir des travaux de Marie Curie sur la radioactivité reste très présent."
- },
- {
-  "date": "2026-12-12",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Des dossiers liés à son parcours sont aujourd'hui conservés aux Archives nationales."
- },
- {
-  "date": "2026-12-12",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Les recherches menées sur les corps radioactifs nécessitent aujourd'hui des mesures de protection adaptées."
- },
- {
-  "date": "2026-12-12",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Plus d'un siècle après ses recherches de 1898, le rayonnement des corps radioactifs continue d'intriguer."
- },
- {
-  "date": "2026-12-12",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → En cause, le radium 226, un élément fortement radioactif étudié par la scientifique."
- },
- {
-  "date": "2026-12-12",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Dans le corps humain, sa demi-vie biologique est de 900 jours, et de 5,5 ans dans les os."
- },
- {
-  "date": "2026-12-12",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Comment le rayonnement étudié par Marie Curie se distingue-t-il d'une propriété chimique ordinaire ?"
- },
- {
-  "date": "2026-12-12",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Les travaux du couple et de leurs collaborateurs ouvrent la voie à une exploitation industrielle du radium."
- },
- {
-  "date": "2026-12-12",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → La découverte attire l'attention d'acteurs industriels en France."
- },
- {
-  "date": "2026-12-12",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Dans son laboratoire, Marie Curie souffre d'une trop grande exposition aux rayonnements qu'elle étudie depuis 1898."
- },
- {
-  "date": "2026-12-12",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Le radium est alors intégré à des produits du quotidien malgré les risques liés aux rayonnements."
- },
- {
-  "date": "2026-12-12",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Dans les dernières années de sa vie, les mesures de protection sont améliorées dans le laboratoire de Marie Curie."
- },
- {
-  "date": "2026-12-12",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase faux → Le radium 226 reste un élément radioactif qui peut être éliminé biologiquement d'un organisme vivant, avec une demi-vie de 900 jours dans le corps entier."
- },
- {
-  "date": "2026-12-12",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Comment Marie Curie finit-elle dans une sépulture plombée ?"
- },
- {
-  "date": "2026-12-12",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → En 1898, Pierre et Marie Curie découvrent deux éléments, le polonium et le radium."
- },
- {
-  "date": "2026-12-12",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → La danseuse Loïe Fuller leur demande de l'aider à faire un costume phosphorescent au radium, ils refusent."
- },
- {
-  "date": "2026-12-12",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Le 20 avril 1995, son corps est transféré au Panthéon et placé dans une sépulture plombée contre tout risque d'irradiation résiduelle."
- },
- {
-  "date": "2026-12-12",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Mais après la découverte de ses vertus thérapeutiques contre le cancer, le radium est utilisé dans des crèmes rajeunissantes, des cigarettes et des réveils."
- },
- {
-  "date": "2026-12-12",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Puis, le 26 décembre 1898, elle annonce avec Gustave Bémont la découverte du radium."
- },
- {
-  "date": "2026-12-12",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → En France, Marie Curie est la première femme à enseigner à la Sorbonne."
- },
- {
-  "date": "2026-12-12",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Une partie de ses cahiers d'expérience est conservée à la Bibliothèque nationale de France et accessible sous forme numérisée."
- },
- {
-  "date": "2026-12-12",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : "
- },
- {
-  "date": "2026-12-12",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : "
- },
- {
-  "date": "2026-12-12",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : "
- },
- {
-  "date": "2026-12-12",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : "
- },
- {
-  "date": "2026-12-12",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Plaque commémorative textuelle au lieu d'une vue du hangar ou du laboratoire de Marie Curie en 1898."
- },
- {
-  "date": "2026-12-12",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Montre Pierre Curie (M. Curie) et non Marie Curie donnant un cours à la Sorbonne."
- },
- {
-  "date": "2026-12-12",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Panneau didactique moderne d'exposition rempli de texte au lieu de la cérémonie de transfert ou du tombeau au Panthéon."
- },
- {
-  "date": "2026-12-12",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Panneau moderne d'horaires d'ouverture et d'informations pratiques saturé de texte."
- },
- {
-  "date": "2026-12-12",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : La photo montre Pierre Curie seul à son appareil de laboratoire et non Marie Curie."
- },
- {
-  "date": "2026-12-12",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Image hors sujet montrant un squelette d'animal en plastique au lieu de Marie Curie enseignant à la Sorbonne."
- },
- {
-  "date": "2026-12-12",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Promesse du titre non tenue : le texte n'explique jamais la radioactivité actuelle des carnets."
- },
- {
-  "date": "2026-12-12",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Conclusion inadaptée (« lieu célèbre ») pour un récit sur des carnets."
- },
- {
-  "date": "2026-12-12",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Répétition excessive des mêmes portraits et photos de laboratoire."
- },
- {
-  "date": "2026-12-13",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Avant Concorde, traverser l'Atlantique prenait environ huit heures en avion subsonique."
- },
- {
-  "date": "2026-12-13",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Seuls 20 exemplaires sont fabriqués, dont 14 exploités par Air France et British Airways."
- },
- {
-  "date": "2026-12-13",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Après l'accident de juillet 2000, Air France arrête ses vols le 31 mai 2003."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un schéma de parachute et non un dessin technique de l'avion Concorde."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un avion Tupolev Tu-144 de la compagnie Aeroflot au lieu de la signature de l'accord de 1962."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Hors sujet : l'image montre un bâtiment (Hôtel Le Concorde à Québec) au lieu de l'avion Concorde d'Air France."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Hors sujet : l'image montre un immeuble au coucher du soleil au lieu de la silhouette d'un Concorde en vol."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre la fontaine de la Place de la Concorde à Paris au lieu de l'avion supersonique Concorde (erreur d'homonymie)."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre des débris de papier et carton au sol, totalement hors sujet."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre l'intérieur d'un avion gros-porteur moderne au lieu de la cabine étroite (rangées de 2x2 sièges) du Concorde."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un Tupolev Tu-144 (l'avion supersonique soviétique reconnaissable à sa livrée Aeroflot à bande bleue au musée de Sinsheim) et non un Concorde."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "La capture 16 utilise exactement la même image que la capture 15 à la suite."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "La capture 12 montre un intérieur d’avion commercial moderne avec des sièges récents, non conforme à la cabine historique du Concorde (hors sujet)."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "La capture 10 est un doublon exact de l'image du cockpit de la capture 2."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Trop de captures d'ambiance / hors sujet au total par rapport au ratio maximal de 1 pour 6."
- },
- {
-  "date": "2026-12-13",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Pourquoi le plus ancien concours de beauté au monde est-il un succès d'audience ?"
- },
- {
-  "date": "2026-12-13",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Depuis le 31 décembre 1986, TF1 diffuse l'élection en direct chaque année."
- },
- {
-  "date": "2026-12-13",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Le concours est réservé aux Françaises de plus de 18 ans mesurant au moins 1,70 m."
- },
- {
-  "date": "2026-12-13",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Geneviève de Fontenay a présidé le comité Miss France de 1981 à 2010."
- },
- {
-  "date": "2026-12-13",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase faux → En 2022, JKN rachète l'organisation Miss Univers pour 14 millions de dollars."
- },
- {
-  "date": "2026-12-13",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Le 6 décembre 2025, le Zénith d'Amiens accueille l'élection de Miss France 2026."
- },
- {
-  "date": "2026-12-13",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Depuis le 31 décembre 1986, la télévision diffuse l'élection en direct chaque année."
- },
- {
-  "date": "2026-12-13",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → À 28 ans, R'Bonney Gabriel gagne avec une couronne estimée à 5 millions de dollars."
- },
- {
-  "date": "2026-12-13",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → En 1920, le concours Miss France a été fondé sous le titre de La plus belle femme de France."
- },
- {
-  "date": "2026-12-13",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Après 1 500 mètres de course, l'appareil se cabre avec une assiette de dix degrés sans actionner son nez articulé."
- },
- {
-  "date": "2026-12-13",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Le projet coûte des milliards et les 200 options d'achat initiales restent des prévisions incertaines."
- },
- {
-  "date": "2026-12-13",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → L'énorme consommation de carburant menace déjà la future rentabilité de son exploitation commerciale."
- },
- {
   "date": "2026-12-13",
   "agent": "verificateur",
   "type": "longue",
@@ -1798,5 +1402,401 @@
   "agent": "controle_voix",
   "type": "longue",
   "remarque": "Accélération anormale et brutale de la vitesse de lecture à partir de 01:31 jusqu'à la fin de l'audio (effet accéléré / glitch de débit, totalement contraire au rythme posé de docu"
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Au rond-point du Petit-Clamart, des tirs appuyés visent le véhicule présidentiel."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Le couple présidentiel échappe de peu aux tirs qui traversent l'habitacle."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Malgré la violence de l'assaut, le Général et son épouse sortent indemnes de l'embuscade."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Cet attentat manqué marque un tournant majeur pour la Cinquième République."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → À la suite de cette attaque, de Gaulle fait adopter l'élection du président au suffrage direct."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Le 28 octobre 1962, de Gaulle fait approuver par référendum sa réforme constitutionnelle."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → En 1978, le rachat de Chrysler Europe plonge Peugeot dans une crise majeure."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → La marque Talbot voit alors son avenir menacé sur le site industriel de Poissy."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Le modèle devient la voiture la plus vendue en France dès 1984 et 1985."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → L'histoire de la 205 débute en réalité dès 1977 sous le nom de code M24."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Le chef du projet M24, Gérard Welter, s'oppose d'abord à ses propositions graphiques."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Gérard Godfroy décide de finaliser seul sa maquette en dehors de ses heures de travail."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → La Peugeot 205 totalise plus de 5,2 millions d'exemplaires produits jusqu'au 31 décembre 1998."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → La Peugeot 205 totalise plus de 5,2 millions d'exemplaires produits entre son lancement en 1983 et la fin de sa production."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_voix",
+  "type": "longue",
+  "remarque": "Le mot 'strictly' a été remplacé par 'strictement' à 01:57."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Images hors sujet : publicités, voiture ancienne ou bâtiment moderne."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Montre des Austin Seven de 1933 au lieu de Peugeot."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Montre des voitures de série, pas les croquis du projet M24."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Montre des modèles Peugeot anciens (203, 204) hors sujet."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : "
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : "
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Voiture modifiée avec kit carrosserie non conforme à l'origine."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Peugeot 404 au lieu de la 205 commerciale demandée."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Ford RS200 et Peugeot 504 sont hors sujet."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Modèles de compétition montrés au lieu de la version route."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : L'Evo 2 montrée est anachronique pour la victoire de 1984."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Livrées rallye montrées au lieu de la livrée Pioneer jaune."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : La voiture présentée est un coupé sportif bas à moteur central (type Maserati/De Tomaso) au lieu de la Peugeot 205 attendue."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Portrait IA remplaçant une personne réelle nommée (Gérard Welter)."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : La maquette ne respecte pas les lignes caractéristiques de la Peugeot 205 (trop arrondie, allure de concept-car moderne)."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Le prototype montré ressemble à une Porsche 911 ou un coupé sportif, sans rapport avec le design de la Peugeot 205."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : La voiture argentée à droite est une citadine moderne (type Daewoo/Chevrolet) et non une Peugeot 205 de 1983."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : La voiture est une création IA dont le design (phares, calandre) n'est pas fidèle à la Peugeot 205 réelle."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : L'intention demande le moteur XUD7, les images montrent l'extérieur."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : L'intention demande un pistolet de carburant, absent des propositions."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : L'intention demande un gros plan sur des mains, non proposé."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : L'intention demande l'intensité du Groupe B, images de série uniquement."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : L'intention demande le châssis tubulaire, absent des visuels proposés."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : L'intention demande la version T16 de route, absente ici."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucune image ne montre l'accélération de la production industrielle."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucun visuel ne montre une ligne de production d'usine."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Le sujet est Gérard Welter, absent de ces photos."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucune maquette à l'échelle 1/5ème n'est visible ici."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucun prototype de 1981 n'est présent dans les propositions."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucun rapport visuel avec un déclic ou une usine arrêtée."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Montre une seule voiture de rallye au lieu d'un parking d'usine."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Voiture seule sur un trottoir, n'illustre pas un rassemblement Youngtimer."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : "
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : "
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : "
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : "
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : "
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : "
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : "
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : "
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : "
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : "
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : "
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : "
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_final_long",
+  "type": "longue",
+  "remarque": "Nombreuses répétitions de plans consécutifs (11/12, 23/24, 25/26, 45/46, 54/55, 56/57, 58/59)."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_final_long",
+  "type": "longue",
+  "remarque": "Texte parasite et anachronique 'L'ARGUS 2022' sur la capture 56."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_final_long",
+  "type": "longue",
+  "remarque": "Capture 27 montre une ligne de montage de Peugeot 206 (anachronisme pour 1983)."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_final_long",
+  "type": "longue",
+  "remarque": "Capture 28 est un paysage routier flou sans rapport direct avec le sujet."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_final_long",
+  "type": "longue",
+  "remarque": "Nombreuses répétitions de plans identiques (12, 24, 26, 28, 54, 57, 59)"
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_final_long",
+  "type": "longue",
+  "remarque": "Anachronisme majeur sur la capture 56 : mention 'L'ARGUS 2022' dans un contexte historique de 1983"
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_final_long",
+  "type": "longue",
+  "remarque": "Capture 45 hors-sujet : élément architectural en pierre sans lien avec l'industrie automobile"
  }
 ]
