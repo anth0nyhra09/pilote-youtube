@@ -3607,7 +3607,7 @@
     "type": "short",
     "date": "2026-12-16",
     "heure": "15:31",
-    "statut": "bloquee",
+    "statut": "fabriquee",
     "jour_utc": "2026-12-16",
     "pour": "2026-12-16",
     "format": "avant_apres",
@@ -3628,6 +3628,18 @@
     "titre": "Château de Versailles : la vérité crasseuse",
     "raison": "contrôle final IA impossible; contrôle final sans note; contrôle IA impossible (quota)",
     "temps_s": 1284,
-    "neurones": 29
+    "neurones": 29,
+    "video_id": "2IuZlSH0rMg",
+    "url": "https://youtube.com/shorts/2IuZlSH0rMg",
+    "repechee": true,
+    "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nTu serais resté vivre ici ?",
+    "controle_claude": {
+      "etat": "en_attente",
+      "motifs": [
+        "repêchée après blocage : contrôle final IA impossible; contrôle final sans note; contrôle IA impossible (quota)"
+      ],
+      "dossier": "data/controle_claude/2IuZlSH0rMg",
+      "depuis": "2026-12-16T17:36:46Z"
+    }
   }
 ]
