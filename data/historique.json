@@ -3629,8 +3629,8 @@
     "raison": "contrôle final IA impossible; contrôle final sans note; contrôle IA impossible (quota)",
     "temps_s": 1284,
     "neurones": 29,
-    "video_id": "gmVKQEjtd-c",
-    "url": "https://youtube.com/shorts/gmVKQEjtd-c",
+    "video_id": "DKZB4FkI86Q",
+    "url": "https://youtube.com/shorts/DKZB4FkI86Q",
     "repechee": true,
     "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nTu serais resté vivre ici ?",
     "controle_claude": {
@@ -3638,17 +3638,20 @@
       "motifs": [
         "vidéo retouchée : nouvelle relecture obligatoire"
       ],
-      "dossier": "data/controle_claude/gmVKQEjtd-c",
-      "depuis": "2026-12-16T17:39:46Z"
+      "dossier": "data/controle_claude/DKZB4FkI86Q",
+      "depuis": "2026-12-16T17:50:50Z"
     },
-    "retouchee_de": "2IuZlSH0rMg",
+    "retouchee_de": "gmVKQEjtd-c",
     "video_origine": "2IuZlSH0rMg",
     "retouches": [
       "plan 5 (plans 5) : Versailles 1668 Pierre Patel",
       "plan 6 (plans 6) : Louis XIV Rigaud portrait",
+      "plan 12 (plans 12) : Versailles octobre 1789 marche des femmes",
+      "plan 5 (plans 5) : Versailles 1668 Pierre Patel",
+      "plan 6 (plans 6) : Château de Versailles cour de marbre",
       "plan 12 (plans 12) : Versailles octobre 1789 marche des femmes"
     ],
     "heure_prevue": null,
-    "dossier_avance": "data/controle_claude/gmVKQEjtd-c"
+    "dossier_avance": "data/controle_claude/DKZB4FkI86Q"
   }
 ]
