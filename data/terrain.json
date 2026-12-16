@@ -3,72 +3,6 @@
   "date": "2026-12-13",
   "agent": "controle_medias",
   "type": "longue",
-  "remarque": "plan sans image valable : Aucune image ne montre le choc pétrolier de 1973."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Plans hors sujet pour illustrer la crise du pétrole."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucun plan ne montre les réchauffeurs en plein vol."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Montre Londres-Heathrow au lieu de Paris-Charles-de-Gaulle."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Ne montre pas le DC-10 mentionné dans le texte."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucun plan n'illustre la lamelle métallique perdue."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucune proposition ne montre l'appareil décollant ou roulant."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucun plan ne montre le décollage ou la cabrée."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucune proposition ne montre l'envol du supersonique."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucune image ne correspond au décollage de l'appareil."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucune image de diplomates ni de célébration officielle."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_medias",
-  "type": "longue",
   "remarque": "plan sans image valable : Aucune proposition n'illustre les options d'achat commerciales."
  },
  {
@@ -1798,5 +1732,71 @@
   "agent": "controle_final",
   "type": "short",
   "remarque": "Proportion de plans d'ambiance trop élevée par rapport au sujet principal."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Lien non évident entre une peinture de plafond baroque et l'expulsion de la famille royale en 1789."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Photo contemporaine du Grand Canal créant un anachronisme avec le sujet des travaux de 1680."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre une gravure de foule au lieu du registre d'archives spécifié dans le sujet."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Répétition consécutive du portrait de Louis XIV."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image est une vue générale et ne montre pas le départ du carrosse royal de 1789."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Anachronisme : présence de touristes et barques modernes pour illustrer les travaux de 1680."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un plan de jardin au lieu d'un registre manuscrit des Archives Nationales."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Anachronisme : présence de touristes et signalétique moderne pour un contexte de 1682."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Hors-sujet : simple vue d'un bassin moderne sans lien visuel avec l'émeute de 1789."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Anachronisme : touristes contemporains visibles pour illustrer la Révolution française."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Hors-sujet : l'image montre une cour de bâtiment au lieu du registre d'archives demandé."
  }
 ]
