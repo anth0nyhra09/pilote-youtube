@@ -1,6 +1,6 @@
-video=2IuZlSH0rMg
+video=gmVKQEjtd-c
 run=49820570050
 artefact=video-138
 plan=5 | Versailles 1668 Pierre Patel | 1
-plan=6 | Louis XIV Rigaud portrait | 1
+plan=6 | Louis XIV manteau du sacre 1701 Louvre | 1
 plan=12 | Versailles octobre 1789 marche des femmes | 1
