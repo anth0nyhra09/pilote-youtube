@@ -145,10 +145,11 @@ def ecrire_dossier(entree: dict, motifs: list[str], *, meta: dict, voix_off, vid
     (dossier / "voix_off.txt").write_text(texte, encoding="utf-8")
     try:  # plans.txt : numéro et début de chaque plan, pour la ligne « plan=N » de l'outil retoucher
         if plans is None and video and (Path(video).parent / "montage_final.json").exists():
-            plans = json.loads((Path(video).parent / "montage_final.json").read_text(encoding="utf-8")).get("plans")
+            brut = json.loads((Path(video).parent / "montage_final.json").read_text(encoding="utf-8"))
+            plans = brut.get("plans") if isinstance(brut, dict) else brut  # 16/12 : une longue y écrit une liste
         if plans:
             (dossier / "plans.txt").write_text(numeros_de_plans(plans), encoding="utf-8")
-    except (OSError, ValueError) as e:
+    except (OSError, ValueError, AttributeError, TypeError) as e:
         log(f"  ! numéros de plans non écrits : {str(e)[:100]}")
     if miniature and Path(miniature).exists():
         shutil.copy(miniature, dossier / "miniature.jpg")

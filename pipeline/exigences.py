@@ -152,6 +152,27 @@ def depannage(cfg: dict | None) -> bool:
     return bool(jour) and jour == dt.datetime.now(ZoneInfo("Europe/Paris")).date().isoformat()
 
 
+def confier_a_claude(cfg: dict | None, yt) -> bool:
+    """16/12 (Anthony : « ton rôle est de corriger les vidéos produites puis de les publier, pas de les refuser en boucle ») :
+    un Short fabriqué mais bloqué part en PRIVÉ, en attente de Claude, qui le corrige puis le valide."""
+    cfg = cfg or {}
+    return bool(yt and (cfg.get("publication") or {}).get("publier")
+                and (cfg.get("controle_publication") or {}).get("short_bloque_a_corriger"))
+
+
+def plan_b_claude(fichier, jour: dt.date | None = None) -> bool:
+    """16/12 (Anthony : « même avec des quotas Gemini vides tu trouves un plan B ») : Claude a écrit et vérifié le texte du
+    Short (`script_claude` encore valable) → les autres agents peuvent passer en modèles légers, relecture obligatoire."""
+    import json
+
+    jour = jour or dt.datetime.now(ZoneInfo("Europe/Paris")).date()
+    try:
+        s = json.loads(fichier.read_text(encoding="utf-8")).get("short") or {}
+    except (OSError, ValueError, AttributeError):
+        return False
+    return bool((s.get("script_claude") or {}).get("phrases")) and str(s.get("jusqu_au") or "") >= jour.isoformat()
+
+
 def motifs_retenue(cfg: dict | None, date_jour: str, qa: dict | None, monet: dict | None, faits: dict | None, *,
                    longue: bool, phrases: list[str] | None = None) -> list[str]:
     """Raisons de garder la vidéo en PRIVÉ jusqu'au contrôle de Claude. Liste vide = elle peut sortir."""

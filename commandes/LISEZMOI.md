@@ -23,3 +23,6 @@ Règle d'Anthony (09/12) : une vidéo est corrigeable (on la corrige avant sa so
 en privé hors programme d'avance. `data/corrections.json` : `{"video_id": "…", "statut": "supprimer", "note": "…"}` puis outil
 `corriger` supprime la vidéo (privée seulement) et libère son jour ; `"statut": "prive"` reste un retrait d'URGENCE d'une vidéo
 déjà en ligne, à suivre aussitôt d'une correction (`retoucher`) ou d'une suppression.
+
+Repêcher une vidéo bloquée ou supprimée (16/12, directive 26) : `retouche.txt` = `repecher=1`, `run=…`, `artefact=video-…`, puis
+`retoucher` dans `outil.txt`. Elle est renvoyée en privé « en_attente » : la relire, la retoucher, puis `controle-claude`.

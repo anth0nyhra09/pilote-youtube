@@ -123,7 +123,8 @@ class Pilote:
         if deja:
             log(f"  budget images du jour : {deja:.0f} neurones déjà utilisés, {max(0.0, plafond):.0f} disponibles")
         self.gemini = Gemini(cfg, self.compteur)
-        if self.type_video == "short" and exigences.depannage(cfg):
+        if self.type_video == "short" and (exigences.depannage(cfg)
+                                           or exigences.plan_b_claude(DATA / "sujets_forces.json")):
             self.gemini.depannage = True
             self.gemini.morts.add("gemini-4-hydrogen")  # 14/12 : 2 × 300 s sans réponse, l'heure presse
         self.creneau_courant = 0
@@ -1580,9 +1581,12 @@ class Pilote:
                 # 11/12 (directive 18) : un contrôle en panne ou imparfait BLOQUE avant l'envoi (plus de « motif »)
                 bloque = exigences.motifs_bloquants(self.cfg, qa, None, self.faits, longue=False,
                                                     phrases=script.get("phrases"), alertes=self.alertes)
-                if not qa.get("publier", True) or bloque:
-                    entree["statut"] = "bloquee"
+                a_corriger = not qa.get("publier", True) or bool(bloque)
+                if a_corriger:
                     entree["raison"] = "; ".join(bloque + [str(x) for x in qa.get("problemes") or []])[:300]
+                # 16/12 (Anthony) : un Short fabriqué n'est plus jeté : envoyé en privé, Claude le corrige et le valide
+                if a_corriger and not exigences.confier_a_claude(self.cfg, self.yt):
+                    entree["statut"] = "bloquee"
                     log(f"  ✋ vidéo bloquée avant l'envoi, non publiée : {entree['raison']}")
                 elif not self.cfg["publication"]["publier"] or not self.yt:
                     entree["statut"] = "fabriquee"
@@ -1593,6 +1597,10 @@ class Pilote:
                     motifs = sensibles.detecter(self.cfg, entree.get("sujet"), meta, script) + exigences.motifs_retenue(
                         self.cfg, entree["pour"], qa, None, self.faits, longue=False,
                         phrases=script.get("phrases"))
+                    if a_corriger:
+                        motifs.insert(0, f"à corriger par Claude : {entree['raison'] or 'avis défavorable du contrôle final'}")
+                    if self.gemini.depannage:
+                        motifs.append("plan B (modèles légers) : relecture de Claude obligatoire")
                     if sujet.get("script_claude"):
                         motifs.append("texte fourni par Claude : relecture")
                     if getattr(self, "sujet_date", False) and any(x.get("genre") == "ia" for x in montrees):

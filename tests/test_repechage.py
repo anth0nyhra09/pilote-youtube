@@ -41,4 +41,10 @@ with tempfile.TemporaryDirectory() as t:
         raise SystemExit("double envoi accepté")
     except LookupError:
         assert len(YT.envois) == 1
+    # vidéo refusée puis SUPPRIMÉE de YouTube : repêchable aussi tant que l'artefact existe
+    sup = {**base, "statut": "reserve", "video_id": "VIEILLE", "supprimee": "2026-12-16T16:00:00Z", "a_supprimer": True,
+           "verrouillee": True, "controle_claude": {"etat": "refuse"}}
+    h2 = retouche.repecher(Path(t), [sup], YT())
+    assert h2["video_id"] == "REPECHE" and h2["video_origine"] == "VIEILLE" and sensibles.en_attente(h2)
+    assert not h2.get("supprimee") and not h2.get("a_supprimer")
 print("OK repêchage")

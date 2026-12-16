@@ -478,6 +478,7 @@ controle_publication:
   # images ou de la monétisation impossible, phrase molle : la vidéo est BLOQUÉE avant l'envoi (aucun quota YouTube
   # gaspillé, le pilote refait le jour), au lieu d'être envoyée en privé pour une relecture qui la refuserait.
   bloquer_avant_envoi: true
+  short_bloque_a_corriger: true     # 16/12 (Anthony) : un Short fabriqué mais bloqué part en privé, Claude le corrige et le valide
   note_minimale: 8                  # 12/12 (Anthony) : 9 → 8 (sans effet tant que la ligne suivante est à true)
   # 13/12 (Anthony : revenir aux réglages du début décembre, avec contrôle et réparation) : note, phrase vague, voix
   # moyenne ne bloquent plus ; on répare. Bloquent encore : contrôle en panne, « publier: false », fait non confirmé,

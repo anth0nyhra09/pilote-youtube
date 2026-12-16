@@ -14,3 +14,5 @@ CONTRÔLE DRASTIQUE (09/12, Short Concorde sorti avec des images sans rapport et
 
 Réponds en JSON :
 {"rejets": [{"index": <numéro>, "raison": "...", "prompt_corrige": "<prompt anglais complet corrigé qui évite le défaut (pour une vraie vidéo rejetée : le prompt de l'image IA qui la remplacera)>"}]}
+
+Personne nommée (16/12, Short Versailles : le Grand Dauphin montré pour Louis XIV) : un portrait ne montre QUE la personne nommée dans la phrase. Lire le nom dans le titre du fichier ou le crédit : fils, père, homonyme ou autre règne = image fausse. Au moindre doute, préférer le lieu ou l'événement.

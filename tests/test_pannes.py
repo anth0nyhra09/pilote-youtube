@@ -115,15 +115,15 @@ def teaser_trop_vieux():
 
 
 def short_sans_stock_sans_gemini():
-    """11/12 (directive 18) : le Short simulé est d'époque (Notre-Dame 1163) = photos Commons seules (directive 11).
-    Sans aucune banque d'images, il n'y a donc rien de vrai à montrer : arrêt franc AVANT le rendu (avant le 10/12 :
-    images IA de remplacement). La voix de secours est testée par longue_pannes et tests/test_voix.py."""
+    """Short d'époque sans aucune banque d'images ni voix Gemini. Depuis le 13/12 (directive 21) les images IA sont
+    rétablies sur les sujets datés : le Short se fabrique (puis attend Claude) ; sans aucun visuel, arrêt franc."""
     try:
         r, d = lancer("short_pannes", False, pannes="medias,voix")
     except RuntimeError as e:
-        assert "images" in str(e), e
-        return f"Short d'époque sans aucune archive : arrêt franc ({str(e)[:50]})"
-    raise AssertionError(f"Short d'époque monté sans archives : {r}")
+        assert "images" in str(e) or "visuel" in str(e), e
+        return f"Short d'époque sans aucun visuel : arrêt franc ({str(e)[:50]})"
+    assert r.get("statut") == "test", r
+    return "Short d'époque sans archive ni voix Gemini : fabriqué en plan B"
 
 
 def short_sans_images_ia():

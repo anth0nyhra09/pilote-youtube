@@ -182,6 +182,18 @@
 
 25. **vidIQ = production seulement** (Anthony, 15/12 : « nous avons de nouveau quota vidIQ, je ne veux pas l'épuiser inutilement »). N'appeler vidIQ que pour PRODUIRE (génération vidéo, voix, miniature…), jamais pour répondre à une question, faire de la recherche, de l'analyse ou un bilan : ne pas baser les réponses sur vidIQ. Valable partout (conversations, tâches programmées, bilans). Prime sur toute consigne qui prévoit une recherche vidIQ.
 
+26. **Corriger et publier, ne pas refuser en boucle. Un Short par jour, quoi qu'il arrive** (Anthony, 16/12 : « ton rôle est
+   de corriger les vidéos produites puis de les publier » ; « même avec des quotas Gemini vides tu trouves un plan B viable »).
+   Prime sur 15, 17, 18, 21b et sur « arrêt en silence » quand le Short du jour manque. Dans l'ordre :
+   (a) Short fabriqué mais bloqué : il part seul en privé « en_attente » (`short_bloque_a_corriger`) → relire, `retoucher`, `valider`.
+   (b) Vidéo déjà bloquée sans identifiant, ou refusée et **supprimée** (artefact gardé 10 jours) : `commandes/retouche.txt` =
+   `repecher=1`, `run=<run Pilote>`, `artefact=video-<n°>`, outil `retoucher` → elle revient en privé « en_attente » → relire,
+   retoucher, `valider` (`"maintenant": true` si son heure est passée).
+   (c) Rien de fabriqué : écrire le texte vérifié (`script_claude`, `jusqu_au` = aujourd'hui), `short forcer` : tant que ce texte est
+   valable, le Short passe en modèles légers et voix de secours (plan B, `exigences.plan_b_claude`), relecture obligatoire.
+   (d) Dans la même session : corriger la cause (code ou prompt) pour que la vidéo suivante soit bonne dès sa création.
+   Rien ne sort sans avoir vu toutes les images et vérifié chaque phrase ; directive 12 (sujets sensibles) inchangée.
+
 ## Règles de travail
 - Tests en simulation : `PILOTE_MOCK=1 python main.py test`, `test-longue`, `python tests/test_pannes.py` ; les autres
   `tests/test_*.py` se lancent sans la variable. **Une seule exécution à la fois.** Vérifier `git status` : la

@@ -20,3 +20,5 @@ CONTRÔLE DRASTIQUE (09/12 : un Short « Concorde » est sorti avec une femme qu
 - Un objet, véhicule, avion, navire, monument ou arme RÉEL dessiné par IA (forme impossible, ailes ou moteurs qui ne ressemblent pas à l'original, aspect de vaisseau spatial, de jouet ou de maquette) est fautif : seule une vraie photo d'archive est acceptable. En cas de doute sur la fidélité : fautive.
 - Texte : une phrase vague (« peut parfois », « de manière exceptionnelle », « s'est déroulé avec succès »), sans fait précis, ou qui se contredit, fait baisser la note à 6 au plus.
 - Tu n'as pas le droit d'écrire « RAS » : sans une description dans "par_capture" pour CHAQUE capture numérotée, ta réponse est invalide.
+
+Personne nommée (16/12, Short Versailles : le Grand Dauphin montré pour Louis XIV) : un portrait ne montre QUE la personne nommée dans la phrase. Lire le nom dans le titre du fichier ou le crédit : fils, père, homonyme ou autre règne = image fausse. Au moindre doute, préférer le lieu ou l'événement.

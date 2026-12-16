@@ -156,7 +156,7 @@ def repecher(racine: Path, histo: list[dict], yt, cfg: dict | None = None) -> di
     for f in sorted(racine.rglob("resume.json")):
         resume = json.loads(f.read_text(encoding="utf-8"))
         mp4 = next(iter(sorted(f.parent.glob("20*.mp4"))), None)
-        h = next((x for x in histo if x.get("statut") == "bloquee" and not x.get("video_id")
+        h = next((x for x in histo if (x.get("supprimee") or (x.get("statut") == "bloquee" and not x.get("video_id")))
                   and _meme_fabrication(resume, x)), None)
         if mp4 and h:
             break
@@ -167,6 +167,10 @@ def repecher(racine: Path, histo: list[dict], yt, cfg: dict | None = None) -> di
     vid = yt.televerser(mp4, meta, None, garder_prive=True)
     if not vid:
         raise RuntimeError("envoi YouTube de la vidéo repêchée raté")
+    if h.get("video_id"):  # vidéo déjà supprimée de YouTube : l'ancien identifiant sert à retrouver son fichier d'origine
+        h["video_origine"] = h.get("video_origine") or h["video_id"]
+    for cle in ("supprimee", "a_supprimer", "verrouillee", "publication"):
+        h.pop(cle, None)
     h.update(video_id=vid, url=f"https://youtube.com/shorts/{vid}", statut="fabriquee", repechee=True,
              commentaire_en_attente=meta.get("commentaire"))
     sensibles.mettre_en_attente(cfg, h, [f"repêchée après blocage : {h.get('raison') or 'sans raison notée'}"],
