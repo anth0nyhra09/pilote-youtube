@@ -1,7 +1,3 @@
-video=EpY0N4HnkJ4
-run=49515618373
-artefact=video-127
-plan=7 | guillotine Révolution française exécution gravure | 3
-plan=8 | machine proposée à l'Assemblée nationale supplice des condamnés guillotine | 1
-plan=9 | Présentation de la guillotine 1792 | 1
-plan=11 | guillotine abolition 1981 Badinter | 3
+repecher=1
+run=49820570050
+artefact=video-138

@@ -493,6 +493,13 @@ def cmd_retoucher() -> int:
     texte = Path("commandes/retouche.txt").read_text(encoding="utf-8")
     if any(x.strip().lower().startswith("apercu=") for x in texte.splitlines()):
         return retouche.apercu(texte, SORTIE / "reprise")  # 09/12 : voir la planche d'une vidéo déjà en ligne
+    if any(x.strip().lower().startswith("repecher=") for x in texte.splitlines()):  # 16/12 : Short bloqué → relecture
+        from pipeline.youtube import YouTube
+
+        histo = charger_historique()
+        retouche.repecher(SORTIE / "reprise", histo, YouTube(), load_config())
+        sauver_historique(histo)
+        return 0
     cmd = retouche.lire_commande(texte)
     yt = None
     if not mock_mode():

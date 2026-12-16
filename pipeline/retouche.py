@@ -124,17 +124,55 @@ def lire_commande(texte: str) -> dict:
     return cmd
 
 
-def trouver_origine(racine: Path, video_id: str) -> Path:
+def trouver_origine(racine: Path, video_id: str, entree: dict | None = None) -> Path:
     """Dossier d'un run (celui qui contient resume.json) dont la vidéo porte cet identifiant."""
     import json
 
     for f in sorted(racine.rglob("resume.json")):
         try:
-            if json.loads(f.read_text(encoding="utf-8")).get("video_id") == video_id:
-                return f.parent
+            resume = json.loads(f.read_text(encoding="utf-8"))
         except ValueError:
             continue
+        if resume.get("video_id") == video_id:
+            return f.parent
+        if entree and entree.get("repechee") and not resume.get("video_id") and _meme_fabrication(resume, entree):
+            return f.parent  # 16/12 : vidéo repêchée, son resume.json date d'avant l'envoi
     raise FileNotFoundError(f"vidéo {video_id} introuvable dans {racine} (artefact expiré ou mauvais run ?)")
+
+
+def _meme_fabrication(resume: dict, h: dict) -> bool:
+    return all(resume.get(k) and resume.get(k) == h.get(k) for k in ("type", "date", "heure", "titre"))
+
+
+def repecher(racine: Path, histo: list[dict], yt, cfg: dict | None = None) -> dict:
+    """16/12 (Anthony : « ton rôle est de corriger les vidéos produites puis de les publier, pas de les refuser en boucle ») :
+    commandes/retouche.txt avec `repecher=1`, `run=`, `artefact=`. La vidéo fabriquée puis bloquée est envoyée en PRIVÉ, sans
+    date, en attente de Claude : il la relit, la retouche si besoin, puis la valide."""
+    import json
+
+    from . import sensibles
+    from .config import log
+
+    for f in sorted(racine.rglob("resume.json")):
+        resume = json.loads(f.read_text(encoding="utf-8"))
+        mp4 = next(iter(sorted(f.parent.glob("20*.mp4"))), None)
+        h = next((x for x in histo if x.get("statut") == "bloquee" and not x.get("video_id")
+                  and _meme_fabrication(resume, x)), None)
+        if mp4 and h:
+            break
+    else:
+        raise LookupError(f"aucune vidéo bloquée (mp4 + ligne d'historique sans identifiant) dans {racine}")
+    lire = lambda nom: json.loads((f.parent / nom).read_text(encoding="utf-8"))  # noqa: E731
+    meta, script = lire("textes.json"), lire("script.json")
+    vid = yt.televerser(mp4, meta, None, garder_prive=True)
+    if not vid:
+        raise RuntimeError("envoi YouTube de la vidéo repêchée raté")
+    h.update(video_id=vid, url=f"https://youtube.com/shorts/{vid}", statut="fabriquee", repechee=True,
+             commentaire_en_attente=meta.get("commentaire"))
+    sensibles.mettre_en_attente(cfg, h, [f"repêchée après blocage : {h.get('raison') or 'sans raison notée'}"],
+                                meta=meta, voix_off=script, video=mp4)
+    log(f"  🛟 vidéo bloquée repêchée en privé : {vid}")
+    return h
 
 
 def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, chercher=None, maintenant=None) -> dict:
@@ -153,7 +191,7 @@ def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, che
     origine = None  # déjà retouchée une fois : l'artefact d'origine porte l'identifiant de la toute première vidéo
     for essai in (ancien, entree.get("video_origine"), entree.get("retouchee_de")):
         try:
-            origine = trouver_origine(racine, essai) if essai else None
+            origine = trouver_origine(racine, essai, entree) if essai else None
         except FileNotFoundError:
             origine = None
         if origine:

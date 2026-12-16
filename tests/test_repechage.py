@@ -1,0 +1,44 @@
+"""16/12 (Anthony : « ton rôle est de corriger les vidéos produites puis de les publier, pas de les refuser en boucle ») :
+un Short fabriqué puis bloqué est repêché depuis l'artefact de son run : envoyé en PRIVÉ, en attente de Claude, retouchable."""
+import json
+import os
+import sys
+import tempfile
+from pathlib import Path
+
+os.environ["PILOTE_MOCK"] = "1"
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from pipeline import retouche, sensibles  # noqa: E402
+
+
+class YT:
+    envois: list = []
+
+    def televerser(self, mp4, meta, publier_a, garder_prive=False):
+        self.envois.append((meta["titre"], publier_a, garder_prive))
+        return "REPECHE"
+
+
+sensibles.ecrire_dossier = lambda entree, motifs, **k: {"cree_le": "2026-12-16T18:00:00Z"}
+with tempfile.TemporaryDirectory() as t:
+    o = Path(t) / "run"
+    o.mkdir()
+    base = {"type": "short", "date": "2026-12-16", "heure": "15:31", "titre": "Versailles", "statut": "bloquee"}
+    (o / "resume.json").write_text(json.dumps(base), encoding="utf-8")
+    (o / "2026-12-16_avant_apres.mp4").write_bytes(b"x")
+    (o / "textes.json").write_text(json.dumps({"titre": "Versailles", "description": "d"}), encoding="utf-8")
+    (o / "script.json").write_text(json.dumps({"phrases": ["Une phrase."]}), encoding="utf-8")
+    matin = {**base, "heure": "10:30", "titre": "Autre"}
+    histo = [matin, {**base, "raison": "contrôle final IA impossible"}]
+    h = retouche.repecher(Path(t), histo, YT())
+    assert h is histo[1] and "video_id" not in matin
+    assert YT.envois == [("Versailles", None, True)], YT.envois  # privé, sans date : rien ne sort sans Claude
+    assert h["video_id"] == "REPECHE" and h["statut"] == "fabriquee" and sensibles.en_attente(h)
+    assert not h.get("publication")
+    assert retouche.trouver_origine(Path(t), "AUTRE_ID", h) == o  # l'outil retoucher retrouve son fichier d'origine
+    try:
+        retouche.repecher(Path(t), histo, YT())
+        raise SystemExit("double envoi accepté")
+    except LookupError:
+        assert len(YT.envois) == 1
+print("OK repêchage")
