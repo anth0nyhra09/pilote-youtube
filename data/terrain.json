@@ -1,102 +1,6 @@
 [
  {
   "date": "2026-12-13",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Le pilote d'essai André Turcat déclare à la sortie : « La machine vole, et je peux ajouter qu’elle vole bien ! »"
- },
- {
-  "date": "2026-12-13",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Le Tupolev Tu-144 ne transportera finalement des passagers réguliers que pendant quelques mois."
- },
- {
-  "date": "2026-12-13",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Même la compagnie américaine Braniff est contrainte d'exploiter l'appareil à vitesse subsonique sur ses liaisons intérieures."
- },
- {
-  "date": "2026-12-13",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → L'unique accident majeur de juillet 2000 entraîne la mort de 113 personnes et précipite son déclin."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Gravure d'un boulevard parisien totalement hors sujet."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Photos récentes de musée au lieu d'archives de 1976."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Hôtel homonyme ou mémorial au lieu de l'avion en vol."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Gros plans d'un avion exposé, sans rapport avec le crash."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Hôtel à Québec totalement hors sujet malgré le nom identique."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Photos de musée moderne au lieu de la foule."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Vues modernes d'un musée sans caméras de télévision."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Appareils statiques au sol, aucun décollage visible."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Détail de roue ou lettre manuscrite sans pertinence."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Stylos publicitaires modernes hors sujet sur les coûts."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Touristes modernes devant un musée, anachronique pour 1962."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Plans historiques de Paris et Commune, totalement hors sujet."
- },
- {
-  "date": "2026-12-13",
   "agent": "controle_medias",
   "type": "longue",
   "remarque": "plan sans image valable : Aucune image ne montre le choc pétrolier de 1973."
@@ -1798,5 +1702,101 @@
   "agent": "controle_final_long",
   "type": "longue",
   "remarque": "Capture 45 hors-sujet : élément architectural en pierre sans lien avec l'industrie automobile"
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → En 1951, le conservateur Charles Mauricheau-Beaupré alerte André Cornu : il pleut dans la galerie des Glaces."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Le comblement des marais et les efforts de salubrité dans les années 1680 permirent enfin de faire reculer ces épidémies."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Mais que cachait réellement ce château de 63 154 m2 ?"
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Les courtisans sont alors soignés avec de la poudre de quinquina rapportée du Pérou par les jésuites."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Portrait en pied d'un jeune prince sans rapport évident avec la description du palais de Versailles, et identique au visuel 8 (doublon)."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre une lettre manuscrite au lieu de la Galerie des Glaces ou de l'œuvre demandée de Jean-Baptiste / Charles Le Brun."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Doublon exact de l'image 1, sans aucun rapport visuel avec la poudre de quinquina ou le traitement des courtisans."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Présence de touristes modernes en veste contemporaine et sac à dos en bas à gauche, anachronique et sans lien avec les journées d'octobre 1789."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Photographie moderne avec route asphaltée et panneau de signalisation routière contemporain, au lieu de la gravure historique demandée."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Page de manuscrit manuscrit hors sujet, ne montre pas la Galerie des Glaces ni les marchands."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Plan schématique moderne de pièces sans lien direct évident avec le sujet du traitement au quinquina."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Répétition visuelle quasi identique du même plan extérieur de la cour du château présent à l'image 10."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Manuscrit au lieu de la peinture demandée."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Présence d éléments modernes de signalétique muséale sur la capture 4."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Dépasser la proportion recommandée d images d ambiance."
+ },
+ {
+  "date": "2026-12-16",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Proportion de plans d'ambiance trop élevée par rapport au sujet principal."
  }
 ]

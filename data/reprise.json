@@ -268,5 +268,58 @@
         "faits": {}
       }
     }
+  },
+  "short": {
+    "date": "2026-12-16",
+    "reprises": 0,
+    "sujet": {
+      "format": "avant_apres",
+      "sujet": "Château de Versailles",
+      "signal": "Recherches YouTube France : Révolution française (12 152 recherches/mois)",
+      "pourquoi_maintenant": "Monument le plus célèbre de France après la tour Eiffel, avec un contraste saisissant entre l'image immaculée actuelle et la saleté chaotique d'avant 1789.",
+      "accroche": "On s'imagine Versailles comme un palais d'or immaculé, mais au temps des rois, c'était un marché public crasseux et bruyant.",
+      "titre_ecran": "Versailles : la vérité crasseuse oubliée",
+      "potentiel": 9,
+      "risque": "faible : gravures historiques et photos du monument libres de droits à foison",
+      "popularite": {
+        "article": "Château de Versailles",
+        "vues_30j": 9448,
+        "suggestions_youtube": 10,
+        "youtube_mediane": 207001,
+        "vidiq_volume": null,
+        "youtube_3e": 499456,
+        "verdict": "ok",
+        "score": 0.5
+      },
+      "theme": "histoire",
+      "angle": "Loin du sanctuaire de marbre immaculé et silencieux que nous visitons aujourd'hui, le Versailles de l'Ancien Régime fonctionnait comme un marché public permanent, sale et saturé d'immondices. Ce contraste brutal entre la légende dorée et le chaos sanitaire quotidien démonte l'illusion royale.",
+      "modele": "idee_recue",
+      "raison": "Monument phare identifié instantanément par le public français, doté d'une abondance absolue de visuels historiques libres de droits pour sécuriser la production sans risque d'erreur visuelle.",
+      "wiki": "chateau de versailles"
+    },
+    "contenu": {
+      "script": {
+        "titre_ecran": "Versailles : la vérité crasseuse oubliée",
+        "phrases": [
+          "Tout le monde croit que Versailles en 1682 était un palais immaculé.",
+          "Mais que cachait réellement ce château de 63 154 m2 ?",
+          "Dès le 6 mai 1682, Louis XIV y loge des marchands parmi la cour.",
+          "Dans les années 1680, les eaux marécageuses propagent un paludisme mortel.",
+          "Les courtisans sont alors soignés avec de la poudre de quinquina rapportée du Pérou par les jésuites.",
+          "Le 6 octobre 1789, le peuple chasse la famille royale du château.",
+          "Le comblement des marais et les efforts de salubrité dans les années 1680 permirent enfin de faire reculer ces épidémies.",
+          "On démonte une idée reçue à chaque dossier : abonne-toi pour ne plus te faire avoir."
+        ],
+        "ambiance": "tension",
+        "epoque_lieu": "XVIIe-XVIIIe siècle et 1951, Château de Versailles",
+        "mots_forts": [
+          "1682",
+          "paludisme mortel",
+          "quinquina",
+          "1789",
+          "1951"
+        ]
+      }
+    }
   }
 }
