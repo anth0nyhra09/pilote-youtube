@@ -3629,17 +3629,26 @@
     "raison": "contrôle final IA impossible; contrôle final sans note; contrôle IA impossible (quota)",
     "temps_s": 1284,
     "neurones": 29,
-    "video_id": "2IuZlSH0rMg",
-    "url": "https://youtube.com/shorts/2IuZlSH0rMg",
+    "video_id": "gmVKQEjtd-c",
+    "url": "https://youtube.com/shorts/gmVKQEjtd-c",
     "repechee": true,
     "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nTu serais resté vivre ici ?",
     "controle_claude": {
       "etat": "en_attente",
       "motifs": [
-        "repêchée après blocage : contrôle final IA impossible; contrôle final sans note; contrôle IA impossible (quota)"
+        "vidéo retouchée : nouvelle relecture obligatoire"
       ],
-      "dossier": "data/controle_claude/2IuZlSH0rMg",
-      "depuis": "2026-12-16T17:36:46Z"
-    }
+      "dossier": "data/controle_claude/gmVKQEjtd-c",
+      "depuis": "2026-12-16T17:39:46Z"
+    },
+    "retouchee_de": "2IuZlSH0rMg",
+    "video_origine": "2IuZlSH0rMg",
+    "retouches": [
+      "plan 5 (plans 5) : Versailles 1668 Pierre Patel",
+      "plan 6 (plans 6) : Louis XIV Rigaud portrait",
+      "plan 12 (plans 12) : Versailles octobre 1789 marche des femmes"
+    ],
+    "heure_prevue": null,
+    "dossier_avance": "data/controle_claude/gmVKQEjtd-c"
   }
 ]
