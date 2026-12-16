@@ -39,6 +39,15 @@
    "raison": "Reconnaissance sobre des erreurs historiques relevées par le spectateur.",
    "texte": "Bien vu pour Marconi et l'usage du morse, merci pour le rappel.",
    "reponse_id": "UgwfnHcVK6Jb0stIGc54AaABAg.Adw09KVfwGgAdw7T7YgBb6"
+  },
+  "Ugw1fbneyoKh8pzPOpF4AaABAg": {
+   "date": "2026-12-16T20:31:01+00:00",
+   "action": "repondre",
+   "video": "JMreP4WV-WY",
+   "commentaire": "elle a fait des ravages en Algérie",
+   "raison": "Reponse sobre et respectueuse a un fait historique grave.",
+   "texte": "C'est vrai, son histoire là-bas est très sombre.",
+   "reponse_id": "Ugw1fbneyoKh8pzPOpF4AaABAg.AeUTW-h87dRAeUyqYUlfAG"
   }
  },
  "journal": [
@@ -77,6 +86,15 @@
    "raison": "Reconnaissance sobre des erreurs historiques relevées par le spectateur.",
    "texte": "Bien vu pour Marconi et l'usage du morse, merci pour le rappel.",
    "lien": "https://www.youtube.com/watch?v=xesjxtFBEyA&lc=UgwfnHcVK6Jb0stIGc54AaABAg"
+  },
+  {
+   "date": "2026-12-16T20:31:01+00:00",
+   "action": "repondre",
+   "video": "JMreP4WV-WY",
+   "commentaire": "elle a fait des ravages en Algérie",
+   "raison": "Reponse sobre et respectueuse a un fait historique grave.",
+   "texte": "C'est vrai, son histoire là-bas est très sombre.",
+   "lien": "https://www.youtube.com/watch?v=JMreP4WV-WY&lc=Ugw1fbneyoKh8pzPOpF4AaABAg"
   }
  ]
 }
