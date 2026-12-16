@@ -3607,7 +3607,7 @@
     "type": "short",
     "date": "2026-12-16",
     "heure": "15:31",
-    "statut": "fabriquee",
+    "statut": "publiee",
     "jour_utc": "2026-12-16",
     "pour": "2026-12-16",
     "format": "avant_apres",
@@ -3634,12 +3634,14 @@
     "repechee": true,
     "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nTu serais resté vivre ici ?",
     "controle_claude": {
-      "etat": "en_attente",
+      "etat": "valide",
       "motifs": [
         "vidéo retouchée : nouvelle relecture obligatoire"
       ],
       "dossier": "data/controle_claude/DKZB4FkI86Q",
-      "depuis": "2026-12-16T17:50:50Z"
+      "depuis": "2026-12-16T17:50:50Z",
+      "decide_le": "2026-12-16T17:52:30Z",
+      "note": "Short du 16/12 repêché, 3 plans retouchés, faits vérifiés sur Wikipédia FR ; ordre d Anthony de le publier ce soir"
     },
     "retouchee_de": "gmVKQEjtd-c",
     "video_origine": "2IuZlSH0rMg",
@@ -3652,6 +3654,7 @@
       "plan 12 (plans 12) : Versailles octobre 1789 marche des femmes"
     ],
     "heure_prevue": null,
-    "dossier_avance": "data/controle_claude/DKZB4FkI86Q"
+    "dossier_avance": "data/controle_claude/DKZB4FkI86Q",
+    "publication": "2026-12-16T17:52:30Z"
   }
 ]
