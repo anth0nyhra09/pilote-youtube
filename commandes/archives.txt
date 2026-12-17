@@ -1,13 +1,12 @@
-portrait: Charles de Gaulle | Attentat du Petit-Clamart
-Citroën DS de Gaulle
-Citroën DS 19 noire
-Citroën DS 19 présidentielle
-Petit-Clamart
-Petit-Clamart attentat stèle
-Villacoublay base aérienne
-Bastien-Thiry
-fort d'Ivry
-Alain de Boissieu
-de Gaulle 1962
-de Gaulle Yvonne
-Citroën DS intérieur
+portrait: Charles de Gaulle
+Bastien-Thiry | Bastien-Thiry
+Villacoublay | Villacoublay
+fort d'Ivry | fort d'Ivry
+Petit-Clamart | Petit-Clamart
+Citroën DS 19 | Citroën DS
+Citroën DS présidentielle | Citroën DS
+Citroën DS intérieur | Citroën DS
+Citroën DS de Gaulle | Citroën DS
+Alain de Boissieu | Boissieu
+de Gaulle 1962 | Gaulle
+de Gaulle 1961 | Gaulle

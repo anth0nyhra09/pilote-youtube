@@ -31,3 +31,6 @@ Repêcher une vidéo bloquée ou supprimée (16/12, directive 26) : `retouche.tx
 `retoucher` dans `outil.txt`. Elle est renvoyée en privé « en_attente » : la relire, la retoucher, puis `controle-claude`.
 
 - Miniature d'une longue (17/12) : `commandes/retouche.txt` = `video=<id>` puis `miniature=requête Commons | TEXTE | rang`, outil `retoucher`. Pas besoin de run ni d'artefact.
+
+Photo répétée sur plusieurs plans (17/12) : `plan=7!` ne change que le plan 7. 4e champ = nom que la photo doit porter
+(personne ou lieu secondaire) : `plan=6! | Bastien-Thiry | 1 | Bastien-Thiry`. Outil `archives` : même chose avec `requête | nom`.

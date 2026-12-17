@@ -97,7 +97,8 @@ def lire_commande(texte: str) -> dict:
         artefact=video-74 et run=<n° du run>      (pour le workflow : où est la vidéo d'origine)
         capture=2 | requête Commons | rang        (la capture n° 2 de la planche de relecture : nouvelle image)
         capture=5 | fichier:chemin/image.jpg       (ou une image déjà sur le disque)
-        plan=7 | requête Commons | rang            (09/12 : le plan n° 7 de la vidéo — la planche n'en montre que 6)"""
+        plan=7 | requête Commons | rang            (09/12 : le plan n° 7 de la vidéo — la planche n'en montre que 6)
+        plan=7! | requête | rang | Bastien-Thiry   (17/12 : « ! » = ce plan seul ; 4e champ = nom que la photo doit porter)"""
     cmd: dict = {"video": "", "remplacements": []}
     for ligne in texte.splitlines():
         ligne = ligne.strip()
@@ -120,10 +121,16 @@ def lire_commande(texte: str) -> dict:
             cmd["remplacements"].append((int(morceaux[0]), morceaux[1], rang))
         elif cle == "plan":  # numéro de plan noté en NÉGATIF dans la liste (capture n > 0, plan n < 0)
             morceaux = [x.strip() for x in val.split("|")]
+            seul = morceaux[0].endswith("!")  # 17/12 : « plan=7! » = ce plan seul, même si sa photo sert ailleurs
+            morceaux[0] = morceaux[0].rstrip("!").strip()
             if len(morceaux) < 2 or not morceaux[0].isdigit() or int(morceaux[0]) < 1 or not morceaux[1]:
                 raise ValueError(f"ligne plan illisible : {ligne}")
             rang = int(morceaux[2]) if len(morceaux) > 2 and morceaux[2].isdigit() else 1
             cmd["remplacements"].append((-int(morceaux[0]), morceaux[1], rang))
+            if seul:
+                cmd.setdefault("seuls", set()).add(-int(morceaux[0]))
+            if len(morceaux) > 3 and morceaux[3]:  # 4e champ : le nom que la photo doit porter (personne ou lieu secondaire)
+                cmd.setdefault("ancres", {})[-int(morceaux[0])] = morceaux[3]
     if not cmd["video"] or not (cmd["remplacements"] or cmd.get("couper")):
         raise ValueError("retouche.txt : il faut video=… et au moins une ligne capture=… ou plan=…")
     return cmd
@@ -354,7 +361,8 @@ def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, che
         if requete.lower().startswith("fichier:"):
             image = Path(requete.split(":", 1)[1].strip())
         else:
-            trouves = chercher_images(chercher, requete, f"{entree.get('wiki') or ''} | {entree.get('sujet') or ''}", rang)
+            ancre = (cmd.get("ancres") or {}).get(capture) or f"{entree.get('wiki') or ''} | {entree.get('sujet') or ''}"
+            trouves = chercher_images(chercher, requete, ancre, rang)
             if len(trouves) < rang:
                 raise LookupError(f"capture {capture} : « {requete} » ne donne que {len(trouves)} image(s) libre(s)")
             image = medias.telecharger(trouves[rang - 1], travail / f"nouvelle_{capture}")
@@ -362,10 +370,11 @@ def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, che
                 raise RuntimeError(f"capture {capture} : téléchargement impossible")
             if trouves[rang - 1].get("credit"):
                 credits.append(trouves[rang - 1]["credit"])
-        for i in plans_de_l_image(plans, k):
+        cibles = [k] if capture in (cmd.get("seuls") or ()) else plans_de_l_image(plans, k)
+        for i in cibles:
             remplacements[i] = image
         quoi = f"plan {-capture}" if capture < 0 else f"capture {capture}"
-        notes.append(f"{quoi} (plans {', '.join(str(i + 1) for i in plans_de_l_image(plans, k))}) : {requete}")
+        notes.append(f"{quoi} (plans {', '.join(str(i + 1) for i in cibles)}) : {requete}")
 
     neuve = mp4
     if remplacements:
