@@ -148,11 +148,24 @@ def intervalles_a_couper(mots: list[dict], phrases: list[int], total: float) -> 
 
 
 def couper_video(video: Path, coupes: list[tuple[float, float]], dest: Path) -> Path:
-    dehors = "not(" + "+".join(f"between(t,{a:.3f},{b - 0.001:.3f})" for a, b in coupes) + ")"
-    montage.run(["ffmpeg", "-y", "-v", "error", "-i", str(video),
-                 "-vf", f"select='{dehors}',setpts=N/FRAME_RATE/TB", "-af", f"aselect='{dehors}',asetpts=N/SR/TB",
-                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac",
-                 "-b:a", "192k", "-movflags", "+faststart", str(dest)])
+    """trim + concat (et non select + setpts=N/FRAME_RATE : sur le ffmpeg 6 de GitHub Actions, la durée ne baissait pas)."""
+    gardes, t = [], 0.0
+    for a, b in sorted(coupes):
+        if a - t > 0.05:
+            gardes.append((t, a))
+        t = max(t, b)
+    fin = montage.duree(video)
+    if fin - t > 0.05:
+        gardes.append((t, fin))
+    n = len(gardes)
+    f = [f"[0:v]split={n}" + "".join(f"[sv{i}]" for i in range(n)), f"[0:a]asplit={n}" + "".join(f"[sa{i}]" for i in range(n))]
+    for i, (a, b) in enumerate(gardes):
+        f.append(f"[sv{i}]trim=start={a:.3f}:end={b:.3f},setpts=PTS-STARTPTS[v{i}]")
+        f.append(f"[sa{i}]atrim=start={a:.3f}:end={b:.3f},asetpts=PTS-STARTPTS[a{i}]")
+    f.append("".join(f"[v{i}][a{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=1[v][a]")
+    montage.run(["ffmpeg", "-y", "-v", "error", "-i", str(video), "-filter_complex", ";".join(f), "-map", "[v]", "-map", "[a]",
+                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", "-r", str(FPS),
+                 "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(dest)])
     return dest
 
 
