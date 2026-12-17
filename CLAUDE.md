@@ -230,7 +230,7 @@
   demande à Anthony.
 
 ## Tâches programmées Claude
-- « Contrôle des vidéos avant sortie » : à 14 h 47 et 16 h 47 (13/12, mode économe : arrêt immédiat s'il n'y a rien à relire ; directives 15 et 16 sinon).
+- « Contrôle des vidéos avant sortie » : à 14 h 47 et 17 h 47 (16/12, directive 26) ; arrêt en silence seulement si rien à relire, rien à rattraper et le Short du jour est prêt ; sinon repêcher ou produire, corriger, publier.
 - « Bilan hebdo chaîne Faits Cachés » : dimanche 19 h 47 + rattrapage lun/mar/mer (silencieuse si fait) ; procédure
   unique dans `BILAN_CLAUDE.md`. « Analyse vidIQ du mardi » : SUPPRIMÉE le 15/12 (directive 25) ; `data/vidiq_sujets.json` n'est plus rafraîchi.
 - Une tâche qui n'accède pas au dépôt prévient Anthony, elle ne finit jamais en silence.
