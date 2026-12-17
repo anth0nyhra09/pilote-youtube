@@ -1,1 +1,1 @@
-LookupError : capture -14 : « Verdun village détruit 1916 » ne donne que 0 image(s) libre(s)
+LookupError : capture -14 : « Douaumont 1916 » ne donne que 0 image(s) libre(s)
