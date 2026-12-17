@@ -18,39 +18,37 @@
     "sujet": {
       "format": "fait_choc",
       "sujet": "Charles de Gaulle",
-      "signal": "Charles de Gaulle (47844 recherches/mois en France dans recherches_youtube_france_vidiq)",
-      "pourquoi_maintenant": "Le sujet d'histoire de France le plus recherché sur YouTube ce mois-ci.",
-      "accroche": "En mars 1916, Charles de Gaulle est officiellement déclaré mort au combat, vingt-quatre ans avant l'Appel du 18 juin.",
-      "titre_ecran": "Charles de Gaulle déclaré mort en 1916",
-      "potentiel": 9,
-      "risque": "faible - personnage historique central en France",
+      "signal": "Charles de Gaulle (47844 recherches/mois sur YouTube France)",
+      "pourquoi_maintenant": "Sujet historique numéro 1 en France cette semaine, garantissant un volume de recherche élevé.",
+      "accroche": "14 balles dans la carrosserie et pourtant, il survit.",
+      "titre_ecran": "LE SECRET DE LA DS",
+      "potentiel": 10,
+      "risque": "faible + s'appuie sur des faits mécaniques prouvés",
+      "wiki": "-",
       "popularite": {
         "article": "Charles de Gaulle",
         "vues_30j": 75630,
         "suggestions_youtube": 10,
-        "youtube_mediane": 153366,
+        "youtube_mediane": 145459,
         "vidiq_volume": 47844,
-        "youtube_3e": 367458,
+        "youtube_3e": 367959,
         "verdict": "ok",
         "score": 0.37
       },
       "theme": "histoire",
-      "angle": "Le 2 mars 1916 à Douaumont, le jeune capitaine Charles de Gaulle est blessé à la baïonnette, capturé par l'armée allemande et officiellement déclaré disparu et mort au combat. S'ensuivent trente-deux mois de captivité et cinq tentatives d'évasion en Allemagne avant sa libération en 1918, une épreuve méconnue qui forge son caractère avant 1940.",
-      "modele": "destin",
-      "raison": "Sujet d'histoire de France le plus recherché sur YouTube en France, immédiatement reconnaissable dès la première seconde, appuyé par de nombreuses archives libres de droits de 1916 et fidèle au format prioritaire fait_choc.",
-      "wiki": "-"
+      "modele": "coulisses"
     },
-    "raison": "vérification des faits impossible (vérificateur en panne ou réponse incomplète) : verificateur : aucun modèle fort disponible (les « lite » et secours lui sont interdits : la vidéo attend des quotas frais) (gemini-4-hydrogen : quota gratuit du jour épuisé (GenerateRequestsPerDayPerProjectPerModel-Fr",
+    "raison": "vérification des faits impossible (vérificateur en panne ou réponse incomplète) : verificateur : aucun modèle fort disponible (les « lite » et secours lui sont interdits : la vidéo attend des quotas frais) (gemini-flash-latest : quota gratuit du jour épuisé (GenerateRequestsPerDayPerProjectPerModel-",
     "brouillon": [
-      "Charles de Gaulle est tenu pour mort le 2 mars 1916.",
-      "Comment ce disparu de Verdun devient-il le chef de la France libre ?",
-      "À Douaumont, des Allemands le blessent à la baïonnette et le capturent.",
-      "Détenu jusqu'en Bavière, il rate cinq évasions en trente-deux mois.",
-      "Au fort d'Ingolstadt, il croise Roland Garros et le futur maréchal Toukhatchevski.",
-      "Libéré après le 11 novembre 1918, il se juge un soldat inutile.",
-      "La France lui remet pourtant la Légion d'honneur le 23 juillet 1919.",
-      "Ce revenant lance l'appel du 18 Juin, puis préside la France en 1959.",
-      "Des destins que personne ne raconte t'attendent ici : abonne-toi pour le prochain."
+      "Tu regardes les balles cribler la DS de Charles de Gaulle.",
+      "Comment le Président peut-il sortir indemne de ce déluge de plomb ?",
+      "Le 22 août 1962, au Petit-Clamart, Jean Bastien-Thiry tente d'abattre le Général.",
+      "Ce colonel veut stopper net sa politique en Algérie.",
+      "Tu observes un projectile passer tout près du visage de de Gaulle.",
+      "Le 15 août 1914, il survit déjà à une grave blessure à Dinant.",
+      "Blessé à la jambe, ce militaire né à Lille en 1890 est opéré à Paris.",
+      "Son incroyable destin le portera à l'Élysée jusqu'à sa démission en 1969.",
+      "Tout ce qu'on croit connaître a ses coulisses : abonne-toi pour découvrir les prochaines."
     ]
   }
 }

@@ -3,36 +3,6 @@
   "date": "2026-12-13",
   "agent": "controle_image",
   "type": "short",
-  "remarque": "image rejetée : L'écharpe indique 'Miss Earth France' et non 'Miss France', dans une photo amateur de groupe scolaire."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Hors sujet complet : femme en combinaison de pilote militaire sur une plage."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Hors sujet : tableau montrant une acrobate de cirque suspendue sous une coupole (Miss Lala au cirque Fernando)."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Hors sujet : acteurs anglais dans une automobile ancienne au début du XXe siècle, aucun rapport avec Maurice de Waleffe."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Hors sujet : portrait d'une femme inconnue sans rapport évident avec les candidates de 1920."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_image",
-  "type": "short",
   "remarque": "image rejetée : Hors sujet complet : joueuse de tennis (Suzanne Lenglen) sur un court de tennis."
  },
  {
@@ -1798,5 +1768,35 @@
   "agent": "controle_final",
   "type": "short",
   "remarque": "Répétition à l'identique des visuels : la capture 13 réutilise exactement l'image de la capture 11, et la capture 14 réutilise exactement celle de la capture 12."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Tu regardes les balles cribler la DS de Charles de Gaulle."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Ce colonel veut stopper net sa politique en Algérie."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Tu observes un projectile passer tout près du visage de de Gaulle."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Blessé à la jambe, ce militaire né à Lille en 1890 est opéré à Paris."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Son incroyable destin le portera à l'Élysée jusqu'à sa démission en 1969."
  }
 ]
