@@ -500,6 +500,19 @@ def cmd_retoucher() -> int:
         retouche.repecher(SORTIE / "reprise", histo, YouTube(), load_config())
         sauver_historique(histo)
         return 0
+    if any(x.strip().lower().startswith("miniature=") for x in texte.splitlines()):  # 17/12 : miniature d'une longue
+        from pipeline.config import DATA
+        from pipeline.youtube import YouTube
+
+        histo, trace = charger_historique(), DATA / "retouche_erreur.txt"
+        try:
+            retouche.poser_miniature(texte, histo, YouTube(), SORTIE / "retouche")
+        except Exception as e:
+            trace.write_text(f"{type(e).__name__} : {str(e)[:800]}\n", encoding="utf-8")
+            raise
+        trace.unlink(missing_ok=True)
+        sauver_historique(histo)
+        return 0
     cmd = retouche.lire_commande(texte)
     yt = None
     if not mock_mode():

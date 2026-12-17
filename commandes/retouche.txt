@@ -1,6 +1,3 @@
-video=odc9iZiCqzg
-run=50008263836
-artefact=video-142
-plan=12 | Bataille de Verdun 1916 | 2
-plan=14 | copie:7
-couper=4,8
+repecher=1
+run=50051615384
+artefact=video-146

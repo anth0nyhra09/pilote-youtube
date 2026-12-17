@@ -208,7 +208,15 @@ def repecher(racine: Path, histo: list[dict], yt, cfg: dict | None = None) -> di
     else:
         raise LookupError(f"aucune vidéo bloquée (mp4 + ligne d'historique sans identifiant) dans {racine}")
     lire = lambda nom: json.loads((f.parent / nom).read_text(encoding="utf-8"))  # noqa: E731
-    meta, script = lire("textes.json"), lire("script.json")
+    meta = lire("textes.json")
+    if (f.parent / "script.json").exists():
+        script = lire("script.json")
+    else:  # 17/12 : longue fabriquée depuis un texte repris, sans script.json
+        from . import reprise
+
+        c = ((reprise._lire().get(h.get("type", "short")) or {}).get("contenu") or {})
+        script = {"chapitres": [{"titre": ch.get("titre"), "phrases": t}
+                                for ch, t in zip((c.get("plan") or {}).get("chapitres") or [], c.get("textes") or [])]}
     vid = yt.televerser(mp4, meta, None, garder_prive=True)
     if not vid:
         raise RuntimeError("envoi YouTube de la vidéo repêchée raté")
@@ -216,12 +224,48 @@ def repecher(racine: Path, histo: list[dict], yt, cfg: dict | None = None) -> di
         h["video_origine"] = h.get("video_origine") or h["video_id"]
     for cle in ("supprimee", "a_supprimer", "verrouillee", "publication"):
         h.pop(cle, None)
-    h.update(video_id=vid, url=f"https://youtube.com/shorts/{vid}", statut="fabriquee", repechee=True,
+    url = f"https://youtu.be/{vid}" if h.get("type") == "longue" else f"https://youtube.com/shorts/{vid}"
+    h.update(video_id=vid, url=url, statut="fabriquee", repechee=True,
              commentaire_en_attente=meta.get("commentaire"))
     sensibles.mettre_en_attente(cfg, h, [f"repêchée après blocage : {h.get('raison') or 'sans raison notée'}"],
                                 meta=meta, voix_off=script, video=mp4)
     log(f"  🛟 vidéo bloquée repêchée en privé : {vid}")
     return h
+
+
+def poser_miniature(texte: str, histo: list[dict], yt, travail: Path, chercher=None) -> Path:
+    """17/12 : nouvelle miniature d'une longue déjà envoyée, sans refaire la vidéo. commandes/retouche.txt :
+        video=<id YouTube>
+        miniature=requête Commons | TEXTE SUR L'IMAGE | rang"""
+    import shutil
+
+    from . import medias, montage_long, sensibles
+    from .config import log, sur_disque
+
+    champs = dict(x.strip().split("=", 1) for x in texte.splitlines()
+                  if "=" in x and not x.strip().startswith("#"))
+    vid = champs.get("video", "").strip()
+    morceaux = [x.strip() for x in champs.get("miniature", "").split("|")]
+    entree = next((h for h in histo if vid and h.get("video_id") == vid), None)
+    if entree is None or len(morceaux) < 2 or not morceaux[0]:
+        raise ValueError("miniature : il faut video=<id de l'historique> et miniature=requête | TEXTE | rang")
+    rang = int(morceaux[2]) if len(morceaux) > 2 and morceaux[2].isdigit() else 1
+    chercher = chercher or (lambda requete, ancre: medias.chercher(requete, "archive", "landscape", 6,
+                                                                   commons_seul=True, ancre=ancre))
+    trouves = chercher_images(chercher, morceaux[0], f"{entree.get('wiki') or ''} | {entree.get('sujet') or ''}", rang)
+    if len(trouves) < rang:
+        raise LookupError(f"« {morceaux[0]} » ne donne que {len(trouves)} image(s) libre(s)")
+    travail.mkdir(parents=True, exist_ok=True)
+    image = medias.telecharger(trouves[rang - 1], travail / "miniature_fond")
+    if image is None:
+        raise RuntimeError("téléchargement de la photo de miniature impossible")
+    jpg = montage_long.miniature(Path(image), morceaux[1], "", travail / "miniature.jpg")
+    if not yt.miniature(vid, jpg):
+        raise RuntimeError("YouTube a refusé la miniature")
+    entree["miniature"] = True
+    shutil.copy(jpg, sur_disque(sensibles.DOSSIER / vid / "miniature.jpg"))
+    log(f"  🖼 miniature remplacée ({vid}) : {trouves[rang - 1].get('credit') or morceaux[0]}")
+    return jpg
 
 
 def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, chercher=None, maintenant=None) -> dict:

@@ -61,4 +61,10 @@ for f in ("pipeline/orchestre.py", "pipeline/longue.py"):
 src = Path("pipeline/longue.py").read_text(encoding="utf-8")
 assert 'p["remplissage"] = True' in src and 'remplissage if p.get("remplissage")' in src
 
+# 17/12 : une longue bloquée pour sa seule miniature part en privé chez Claude
+assert exigences.miniature_seule(["miniature refusée : la 205 ne se voit pas"])
+assert exigences.miniature_seule(["miniature sans image du sujet", "contrôle de la miniature impossible"])
+assert not exigences.miniature_seule(["miniature refusée : x", "vérification des faits impossible"])
+assert not exigences.miniature_seule([])
+
 print("OK test_lite")

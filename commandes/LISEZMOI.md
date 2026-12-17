@@ -29,3 +29,5 @@ avec des lignes `plan=`. Repart toujours de la vidéo d'origine : remettre toute
 
 Repêcher une vidéo bloquée ou supprimée (16/12, directive 26) : `retouche.txt` = `repecher=1`, `run=…`, `artefact=video-…`, puis
 `retoucher` dans `outil.txt`. Elle est renvoyée en privé « en_attente » : la relire, la retoucher, puis `controle-claude`.
+
+- Miniature d'une longue (17/12) : `commandes/retouche.txt` = `video=<id>` puis `miniature=requête Commons | TEXTE | rang`, outil `retoucher`. Pas besoin de run ni d'artefact.

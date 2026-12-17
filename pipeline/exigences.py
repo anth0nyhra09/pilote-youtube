@@ -158,6 +158,12 @@ def motifs_lite(gemini) -> list[str]:
     return [f"modèle lite utilisé ({', '.join(agents)}) : relecture de Claude obligatoire"] if agents else []
 
 
+def miniature_seule(bloque: list[str]) -> bool:
+    """17/12 (longue Peugeot 205 fabriquée en entier puis jetée pour sa miniature) : le seul défaut est la miniature,
+    qui se remplace sans refaire la vidéo."""
+    return bool(bloque) and all(b.startswith(("miniature", "contrôle de la miniature")) for b in bloque)
+
+
 def confier_a_claude(cfg: dict | None, yt) -> bool:
     """16/12 (Anthony : « ton rôle est de corriger les vidéos produites puis de les publier, pas de les refuser en boucle ») :
     un Short fabriqué mais bloqué part en PRIVÉ, en attente de Claude, qui le corrige puis le valide."""

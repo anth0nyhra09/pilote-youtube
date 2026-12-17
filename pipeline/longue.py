@@ -1365,6 +1365,8 @@ class PiloteLong(Pilote):
             self._sources_longue(sujet)  # sources gratuites (Wikipédia), utiles à la description
             entree["structure"] = self.structure_choisie["id"]
             self._sauve("plan", deja["plan"])
+            self._sauve("script", {"chapitres": [{"titre": c.get("titre"), "phrases": t}
+                                                 for c, t in zip(deja["plan"].get("chapitres") or [], deja["textes"])]})
             return deja["plan"], deja["textes"]
         with self.etape("3/12 Architecte + rédacteur"):
             plan = self.plan(sujet, analyse)
@@ -1470,6 +1472,9 @@ class PiloteLong(Pilote):
                 # 11/12 (directive 18) : contrôle en panne ou imparfait = BLOQUÉE avant l'envoi (plus de « motif »)
                 bloque = exigences.motifs_bloquants(self.cfg, qa, monet, self.faits, longue=True,
                                                     phrases=[p for ch in textes for p in ch], alertes=self.alertes)
+                a_corriger = []
+                if exigences.miniature_seule(bloque) and exigences.confier_a_claude(self.cfg, self.yt):
+                    a_corriger, bloque = [f"miniature à remplacer par Claude : {'; '.join(bloque)}"[:300]], []
                 if (not qa.get("publier", True) or bloque) and not self.essai:
                     entree["statut"] = "bloquee"
                     entree["raison"] = "; ".join(bloque + [str(x) for x in qa.get("problemes") or []])[:300]
@@ -1491,7 +1496,7 @@ class PiloteLong(Pilote):
                     motifs = sensibles.detecter(self.cfg, sujet, entree.get("sujet"), meta, plan, textes) + (
                         exigences.motifs_retenue(self.cfg, entree["pour"], qa, monet, self.faits, longue=True,
                                          phrases=[p for ch in textes for p in ch]))
-                    motifs += exigences.motifs_lite(self.gemini)
+                    motifs += a_corriger + exigences.motifs_lite(self.gemini)
                     if getattr(self, "ia_sur_fait_reel", False):
                         motifs.append(securite.MOTIF_IA_FAIT_REEL)
                     garde = bool(motifs)

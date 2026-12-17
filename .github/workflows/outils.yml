@@ -76,6 +76,7 @@ jobs:
         run: |
           RUN=$(grep -m1 '^run=' commandes/retouche.txt | cut -d= -f2 | tr -cd '0-9')
           NOM=$(grep -m1 '^artefact=' commandes/retouche.txt | cut -d= -f2 | tr -cd 'a-z0-9-')
+          if [ -z "$RUN" ]; then echo "pas de vidéo d'origine à récupérer (miniature seule)"; exit 0; fi
           gh run download "$RUN" -n "$NOM" -D sortie/reprise
           find sortie/reprise -maxdepth 2 | head -5
 
