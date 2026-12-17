@@ -1,191 +1,5 @@
 [
  {
-  "date": "2026-12-13",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Ne montre pas d'urne de vote de 1920."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Page d'album majoritairement blanche avec une petite photo hors sujet sans lien évident avec Miss France."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Page d'album majoritairement blanche avec une petite photo sans rapport avec le sujet (vote au cinéma en 1920)."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Page d'album blanche avec une petite photo hors sujet (femmes devant un camion militaire)."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Tableau du XVIIIe siècle (Julie Le Brun par Vigée Le Brun) totalement hors sujet par rapport à Agnès Souret en 1920."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Tableau du XVIIIe siècle totalement hors sujet par rapport à l'élection télévisée du 31 décembre 1986."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Image hors sujet pour 2026 : montre Geneviève de Fontenay (décédée en 2023) et une écharpe Miss Prestige au lieu d'un couronnement en 2026."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_voix",
-  "type": "short",
-  "remarque": "Ajout du mot 'simple' avant 'vote'"
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_voix",
-  "type": "short",
-  "remarque": "Ajout du mot 'enfin' après 'débarque'"
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Même photo de Geneviève de Fontenay répétée 9 fois de suite (plans 5 à 13)."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Image 3 montre une femme au lieu de Maurice de Waleffe."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Plans 5 et 9 à 12 hors sujet par rapport au texte (1920 et 2026/2027)."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Écharpe très chargée en texte parasite derrière le titre et le sous-titre au plan 1."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Seulement 4 images recyclées sur 13 plans, rendu répétitif."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Anachronismes fréquents entre époques citées et photos affichées (1920, 1986, 2026-2027)."
- },
- {
-  "date": "2026-12-14",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Comment ce monument de 14 500 tonnes a-t-il été sauvé d'un effondrement imminent ?"
- },
- {
-  "date": "2026-12-14",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase faux → En 1998, les ingénieurs posent d'abord une armature interne en acier."
- },
- {
-  "date": "2026-12-14",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Ce chantier de 28 millions d'euros la redresse de 40 centimètres avant sa réouverture le 15 décembre 2001."
- },
- {
-  "date": "2026-12-14",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Image montrant des manchots au lieu de la Tour de Pise."
- },
- {
-  "date": "2026-12-14",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Photo standard au lieu d'un dessin d'ingénierie."
- },
- {
-  "date": "2026-12-14",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Visuel sombre, flou et très peu lisible."
- },
- {
-  "date": "2026-12-14",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Présence d'un logo Adidas visible au premier plan."
- },
- {
-  "date": "2026-12-14",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Image de rue hors sujet sans la Tour de Pise."
- },
- {
-  "date": "2026-12-14",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre la cathédrale de Pise et non la Tour de Pise."
- },
- {
-  "date": "2026-12-14",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre la façade de la cathédrale et non la tour."
- },
- {
-  "date": "2026-12-14",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Incrustation de texte scanné à l'envers en haut de l'image."
- },
- {
-  "date": "2026-12-14",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Déformation IA avec un angle d'inclinaison irréaliste et base altérée."
- },
- {
-  "date": "2026-12-14",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Le design est prêt, mais le constructeur doit encore convaincre des acheteurs dans un contexte économique tendu."
- },
- {
-  "date": "2026-12-14",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → L'envolée de ces cadences record concrétise le redressement spectaculaire de la marque au lion."
- },
- {
-  "date": "2026-12-14",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Ce parcours illustre la force d'une vitrine sportive : chaque victoire sur les pistes fait bondir les ventes de la berline."
- },
- {
-  "date": "2026-12-14",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Sur le site industriel de Mulhouse, le rythme d'assemblage s'accélère sans relâche."
- },
- {
   "date": "2026-12-14",
   "agent": "verificateur",
   "type": "longue",
@@ -1798,5 +1612,191 @@
   "agent": "controle_miniature",
   "type": "longue",
   "remarque": "L'image ne montre pas clairement la Peugeot 205 ni son lien avec l'histoire, le parking est trop neutre et sombre sur la gauche."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Buste peu reconnaissable et hors sujet."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Monument de Pleumeur-Bodou hors sujet."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Statue ne représentant pas Charles de Gaulle."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Intérieur de maison hors sujet."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Homonyme (oncle poète de Charles de Gaulle)."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Répétition visuelle identique à l'image 10."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre une voiture Citroën DS moderne (restaurée ou de collection) dans un contexte d'exposition, ce qui ne correspond pas à l'événement historique de 1962."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un avion de ligne moderne (Boeing 747) sur un tarmac, hors sujet avec l'événement historique de 1962."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre des touristes modernes dans un intérieur, sans aucun rapport avec Charles de Gaulle ou l'événement."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un monument moderne avec une plaque, ce qui est hors sujet par rapport à l'action du gendarme Francis Marroux."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un avion EasyJet moderne, anachronisme total pour 1962."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre une sculpture moderne, ce n'est pas une archive historique de Bastien-Thiry."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un monument commémoratif moderne et non Charles de Gaulle lui-même."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre une foule avec des pancartes en allemand, hors sujet avec l'attentat du Petit-Clamart."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre une foule avec des pancartes en allemand, hors sujet avec le trajet vers Villacoublay."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un enfant (Charles de Gaulle jeune), hors sujet avec l'attentat de 1962."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un enfant (Charles de Gaulle jeune), hors sujet avec la citation de 1962."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un enfant (Charles de Gaulle jeune), hors sujet avec Jean Bastien-Thiry."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "La capture 4 montre de Gaulle jeune, ce qui est hors sujet pour l'attentat de 1962."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Répétition excessive des plans de tribunal (10, 11, 12 identiques)."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Répétition des portraits (6 et 9 identiques)."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Absence de variété visuelle pour illustrer le récit."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Utilisation répétée et incohérente d'une image d'un jeune officier (captures 5, 6, 9) pour illustrer Bastien-Thiry, ce qui est factuellement erroné et répétitif."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Répétition de portraits de de Gaulle (3, 12) et de plans de tribunal (7, 10)."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Plus d'une capture sur six est hors sujet (les captures 5, 6 et 9 ne représentent pas Bastien-Thiry mais un officier anonyme ou un autre personnage)."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Répétition excessive des mêmes portraits de De Gaulle"
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Utilisation de la même photo pour les captures 2, 6 et 11"
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Utilisation de la même photo pour les captures 3, 9 et 12"
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Utilisation de la même photo pour les captures 4 et 8"
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Utilisation de la même photo pour les captures 7 et 10"
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "La structure visuelle est trop répétitive"
  }
 ]
