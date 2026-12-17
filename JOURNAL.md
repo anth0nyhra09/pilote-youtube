@@ -193,3 +193,7 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 - Anthony : « ton rôle est de corriger les vidéos produites puis de les publier, pas de les refuser en boucle ». Short Versailles (bloqué à 15 h 53 faute de quota) repêché depuis son artefact, 3 images remplacées, faits vérifiés, publié à 18 h 52 : DKZB4FkI86Q.
 - Code : Short bloqué → privé « en_attente » ; outil `repecher` (bloquée ou supprimée) ; `script_claude` valable → plan B modèles légers ; consigne « personne nommée » aux agents image (Grand Dauphin montré pour Louis XIV). Tests : `test_repechage`, `test_plan_b`.
 - Corrigé au passage : envoi en relecture d'une longue plantait depuis le 15/12 (`montage_final.json` = liste) ; `test_pannes` aligné sur la directive 21.
+
+## 17/12/2026 (11 h 15) — Short Verdun : corrigé et validé pour 18 h 30 (tzF-gK7QnVg)
+- Bloqué faute de quota, arrivé seul en relecture (directive 26). Coupé : « six obus par m² » (faux) et « 14 000 hectares » (sans source) ; 2 images remplacées.
+- Outil `retoucher` : ligne `couper=4,8` retire des phrases d'un Short fini, sans quota (`tests/test_couper.py`). Commentaire « Tu serais monté à bord ? » = exemple de la consigne recopié : exemple retiré de `prompts/community_manager.md`.
