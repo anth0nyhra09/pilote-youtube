@@ -28,6 +28,15 @@ with tempfile.TemporaryDirectory() as t:
                     "sine=f=440:d=6", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", str(src)], check=True)
     dest = retouche.couper_video(src, [(2.0, 4.0)], Path(t) / "coupe.mp4")
     assert abs(montage.duree(dest) - 4.0) < 0.2, montage.duree(dest)
+with tempfile.TemporaryDirectory() as t:
+    for nom in ("media_03_1.jpg", "media_03_2.jpg", "media_04_1.mp4"):
+        (Path(t) / nom).write_bytes(b"x")
+    assert retouche.image_du_plan(Path(t), [{"image": 3}], 1).name == "media_03_2.jpg"
+    try:
+        retouche.image_du_plan(Path(t), [{"image": 4}], 1)
+        raise SystemExit("image absente acceptée")
+    except LookupError:
+        pass
 prompt = (Path(__file__).resolve().parent.parent / "prompts/community_manager.md").read_text(encoding="utf-8")
 assert "monté à bord" not in prompt, "un exemple de commentaire dans la consigne est recopié tel quel (Short Verdun)"
 print("OK coupe")

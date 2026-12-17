@@ -169,6 +169,19 @@ def couper_video(video: Path, coupes: list[tuple[float, float]], dest: Path) -> 
     return dest
 
 
+def image_du_plan(origine: Path, plans: list[dict], n: int) -> Path:
+    """17/12 (Short Verdun : la recherche Commons a rendu une plaque de rue et un squelette de cheval) : reprend la photo
+    d'un autre plan de la MÊME vidéo (`plan=12 | copie:7`), depuis les fichiers de l'artefact."""
+    if not 1 <= n <= len(plans):
+        raise ValueError(f"plan {n} inconnu (1 à {len(plans)})")
+    i = int(plans[n - 1]["image"])
+    for motif in (f"media_{i:02d}_*", f"image_{i:02d}_*"):
+        trouves = sorted(p for p in origine.glob(motif) if p.suffix.lower() in (".jpg", ".jpeg", ".png"))
+        if trouves:
+            return trouves[-1]
+    raise LookupError(f"image du plan {n} (n° {i}) absente de l'artefact : {sorted(p.name for p in origine.glob('*'))[:40]}")
+
+
 def trouver_origine(racine: Path, video_id: str, entree: dict | None = None) -> Path:
     """Dossier d'un run (celui qui contient resume.json) dont la vidéo porte cet identifiant."""
     import json
@@ -267,7 +280,9 @@ def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, che
             k = -capture - 1
         else:
             k = plan_a_la_capture(plans, total, capture)
-        if requete.lower().startswith("fichier:"):
+        if requete.lower().startswith("copie:"):
+            image = image_du_plan(origine, plans, int(requete.split(":", 1)[1].strip()))
+        elif requete.lower().startswith("fichier:"):
             image = Path(requete.split(":", 1)[1].strip())
         else:
             trouves = chercher_images(chercher, requete, f"{entree.get('wiki') or ''} | {entree.get('sujet') or ''}", rang)
