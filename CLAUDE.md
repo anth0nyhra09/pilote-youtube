@@ -199,6 +199,14 @@
    un agent fort passe en lite quand tous les forts ont échoué et la vidéo attend alors la relecture de Claude ; seul le
    vérificateur des faits reste sans lite (`agents_jamais_lite`). Un texte déjà vérifié se fabrique même sans modèle fort.
 
+28. **Validée dès le premier contrôle** (Anthony, 17/12 : « il faut tendre vers la validation immédiate dès ton premier
+   contrôle ; fais en permanence des ajustements GitHub ou de tes contrôles pour que tout soit parfait et autonome »).
+   À chaque contrôle, programmé ou non : toute chose corrigée à la main (image, phrase, miniature, titre, relance) donne
+   dans la même session l'ajustement qui l'aurait évitée : code ou prompt de l'agent fautif + test ciblé, ou l'outil de
+   contrôle si c'est lui qui a manqué. Sans lui demander. Un défaut vu deux fois = le premier correctif était
+   insuffisant : le reprendre. Au journal : `1er contrôle : <vidéo> : OK direct` ou `corrigée (cause → correctif)` ; le
+   bilan du dimanche donne la part de « OK direct » de la semaine. Toujours sans sous-agent ni audit (19).
+
 ## Règles de travail
 - Tests en simulation : `PILOTE_MOCK=1 python main.py test`, `test-longue`, `python tests/test_pannes.py` ; les autres
   `tests/test_*.py` se lancent sans la variable. **Une seule exécution à la fois.** Vérifier `git status` : la

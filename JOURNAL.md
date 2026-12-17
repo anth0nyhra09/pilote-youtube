@@ -210,3 +210,7 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 ## 17/12/2026 (14 h 55) — Short du 18/12 relancé (de Gaulle, Petit-Clamart)
 - 3 échecs faute de quota : texte écrit et vérifié par Claude (4 sources), `short forcer`, relecture avant sortie.
 - Peugeot 205 repêchée et validée restait « à rattraper » : `repecher` efface désormais l'entrée du même sujet (`tests/test_repechage.py`).
+
+## 17/12/2026 (16 h 30) — Directive 28 : valider dès le premier contrôle
+- 1er contrôle : Short de Gaulle : corrigée (Commons « trop occupé » car requêtes en parallèle : 5 photos pour 19 plans → une recherche à la fois, pauses jusqu'à 30 s, `test_commons_erreur`). Validée pour le 18/12 18 h 30 (n760rSWOTF4).
+- Outil de contrôle : `plan=N!` (un seul plan d'une photo répétée) et recherche par personne ou lieu secondaire (`test_retouche_plan_seul`). Effet du correctif à vérifier sur la prochaine fabrication (nombre de photos différentes).
