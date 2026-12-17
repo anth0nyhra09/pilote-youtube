@@ -1,6 +1,6 @@
-video=gmVKQEjtd-c
-run=49820570050
-artefact=video-138
-plan=5 | Versailles 1668 Pierre Patel | 1
-plan=6 | Château de Versailles cour de marbre | 1
-plan=12 | Versailles octobre 1789 marche des femmes | 1
+video=U7-g8HLVN-0
+run=50008263836
+artefact=video-142
+plan=12 | Fleury devant Douaumont 1916 | 1
+plan=14 | Verdun village détruit 1916 | 1
+couper=4,8

@@ -24,5 +24,8 @@ en privé hors programme d'avance. `data/corrections.json` : `{"video_id": "…"
 `corriger` supprime la vidéo (privée seulement) et libère son jour ; `"statut": "prive"` reste un retrait d'URGENCE d'une vidéo
 déjà en ligne, à suivre aussitôt d'une correction (`retoucher`) ou d'une suppression.
 
+Phrase fausse dans un Short fabriqué (17/12) : ligne `couper=4,8` dans `retouche.txt` (n° des phrases de la voix off), seule ou
+avec des lignes `plan=`. Repart toujours de la vidéo d'origine : remettre toutes les lignes à chaque retouche.
+
 Repêcher une vidéo bloquée ou supprimée (16/12, directive 26) : `retouche.txt` = `repecher=1`, `run=…`, `artefact=video-…`, puis
 `retoucher` dans `outil.txt`. Elle est renvoyée en privé « en_attente » : la relire, la retoucher, puis `controle-claude`.

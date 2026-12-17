@@ -107,6 +107,11 @@ def lire_commande(texte: str) -> dict:
         cle = cle.strip().lower()
         if cle == "video":
             cmd["video"] = val.strip()
+        elif cle == "couper":  # 17/12 : phrases (1, 2, …) retirées de la vidéo finie, image et son
+            nums = [x.strip() for x in val.split(",") if x.strip()]
+            if not nums or not all(x.isdigit() for x in nums):
+                raise ValueError(f"ligne couper illisible : {ligne}")
+            cmd["couper"] = sorted({int(x) for x in nums})
         elif cle == "capture":
             morceaux = [x.strip() for x in val.split("|")]
             if len(morceaux) < 2 or not morceaux[0].isdigit() or not morceaux[1]:
@@ -119,9 +124,36 @@ def lire_commande(texte: str) -> dict:
                 raise ValueError(f"ligne plan illisible : {ligne}")
             rang = int(morceaux[2]) if len(morceaux) > 2 and morceaux[2].isdigit() else 1
             cmd["remplacements"].append((-int(morceaux[0]), morceaux[1], rang))
-    if not cmd["video"] or not cmd["remplacements"]:
+    if not cmd["video"] or not (cmd["remplacements"] or cmd.get("couper")):
         raise ValueError("retouche.txt : il faut video=… et au moins une ligne capture=… ou plan=…")
     return cmd
+
+
+def intervalles_a_couper(mots: list[dict], phrases: list[int], total: float) -> list[tuple[float, float]]:
+    """Début et fin (s) de chaque phrase à retirer, coupés au milieu des silences qui l'entourent."""
+    dernier = max(m["phrase"] for m in mots) + 1
+    if not all(1 <= n <= dernier for n in phrases) or len(phrases) >= dernier:
+        raise ValueError(f"phrases à couper invalides : {phrases} (la vidéo en a {dernier}, il doit en rester)")
+
+    def frontiere(i: int) -> float:  # entre la phrase i-1 et la phrase i (indices 0)
+        if i == 0:
+            return 0.0
+        if i == dernier:
+            return total
+        fin = max(m["fin"] for m in mots if m["phrase"] == i - 1)
+        debut = min(m["debut"] for m in mots if m["phrase"] == i)
+        return round((fin + debut) / 2, 3)
+
+    return [(frontiere(n - 1), frontiere(n)) for n in phrases]
+
+
+def couper_video(video: Path, coupes: list[tuple[float, float]], dest: Path) -> Path:
+    dehors = "not(" + "+".join(f"between(t,{a:.3f},{b - 0.001:.3f})" for a, b in coupes) + ")"
+    montage.run(["ffmpeg", "-y", "-v", "error", "-i", str(video),
+                 "-vf", f"select='{dehors}',setpts=N/FRAME_RATE/TB", "-af", f"aselect='{dehors}',asetpts=N/SR/TB",
+                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac",
+                 "-b:a", "192k", "-movflags", "+faststart", str(dest)])
+    return dest
 
 
 def trouver_origine(racine: Path, video_id: str, entree: dict | None = None) -> Path:
@@ -238,10 +270,20 @@ def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, che
         quoi = f"plan {-capture}" if capture < 0 else f"capture {capture}"
         notes.append(f"{quoi} (plans {', '.join(str(i + 1) for i in plans_de_l_image(plans, k))}) : {requete}")
 
-    neuve = remplacer_plans(mp4, origine / "sous_titres.ass", plans, total, remplacements, travail / "rendu",
-                            travail / "video_retouchee.mp4")
-    if abs(montage.duree(neuve) - total) > 0.15 or neuve.stat().st_size < 20_000:
-        raise RuntimeError(f"vidéo retouchée anormale ({montage.duree(neuve):.2f} s au lieu de {total:.2f} s)")
+    neuve = mp4
+    if remplacements:
+        neuve = remplacer_plans(mp4, origine / "sous_titres.ass", plans, total, remplacements, travail / "rendu",
+                                travail / "video_retouchee.mp4")
+    attendu = total
+    if cmd.get("couper"):
+        coupes = intervalles_a_couper(lire("mots.json"), cmd["couper"], total)
+        neuve = couper_video(neuve, coupes, travail / "video_coupee.mp4")
+        attendu = total - sum(b - a for a, b in coupes)
+        script = {**script, "phrases": [p for i, p in enumerate(script["phrases"], 1) if i not in cmd["couper"]]}
+        notes += [f"phrase {n} coupée" for n in cmd["couper"]]
+        plans = []  # les numéros de plans d'origine ne valent plus pour la vidéo coupée
+    if abs(montage.duree(neuve) - attendu) > 0.3 or neuve.stat().st_size < 20_000:
+        raise RuntimeError(f"vidéo retouchée anormale ({montage.duree(neuve):.2f} s au lieu de {attendu:.2f} s)")
 
     meta = {**meta, "description": credits_ajoutes(meta["description"], credits)}
     quand = entree.get("publication")
