@@ -3931,6 +3931,7 @@
       "phrase 82 coupée"
     ],
     "heure_prevue": null,
-    "dossier_avance": "data/controle_claude/g-o50V1q1jo"
+    "dossier_avance": "data/controle_claude/g-o50V1q1jo",
+    "miniature": true
   }
 ]
