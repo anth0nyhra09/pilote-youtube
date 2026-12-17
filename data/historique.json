@@ -3695,7 +3695,7 @@
     "type": "short",
     "date": "2026-12-17",
     "heure": "09:55",
-    "statut": "fabriquee",
+    "statut": "programmee",
     "jour_utc": "2026-12-17",
     "pour": "2026-12-17",
     "format": "avant_apres",
@@ -3719,12 +3719,14 @@
     "url": "https://youtube.com/shorts/tzF-gK7QnVg",
     "heure_prevue": "2026-12-17T17:30:00Z",
     "controle_claude": {
-      "etat": "en_attente",
+      "etat": "valide",
       "motifs": [
         "vidéo retouchée : nouvelle relecture obligatoire"
       ],
       "dossier": "data/controle_claude/tzF-gK7QnVg",
-      "depuis": "2026-12-17T10:12:17Z"
+      "depuis": "2026-12-17T10:12:17Z",
+      "decide_le": "2026-12-17T10:14:24Z",
+      "note": "Short Verdun 17/12 : phrases 4 et 8 coupées (6 obus/m² faux, 14 000 ha sans source), 2 images remplacées, relu en entier ; sortie 18 h 30"
     },
     "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nTu connaissais l'histoire de Fleury ?",
     "temps_s": 3215,
@@ -3754,7 +3756,8 @@
       "phrase 4 coupée",
       "phrase 8 coupée"
     ],
-    "dossier_avance": "data/controle_claude/tzF-gK7QnVg"
+    "dossier_avance": "data/controle_claude/tzF-gK7QnVg",
+    "publication": "2026-12-17T17:30:00Z"
   },
   {
     "type": "longue",
