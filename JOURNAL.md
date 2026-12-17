@@ -205,3 +205,4 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 - Longue Peugeot 205 (39 plans remontrés sur 86) : les plans sans image étaient rejugés contre leur phrase. Ils demandent maintenant une simple photo du sujet.
 - Tests : test_lite.py (nouveau), test_secours.py et test_reprise.py adaptés.
 - 14h : longue Peugeot fabriquée en entier puis bloquée pour sa seule miniature. Désormais : elle part en privé chez Claude, qui remplace la miniature (`miniature=` dans retouche.txt), la vidéo n'est pas refaite.
+- 14h15 : coupe de phrases possible aussi sur une longue (chapitres de la description recalés).

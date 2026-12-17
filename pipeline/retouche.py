@@ -147,6 +147,34 @@ def intervalles_a_couper(mots: list[dict], phrases: list[int], total: float) -> 
     return [(frontiere(n - 1), frontiere(n)) for n in phrases]
 
 
+def sans_les_phrases(script: dict, phrases: list[int]) -> dict:
+    """Texte sans les phrases coupées (Short : liste ; longue : numérotées d'un bout à l'autre des chapitres)."""
+    if "chapitres" not in script:
+        return {**script, "phrases": [p for i, p in enumerate(script["phrases"], 1) if i not in phrases]}
+    out, i = [], 0
+    for ch in script["chapitres"]:
+        garde = []
+        for p in ch["phrases"]:
+            i += 1
+            if i not in phrases:
+                garde.append(p)
+        out.append({**ch, "phrases": garde})
+    return {**script, "chapitres": out}
+
+
+def decaler_chapitres(description: str, coupes: list[tuple[float, float]]) -> str:
+    """Horodatages « MM:SS Titre » d'une longue, avancés de ce qui a été coupé avant eux."""
+    import re
+
+    def nouveau(m):
+        t = int(m[1]) * 60 + int(m[2])
+        t -= sum(max(0.0, min(b, t) - a) for a, b in coupes)
+        t = int(max(0.0, t))
+        return f"{t // 60:02d}:{t % 60:02d}"
+
+    return re.sub(r"(?m)^(\d{1,2}):(\d{2})(?= )", nouveau, description)
+
+
 def couper_video(video: Path, coupes: list[tuple[float, float]], dest: Path) -> Path:
     """trim + concat (et non select + setpts=N/FRAME_RATE : sur le ffmpeg 6 de GitHub Actions, la durée ne baissait pas)."""
     gardes, t = [], 0.0
@@ -292,8 +320,15 @@ def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, che
     if origine is None:
         raise FileNotFoundError(f"vidéo {ancien} introuvable dans {racine} (artefact expiré ou mauvais run ?)")
     lire = lambda nom: json.loads((origine / nom).read_text(encoding="utf-8"))  # noqa: E731
-    plans = lire("montage_final.json")["plans"]
-    meta, script = lire("textes.json"), lire("script.json")
+    longue = entree.get("type") == "longue"
+    if longue and cmd["remplacements"]:
+        raise ValueError("longue : pas de retouche d'image, seulement couper= ou miniature=")
+    plans = [] if longue else lire("montage_final.json")["plans"]
+    meta = lire("textes.json")
+    if longue and not (origine / "script.json").exists():  # texte repris : la relecture en garde la copie
+        script = json.loads((DATA / "controle_claude" / ancien / "voix_off.txt").read_text(encoding="utf-8"))
+    else:
+        script = lire("script.json")
     mp4 = next(iter(sorted(origine.glob("20*.mp4"))), None)
     if mp4 is None:
         raise FileNotFoundError(f"mp4 final absent de {origine}")
@@ -336,7 +371,9 @@ def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, che
         coupes = intervalles_a_couper(lire("mots.json"), cmd["couper"], total)
         neuve = couper_video(neuve, coupes, travail / "video_coupee.mp4")
         attendu = total - sum(b - a for a, b in coupes)
-        script = {**script, "phrases": [p for i, p in enumerate(script["phrases"], 1) if i not in cmd["couper"]]}
+        script = sans_les_phrases(script, cmd["couper"])
+        if longue:
+            meta = {**meta, "description": decaler_chapitres(meta["description"], coupes)}
         notes += [f"phrase {n} coupée" for n in cmd["couper"]]
         plans = []  # les numéros de plans d'origine ne valent plus pour la vidéo coupée
     if abs(montage.duree(neuve) - attendu) > 0.3 or neuve.stat().st_size < 20_000:
@@ -355,7 +392,8 @@ def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, che
     ancienne_restee = not yt.supprimer(ancien)
     if ancienne_restee:
         yt.mettre_en_reserve(ancien)  # au moins elle ne sort pas ; suppression retentée par `supprimer_refusees` (09/12)
-    entree.update(video_id=nouveau, url=f"https://youtube.com/shorts/{nouveau}", retouchee_de=ancien,
+    entree.update(video_id=nouveau, url=f"https://youtu.be/{nouveau}" if longue else f"https://youtube.com/shorts/{nouveau}",
+                  retouchee_de=ancien,
                   video_origine=entree.get("video_origine") or ancien,
                   retouches=[*(entree.get("retouches") or []), *notes], titre=meta.get("titre", entree.get("titre")))
     if ancienne_restee:

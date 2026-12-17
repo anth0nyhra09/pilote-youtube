@@ -31,3 +31,11 @@ with tempfile.TemporaryDirectory() as t:
 prompt = (Path(__file__).resolve().parent.parent / "prompts/community_manager.md").read_text(encoding="utf-8")
 assert "monté à bord" not in prompt, "un exemple de commentaire dans la consigne est recopié tel quel (Short Verdun)"
 print("OK coupe")
+
+# 17/12 : couper dans une longue (phrases numérotées d'un bout à l'autre, chapitres de la description avancés)
+s = {"chapitres": [{"titre": "a", "phrases": ["1", "2"]}, {"titre": "b", "phrases": ["3", "4"]}]}
+assert retouche.sans_les_phrases(s, [2, 3]) == {"chapitres": [{"titre": "a", "phrases": ["1"]}, {"titre": "b", "phrases": ["4"]}]}
+assert retouche.sans_les_phrases({"phrases": ["1", "2"]}, [1]) == {"phrases": ["2"]}
+d = retouche.decaler_chapitres("x\n00:00 Début\n01:40 Milieu\n05:00 Fin\nà 12:30 pile", [(30.0, 40.0), (200.0, 205.0)])
+assert d == "x\n00:00 Début\n01:30 Milieu\n04:45 Fin\nà 12:30 pile", d
+print("OK longue")
