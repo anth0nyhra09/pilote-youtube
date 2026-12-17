@@ -1,282 +1,6 @@
 [
  {
   "date": "2026-12-13",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucune proposition n'illustre les options d'achat commerciales."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Présentoir de musée moderne, hors sujet pour un vol Mach 2."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Détail d'un musée new-yorkais, pas l'aéroport de Roissy."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Photo générique en doublon ne montrant pas de DC-10."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Avion statique sur pylône de musée, pas de débris."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Image en doublon ne montrant aucun impact de débris."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Exposition muséale statique sans rapport avec l'éclatement du pneu."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Ne montre pas le décollage à Toulouse."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Barge moderne et moteur de musée hors sujet."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Manhattan moderne et canon de musée hors sujet."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Paysage moderne ou panneau hors propos pour décollage."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucune célébration officielle visible sur ces images."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Ne montre pas la signature du traité de 1962."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Vue sous l'aile au musée, pas de poste de pilotage"
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Confusion homonymique avec la place de la Concorde"
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Fontaine de la place de la Concorde, hors sujet"
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Photo touristique de musée sans rapport avec les futurs projets"
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Avion au musée au lieu du programme hypersonique LAPCAT"
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Moteur sous vitrine au lieu d'un concept hypersonique"
- },
- {
-  "date": "2026-12-13",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → En 1969, le Concorde prend son envol pour atteindre bientôt les 2 172 km/h."
- },
- {
-  "date": "2026-12-13",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Au total, 20 exemplaires ont été produits, dont 14 pour Air France et British Airways."
- },
- {
-  "date": "2026-12-13",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Pour stabiliser l'appareil, le carburant circule entre 3 réservoirs du fuselage."
- },
- {
-  "date": "2026-12-13",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Ce transfert de carburant vers l'arrière commence dès Mach 0,93."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_voix",
-  "type": "short",
-  "remarque": "Mot ajouté : 'seulement' ('en seulement trois heures et demie')"
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_voix",
-  "type": "short",
-  "remarque": "Mot ajouté : 'tout' ('son tout premier vol')"
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_voix",
-  "type": "short",
-  "remarque": "Mot ajouté : 'stratégiques' ('entre trois réservoirs stratégiques du fuselage')"
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_voix",
-  "type": "short",
-  "remarque": "Mot ajouté : 'précieusement' ('restent précieusement préservés')"
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_voix",
-  "type": "short",
-  "remarque": "Mot ajouté : « seulement » (« en seulement trois heures et demie »)"
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_voix",
-  "type": "short",
-  "remarque": "Mot ajouté : « tout » (« son tout premier vol d'essai »)"
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_voix",
-  "type": "short",
-  "remarque": "Mot ajouté : « stratégiques » (« trois réservoirs stratégiques du fuselage »)"
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_voix",
-  "type": "short",
-  "remarque": "Mot ajouté : « précieusement » (« restent précieusement préservés »)"
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un musée avec des biplans et avions à hélice au premier plan, pas le Concorde survolant l'Atlantique."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Ce cockpit appartient à un avion de transport militaire (avec collimateur tête haute HUD), pas au Concorde."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un meuble d'appareils de mesure d'essai au sol ou en cabine de test, ce qui ne montre pas le vol à haute altitude."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre le cockpit d'un avion de chasse militaire ancien en musée, pas le système de carburant du Concorde."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un parc urbain avec une tour en arrière-plan (Québec) sans aucun rapport avec le Concorde d'Air France."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre la silhouette d'une tour/bâtiment au coucher du soleil sans aucun Concorde visible."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre une vue aérienne d'un aérodrome militaire avec un autre avion, pas le Concorde."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un Tupolev Tu-144 soviétique (marqué Aeroflot) au sol lors d'un meeting, et non un Concorde en vol à haute altitude."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un vieil avion de chasse militaire de la RAF dans un hangar, aucun rapport avec le système de carburant du Concorde."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre des débris métalliques déchiquetés au sol au lieu d'un Concorde d'Air France en service."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre des avions à hélice d'époque au sol et non le Concorde à haute altitude."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un autre modèle d'avion au lieu du Concorde."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Captures 2 et 3 : grand panneau de musée en allemand (« WAS IST WAS - Der Überschall »), écriteau et vélos accrochés au mur visibles en arrière-plan (texte parasite et décor distra"
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Plusieurs plans identiques répétés consécutivement (2-3, 11-13, 14-15) et proportion d'images d'ambiance légèrement élevée (6 captures sur 24)."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Plusieurs plans identiques répétés dans le montage."
- },
- {
-  "date": "2026-12-13",
   "agent": "controle_image",
   "type": "short",
   "remarque": "image rejetée : L'écharpe indique 'Miss Earth France' et non 'Miss France', dans une photo amateur de groupe scolaire."
@@ -1798,5 +1522,281 @@
   "agent": "controle_image",
   "type": "short",
   "remarque": "image rejetée : Hors-sujet : l'image montre une cour de bâtiment au lieu du registre d'archives demandé."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Montre un fourgon LDV au lieu du moteur diesel XUD7."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucune image ne montre la GTI rouge spécifiée dans l'intention."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Rallye amateur moderne ne montrant pas le dessin de la jante."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Montre des versions course au lieu de la Série 200 civile."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucun plan ne montre l'architecture technique ou le châssis interne."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Plans statiques ne montrant pas la domination en course rallye."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : "
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : "
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : "
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : "
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : "
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Les fichiers montrent des Peugeot 207 ou Citroën, pas la 206."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Modèle d'avant-guerre hors sujet pour la restauration des Peugeot 205."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : "
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : "
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : "
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : "
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : "
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : "
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucune image ne montre le bloc moteur XUD7 demandé."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucun visuel ne montre de pistolet de carburant ou de station-service."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : L'image montre l'extérieur de la voiture, pas une jauge de carburant."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : L'image montre une Peugeot 205 au lieu de la Volkswagen Golf."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Voitures à l'arrêt ; ne montre pas la tenue de route en virage."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Conduite à droite et intérieur statique, ne respecte pas l'intention."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Simple voiture en ville, n'illustre pas la détresse financière industrielle."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Photos de rassemblement moderne sans rapport avec l'étouffement par la dette."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Voitures sur pelouse, aucun lien avec la pression bureaucratique ou financière."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Ne montre ni Chrysler ni la notion de faillite imminente."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Voitures de série, n'illustre pas le travail en bureau d'études."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Voitures sur parking, ne symbolise pas le bord du gouffre."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre une borne commémorative gravée au lieu de la photo d'artillerie lourde allemande de 1916 demandée."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Pêle-mêle désordonné de vignettes miniatures disparates, incluant des navires de guerre hors sujet pour la bataille terrestre de Verdun."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Photo moderne montrant une stèle à Antibes entourée de voitures contemporaines, de feux de circulation et d'immeubles récents."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Répétition exacte de la carte déjà affichée à l'image 8."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Caricature de presse allégorique américaine sans rapport visuel évident avec le sol lunaire et dévasté de Verdun."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Borne commémorative de la Somme en 1917 (Siegfriedstellung), hors sujet pour l'artillerie allemande à Verdun en 1916."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Planche de photographies d'un aérodrome et de hangars militaires, hors sujet pour la cote 304 ravagée par les tirs d'artillerie."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Planche de photographies d'un terrain d'aviation plat et intact, en totale contradiction avec le sol lunaire pilonné par 53 millions d'obus."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Document textuel en russe illisible sur smartphone et sans impact visuel pour évoquer le déclenchement de la bataille de Verdun."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Document administratif textuel d'époque sans aucun lien visuel évident avec le changement d'altitude ou le relief bouleversé du champ de bataille."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Carte d'ensemble du front occidental centrée sur la Belgique, non pertinente pour illustrer la pulvérisation des forêts de la Meuse par l'artillerie."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Photo d'une médaille commémorative, sans rapport direct avec les combats acharnés et la destruction du village de Fleury."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Montre des baraquements et véhicules d'arrière-front, hors sujet pour illustrer la violence extrême et l'arasement de la cote 304."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Carte schématique moderne avec légende textuelle, ne montrant pas le paysage lunaire de quatorze mille hectares décrit par le texte."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Répétition à l'identique des visuels : la capture 13 réutilise exactement l'image de la capture 11, et la capture 14 réutilise exactement celle de la capture 12."
  }
 ]

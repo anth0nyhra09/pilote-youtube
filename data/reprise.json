@@ -1,6 +1,6 @@
 {
   "longue": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "reprises": 2,
     "sujet": {
       "sujet": "Peugeot 205",
@@ -13,101 +13,101 @@
     },
     "contenu": {
       "plan": {
-        "titre_travail": "Peugeot 205 : Le Secret qui a Sauvé le Constructeur en 1983",
-        "promesse": "Découvrir comment un dessin clandestin et un pari extrême en rallye ont évité la faillite de Peugeot pour créer la voiture préférée des Français.",
-        "epoque_lieu": "1977-1998, France (Sochaux, Poissy, Mulhouse), Espagne (Madrid)",
+        "titre_travail": "Peugeot 205 : Le Sacré Numéro qui a Sauvé le Lion",
+        "promesse": "Découvrez comment un projet secret dessiné en cachette et un pari industriel désespéré ont transformé une faillite imminente en un phénomène populaire mondial.",
+        "epoque_lieu": "France et Espagne (1977-1998, Sochaux, Poissy, Mulhouse, Madrid)",
         "mots_cles_seo": [
-          "Peugeot 205 histoire",
-          "Peugeot 205 GTI",
-          "sauvetage Peugeot 1983",
-          "Peugeot 205 Turbo 16",
-          "projet M24 Peugeot",
-          "voiture populaire française",
-          "histoire automobile française"
+          "peugeot 205",
+          "histoire peugeot 205",
+          "205 gti",
+          "205 turbo 16",
+          "histoire automobile francaise",
+          "peugeot faillite 205",
+          "youngtimer 205 gti"
         ],
         "chapitres": [
           {
-            "titre": "L'énigme du numéro sacré",
-            "objectif": "Ouvrir l'enquête à froid sur le marasme financier de Peugeot en 1982 et poser le mystère de l'incroyable retournement de situation de 1983.",
+            "titre": "Le pari de la dernière chance",
+            "objectif": "Captiver avec la crise de Peugeot au début des années 1980 et poser l'enjeu dramatique de la naissance de la 205.",
             "points": [
-              "En 1982, Peugeot accumule les dettescolossales après le rachat de Chrysler Europe.",
-              "L'usine de Poissy est paralysée par une longue grève sur la marque Talbot et personne ne croit plus en l'avenir du site.",
-              "Pourtant, quelques mois plus tard, le 24 février 1983, une berline compacte s'apprête à faire basculer le destin de l'entreprise.",
-              "Comment une seule voiture a-t-elle pu doubler la production prévisionnelle pour passer de 800 à 2 400 véhicules par jour ?"
+              "Au début des années 1980, Peugeot étouffe sous les dettes colossales après le rachat de Chrysler Europe.",
+              "Le 24 février 1983, le constructeur au lion joue son ultime carte avec le lancement de la 205.",
+              "L'idée reçue veut que ce soit une simple citadine de plus conçue dans la sérénité des bureaux d'études.",
+              "La réalité est un sauvetage au bord du gouffre où l'échec aurait entraîné la disparition pure et simple de la marque."
             ],
-            "relance": "Pour comprendre le premier indice de ce sauvetage miracle, il faut remonter six ans plus tôt, dans les bureaux de stylisme de la marque...",
+            "relance": "Mais les lignes iconiques de cette voiture ne sont pas nées là où tout le monde le croit...",
             "ambiance": "tension"
           },
           {
-            "titre": "La maquette clandestine",
-            "objectif": "Révéler le premier indice : les origines secrètes du projet M24 et le dessin dissident de Gérard Godfroy.",
+            "titre": "Le dessin fait en cachette",
+            "objectif": "Révéler les coulisses méconnues du design de la 205 et opposer le mythe du chef de projet officiel à la réalité du designer clandestin.",
             "points": [
-              "En 1977, le projet M24 est lancé pour remplacer les modèles vieillissants.",
-              "Le designer Gérard Godfroy dessine des esquisses mais se heurte au scepticisme initial des responsables du style.",
-              "En décembre 1977, hors de ses heures de travail, Godfroy finalise seul une maquette à l'échelle 1/5ème.",
-              "Ce profil clandestin s'avère être exactement celui du modèle produit en série en 1983."
+              "L'idée reçue attribue tout le design de la 205 au chef du projet officiel, Gérard Welter.",
+              "En réalité, dès décembre 1977 sur le projet M24, le styliste Gérard Godfroy travaille en dehors de ses heures de travail.",
+              "Contre l'avis de sa hiérarchie, Godfroy façonne une maquette en terre à l'échelle 1/5ème.",
+              "Son profil clandestin est exactement celui qui sera validé et produit en série cinq ans plus tard."
             ],
-            "relance": "Mais avoir un design révolutionnaire ne suffit pas quand les usines s'arrêtent : un deuxième indice industriel allait tout débloquer...",
+            "relance": "Une fois le design prêt, reste un problème colossal : fabriquer la voiture alors que les usines explosent...",
             "ambiance": "mysterieux"
           },
           {
-            "titre": "L'ombre de Poissy",
-            "objectif": "Expliquer comment le lancement de la 205 a sauvé les sites industriels français au bord du gouffre.",
+            "titre": "L'incendie des usines éteint",
+            "objectif": "Expliquer le choc industriel et le redressement des usines au moment du lancement.",
             "points": [
-              "Le rachat de Chrysler Europe étouffe la trésorerie de Peugeot au début des années 1980.",
-              "En 1983, la 205 sort en berline 5 portes avec ses quatre moteurs essence X.",
-              "Le succès est si foudroyant qu'il relance immédiatement le site de Poissy condamné à la fermeture.",
-              "Les usines de Sochaux, Mulhouse et Madrid doivent venir en renfort pour répondre à la demande déferlante."
+              "En 1982, le site de Poissy est paralysé par une grève historique chez Talbot et plus personne ne croit en son avenir.",
+              "Le succès immédiat de la 205 réouvre les lignes de montage et sauve le site industriel.",
+              "La demande est telle que la production initiale de 800 véhicules par jour doit être portée en urgence à 2 400 unités par jour.",
+              "Les usines de Mulhouse, Sochaux et Madrid sont réorganisées pour répondre à l'explosion des commandes."
             ],
-            "relance": "Mais le véritable coup de maître pour séduire le grand public tenait dans un chiffre de consommation totalement inédit.",
+            "relance": "Mais le véritable coup de génie technologique ne venait pas de l'essence, mais d'un moteur auquel personne ne croyait...",
             "ambiance": "dynamique"
           },
           {
-            "titre": "L'indice du gazole",
-            "objectif": "Présenter l'indice technique qui a conquis les conducteurs quotidiens et les entreprises.",
+            "titre": "La révolution du moteur diesel",
+            "objectif": "Démonter l'idée reçue sur le diesel poussif des années 80 grâce au moteur XUD7.",
             "points": [
-              "En septembre 1983, Peugeot commercialise les versions diesel GLD, GRD et SRD équipées du moteur XUD7.",
-              "Avec 3,9 litres de gazole aux 100 km, la 205 devient la championne incontestée de l'économie.",
-              "Pour la première fois, une motorisation diesel offre des performances équivalentes à l'essence en conduite usuelle.",
-              "Le modèle s'impose immédiatement auprès des auto-écoles et des flottes commerciales."
+              "En septembre 1983, Peugeot lance les versions diesel GLD, GRD et SRD équipées du moteur XUD7 de 1,8 litre.",
+              "L'idée reçue de l'époque affirmait qu'un moteur diesel était lourd, lent et réservé aux taxis.",
+              "En réalité, la 205 diesel affiche une consommation record de 3,9 litres de gazole aux 100 km tout en offrant des performances égales aux moteurs essence.",
+              "Elle devient instantanément la reine des flottes d'entreprises et des auto-écoles dans toute la France."
             ],
-            "relance": "Pourtant, le grand public ignorait encore que dans le plus grand secret, un commando de la compétition préparait un tout autre monstre...",
+            "relance": "Pourtant, pour terrasser la concurrence allemande, Peugeot prépare une arme bien plus brutale...",
             "ambiance": "calme"
           },
           {
-            "titre": "Le pari de Todt",
-            "objectif": "Raconter l'épopée de la 205 Turbo 16 en Groupe B et son impact direct sur l'image de marque.",
+            "titre": "Le choc de la GTI",
+            "objectif": "Raconter la naissance de la 205 GTI et son impact culturel et sportif.",
             "points": [
-              "Jean Todt prend la tête de Peugeot Talbot Sport pour engager la 205 dans la nouvelle catégorie Groupe B.",
-              "La T16 est conçue avec un châssis cage, du kevlar et une transmission quatre roues motrices développant 350 à 480 chevaux.",
-              "Homologuée grâce aux 200 exemplaires de la série 200, la T16 décroche les titres mondiaux des rallyes en 1985 et 1986.",
-              "Ari Vatanen, Timo Salonen et Juha Kankkunen enchaînent les victoires, suivies par les succès au Paris-Dakar en 1987 et 1988."
+              "Le 1er mars 1984, commercialisation de la 205 GTI 1.6 de 105 chevaux pesant seulement 880 kg.",
+              "Face à la Volkswagen Golf GTI vieillissante et sobre, la 205 propose des jantes alliage inspirées de la compétition et sa célèbre moquette rouge.",
+              "Elle atteint 193 km/h et abat le 0 à 100 km/h en 9,5 secondes.",
+              "Fait méconnu : la 205 GTI était la voiture préférée des indépendantistes corses en cavale pour sa maniabilité et sa vitesse sur les routes de montagne."
             ],
-            "relance": "Cet exploit sportif allait propulser une version sportive de série entrée directement dans la légende.",
+            "relance": "Pendant ce temps, dans le secret de la compétition, un homme décide de transformer la citadine en monstre de 480 chevaux...",
             "ambiance": "epique"
           },
           {
-            "titre": "Le phénomène GTI",
-            "objectif": "Analyser la folie autour de la 205 GTI et révéler des variantes méconnues comme la série manquée au Japon.",
+            "titre": "La monstrueuse Turbo 16",
+            "objectif": "Présenter le projet Groupe B mené par Jean Todt et l'impact des victoires sur les ventes.",
             "points": [
-              "Le 1er mars 1984, la GTI 1.6 de 105 ch débarque avec ses jantes alu inspirées de la T16 et sa moquette rouge.",
-              "Elle surpasse rapidement la Golf I grâce à son poids contenu de 880 kg et sa vitesse de pointe de 193 km/h.",
-              "Regard propre : En 1991, une série ultra-limitée pour le Japon est stoppée net au bout de 33 exemplaires avec un capot surélevé spécifique.",
-              "Le 9 décembre 1985 à 17h20, la millionième 205 sort déjà des chaînes de Mulhouse."
+              "Jean Todt crée la 205 Turbo 16 pour le règlement du Groupe B avec transmission intégrale et moteur central.",
+              "Sous une silhouette en Kevlar ressemblant à la 205 de série se cache un châssis tubulaire développant entre 350 et 480 chevaux.",
+              "La T16 remporte les championnats du monde des rallyes 1985 et 1986, puis le Paris-Dakar en 1987 et 1988.",
+              "Ces victoires médiatisées transforment l'image de la marque et font de la 205 un objet de désir mondial."
             ],
-            "relance": "Une question subsiste : que reste-t-il aujourd'hui de ce monument qui s'est vendu à 5,27 millions d'exemplaires ?",
-            "ambiance": "dynamique"
+            "relance": "Après 16 ans de règne et plus de 5 millions d'exemplaires, la saga semblait terminée. Mais le piège de la nostalgie allait tout changer...",
+            "ambiance": "epique"
           },
           {
-            "titre": "L'héritage d'un empire",
-            "objectif": "Dérouler la chute finale, faire le lien avec la spéculation Youngtimer actuelle et la restauration par impression 3D.",
+            "titre": "L'envolée folle des enchères",
+            "objectif": "Comparer la valeur d'usage historique aux dérives du marché des collectionneurs d'aujourd'hui.",
             "points": [
-              "La production s'arrête le 31 décembre 1998 après 5 278 300 exemplaires produits sur 16 ans.",
-              "La cote des 205 GTI a bondi de près de 80 % en 5 ans, atteignant un record de 82 960 € pour un modèle d'exception.",
-              "L'Aventure Peugeot fabrique désormais des pièces devenues introuvables grâce à l'impression 3D pour restaurer les véhicules.",
-              "La 205 a prouvé qu'un modèle populaire au dessin audacieux pouvait sauver un géant de l'automobile."
+              "Le 31 décembre 1998, la production s'arrête après 5 278 300 exemplaires produits.",
+              "L'idée reçue voyait la 205 comme une occasion économique destinée à la casse.",
+              "En réalité, la cote de la 205 GTI a grimpé de près de 80 % entre 2019 et 2024, atteignant un record de 82 960 euros pour un modèle 1.9 en 2022.",
+              "Face à cet engouement, le département L'Aventure Peugeot a lancé un programme de restauration officiel réimprimant des pièces d'origine en 3D."
             ],
-            "relance": "Possédez-vous ou avez-vous un souvenir marquant à bord d'une Peugeot 205 ?",
+            "relance": "Ce parcours exceptionnel pose une dernière question à tous ceux qui ont croisé sa route...",
             "ambiance": "melancolique"
           }
         ],
@@ -115,127 +115,126 @@
       },
       "textes": [
         [
-          "Le constructeur accumule alors des dettes colossales qui étouffent ses finances.",
-          "À Poissy, une longue grève paralyse l'usine travaillant sur la marque Talbot.",
-          "Sur le site industriel, plus personne ne croit à un possible sauvetage.",
-          "La marque Talbot voit alors son avenir menacé sur le site industriel de Poissy.",
-          "Pourtant, le 24 février 1983, une nouvelle voiture vient tout bouleverser.",
-          "Abonne-toi, les archives ont encore beaucoup à révéler.",
-          "La berline compacte Peugeot 205 débarque sur le marché automobile français.",
-          "Le modèle devient la voiture la plus vendue en France dès 1984 et 1985.",
-          "La production du modèle doit passer de 800 à 2 400 véhicules par jour.",
-          "Comment une seule voiture a-t-elle pu réaliser un tel miracle industriel ?",
-          "L'histoire de la 205 débute en réalité dès 1977 sous le nom de code M24.",
-          "Pour comprendre le premier indice de ce sauvetage miracle, il faut remonter six ans plus tôt, dans les bureaux de stylisme de la marque..."
+          "Au début des années 1980, le constructeur automobile Peugeot étouffe sous des dettes colossales.",
+          "Le rachat de Chrysler Europe a mené la firme française au bord d'une faillite imminente.",
+          "L'idée reçue veut que la 205 soit une simple citadine de plus conçue dans la sérénité des bureaux d'études.",
+          "En réalité, le constructeur tente un sauvetage de la dernière chance au bord du gouffre.",
+          "Abonne-toi pour découvrir plus d'histoires cachées.",
+          "Une seule erreur sur ce modèle et la marque au lion disparaît purement et simplement du paysage industriel.",
+          "Le 24 février 1983, Peugeot abat enfin sa dernière carte et lance la commercialisation de la 205.",
+          "Ce modèle va rapidement devenir la voiture la plus vendue en France en 1984 et 1985.",
+          "Mais les lignes iconiques de cette voiture ne sont pas nées là où tout le monde le croit...",
+          "Je suis le Gardien des Faits Cachés et j'ouvre aujourd'hui ce dossier historique.",
+          "Dans mon montage, je te récapitule les faits exacts qui ont sauvé le groupe de la faillite."
         ],
         [
-          "En 1977, les ingénieurs de Peugeot inaugurent une toute nouvelle étude sous le nom de code M24.",
-          "L'objectif consiste à remplacer en urgence les modèles vieillissants de la gamme pour relancer la marque.",
-          "Au sein du département du style, le designer Gérard Godfroy commence à dessiner plusieurs esquisses.",
-          "Le chef du projet M24, Gérard Welter, s'oppose d'abord à ses propositions graphiques.",
-          "Gérard Welter, alors chef du projet M24, émet de très fortes réserves sur ses dessins.",
-          "Gérard Godfroy décide de finaliser seul sa maquette en dehors de ses heures de travail.",
-          "En décembre 1977, il poursuit sa création dans le secret, en dehors de ses heures de travail.",
-          "Sans l'aide de personne, il finalise une maquette complète à l'échelle 1/5ème.",
-          "Ce profil clandestin dessine déjà avec une précision remarquable l'allure du modèle de série.",
-          "Gérard Welter finit par reprendre ce travail à son compte pour poursuivre le développement.",
-          "L'étude officielle avance alors à grands pas jusqu'à la sortie du tout premier prototype en 1981.",
-          "La production industrielle est entamée à la fin de l'année 1982.",
-          "Le 24 février 1983, la Peugeot 205 fait enfin son entrée sur le marché automobile.",
-          "Le profil du véhicule produit est strictly identique à la maquette clandestine de décembre 1977.",
-          "Cette maquette de décembre 1977 fixe la silhouette définitive du modèle produit en 1983.",
-          "Mais avoir un design révolutionnaire ne suffit pas quand les usines s'arrêtent : un deuxième indice industriel allait tout débloquer..."
+          "Dans l'histoire automobile, le design de la Peugeot 205 est officiellement attribué au chef du projet, Gérard Welter.",
+          "Dès 1977, il supervise les études du projet M24 pour concevoir la nouvelle citadine de la marque.",
+          "Mais la ligne iconique du modèle est née d'une initiative totalement clandestine.",
+          "À cette époque, le styliste Gérard Godfroy dessine plusieurs esquisses pour définir les formes de la future voiture.",
+          "Gérard Welter désapprouve pourtant cette orientation et privilégie d'autres pistes esthétiques.",
+          "Godfroy refuse d'abandonner sa propre vision du projet.",
+          "En décembre 1977, il décide de travailler en secret, en dehors de ses heures de travail.",
+          "Contre l'avis de sa hiérarchie, Godfroy façonne lui-même une maquette en terre à l'échelle 1/5ème.",
+          "Ce volume réalisé dans l'ombre impose une silhouette moderne, dynamique et parfaitement proportionnée.",
+          "Sauf que Gérard Welter finit par récupérer ce travail personnel à son propre compte.",
+          "Grâce à cette maquette contestée, l'équipe valide enfin la ligne définitive du véhicule.",
+          "Le premier prototype officiel de la 205 sort des ateliers de la marque en 1981.",
+          "La production industrielle est ensuite lancée à l'usine de Mulhouse en décembre 1982.",
+          "Le lancement commercial grand public intervient le 24 février 1983.",
+          "Sans l'obstination cachée de Gérard Godfroy, le modèle le plus célèbre de Peugeot aurait eu une toute autre allure.",
+          "Une fois le design prêt, reste un problème colossal : fabriquer la voiture alors que les usines explosent..."
         ],
         [
-          "Au début des années 1980, le groupe Peugeot traverse une crise financière particulièrement critique.",
-          "Le rachat massif de Chrysler Europe étouffe complètement la trésorerie de l'entreprise.",
-          "En 1982, la situation se dégrade encore quand l'usine de Poissy subit une longue grève qui paralyse la marque Talbot.",
-          "À cette époque, plus aucun responsable ne croit en la survie de ce site industriel au bord de la fermeture.",
-          "Tout bascule le 24 février 1983 avec la sortie commerciale de la Peugeot 205.",
-          "Le modèle apparaît d'abord sous la forme d'une berline 5 portes déclinée en cinq versions distinctes.",
-          "Sous le capot, la marque propose quatre moteurs essence de la série X, développant de 45 à 80 chevaux.",
-          "La 205 s'impose rapidement comme la voiture la plus vendue en France en 1984.",
-          "Le succès commercial est si foudroyant qu'il redonne vie aux chaînes de montage de Poissy.",
-          "La 205 sauve l'usine de la faillite et relance l'activité de l'ensemble des ateliers.",
-          "Face au déferlement des commandes, le volume prévu de 800 véhicules par jour devient vite insuffisant.",
-          "Pour porter la fabrication quotidienne à 2 400 unités, le groupe doit réorganiser son outil industriel.",
-          "Les usines de Sochaux et de Mulhouse ouvrent leurs lignes d'assemblage en renfort.",
-          "L'usine de Madrid est aussi mobilisée pour fabriquer le modèle avec le moteur Poissy à destination du marché espagnol.",
-          "Pour répondre au succès commercial, la production est portée à 2 400 véhicules par jour.",
-          "Mais le véritable coup de maître pour séduire le grand public tenait dans un chiffre de consommation totalement inédit."
+          "En 1982, le réseau industriel du groupe Peugeot traverse des secousses d'une violence inouïe.",
+          "Le site de Poissy est entièrement paralysé par une grève historique au sein de la filiale Talbot.",
+          "Dans les bureaux de la direction, plus personne ne croit alors à l'avenir industriel de cette usine.",
+          "L'assemblage de la 205 débute pourtant dans l'ombre à Mulhouse dès le mois de décembre 1982.",
+          "Dès la commercialisation du modèle au début de l'année 1983, la réponse des clients dépasse toutes les attentes.",
+          "La demande gigantesque rouvre aussitôt les chaînes de Poissy et sauve le site d'un naufrage annoncé.",
+          "Initialement, le plan industriel prévoyait de fabriquer seulement 800 véhicules par jour.",
+          "Mais face au raz-de-marée des commandes dans les concessions, ce rythme initial s'avère bien trop faible.",
+          "Peugeot doit ajuster ses lignes dans l'urgence pour monter jusqu'à 2 400 unités produites chaque jour.",
+          "Une telle multiplication par trois de la cadence exige une réorganisation complète des usines de la marque.",
+          "Le site de Sochaux réorganise ses ateliers pour soutenir cet effort de production sans précédent.",
+          "En Espagne, l’usine de Madrid s'active elle aussi en intégrant le fameux moteur Poissy sur ses versions.",
+          "Grâce à cette mobilisation totale, le millionième exemplaire de la 205 sort de Mulhouse à la fin de l'année 1985.",
+          "En observant la vitesse de cette montée en cadence, je constate à quel point l'outil industriel revenait de loin.",
+          "Mais le véritable coup de génie technologique ne venait pas de l'essence, mais d'un moteur auquel personne ne croyait..."
         ],
         [
-          "En septembre 1983, Peugeot commercialise ses versions diesel consommant 3,9 litres aux 100 km.",
-          "En septembre 1983, Peugeot commercialise ses toutes premières versions diesel nommées GLD, GRD et SRD.",
-          "Pour animer ces déclinaisons, le constructeur fait le choix du tout nouveau moteur XUD7 de 1 769 cm3.",
-          "Ce quatre cylindres délivre une puissance de 60 chevaux parfaitement adaptée au poids mesuré du véhicule.",
-          "Avec 3,9 L aux 100 km, la 205 diesel devient une référence d'économie de gazole.",
-          "Avec seulement 3,9 litres de gazole aux 100 kilomètres, la 205 s'impose comme la championne incontestée de l'économie.",
-          "Avant 1983, les motorisations diesel étaient considérées comme moins performantes que l'essence.",
-          "Mais pour la première fois, une motorisation diesel offre des performances équivalentes à l'essence en conduite usuelle.",
-          "La 205 diesel séduit rapidement les auto-écoles et les flottes commerciales d'entreprises.",
-          "Les motorisations diesel XUD7 participent à la démocratisation du gazole en France.",
-          "Le modèle s'impose immédiatement auprès des auto-écoles pour former une génération entière de conducteurs.",
-          "Les entreprises se ruent également sur la version commerciale à trois portes pour équiper leurs flottes professionnelles.",
-          "Le succès du modèle permet à la millionième 205 de sortir des chaînes en décembre 1985.",
-          "La 205 conserve la tête des ventes en France en 1984, 1985 et 1990.",
-          "Pourtant, le grand public ignorait encore que dans le plus grand secret, un commando de la compétition préparait un tout autre monstre..."
+          "En septembre 1983, Peugeot élargit l'offre de la 205 en lançant trois nouvelles versions diesel nommées GLD, GRD et SRD.",
+          "Ces modèles reçoivent une mécanique entièrement nouvelle avec le moteur XUD7 de 1,8 litre de cylindrée.",
+          "À cette époque, les conducteurs français restent pourtant très méfiants face à la technologie du gazole.",
+          "L'idée reçue des années 1980 affirme en effet qu'un moteur diesel est lourd, lent et exclusivement réservé aux taxis.",
+          "Peugeot balaye ce préjugé tenace en démontrant qu'une citadine peut allier compacité, dynamisme et gazole.",
+          "Sous le capot de ces trois déclinaisons, le bloc de 1 769 cm3 développe une puissance de 60 chevaux.",
+          "Sur la route, la 205 diesel réalise un véritable exploit technique avec une consommation de 3,9 litres aux 100 km.",
+          "Cette consommation de 3,9 litres de gazole constitue un chiffre record pour l'industrie automobile de l'époque.",
+          "Sauf que cette économie de carburant exceptionnelle ne se paie pas au prix de la vitesse.",
+          "Pour la première fois sur ce segment, la motorisation diesel offre des performances totalement équivalentes au moteur essence en conduite usuelle.",
+          "Grâce à ce rendement inédit, la 205 diesel conquiert immédiatement les acheteurs professionnels et les flottes d'entreprises.",
+          "Les sociétés adoptent très rapidement les versions commerciales à 3 portes pour effectuer leurs déplacements quotidiens dans tout l'Hexagone.",
+          "Au même moment, les auto-écoles françaises font de la 205 diesel leur véhicule de prédilection pour l'apprentissage de la conduite.",
+          "Cette adoption massive confirme la polyvalence du modèle et renforce la position de Peugeot sur le marché français.",
+          "Pourtant, pour terrasser la concurrence allemande, Peugeot prépare une arme bien plus brutale..."
         ],
         [
-          "Jean Todt prend la tête de la filiale Peugeot Talbot Sport avec une ambition claire : s'imposer rapidement en rallye.",
-          "Il s'engouffre dans la toute nouvelle catégorie Groupe B, un règlement créé en 1982 qui libère la créativité des ingénieurs.",
-          "Le 23 février 1983, le constructeur dévoile officiellement sa compétition reine : la 205 Turbo 16.",
-          "Sous une silhouette en kevlar et plastique semblable au modèle populaire, la voiture cache un châssis en cage de tubes.",
-          "Son moteur quatre cylindres turbocompressé développe une cavalerie impressionnante comprise entre 350 et 480 chevaux.",
-          "Pour coller à la piste sans patiner, les ingénieurs l'équipent d'une transmission intégrale à quatre roues motrices.",
-          "Mais pour valider son engagement, le règlement exige la fabrication préalable de 200 exemplaires de route.",
-          "En mars 1984, la marque commercialise la série 200, une version assagie proposant 200 chevaux.",
-          "Homologuée de justesse, la T16 décroche la première victoire de son histoire en championnat du monde dès 1984.",
-          "En 1985, le pilote Timo Salonen domine la concurrence et remporte les titres mondiaux pilotes et constructeurs.",
-          "L'année suivante, en 1986, Juha Kankkunen réitère cet exploit au volant d'une version encore plus radicale.",
-          "Privée de championnat suite à l'interdiction du Groupe B, l'équipe réoriente la voiture vers le rallye-raid.",
-          "Ari Vatanen s'impose sur le Paris-Dakar en 1987, suivi par la victoire de Juha Kankkunen en 1988.",
-          "Ces triomphes répercutés dans toutes les publicités transforment radicalement l'image de marque du constructeur français.",
-          "Les succès en rallye permettent de stimuler les ventes de la version commercialisée.",
-          "En mars 1984, Peugeot décline ce succès sportif avec le lancement de la 205 GTI."
+          "Le 1er mars 1984, Peugeot franchit un cap décisif en commercialisant la 205 GTI 1.6.",
+          "Disponible uniquement en version trois portes, le modèle embarque un moteur à injection de 105 chevaux.",
+          "Avec un poids contenu de 880 kg, le véhicule affiche un rapport poids-puissance redoutable.",
+          "À cette époque, la Volkswagen Golf GTI domine le marché mais sa ligne sobre commence à dater.",
+          "La rivale allemande conserve des jantes en tôle tandis que la 205 adopte des jantes alliage de 14 pouces.",
+          "Ces jantes reprennent directement le dessin de la version conçue pour la compétition rallye.",
+          "Le style extérieur se démarque par des élargisseurs d'ailes en plastique et des liserés rouges sur les pare-chocs.",
+          "Les montants de custode arrière arborent fièrement les logos 1.6 et GTI.",
+          "À l'intérieur, Peugeot installe des sièges baquets et habille le sol de la fameuse moquette rouge.",
+          "Les performances sur l'asphalte confirment l'agressivité de la citadine.",
+          "Son train avant doté de disques ventilés et ses voies élargies lui offrent une tenue de route d'une précision chirurgicale.",
+          "Cette maniabilité exceptionnelle débouche sur une réputation totalement inattendue.",
+          "Sur l'île de Beauté, la 205 GTI devient la voiture préférée des indépendantistes corses en cavale.",
+          "Sa vélocité et sa réserve de puissance leur permettent de semer les forces de l'ordre sur les routes de montagne.",
+          "En recoupant tous ces faits, je réalise comment ce modèle de série a transformé le visage de la marque.",
+          "Pendant ce temps, dans le secret de la compétition, un homme décide de transformer la citadine en monstre de 480 chevaux..."
         ],
         [
-          "Le 1er mars 1984, la réponse commerciale au succès en rallye déferle avec le lancement de la 205 GTI.",
-          "Cette version trois portes embarque un moteur 1.6 de 105 chevaux doté d'une injection Bosch L-Jetronic.",
-          "À bord, la moquette rouge vif et les sièges baquets affichent une identité visuelle immédiatement reconnaissable.",
-          "Ses jantes en aluminium de 14 pouces reprennent scrupuleusement le style de la furieuse Turbo 16.",
-          "La française surpasse très vite la Golf I, pénalisée par des jantes en tôle et un équipement plus sobre.",
-          "L'engouement incite Peugeot à concevoir des séries spécifiques pour l'exportation vers d'autres continents.",
-          "En 1991, une série ultra-limitée destinée au marché japonais est stoppée net au bout de 33 exemplaires.",
-          "Un échec des négociations commerciales interrompt prématurément ce lot initialement prévu à 200 unités.",
-          "Ces modèles nippons se distinguent par un capot surélevé spécifique, une boîte automatique et la climatisation.",
-          "Ces 33 voitures rares finissent par être rapatriées puis écoulées directement sur le marché européen.",
-          "L'usine de Mulhouse produit la millionième Peugeot 205 le 9 décembre 1985.",
-          "Le 9 décembre 1985 à 17h20, la millionième 205 sort déjà des chaînes de l'usine de Mulhouse."
+          "Au début des années 1980, le responsable de la compétition chez Peugeot, Jean Todt, prépare un coup d'éclat.",
+          "Il décide de concevoir la 205 Turbo 16 pour s'engager dans la redoutable catégorie du Groupe B.",
+          "Ce règlement créé en 1982 allège considérablement les contraintes et autorise enfin la transmission intégrale en compétition.",
+          "Pour homologuer ce monstre, Peugeot commercialise dès mars 1984 une série limitée de 200 exemplaires de 200 chevaux.",
+          "Mais sur la version de course, l'architecture n'a plus aucun rapport avec la citadine du quotidien.",
+          "Sous une fine carrosserie en kevlar et en plastique imitant le modèle de série se cache un châssis tubulaire.",
+          "Un moteur 4 cylindres turbocompressé est installé au centre du véhicule, juste derrière les sièges.",
+          "Cette mécanique suralimentée développe une puissance colossale comprise entre 350 et 480 chevaux.",
+          "La transmission aux 4 roues motrices offre une adhérence maximale et empêche tout patinage sur la piste.",
+          "Sur le terrain, la 205 T16 surclasse immédiatement ses rivales et accumule les triomphes internationaux.",
+          "Elle remporte le championnat du monde des rallyes, pilotes et constructeurs, en 1985 puis en 1986.",
+          "L'écurie enchaîne ensuite avec deux victoires consécutives sur le mythique Paris-Dakar en 1987 et 1988.",
+          "Diffusées en boucle dans les médias et les publicités, ces victoires spectaculaires transforment l'image du constructeur au lion.",
+          "La petite voiture populaire devient un objet de désir mondial et sauve définitivement l'entreprise du marasme économique.",
+          "Mais en me replongeant dans l'histoire, je réalise que le piège de la nostalgie allait tout changer."
         ],
         [
-          "La saga industrielle prend officiellement fin le 31 décembre 1998, après seize années de production ininterrompue.",
-          "Au total, les usines fabriquent 5 278 300 exemplaires de cette icône automobile.",
-          "La 205 s'impose alors comme la Peugeot la plus produite de l'histoire, avant d'être ultérieurement dépassée par la 206.",
-          "Mais l'arrêt des chaînes d'assemblage ne marque pas la fin du modèle.",
-          "Selon une enquête du magazine L'Argus, la 205 devient en 2022 la voiture de plus de trente ans la plus vendue en France.",
-          "La berline populaire est désormais une référence incontournable du phénomène Youngtimer sur le marché des véhicules d'occasion.",
-          "Entre 2019 et 2024, la cote de la 205 GTI enregistre une hausse de près de 80 %.",
-          "Un modèle 1.9 phase 1 d'exception franchit même un cap historique en s'adjugeant à 82 960 € lors d'une vente aux enchères en 2022.",
-          "Pour entretenir cet engouement, la branche historique de la marque, l'Aventure Peugeot, lance un programme officiel de restauration.",
-          "Les techniciens reconstituent des pièces mécaniques désormais introuvables en utilisant des technologies d'impression 3D.",
-          "En septembre 2024, le musée de Sochaux rassemble 300 exemplaires de GTI pour célébrer ce patrimoine toujours vivant.",
-          "La 205 restera le modèle phare ayant sauvé le constructeur Peugeot au cours des années 1980.",
-          "Possédez-vous ou avez-vous un souvenir marquant à bord d'une Peugeot 205 ?"
+          "Le 31 décembre 1998, Peugeot stoppe définitivement la production de sa citadine après 16 années d'un succès colossal.",
+          "Le compteur affiche 5 278 300 exemplaires produits, un chiffre record historique avant l'arrivée de la 206.",
+          "Pendant près de deux décennies, les automobilistes considèrent cette voiture comme une simple occasion économique destinée à finir à la casse.",
+          "Sauf que la petite française se transforme progressivement en une icône absolue du phénomène des véhicules de collection.",
+          "Selon une enquête du magazine L'Argus, la 205 devient la voiture de plus de trente ans la plus vendue en 2022.",
+          "Entre 2019 et 2024, la cote de la version GTI s'envole de près de 80 %.",
+          "Face à cet engouement massif, le département L'Aventure Peugeot lance un programme officiel de restauration pour remettre ces véhicules à neuf.",
+          "Afin de remplacer les éléments devenus indisponibles, les ateliers réimpriment aujourd'hui des pièces d'origine en 3D.",
+          "Malgré les décennies écoulées, aucun modèle ultérieur de la marque ne retrouvera un tel impact populaire.",
+          "Des usines de Sochaux jusqu'aux routes du monde entier, d'autres affaires captivantes de la chaîne vous attendent déjà dans nos archives.",
+          "Selon toi, quelle version de ce sacré numéro a le plus marqué l'histoire automobile ?"
         ]
       ],
       "etat": {
         "structure": {
-          "id": "enquete_indices",
-          "description": "Enquête : on part de l'énigme et on avance indice par indice, fausses pistes comprises, jusqu'à la révélation"
+          "id": "mythe_realite",
+          "description": "Idée reçue contre réalité : ce que tout le monde croit, puis ce que disent vraiment les sources, couche par couche"
         },
         "cadre": "",
-        "flash": "Abonne-toi, les archives ont encore beaucoup à révéler.",
+        "flash": "Abonne-toi pour découvrir plus d'histoires cachées.",
         "apparitions": {
           "0": "ouverture",
           "2": "enquete",
@@ -246,79 +245,26 @@
         "poses": {
           "0": [
             "ouverture",
-            "couloir"
-          ],
-          "2": [
-            "enquete",
-            "carte"
-          ],
-          "4": [
-            "loupe",
             "montage"
           ],
+          "2": [
+            "loupe",
+            "couloir"
+          ],
+          "4": [
+            "enquete",
+            "revelation"
+          ],
           "5": [
-            "ecran",
-            "lecture"
+            "lecture",
+            "ecran"
           ],
           "6": [
-            "revelation",
+            "carte",
             "cloture"
           ]
         },
         "faits": {}
-      }
-    }
-  },
-  "short": {
-    "date": "2026-12-16",
-    "reprises": 1,
-    "sujet": {
-      "format": "avant_apres",
-      "sujet": "Château de Versailles",
-      "signal": "Recherches YouTube France : Révolution française (12 152 recherches/mois)",
-      "pourquoi_maintenant": "Monument le plus célèbre de France après la tour Eiffel, avec un contraste saisissant entre l'image immaculée actuelle et la saleté chaotique d'avant 1789.",
-      "accroche": "On s'imagine Versailles comme un palais d'or immaculé, mais au temps des rois, c'était un marché public crasseux et bruyant.",
-      "titre_ecran": "Versailles : la vérité crasseuse oubliée",
-      "potentiel": 9,
-      "risque": "faible : gravures historiques et photos du monument libres de droits à foison",
-      "popularite": {
-        "article": "Château de Versailles",
-        "vues_30j": 9448,
-        "suggestions_youtube": 10,
-        "youtube_mediane": 207001,
-        "vidiq_volume": null,
-        "youtube_3e": 499456,
-        "verdict": "ok",
-        "score": 0.5
-      },
-      "theme": "histoire",
-      "angle": "Loin du sanctuaire de marbre immaculé et silencieux que nous visitons aujourd'hui, le Versailles de l'Ancien Régime fonctionnait comme un marché public permanent, sale et saturé d'immondices. Ce contraste brutal entre la légende dorée et le chaos sanitaire quotidien démonte l'illusion royale.",
-      "modele": "idee_recue",
-      "raison": "Monument phare identifié instantanément par le public français, doté d'une abondance absolue de visuels historiques libres de droits pour sécuriser la production sans risque d'erreur visuelle.",
-      "wiki": "chateau de versailles"
-    },
-    "contenu": {
-      "script": {
-        "titre_ecran": "Versailles : la vérité crasseuse oubliée",
-        "phrases": [
-          "Tout le monde croit que Versailles en 1682 était un palais immaculé.",
-          "Mais que cachait réellement ce château de 63 154 m2 ?",
-          "Dès le 6 mai 1682, Louis XIV y loge des marchands parmi la cour.",
-          "Dans les années 1680, les eaux marécageuses propagent un paludisme mortel.",
-          "Les courtisans sont alors soignés avec de la poudre de quinquina rapportée du Pérou par les jésuites.",
-          "Le 6 octobre 1789, le peuple chasse la famille royale du château.",
-          "Le comblement des marais et les efforts de salubrité dans les années 1680 permirent enfin de faire reculer ces épidémies.",
-          "On démonte une idée reçue à chaque dossier : abonne-toi pour ne plus te faire avoir."
-        ],
-        "ambiance": "tension",
-        "epoque_lieu": "XVIIe-XVIIIe siècle et 1951, Château de Versailles",
-        "mots_forts": [
-          "1682",
-          "paludisme mortel",
-          "quinquina",
-          "1789",
-          "1951"
-        ]
       }
     }
   }

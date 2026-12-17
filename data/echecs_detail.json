@@ -1,0 +1,48 @@
+[
+ {
+  "quand": "2026-12-17T08:55Z",
+  "genre": "longue",
+  "sujet": "Peugeot 205",
+  "raison": "visuels insuffisants",
+  "differents": 35,
+  "mini": 20,
+  "reprises": 39,
+  "plans": 86,
+  "verdicts": {
+   "aucun": 76,
+   "a": 17,
+   "b": 5,
+   "c": 3
+  },
+  "par_chapitre": {
+   "0": {
+    "plans": 14,
+    "reprises": 1
+   },
+   "1": {
+    "plans": 14,
+    "reprises": 2
+   },
+   "2": {
+    "plans": 14,
+    "reprises": 8
+   },
+   "3": {
+    "plans": 12,
+    "reprises": 6
+   },
+   "4": {
+    "plans": 11,
+    "reprises": 8
+   },
+   "5": {
+    "plans": 10,
+    "reprises": 6
+   },
+   "6": {
+    "plans": 11,
+    "reprises": 8
+   }
+  }
+ }
+]
