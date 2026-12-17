@@ -9,34 +9,35 @@
     "signal": "Nostalgie intacte autour de la voiture populaire préférée des Français"
   },
   "short": {
-    "jusqu_au": "2026-12-14",
-    "sujet": "Tour de Pise",
+    "jusqu_au": "2026-12-18",
+    "sujet": "Charles de Gaulle",
     "format": "fait_choc",
-    "theme": "architecture",
-    "wiki": "tour de pise",
-    "angle": "Fermée le 7 janvier 1990, sauvée en retirant de la terre sous le côté relevé, rouverte le 15 décembre 2001",
-    "signal": "Anniversaire de la réouverture du 15 décembre 2001",
+    "theme": "histoire",
+    "wiki": "Attentat du Petit-Clamart",
+    "angle": "Le 22 août 1962 au Petit-Clamart, 187 balles tirées, 14 touchent la DS, de Gaulle en sort vivant",
+    "signal": "Charles de Gaulle (47844 recherches/mois sur YouTube France)",
     "script_claude": {
-      "titre_ecran": "Tour de Pise : comment on l'a sauvée",
+      "titre_ecran": "187 balles contre de Gaulle",
       "phrases": [
-        "En 1990, la tour de Pise penche tellement qu'elle menace de tomber.",
-        "Comment sauver un monument de 14 500 tonnes sans le démonter ?",
-        "Le 7 janvier 1990, l'Italie ferme le célèbre campanile aux visiteurs.",
-        "En 1993, des lingots de plomb sont posés au nord, en contrepoids.",
-        "En septembre 1995, on gèle le sol : la tour penche encore plus.",
-        "À partir de 1999, les ingénieurs retirent lentement de la terre sous son côté nord.",
-        "La tour redescend doucement et se redresse d'au moins 40 centimètres.",
-        "Le 15 décembre 2001, après onze ans de fermeture, elle rouvre au public.",
-        "Demain, cela fera 25 ans : abonne-toi pour découvrir d'autres coulisses."
+        "187 balles pour tuer de Gaulle, et aucune ne le touche.",
+        "Le 22 août 1962, sa Citroën DS file vers l'aérodrome de Villacoublay.",
+        "Au Petit-Clamart, le lieutenant-colonel Bastien-Thiry agite un journal : c'est le signal.",
+        "En 45 secondes, 14 balles frappent la voiture.",
+        "Assis à l'avant, son gendre Alain de Boissieu lui ordonne de se baisser.",
+        "Le gendarme Francis Marroux accélère à fond, avec deux pneus crevés.",
+        "Il ramène le couple présidentiel vivant jusqu'à Villacoublay.",
+        "En sortant de la DS, de Gaulle lâche : « Cette fois, c'était tangent. »",
+        "Bastien-Thiry, lui, sera fusillé le 11 mars 1963 au fort d'Ivry.",
+        "Abonne-toi pour les coulisses des jours qui ont changé la France."
       ],
       "ambiance": "tension",
-      "epoque_lieu": "1990-2001, Pise (Italie)",
+      "epoque_lieu": "22 août 1962, Petit-Clamart et Villacoublay (France)",
       "mots_forts": [
-        "14 500 tonnes",
-        "7 janvier 1990",
-        "lingots de plomb",
-        "40 centimètres",
-        "15 décembre 2001"
+        "187 balles",
+        "22 août 1962",
+        "14 balles",
+        "c'était tangent",
+        "11 mars 1963"
       ]
     }
   }

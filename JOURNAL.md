@@ -206,3 +206,7 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 - Tests : test_lite.py (nouveau), test_secours.py et test_reprise.py adaptés.
 - 14h : longue Peugeot fabriquée en entier puis bloquée pour sa seule miniature. Désormais : elle part en privé chez Claude, qui remplace la miniature (`miniature=` dans retouche.txt), la vidéo n'est pas refaite.
 - 14h15 : coupe de phrases possible aussi sur une longue (chapitres de la description recalés).
+
+## 17/12/2026 (14 h 55) — Short du 18/12 relancé (de Gaulle, Petit-Clamart)
+- 3 échecs faute de quota : texte écrit et vérifié par Claude (4 sources), `short forcer`, relecture avant sortie.
+- Peugeot 205 repêchée et validée restait « à rattraper » : `repecher` efface désormais l'entrée du même sujet (`tests/test_repechage.py`).

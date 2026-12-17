@@ -1,18 +1,4 @@
 {
-  "longue": {
-    "date": "2026-12-17",
-    "sujet": {
-      "sujet": "Peugeot 205",
-      "format": "recit_documentaire",
-      "theme": "Automobile",
-      "wiki": "Peugeot 205",
-      "angle": "Comment la 205, lancée en 1983, a redressé Peugeot",
-      "signal": "Nostalgie intacte autour de la voiture populaire préférée des Français",
-      "modele": "coulisses"
-    },
-    "raison": "redacteur : aucun modèle fort disponible (les « lite » et secours lui sont interdits : la vidéo attend des quotas frais) (gemini-4-hydrogen : pas de réponse après plusieurs essais)",
-    "brouillon": []
-  },
   "short": {
     "date": "2026-12-17",
     "sujet": {

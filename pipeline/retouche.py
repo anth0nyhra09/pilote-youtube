@@ -257,6 +257,11 @@ def repecher(racine: Path, histo: list[dict], yt, cfg: dict | None = None) -> di
              commentaire_en_attente=meta.get("commentaire"))
     sensibles.mettre_en_attente(cfg, h, [f"repêchée après blocage : {h.get('raison') or 'sans raison notée'}"],
                                 meta=meta, voix_off=script, video=mp4)
+    from . import rattrapage
+
+    genre = h.get("type", "short")  # 17/12 : la Peugeot 205 repêchée restait « à rattraper »
+    if ((rattrapage.en_attente().get(genre) or {}).get("sujet") or {}).get("sujet") == h.get("sujet"):
+        rattrapage.effacer(genre)
     log(f"  🛟 vidéo bloquée repêchée en privé : {vid}")
     return h
 

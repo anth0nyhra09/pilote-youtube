@@ -8,7 +8,7 @@ from pathlib import Path
 
 os.environ["PILOTE_MOCK"] = "1"
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from pipeline import retouche, sensibles  # noqa: E402
+from pipeline import rattrapage, retouche, sensibles  # noqa: E402
 
 
 class YT:
@@ -23,18 +23,22 @@ sensibles.ecrire_dossier = lambda entree, motifs, **k: {"cree_le": "2026-12-16T1
 with tempfile.TemporaryDirectory() as t:
     o = Path(t) / "run"
     o.mkdir()
+    rattrapage.FICHIER = Path(t) / "a_rattraper.json"
+    autre = {"sujet": {"sujet": "Autre sujet"}}
+    rattrapage.FICHIER.write_text(json.dumps({"short": {"sujet": {"sujet": "Versailles"}}, "longue": autre}), encoding="utf-8")
     base = {"type": "short", "date": "2026-12-16", "heure": "15:31", "titre": "Versailles", "statut": "bloquee"}
     (o / "resume.json").write_text(json.dumps(base), encoding="utf-8")
     (o / "2026-12-16_avant_apres.mp4").write_bytes(b"x")
     (o / "textes.json").write_text(json.dumps({"titre": "Versailles", "description": "d"}), encoding="utf-8")
     (o / "script.json").write_text(json.dumps({"phrases": ["Une phrase."]}), encoding="utf-8")
     matin = {**base, "heure": "10:30", "titre": "Autre"}
-    histo = [matin, {**base, "raison": "contrôle final IA impossible"}]
+    histo = [matin, {**base, "sujet": "Versailles", "raison": "contrôle final IA impossible"}]
     h = retouche.repecher(Path(t), histo, YT())
     assert h is histo[1] and "video_id" not in matin
     assert YT.envois == [("Versailles", None, True)], YT.envois  # privé, sans date : rien ne sort sans Claude
     assert h["video_id"] == "REPECHE" and h["statut"] == "fabriquee" and sensibles.en_attente(h)
     assert not h.get("publication")
+    assert rattrapage.en_attente() == {"longue": autre}  # 17/12 : repêchée = plus « à rattraper », le reste est gardé
     assert retouche.trouver_origine(Path(t), "AUTRE_ID", h) == o  # l'outil retoucher retrouve son fichier d'origine
     try:
         retouche.repecher(Path(t), histo, YT())
