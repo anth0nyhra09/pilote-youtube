@@ -431,7 +431,9 @@ class Pilote:
         if choix is None:
             return None
         if Gemini.forts_epuises(self.cfg, getattr(getattr(self, "gemini", None), "morts", set())) \
-                and not getattr(getattr(self, "gemini", None), "depannage", False):
+                and not getattr(getattr(self, "gemini", None), "depannage", False) \
+                and not reprise.sujet(self.type_video, doublons.traites(self.histo)):
+            # 17/12 : un texte déjà vérifié se fabrique sans vérificateur (les autres agents forts passent en lite)
             # 12/12 : sans aucun modèle fort, la vidéo échouerait à coup sûr, et ces échecs à répétition arrêtaient
             # ensuite la production pour la journée. Rien n'est lancé : on reprend aux quotas de 9 h.
             log("  plus aucun modèle fort libre aujourd'hui : rien n'est lancé (quotas neufs à 9 h)")
@@ -1599,6 +1601,7 @@ class Pilote:
                         phrases=script.get("phrases"))
                     if a_corriger:
                         motifs.insert(0, f"à corriger par Claude : {entree['raison'] or 'avis défavorable du contrôle final'}")
+                    motifs += exigences.motifs_lite(self.gemini)
                     if self.gemini.depannage:
                         motifs.append("plan B (modèles légers) : relecture de Claude obligatoire")
                     if sujet.get("script_claude"):

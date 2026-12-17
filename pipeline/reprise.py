@@ -2,7 +2,7 @@
 plus perdu quand la fabrication échoue ensuite (longue Peugeot 205 du 14/12 : texte vérifié, puis contrôle médias sans
 quota ; chaque nouvel essai réécrivait et revérifiait tout avec les mêmes 20 requêtes par jour et par modèle).
 L'essai suivant reprend le MÊME sujet et le MÊME texte. Oublié dès que la vidéo est envoyée à YouTube (un refus de
-relecture ne réutilise donc jamais le texte refusé), après 2 reprises ou 3 jours."""
+relecture ne réutilise donc jamais le texte refusé), après 6 reprises ou 3 jours."""
 from __future__ import annotations
 
 import datetime as dt
@@ -12,7 +12,7 @@ from .config import DATA, log, mock_mode
 
 DEFAUT = DATA / "reprise.json"
 FICHIER = DEFAUT
-JOURS, REPRISES = 3, 2
+JOURS, REPRISES = 3, 6  # 17/12 : 2 reprises jetaient un texte vérifié en une matinée
 
 
 def _actif() -> bool:

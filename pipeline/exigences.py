@@ -152,6 +152,12 @@ def depannage(cfg: dict | None) -> bool:
     return bool(jour) and jour == dt.datetime.now(ZoneInfo("Europe/Paris")).date().isoformat()
 
 
+def motifs_lite(gemini) -> list[str]:
+    """17/12 : un agent fort servi par un modèle « lite » → la vidéo ne sort qu'après la relecture de Claude."""
+    agents = sorted(getattr(gemini, "lite_fort", None) or ())
+    return [f"modèle lite utilisé ({', '.join(agents)}) : relecture de Claude obligatoire"] if agents else []
+
+
 def confier_a_claude(cfg: dict | None, yt) -> bool:
     """16/12 (Anthony : « ton rôle est de corriger les vidéos produites puis de les publier, pas de les refuser en boucle ») :
     un Short fabriqué mais bloqué part en PRIVÉ, en attente de Claude, qui le corrige puis le valide."""

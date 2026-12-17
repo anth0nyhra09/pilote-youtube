@@ -15,8 +15,10 @@ assert reprise.sujet("short", []) is None
 assert reprise.sujet("longue", [{"sujet": "Peugeot 205", "type": "longue"}]) is None
 assert reprise.contenu("longue", "Jean Gabin") is None
 assert reprise.contenu("longue", "Peugeot 205") == {"textes": [["a"]]}
-assert reprise.contenu("longue", "Peugeot 205")
-assert reprise.contenu("longue", "Peugeot 205") is None, "2 reprises au plus"
+for _ in range(reprise.REPRISES - 1):
+    assert reprise.contenu("longue", "Peugeot 205")
+assert reprise.REPRISES == 6
+assert reprise.contenu("longue", "Peugeot 205") is None, "6 reprises au plus"
 reprise.garder("longue", s, {"textes": [["a"]]})
 assert reprise.sujet("longue", []) is None, "le même sujet ne remet pas le compteur à zéro"
 reprise.garder("longue", {"sujet": "Tour Eiffel"}, {})

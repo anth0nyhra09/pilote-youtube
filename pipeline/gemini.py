@@ -53,6 +53,7 @@ class Gemini:
         self.echecs_voix: dict[str, int] = {}
         self.echecs_texte: dict[str, int] = {}
         self.morts: set[str] = set()  # modèles indisponibles ou à court de quota pendant ce run
+        self.lite_fort: set[str] = set()  # 17/12 : agents « forts » servis par un modèle lite → relecture de Claude
         self.morts_recherche: set[str] = set()  # modèles dont la recherche Google est refusée (quota gratuit)
         self.quotas = {"fenetre": self._fenetre(), "appels": {}, "epuises": []}
         self._charger_quotas()
@@ -192,11 +193,15 @@ class Gemini:
             raise RuntimeError(f"réponse sans texte (fin : {cands[0].get('finishReason')})")
         return txt
 
-    def _chaine(self, liste: str) -> list[str]:
+    def _chaine(self, liste: str, agent: str = "") -> list[str]:
         exclus = self.morts | (self.morts_recherche if liste == "recherche" else set())
         modeles = list(self.cfg["modeles"][liste])
         if liste == "texte":  # secours : seulement quand tous les Gemini sont épuisés ou en panne
             modeles += [m for m in self.cfg["modeles"].get("secours", []) if m not in modeles]
+            if agent in (self.cfg["modeles"].get("agents_lite_dabord") or []):
+                # 17/12 (Anthony) : les ≈ 20 requêtes par jour de chaque modèle fort sont gardées aux agents forts
+                rang = lambda m: 0 if "lite" in m else 1 if self.secours(m) else 2
+                modeles.sort(key=rang)
         return [m for m in modeles if m not in exclus]
 
     # ------------------------------------------------------------------ modèles de secours (texte seul)
@@ -297,13 +302,15 @@ class Gemini:
 
         if self.economiser(agent):
             raise QuotaEpuise(f"{agent} sauté pour économiser le quota (meilleurs modèles épuisés)")
-        fort = agent in (self.cfg.get("modeles") or {}).get("agents_forts", []) and not self.depannage
+        m_cfg = self.cfg.get("modeles") or {}
+        fort = agent in m_cfg.get("agents_forts", []) and not self.depannage
+        lite_permis = agent not in m_cfg.get("agents_jamais_lite", ["verificateur"])
         derniere = None
-        for model in self._chaine("recherche" if web else "texte"):
+        for model in self._chaine("recherche" if web else "texte", agent):
             if self.secours(model) and (fichiers or videos):
                 continue  # les secours ne lisent ni image, ni son, ni vidéo : ces agents restent sur Gemini
-            if fort and self.faible(model):
-                continue  # 11/12 : jamais un modèle faible pour écrire ou vérifier les faits
+            if fort and self.faible(model) and (self.secours(model) or not lite_permis):
+                continue  # 11/12 : jamais Gemma pour un agent fort, jamais de modèle faible pour vérifier les faits
             try:
                 if model.startswith("github:"):
                     txt = self._github(model, system, user, json_mode, temperature)
@@ -313,6 +320,9 @@ class Gemini:
                     txt = self._texte(self._post(model, body, timeout=420) if videos else self._post(model, body))
                 if self.secours(model):
                     log(f"  ↪ {agent} : modèle de secours {model}")
+                elif fort and self.faible(model):
+                    self.lite_fort = getattr(self, "lite_fort", set()) | {agent}
+                    log(f"  ↪ {agent} : modèles forts indisponibles, {model} (relecture de Claude obligatoire)")
                 self.compteur.appel(f"Gemini {agent}")
                 self.compteur.appel(f"modèle {model}")
                 self._noter(model)
@@ -338,8 +348,9 @@ class Gemini:
             return self.ask(agent, system, user, web=False, json_mode=json_mode, fichiers=fichiers,
                             temperature=temperature, videos=videos)  # audit n°4 : garder la température (vérificateur 0,2)
         if fort:
-            raise RuntimeError(f"{agent} : aucun modèle fort disponible (les « lite » et secours lui sont interdits : "
-                               f"la vidéo attend des quotas frais) ({derniere})")
+            raise RuntimeError(f"{agent} : aucun modèle fort disponible"
+                               + ("" if lite_permis else " (les « lite » lui sont interdits : il vérifie les faits)")
+                               + f" — la vidéo attend des quotas frais ({derniere})")
         raise RuntimeError(f"{agent} : aucun modèle Gemini disponible ({derniere})")
 
     # agents qui renvoient {"<clé>": [...]} : si l'IA renvoie directement la liste, on la remet sous sa clé

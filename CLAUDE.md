@@ -194,6 +194,11 @@
    (d) Dans la même session : corriger la cause (code ou prompt) pour que la vidéo suivante soit bonne dès sa création.
    Rien ne sort sans avoir vu toutes les images et vérifié chaque phrase ; directive 12 (sujets sensibles) inchangée.
 
+27. **Modèles « lite » autorisés, quotas forts protégés** (Anthony, 17/12 : « autorise le modèle lite, sauf trop consommateur
+   ou qualité insuffisante »). `config.yaml → modeles` : les agents simples prennent un lite d'abord (`agents_lite_dabord`),
+   un agent fort passe en lite quand tous les forts ont échoué et la vidéo attend alors la relecture de Claude ; seul le
+   vérificateur des faits reste sans lite (`agents_jamais_lite`). Un texte déjà vérifié se fabrique même sans modèle fort.
+
 ## Règles de travail
 - Tests en simulation : `PILOTE_MOCK=1 python main.py test`, `test-longue`, `python tests/test_pannes.py` ; les autres
   `tests/test_*.py` se lancent sans la variable. **Une seule exécution à la fois.** Vérifier `git status` : la

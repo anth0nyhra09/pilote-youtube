@@ -197,3 +197,10 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 ## 17/12/2026 (11 h 15) — Short Verdun : corrigé et validé pour 18 h 30 (tzF-gK7QnVg)
 - Bloqué faute de quota, arrivé seul en relecture (directive 26). Coupé : « six obus par m² » (faux) et « 14 000 hectares » (sans source) ; 2 images remplacées.
 - Outil `retoucher` : ligne `couper=4,8` retire des phrases d'un Short fini, sans quota (`tests/test_couper.py`). Commentaire « Tu serais monté à bord ? » = exemple de la consigne recopié : exemple retiré de `prompts/community_manager.md`.
+
+## 17/12 13h — Quotas : modèles lite autorisés, images de remplissage des longues
+- Cause des quotas vides : tous les agents (commentaire, voix, monteur…) essayaient d'abord les modèles forts (~20 appels/jour chacun) ; les lite avaient servi 2 fois.
+- Agents simples = lite d'abord ; agents forts = lite en dernier recours + relecture de Claude ; vérificateur = jamais lite.
+- Texte vérifié : repris 6 fois au lieu de 2, et fabriqué même sans modèle fort.
+- Longue Peugeot 205 (39 plans remontrés sur 86) : les plans sans image étaient rejugés contre leur phrase. Ils demandent maintenant une simple photo du sujet.
+- Tests : test_lite.py (nouveau), test_secours.py et test_reprise.py adaptés.

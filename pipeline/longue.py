@@ -708,6 +708,11 @@ class PiloteLong(Pilote):
                     proposes.update(x["id"] for x in p["candidats"])
             preparer(c, mes, f"planche_ch{c:02d}.jpg")
 
+        # 17/12 (longue Peugeot 205 : 39 plans remontrés sur 86 alors que Commons a des centaines de 205) : les trous
+        # étaient rejugés contre leur phrase, donc refusés une 2e fois. Ils demandent seulement une vue du sujet.
+        remplissage = (f"« {sujet.get('sujet')} » — PLAN DE REMPLISSAGE, aucune phrase à illustrer : accepte toute photo "
+                       "authentique, nette et correcte qui montre ce sujet lui-même ; « aucun » si ce n'est pas lui")
+
         def preparer(c: int, mes: list[dict], fichier_planche: str) -> None:
             etat[c] = {"mes": mes}
             medias.apercus([x for p in mes for x in p["candidats"]], dossier / "apercus")
@@ -723,7 +728,8 @@ class PiloteLong(Pilote):
                     return f" — fichiers : {n}" if n else ""
 
                 etat[c]["lignes"] = "\n".join(
-                    f"{p['k']} : « {phrases[p['phrase']]} » — intention : {p.get('intention', '')}{noms(p)}"
+                    f"{p['k']} : " + (remplissage if p.get("remplissage") else
+                                      f"« {phrases[p['phrase']]} » — intention : {p.get('intention', '')}") + noms(p)
                     for p in mes if p["candidats"])
 
         # audit 30/11 n°2 : contrôle médias sur 3 chapitres par appel (3 planches dans la même requête)
@@ -935,6 +941,7 @@ class PiloteLong(Pilote):
             log(f"  réserve d'archives (tour {tour + 1}) : {len(stock)} fichiers nouveaux pour {len(manquants)} plans")
             for i, p in enumerate(manquants):  # chacun son 1er candidat d'abord, puis un 2e et un 3e
                 p["source"], p["candidats"] = "archive", stock[i::len(manquants)][:3]
+                p["remplissage"] = True
                 proposes.update(x["id"] for x in p["candidats"])
                 choix.pop(p["k"], None)
             etat.clear()
@@ -1484,6 +1491,7 @@ class PiloteLong(Pilote):
                     motifs = sensibles.detecter(self.cfg, sujet, entree.get("sujet"), meta, plan, textes) + (
                         exigences.motifs_retenue(self.cfg, entree["pour"], qa, monet, self.faits, longue=True,
                                          phrases=[p for ch in textes for p in ch]))
+                    motifs += exigences.motifs_lite(self.gemini)
                     if getattr(self, "ia_sur_fait_reel", False):
                         motifs.append(securite.MOTIF_IA_FAIT_REEL)
                     garde = bool(motifs)

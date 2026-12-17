@@ -406,6 +406,14 @@ modeles:
   # 2e audit 11/12 : les CONTRÔLES aussi (un contrôle « lite » laissait passer le Tu-144 et le Colisée)
   agents_forts: [scenariste, verificateur, redacteur, documentaliste, controle_medias, controle_image, controle_final,
                  controle_final_long, controle_monetisation, controle_miniature]
+  # 17/12 (Anthony : « autorise le modèle lite, sauf qualité insuffisante ») :
+  # - ces agents prennent un « lite » D'ABORD (tâches simples ou recontrôlées ensuite) : les modèles forts leur étaient brûlés ;
+  # - un agent fort passe en « lite » quand tous les forts ont échoué, et la vidéo attend alors la relecture de Claude ;
+  # - sauf `agents_jamais_lite` : le vérificateur des faits en lite a laissé passer des faits faux (11/12).
+  agents_lite_dabord: [veilleur, veilleur_long, programmateur, programmateur_long, programmateur_satellite, community_manager,
+                       community_manager_long, directeur_voix, directeur_voix_long, repondeur, relanceur, miniaturiste,
+                       monteur, monteur_long, directeur_artistique, controle_voix, autopsie]
+  agents_jamais_lite: [verificateur]
   # 2.5-flash-preview-tts en tête (Charon 10/10 au crash test) ; 3.1-flash-tts-preview répondait sans audio : en dernier
   voix: [gemini-2.5-flash-preview-tts, gemini-3.8-flash-tts, gemini-3.8-flash-lite-tts, gemini-3.1-flash-tts-preview]
   image: "@cf/black-forest-labs/flux-2-klein-4b"

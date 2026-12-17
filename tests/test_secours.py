@@ -48,22 +48,33 @@ r = g.ask_json("community_manager", "s", "u")
 assert r == {"ok": secours[0]}, r
 print("✅ Gemini épuisés : relais par", secours[0])
 
-# 2 bis. 11/12 : scénariste, vérificateur et rédacteur n'utilisent JAMAIS un modèle « lite » ni de secours
+# 2 bis. 17/12 : le vérificateur n'utilise JAMAIS un modèle faible ; les autres agents forts passent en « lite »
+# quand tous les forts ont échoué, jamais en secours
 forts = cfg["modeles"]["agents_forts"]
 assert {"scenariste", "verificateur", "redacteur"} <= set(forts), forts
 legers = {m for m in texte if "lite" in m}
 for agent in forts:
-    g = nouveau(set(texte) - legers)  # seuls les « lite » (et les secours) répondent encore
+    g = nouveau(set(texte) - legers)
+    appels.clear()
+    if agent in cfg["modeles"]["agents_jamais_lite"]:
+        try:
+            g.ask_json(agent, "s", "u")
+            raise SystemExit(f"❌ {agent} a répondu avec un modèle faible")
+        except RuntimeError as ex:
+            assert "modèle fort" in str(ex), ex
+            assert not any(Gemini.faible(m) for m in appels), appels
+    else:
+        assert "lite" in g.ask_json(agent, "s", "u")["ok"] and agent in g.lite_fort
+    g = nouveau(set(texte))
     appels.clear()
     try:
         g.ask_json(agent, "s", "u")
-        raise SystemExit(f"❌ {agent} a répondu avec un modèle faible")
-    except RuntimeError as e:
-        assert "modèle fort" in str(e), e
-        assert not any(Gemini.faible(m) for m in appels), appels
+        raise SystemExit(f"❌ {agent} a répondu avec un modèle de secours")
+    except RuntimeError:
+        assert not any(Gemini.secours(m) for m in appels), appels
 g = nouveau(set(texte) - legers)
 assert "lite" in g.ask_json("community_manager", "s", "u")["ok"], "les autres agents gardent les « lite »"
-print("✅ agents des faits : jamais de modèle « lite » ni de secours")
+print("✅ vérificateur : jamais de modèle faible ; agents forts : lite en repli, jamais de secours")
 
 # 3. Gemini + Gemma épuisés : GitHub Models s'il est dans la liste, sinon erreur claire comme avant
 g = nouveau(set(texte) | {m for m in secours if m.startswith("gemma")})
