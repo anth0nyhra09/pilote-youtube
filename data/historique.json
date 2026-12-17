@@ -3970,21 +3970,21 @@
     "plans": 12,
     "titre": "187 balles contre Charles de Gaulle 🚗",
     "raison": "Répétition excessive des mêmes portraits de De Gaulle; Utilisation de la même photo pour les captures 2, 6 et 11; Utilisation de la même photo pour les captures 3, 9 et 12; Utilisation de la même photo pour les captures 4 et 8; Utilisation de la même photo pour les captures 7 et 10; La structure vis",
-    "video_id": "dwM0mK2AT7E",
-    "url": "https://youtube.com/shorts/dwM0mK2AT7E",
+    "video_id": "n760rSWOTF4",
+    "url": "https://youtube.com/shorts/n760rSWOTF4",
     "heure_prevue": "2026-12-18T17:30:00Z",
     "controle_claude": {
       "etat": "en_attente",
       "motifs": [
         "vidéo retouchée : nouvelle relecture obligatoire"
       ],
-      "dossier": "data/controle_claude/dwM0mK2AT7E",
-      "depuis": "2026-12-17T14:33:58Z"
+      "dossier": "data/controle_claude/n760rSWOTF4",
+      "depuis": "2026-12-17T14:39:29Z"
     },
     "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nComment la DS a-t-elle pu rouler ainsi ?",
     "temps_s": 620,
     "neurones": 28,
-    "retouchee_de": "lDa5xZxi3UI",
+    "retouchee_de": "dwM0mK2AT7E",
     "video_origine": "lDa5xZxi3UI",
     "retouches": [
       "plan 2 (plans 2) : de Gaulle 1962",
@@ -3999,8 +3999,21 @@
       "plan 15 (plans 15) : de Gaulle 1961",
       "plan 16 (plans 16) : de Gaulle 1962",
       "plan 17 (plans 17) : Bastien-Thiry",
+      "plan 18 (plans 18) : fort d'Ivry",
+      "plan 2 (plans 2) : de Gaulle 1962",
+      "plan 4 (plans 4) : Citroën DS de Gaulle",
+      "plan 5 (plans 5) : Bastien-Thiry",
+      "plan 6 (plans 6) : Bastien-Thiry",
+      "plan 9 (plans 9) : Citroën DS de Gaulle",
+      "plan 10 (plans 10) : de Gaulle 1962",
+      "plan 11 (plans 11) : de Gaulle 1962",
+      "plan 12 (plans 12) : Citroën DS de Gaulle",
+      "plan 13 (plans 13) : Citroën DS de Gaulle",
+      "plan 15 (plans 15) : Citroën DS de Gaulle",
+      "plan 16 (plans 16) : de Gaulle 1962",
+      "plan 17 (plans 17) : Bastien-Thiry",
       "plan 18 (plans 18) : fort d'Ivry"
     ],
-    "dossier_avance": "data/controle_claude/dwM0mK2AT7E"
+    "dossier_avance": "data/controle_claude/n760rSWOTF4"
   }
 ]
