@@ -55,7 +55,7 @@
     "likes": 21,
     "commentaires": 7,
     "visibilite": "public",
-    "stats_le": "2026-12-17T12:16+00:00",
+    "stats_le": "2026-12-17T12:21+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
     "mots_cles": "Été 98, Coupe du monde 1998, Mondial 98, France 98",
@@ -86,7 +86,7 @@
     "likes": 28,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-17T12:16+00:00",
+    "stats_le": "2026-12-17T12:21+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
     "mots_cles": "Tour Eiffel, Gustave Eiffel, Exposition universelle 1889",
@@ -117,7 +117,7 @@
     "likes": 7,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-17T12:16+00:00",
+    "stats_le": "2026-12-17T12:21+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
     "mots_cles": "Gladiateur, Colisée, Rome antique, arène",
@@ -148,7 +148,7 @@
     "likes": 9,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-17T12:16+00:00",
+    "stats_le": "2026-12-17T12:21+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
     "mots_cles": "Black Friday 1961, Philadelphie, policier",
@@ -208,7 +208,7 @@
     "likes": 32,
     "commentaires": 3,
     "visibilite": "public",
-    "stats_le": "2026-12-17T12:16+00:00",
+    "stats_le": "2026-12-17T12:21+00:00",
     "wiki": "tunnel sous la manche",
     "synthetique": null,
     "pour_enfants": false,
@@ -286,7 +286,7 @@
     "likes": 4,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-17T12:16+00:00",
+    "stats_le": "2026-12-17T12:21+00:00",
     "wiki": "barrage de malpasset",
     "synthetique": null,
     "pour_enfants": false,
@@ -608,7 +608,7 @@
     "likes": 0,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-17T12:16+00:00",
+    "stats_le": "2026-12-17T12:21+00:00",
     "en_ligne_verifie": true,
     "synthetique": null,
     "pour_enfants": false,
@@ -680,7 +680,7 @@
     "likes": 1,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-17T12:16+00:00",
+    "stats_le": "2026-12-17T12:21+00:00",
     "synthetique": null,
     "pour_enfants": false,
     "envoi": "processed",
@@ -731,7 +731,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-17T12:16+00:00",
+    "stats_le": "2026-12-17T12:21+00:00",
     "duree_moy_s": 22,
     "retention_pct": 37.1,
     "abonnes_gagnes": 2,
@@ -843,7 +843,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-17T12:16+00:00",
+    "stats_le": "2026-12-17T12:21+00:00",
     "en_ligne_verifie": true,
     "hashtag": "#FaitsCachesMontSaintMichel",
     "verrouillee": true,
@@ -891,7 +891,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-17T12:16+00:00",
+    "stats_le": "2026-12-17T12:21+00:00",
     "duree_moy_s": 26,
     "retention_pct": 62.4,
     "abonnes_gagnes": 0,
@@ -938,7 +938,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-17T12:16+00:00",
+    "stats_le": "2026-12-17T12:21+00:00",
     "duree_moy_s": 26,
     "retention_pct": 56.5,
     "abonnes_gagnes": 2,
@@ -1050,7 +1050,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-17T12:16+00:00",
+    "stats_le": "2026-12-17T12:21+00:00",
     "en_ligne_verifie": true,
     "hashtag": "#FaitsCachesNotreDameDeParis",
     "verrouillee": true,
@@ -1106,7 +1106,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-17T12:16+00:00",
+    "stats_le": "2026-12-17T12:21+00:00",
     "duree_moy_s": 20,
     "retention_pct": 50.1,
     "abonnes_gagnes": 3,
@@ -1153,7 +1153,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-17T12:16+00:00",
+    "stats_le": "2026-12-17T12:21+00:00",
     "duree_moy_s": 13,
     "retention_pct": 36.7,
     "abonnes_gagnes": 2,
@@ -1430,7 +1430,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-17T12:16+00:00",
+    "stats_le": "2026-12-17T12:21+00:00",
     "duree_moy_s": 26,
     "retention_pct": 71.3,
     "abonnes_gagnes": 1,
@@ -3293,7 +3293,7 @@
     ],
     "publication": "2026-12-14T17:30:00Z",
     "en_ligne_verifie": true,
-    "vues": 5764,
+    "vues": 5765,
     "likes": 75,
     "commentaires": 1,
     "visibilite": "public",
@@ -3301,7 +3301,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-17T12:16+00:00",
+    "stats_le": "2026-12-17T12:21+00:00",
     "duree_moy_s": 35,
     "retention_pct": 92.2,
     "abonnes_gagnes": 9,
@@ -3412,7 +3412,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-17T12:16+00:00",
+    "stats_le": "2026-12-17T12:21+00:00",
     "retouchee_de": "EpY0N4HnkJ4",
     "video_origine": "O8GsgD7A8dA",
     "retouches": [
@@ -3668,7 +3668,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-17T12:16+00:00"
+    "stats_le": "2026-12-17T12:21+00:00"
   },
   {
     "type": "longue",
@@ -3739,7 +3739,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-17T12:16+00:00",
+    "stats_le": "2026-12-17T12:21+00:00",
     "retouchee_de": "odc9iZiCqzg",
     "video_origine": "U7-g8HLVN-0",
     "retouches": [
@@ -3813,5 +3813,97 @@
     "raison": "RuntimeError: vérification des faits impossible (vérificateur en panne ou réponse incomplète) : verificateur : aucun modèle fort disponible (les « lite » et secours lui sont interdits : la vidéo attend des quotas frais) (gemini-flash-latest : quota gratuit du jour épuisé (GenerateRequestsPerDayPerProjectPerModel-",
     "temps_s": 270,
     "neurones": 0
+  },
+  {
+    "type": "longue",
+    "date": "2026-12-17",
+    "heure": "13:21",
+    "statut": "bloquee",
+    "jour_utc": "2026-12-17",
+    "pour": "2026-12-17",
+    "format": "recit_documentaire",
+    "theme": "Automobile",
+    "sujet": "Peugeot 205",
+    "signal": "Nostalgie intacte autour de la voiture populaire préférée des Français",
+    "serie": "Histoires vraies",
+    "modele": "coulisses",
+    "wiki": "Peugeot 205",
+    "structure": "mythe_realite",
+    "voix": "Gemini Charon",
+    "note_voix": 10,
+    "musique": "Arcadia, Hot Pursuit, Curse of the Scarab",
+    "flash_abonnement_s": 23.4,
+    "duree": 555.698,
+    "plans": 121,
+    "chapitres": 7,
+    "chapitres_debuts": [
+      {
+        "t": 0,
+        "titre": "Le pari de la dernière chance"
+      },
+      {
+        "t": 60,
+        "titre": "Le dessin fait en cachette"
+      },
+      {
+        "t": 140,
+        "titre": "L'incendie des usines éteint"
+      },
+      {
+        "t": 235,
+        "titre": "La révolution du moteur diesel"
+      },
+      {
+        "t": 318,
+        "titre": "Le choc de la GTI"
+      },
+      {
+        "t": 405,
+        "titre": "La monstrueuse Turbo 16"
+      },
+      {
+        "t": 483,
+        "titre": "L'envolée folle des enchères"
+      }
+    ],
+    "vraies_videos": 0,
+    "monetisation": {
+      "note": 9,
+      "constats": []
+    },
+    "titre": "Comment la Peugeot 205 a sauvé la marque de la faillite en 1983",
+    "fiche": {
+      "promesse": "Découvrez comment un projet secret dessiné en cachette et un pari industriel désespéré ont transformé une faillite imminente en un phénomène populaire mondial.",
+      "chapitres": [
+        "Le pari de la dernière chance",
+        "Le dessin fait en cachette",
+        "L'incendie des usines éteint",
+        "La révolution du moteur diesel",
+        "Le choc de la GTI",
+        "La monstrueuse Turbo 16",
+        "L'envolée folle des enchères"
+      ],
+      "extraits": [
+        "Au début des années 1980, le constructeur automobile Peugeot étouffe sous des dettes colossales. Le rachat de Chrysler Europe a mené la firme française au bord d'une faillite imminente.",
+        "Dans l'histoire automobile, le design de la Peugeot 205 est officiellement attribué au chef du projet, Gérard Welter. Dès 1977, il supervise les études du projet M24 pour concevoir la nouvelle citadine de la marque.",
+        "En 1982, le réseau industriel du groupe Peugeot traverse des secousses d'une violence inouïe. Le site de Poissy est entièrement paralysé par une grève historique au sein de la filiale Talbot.",
+        "En septembre 1983, Peugeot élargit l'offre de la 205 en lançant trois nouvelles versions diesel nommées GLD, GRD et SRD. Ces modèles reçoivent une mécanique entièrement nouvelle avec le moteur XUD7 de 1,8 litre de cylindrée.",
+        "Le 1er mars 1984, Peugeot franchit un cap décisif en commercialisant la 205 GTI 1.6. Disponible uniquement en version trois portes, le modèle embarque un moteur à injection de 105 chevaux.",
+        "Au début des années 1980, le responsable de la compétition chez Peugeot, Jean Todt, prépare un coup d'éclat. Il décide de concevoir la 205 Turbo 16 pour s'engager dans la redoutable catégorie du Groupe B.",
+        "Le 31 décembre 1998, Peugeot stoppe définitivement la production de sa citadine après 16 années d'un succès colossal. Le compteur affiche 5 278 300 exemplaires produits, un chiffre record historique avant l'arrivée de la 206."
+      ],
+      "points": [
+        "Au début des années 1980, le constructeur automobile Peugeot étouffe sous des dettes colossales. Le rachat de Chrysler Europe a mené la firme française au bord d'une faillite imminente. L'idée reçue veut que la 205 soit une simple citadine de plus conçue dans la sérénité des bureaux d'études. En réalité, le constructeur tente un sauvetage de la der … va rapidement devenir la voiture la plus vendue en France en 1984 et 1985. Mais les lignes iconiques de cette voiture ne sont pas nées là où tout le monde le croit... Je suis le Gardien des Faits Cachés et j'ouvre aujourd'hui ce dossier historique. Dans mon montage, je te récapitule les faits exacts qui ont sauvé le groupe de la faillite.",
+        "Dans l'histoire automobile, le design de la Peugeot 205 est officiellement attribué au chef du projet, Gérard Welter. Dès 1977, il supervise les études du projet M24 pour concevoir la nouvelle citadine de la marque. Mais la ligne iconique du modèle est née d'une initiative totalement clandestine. À cette époque, le styliste Gérard Godfroy dessine p …  lancée à l'usine de Mulhouse en décembre 1982. Le lancement commercial grand public intervient le 24 février 1983. Sans l'obstination cachée de Gérard Godfroy, le modèle le plus célèbre de Peugeot aurait eu une toute autre allure. Une fois le design prêt, reste un problème colossal : fabriquer la voiture alors que les usines explosent...",
+        "En 1982, le réseau industriel du groupe Peugeot traverse des secousses d'une violence inouïe. Le site de Poissy est entièrement paralysé par une grève historique au sein de la filiale Talbot. Dans les bureaux de la direction, plus personne ne croit alors à l'avenir industriel de cette usine. L'assemblage de la 205 débute pourtant dans l'ombre à Mul … cette mobilisation totale, le millionième exemplaire de la 205 sort de Mulhouse à la fin de l'année 1985. En observant la vitesse de cette montée en cadence, je constate à quel point l'outil industriel revenait de loin. Mais le véritable coup de génie technologique ne venait pas de l'essence, mais d'un moteur auquel personne ne croyait...",
+        "En septembre 1983, Peugeot élargit l'offre de la 205 en lançant trois nouvelles versions diesel nommées GLD, GRD et SRD. Ces modèles reçoivent une mécanique entièrement nouvelle avec le moteur XUD7 de 1,8 litre de cylindrée. À cette époque, les conducteurs français restent pourtant très méfiants face à la technologie du gazole. L'idée reçue des ann … ême moment, les auto-écoles françaises font de la 205 diesel leur véhicule de prédilection pour l'apprentissage de la conduite. Cette adoption massive confirme la polyvalence du modèle et renforce la position de Peugeot sur le marché français. Pourtant, pour terrasser la concurrence allemande, Peugeot prépare une arme bien plus brutale...",
+        "Le 1er mars 1984, Peugeot franchit un cap décisif en commercialisant la 205 GTI 1.6. Disponible uniquement en version trois portes, le modèle embarque un moteur à injection de 105 chevaux. Avec un poids contenu de 880 kg, le véhicule affiche un rapport poids-puissance redoutable. À cette époque, la Volkswagen Golf GTI domine le marché mais sa ligne … a vélocité et sa réserve de puissance leur permettent de semer les forces de l'ordre sur les routes de montagne. En recoupant tous ces faits, je réalise comment ce modèle de série a transformé le visage de la marque. Pendant ce temps, dans le secret de la compétition, un homme décide de transformer la citadine en monstre de 480 chevaux...",
+        "Au début des années 1980, le responsable de la compétition chez Peugeot, Jean Todt, prépare un coup d'éclat. Il décide de concevoir la 205 Turbo 16 pour s'engager dans la redoutable catégorie du Groupe B. Ce règlement créé en 1982 allège considérablement les contraintes et autorise enfin la transmission intégrale en compétition. Pour homologuer ce  …  boucle dans les médias et les publicités, ces victoires spectaculaires transforment l'image du constructeur au lion. La petite voiture populaire devient un objet de désir mondial et sauve définitivement l'entreprise du marasme économique. Mais en me replongeant dans l'histoire, je réalise que le piège de la nostalgie allait tout changer.",
+        "Le 31 décembre 1998, Peugeot stoppe définitivement la production de sa citadine après 16 années d'un succès colossal. Le compteur affiche 5 278 300 exemplaires produits, un chiffre record historique avant l'arrivée de la 206. Pendant près de deux décennies, les automobilistes considèrent cette voiture comme une simple occasion économique destinée à … ine en 3D. Malgré les décennies écoulées, aucun modèle ultérieur de la marque ne retrouvera un tel impact populaire. Des usines de Sochaux jusqu'aux routes du monde entier, d'autres affaires captivantes de la chaîne vous attendent déjà dans nos archives. Selon toi, quelle version de ce sacré numéro a le plus marqué l'histoire automobile ?"
+      ]
+    },
+    "raison": "miniature refusée : L'image ne montre pas clairement la Peugeot 205 ni son lien avec l'histoire, le ",
+    "temps_s": 1652,
+    "neurones": 4492
   }
 ]

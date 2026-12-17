@@ -3,72 +3,6 @@
   "date": "2026-12-13",
   "agent": "controle_image",
   "type": "short",
-  "remarque": "image rejetée : Hors sujet complet : joueuse de tennis (Suzanne Lenglen) sur un court de tennis."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_voix",
-  "type": "short",
-  "remarque": "Mot ajouté : 'simple' avant 'vote'"
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_voix",
-  "type": "short",
-  "remarque": "Mot ajouté : 'enfin' avant 'en direct'"
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_voix",
-  "type": "short",
-  "remarque": "'Souret' prononcé 'Suret'"
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_voix",
-  "type": "short",
-  "remarque": "'Hinaupoko' prononcé 'Inaopoko'"
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_voix",
-  "type": "short",
-  "remarque": "'Devèze' prononcé 'Devès'"
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Hors sujet : montre une femme en uniforme sur une plage, pas une couronne Miss France."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Hors sujet : tableau d'une femme du XIXe siècle sans lien avec Miss France."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Ne montre pas le plateau TF1 de Miss France mais un petit concours régional."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Hors sujet : archive montrant des hommes en train de lire à des bureaux."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Hors sujet : photo d'un match de tennis ancien."
- },
- {
-  "date": "2026-12-13",
-  "agent": "controle_image",
-  "type": "short",
   "remarque": "image rejetée : Ne montre pas d'urne de vote de 1920."
  },
  {
@@ -1798,5 +1732,71 @@
   "agent": "verificateur",
   "type": "short",
   "remarque": "phrase imprecis → Son incroyable destin le portera à l'Élysée jusqu'à sa démission en 1969."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : C'est un modèle récent et non une 205."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Le fichier montre une autre voiture de rallye."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : L'image montre une Peugeot 203 et non une T16."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Le fichier montre une autre génération de Peugeot."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucune proposition ne correspond aux usines Peugeot en 1980."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Voiture modifiée ou photo étrangère peu representative."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Le fichier ne montre pas le design de la 205."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Les véhicules montrés ne sont pas le prototype de 205."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Carte géographique générique sans rapport direct net."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : La photo montre des militaires et non la production."
+ },
+ {
+  "date": "2026-12-17",
+  "agent": "controle_miniature",
+  "type": "longue",
+  "remarque": "L'image ne montre pas clairement la Peugeot 205 ni son lien avec l'histoire, le parking est trop neutre et sombre sur la gauche."
  }
 ]
