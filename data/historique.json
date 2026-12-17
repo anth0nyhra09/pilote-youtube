@@ -3950,7 +3950,7 @@
     "type": "short",
     "date": "2026-12-17",
     "heure": "14:54",
-    "statut": "fabriquee",
+    "statut": "programmee",
     "jour_utc": "2026-12-17",
     "pour": "2026-12-18",
     "format": "fait_choc",
@@ -3974,12 +3974,14 @@
     "url": "https://youtube.com/shorts/n760rSWOTF4",
     "heure_prevue": "2026-12-18T17:30:00Z",
     "controle_claude": {
-      "etat": "en_attente",
+      "etat": "valide",
       "motifs": [
         "vidéo retouchée : nouvelle relecture obligatoire"
       ],
       "dossier": "data/controle_claude/n760rSWOTF4",
-      "depuis": "2026-12-17T14:39:29Z"
+      "depuis": "2026-12-17T14:39:29Z",
+      "decide_le": "2026-12-17T14:40:51Z",
+      "note": "Short de Gaulle 18/12 : 10 phrases vérifiées sur 2 sources, images remplacées (DS 1963, Bastien-Thiry, Lot 1962, fort d'Ivry), planche complète relue ; cadre historique, aucune image IA ; sortie 18 h 30"
     },
     "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nComment la DS a-t-elle pu rouler ainsi ?",
     "temps_s": 620,
@@ -4014,6 +4016,7 @@
       "plan 17 (plans 17) : Bastien-Thiry",
       "plan 18 (plans 18) : fort d'Ivry"
     ],
-    "dossier_avance": "data/controle_claude/n760rSWOTF4"
+    "dossier_avance": "data/controle_claude/n760rSWOTF4",
+    "publication": "2026-12-18T17:30:00Z"
   }
 ]
