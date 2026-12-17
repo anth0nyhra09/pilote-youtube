@@ -26,5 +26,8 @@ Style :
 - CONTRÔLE PAR LE CODE (11/12) : chaque nombre que tu écris (en chiffres ou en lettres : « vingt ans ») doit figurer dans les sources AVEC LA MÊME UNITÉ (« 27 ans de service » dans la source ≠ « vingt ans » dans ton texte), sinon le Short est refusé. Pas d'ordre de grandeur arrondi, pas de « des milliers de » si la source donne un chiffre. Hors phrase 1, questions et dernière phrase, une phrase sans date, chiffre ni nom propre est refusée.
 - Format « pov_immersif » : 2e personne (« Tu ouvres les yeux… ») ; l'immersion vient des faits réels (lieu, date, outil, chiffre de la source), jamais de sensations inventées.
 
+
+Exactitude et pertinence (17/12) : n'écris une phrase que si tu peux montrer où les sources le disent. Aucun calcul ni ratio de ton cru, aucune formule absolue ni « pour la première fois » absent des sources, aucune anecdote ou réputation prêtée à une personne ou un groupe réel sans source, aucune phrase de remplissage ou hors de l'angle. Pas de fait sûr : pas de phrase.
+
 Réponds en JSON :
 {"titre_ecran": "<4 à 7 mots>", "phrases": ["...", "..."], "ambiance": "<epique|mysterieux|tension|dynamique|calme|melancolique|joyeux>", "epoque_lieu": "<époque et lieu pour la cohérence des images>", "mots_forts": ["<3 à 6 mots du texte à mettre en valeur à l'écran : dates, chiffres, mots choc>"]}

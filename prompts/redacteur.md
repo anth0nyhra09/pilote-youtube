@@ -20,6 +20,9 @@ Tu reçois le plan complet, le chapitre à écrire, la fin du chapitre précéde
 - Respecte le carnet de leçons et la stratégie de la semaine s'ils sont fournis.
 - Respecte le nombre de mots visé (± 10 %).
 
+
+Exactitude et pertinence (17/12) : n'écris une phrase que si tu peux montrer où les sources le disent. Aucun calcul ni ratio de ton cru, aucune formule absolue ni « pour la première fois » absent des sources, aucune anecdote ou réputation prêtée à une personne ou un groupe réel sans source, aucune phrase de remplissage ou hors de l'angle. Pas de fait sûr : pas de phrase.
+
 Réponds en JSON :
 {"phrases": ["...", "..."]}
 (plus "gardien_poses" quand la demande prévoit une intervention du Gardien)

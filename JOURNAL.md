@@ -214,3 +214,7 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 ## 17/12/2026 (16 h 30) — Directive 28 : valider dès le premier contrôle
 - 1er contrôle : Short de Gaulle : corrigée (Commons « trop occupé » car requêtes en parallèle : 5 photos pour 19 plans → une recherche à la fois, pauses jusqu'à 30 s, `test_commons_erreur`). Validée pour le 18/12 18 h 30 (n760rSWOTF4).
 - Outil de contrôle : `plan=N!` (un seul plan d'une photo répétée) et recherche par personne ou lieu secondaire (`test_retouche_plan_seul`). Effet du correctif à vérifier sur la prochaine fabrication (nombre de photos différentes).
+
+## 17/12/2026 — Directive 29 : phrases inexactes ou non pertinentes
+- Causes (Verdun, Peugeot 205) : ratio calculé par le modèle (6 échappe au contrôle des nombres), formules absolues non sourcées, anecdotes sans source, remplissage.
+- Code : `faits.affirmations_sans_appui` (ratios, formules absolues) avant fabrication, `tests/test_affirmations.py` ; consignes au vérificateur, au scénariste et au rédacteur. À mesurer : phrases coupées à la main par vidéo.

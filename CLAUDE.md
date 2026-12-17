@@ -207,6 +207,13 @@
    insuffisant : le reprendre. Au journal : `1er contrôle : <vidéo> : OK direct` ou `corrigée (cause → correctif)` ; le
    bilan du dimanche donne la part de « OK direct » de la semaine. Toujours sans sous-agent ni audit (19).
 
+29. **Phrase inexacte ou non pertinente = corrigée, puis rendue impossible** (Anthony, 17/12 : « dès que des phrases ne
+   sont pas exactes ou pertinentes, tu les corriges et mets à jour le code, GitHub, les consignes pour que cela n'arrive
+   plus »). À chaque relecture, Short ou longue : (a) corriger ou couper la phrase avant la sortie (`couper=`) ;
+   (b) dans la même session, fermer la famille d'erreur : règle dans `pipeline/faits.py` + la phrase réelle en cas de test
+   (`tests/test_affirmations.py`) si le code peut la détecter, sinon consigne aux agents (`prompts/verificateur.md`,
+   `scenariste.md`, `redacteur.md`) ; (c) une ligne au journal. Sans lui demander.
+
 ## Règles de travail
 - Tests en simulation : `PILOTE_MOCK=1 python main.py test`, `test-longue`, `python tests/test_pannes.py` ; les autres
   `tests/test_*.py` se lancent sans la variable. **Une seule exécution à la fois.** Vérifier `git status` : la

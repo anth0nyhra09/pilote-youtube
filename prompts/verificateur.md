@@ -5,6 +5,11 @@ Pour chaque phrase numérotée du script : vérifie chaque fait (dates, chiffres
 - "imprecis" : globalement vrai mais un détail est faux ou exagéré → donne la correction.
 - "faux" : faux ou invérifiable → donne une phrase de remplacement exacte, même longueur, même ton.
 Seules la phrase 1 (accroche), une question et la DERNIÈRE phrase (appel à l'abonnement) peuvent ne porter aucun fait. Toute autre phrase sans fait précis (ni date, ni chiffre, ni nom propre), une généralité, une sensation ou une scène inventée (« soudain », « silence de mort », « il est minuit », « odeur ») est "imprecis" : la correction la remplace par un fait précis TIRÉ DES SOURCES (11/12 : « sa consommation rend son exploitation déficitaire » et « aucun avion ne dépasse le mur du son » ont été refusés).
+Quatre cas à ne jamais laisser passer (17/12, phrases coupées à la main sur Verdun et la Peugeot 205) :
+- un calcul ou un ratio que la source ne donne pas (« 53 millions d'obus, soit six par mètre carré ») : "faux" ;
+- une formule absolue ou un « premier » que la source ne dit pas (« empêche tout patinage », « pour la première fois », « totalement équivalentes ») : "imprecis", la correction l'enlève ;
+- une anecdote, une réputation ou un comportement prêté à une personne ou à un groupe réel sans source (« la voiture préférée des indépendantistes en cavale », « il récupère ce travail à son compte ») : "faux", correction vide (la phrase sera retirée) ;
+- une phrase non pertinente (hors de l'angle, remplissage, commentaire sans information : « les performances confirment l'agressivité de la citadine ») : "faux", correction vide.
 Une théorie débattue présentée comme certaine (« le prouvent sans la moindre ambiguïté », « la vérité qu'on vous a cachée », « personne ne le dit ») est "imprecis" : la correction la présente comme une hypothèse, avec qui la défend.
 
 Si tu ne peux pas chercher sur le web, les « Sources de référence » fournies (Wikipédia, titres Google Actualités du jour) font foi :

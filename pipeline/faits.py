@@ -218,6 +218,47 @@ def nombres_absents(phrases: list[str], sources: str) -> list[str]:
     return out
 
 
+# ------------------------------------------------------------------------------- affirmations sans appui dans les sources
+# 17/12 (Anthony : « dès que des phrases ne sont pas exactes ou pertinentes, tu corriges et mets à jour le code ») :
+# « six obus par mètre carré » (calcul du modèle, et 6 est trop petit pour le contrôle des nombres), « empêche tout
+# patinage », « pour la première fois », « la voiture préférée des indépendantistes corses » : coupées à la main.
+_ABSOLUS = {
+    "pour la premiere fois": r"premiere fois",
+    "totalement": r"totalement",
+    "empeche tout": r"empeche",
+    "prefere des": r"prefere",
+    "preferee des": r"prefere",
+    "a son propre compte": r"propre compte",
+    "jamais vu": r"jamais vu",
+}
+_PAR = re.compile(r"\b(\d+(?:[.,]\d+)?|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze)\s+(?:[a-z'-]+\s+){0,2}?"
+                  r"par\s+(metre carre|m2|hectare|kilometre carre|km2|seconde|minute|heure|jour|habitant)\b")
+_CHIFFRES = {m: str(i) for i, m in enumerate("deux trois quatre cinq six sept huit neuf dix onze douze".split(), 2)}
+
+
+def affirmations_sans_appui(phrases: list[str], sources: str) -> list[str]:
+    """Ratios calculés par le modèle et formules absolues que les sources ne disent pas. Sans source : rien (déjà bloqué)."""
+    if not (sources or "").strip():
+        return []
+
+    def ratios(t: str) -> set[tuple[str, str]]:
+        return {(_CHIFFRES.get(n, n.replace(",", ".")), {"m2": "metre carre", "km2": "kilometre carre"}.get(u, u))
+                for n, u in _PAR.findall(t)}
+
+    src = _plat(sources)
+    connus = ratios(src)
+    out = []
+    for n, p in enumerate(phrases or [], 1):
+        plat = _plat(p)
+        for val, unite in sorted(ratios(plat) - connus):
+            out.append(f"phrase {n} : « {val} par {unite} » ne figure pas dans les sources (aucun calcul : le chiffre "
+                       f"de la source ou rien)")
+        for formule, appui in _ABSOLUS.items():
+            if re.search(rf"\b{formule}\b", plat) and not re.search(appui, src):
+                out.append(f"phrase {n} : affirmation « {formule} » que les sources ne disent pas (retire-la)")
+    return out
+
+
 # ---------------------------------------------------------------------------------------------- phrases sans fait
 _DEBUTS = {"le", "la", "les", "un", "une", "des", "il", "elle", "ils", "elles", "on", "ce", "cet", "cette", "ces",
            "mais", "et", "pourtant", "alors", "puis", "ensuite", "aujourd'hui", "aujourd", "en", "a", "au", "aux",
@@ -316,7 +357,8 @@ def doublons(phrases: list[str], seuil: float = 0.85) -> list[str]:
 def defauts_texte(phrases: list[str], sources: str, sujet: str = "", *, sans_fait: bool = True) -> list[str]:
     """Tous les défauts du texte, dans l'ordre des phrases. Liste vide = texte conforme. `sans_fait` = règles d'un
     Short (un fait par phrase, aucun conditionnel) ; une longue garde les autres règles."""
-    d = nombres_absents(phrases, sources) + scenes_inventees(phrases, strict=sans_fait) + doublons(phrases)
+    d = (nombres_absents(phrases, sources) + affirmations_sans_appui(phrases, sources)
+         + scenes_inventees(phrases, strict=sans_fait) + doublons(phrases))
     # phrases creuses (exigences._MOLLES) : vues AVANT la fabrication, plus seulement à l'envoi (audit 11/12)
     molles = set(exigences.phrases_molles(phrases))
     d += [f"phrase {n} : phrase vague « {str(p)[:70]} »" for n, p in enumerate(phrases or [], 1) if p in molles]
