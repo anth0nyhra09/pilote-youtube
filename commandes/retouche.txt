@@ -2,5 +2,5 @@ video=U7-g8HLVN-0
 run=50008263836
 artefact=video-142
 plan=12 | Fleury devant Douaumont 1916 | 1
-plan=14 | Douaumont 1916 | 1
+plan=14 | Fleury devant Douaumont 1916 | 2
 couper=4,8
