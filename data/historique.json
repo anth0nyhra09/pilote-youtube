@@ -3715,17 +3715,16 @@
     "plans": 14,
     "titre": "Bataille de Verdun : le paysage qui a rapetissé 🌋",
     "raison": "contrôle final IA impossible; contrôle final sans note; contrôle IA impossible (quota)",
-    "video_id": "U7-g8HLVN-0",
-    "url": "https://youtube.com/shorts/U7-g8HLVN-0",
+    "video_id": "Kr-XstnyESE",
+    "url": "https://youtube.com/shorts/Kr-XstnyESE",
     "heure_prevue": "2026-12-17T17:30:00Z",
     "controle_claude": {
       "etat": "en_attente",
       "motifs": [
-        "à corriger par Claude : contrôle final IA impossible; contrôle final sans note; contrôle IA impossible (quota)",
-        "contrôle final IA impossible"
+        "vidéo retouchée : nouvelle relecture obligatoire"
       ],
-      "dossier": "data/controle_claude/U7-g8HLVN-0",
-      "depuis": "2026-12-17T09:48:45Z"
+      "dossier": "data/controle_claude/Kr-XstnyESE",
+      "depuis": "2026-12-17T10:08:20Z"
     },
     "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nTu serais monté à bord ?",
     "temps_s": 3215,
@@ -3738,7 +3737,16 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-17T09:49+00:00"
+    "stats_le": "2026-12-17T09:49+00:00",
+    "retouchee_de": "U7-g8HLVN-0",
+    "video_origine": "U7-g8HLVN-0",
+    "retouches": [
+      "plan 12 (plans 12) : Fleury devant Douaumont 1916",
+      "plan 14 (plans 14) : Verdun 1916 ruines",
+      "phrase 4 coupée",
+      "phrase 8 coupée"
+    ],
+    "dossier_avance": "data/controle_claude/Kr-XstnyESE"
   },
   {
     "type": "longue",
