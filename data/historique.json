@@ -3755,8 +3755,8 @@
       "phrase 4 coupée",
       "phrase 8 coupée"
     ],
-    "dossier_avance": "data/controle_claude/tzF-gK7QnVg",
-    "publication": "2026-12-17T17:30:00Z"
+    "publication": "2026-12-17T17:30:00Z",
+    "en_ligne_verifie": true
   },
   {
     "type": "longue",
@@ -3931,7 +3931,6 @@
       "phrase 82 coupée"
     ],
     "heure_prevue": null,
-    "dossier_avance": "data/controle_claude/g-o50V1q1jo",
     "miniature": true,
     "publication": "2026-12-17T16:30:00Z",
     "vues": 0,
@@ -3942,7 +3941,8 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-17T13:54+00:00"
+    "stats_le": "2026-12-17T13:54+00:00",
+    "en_ligne_verifie": true
   },
   {
     "type": "short",
