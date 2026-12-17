@@ -25,6 +25,7 @@ def faux_get(url, **kw):
 
 
 medias._get = faux_get
+vrai_sleep = medias.time.sleep
 medias.time.sleep = lambda s: None
 trouves = medias.commons("guillotine", 6, "guillotine", "guillotine | La guillotine")
 assert len(appels) == 3 and len(trouves) == 1 and trouves[0]["genre"] == "image", (appels, trouves)
@@ -33,4 +34,42 @@ assert len(appels) == 3 and len(trouves) == 1 and trouves[0]["genre"] == "image"
 appels.clear()
 medias._get = lambda url, **kw: appels.append(url) or {"batchcomplete": ""}
 assert medias.commons("zzz introuvable", 6) == [] and len(appels) == 1, appels
+
+# 17/12 (Short de Gaulle : 5 photos pour 19 plans) : 4 « trop occupé » de suite ne font pas perdre le plan
+appels.clear()
+
+
+def long_get(url, **kw):
+    appels.append(url)
+    if len(appels) < 5:
+        return {"error": {"code": "cirrussearch-too-busy-error"}}
+    return {"query": {"pages": {"1": PAGE}}}
+
+
+medias._get = long_get
+assert len(medias.commons("guillotine", 6, "guillotine", "guillotine | La guillotine")) == 1 and len(appels) == 5, appels
+
+# et les plans cherchés en parallèle n'interrogent Commons qu'un par un
+import threading  # noqa: E402
+from concurrent.futures import ThreadPoolExecutor  # noqa: E402
+
+medias.time.sleep = vrai_sleep
+medias.COMMONS_INTERVALLE_S = 0.0
+verrou, en_cours, maxi = threading.Lock(), [0], [0]
+
+
+def lent(url, **kw):
+    with verrou:
+        en_cours[0] += 1
+        maxi[0] = max(maxi[0], en_cours[0])
+    vrai_sleep(0.05)
+    with verrou:
+        en_cours[0] -= 1
+    return {"query": {"pages": {"1": PAGE}}}
+
+
+medias._get = lent
+with ThreadPoolExecutor(6) as ex:
+    list(ex.map(lambda _: medias.commons("guillotine", 6), range(12)))
+assert maxi[0] == 1, maxi
 print("OK")

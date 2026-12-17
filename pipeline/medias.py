@@ -115,6 +115,34 @@ def pixabay(requete: str, genre: str, orientation: str, n: int = 4) -> list[dict
     return [c for c in out if c.get("apercu") and not securite.suspect(c)][:n]
 
 
+# 17/12 (Short de Gaulle : 5 photos pour 19 plans) : les plans sont cherchés en parallèle, Commons recevait ses requêtes
+# d'un coup et répondait « recherche trop occupée » → plans sans photo, puis les mêmes portraits partout.
+# Une seule recherche Commons à la fois, espacée, et de vraies pauses avant d'abandonner.
+_COMMONS_VERROU = threading.Lock()
+_COMMONS_DERNIERE = [0.0]
+COMMONS_INTERVALLE_S = 1.2
+COMMONS_PAUSES_S = (5.0, 10.0, 20.0, 30.0)
+
+
+def _commons_get(params: dict) -> dict:
+    j: dict = {}
+    essais = len(COMMONS_PAUSES_S) + 1
+    with _COMMONS_VERROU:  # gardé pendant les pauses : les autres plans attendent au lieu d'aggraver
+        for essai in range(essais):
+            attente = _COMMONS_DERNIERE[0] + COMMONS_INTERVALLE_S - time.monotonic()
+            if attente > 0:
+                time.sleep(attente)
+            j = _get("https://commons.wikimedia.org/w/api.php", headers=UA, params=params)
+            _COMMONS_DERNIERE[0] = time.monotonic()
+            # 15/12 : HTTP 200 avec une erreur ou un avertissement et aucune page = panne, pas « aucune image libre »
+            if not ("error" in j or "warnings" in j) or (j.get("query") or {}).get("pages"):
+                break
+            log(f"  ! Commons : {str(j.get('error') or j.get('warnings'))[:160]} (essai {essai + 1}/{essais})")
+            if essai < essais - 1:
+                time.sleep(COMMONS_PAUSES_S[essai])
+    return j
+
+
 def _nettoie(s: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s or ""))).strip()
 
@@ -203,16 +231,7 @@ def commons(requete: str, n: int = 4, exige: str = "", ancre: str = "", offset: 
         "gsrnamespace": 6, "gsrlimit": min(50, n * 5), "prop": "imageinfo", "iiprop": "url|size|extmetadata|mime",
         **({"gsroffset": offset} if offset else {}),
         "iiurlwidth": 1280, "iiextmetadatafilter": "LicenseShortName|Artist|ObjectName|ImageDescription|Categories"}
-    for essai in range(3):
-        j = _get("https://commons.wikimedia.org/w/api.php", headers=UA, params=params)
-        # 15/12 (retouches du Short guillotine : 0 résultat sur une requête qui en donnait 6 une minute avant, 5 essais de
-        # suite) : Commons répond parfois HTTP 200 avec une erreur ou un avertissement (« recherche trop occupée ») et
-        # aucune page : on le dit dans le journal et on réessaie, au lieu de passer pour « aucune image libre »
-        if not ("error" in j or "warnings" in j) or (j.get("query") or {}).get("pages"):
-            break
-        log(f"  ! Commons : {str(j.get('error') or j.get('warnings'))[:160]} (essai {essai + 1}/3)")
-        if essai < 2:
-            time.sleep(4.0 * (essai + 1))
+    j = _commons_get(params)
     pages = sorted((j.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
     out, larges = [], []
     for p in pages:
