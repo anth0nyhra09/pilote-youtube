@@ -227,3 +227,7 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 - Short de Gaulle (n760rSWOTF4) validé, programmé 18 h 30. Longue du 19/12 refusée à 16 h : le pilote la refait demain 9 h 13 (simulé : `a_produire` → longue 19/12 ; aujourd'hui `abandon` la bloque, plus de budget images).
 - Cause de l'échec de 10 h 45 (« visuels insuffisants », 35 plans réutilisés sur 102) : la 1re tentative avait pris 5 439 neurones, la 2e est partie avec 4 061 (seuil 4 000) → images IA coupées, et Commons « trop occupé » ×132 dans le run. Correctif : `avance.neurones_longue` 4 000 → 5 000 + 3 cas dans `tests/test_calendrier.py`. Commons occupé : cause externe, à revoir si elle se répète demain (repli hors recherche plein texte).
 - 1er contrôle : longue Appel du 18 juin (2e essai) : corrigée (cause → seuil de quota d'une longue trop bas).
+
+## 18/12/2026 (soir) — Changement de cap des sujets (Anthony : « trop sérieux et grave »)
+- Nouveau cap : faits cachés sur des choses courantes, ton léger, histoire ~1 sur 5, plus de sujets graves ni de grande Histoire. Changé : `config.yaml` (promesse, concurrence, gel_sujets), prompts veilleurs et programmateurs, `data/strategie.json`, CLAUDE.md directive 7. Reprise de la longue de Gaulle effacée (`data/reprise.json`) : demain 9 h 13 le pilote choisit un sujet selon le nouveau cap.
+- vidIQ retiré de la sélection des sujets (source `tendances`, `popularite.vidiq_volume` = None, `vidiq_sujets.json` supprimé). À mesurer : vues et abonnés/1 000 vues des vidéos « choses courantes » vs anciennes, au bilan du dimanche.

@@ -7,7 +7,7 @@ Critères, dans l'ordre :
 4. Illustrable : surtout par de vraies vidéos libres et des archives ; peu de reconstitutions IA.
 5. Curiosité : une promesse claire qu'on veut voir tenue jusqu'au bout.
 6. Carnet de leçons et stratégie de la semaine ; jamais un doublon.
-7. À égalité, préfère ce qui marche en ce moment (étude vidIQ du 30/11) : la vraie histoire derrière un film ou une émission connue, un objet du quotidien français (montré sans marque ni logo), un lieu français au destin incroyable, une catastrophe ou une affaire ancienne qui a marqué la France.
+7. Cap d'Anthony (18/12) : préfère le fait caché sur une CHOSE COURANTE qui parle à tout le monde (objet, aliment, habitude, lieu du quotidien, série culte), ton léger et surprenant. Écarte les sujets graves, lourds ou très historiques ; histoire seulement comme petite dose (origine d'une chose). Jamais de sélection fondée sur vidIQ.
 
 Améliore la promesse, l'angle et le titre provisoire si tu peux.
 

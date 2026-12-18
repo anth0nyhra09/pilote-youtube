@@ -57,9 +57,11 @@
    `data/corrections.json` puis outil `corriger`.
 6. **Le bon sujet dès la 1re vidéo, jamais de vidéo refaite** : sujet tiré des tendances et recherches YouTube, validé
    par `pipeline/popularite.py` AVANT fabrication. Refaire une vidéo en ligne seulement si Anthony le demande.
-7. **Cap des sujets figé jusqu'à nouvel ordre** (Anthony, 13/12 ; `config.yaml → gel_sujets`) : sujets que tout Français connaît, parmi
-   les plus recherchés, pas de niches. Rythme : 3 longues/semaine + 1 Short/jour, jamais de publication en masse. Ne pas rouvrir la
-   question à chaque bilan : seul Anthony lève le cap.
+7. **Cap des sujets CHANGÉ** (Anthony, 18/12 : « trop sérieux et grave ») : faits cachés sur des CHOSES COURANTES qui parlent à
+   plus de monde (objets, aliments, habitudes, corps, maison, culture populaire), ton léger ; histoire seulement en petite dose
+   (~1 sur 5) ; plus de sujets graves/lourds ni de grande Histoire. Réglages : `config.yaml → identite.promesse, concurrence,
+   gel_sujets`, prompts `veilleur*`, `programmateur*`. **Jamais vidIQ pour choisir les sujets** (code retiré : `tendances`,
+   `popularite.vidiq_volume`). Rythme inchangé. Seul Anthony change ce cap.
 8. **Anti « contenu IA de masse »** : vrai apport dans chaque longue (angle, archives réelles, analyse), aucun plan hors
    sujet, titre à promesse tenue, théorie débattue = hypothèse.
 9. **Abonnés ×2 chaque semaine** (base : dimanche 06/12 ; 13/12 = 2N, 20/12 = 4N…). Chaque bilan : cible / réel / écart ;

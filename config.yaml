@@ -6,7 +6,7 @@
 # --- Identité de la chaîne : la même voix, le même personnage, les mêmes séries -------------
 identite:
   chaine: "Faits Cachés"
-  promesse: "L'histoire cachée derrière ce dont tout le monde parle : enquêtes, mystères et vérités oubliées, sourcées et vérifiées."
+  promesse: "Les faits cachés derrière les choses que tout le monde connaît et utilise : objets, aliments, habitudes, lieux, marques, sciences du quotidien, culture populaire. Surprenant, léger, sourcé et vérifié."
   regard: "Chaque vidéo apporte un regard propre : on recoupe les sources, on corrige les idées reçues et on explique ce que ça change aujourd'hui."
   gardien:
     nom: "le Gardien des Faits Cachés"
@@ -150,8 +150,8 @@ business:
 # --- Veille concurrence (bilan du dimanche soir) : ce qui marche sur les autres chaînes françaises ---------
 concurrence:
   jours: 30
-  requetes: ["histoire vraie incroyable", "mystère jamais résolu", "ce qu'on ne vous a jamais dit",
-             "secrets de l'histoire", "enquête documentaire", "que se passerait-il si"]
+  requetes: ["faits cachés du quotidien", "ce qu'on ne vous a jamais dit", "pourquoi on fait ça tous les jours",
+             "l'origine de objets du quotidien", "secrets de la vie de tous les jours", "vous ne le saviez pas"]
   chaines: []                    # identifiants UC… de chaînes de référence (ajoutés par le bilan hebdomadaire)
 
 # --- Vidéos longues (format principal) : 16:9, chapitres, miniature, sous-titres ----------
@@ -495,20 +495,21 @@ controle_publication:
   # contrôle monétisation d'une longue : 7 = « petits défauts corrigés » ; en dessous, ou un risque « grave » = bloquée
   note_monetisation_minimale: 7
 
-# --- Cap des sujets FIGÉ (Anthony, 01/12) -------------------------------------------------------------
-# Jusqu'à nouvel ordre d'Anthony (13/12) : aucune règle automatique (stratège, autopsie, expert…) ne change le choix des
-# sujets, et le bilan garde sujets_porteurs / a_eviter ci-dessous. Seul Anthony lève le cap.
-# Rythme inchangé (3 longues/semaine + 1 Short/jour).
+# --- Cap des sujets (CHANGÉ par Anthony, 18/12 : « trop sérieux et grave ») -----------------------------
+# Nouveau cap : faits cachés sur des choses COURANTES, qui parlent à plus de monde ; histoire seulement en petite dose.
+# Aucune règle automatique (stratège, autopsie…) ne change le choix des sujets ; seul Anthony change ce cap.
+# Rythme inchangé (3 longues/semaine + 1 Short/jour). Sélection des sujets : JAMAIS vidIQ (directive 25).
 gel_sujets:
-  jusqu_au: "2099-12-31"   # sans fin : « jusqu'à nouvel ordre » (Anthony, 13/12)
+  jusqu_au: "2099-12-31"   # sans fin : « jusqu'à nouvel ordre »
   sujets_porteurs:
-    - "Sujets que TOUT Français connaît : monuments (tour Eiffel, Versailles, Notre-Dame…), grands événements (Titanic, Coupe du monde 98, Concorde…), objets et marques du quotidien, grandes catastrophes et affaires françaises célèbres, figures historiques célèbres (Napoléon, Louis XIV…)."
-    - "Parmi eux, les plus recherchés du moment sur YouTube (contrôle de popularité)."
-    - "Un angle vrai et peu connu sur un sujet très connu : la vraie histoire, le détail oublié, l'erreur qui a tout changé."
+    - "Faits cachés sur des choses courantes que tout le monde connaît ou utilise : objets du quotidien, aliments et boissons, habitudes, corps humain, maison, voiture, téléphone, argent, animaux, météo, sport populaire, jeux, fêtes, marques et produits (sans logo), séries et films cultes."
+    - "Ton léger, curieux, surprenant : « tu fais ça tous les jours sans savoir pourquoi ». Un fait qui fait dire « ah bon ?! »."
+    - "Histoire en général seulement comme petite dose (l'origine d'un objet, d'une coutume) : environ 1 vidéo sur 5 au plus."
+    - "Parmi eux, les plus recherchés du moment (contrôle de popularité Wikipédia / Google / YouTube, jamais vidIQ)."
   a_eviter:
-    - "Les niches et sujets peu connus (béret basque, Chicago Pile-1, barrage de Malpasset) : pas de diversification avant une décision d'Anthony."
+    - "Sujets graves ou lourds : guerres, génocides, attentats, catastrophes avec victimes, crimes, affaires criminelles, dictateurs, drames récents."
+    - "Les sujets historiques pointus ou biographies de personnages politiques (de Gaulle, Napoléon…) : plus de dossiers « grande Histoire »."
     - "Les « mystères » ou théories présentés comme des secrets prouvés ; tout titre qui promet plus que la vidéo."
-    - "Les expériences de pensée et les faits étrangers obscurs."
     - "Changer de cap sur une vidéo de moins de 72 h."
 
 statistiques:
