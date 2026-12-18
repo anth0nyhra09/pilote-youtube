@@ -4018,7 +4018,6 @@
       "plan 17 (plans 17) : Bastien-Thiry",
       "plan 18 (plans 18) : fort d'Ivry"
     ],
-    "dossier_avance": "data/controle_claude/n760rSWOTF4",
     "publication": "2026-12-18T17:30:00Z",
     "vues": 0,
     "likes": 0,
@@ -4028,7 +4027,8 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-18T09:45+00:00"
+    "stats_le": "2026-12-18T09:45+00:00",
+    "en_ligne_verifie": true
   },
   {
     "type": "longue",
