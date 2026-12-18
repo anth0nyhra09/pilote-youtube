@@ -223,6 +223,7 @@
    « Le pilote réessaiera » n'est jamais une raison de laisser une vidéo bloquée : la longue du lendemain (17 h 30) compte
    autant que le Short du jour. Ne rester en silence que si TOUT est prêt, Shorts et longues du jour et du lendemain.
    Après chaque défaut vu : l'ajustement dans le code (ex. 18/12 : `faits.redites`, `tests/test_redites.py`).
+   Décision dans `decisions.json` : ne JAMAIS écrire la clé `fait` (posée par le code une fois appliquée ; sinon « 0 décision appliquée »). Vérifier dans le log du run « Outils » que la décision est bien appliquée.
 
 ## Règles de travail
 - Tests en simulation : `PILOTE_MOCK=1 python main.py test`, `test-longue`, `python tests/test_pannes.py` ; les autres
