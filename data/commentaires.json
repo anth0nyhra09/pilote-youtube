@@ -48,6 +48,13 @@
    "raison": "Reponse sobre et respectueuse a un fait historique grave.",
    "texte": "C'est vrai, son histoire là-bas est très sombre.",
    "reponse_id": "Ugw1fbneyoKh8pzPOpF4AaABAg.AeUTW-h87dRAeUyqYUlfAG"
+  },
+  "UgwAQbzN9jbdPvv_Cvp4AaABAg": {
+   "date": "2026-12-18T09:16:12+00:00",
+   "action": "ignorer",
+   "video": "JMreP4WV-WY",
+   "commentaire": "Moulinex !",
+   "raison": "Commentaire vide de sens et provocateur"
   }
  },
  "journal": [
@@ -95,6 +102,14 @@
    "raison": "Reponse sobre et respectueuse a un fait historique grave.",
    "texte": "C'est vrai, son histoire là-bas est très sombre.",
    "lien": "https://www.youtube.com/watch?v=JMreP4WV-WY&lc=Ugw1fbneyoKh8pzPOpF4AaABAg"
+  },
+  {
+   "date": "2026-12-18T09:16:12+00:00",
+   "action": "ignorer",
+   "video": "JMreP4WV-WY",
+   "commentaire": "Moulinex !",
+   "raison": "Commentaire vide de sens et provocateur",
+   "lien": "https://www.youtube.com/watch?v=JMreP4WV-WY&lc=UgwAQbzN9jbdPvv_Cvp4AaABAg"
   }
  ]
 }
