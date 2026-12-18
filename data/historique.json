@@ -3953,7 +3953,7 @@
     "type": "short",
     "date": "2026-12-17",
     "heure": "14:54",
-    "statut": "programmee",
+    "statut": "publiee",
     "jour_utc": "2026-12-17",
     "pour": "2026-12-18",
     "format": "fait_choc",
@@ -3986,7 +3986,6 @@
       "decide_le": "2026-12-17T14:40:51Z",
       "note": "Short de Gaulle 18/12 : 10 phrases vérifiées sur 2 sources, images remplacées (DS 1963, Bastien-Thiry, Lot 1962, fort d'Ivry), planche complète relue ; cadre historique, aucune image IA ; sortie 18 h 30"
     },
-    "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nComment la DS a-t-elle pu rouler ainsi ?",
     "temps_s": 620,
     "neurones": 28,
     "retouchee_de": "dwM0mK2AT7E",
