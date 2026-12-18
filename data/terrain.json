@@ -1,287 +1,5 @@
 [
  {
-  "date": "2026-12-14",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Le 9 décembre 1985 marque une étape historique confirmant la réussite totale du projet M24."
- },
- {
-  "date": "2026-12-14",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Voiture de rallye victorieuse incohérente avec l'effondrement annoncé"
- },
- {
-  "date": "2026-12-14",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Bâtiment industriel moderne sans aucun rapport avec Sochaux 1980"
- },
- {
-  "date": "2026-12-14",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Archives trop anciennes du début du siècle pour l'année 1977"
- },
- {
-  "date": "2026-12-14",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucune proposition ne montre le profil net de la 205"
- },
- {
-  "date": "2026-12-14",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Il s'agit d'une camionnette Estafette et non d'une R5"
- },
- {
-  "date": "2026-12-14",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Voiture de rallye récente et non un prototype de 1981"
- },
- {
-  "date": "2026-12-14",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Un chantier de 28 millions d’euros permet de redresser l’ouvrage de plusieurs dizaines de centimètres."
- },
- {
-  "date": "2026-12-14",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Le 15 décembre 2001, le public retrouve enfin l’accès à ses centaines de marches."
- },
- {
-  "date": "2026-12-14",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Le site avait déjà reçu plusieurs millions de visiteurs au cours des soixante années précédentes."
- },
- {
-  "date": "2026-12-14",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → En septembre 1995, un système cryogénique a fait pencher la tour."
- },
- {
-  "date": "2026-12-14",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → L'année suivante, de l'argile a été extraite sous la tour."
- },
- {
-  "date": "2026-12-14",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → D'un montant de 28 millions d'euros, les travaux ont permis de redresser la tour de 40 cm."
- },
- {
-  "date": "2026-12-14",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Tu penses tout savoir de ce monument, mais connais-tu l'histoire de sa fermeture ?"
- },
- {
-  "date": "2026-12-14",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Le site avait déjà reçu de nombreux visiteurs au cours des soixante années précédentes."
- },
- {
-  "date": "2026-12-14",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase faux → En septembre 1995, un système cryogénique a été installé pour refroidir le sol."
- },
- {
-  "date": "2026-12-14",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → L'année suivante, de l'argile a été extraite sous la tour pendant que les fondations étaient renforcées."
- },
- {
-  "date": "2026-12-14",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Abonne-toi pour découvrir les prochaines vidéos."
- },
- {
-  "date": "2026-12-14",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Le monument avait alors été visité par plusieurs millions de personnes au cours des soixante années précédentes."
- },
- {
-  "date": "2026-12-14",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → En septembre 1995, un système cryogénique a été installé pour refroidir le sol."
- },
- {
-  "date": "2026-12-14",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → L'année suivante, de l'argile a été extraite sous la tour pendant que les fondations étaient renforcées."
- },
- {
-  "date": "2026-12-14",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → D'un montant de 28 millions d'euros, les travaux ont permis de redresser la tour."
- },
- {
-  "date": "2026-12-14",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Répétition visuelle quasi-identique avec l'image 4 et d'autres plans généraux de la Tour de Pise dans la même séquence."
- },
- {
-  "date": "2026-12-14",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Répétition excessive d'un plan similaire de la Tour de Pise sans lien direct avec l'action spécifique de l'année 1995."
- },
- {
-  "date": "2026-12-14",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Planche présentant trop de plans consécutifs identiques de la tour en pied (redondance visuelle bloquante)."
- },
- {
-  "date": "2026-12-14",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Répétition visuelle d'une vue générale de la tour déjà utilisée à de multiples reprises dans la planche."
- },
- {
-  "date": "2026-12-14",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Encore une fois la même vue générale de la Tour de Pise, provoquant un contenu répétitif inacceptable."
- },
- {
-  "date": "2026-12-14",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Répétition d'un plan général déjà vu plusieurs fois pour la conclusion."
- },
- {
-  "date": "2026-12-15",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → En 1982, le conflit social chez Talbot fragilise l'avenir de la production."
- },
- {
-  "date": "2026-12-15",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → L'entreprise fonde pourtant toute sa relance sur le projet d'une nouvelle citadine."
- },
- {
-  "date": "2026-12-15",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Étudié dès 1977, ce projet de citadine porte le nom de code M24."
- },
- {
-  "date": "2026-12-15",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Dans mon montage, tu vas comprendre la métamorphose de ce modèle populaire produit à plus de 5,2 millions d'exemplaires."
- },
- {
-  "date": "2026-12-15",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → En février 1983, la Peugeot 205 est officiellement lancée sur le marché français."
- },
- {
-  "date": "2026-12-15",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → La voiture est dotée de quatre roues motrices pour maximiser l'adhérence."
- },
- {
-  "date": "2026-12-15",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase faux → La version Turbo 16 est dotée de quatre roues motrices pour maximiser l'adhérence."
- },
- {
-  "date": "2026-12-15",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Voitures de rallye hors sujet pour évoquer la faillite de 1982"
- },
- {
-  "date": "2026-12-15",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Foire de Leipzig en RDA, sans rapport direct avec la faillite"
- },
- {
-  "date": "2026-12-15",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Version Rallye de série, pas le prototype d'étude M24"
- },
- {
-  "date": "2026-12-15",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Vue extérieure depuis l'autoroute, pas de ligne d'assemblage d'époque"
- },
- {
-  "date": "2026-12-15",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Rassemblement moderne, ne montre pas l'inauguration officielle de 1983"
- },
- {
-  "date": "2026-12-15",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Anachronisme visible avec voiture moderne stationnée juste derrière"
- },
- {
-  "date": "2026-12-15",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : aucun visuel ne montre la Volkswagen Golf GTI rivale"
- },
- {
-  "date": "2026-12-15",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : aucun plan ne montre la moquette rouge de l'habitacle"
- },
- {
-  "date": "2026-12-15",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : concession moderne au Royaume-Uni totalement anachronique"
- },
- {
-  "date": "2026-12-15",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : modèles de compétition présentés au lieu du modèle route"
- },
- {
-  "date": "2026-12-15",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : aucun plan ne montre la structure du moteur central"
- },
- {
-  "date": "2026-12-15",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : véhicules hors sujet sans rapport avec la transmission intégrale"
- },
- {
   "date": "2026-12-15",
   "agent": "controle_image",
   "type": "longue",
@@ -1798,5 +1516,287 @@
   "agent": "controle_final",
   "type": "short",
   "remarque": "La structure visuelle est trop répétitive"
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Le gouvernement britannique avait tenté de convaincre Paul Reynaud d'installer le gouvernement à Londres."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Le 17 juin 1940, Philippe Pétain prend la tête du gouvernement français à Bordeaux."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Charles de Gaulle lance son appel à résister depuis les studios de la BBC à Londres."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Le discours du 18 juin 1940 est diffusé sur les ondes de la BBC en fin de soirée."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Le message du général de Gaulle appelle les militaires français à le rejoindre à Londres."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Le 17 juin 1940, Charles de Gaulle s'envole de Bordeaux pour rejoindre le Royaume-Uni."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Le 22 juin 1940, l'armistice entre la France et l'Allemagne nazie est signé à Rethondes."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Le général de Gaulle dirigera la France libre depuis Londres puis Alger au cours de la Seconde Guerre mondiale."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Le 22 juin 1940, l'armistice entre la France et l'Allemagne nazie est signé."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucun visuel ne montre la façade historique de la BBC."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Monuments modernes ou aéroport au lieu de la scène historique."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Photo d'un château sans rapport avec le gouvernement Reynaud."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Document sur l'Appel, pas sur la prise de pouvoir de Pétain."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Stèles et monuments modernes au lieu du document historique."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Plaque moderne ou photos d'autres époques (1922, captivité)."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Plaque commémorative moderne inadaptée pour illustrer l'été 1940."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : L'image montre un panneau de police, pas le nom de l'avenue."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Présence d'automobiles modernes anachroniques."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Avions modernes anachroniques hors sujet pour 1940."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Cadrage tronqué et contexte d'après-guerre inadapté."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Visage inventé présenté comme Charles de Gaulle (personne réelle nommée)."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Visage inventé présenté comme Charles de Gaulle (personne réelle nommée)."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Visages de personnages historiques (De Gaulle et Reynaud) remplacés par des visages IA non ressemblants."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Visage inventé présenté comme Paul Reynaud (personne réelle nommée)."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Anachronisme et incohérence : présence d'un drapeau français sur un bâtiment censé représenter le gouvernement britannique à Londres."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Silhouette et visage ne correspondant pas au Maréchal Pétain (trop jeune, allure générique)."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Seule option : porte-avions moderne, hors sujet historique."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Image identique à la plaque validée au plan 60."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Infrastructures modernes et produit dérivé sans rapport historique."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Même événement photographié que pour le plan 65."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Vue d'un aéroport moderne, anachronisme pour le sujet."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Navires de guerre modernes, hors contexte historique 1940."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Même statue londonienne déjà sélectionnée au plan 72."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Fresque moderne, ne montre pas le sujet lui-même."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Maquette ou pont moderne, simple homonyme du sujet."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Porte-avions moderne ou maquette, simple homonyme du sujet."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aéroport moderne, simple homonyme ne montrant pas le sujet."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Bâtiment historique, ne montre pas le sujet lui-même."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aéroport, navire moderne ou document sans portrait clair."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : "
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : "
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_final_long",
+  "type": "longue",
+  "remarque": "Répétitions multiples de plans consécutifs (34/35, 52 à 56, 57 à 59)."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_final_long",
+  "type": "longue",
+  "remarque": "Anachronisme majeur : présence d'un porte-avions nucléaire moderne (R91) dans un sujet sur 1940."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_final_long",
+  "type": "longue",
+  "remarque": "Nombreuses répétitions de plans (34, 35, 55, 56, 57)."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_final_long",
+  "type": "longue",
+  "remarque": "Anachronismes majeurs : écran d'ordinateur moderne en 51 et scène d'inauguration contemporaine en 54."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_final_long",
+  "type": "longue",
+  "remarque": "Incohérence historique : De Gaulle âgé en 58 pour un sujet sur 1940."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_final_long",
+  "type": "longue",
+  "remarque": "Texte parasite 'Studios de la BBC' sur un décor de bibliothèque en 45."
  }
 ]
