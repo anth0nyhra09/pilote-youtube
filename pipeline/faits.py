@@ -353,12 +353,39 @@ def doublons(phrases: list[str], seuil: float = 0.85) -> list[str]:
     return out
 
 
+_MOTS_VIDES = frozenset("dans avec pour cette sont leur leurs plus mais comme sans sous entre apres avant tout tous elle elles "
+                        "nous vous ainsi alors aussi donc etait avait avoir etre fait faire ses son ces qui que quoi dont est "
+                        "les des une aux par sur".split())
+
+
+def redites(phrases: list[str], seuil: float = 0.55, partages: int = 3) -> list[str]:
+    """18/12 (longue « Appel du 18 juin » : Churchill, les 100 000 francs, le micro de la BBC dits 2 ou 3 fois sous des
+    formes voisines) : deux phrases qui disent la même chose avec d'autres mots. Mots rares seulement (le nom du sujet,
+    les dates, tout mot présent dans plus de 12 % des phrases sont ignorés) ; au moins `partages` mots communs et
+    `seuil` du plus court. C'est la PLUS TARDIVE qui est retirée (le contrôle retire le dernier numéro cité)."""
+    from collections import Counter
+
+    jeux = [{w for w in re.findall(r"[a-z0-9]{4,}", _plat(p)) if w not in _MOTS_VIDES} for p in phrases or []]
+    freq = Counter(w for j in jeux for w in j)
+    limite = max(3, 0.12 * len(jeux))
+    rares = [{w for w in j if freq[w] <= limite} for j in jeux]
+    out = []
+    for a in range(len(rares)):
+        for b in range(a + 1, len(rares)):
+            commun = len(rares[a] & rares[b])
+            if commun >= partages and min(len(rares[a]), len(rares[b])) >= 3 \
+                    and commun / min(len(rares[a]), len(rares[b])) >= seuil:
+                out.append(f"phrases {a + 1} et {b + 1} : même idée redite")
+    return out
+
+
 # ---------------------------------------------------------------------------------------------- tout
 def defauts_texte(phrases: list[str], sources: str, sujet: str = "", *, sans_fait: bool = True) -> list[str]:
     """Tous les défauts du texte, dans l'ordre des phrases. Liste vide = texte conforme. `sans_fait` = règles d'un
     Short (un fait par phrase, aucun conditionnel) ; une longue garde les autres règles."""
     d = (nombres_absents(phrases, sources) + affirmations_sans_appui(phrases, sources)
-         + scenes_inventees(phrases, strict=sans_fait) + doublons(phrases))
+         + scenes_inventees(phrases, strict=sans_fait) + doublons(phrases)
+         + (redites(phrases) if not sans_fait else []))
     # phrases creuses (exigences._MOLLES) : vues AVANT la fabrication, plus seulement à l'envoi (audit 11/12)
     molles = set(exigences.phrases_molles(phrases))
     d += [f"phrase {n} : phrase vague « {str(p)[:70]} »" for n, p in enumerate(phrases or [], 1) if p in molles]

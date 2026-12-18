@@ -1,0 +1,44 @@
+"""18/12 : la longue « Appel du 18 juin » disait 2 ou 3 fois la même idée avec d'autres mots. python tests/test_redites.py"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+os.environ["PILOTE_MOCK"] = "1"
+
+from pipeline import faits  # noqa: E402
+
+REEL = json.loads((Path(__file__).parent / "donnees" / "longue_appel_18_juin_redites.json").read_text(encoding="utf-8"))
+
+
+def test_texte_reel_redit():
+    r = faits.redites(REEL)
+    paires = {tuple(int(x) for x in d.replace("phrases ", "").split(" : ")[0].split(" et ")) for d in r}
+    for attendue in [(7, 19), (36, 37), (66, 72), (10, 71)]:  # Pétain, 100 000 francs, appel aux ingénieurs, diffusion
+        assert attendue in paires, (attendue, r)
+    assert len(r) >= 5
+
+
+def test_longue_les_retire_un_short_non():
+    assert any("même idée" in d for d in faits.defauts_texte(REEL, "", "Charles de Gaulle", sans_fait=False))
+    assert not any("même idée" in d for d in faits.defauts_texte(REEL[:25], "", "Charles de Gaulle", sans_fait=True))
+
+
+def test_texte_sain():
+    sain = ["Le 10 septembre 1898, une femme en noir s'effondre sur un quai de Genève.",
+            "Elle se relève, monte à bord du bateau et s'évanouit en pleine traversée du lac.",
+            "Le médecin découvre une minuscule blessure sous le sein gauche.",
+            "La lime d'un anarchiste italien, Luigi Lucheni, a traversé le cœur.",
+            "L'impératrice Élisabeth meurt à 60 ans, sans avoir compris ce qui lui arrivait.",
+            "Lucheni sera condamné à la prison à vie et se pendra en 1910."]
+    assert faits.redites(sain) == []
+
+
+if __name__ == "__main__":
+    for nom, f in list(globals().items()):
+        if nom.startswith("test_"):
+            f()
+            print("OK", nom)

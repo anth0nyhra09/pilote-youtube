@@ -1,2 +1,2 @@
-retoucher
-2026-12-18 15h00 : repêchage longue Appel du 18 juin (19/12)
+controle-claude
+2026-12-18 15h50 : longue Appel du 18 juin refusée (non réparable), pilote la refait le 19/12

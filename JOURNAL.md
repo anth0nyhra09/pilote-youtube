@@ -218,3 +218,7 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 ## 17/12/2026 — Directive 29 : phrases inexactes ou non pertinentes
 - Causes (Verdun, Peugeot 205) : ratio calculé par le modèle (6 échappe au contrôle des nombres), formules absolues non sourcées, anecdotes sans source, remplissage.
 - Code : `faits.affirmations_sans_appui` (ratios, formules absolues) avant fabrication, `tests/test_affirmations.py` ; consignes au vérificateur, au scénariste et au rédacteur. À mesurer : phrases coupées à la main par vidéo.
+
+## 18/12/2026 — Longue Appel du 18 juin : blocage laissé de côté, puis traité (directive 30)
+- Cause : le contrôle programmé ne regardait que les Shorts ; la longue du 19/12 (bloquée 09 h 17, échec 10 h 45) est restée sans suite. Repêchée (EEbZEEHEV-g), relue : ~10 plans hors sujet, redites, erreur de date (déchéance de nationalité = 8/12/1940) → refusée, le pilote la refait le 19/12.
+- Code : `faits.redites` (paraphrases, longues seulement) + `tests/test_redites.py` (texte réel). Directive 30 et tâche programmée mises à jour. 1er contrôle : longue Appel du 18 juin : corrigée (cause → redites ; images de Gaulle encore répétées, à mesurer au prochain essai).

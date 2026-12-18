@@ -214,6 +214,16 @@
    (`tests/test_affirmations.py`) si le code peut la détecter, sinon consigne aux agents (`prompts/verificateur.md`,
    `scenariste.md`, `redacteur.md`) ; (c) une ligne au journal. Sans lui demander.
 
+30. **Un blocage, longue comprise, se traite le jour même** (Anthony, 18/12 : « tu es censée corriger ces blocages afin que
+   les vidéos sortent quand même ; pourquoi ne le fais-tu pas sans que je le demande ? »). À CHAQUE contrôle programmé,
+   regarder TOUTES les lignes de `historique.json` des jours J et J+1 (Short ET longue) : `bloquee` ou `echec` sans
+   `video_id`, ou `en_attente`. Pour une longue `bloquee` : repêcher (`repecher=1`, `run=`, `artefact=` ; l'artefact est
+   dans le run « Pilote YouTube » de l'heure de la ligne), relire, `retoucher`/`corriger` si le défaut est une image
+   isolée ou le titre, sinon `refuser` (texte ou fait faux, images trop nombreuses à refaire) pour que le pilote la refasse.
+   « Le pilote réessaiera » n'est jamais une raison de laisser une vidéo bloquée : la longue du lendemain (17 h 30) compte
+   autant que le Short du jour. Ne rester en silence que si TOUT est prêt, Shorts et longues du jour et du lendemain.
+   Après chaque défaut vu : l'ajustement dans le code (ex. 18/12 : `faits.redites`, `tests/test_redites.py`).
+
 ## Règles de travail
 - Tests en simulation : `PILOTE_MOCK=1 python main.py test`, `test-longue`, `python tests/test_pannes.py` ; les autres
   `tests/test_*.py` se lancent sans la variable. **Une seule exécution à la fois.** Vérifier `git status` : la
@@ -250,7 +260,7 @@
   demande à Anthony.
 
 ## Tâches programmées Claude
-- « Contrôle des vidéos avant sortie » : à 14 h 47 et 17 h 47 (16/12, directive 26) ; arrêt en silence seulement si rien à relire, rien à rattraper et le Short du jour est prêt ; sinon repêcher ou produire, corriger, publier.
+- « Contrôle des vidéos avant sortie » : à 14 h 47 et 17 h 47 (16/12, directive 26) ; arrêt en silence seulement si rien à relire, rien à rattraper, Short du jour prêt ET aucune longue J/J+1 bloquée (directive 30) ; sinon repêcher ou produire, corriger, publier.
 - « Bilan hebdo chaîne Faits Cachés » : dimanche 19 h 47 + rattrapage lun/mar/mer (silencieuse si fait) ; procédure
   unique dans `BILAN_CLAUDE.md`. « Analyse vidIQ du mardi » : SUPPRIMÉE le 15/12 (directive 25) ; `data/vidiq_sujets.json` n'est plus rafraîchi.
 - Une tâche qui n'accède pas au dépôt prévient Anthony, elle ne finit jamais en silence.
