@@ -44,5 +44,55 @@
     "reprises": 8
    }
   }
+ },
+ {
+  "quand": "2026-12-18T10:23Z",
+  "genre": "longue",
+  "sujet": "Charles de Gaulle",
+  "raison": "visuels insuffisants",
+  "differents": 57,
+  "mini": 20,
+  "reprises": 35,
+  "plans": 102,
+  "verdicts": {
+   "b": 9,
+   "aucun": 76,
+   "a": 27,
+   "c": 4
+  },
+  "par_chapitre": {
+   "0": {
+    "plans": 24,
+    "reprises": 0
+   },
+   "1": {
+    "plans": 11,
+    "reprises": 0
+   },
+   "2": {
+    "plans": 13,
+    "reprises": 3
+   },
+   "3": {
+    "plans": 10,
+    "reprises": 3
+   },
+   "4": {
+    "plans": 12,
+    "reprises": 9
+   },
+   "5": {
+    "plans": 9,
+    "reprises": 4
+   },
+   "6": {
+    "plans": 13,
+    "reprises": 11
+   },
+   "7": {
+    "plans": 10,
+    "reprises": 5
+   }
+  }
  }
 ]

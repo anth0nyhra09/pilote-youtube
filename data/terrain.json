@@ -1,168 +1,6 @@
 [
  {
   "date": "2026-12-15",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Image composite divisée en plusieurs panneaux."
- },
- {
-  "date": "2026-12-15",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Image composite divisée en deux panneaux distincts."
- },
- {
-  "date": "2026-12-15",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Image composite divisée en deux visuels juxtaposés."
- },
- {
-  "date": "2026-12-15",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Hors-sujet : montre une course de rallye au lieu du début de l'étude M24 en 1977."
- },
- {
-  "date": "2026-12-15",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Visage IA inventé utilisé pour représenter la personne réelle nommée Gérard Welter."
- },
- {
-  "date": "2026-12-15",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Hors-sujet : montre un véhicule de rallye en action au lieu du profil dessiné de la citadine."
- },
- {
-  "date": "2026-12-15",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucune image ne présente la 205 GTI 1.6"
- },
- {
-  "date": "2026-12-15",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucune image ne montre la Volkswagen Golf GTI rivale"
- },
- {
-  "date": "2026-12-15",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucune image ne montre le moteur de 105 chevaux"
- },
- {
-  "date": "2026-12-15",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucune image ne montre l'habitacle et sa moquette"
- },
- {
-  "date": "2026-12-15",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Voitures garées ne traduisant pas l'agilité sur route"
- },
- {
-  "date": "2026-12-15",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucune image d'une concession ou du succès commercial"
- },
- {
-  "date": "2026-12-15",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucune image ne montre Chrysler Europe ni la crise financière."
- },
- {
-  "date": "2026-12-15",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Ne montre pas l'usine de Poissy ni les grèves Talbot."
- },
- {
-  "date": "2026-12-15",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Ne montre aucune ligne de production à l'arrêt ni grève."
- },
- {
-  "date": "2026-12-15",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucune image ne présente le prototype d'étude M24."
- },
- {
-  "date": "2026-12-15",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Ne montre aucun marquage ni document du code M24."
- },
- {
-  "date": "2026-12-15",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Simples voitures en stationnement, sans notion d'urgence ni vitesse."
- },
- {
-  "date": "2026-12-15",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → En atteignant Mach 2,04, l'appareil volait à plus de deux fois la vitesse du son."
- },
- {
-  "date": "2026-12-15",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Le 30 juin 1973, l'appareil a même été utilisé pour suivre une éclipse solaire totale."
- },
- {
-  "date": "2026-12-15",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Sous la chaleur, le fuselage en alliage d'aluminium s'allongeait de plusieurs centimètres."
- },
- {
-  "date": "2026-12-15",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → À cette vitesse, il effectuait la liaison vers New York en un temps record."
- },
- {
-  "date": "2026-12-15",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → L'avion volait à une altitude de croisière située entre 16 000 et 18 000 mètres."
- },
- {
-  "date": "2026-12-15",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Le Concorde est un avion de ligne supersonique conçu conjointement par la France et le Royaume-Uni."
- },
- {
-  "date": "2026-12-15",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Entre 1976 et 2003, cet avion de ligne volait à plus de deux mille kilomètres par heure."
- },
- {
-  "date": "2026-12-15",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → À sa vitesse de croisière, l'appareil volait à plus de deux fois la vitesse du son."
- },
- {
-  "date": "2026-12-15",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Sous la chaleur, le fuselage en alliage d'aluminium s'allongeait de façon notable."
- },
- {
-  "date": "2026-12-15",
   "agent": "verificateur",
   "type": "short",
   "remarque": "phrase imprecis → À cette vitesse, il effectuait la liaison vers New York en environ trois heures et demie."
@@ -1798,5 +1636,167 @@
   "agent": "controle_final_long",
   "type": "longue",
   "remarque": "Texte parasite 'Studios de la BBC' sur un décor de bibliothèque en 45."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Statue hors-sujet, aéroport moderne ou monument récent."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Libération de 1944, mémorial moderne ou plaque récente."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Monuments et plaques modernes sans rapport avec Bordeaux 1940."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Document sur De Gaulle au lieu de Pétain."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aéroport moderne ou photo anachronique de 1963."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Porte-avions moderne, plaque récente ou photo de 1914-18."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Anachronisme : uniforme blanc et lieu inadaptés pour juin 1940."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Objet moderne (plaque) et confusion de date (18 vs 22 juin)."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : "
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Représentation IA d'une personne historique (De Gaulle) interdite."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Représentation IA d'une personne historique (Pétain) interdite."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Représentation IA de personnes historiques nommées (Pétain et ministres)."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Représentation IA d'une personne historique (Weygand) interdite."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Composition scindée confuse et lien symbolique peu explicite."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Image composite divisée en deux panneaux, manque de lisibilité."
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : "
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : "
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : "
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : "
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : "
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : "
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : "
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : "
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : "
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : "
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : "
+ },
+ {
+  "date": "2026-12-18",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : "
  }
 ]
