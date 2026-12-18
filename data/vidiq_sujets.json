@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-18",
+ "source": "vidIQ keyword_research, countryVolume FR (choix des sujets seulement)",
+ "sujets": [
+  {
+   "sujet": "Chocolat",
+   "volume_mensuel_fr": 98068,
+   "tendance": "stable (4 828 recherches le 17/12 dans le monde, saison de Noël)"
+  },
+  {
+   "sujet": "Champagne",
+   "volume_mensuel_fr": 45700,
+   "tendance": "stable (fêtes)"
+  },
+  {
+   "sujet": "Monopoly",
+   "volume_mensuel_fr": 19911,
+   "tendance": "en hausse (+52 % sur 1 jour, cadeaux de Noël)"
+  },
+  {
+   "sujet": "Coca-Cola",
+   "volume_mensuel_fr": 12212,
+   "tendance": "en hausse (+13 % sur 1 jour)"
+  }
+ ]
+}

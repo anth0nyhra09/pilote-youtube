@@ -231,3 +231,6 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 ## 18/12/2026 (soir) — Changement de cap des sujets (Anthony : « trop sérieux et grave »)
 - Nouveau cap : faits cachés sur des choses courantes, ton léger, histoire ~1 sur 5, plus de sujets graves ni de grande Histoire. Changé : `config.yaml` (promesse, concurrence, gel_sujets), prompts veilleurs et programmateurs, `data/strategie.json`, CLAUDE.md directive 7. Reprise de la longue de Gaulle effacée (`data/reprise.json`) : demain 9 h 13 le pilote choisit un sujet selon le nouveau cap.
 - vidIQ retiré de la sélection des sujets (source `tendances`, `popularite.vidiq_volume` = None, `vidiq_sujets.json` supprimé). À mesurer : vues et abonnés/1 000 vues des vidéos « choses courantes » vs anciennes, au bilan du dimanche.
+
+## 18/12/2026 (nuit) — vidIQ rétabli, pour le choix des sujets seulement (Anthony)
+- Code vidIQ remis (`tendances`, `popularite.vidiq_volume`), seuils abaissés (ok 10 000, faible 3 000 : les sujets du quotidien sont moins cherchés que l'histoire). Première analyse : Chocolat 98 068, Champagne 45 700, Monopoly 19 911 (+52 % en 1 jour), Coca-Cola 12 212 recherches/mois en France. Mesure plus large peu utile (« pourquoi » = rap et dessins animés) : mesurer des sujets précis. Directive 25 réécrite ; les contrôles rafraîchissent le fichier tous les 3-4 jours.

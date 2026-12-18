@@ -39,7 +39,7 @@ _PAS_SUJET = re.compile(r"^(Wikipédia|Spécial|Special|Portail|Aide|Fichier|Cat
 DEFAUT = {"actif": True, "seuil_vues_30j": 5000, "plancher_vues_30j": 3000, "suggestions_min": 8,
           "seuil_youtube_mediane": 100000, "plancher_youtube_mediane": 30000, "youtube_max_recherches": 10,
           "seuil_youtube_3e": 1000000, "plancher_youtube_3e": 500000,
-          "vidiq_ok": 20000, "vidiq_faible": 5000}
+          "vidiq_ok": 10000, "vidiq_faible": 3000}
 
 
 def conf(cfg: dict) -> dict:
@@ -181,8 +181,19 @@ def _sans_accents(t: str) -> str:
 
 
 def vidiq_volume(texte: str) -> int | None:
-    """18/12 (Anthony) : plus de vidIQ pour choisir les sujets (directive 25) → toujours None ; la popularité vient de
-    Wikipédia, Google et YouTube."""
+    """Volume mensuel de recherche YouTube France (vidIQ) si Claude a analysé ce sujet AVANT production
+    (data/vidiq_sujets.json, valable 4 jours). None = sujet non analysé."""
+    try:
+        d = json.loads((ROOT / "data" / "vidiq_sujets.json").read_text(encoding="utf-8"))
+        if (dt.date.today() - dt.date.fromisoformat(d["date"])).days > 4:
+            return None
+        mots = {w for w in re.findall(r"\w{4,}", _sans_accents(texte))}
+        for e in d.get("sujets", []):
+            cle = {w for w in re.findall(r"\w{4,}", _sans_accents(e["sujet"]))}
+            if cle and cle <= mots and e.get("volume_mensuel_fr") is not None:
+                return int(e["volume_mensuel_fr"])
+    except Exception:  # noqa: BLE001
+        return None
     return None
 
 

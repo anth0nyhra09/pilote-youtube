@@ -498,14 +498,14 @@ controle_publication:
 # --- Cap des sujets (CHANGÉ par Anthony, 18/12 : « trop sérieux et grave ») -----------------------------
 # Nouveau cap : faits cachés sur des choses COURANTES, qui parlent à plus de monde ; histoire seulement en petite dose.
 # Aucune règle automatique (stratège, autopsie…) ne change le choix des sujets ; seul Anthony change ce cap.
-# Rythme inchangé (3 longues/semaine + 1 Short/jour). Sélection des sujets : JAMAIS vidIQ (directive 25).
+# Rythme inchangé (3 longues/semaine + 1 Short/jour). Sélection des sujets : vidIQ OUI, et seulement pour ça (Anthony, 18/12 soir ; directive 25 modifiée).
 gel_sujets:
   jusqu_au: "2099-12-31"   # sans fin : « jusqu'à nouvel ordre »
   sujets_porteurs:
     - "Faits cachés sur des choses courantes que tout le monde connaît ou utilise : objets du quotidien, aliments et boissons, habitudes, corps humain, maison, voiture, téléphone, argent, animaux, météo, sport populaire, jeux, fêtes, marques et produits (sans logo), séries et films cultes."
     - "Ton léger, curieux, surprenant : « tu fais ça tous les jours sans savoir pourquoi ». Un fait qui fait dire « ah bon ?! »."
     - "Histoire en général seulement comme petite dose (l'origine d'un objet, d'une coutume) : environ 1 vidéo sur 5 au plus."
-    - "Parmi eux, les plus recherchés du moment (contrôle de popularité Wikipédia / Google / YouTube, jamais vidIQ)."
+    - "Parmi eux, les plus recherchés du moment (contrôle de popularité : vidIQ via data/vidiq_sujets.json, Wikipédia, Google, YouTube)."
   a_eviter:
     - "Sujets graves ou lourds : guerres, génocides, attentats, catastrophes avec victimes, crimes, affaires criminelles, dictateurs, drames récents."
     - "Les sujets historiques pointus ou biographies de personnages politiques (de Gaulle, Napoléon…) : plus de dossiers « grande Histoire »."

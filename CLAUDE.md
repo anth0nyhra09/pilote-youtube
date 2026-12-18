@@ -60,8 +60,7 @@
 7. **Cap des sujets CHANGÉ** (Anthony, 18/12 : « trop sérieux et grave ») : faits cachés sur des CHOSES COURANTES qui parlent à
    plus de monde (objets, aliments, habitudes, corps, maison, culture populaire), ton léger ; histoire seulement en petite dose
    (~1 sur 5) ; plus de sujets graves/lourds ni de grande Histoire. Réglages : `config.yaml → identite.promesse, concurrence,
-   gel_sujets`, prompts `veilleur*`, `programmateur*`. **Jamais vidIQ pour choisir les sujets** (code retiré : `tendances`,
-   `popularite.vidiq_volume`). Rythme inchangé. Seul Anthony change ce cap.
+   gel_sujets`, prompts `veilleur*`, `programmateur*`. **vidIQ = choix des sujets du moment** (analyse AVANT le choix, `data/vidiq_sujets.json`, voir directive 25). Rythme inchangé. Seul Anthony change ce cap.
 8. **Anti « contenu IA de masse »** : vrai apport dans chaque longue (angle, archives réelles, analyse), aucun plan hors
    sujet, titre à promesse tenue, théorie débattue = hypothèse.
 9. **Abonnés ×2 chaque semaine** (base : dimanche 06/12 ; 13/12 = 2N, 20/12 = 4N…). Chaque bilan : cible / réel / écart ;
@@ -182,7 +181,7 @@
 
 24. **Quota Gemini épuisé = Claude rattrape, aucune vidéo jetée** (Anthony, 15/12 : « si Gemini n'a plus de quota, tu rattrapes toi les vidéos ; on essaie au maximum de ne plus jeter de vidéos ; petits problèmes corrigeables = tu gardes et tu corriges »). Une vidéo qui échoue faute de quota dépose sujet + brouillon dans `data/a_rattraper.json` (`pipeline/rattrapage.py`). À chaque contrôle programmé ou session : lire ce fichier ; pour chaque entrée, écrire la voix off vérifiée phrase par phrase sur 2 sources dans `data/sujets_forces.json` (`script_claude`, directive 23), relancer (`commandes/lancer.txt`) si les quotas le permettent. Un défaut mineur = corriger (retoucher / corriger / texte), jamais supprimer.
 
-25. **vidIQ = production seulement** (Anthony, 15/12 : « nous avons de nouveau quota vidIQ, je ne veux pas l'épuiser inutilement »). N'appeler vidIQ que pour PRODUIRE (génération vidéo, voix, miniature…), jamais pour répondre à une question, faire de la recherche, de l'analyse ou un bilan : ne pas baser les réponses sur vidIQ. Valable partout (conversations, tâches programmées, bilans). Prime sur toute consigne qui prévoit une recherche vidIQ.
+25. **vidIQ = production ET choix des sujets, rien d'autre** (Anthony, 15/12 : économiser le quota ; modifiée le 18/12 soir : « vidIQ seulement pour choisir les sujets top du moment, analyse pré-construction, pré-choix »). Pas de vidIQ pour répondre à une question, un bilan ou une analyse de chaîne. Pré-choix : Claude mesure des sujets candidats (choses courantes, cap directive 7) avec `vidiq_keyword_research` (mode research, `country: FR`, lire `countryVolume`) et écrit `data/vidiq_sujets.json` (`date`, `sujets[{sujet, volume_mensuel_fr, tendance}]`) ; valable 4 jours, lu par `popularite` (ok ≥ 10 000, faible ≥ 3 000) et par le veilleur. Le rafraîchir à chaque contrôle programmé quand le fichier a plus de 3 jours : 5-8 mesures au plus (5 crédits chacune), jamais plus.
 
 26. **Corriger et publier, ne pas refuser en boucle. Un Short par jour, quoi qu'il arrive** (Anthony, 16/12 : « ton rôle est
    de corriger les vidéos produites puis de les publier » ; « même avec des quotas Gemini vides tu trouves un plan B viable »).
@@ -265,5 +264,5 @@
 ## Tâches programmées Claude
 - « Contrôle des vidéos avant sortie » : à 14 h 47 et 17 h 47 (16/12, directive 26) ; arrêt en silence seulement si rien à relire, rien à rattraper, Short du jour prêt ET aucune longue J/J+1 bloquée (directive 30) ; sinon repêcher ou produire, corriger, publier.
 - « Bilan hebdo chaîne Faits Cachés » : dimanche 19 h 47 + rattrapage lun/mar/mer (silencieuse si fait) ; procédure
-  unique dans `BILAN_CLAUDE.md`. « Analyse vidIQ du mardi » : SUPPRIMÉE le 15/12 (directive 25) ; `data/vidiq_sujets.json` n'est plus rafraîchi.
+  unique dans `BILAN_CLAUDE.md`. « Analyse vidIQ du mardi » : SUPPRIMÉE le 15/12 (directive 25) ; `data/vidiq_sujets.json` est rafraîchi par les contrôles (directive 25 modifiée le 18/12).
 - Une tâche qui n'accède pas au dépôt prévient Anthony, elle ne finit jamais en silence.
