@@ -230,6 +230,16 @@ sensibles.retirer([deux_fois], deux_fois, None, "2026-12-07T08:00:00Z")
 ok("retirer deux fois une vidéo déjà sortie : son jour reste pris",
    deux_fois.get("publication") == "2026-12-05T17:30:00Z" and "controle_claude" not in deux_fois, deux_fois)
 
+# 18/12 : longue de Gaulle bloquée à 09 h 17 (5 439 neurones), 2e essai lancé avec 4 061 restants (seuil de 4 000) :
+# images IA coupées, « visuels insuffisants ». Une longue ne repart pas tant qu'il ne reste pas son vrai coût.
+deja_prise = [v("longue", "2026-12-19", statut="bloquee", fait="2026-12-18", neurones=5439)]
+ok("longue déjà tentée : 4 061 neurones restants ne suffisent pas pour un 2e essai",
+   calendrier.manque_de_quotas(CFG, deja_prise, "longue", a("2026-12-18", "09:58"), set()) is not None)
+ok("le 2e essai de la longue de demain n'est pas lancé avec 4 061 neurones",
+   choix(deja_prise, a("2026-12-18", "09:58"), type_voulu="longue") is None)
+ok("le lendemain (quotas remis à zéro), la longue repart",
+   choix(deja_prise, a("2026-12-19", "09:13"), type_voulu="longue") == ("longue", "2026-12-19"))
+
 import main  # noqa: E402
 
 appels = []

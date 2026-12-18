@@ -222,3 +222,8 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 ## 18/12/2026 — Longue Appel du 18 juin : blocage laissé de côté, puis traité (directive 30)
 - Cause : le contrôle programmé ne regardait que les Shorts ; la longue du 19/12 (bloquée 09 h 17, échec 10 h 45) est restée sans suite. Repêchée (EEbZEEHEV-g), relue : ~10 plans hors sujet, redites, erreur de date (déchéance de nationalité = 8/12/1940) → refusée, le pilote la refait le 19/12.
 - Code : `faits.redites` (paraphrases, longues seulement) + `tests/test_redites.py` (texte réel). Directive 30 et tâche programmée mises à jour. 1er contrôle : longue Appel du 18 juin : corrigée (cause → redites ; images de Gaulle encore répétées, à mesurer au prochain essai).
+
+## 18/12/2026 (17 h 55) — Contrôle programmé : Short du jour prêt, longue du 19/12 à refaire demain
+- Short de Gaulle (n760rSWOTF4) validé, programmé 18 h 30. Longue du 19/12 refusée à 16 h : le pilote la refait demain 9 h 13 (simulé : `a_produire` → longue 19/12 ; aujourd'hui `abandon` la bloque, plus de budget images).
+- Cause de l'échec de 10 h 45 (« visuels insuffisants », 35 plans réutilisés sur 102) : la 1re tentative avait pris 5 439 neurones, la 2e est partie avec 4 061 (seuil 4 000) → images IA coupées, et Commons « trop occupé » ×132 dans le run. Correctif : `avance.neurones_longue` 4 000 → 5 000 + 3 cas dans `tests/test_calendrier.py`. Commons occupé : cause externe, à revoir si elle se répète demain (repli hors recherche plein texte).
+- 1er contrôle : longue Appel du 18 juin (2e essai) : corrigée (cause → seuil de quota d'une longue trop bas).
