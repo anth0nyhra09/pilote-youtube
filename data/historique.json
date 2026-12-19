@@ -4271,26 +4271,28 @@
     "duree": 35.464,
     "plans": 15,
     "titre": "Monopoly : le jeu était anti-monopole 🎲",
-    "video_id": "MgxqzBX9bVE",
-    "url": "https://youtube.com/shorts/MgxqzBX9bVE",
+    "video_id": "2-eyvXcxn9o",
+    "url": "https://youtube.com/shorts/2-eyvXcxn9o",
     "heure_prevue": "2026-12-19T17:30:00Z",
     "controle_claude": {
       "etat": "en_attente",
       "motifs": [
         "vidéo retouchée : nouvelle relecture obligatoire"
       ],
-      "dossier": "data/controle_claude/MgxqzBX9bVE",
-      "depuis": "2026-12-19T14:08:22Z"
+      "dossier": "data/controle_claude/2-eyvXcxn9o",
+      "depuis": "2026-12-19T14:11:13Z"
     },
     "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nConnais-tu la vraie créatrice du jeu ?",
     "temps_s": 588,
     "neurones": 965,
-    "retouchee_de": "wJ4s1OSZX7U",
+    "retouchee_de": "MgxqzBX9bVE",
     "video_origine": "wJ4s1OSZX7U",
     "retouches": [
       "plan 5 (plans 4, 5) : Landlord's Game",
-      "plan 14 (plans 14) : Lizzie Magie"
+      "plan 14 (plans 14) : Lizzie Magie",
+      "plan 14 (plans 14) : Lizzie Magie",
+      "plan 5 (plans 4, 5) : Landlord's Game"
     ],
-    "dossier_avance": "data/controle_claude/MgxqzBX9bVE"
+    "dossier_avance": "data/controle_claude/2-eyvXcxn9o"
   }
 ]
