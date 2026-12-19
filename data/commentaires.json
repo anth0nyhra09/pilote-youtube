@@ -55,6 +55,20 @@
    "video": "JMreP4WV-WY",
    "commentaire": "Moulinex !",
    "raison": "Commentaire vide de sens et provocateur"
+  },
+  "UgylJ9hRHTh7a8o6xXp4AaABAg": {
+   "date": "2026-12-19T09:40:55+00:00",
+   "action": "ignorer",
+   "video": "n760rSWOTF4",
+   "commentaire": "Et Jean-Marie Le Pen explique avoir participé, en 1963, à un projet visant à faire évader Bastien-Thiry de prison.\nEt Jean-Marie Le Pen vendait des disques contenant des chants et des discours du IIIe Reich, notamment des chants nazis et des marches militaires allemandes.\net aussi d'autres enregistr",
+   "raison": "Hors sujet par rapport à la vidéo."
+  },
+  "Ugz_lcZbswDXGmFa0xh4AaABAg": {
+   "date": "2026-12-19T09:40:55+00:00",
+   "action": "ignorer",
+   "video": "n760rSWOTF4",
+   "commentaire": "Malheureusement",
+   "raison": "Commentaire vide de sens et trop court."
   }
  },
  "journal": [
@@ -110,6 +124,22 @@
    "commentaire": "Moulinex !",
    "raison": "Commentaire vide de sens et provocateur",
    "lien": "https://www.youtube.com/watch?v=JMreP4WV-WY&lc=UgwAQbzN9jbdPvv_Cvp4AaABAg"
+  },
+  {
+   "date": "2026-12-19T09:40:55+00:00",
+   "action": "ignorer",
+   "video": "n760rSWOTF4",
+   "commentaire": "Et Jean-Marie Le Pen explique avoir participé, en 1963, à un projet visant à faire évader Bastien-Thiry de prison.\nEt Jean-Marie Le Pen vendait des disques contenant des chants et des discours du IIIe Reich, notamment des chants nazis et des marches militaires allemandes.\net aussi d'autres enregistr",
+   "raison": "Hors sujet par rapport à la vidéo.",
+   "lien": "https://www.youtube.com/watch?v=n760rSWOTF4&lc=UgylJ9hRHTh7a8o6xXp4AaABAg"
+  },
+  {
+   "date": "2026-12-19T09:40:55+00:00",
+   "action": "ignorer",
+   "video": "n760rSWOTF4",
+   "commentaire": "Malheureusement",
+   "raison": "Commentaire vide de sens et trop court.",
+   "lien": "https://www.youtube.com/watch?v=n760rSWOTF4&lc=Ugz_lcZbswDXGmFa0xh4AaABAg"
   }
  ]
 }
