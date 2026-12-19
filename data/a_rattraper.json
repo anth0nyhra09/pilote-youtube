@@ -1,1 +1,35 @@
-{}
+{
+  "longue": {
+    "date": "2026-12-19",
+    "sujet": {
+      "format": "recit_documentaire",
+      "sujet": "Champagne",
+      "signal": "Champagne (45700 recherches/mois en France) avec un pic de recherche incontournable à la veille des fêtes de fin d'année",
+      "pourquoi_maintenant": "Pic de recherche incontournable à la veille des fêtes de Noël et du Nouvel An",
+      "promesse": "Comprendre comment une simple erreur de fabrication est devenue la boisson des rois et des célébrations mondiales.",
+      "titre_provisoire": "Ce qu'on ne vous a jamais dit sur le champagne (Tout était faux)",
+      "matiere": "1. L'accident historique qui a créé les bulles. 2. Le rôle insoupçonné des moines dans la mise en bouteille. 3. La pression mortelle endurée par les bouteilles anciennes. 4. Les secrets de fabrication jalousement gardés dans les caves crayeuses.",
+      "illustrable": "Caves souterraines, vignes en hiver, vieilles bouteilles d'archives, gravures du XVIIIe siècle, verres cristallins",
+      "potentiel": 9,
+      "risque": "faible + produit festif et culturel très populaire en France",
+      "popularite": {
+        "article": "Champagne (province)",
+        "vues_30j": 3107,
+        "suggestions_youtube": 10,
+        "youtube_mediane": 503463,
+        "vidiq_volume": 45700,
+        "youtube_3e": 959424,
+        "verdict": "ok",
+        "score": 0.96
+      },
+      "choix": 4,
+      "theme": "Boisson festive",
+      "angle": "Un simple accident de fermentation dans les caves froides de la Champagne a failli détruire toute la production avant de se transformer en un produit de luxe mondial. L'intervention inattendue de moines et la maîtrise de la pression mortelle des bouteilles ont forgé le mythe de cette boisson. Aujourd'hui, chaque bouteille cache des siècles de secrets de fabrication jalousement gardés dans la craie.",
+      "modele": "coulisses",
+      "raison": "Le champagne est un produit de consommation courant et festif très recherché en cette fin décembre, parfaitement illustrable par des archives historiques et des images de caves sans aucun risque politique ou dramatique.",
+      "wiki": "champagne (province)"
+    },
+    "raison": "vérification des faits impossible (vérificateur en panne ou réponse incomplète) : verificateur : aucun modèle fort disponible (les « lite » lui sont interdits : il vérifie les faits) — la vidéo attend des quotas frais (None)",
+    "brouillon": []
+  }
+}
