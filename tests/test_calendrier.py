@@ -252,5 +252,21 @@ calendrier.a_produire, main.cmd_video = vrai_choix, vraie_video
 ok("longue en panne : le Short du jour est quand même fait dans le même passage",
    appels == ["longue", "short"] and code == 1, appels)
 
+
+# --- 19/12 : un arrêt par abandon n'est plus affiché comme « la prochaine vidéo est prête » ----------------------------
+ech = lambda t, h: {"type": t, "date": "2026-12-19", "pour": "2026-12-19", "statut": "echec", "jour_utc": "2026-12-19", "heure": h}
+histo_19 = [ech("longue", "09:16"), ech("short", "09:41"), ech("short", "10:14"), ech("longue", "10:57")]
+r = calendrier.raison_arret(CFG, histo_19, a("2026-12-19", "13:15"))
+ok("abandon du matin : la raison est dite, avec le plan B de Claude", "VIDÉO DU JOUR MANQUE" in r and "short" in r
+   and "longue" in r and "15 h" in r, r)
+ok("rien d'abandonné : pas de raison inventée", calendrier.raison_arret(CFG, [], a("2026-12-19", "13:15")) == "")
+ok("Short du jour déjà prêt : l'abandon ne réclame pas de plan B",
+   "MANQUE" not in calendrier.raison_arret(CFG, histo_19 + [v("short", "2026-12-19")], a("2026-12-19", "13:15")).split(";")[-1])
+from pipeline import orchestre  # noqa: E402
+
+fiche_longue = {"promesse": "p" * 160, "chapitres": ["c" * 200], "extraits": ["e" * 1460], "points": ["x" * 4879]}
+ok("bande-annonce : la fiche de la longue arrive entière au vérificateur (6 700 caractères, pas 3 000)",
+   len(__import__("json").dumps(fiche_longue, ensure_ascii=False)[:orchestre.CONTEXTE_LONGUE]) > 6500)
+
 print("\n✅ tout est bon" if not ratés else f"\n❌ {len(ratés)} test(s) raté(s)")
 sys.exit(1 if ratés else 0)

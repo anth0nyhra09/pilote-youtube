@@ -382,37 +382,58 @@ class PiloteLong(Pilote):
             if not a_verifier:
                 break
             n = len(a_verifier)
-            lignes = "\n".join(f"{k}. {textes[c][j]}" for k, (c, j) in enumerate(a_verifier, 1))
-            inventees = [str(k) for k, (c, j) in enumerate(a_verifier, 1) if exigences.preuve_inventee(textes[c][j])]
-            demande = (f"Sujet : {sujet.get('sujet')}\n\nScript long ({n} phrases) :\n{lignes}\n\n"
-                       f"Sources de référence :\n{contexte or '(aucune)'}"
-                       + tendances.bloc_croise(src, [textes[c][j] for c, j in a_verifier], 12000) + "\n\n"
-                       + (f"À RÉÉCRIRE d'office (le narrateur fictif prétend détenir une preuve), verdict "
-                          f"« imprecis » : phrases {', '.join(inventees)}.\n" if inventees else "")
-                       + "VIDÉO LONGUE : une phrase de transition ou de relance sans fait (« Sauf que… », « Et ce "
-                         "n'est que le début. ») est « ok » si elle n'invente rien. « imprecis » ou « faux » seulement "
-                         "pour un fait inexact ou absent des sources, une scène ou une sensation inventée, une "
-                         "citation inventée.\n"
-                       + f"Donne exactement {n} verdicts, un par phrase (1 à {n}), y compris les phrases « ok ».")
-            v = None
-            for essai in range(2):
+            inventees = [k for k, (c, j) in enumerate(a_verifier, 1) if exigences.preuve_inventee(textes[c][j])]
+
+            def faire_demande(numeros: list[int], essai: int) -> str:
+                """19/12 : au 2e et 3e essai, SEULEMENT les phrases sans verdict (réponse coupée = Chocolat, 09 h 16)."""
+                lignes = "\n".join(f"{k}. {textes[c][j]}" for k, (c, j) in enumerate(a_verifier, 1) if k in numeros)
+                invent = [str(k) for k in inventees if k in numeros]
+                d = (f"Sujet : {sujet.get('sujet')}\n\nScript long ({n} phrases) :\n{lignes}\n\n"
+                     f"Sources de référence :\n{contexte or '(aucune)'}"
+                     + tendances.bloc_croise(src, [textes[c][j] for c, j in a_verifier], 12000) + "\n\n"
+                     + (f"À RÉÉCRIRE d'office (le narrateur fictif prétend détenir une preuve), verdict "
+                        f"« imprecis » : phrases {', '.join(invent)}.\n" if invent else "")
+                     + "VIDÉO LONGUE : une phrase de transition ou de relance sans fait (« Sauf que… », « Et ce "
+                       "n'est que le début. ») est « ok » si elle n'invente rien. « imprecis » ou « faux » seulement "
+                       "pour un fait inexact ou absent des sources, une scène ou une sensation inventée, une "
+                       "citation inventée.\n")
+                if not essai:
+                    return d + f"Donne exactement {n} verdicts, un par phrase (1 à {n}), y compris les phrases « ok »."
+                return (d + f"ATTENTION : ta réponse précédente était incomplète. Donne UNIQUEMENT un verdict pour "
+                        f"chacune des {len(numeros)} phrases listées ci-dessus, avec leur numéro d'origine "
+                        f"({', '.join(str(k) for k in numeros[:60])}). Réponse COURTE : champs « source » et "
+                        "« correction » seulement pour une phrase « imprecis » ou « faux ».")
+
+            v, base, acquis = None, None, {}
+            for essai in range(3):
+                manque = [k for k in range(1, n + 1) if k not in acquis]
                 try:
-                    v = self._ask("verificateur", demande if not essai else demande + "\n\nATTENTION : ta réponse "
-                                  f"précédente ne donnait pas un verdict pour CHACUNE des {n} phrases.",
-                                  web=True, temperature=0.2)
+                    r = self._ask("verificateur", faire_demande(manque, essai), web=True, temperature=0.2,
+                                  tronque_ok=True)
                 except CleRefusee:
                     raise
                 except Exception as e:  # noqa: BLE001
                     log(f"  ! vérification impossible ({str(e)[:100]})")
                     self.faits["cause_panne"] = str(e)[-250:]
-                    v = None
+                    acquis = {}
                     break
-                vus = {int(str(x.get("phrase")).strip()) for x in v.get("verdicts") or []
-                       if isinstance(x, dict) and str(x.get("phrase", "")).strip().isdigit()}
-                if isinstance(v.get("verdicts"), list) and set(range(1, n + 1)) <= vus:
+                base = base or r
+                avant = len(acquis)
+                for x in r.get("verdicts") or []:
+                    if isinstance(x, dict) and str(x.get("phrase", "")).strip().isdigit():
+                        k = int(str(x["phrase"]).strip())
+                        if 1 <= k <= n and k not in acquis and x.get("verdict"):
+                            acquis[k] = x
+                if len(acquis) >= n:
                     break
-                log(f"  ! vérificateur : verdicts incomplets ({len(vus & set(range(1, n + 1)))}/{n})")
-                v = {**v, "incomplet": True}
+                log(f"  ! vérificateur : verdicts incomplets ({len(acquis)}/{n})"
+                    + (" — réponse coupée" if r.get("tronque") else ""))
+                if len(acquis) == avant and essai:  # aucun progrès au 2e essai : inutile d'insister
+                    break
+            if acquis and len(acquis) >= n:
+                v = {**(base or {}), "verdicts": [acquis[k] for k in sorted(acquis)]}
+            elif acquis:
+                v = {**(base or {}), "verdicts": list(acquis.values()), "incomplet": True}
             if v is None or v.get("incomplet"):
                 self.faits["impossible"] = True
                 break

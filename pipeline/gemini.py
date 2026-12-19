@@ -11,7 +11,7 @@ from pathlib import Path
 
 import requests
 
-from .config import CleRefusee, Compteur, QuotaEpuise, extract_json, log, mock_mode, secret
+from .config import CleRefusee, Compteur, QuotaEpuise, extract_json, extract_json_tronque, log, mock_mode, secret
 
 _VERROU_QUOTAS = threading.Lock()
 
@@ -364,10 +364,15 @@ class Gemini:
 
     def ask_json(self, agent: str, system: str, user: str, **kw) -> dict:
         """Toujours un dict (jamais une liste ni None) : aucun agent ne peut faire planter le code par sa forme."""
+        tronque_ok = kw.pop("tronque_ok", False)  # 19/12 : l'appelant sait redemander seul ce qui manque
         txt = self.ask(agent, system, user, **kw)
         try:
             r = extract_json(txt)
         except Exception:  # noqa: BLE001
+            part = extract_json_tronque(txt) if tronque_ok else None
+            if isinstance(part, dict) and part:  # réponse coupée : on garde le complet, sans redemander tout (quota)
+                log(f"  ! {agent} : réponse coupée, j'en garde la partie complète ({len(txt)} caractères)")
+                return {**part, "tronque": True}
             log(f"  ! {agent} : JSON illisible, je redemande")
             txt = self.ask(agent, system, user + "\n\nRéponds UNIQUEMENT avec le JSON demandé.", **kw)
             r = extract_json(txt)

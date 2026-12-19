@@ -210,6 +210,24 @@ def remplacement(histo: list[dict], type_video: str, maintenant: dt.datetime) ->
     return bool(_retenues_trop_tard(histo, type_video, maintenant))
 
 
+def raison_arret(cfg: dict, histo: list[dict], maintenant: dt.datetime) -> str:
+    """19/12 : « Rien à fabriquer : la prochaine vidéo est prête » s'affichait aussi quand le pilote avait ABANDONNÉ
+    (2 essais ratés avant 15 h) alors que ni le Short ni la longue du jour n'existaient : personne ne voyait la panne.
+    Dit la vraie raison, et réclame le plan B de Claude (directive 26) quand la vidéo du jour manque."""
+    auj = maintenant.date()
+    morceaux = []
+    for t in TYPES:
+        if not abandon(histo, t, maintenant):
+            continue
+        n = sum(1 for h in histo if h.get("date") == auj.isoformat() and h.get("type", "short") == t
+                and h.get("statut") in RATE)
+        manque = not rempli(histo, t, auj)
+        morceaux.append(f"{t} : {n} essai(s) raté(s) aujourd'hui, arrêt jusqu'à "
+                        + ("15 h" if maintenant.hour < LIMITE_RELECTURE else "demain")
+                        + (" — LA VIDÉO DU JOUR MANQUE : plan B de Claude (script_claude + short forcer)" if manque else ""))
+    return " ; ".join(morceaux)
+
+
 def a_produire(cfg: dict, histo: list[dict], maintenant: dt.datetime, type_voulu: str | None = None,
                epuises: set[str] | None = None) -> tuple[str, dt.date] | None:
     """(type, jour de sortie) de la vidéo à fabriquer maintenant, ou None."""

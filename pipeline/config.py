@@ -158,6 +158,46 @@ def extract_json(text: str):
     return json.loads(raw)
 
 
+def extract_json_tronque(text: str):
+    """19/12 : une réponse coupée en plein milieu (vérificateur d'une longue : « Expecting value: line 1 column 6583 »)
+    n'est plus perdue. On garde tout ce qui est complet jusqu'au dernier élément fermé, puis on referme les
+    accolades. Renvoie un dict/une liste, ou None s'il n'y a rien de récupérable."""
+    texte = (text or "").strip()
+    i0 = min([i for i in (texte.find("{"), texte.find("[")) if i != -1], default=-1)
+    if i0 < 0:
+        return None
+    pile: list[str] = []
+    in_str = esc = False
+    coupe: tuple[int, list[str]] | None = None
+    for i in range(i0, len(texte)):
+        ch = texte[i]
+        if in_str:
+            if esc:
+                esc = False
+            elif ch == "\\":
+                esc = True
+            elif ch == '"':
+                in_str = False
+            continue
+        if ch == '"':
+            in_str = True
+        elif ch in "{[":
+            pile.append("}" if ch == "{" else "]")
+        elif ch in "}]":
+            if pile:
+                pile.pop()
+            if not pile:
+                return json.loads(texte[i0: i + 1])  # réponse complète
+            coupe = (i + 1, list(pile))  # dernier élément complet et ce qu'il reste à fermer
+    if not coupe:
+        return None
+    fin, reste = coupe
+    try:
+        return json.loads(texte[i0:fin] + "".join(reversed(reste)))
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def norm(mot: str) -> str:
     """Mot normalisé pour comparer texte et transcription (minuscules, sans accents ni ponctuation)."""
     s = unicodedata.normalize("NFKD", mot.lower())

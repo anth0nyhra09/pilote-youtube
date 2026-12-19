@@ -24,6 +24,9 @@ from .identite import algorithme_texte, contexte_agents, formats_prioritaires, s
 from .youtube import YouTube
 
 PARIS = ZoneInfo("Europe/Paris")
+# 19/12 : la fiche d'une longue fait ~7 000 caractères ; coupée à 3 000, le vérificateur de la bande-annonce ne voyait que
+# la moitié de ses faits (points, extraits) et les jugeait « non sourcés » : 11 appels au vérificateur pour un Short
+CONTEXTE_LONGUE = 9000
 HISTO = DATA / "historique.json"
 HISTO_SIMU = DATA.parent / "sortie" / "simulation" / "historique.json"
 
@@ -523,7 +526,7 @@ class Pilote:
                     "angle": "Le moment le plus fort de la vidéo longue, raconté en 35 à 45 s sans dévoiler la chute",
                     "signal": f"vidéo longue de la chaîne : {h.get('titre')}", "accroche": "", "titre_ecran": "",
                     "teaser_de": h["video_id"], "lien": h.get("url"), "modele": "teaser",
-                    "contexte": json.dumps(fiche, ensure_ascii=False)[:3000]}
+                    "contexte": json.dumps(fiche, ensure_ascii=False)[:CONTEXTE_LONGUE]}
         return None
 
     def satellite(self) -> dict | None:
@@ -1503,7 +1506,8 @@ class Pilote:
             self.taches_en_attente()
             creneau = self.creneau()
             if creneau is None:
-                log("Rien à fabriquer : la prochaine vidéo est prête et il n'y a pas de rab (ou une semaine d'avance).")
+                arret = calendrier.raison_arret(self.cfg, self.histo, dt.datetime.now(PARIS))
+                log("Rien à fabriquer : " + (arret or "la prochaine vidéo est prête et il n'y a pas de rab (ou une semaine d'avance)."))
                 sauver_historique(self.histo)
                 return {"statut": "rien_a_faire"}
             self.creneau_courant = creneau
