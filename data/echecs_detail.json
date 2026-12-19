@@ -94,5 +94,18 @@
     "reprises": 5
    }
   }
+ },
+ {
+  "quand": "2026-12-19T09:14Z",
+  "genre": "short",
+  "sujet": "Bande-annonce : Comment la Peugeot 205 a sauvé la marque de la faillite en 1983",
+  "raison": "faits impossibles à valider",
+  "phrases_restantes": 6,
+  "minimum": 7,
+  "retirees": [
+   "[imprecis] Mais connais-tu le secret clandestin derrière son design emblématique ? — Wikipédia — Peugeot 205 (EN source doesn't mention a secret ",
+   "[imprecis] En 1977, il finalise en dehors de ses heures de travail une maquette du futur modèle. — Wikipédia — Peugeot 205 (EN source doesn't mention 1977, the",
+   "[imprecis] Ce travail, repris par Gérard Welter, aboutit au lancement commercial du modèle en février — Wikipédia — Peugeot 205 (EN source doesn't mention Welter ta"
+  ]
  }
 ]

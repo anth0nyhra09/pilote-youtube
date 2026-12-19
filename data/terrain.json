@@ -1,132 +1,6 @@
 [
  {
   "date": "2026-12-15",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → À cette vitesse, il effectuait la liaison vers New York en environ trois heures et demie."
- },
- {
-  "date": "2026-12-15",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → L'avion volait à une altitude de croisière pouvant atteindre 18 000 mètres."
- },
- {
-  "date": "2026-12-15",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → L'appareil ne fut produit qu'à vingt exemplaires, dont quatorze furent exploités commercialement."
- },
- {
-  "date": "2026-12-15",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Entre 1976 et 2003, cet avion de ligne volait à une vitesse de croisière supersonique."
- },
- {
-  "date": "2026-12-15",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → À sa vitesse de croisière, l'appareil dépasse Mach 2."
- },
- {
-  "date": "2026-12-15",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Le 30 juin 1973, l'appareil a suivi une éclipse solaire totale lors d'un vol scientifique."
- },
- {
-  "date": "2026-12-15",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → En plein vol, l'échauffement cinétique provoque une dilatation du fuselage en alliage d'aluminium."
- },
- {
-  "date": "2026-12-15",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → L'avion volait à une altitude de croisière bien plus élevée que les jets classiques."
- },
- {
-  "date": "2026-12-15",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → À sa vitesse de croisière, l'appareil vole à une vitesse supersonique."
- },
- {
-  "date": "2026-12-15",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → En plein vol, la vitesse élevée provoque un échauffement de la structure de l'appareil."
- },
- {
-  "date": "2026-12-15",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → L'avion volait à une altitude de croisière comprise entre 16 000 et 18 000 mètres."
- },
- {
-  "date": "2026-12-15",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → L'avion a commencé ses liaisons régulières entre Paris et l'aéroport John F. Kennedy en novembre 1977."
- },
- {
-  "date": "2026-12-15",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → À sa vitesse de croisière de Mach 2,04, l'appareil vole à environ 2 172 km/h."
- },
- {
-  "date": "2026-12-15",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → En plein vol, le frottement de l'air fait monter la température du nez de l'appareil à 127 °C."
- },
- {
-  "date": "2026-12-15",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → L'avion a commencé ses liaisons régulières entre Paris et l'aéroport John F. Kennedy le 22 novembre 1977."
- },
- {
-  "date": "2026-12-15",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → La première exécution officielle par guillotine a lieu le 25 avril 1792."
- },
- {
-  "date": "2026-12-15",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Le docteur Joseph-Ignace Guillotin propose ce mode d'exécution à l'Assemblée dès 1789."
- },
- {
-  "date": "2026-12-15",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Déguisements modernes de carnaval hors contexte historique."
- },
- {
-  "date": "2026-12-15",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Maquette artisanale moderne tenue par des passants."
- },
- {
-  "date": "2026-12-15",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Archive erronée montrant l'exécution de Louis XVI au lieu de Nicolas Jacques Pelletier."
- },
- {
-  "date": "2026-12-15",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Maquette sommaire en contreplaqué dans une rue contemporaine."
- },
- {
-  "date": "2026-12-15",
   "agent": "controle_image",
   "type": "short",
   "remarque": "image rejetée : Parodie contemporaine avec faux objet de carte bancaire et marques modernes."
@@ -1798,5 +1672,131 @@
   "agent": "controle_medias",
   "type": "longue",
   "remarque": "plan sans image valable : "
+ },
+ {
+  "date": "2026-12-19",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → En dehors de ses heures de travail, le styliste Gérard Godfroy réalise plusieurs esquisses."
+ },
+ {
+  "date": "2026-12-19",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → En décembre 1977, il finalise en dehors de ses heures une maquette au 1/5ème."
+ },
+ {
+  "date": "2026-12-19",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Son travail aboutit au prototype puis au lancement du 24 février 1983."
+ },
+ {
+  "date": "2026-12-19",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Au total, plus de cinq millions d'exemplaires vont sortir des chaînes d'assemblage."
+ },
+ {
+  "date": "2026-12-19",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Le styliste Gérard Godfroy réalise plusieurs esquisses du modèle."
+ },
+ {
+  "date": "2026-12-19",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Son travail aboutit au prototype puis au lancement en février 1983."
+ },
+ {
+  "date": "2026-12-19",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Au total, plus de 5 millions d'exemplaires sortent des chaînes d'assemblage."
+ },
+ {
+  "date": "2026-12-19",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → En 1977, le bureau d'études de Peugeot lance officiellement le projet M24."
+ },
+ {
+  "date": "2026-12-19",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Son travail clandestin aboutit au lancement commercial du modèle en février 1983."
+ },
+ {
+  "date": "2026-12-19",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → La citadine relance l'usine de Poissy et devient la voiture la plus vendue en 1984."
+ },
+ {
+  "date": "2026-12-19",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Au total, plus de cinq millions d'exemplaires sortent des chaînes jusqu'en 1998."
+ },
+ {
+  "date": "2026-12-19",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → La citadine relance l'usine de Poissy et devient la voiture la plus vendue en France en 1984."
+ },
+ {
+  "date": "2026-12-19",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Au total, plus de cinq millions d'exemplaires sortent des chaînes de production."
+ },
+ {
+  "date": "2026-12-19",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Ce travail, repris par Gérard Welter, aboutit au lancement commercial du modèle en février 1983."
+ },
+ {
+  "date": "2026-12-19",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Au total, plusieurs millions d'exemplaires sortent des chaînes de production."
+ },
+ {
+  "date": "2026-12-19",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → L'équipe de style interne réalise alors plusieurs esquisses du futur modèle."
+ },
+ {
+  "date": "2026-12-19",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → En 1977, il finalise en dehors de ses heures de travail une maquette du futur modèle."
+ },
+ {
+  "date": "2026-12-19",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → La citadine rencontre un succès immédiat et devient l'un des modèles les plus populaires du marché européen."
+ },
+ {
+  "date": "2026-12-19",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Mais connais-tu l'histoire derrière son design emblématique ?"
+ },
+ {
+  "date": "2026-12-19",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Le projet M24 est alors lancé pour définir les lignes du futur modèle."
+ },
+ {
+  "date": "2026-12-19",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Ce projet permet finalement le lancement commercial du modèle en février 1983."
  }
 ]

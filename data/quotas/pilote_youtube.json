@@ -1,15 +1,15 @@
 {
- "fenetre": "2026-12-18",
+ "fenetre": "2026-12-19",
  "appels": {
-  "gemini-3.5-flash-lite": 10,
-  "gemini-3.5-flash": 16,
-  "gemini-3-flash-preview": 21,
-  "gemini-2.5-flash-preview-tts": 8
+  "gemini-3.5-flash-lite": 2,
+  "gemini-3.5-flash": 15,
+  "gemini-3-flash-preview": 12,
+  "gemini-3.8-flash": 1
  },
  "epuises": [
   "gemini-3.5-flash"
  ],
  "epuises_a": {
-  "gemini-3.5-flash": "2026-12-18T09:11:39+00:00"
+  "gemini-3.5-flash": "2026-12-19T08:53:32+00:00"
  }
 }
