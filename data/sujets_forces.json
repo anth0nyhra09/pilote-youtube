@@ -9,35 +9,33 @@
     "signal": "Nostalgie intacte autour de la voiture populaire préférée des Français"
   },
   "short": {
-    "jusqu_au": "2026-12-18",
-    "sujet": "Charles de Gaulle",
+    "jusqu_au": "2026-12-19",
+    "sujet": "Monopoly",
     "format": "fait_choc",
-    "theme": "histoire",
-    "wiki": "Attentat du Petit-Clamart",
-    "angle": "Le 22 août 1962 au Petit-Clamart, 187 balles tirées, 14 touchent la DS, de Gaulle en sort vivant",
-    "signal": "Charles de Gaulle (47844 recherches/mois sur YouTube France)",
+    "theme": "jeux et objets du quotidien",
+    "wiki": "Monopoly",
+    "angle": "Le Monopoly est né d'un jeu de Lizzie Magie (brevet de 1904) créé pour dénoncer les propriétaires qui accaparent la terre ; Parker Brothers a ensuite présenté Charles Darrow comme l'unique inventeur",
+    "signal": "Monopoly (19 911 recherches/mois en France, +52 % en 1 jour, cadeaux de Noël)",
     "script_claude": {
-      "titre_ecran": "187 balles contre de Gaulle",
+      "titre_ecran": "Le Monopoly était anti-monopole",
       "phrases": [
-        "187 balles pour tuer de Gaulle, et aucune ne le touche.",
-        "Le 22 août 1962, sa Citroën DS file vers l'aérodrome de Villacoublay.",
-        "Au Petit-Clamart, le lieutenant-colonel Bastien-Thiry agite un journal : c'est le signal.",
-        "En 45 secondes, 14 balles frappent la voiture.",
-        "Assis à l'avant, son gendre Alain de Boissieu lui ordonne de se baisser.",
-        "Le gendarme Francis Marroux accélère à fond, avec deux pneus crevés.",
-        "Il ramène le couple présidentiel vivant jusqu'à Villacoublay.",
-        "En sortant de la DS, de Gaulle lâche : « Cette fois, c'était tangent. »",
-        "Bastien-Thiry, lui, sera fusillé le 11 mars 1963 au fort d'Ivry.",
-        "Abonne-toi pour les coulisses des jours qui ont changé la France."
+        "Le Monopoly est né d'un jeu créé pour dénoncer les propriétaires qui accaparent la terre.",
+        "En 1904, l'Américaine Lizzie Magie obtient le brevet de son « Jeu du propriétaire ».",
+        "Il a deux jeux de règles : l'un enrichit tout le monde, l'autre ruine les adversaires.",
+        "En 1935, Parker Brothers achète les droits du jeu à Charles Darrow, un chômeur américain.",
+        "Le fabricant le présente comme l'unique inventeur.",
+        "Lizzie Magie, elle, a vendu son brevet 500 dollars.",
+        "Dans les années 1970, un professeur, Ralph Anspach, retrouve ses brevets lors d'un procès.",
+        "Abonne-toi pour les faits cachés du quotidien."
       ],
-      "ambiance": "tension",
-      "epoque_lieu": "22 août 1962, Petit-Clamart et Villacoublay (France)",
+      "ambiance": "mysterieux",
+      "epoque_lieu": "1904 à 1935, États-Unis",
       "mots_forts": [
-        "187 balles",
-        "22 août 1962",
-        "14 balles",
-        "c'était tangent",
-        "11 mars 1963"
+        "1904",
+        "deux jeux de règles",
+        "1935",
+        "500 dollars",
+        "années 1970"
       ]
     }
   }
