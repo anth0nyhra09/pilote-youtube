@@ -4252,7 +4252,7 @@
     "type": "short",
     "date": "2026-12-19",
     "heure": "14:53",
-    "statut": "fabriquee",
+    "statut": "programmee",
     "jour_utc": "2026-12-19",
     "pour": "2026-12-19",
     "format": "fait_choc",
@@ -4275,12 +4275,14 @@
     "url": "https://youtube.com/shorts/nMFWrILMH7o",
     "heure_prevue": "2026-12-19T17:30:00Z",
     "controle_claude": {
-      "etat": "en_attente",
+      "etat": "valide",
       "motifs": [
         "vidéo retouchée : nouvelle relecture obligatoire"
       ],
       "dossier": "data/controle_claude/nMFWrILMH7o",
-      "depuis": "2026-12-19T14:13:54Z"
+      "depuis": "2026-12-19T14:13:54Z",
+      "decide_le": "2026-12-19T14:18:00Z",
+      "note": "Short Monopoly 19/12 : 8 phrases vérifiées sur Wikipédia (Lizzie Magie, The Landlord's Game, Charles Darrow), Smithsonian et womenshistory.org ; planche complète relue après 3 retouches (faux portrait IA de Magie → photo PD, paysage hors sujet écarté, brevet 1924 sur la vente du brevet) ; description et commentaire ramenés au texte ; sortie 18 h 30"
     },
     "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nConnaissais-tu Lizzie Magie ?",
     "temps_s": 588,
@@ -4295,6 +4297,7 @@
       "plan 5 (plans 4, 5) : Lizzie Magie",
       "plan 14 (plans 14) : Landlord's Game"
     ],
-    "dossier_avance": "data/controle_claude/nMFWrILMH7o"
+    "dossier_avance": "data/controle_claude/nMFWrILMH7o",
+    "publication": "2026-12-19T17:30:00Z"
   }
 ]
