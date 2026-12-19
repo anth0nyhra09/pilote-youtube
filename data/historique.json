@@ -4271,21 +4271,26 @@
     "duree": 35.464,
     "plans": 15,
     "titre": "Monopoly : le jeu était anti-monopole 🎲",
-    "video_id": "wJ4s1OSZX7U",
-    "url": "https://youtube.com/shorts/wJ4s1OSZX7U",
+    "video_id": "MgxqzBX9bVE",
+    "url": "https://youtube.com/shorts/MgxqzBX9bVE",
     "heure_prevue": "2026-12-19T17:30:00Z",
     "controle_claude": {
       "etat": "en_attente",
       "motifs": [
-        "plan B (modèles légers) : relecture de Claude obligatoire",
-        "texte fourni par Claude : relecture",
-        "images IA sur un fait réel : relecture de Claude (13/12)"
+        "vidéo retouchée : nouvelle relecture obligatoire"
       ],
-      "dossier": "data/controle_claude/wJ4s1OSZX7U",
-      "depuis": "2026-12-19T14:03:27Z"
+      "dossier": "data/controle_claude/MgxqzBX9bVE",
+      "depuis": "2026-12-19T14:08:22Z"
     },
     "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nConnais-tu la vraie créatrice du jeu ?",
     "temps_s": 588,
-    "neurones": 965
+    "neurones": 965,
+    "retouchee_de": "wJ4s1OSZX7U",
+    "video_origine": "wJ4s1OSZX7U",
+    "retouches": [
+      "plan 5 (plans 4, 5) : Landlord's Game",
+      "plan 14 (plans 14) : Lizzie Magie"
+    ],
+    "dossier_avance": "data/controle_claude/MgxqzBX9bVE"
   }
 ]
