@@ -142,6 +142,17 @@ try:
 finally:
     medias.mock_mode, medias.commons, medias.pexels, medias.pixabay = vrai
 
+# --- 19/12 : un prompt d'image IA ne décrit jamais une personne (faux portrait « Lizzie Magie » du Short Monopoly) -------
+pm = securite.prompt_sans_personne("A woman in period dress working on a game board in a library, sepia portrait", "Monopoly")
+verifie(not securite._PERSONNE.search(pm.replace(securite.IA_SANS_PERSONNE, "").replace("nobody in the frame, no human figure at all", ""))
+        and securite.IA_SANS_PERSONNE in pm and "Monopoly" in pm,
+        f"prompt qui décrit une femme : remplacé par une nature morte sans personne ({pm[:70]}…)")
+po = securite.prompt_sans_personne("Close-up of an old patent drawing of a board game", "Monopoly")
+verifie(po.startswith("Close-up of an old patent drawing") and securite.IA_SANS_PERSONNE in po,
+        "prompt d'objet : conservé, consigne ajoutée")
+verifie(securite.prompt_sans_personne(po, "Monopoly").count(securite.IA_SANS_PERSONNE) == 1, "la consigne n'est jamais doublée")
+verifie(securite.prompt_sans_personne("Louis XVI portrait", "").startswith("Still life"), "portrait nommé : nature morte")
+
 print()
 if echecs:
     print(f"{len(echecs)} ÉCHEC(S)")

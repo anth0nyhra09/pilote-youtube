@@ -193,6 +193,24 @@ def requete_datee(requete: str) -> bool:
 # daté, l'IA complète les plans sans photo, mais ne dessine JAMAIS une personne réelle (faux Louis XVI, faux Gabin).
 IA_SANS_PERSONNE = (". No recognizable real person, no face of any named, famous or historical individual, "
                     "no text, no logo")
+# 19/12 (Short Monopoly : un faux portrait « Lizzie Magie » dessiné par l'IA, déjà vu avec un faux Louis XVI et un faux
+# Gabin) : un modèle d'images ignore « no face of a real person ». Un prompt qui décrit une personne est remplacé par une
+# nature morte SANS personne ; l'ajout de consigne seul ne suffit pas.
+_PERSONNE = re.compile(r"\b(wom[ae]n|m[ae]n|girl|boy|lady|ladies|gentlem[ae]n|person|people|portrait|face|faces|figure|"
+                       r"figures|inventor|designer|worker|workers|president|king|queen|emperor|soldiers?|scientist|"
+                       r"she|he|her|his|hands?|child|children|crowd|couple|players?|businessm[ae]n|merchant|"
+                       r"femme|homme|visage|personnage|inventrice|inventeur)\b", re.I)
+
+
+def prompt_sans_personne(prompt: str, sujet: str = "") -> str:
+    """Prompt d'image IA d'un sujet daté : jamais une personne ; un prompt qui en décrit une devient une nature morte."""
+    p = str(prompt or "")
+    if _PERSONNE.search(p):
+        p = ((f"Still life of objects only, related to « {str(sujet)[:60]} »" if sujet else "Still life of period objects")
+             + " (documents, tools, a wooden table, warm light), nobody in the frame, no human figure at all")
+    return p if IA_SANS_PERSONNE in p else p + IA_SANS_PERSONNE
+
+
 MOTIF_IA_FAIT_REEL = "images IA sur un fait réel : relecture de Claude (13/12)"
 
 

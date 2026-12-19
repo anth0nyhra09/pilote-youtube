@@ -1124,8 +1124,8 @@ class Pilote:
             x["index"] = k
             x["phrase"] = max(0, min(_entier(x.get("phrase"), 1) - 1, len(phrases) - 1))
             x["prompt"] = str(x.get("prompt") or x.get("commons") or "")
-            if historique and securite.IA_SANS_PERSONNE not in x["prompt"]:
-                x["prompt"] += securite.IA_SANS_PERSONNE
+            if historique:
+                x["prompt"] = securite.prompt_sans_personne(x["prompt"], sujet.get("sujet"))
             if style and style[:25].lower() not in x["prompt"].lower():
                 x["prompt"] = f"{x['prompt']}. {style}"
 
@@ -1217,8 +1217,7 @@ class Pilote:
                         return x
                 except Exception as e:  # noqa: BLE001
                     log(f"  ! photo d'archive {x['index']} : {str(e)[:100]}")
-            if securite.IA_SANS_PERSONNE not in x["prompt"]:  # « prompt_corrige » du contrôle image
-                x["prompt"] += securite.IA_SANS_PERSONNE
+            x["prompt"] = securite.prompt_sans_personne(x["prompt"], sujet.get("sujet"))  # aussi « prompt_corrige »
             gen_ia(x)
             if not x.get("fichier"):
                 poser(x, fichier=None, genre="photo", vignette=None)

@@ -892,8 +892,8 @@ class PiloteLong(Pilote):
         # images IA (reconstitutions) en parallèle
         def ia(p: dict) -> None:
             try:
-                if historique and securite.IA_SANS_PERSONNE not in p["prompt_ia"]:
-                    p["prompt_ia"] += securite.IA_SANS_PERSONNE
+                if historique:
+                    p["prompt_ia"] = securite.prompt_sans_personne(p["prompt_ia"], sujet.get("sujet"))
                 f = cloudflare.generer_image(self.cfg, self.compteur, p["prompt_ia"], dossier / f"ia_{p['k']:03d}",
                                              paysage=True)
                 p.update(fichier=f, est_video=False, credit=None, media="ia")
