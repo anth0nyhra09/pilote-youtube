@@ -4252,7 +4252,7 @@
     "type": "short",
     "date": "2026-12-19",
     "heure": "14:53",
-    "statut": "programmee",
+    "statut": "publiee",
     "jour_utc": "2026-12-19",
     "pour": "2026-12-19",
     "format": "fait_choc",
@@ -4284,7 +4284,6 @@
       "decide_le": "2026-12-19T14:18:00Z",
       "note": "Short Monopoly 19/12 : 8 phrases vérifiées sur Wikipédia (Lizzie Magie, The Landlord's Game, Charles Darrow), Smithsonian et womenshistory.org ; planche complète relue après 3 retouches (faux portrait IA de Magie → photo PD, paysage hors sujet écarté, brevet 1924 sur la vente du brevet) ; description et commentaire ramenés au texte ; sortie 18 h 30"
     },
-    "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nConnaissais-tu Lizzie Magie ?",
     "temps_s": 588,
     "neurones": 965,
     "retouchee_de": "2-eyvXcxn9o",
