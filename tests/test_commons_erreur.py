@@ -72,4 +72,36 @@ medias._get = lent
 with ThreadPoolExecutor(6) as ex:
     list(ex.map(lambda _: medias.commons("guillotine", 6), range(12)))
 assert maxi[0] == 1, maxi
+
+# 19/12 : Commons « trop occupé » pendant des heures (Short Peugeot 205 perdu). Repli par NOM DE FICHIER (allimages),
+# et plus de 65 s de pauses pour chaque requête suivante pendant 10 minutes.
+medias.time.sleep = lambda s: None
+medias.COMMONS_INTERVALLE_S = 0.0
+medias._COMMONS_OCCUPE_JUSQUA[0] = 0.0
+PAGE_NOM = {**PAGE, "pageid": 2, "title": "File:Lizzie Magie portrait.jpg"}
+PAGE_NOM["imageinfo"] = [{**PAGE["imageinfo"][0], "extmetadata": {**PAGE["imageinfo"][0]["extmetadata"],
+                         "ObjectName": {"value": "Lizzie Magie portrait"}, "ImageDescription": {"value": "Lizzie Magie"},
+                         "Categories": {"value": "Lizzie Magie"}}}]
+appels.clear()
+
+
+def occupe_get(url, **kw):
+    appels.append(kw.get("params", {}))
+    if kw.get("params", {}).get("generator") == "allimages":
+        assert kw["params"]["gaiprefix"].startswith("Lizzie"), kw["params"]
+        return {"query": {"pages": {"2": PAGE_NOM}}}
+    return {"error": {"code": "cirrussearch-too-busy-error"}}
+
+
+medias._get = occupe_get
+trouves = medias.commons("Lizzie Magie portrait", 4, "Lizzie Magie", "Lizzie Magie")
+recherches = [a for a in appels if a.get("generator") == "search"]
+assert len(trouves) == 1 and "Lizzie Magie" in trouves[0]["credit"], trouves
+assert len(recherches) == 5, len(recherches)  # 1re requête : toutes les pauses, puis le repli par nom
+assert medias._COMMONS_OCCUPE_JUSQUA[0] > 0, "Commons marqué occupé"
+appels.clear()
+trouves = medias.commons("Lizzie Magie 1904", 4, "Lizzie Magie", "Lizzie Magie")
+recherches = [a for a in appels if a.get("generator") == "search"]
+assert len(trouves) == 1 and len(recherches) == 1, (len(trouves), len(recherches))  # une seule tentative, plus de pauses
+medias._COMMONS_OCCUPE_JUSQUA[0] = 0.0
 print("OK")

@@ -124,10 +124,19 @@ COMMONS_INTERVALLE_S = 1.2
 COMMONS_PAUSES_S = (5.0, 10.0, 20.0, 30.0)
 
 
+# 19/12 (le même « trop occupé » est revenu : Short Peugeot 205 perdu, 132 requêtes en pause de 65 s dans le run) :
+# quand Commons reste occupé après toutes les pauses, les requêtes suivantes ne tentent qu'UNE fois pendant 10 min
+# (au lieu de 65 s chacune) et la recherche se replie sur les fichiers dont le NOM commence par la requête
+# (liste `allimages`, base de données et non moteur de recherche plein texte).
+_COMMONS_OCCUPE_JUSQUA = [0.0]
+COMMONS_OCCUPE_S = 600.0
+
+
 def _commons_get(params: dict) -> dict:
     j: dict = {}
-    essais = len(COMMONS_PAUSES_S) + 1
     with _COMMONS_VERROU:  # gardé pendant les pauses : les autres plans attendent au lieu d'aggraver
+        occupe = time.monotonic() < _COMMONS_OCCUPE_JUSQUA[0]
+        essais = 1 if occupe else len(COMMONS_PAUSES_S) + 1
         for essai in range(essais):
             attente = _COMMONS_DERNIERE[0] + COMMONS_INTERVALLE_S - time.monotonic()
             if attente > 0:
@@ -136,11 +145,45 @@ def _commons_get(params: dict) -> dict:
             _COMMONS_DERNIERE[0] = time.monotonic()
             # 15/12 : HTTP 200 avec une erreur ou un avertissement et aucune page = panne, pas « aucune image libre »
             if not ("error" in j or "warnings" in j) or (j.get("query") or {}).get("pages"):
+                _COMMONS_OCCUPE_JUSQUA[0] = 0.0
                 break
             log(f"  ! Commons : {str(j.get('error') or j.get('warnings'))[:160]} (essai {essai + 1}/{essais})")
             if essai < essais - 1:
                 time.sleep(COMMONS_PAUSES_S[essai])
+        else:
+            if not occupe:
+                _COMMONS_OCCUPE_JUSQUA[0] = time.monotonic() + COMMONS_OCCUPE_S
+                log("  ! Commons reste occupé : recherche par nom de fichier pendant 10 min")
     return j
+
+
+def _commons_par_nom(requete: str, n: int, base: dict) -> dict:
+    """Repli sans moteur de recherche : fichiers dont le titre COMMENCE par les 3, 2 puis 1er mot de la requête."""
+    mots = re.findall(r"\S+", requete or "")
+    vus: dict = {}
+    for k in (3, 2, 1):
+        if k > len(mots):
+            continue
+        prefixe = " ".join(mots[:k])
+        if len(prefixe) < 4:
+            continue
+        params = {"action": "query", "format": "json", "generator": "allimages", "gaisort": "name",
+                  "gaiprefix": prefixe[:1].upper() + prefixe[1:].replace(" ", "_"), "gailimit": min(50, n * 5),
+                  "prop": "imageinfo", "iiprop": base["iiprop"], "iiurlwidth": base["iiurlwidth"],
+                  "iiextmetadatafilter": base["iiextmetadatafilter"]}
+        with _COMMONS_VERROU:
+            attente = _COMMONS_DERNIERE[0] + COMMONS_INTERVALLE_S - time.monotonic()
+            if attente > 0:
+                time.sleep(attente)
+            j = _get("https://commons.wikimedia.org/w/api.php", headers=UA, params=params)
+            _COMMONS_DERNIERE[0] = time.monotonic()
+        for pid, page in ((j.get("query") or {}).get("pages") or {}).items():
+            vus.setdefault(pid, page)
+        if len(vus) >= n:
+            break
+    if vus:
+        log(f"  ↪ Commons par nom de fichier : {len(vus)} fichier(s) pour « {requete[:50]} »")
+    return {"query": {"pages": vus}} if vus else {}
 
 
 def _nettoie(s: str) -> str:
@@ -232,6 +275,8 @@ def commons(requete: str, n: int = 4, exige: str = "", ancre: str = "", offset: 
         **({"gsroffset": offset} if offset else {}),
         "iiurlwidth": 1280, "iiextmetadatafilter": "LicenseShortName|Artist|ObjectName|ImageDescription|Categories"}
     j = _commons_get(params)
+    if not (j.get("query") or {}).get("pages") and ("error" in j or "warnings" in j):  # moteur de recherche occupé
+        j = _commons_par_nom(requete, n, params) or j
     pages = sorted((j.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
     out, larges = [], []
     for p in pages:
