@@ -2,6 +2,7 @@
 réessaie au lieu de conclure « aucune image libre » (retouches du Short guillotine refusées à tort)."""
 import os
 import sys
+import time
 from pathlib import Path
 
 os.environ["PILOTE_MOCK"] = "1"
@@ -103,5 +104,14 @@ appels.clear()
 trouves = medias.commons("Lizzie Magie 1904", 4, "Lizzie Magie", "Lizzie Magie")
 recherches = [a for a in appels if a.get("generator") == "search"]
 assert len(trouves) == 1 and len(recherches) == 1, (len(trouves), len(recherches))  # une seule tentative, plus de pauses
+medias._COMMONS_OCCUPE_JUSQUA[0] = 0.0
+# 19/12 : jamais le préfixe d'UN mot quand la requête en a deux (« Landlord's » → « Landlord's Hill », un paysage)
+appels.clear()
+medias._get = lambda url, **kw: appels.append(kw.get("params", {})) or (
+    {"query": {"pages": {}}} if kw.get("params", {}).get("generator") == "allimages" else {"error": {"code": "x"}})
+medias._COMMONS_OCCUPE_JUSQUA[0] = 0.0
+medias.commons("Landlord's Game", 4, "Landlord's Game", "Landlord's Game")
+prefixes = [a["gaiprefix"] for a in appels if a.get("generator") == "allimages"]
+assert prefixes == ["Landlord's_Game"], prefixes
 medias._COMMONS_OCCUPE_JUSQUA[0] = 0.0
 print("OK")

@@ -158,11 +158,13 @@ def _commons_get(params: dict) -> dict:
 
 
 def _commons_par_nom(requete: str, n: int, base: dict) -> dict:
-    """Repli sans moteur de recherche : fichiers dont le titre COMMENCE par les 3, 2 puis 1er mot de la requête."""
+    """Repli sans moteur de recherche : fichiers dont le titre COMMENCE par les 3 puis 2 premiers mots de la requête
+    (1 mot seulement si la requête n'en a qu'un : « Landlord's » ramenait « Landlord's Hill », un paysage anglais,
+    pour « Landlord's Game » — vu sur le Short Monopoly du 19/12)."""
     mots = re.findall(r"\S+", requete or "")
     vus: dict = {}
     for k in (3, 2, 1):
-        if k > len(mots):
+        if k > len(mots) or (k == 1 and len(mots) > 1):
             continue
         prefixe = " ".join(mots[:k])
         if len(prefixe) < 4:

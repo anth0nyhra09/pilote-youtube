@@ -1,5 +1,5 @@
-video=wJ4s1OSZX7U
+video=MgxqzBX9bVE
 run=50495481486
 artefact=video-164
-plan=5 | Landlord's Game | 1 | Landlord
 plan=14 | Lizzie Magie | 1 | Magie
+plan=5 | Landlord's Game | 1 | Landlord's Game
