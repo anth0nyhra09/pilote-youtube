@@ -1,78 +1,6 @@
 [
  {
   "date": "2026-12-16",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Le modèle devient la voiture la plus vendue en France dès 1984 et 1985."
- },
- {
-  "date": "2026-12-16",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → L'histoire de la 205 débute en réalité dès 1977 sous le nom de code M24."
- },
- {
-  "date": "2026-12-16",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Le chef du projet M24, Gérard Welter, s'oppose d'abord à ses propositions graphiques."
- },
- {
-  "date": "2026-12-16",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Gérard Godfroy décide de finaliser seul sa maquette en dehors de ses heures de travail."
- },
- {
-  "date": "2026-12-16",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → La Peugeot 205 totalise plus de 5,2 millions d'exemplaires produits jusqu'au 31 décembre 1998."
- },
- {
-  "date": "2026-12-16",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → La Peugeot 205 totalise plus de 5,2 millions d'exemplaires produits entre son lancement en 1983 et la fin de sa production."
- },
- {
-  "date": "2026-12-16",
-  "agent": "controle_voix",
-  "type": "longue",
-  "remarque": "Le mot 'strictly' a été remplacé par 'strictement' à 01:57."
- },
- {
-  "date": "2026-12-16",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Images hors sujet : publicités, voiture ancienne ou bâtiment moderne."
- },
- {
-  "date": "2026-12-16",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Montre des Austin Seven de 1933 au lieu de Peugeot."
- },
- {
-  "date": "2026-12-16",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Montre des voitures de série, pas les croquis du projet M24."
- },
- {
-  "date": "2026-12-16",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Montre des modèles Peugeot anciens (203, 204) hors sujet."
- },
- {
-  "date": "2026-12-16",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : "
- },
- {
-  "date": "2026-12-16",
   "agent": "controle_medias",
   "type": "longue",
   "remarque": "plan sans image valable : "
@@ -1798,5 +1726,77 @@
   "agent": "controle_image",
   "type": "short",
   "remarque": "image rejetée : Voiture de rallye moderne ou modifiée sur un plateau récent, ne correspond pas à l'archive historique demandée."
+ },
+ {
+  "date": "2026-12-19",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Image de piètre qualité montrant un plateau moderne encombré de nourriture, inadaptée pour illustrer l'origine historique du jeu."
+ },
+ {
+  "date": "2026-12-19",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Image hors sujet montrant un panneau humoristique moderne sans rapport avec le brevet historique de 1904."
+ },
+ {
+  "date": "2026-12-19",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Erreur d'homonymie : l'image montre un monument sur le monopole du tabac aux Philippines au lieu de l'inventrice Lizzie Magie."
+ },
+ {
+  "date": "2026-12-19",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Anachronisme et hors sujet : caricature de 1883 sur les monopoles industriels utilisée pour illustrer un événement des années 1970."
+ },
+ {
+  "date": "2026-12-19",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Texte factice et incohérent sur un document historique."
+ },
+ {
+  "date": "2026-12-19",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : IA remplaçant une personne réelle nommée."
+ },
+ {
+  "date": "2026-12-19",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : IA remplaçant une personne réelle nommée."
+ },
+ {
+  "date": "2026-12-19",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Visage IA générique utilisé pour représenter une personne réelle nommée (Ralph Anspach), avec un aspect trop moderne pour les années 1970."
+ },
+ {
+  "date": "2026-12-19",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Excès massif d'images d'ambiance (6 sur 15, limite de 2 dépassée)"
+ },
+ {
+  "date": "2026-12-19",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Capture 10 : décor moderne (salon/convention) incohérent avec le récit historique"
+ },
+ {
+  "date": "2026-12-19",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Capture 14 : le dé comporte des gravures de personnages/robots n'appartenant pas au jeu Monopoly"
+ },
+ {
+  "date": "2026-12-19",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "La capture 11 affiche des cartes néerlandaises, créant un léger anachronisme géographique avec le sujet américain."
  }
 ]
