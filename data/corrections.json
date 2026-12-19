@@ -307,5 +307,15 @@
     "ajouter": "Autres images (Wikimedia Commons) :\n- Cathedral and Bell Tower, Square of Miracles, Pisa (29409772904) — Ray in Manila (CC BY 2.0)\n- Leaning Tower and Cathedral, Pisa 12 — John Samuel (CC BY-SA 4.0)\n- Here it is, The Piazza dei Miracoli! Pisa, Italy — Ввласенко (CC BY-SA 3.0)\n- Duomo di Pisa, detail 1 — Lucarelli (CC BY-SA 3.0)",
     "raison": "14/12 : par prudence, aucun crédit retiré (correspondance image/crédit incertaine)",
     "fait": "2026-12-14"
+  },
+  {
+    "video_id": "nMFWrILMH7o",
+    "raison": "19/12 : Short Monopoly relu : « dangers du capitalisme sauvage » et « véritable créatrice » dépassent ce que dit la vidéo (Magie = créatrice du Jeu du propriétaire, ancêtre du Monopoly)",
+    "remplacer": [
+      [
+        "Le Monopoly a été inventé à l'origine pour dénoncer les propriétaires terriens et les dangers du capitalisme sauvage. Découvre l'histoire méconnue de sa véritable créatrice, Lizzie Magie.",
+        "Le Monopoly descend d'un jeu créé pour dénoncer les propriétaires qui accaparent la terre. Découvre l'histoire de Lizzie Magie, créatrice du « Jeu du propriétaire », et du brevet qu'elle a vendu 500 dollars."
+      ]
+    ]
   }
 ]
