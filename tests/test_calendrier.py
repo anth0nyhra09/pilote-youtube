@@ -262,6 +262,24 @@ ok("abandon du matin : la raison est dite, avec le plan B de Claude", "VIDÉO DU
 ok("rien d'abandonné : pas de raison inventée", calendrier.raison_arret(CFG, [], a("2026-12-19", "13:15")) == "")
 ok("Short du jour déjà prêt : l'abandon ne réclame pas de plan B",
    "MANQUE" not in calendrier.raison_arret(CFG, histo_19 + [v("short", "2026-12-19")], a("2026-12-19", "13:15")).split(";")[-1])
+# --- 19/12 15 h 31 : une 3e longue sur des quotas vides (le 10 h 57 avait déjà échoué « aucun modèle fort ») ----------
+sans_fort = "RuntimeError: vérification des faits impossible : verificateur : aucun modèle fort disponible (les « lite » lui sont interdits)"
+json_coupe = "RuntimeError: vérification des faits impossible (vérificateur en panne ou réponse incomplète) : Expecting value: line 1"
+l_json = {**ech("longue", "09:16"), "raison": json_coupe}
+l_vide = {**ech("longue", "10:57"), "raison": sans_fort}
+apres = a("2026-12-19", "15:20")
+ok("longue : 2 échecs dont un « aucun modèle fort » → plus d'essai à 15 h 20 (quotas vides)",
+   calendrier.abandon([l_json, l_vide], "longue", apres)
+   and (choix([l_json, l_vide, v("short", "2026-12-19")], apres) or ("",))[0] != "longue",
+   choix([l_json, l_vide, v("short", "2026-12-19")], apres))
+ok("longue : 2 échecs d'une autre cause → le 3e essai de 15 h reste permis",
+   not calendrier.abandon([l_json, {**l_vide, "raison": json_coupe}], "longue", apres))
+ok("longue : « aucun modèle fort » d'avant 9 h (quotas de la veille) ne compte pas",
+   not calendrier.quotas_vides([{**l_vide, "heure": "08:40"}], "longue", apres))
+ok("Short : le plan B n'est pas bloqué par ce garde-fou",
+   not calendrier.abandon([{**ech("short", "10:14"), "raison": sans_fort}], "short", apres))
+r = calendrier.raison_arret(CFG, [l_json, l_vide], apres)
+ok("l'arrêt dit que les quotas sont vides jusqu'à demain", "quotas Gemini vides" in r and "demain" in r, r)
 from pipeline import orchestre  # noqa: E402
 
 fiche_longue = {"promesse": "p" * 160, "chapitres": ["c" * 200], "extraits": ["e" * 1460], "points": ["x" * 4879]}

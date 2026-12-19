@@ -54,12 +54,26 @@ def occupe(h: dict) -> bool:
     return h.get("statut") in OCCUPE and (h.get("controle_claude") or {}).get("etat") != "refuse"
 
 
+def quotas_vides(histo: list[dict], type_video: str, maintenant: dt.datetime) -> bool:
+    """19/12 : une LONGUE ratée aujourd'hui (depuis la remise à zéro de 9 h) faute de modèle fort a prouvé que les quotas
+    gratuits du jour sont vides : le 3e essai de 15 h 31 a tourné 12 min pour échouer au même vérificateur. Plus d'essai
+    avant demain 9 h. Les Shorts gardent leur plan B (`script_claude`, `short forcer`), qui ne passe pas par ici."""
+    if type_video != "longue":
+        return False
+    auj = maintenant.date().isoformat()
+    return any(h.get("date") == auj and h.get("type") == "longue" and h.get("statut") in RATE
+               and str(h.get("heure") or "00:00") >= "09:00" and "aucun modèle fort" in str(h.get("raison") or "")
+               for h in histo)
+
+
 def abandon(histo: list[dict], type_video: str, maintenant: dt.datetime) -> bool:
     """Trop d'essais ratés aujourd'hui : on s'arrête (leçon du 07/12 : pas d'essais en série sur des quotas vides).
     08/12 : longue fabriquée aujourd'hui puis refusée par Claude → quotas entamés, pas d'autre longue avant demain."""
     auj = maintenant.date().isoformat()
     if type_video == "longue" and any(h.get("date") == auj and h.get("type") == "longue"
                                       and (h.get("controle_claude") or {}).get("etat") == "refuse" for h in histo):
+        return True
+    if quotas_vides(histo, type_video, maintenant):
         return True
     rates = [h["statut"] for h in histo if h.get("date") == auj and h.get("type", "short") == type_video
              and h.get("statut") in RATE]
@@ -222,8 +236,10 @@ def raison_arret(cfg: dict, histo: list[dict], maintenant: dt.datetime) -> str:
         n = sum(1 for h in histo if h.get("date") == auj.isoformat() and h.get("type", "short") == t
                 and h.get("statut") in RATE)
         manque = not rempli(histo, t, auj)
+        vides = quotas_vides(histo, t, maintenant)
         morceaux.append(f"{t} : {n} essai(s) raté(s) aujourd'hui, arrêt jusqu'à "
-                        + ("15 h" if maintenant.hour < LIMITE_RELECTURE else "demain")
+                        + ("15 h" if maintenant.hour < LIMITE_RELECTURE and not vides else "demain")
+                        + (" (quotas Gemini vides jusqu'à 9 h)" if vides else "")
                         + (" — LA VIDÉO DU JOUR MANQUE : plan B de Claude (script_claude + short forcer)" if manque else ""))
     return " ; ".join(morceaux)
 
