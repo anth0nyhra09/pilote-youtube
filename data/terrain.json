@@ -1,161 +1,5 @@
 [
  {
-  "date": "2026-12-16",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Anachronisme : présence de touristes et barques modernes pour illustrer les travaux de 1680."
- },
- {
-  "date": "2026-12-16",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un plan de jardin au lieu d'un registre manuscrit des Archives Nationales."
- },
- {
-  "date": "2026-12-16",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Anachronisme : présence de touristes et signalétique moderne pour un contexte de 1682."
- },
- {
-  "date": "2026-12-16",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Hors-sujet : simple vue d'un bassin moderne sans lien visuel avec l'émeute de 1789."
- },
- {
-  "date": "2026-12-16",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Anachronisme : touristes contemporains visibles pour illustrer la Révolution française."
- },
- {
-  "date": "2026-12-16",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Hors-sujet : l'image montre une cour de bâtiment au lieu du registre d'archives demandé."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Montre un fourgon LDV au lieu du moteur diesel XUD7."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucune image ne montre la GTI rouge spécifiée dans l'intention."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Rallye amateur moderne ne montrant pas le dessin de la jante."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Montre des versions course au lieu de la Série 200 civile."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucun plan ne montre l'architecture technique ou le châssis interne."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Plans statiques ne montrant pas la domination en course rallye."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : "
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : "
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : "
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : "
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : "
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Les fichiers montrent des Peugeot 207 ou Citroën, pas la 206."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Modèle d'avant-guerre hors sujet pour la restauration des Peugeot 205."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : "
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : "
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : "
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : "
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : "
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : "
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucune image ne montre le bloc moteur XUD7 demandé."
- },
- {
   "date": "2026-12-17",
   "agent": "controle_medias",
   "type": "longue",
@@ -1798,5 +1642,161 @@
   "agent": "controle_final",
   "type": "short",
   "remarque": "Contresens visuel au plan 1 : une 205 GTI haut de gamme illustre une phrase parlant d'entrée de gamme dépouillée."
+ },
+ {
+  "date": "2026-12-20",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Cette usine livre son millionième exemplaire de 205 à la fin de l'année 1985."
+ },
+ {
+  "date": "2026-12-20",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase faux → En 1977, le rachat de Chrysler Europe mène Peugeot au bord d'une faillite imminente."
+ },
+ {
+  "date": "2026-12-20",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase faux → à retirer"
+ },
+ {
+  "date": "2026-12-20",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Au début des années 1980, le rachat de Chrysler Europe mène Peugeot au bord d'une faillite imminente."
+ },
+ {
+  "date": "2026-12-20",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → La direction retient cette silhouette moderne pour séduire une clientèle plus jeune."
+ },
+ {
+  "date": "2026-12-20",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Le lancement commercial grand public de la voiture intervient le 24 février 1983."
+ },
+ {
+  "date": "2026-12-20",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre une vraie Peugeot 205 Rallye britannique finie sur un parking, au lieu d'un croquis de conception ou dessin de style du prototype initial de 1977."
+ },
+ {
+  "date": "2026-12-20",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre le flanc arrière d'une Peugeot 104 orange et non une Peugeot 205."
+ },
+ {
+  "date": "2026-12-20",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre une simple barrière d'autoroute sans aucun rapport évident avec le sujet automobile."
+ },
+ {
+  "date": "2026-12-20",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre une Peugeot 308 moderne des années 2000 avec une plaque 10 000 000, hors sujet pour l'histoire de la 205."
+ },
+ {
+  "date": "2026-12-20",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre une Peugeot 104 blanche garée devant une église de village, hors sujet."
+ },
+ {
+  "date": "2026-12-20",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un cyclomoteur Peugeot bleu, sans aucun rapport avec le designer de la 205 ou le projet automobile M24."
+ },
+ {
+  "date": "2026-12-20",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre la photo réelle d'une Peugeot 205 de série et non un dessin/croquis de prototype (prototype design sketch)."
+ },
+ {
+  "date": "2026-12-20",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre une Peugeot 104 et non une Peugeot 205."
+ },
+ {
+  "date": "2026-12-20",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre une Peugeot 104 (plaque 104 BER) et non une Peugeot 205."
+ },
+ {
+  "date": "2026-12-20",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre une Peugeot 104 et non une Peugeot 205."
+ },
+ {
+  "date": "2026-12-20",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre l'arrière d'une Peugeot 104 (sigle 104 visible) et non une Peugeot 205."
+ },
+ {
+  "date": "2026-12-20",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre une Peugeot 104 et non une Peugeot 205."
+ },
+ {
+  "date": "2026-12-20",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image ne montre pas une archive réelle du sujet demandé (usine de Mulhouse ou Peugeot 205 de 1977), mais une voiture moderne banale sur un parking de rue avec le "
+ },
+ {
+  "date": "2026-12-20",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre une voiture moderne banale (stationnée dans une rue avec un panneau d'affichage moderne) et non une ligne de production d'usine de 1982."
+ },
+ {
+  "date": "2026-12-20",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre une voiture récente ou un modèle non conforme (immatriculation et design ne correspondant pas à une archive 1984 authentique de Peugeot 205 GTI)."
+ },
+ {
+  "date": "2026-12-20",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "plusieurs vehicules ne sont pas la vraie peugeot 205 (maquette ou autre modele)"
+ },
+ {
+  "date": "2026-12-20",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "presence de captures hors sujet"
+ },
+ {
+  "date": "2026-12-20",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "plusieurs plans repetes consecutivement ou proches comme 4, 5, 11 et 12 qui montrent exactement le meme vehicule blanc sous le meme angle"
+ },
+ {
+  "date": "2026-12-20",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Présence de plans répétés consécutivement ou presque (les plans 2 et 11 sont quasiment identiques, les plans 3 et 12, les plans 5 et 10)."
+ },
+ {
+  "date": "2026-12-20",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Plusieurs images de voitures ne correspondent pas au modèle exact d'une Peugeot 205 (notamment les images de voitures orange ou bleue générées par IA qui ne sont pas fidèles au des"
  }
 ]
