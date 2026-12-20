@@ -4384,7 +4384,7 @@
     "type": "longue",
     "date": "2026-12-20",
     "heure": "09:39",
-    "statut": "fabriquee",
+    "statut": "reserve",
     "jour_utc": "2026-12-20",
     "pour": "2026-12-19",
     "format": "recit_documentaire",
@@ -4475,12 +4475,14 @@
     "hashtag": "#FaitsCachesChocolat",
     "heure_prevue": "2026-12-20T16:30:00Z",
     "controle_claude": {
-      "etat": "en_attente",
+      "etat": "refuse",
       "motifs": [
         "repêchée après blocage : sans raison notée"
       ],
       "dossier": "data/controle_claude/xTtvTKmUBTg",
-      "depuis": "2026-12-20T14:14:44Z"
+      "depuis": "2026-12-20T14:14:44Z",
+      "decide_le": "2026-12-20T16:58:53Z",
+      "note": "20/12 (18 h) : longue Chocolat REPÊCHÉE (même artefact video-169 que RrmxyFnZU24, déjà refusée à 15 h) : mêmes défauts. Récap faux (« il s'associe en 1879 avec Henri Nestlé, inventeur du lait concentré »), « élixir/breuvage amère » (chapitre, promesse), 40 % Barry Callebaut non sourcé, ~12 plans hors sujet ou marques (Amazon Go, Hotel Chocolat x2, Stella Bernrain, pain au chocolat x3, L'Atelier du chocolat), plans répétés. Non réparable (pas de retouche d'images d'une longue). Supprimée, le pilote la refait avec le code corrigé."
     },
     "miniature": true,
     "sous_titres": true,
@@ -4497,7 +4499,9 @@
     "stats_le": "2026-12-20T14:31+00:00",
     "video_origine": "RrmxyFnZU24",
     "repechee": true,
-    "commentaire_en_attente": "Quel type de chocolat préférez-vous pour votre carré du soir entre le noir intense et le chocolat au lait ?\n\nCrédits d'archives (Wikimedia Commons) :\n- Menier chocolat advertisement — Schnäggli (Public domain), Wikimedia Commons\n- Dunkle Schokolade Läderach — Pakeha (CC BY-SA 4.0), Wikimedia Commons\n- Chocolat-Meunier-Frères. \"Ces tasses sont vraiment petites pour… — Hugo d'Alési, F. (1849-1906). Illustrateur Ateliers Hugo d'Alési. Auteur ou… (Public domain), Wikimedia Commons\n- 1908 Chocolat Lombart postcard (10990902404) — totallymystified (Public domain), Wikimedia Commons\n- Bournville Baths, with Cadburys' chocolate factory behind… — A J Paxton (CC BY-SA 2.0), Wikimedia Commons\n- Chocolat-parlant — loki11 (Public domain), Wikimedia Commons\n- Chocolat Poulain Rosch Haschanah — LGLou (CC BY-SA 4.0), Wikimedia Commons\n- Menier Noisiel factory in the 1910s — Unknown authorUnknown author (Public domain), Wikimedia Commons\n- Mudna House - Brisbane - Cracked Chocolate (15707205303) — darkday from Brisbane, Australia (CC BY 2.0), Wikimedia Commons\n- Chocolate tempering 4 — Roozitaa (CC BY-SA 3.0), Wikimedia Commons\n- Industries of War - Cocoa - MANUFACTURE OF CHOCOLATE AND COCOA… — Unknown authorUnknown author or not provided (Public domain), Wikimedia Commons\n- Chocolat — Alex Bignell (CC BY 3.0), Wikimedia Commons\n- Hotel Chocolat Vangarde Retail Park York Feb26 03 — Malcolmxl5 (CC0), Wikimedia Commons\n- Cambo Musée du Chocolat Publicité chocolat — Marianne Casamance (CC BY-SA 4.0), Wikimedia Commons\n- Chocolat - Louit (14173504688) — UBC Library Digitization Centre (Public domain), Wikimedia Commons\n- Chocolat de Royat (FR-631136102 GRA 2037) — Clermont Auvergne Métropole (CC BY-SA 4.0), Wikimedia Commons\n- Chocolat 100% cacao-Terreiro Velho-Sao Tomé-et-Principe — Ji-Elle (CC BY-SA 4.0), Wikimedia Commons\n- Logo Chocolat Stella Bernrain — Chocolatbernrain (CC BY-SA 4.0), Wikimedia Commons\n- Salon chocolat Paris 2017 Tablettes 2937c — Sukkoria (CC BY-SA 4.0), Wikimedia Commons\n- Cambo Musée du Chocolat Outillage varié — Marianne Casamance (CC BY-SA 4.0), Wikimedia Commons\n- Chocolat Bernrain — JoachimKohler-HB (CC BY-SA 4.0), Wikimedia Commons\n- Pain au chocolat Mayfield Farm Bakery Sheering Essex England — Acabashi (CC BY-SA 4.0), Wikimedia Commons\n- Chocolate Orange Bar unwrapped (10304626133) — Bodo (CC BY 2.0), Wikimedia Commons\n- Chocolat C1 — Vi..Cult... (CC BY-SA 3.0), Wikimedia Commons\n- Chocolate in Japan (5137097169) — garycycles (CC BY 2.0), Wikimedia Commons\n- Cambo Musée du Chocolat Différents broyeurs — Marianne Casamance (CC BY-SA 4.0), Wikimedia Commons\n- Fondants banane-chocolat 3 — Renhour48 (CC0), Wikimedia Commons\n- Chocolat Carpentier : [affiche] / H. Gerbault — Gerbault, Henry (1863-1930). Illustrateur (Public domain), Wikimedia Commons\n- Cambo Musée du Chocolat Moules à chocolat — Marianne Casamance (CC BY-SA 4.0), Wikimedia Commons\n- Tasses à chocolat françaises du XVIIIe siècle dites Trembleuses, au… — Eunostos (CC BY-SA 4.0), Wikimedia Commons\n- Chocolat de Villars (Chocolate) — CryOCed (CC BY-SA 3.0), Wikimedia Commons\n- Services à chocolat français du XVIIIe siècle, Musée du chocolat de… — Eunostos (CC BY-SA 4.0), Wikimedia Commons\n- Holmès - La montagne noire - Chocolat Guérin-Boutron collector card… — Unknown authorUnknown author (Public domain), Wikimedia Commons\n- Cambo Musée du Chocolat Papiers d'emballage — Marianne Casamance (CC BY-SA 4.0), Wikimedia Commons\n- Chocolat louit — artwork: Unknown authorUnknown author photo: User:Pfinge (Public domain), Wikimedia Commons\n- Affiche Chocolat Idéal — Alphonse Mucha (Public domain), Wikimedia Commons\n- Salon du chocolat 2012 10 — Georges Biard (CC BY-SA 3.0), Wikimedia Commons\n- Cambo Musée du Chocolat Grands moules — Marianne Casamance (CC BY-SA 4.0), Wikimedia Commons\n- Hotel Chocolat in Fountains Street - geograph.org.uk - 6190426 — Eric Jones (CC BY-SA 2.0), Wikimedia Commons\n- Salon chocolat Paris 2017 Truffes 2896 — Sukkoria (CC BY-SA 4.0), Wikimedia Commons\n- Chocolat merci (87766) — Cactus0625 (CC0), Wikimedia Commons\n- Coupe pour le cacao ornée d'un lapin, Musée du chocolat de Paris — Eunostos (CC BY-SA 4.0), Wikimedia Commons\n- Chocolat Express décoration intérieure — Mathoche Speurif (CC BY-SA 4.0), Wikimedia Commons\n- Rocher Suchard chocolat noir — Warinhari (CC BY-SA 4.0), Wikimedia Commons\n- Dalou Image Chocolat Poulain — Own work (Public domain), Wikimedia Commons\n- Cambo Musée du Chocolat Moules cocotte — Marianne Casamance (CC BY-SA 4.0), Wikimedia Commons\n- Cambo Musée du Chocolat Différents outils — Marianne Casamance (CC BY-SA 4.0), Wikimedia Commons\n- Pain au chocolat (2) — Ariane Corisande (CC BY-SA 3.0), Wikimedia Commons\n- Cambo Musée du Chocolat Petit écaleur — Marianne Casamance (CC BY-SA 4.0), Wikimedia Commons\n- Kohler Chocolat affiche — Unknown authorUnknown author (Public domain), Wikimedia Commons\n- Chocolat menier broyage — auteur inconnu (Public domain), Wikimedia Commons\n- Chocolaterie-nestlé-broc-fèves-cacao-torrefiées — SuperManu (CC BY-SA 3.0), Wikimedia Commons\n- Chocolat menier moulage — auteur inconnu (Public domain), Wikimedia Commons\n- Chocolaterie Menier moulin Saulnier reflet Marne — Myrabella (CC BY-SA 3.0), Wikimedia Commons\n- Chocolat menier torrefaction — auteur inconnu (Public domain), Wikimedia Commons\n- Tasse à chocolat de Magdeleine Grenier, XVIIIe siècle, Musée du… — Eunostos (CC BY-SA 4.0), Wikimedia Commons\n- Nestle's Swiss milk chocolate vending machine Oct25 04 — Malcolmxl5 (CC0), Wikimedia Commons\n- Sculpture en chocolat en forme de dauphin fantaisiste, Musée du… — Eunostos (CC BY-SA 4.0), Wikimedia Commons\n- Cambo Musée du Chocolat Petit mélangeur — Marianne Casamance (CC BY-SA 4.0), Wikimedia Commons\n- Melted chocolate (6547776815) — Lenore Edman from Sunnyvale, CA (CC BY 2.0), Wikimedia Commons\n- 2015 Lindt & Sprüngli Chocolate factory and Headquarters… — Ank Kumar (CC BY-SA 4.0), Wikimedia Commons\n- Fondant au Chocolat 1 — Rogi.Official (CC BY-SA 4.0), Wikimedia Commons\n- Image publicitaire de chocolat - Chocolat Suchard — Renhour48 (CC0), Wikimedia Commons\n- Cambo Musée du Chocolat Petit écosseur — Marianne Casamance (CC BY-SA 4.0), Wikimedia Commons\n- Cambo Musée du Chocolat Mélangeur — Marianne Casamance (CC BY-SA 4.0), Wikimedia Commons"
+    "verrouillee": true,
+    "a_supprimer": true,
+    "supprimee": "2026-12-20T16:58:53Z"
   },
   {
     "type": "short",
@@ -4549,7 +4553,7 @@
     "type": "short",
     "date": "2026-12-20",
     "heure": "15:31",
-    "statut": "fabriquee",
+    "statut": "reserve",
     "jour_utc": "2026-12-20",
     "pour": "2026-12-21",
     "format": "satellite",
@@ -4576,7 +4580,7 @@
     "url": "https://youtube.com/shorts/LDlMmoupXIw",
     "heure_prevue": "2026-12-21T17:30:00Z",
     "controle_claude": {
-      "etat": "en_attente",
+      "etat": "refuse",
       "motifs": [
         "à corriger par Claude : images sans rapport avec le sujet (captures 6); Présence de plans répétés consécutivement ou presque (les plans 2 et 11 sont quasiment identiques, les plans 3 et 12, les plans 5 et 10).; Plusieurs images de voitures ne correspondent pas au modèle exact d'une Peugeot 205 (notamment les images de voit",
         "images sans rapport avec le sujet (captures 6)",
@@ -4584,10 +4588,14 @@
         "images IA sur un fait réel : relecture de Claude (13/12)"
       ],
       "dossier": "data/controle_claude/LDlMmoupXIw",
-      "depuis": "2026-12-20T15:14:20Z"
+      "depuis": "2026-12-20T15:14:20Z",
+      "decide_le": "2026-12-20T16:58:53Z",
+      "note": "20/12 (18 h) : Short Peugeot 205 du 21/12 : les 17 plans sont des voitures dessinées par IA qui ne sont pas des 205 (citadine bleue moderne, croquis d'une voiture actuelle, usine de robots) ; faits non confirmés (Godfroy 1977, production Mulhouse déc. 1982, 31/12/1998 ; total 5 278 300 alors que Peugeot donne 5 278 050 ; « cette usine » mal référencée, ordre chronologique faux). Non réparable à moindre coût. Supprimé, le pilote refait le Short du 21/12 demain 9 h 13."
     },
-    "commentaire_en_attente": "▶ Vidéo complète sur notre chaîne\nQuel modèle de Peugeot as-tu conduit ?",
     "temps_s": 2585,
-    "neurones": 2313
+    "neurones": 2313,
+    "verrouillee": true,
+    "a_supprimer": true,
+    "supprimee": "2026-12-20T16:58:53Z"
   }
 ]
