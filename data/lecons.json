@@ -200,6 +200,13 @@
       "pour": "architecte",
       "depuis": "2026-12-20",
       "source": "stratège (bilan du lundi)"
+    },
+    {
+      "regle": "Un chiffre précis (total produit, date, prix) ne se recopie que depuis une source qui le donne tel quel ; sinon la phrase est coupée.",
+      "pour": "redacteur",
+      "preuve": "Short Peugeot 205 du 20/12 : 5 278 300 dit, 5 278 050 selon le constructeur.",
+      "depuis": "2026-12-20",
+      "source": "bilan Claude"
     }
   ]
 }

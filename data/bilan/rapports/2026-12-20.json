@@ -1,0 +1,261 @@
+{
+ "titre": "Bilan hebdo — Faits Cachés",
+ "sous_titre": "Dimanche 20/12/2026, semaine du 14 au 20/12",
+ "kpis": [
+  {
+   "label": "Abonnés",
+   "valeur": "38",
+   "detail": "Cible 20/12 : 72 (manquée de 34)"
+  },
+  {
+   "label": "Vidéos sorties",
+   "valeur": "8 sur 10",
+   "detail": "7 Shorts, 1 longue sur 3"
+  },
+  {
+   "label": "Palier 1",
+   "valeur": "7,6 %",
+   "detail": "38 / 500 abonnés"
+  },
+  {
+   "label": "Heures de longues",
+   "valeur": "4,3 h",
+   "detail": "sur 3 000 h (12 mois)"
+  }
+ ],
+ "verdict": "<b>Verdict :</b> +16 abonnés (22 → 38), c'est plus que la semaine dernière (+4), mais la cible ×2 (72) est manquée de 34. Un seul Short, la Tour de Pise, porte la semaine. Les longues ne sont pas diffusées.",
+ "sections": [
+  {
+   "titre": "1. Objectif ×2",
+   "blocs": [
+    {
+     "type": "tableau",
+     "entetes": [
+      "Dimanche",
+      "Cible",
+      "Réel"
+     ],
+     "largeurs": [
+      0.4,
+      0.3,
+      0.3
+     ],
+     "lignes": [
+      [
+       "06/12 (base)",
+       "—",
+       "18"
+      ],
+      [
+       "13/12",
+       "36",
+       "22 (−14)"
+      ],
+      [
+       "20/12",
+       "72",
+       "<b>38</b> (−34)"
+      ],
+      [
+       "27/12",
+       "144",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "<b>Cause principale chiffrée : la diffusion.</b> Shorts 7 j : 9 234 vues, +16 abonnés. La Tour de Pise fait 6 832 vues (74 %) et 12 abonnés. Les 6 autres Shorts sortis cette semaine : environ 1 150 vues chacun et 4 abonnés en tout."
+    },
+    {
+     "type": "p",
+     "texte": "Longues 7 j : 84 vues, 2,8 h, 0 abonné. Pour 72, il aurait fallu +50 abonnés. Le 27/12 (144) n'est pas réaliste : on vise de refaire un Short qui dépasse 5 000 vues."
+    }
+   ]
+  },
+  {
+   "titre": "2. Ce qui a marché, ce qui n'a pas marché",
+   "blocs": [
+    {
+     "type": "tableau",
+     "entetes": [
+      "Short",
+      "Vues",
+      "Abo.",
+      "% vu"
+     ],
+     "largeurs": [
+      0.5,
+      0.18,
+      0.14,
+      0.18
+     ],
+     "lignes": [
+      [
+       "Tour de Pise",
+       "6 832",
+       "12",
+       "88,6 %"
+      ],
+      [
+       "Guillotine 1977",
+       "1 330",
+       "1",
+       "62,9 %"
+      ],
+      [
+       "Versailles",
+       "1 316",
+       "1",
+       "72,7 %"
+      ],
+      [
+       "Verdun",
+       "688",
+       "2",
+       "47,3 %"
+      ]
+     ]
+    },
+    {
+     "type": "liste",
+     "items": [
+      "<b>Marché :</b> la Tour de Pise, un monument reconnu en une image : 3,5 abonnés / 1 000 vues engagées, 88,6 % regardé.",
+      "<b>Avant / après :</b> Tunnel (20,9) et Pise (3,5) font mieux que les autres Shorts (~1,5). Petit échantillon (2 vidéos).",
+      "<b>Pas marché :</b> Verdun et la guillotine : moins de 50 % de vues engagées sur Verdun.",
+      "Gaulle (18/12) et Monopoly (19/12) ont moins de 24 h : aucune conclusion."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "3. Vidéos longues (plus de 72 h)",
+   "blocs": [
+    {
+     "type": "tableau",
+     "entetes": [
+      "Longue",
+      "Vues",
+      "% vu",
+      "Abo."
+     ],
+     "largeurs": [
+      0.5,
+      0.16,
+      0.16,
+      0.18
+     ],
+     "lignes": [
+      [
+       "Peugeot 205 (17/12)",
+       "73",
+       "29,0 %",
+       "0"
+      ]
+     ]
+    },
+    {
+     "type": "liste",
+     "items": [
+      "<b>Une seule longue sortie</b> sur 3 prévues. Les autres : échecs de quota, refus à la relecture (Chocolat et Appel du 18 juin).",
+      "<b>Peugeot 205 :</b> 31 vues engagées seulement, 148 s regardées sur 512 s. Échantillon trop petit pour juger le sujet.",
+      "<b>Réserve vide :</b> 0 Short et 0 longue d'avance."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "4. Monétisation et jalons",
+   "blocs": [
+    {
+     "type": "barre",
+     "label": "Abonnés, palier 1",
+     "pct": 7.6,
+     "detail": "38 / 500"
+    },
+    {
+     "type": "barre",
+     "label": "Heures de longues, palier 1",
+     "pct": 0.14,
+     "detail": "4,3 / 3 000 h"
+    },
+    {
+     "type": "tableau",
+     "entetes": [
+      "Jalon 31/12",
+      "Objectif",
+      "Réel"
+     ],
+     "largeurs": [
+      0.4,
+      0.3,
+      0.3
+     ],
+     "lignes": [
+      [
+       "Abonnés",
+       "50",
+       "38"
+      ],
+      [
+       "Heures de longues",
+       "25 h",
+       "4,3 h"
+      ]
+     ]
+    },
+    {
+     "type": "alerte",
+     "texte": "<b>Jalon du 31/12 : en retard.</b> Les 50 abonnés restent possibles (+12 en 11 jours). Les 25 h sont hors de portée (~3 h par semaine). Si ça ne change pas, pivot des longues à proposer à Anthony. Revenus 0 €, coûts 0 €."
+    }
+   ]
+  },
+  {
+   "titre": "5. Changements de la semaine",
+   "blocs": [
+    {
+     "type": "liste",
+     "items": [
+      "Un Short avant / après par semaine, 35 à 40 s.",
+      "Sujet reconnu en une image, avec assez de photos libres.",
+      "Chiffre seulement s'il est dans une source (règle ajoutée).",
+      "Un plan = une image différente, plus de boucles.",
+      "Longues : pas d'intro de plus de 5 s.",
+      "Miniatures : retrait du texte figé « LE SECRET OUBLIÉ »."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "6. Erreurs corrigées cette semaine",
+   "blocs": [
+    {
+     "type": "liste",
+     "items": [
+      "Vérificateur coupé en pleine réponse : redemande des seules phrases manquantes.",
+      "Récaps faux, accords, commerces : règles ajoutées au code.",
+      "Quota de la longue relevé (4 000 → 5 000 neurones).",
+      "1er contrôle : 0 vidéo « OK direct » sur 8 relues (toutes corrigées ou refusées)."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "7. Plan et décisions",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Le pilote refait chaque jour 9 h 13 : Short du 21/12, longue Chocolat. Priorité : reconstituer la réserve."
+    },
+    {
+     "type": "alerte",
+     "texte": "<b>À décider :</b> le Short Peugeot 205 du 20/12 (M_OcP5M1Tj4) annonce 5 278 300 exemplaires ; le constructeur donne 5 278 050. Je n'ai pas le droit de supprimer une vidéo dans ce bilan. Dis-moi si on la retire."
+    },
+    {
+     "type": "p",
+     "texte": "Autorisation YouTube : OK (durable)."
+    }
+   ]
+  }
+ ]
+}
