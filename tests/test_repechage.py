@@ -51,4 +51,10 @@ with tempfile.TemporaryDirectory() as t:
     h2 = retouche.repecher(Path(t), [sup], YT())
     assert h2["video_id"] == "REPECHE" and h2["video_origine"] == "VIEILLE" and sensibles.en_attente(h2)
     assert not h2.get("supprimee") and not h2.get("a_supprimer")
+    # 20/12 : repêchage d'une vidéo que Claude avait refusée = le motif le dit (plus de « sans raison notée »)
+    sup2 = {**base, "statut": "reserve", "video_id": "REFUSEE", "supprimee": "2026-12-20T13:00:00Z", "a_supprimer": True,
+            "controle_claude": {"etat": "refuse", "note": "récap faux, plans hors sujet"}}
+    h3 = retouche.repecher(Path(t), [sup2], YT())
+    motif = h3["controle_claude"]["motifs"][0]
+    assert "APRÈS REFUS de Claude" in motif and "récap faux" in motif and "sans raison notée" not in motif, motif
 print("OK repêchage")

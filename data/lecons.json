@@ -175,6 +175,12 @@
       "pour": "redacteur",
       "depuis": "2026-12-13",
       "source": "stratège (bilan du lundi)"
+    },
+    {
+      "regle": "Un repêchage (repecher=1) rend la MÊME fabrication : mêmes phrases, mêmes images, rien du code corrigé depuis. Une longue refusée pour faits faux ou images hors sujet ne se repêche pas (la refaire par le pilote) ; Short : repêcher seulement pour retoucher des images isolées.",
+      "pour": "controle_claude",
+      "depuis": "2026-12-20",
+      "source": "contrôle 18 h : longue Chocolat repêchée après refus, mêmes défauts"
     }
   ]
 }

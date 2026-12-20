@@ -262,8 +262,13 @@ def repecher(racine: Path, histo: list[dict], yt, cfg: dict | None = None) -> di
     url = f"https://youtu.be/{vid}" if h.get("type") == "longue" else f"https://youtube.com/shorts/{vid}"
     h.update(video_id=vid, url=url, statut="fabriquee", repechee=True,
              commentaire_en_attente=meta.get("commentaire"))
-    sensibles.mettre_en_attente(cfg, h, [f"repêchée après blocage : {h.get('raison') or 'sans raison notée'}"],
-                                meta=meta, voix_off=script, video=mp4)
+    # 20/12 : la longue Chocolat refusée à 15 h a été repêchée du même artefact et revenue avec les MÊMES défauts, motif « sans
+    # raison notée ». Un repêchage rend la même fabrication (mêmes phrases, mêmes images, rien du code corrigé depuis) : si Claude
+    # l'avait refusée, son ancienne note ouvre le motif pour que la relecture ne la prenne pas pour une vidéo neuve.
+    refus = (h.get("controle_claude") or {}).get("note") if (h.get("controle_claude") or {}).get("etat") == "refuse" else None
+    motif = (f"repêchée APRÈS REFUS de Claude (même fabrication, mêmes défauts à revérifier) : {str(refus)[:400]}" if refus
+             else f"repêchée après blocage : {h.get('raison') or 'sans raison notée'}")
+    sensibles.mettre_en_attente(cfg, h, [motif], meta=meta, voix_off=script, video=mp4)
     from . import rattrapage
 
     genre = h.get("type", "short")  # 17/12 : la Peugeot 205 repêchée restait « à rattraper »
