@@ -257,6 +257,17 @@ def pertinent(texte: str, requete: str, ancre: str = "", principal: str | None =
     return _trouve(reperes, texte)
 
 
+# 20/12 (longue Chocolat) : devantures et marques actuelles posées sur « le papier aluminium » ou « la vérité sous le
+# moule » : Hotel Chocolat (x2), Amazon Go, pain au chocolat d'une boulangerie (x3). Écartés sauf si la requête les nomme.
+_COMMERCE = re.compile(r"(?i)\b(storefront|shopfront|shop front|store front|bakery|boulangerie|amazon go|hotel chocolat|"
+                       r"pain au chocolat|vending machine|food court)\b")
+
+
+def vitrine_commerciale(texte: str, requete: str = "") -> bool:
+    demande = (requete or "").lower()
+    return any(m.group(1).lower() not in demande for m in _COMMERCE.finditer(texte or ""))
+
+
 def court(texte: str, n: int) -> str:
     """Coupe au dernier mot entier avec « … » (09/12 : crédits d'images coupés en plein mot dans la description :
     « Duples », « costum », « Pari »)."""
@@ -299,6 +310,8 @@ def commons(requete: str, n: int = 4, exige: str = "", ancre: str = "", offset: 
                          _nettoie((meta.get("Categories") or {}).get("value", ""))])
         if securite.fichier_interdit(tout):
             log(f"  ! archive interdite écartée : {titre[:70]}")
+            continue
+        if vitrine_commerciale(tout, f"{exige} {requete}"):
             continue
         if not pertinent(tout, exige or requete, ancre, principal=" ".join([p.get("title", ""), titre, description])):
             continue

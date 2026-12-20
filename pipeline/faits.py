@@ -379,6 +379,55 @@ def redites(phrases: list[str], seuil: float = 0.55, partages: int = 3) -> list[
     return out
 
 
+# ---------------------------------------------------------------------------------------------- accords et récapitulatif
+# 20/12 (longue Chocolat refusée) : « élixir amère », « breuvage amère » (carte de chapitre à l'écran + voix) et, au
+# récapitulatif, « Il s'associe en 1879 avec Henri Nestlé » : le « Il » reprenait Menier alors que le fait concernait
+# Daniel Peter (autre personne, trois chapitres plus haut). Le vérificateur ne relit pas un pronom de récap.
+_MASC = ("élixir|breuvage|chocolat|cacao|café|thé|sucre|sirop|remède|poison|lait|goût|parfum|arôme|procédé|secret|"
+         "mélange|produit|liquide|beurre|moule|bloc|carré|geste|plat|dessert|gâteau")
+_FEM_MASC = {"amère": "amer", "épicée": "épicé", "chaude": "chaud", "froide": "froid", "sucrée": "sucré",
+             "douce": "doux", "fondante": "fondant", "granuleuse": "granuleux", "sèche": "sec", "noire": "noir",
+             "blanche": "blanc", "grasse": "gras", "salée": "salé", "brûlante": "brûlant", "onctueuse": "onctueux",
+             "parfumée": "parfumé", "amères": "amers", "épicées": "épicés", "chaudes": "chauds", "froides": "froids",
+             "sucrées": "sucrés", "douces": "doux", "fondantes": "fondants", "noires": "noirs", "salées": "salés"}
+_ACCORD = re.compile(rf"(?<![\w-])((?:{_MASC})s?)(\s+)({'|'.join(sorted(_FEM_MASC, key=len, reverse=True))})(?![\w-])",
+                     re.IGNORECASE)
+
+
+def corriger_accords(texte: str) -> str:
+    """« un élixir amère » → « un élixir amer » : nom masculin suivi, sans rien entre les deux, de l'adjectif au
+    féminin. « douce-amère » (trait d'union) et les noms féminins (« une boisson amère ») ne sont pas touchés."""
+    def corrige(m: re.Match) -> str:
+        adj = _FEM_MASC[m.group(3).lower()]
+        return m.group(1) + m.group(2) + (adj.capitalize() if m.group(3)[0].isupper() else adj)
+
+    return _ACCORD.sub(corrige, texte or "")
+
+
+def fautes_accord(phrases: list[str]) -> list[str]:
+    return [f"phrase {n} : accord « {m.group(1)} {m.group(3)} »" for n, p in enumerate(phrases or [], 1)
+            for m in _ACCORD.finditer(p or "")]
+
+
+_PRONOM = re.compile(r"^\s*(?:Il|Elle|Ils|Elles)\s")
+_ANNEE = re.compile(r"\b(?:1[0-9]{3}|20[0-9]{2})\b")
+
+
+def recap_pronoms(phrases: list[str], debut: int = 0) -> list[str]:
+    """Dernier chapitre (récapitulatif) : une phrase qui commence par « Il/Elle », porte une année ET nomme un
+    partenaire (« avec Henri Nestlé ») attribue le fait au dernier sujet nommé, pas forcément au bon. La phrase est retirée ;
+    `debut` = n° (base 0) de la 1re phrase du récap dans le texte entier."""
+    out = []
+    for i, p in enumerate(phrases or [], 1):
+        if not (_PRONOM.match(p or "") and _ANNEE.search(p)):
+            continue
+        if re.search(r"\b(?:avec|et|par|contre|rejoint|épouse|rencontre|affronte|associe à)\s+(?:(?:le|la|l'|les|M\.|Mme)\s*)?"
+                     r"[A-ZÉÈÀ]", p):  # un lieu (« à Paris ») ne change pas de personne : seulement un partenaire nommé
+            out.append(f"phrase {debut + i} : « {str(p)[:70]} » : pronom + année + nom propre dans le récapitulatif "
+                       f"(le fait peut changer de personne ; nomme-la ou retire la phrase)")
+    return out
+
+
 # ---------------------------------------------------------------------------------------------- tout
 def defauts_texte(phrases: list[str], sources: str, sujet: str = "", *, sans_fait: bool = True) -> list[str]:
     """Tous les défauts du texte, dans l'ordre des phrases. Liste vide = texte conforme. `sans_fait` = règles d'un

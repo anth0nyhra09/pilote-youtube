@@ -26,3 +26,5 @@ Exactitude et pertinence (17/12) : n'écris une phrase que si tu peux montrer o�
 Réponds en JSON :
 {"phrases": ["...", "..."]}
 (plus "gardien_poses" quand la demande prévoit une intervention du Gardien)
+- Dernier chapitre (20/12, longue Chocolat : « Il s'associe en 1879 avec Henri Nestlé » attribué à Menier alors que c'était Daniel Peter) : tout fait rappelé reprend les NOMS et dates déjà dits plus haut, mot pour mot ; jamais « Il » / « Elle » devant une année ou un partenaire (le code retire la phrase) ; aucun fait nouveau, aucun chiffre que les chapitres précédents n'ont pas déjà sourcé.
+- Accords : un nom masculin prend l'adjectif masculin (« un élixir amer », « un breuvage amer »), titres de chapitre compris.

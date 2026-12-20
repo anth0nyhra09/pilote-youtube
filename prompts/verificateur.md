@@ -24,3 +24,4 @@ Signale aussi tout risque juridique ou éthique (diffamation, personne réelle a
 
 Réponds en JSON :
 {"verdicts": [UN objet par phrase du script, de 1 à N, y compris les phrases "ok" : {"phrase": <numéro>, "verdict": "ok|imprecis|faux", "correction": "<phrase corrigée ou vide>", "source": "<source consultée>"}], "risque": "<aucun ou description>", "premisse_confirmee": true, "titre_tenu": true, "manque": ""}
+- Récapitulatif (20/12) : dans le dernier chapitre, vérifie que chaque personne, date et association rappelées sont celles des chapitres précédents (Peter et Nestlé ≠ Menier) ; une inversion de sujet est une phrase fausse.

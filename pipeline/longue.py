@@ -144,6 +144,8 @@ class PiloteLong(Pilote):
         plan["chapitres"] = [c for c in plan.get("chapitres", []) if isinstance(c, dict) and c.get("titre")][:n_max + 1]
         if len(plan["chapitres"]) < 3:
             raise RuntimeError("plan de vidéo inutilisable")
+        for c in plan["chapitres"]:  # 20/12 : « L'élixir amère des Aztèques » sur la carte de chapitre et dans la description
+            c["titre"] = faits.corriger_accords(str(c["titre"]))
         log(f"  plan : {len(plan['chapitres'])} chapitres — " + " | ".join(c["titre"] for c in plan["chapitres"]))
         return plan
 
@@ -476,7 +478,13 @@ class PiloteLong(Pilote):
         # contrôle par le code : chiffres sourcés, aucune scène inventée, aucune phrase en double
         plates = [(c, j) for c, ch in enumerate(textes) for j in range(len(ch)) if textes[c][j]]
         phrases = [textes[c][j] for c, j in plates]
+        phrases = [faits.corriger_accords(p) for p in phrases]  # 20/12 : « breuvage amère » dit à la voix
+        for (c, j), p in zip(plates, phrases):
+            textes[c][j] = p
         defauts = faits.defauts_texte(phrases, src.get("complet") or "", str(sujet.get("sujet") or ""), sans_fait=False)
+        # 20/12 : récap de la longue Chocolat : « Il s'associe en 1879 avec Henri Nestlé » (le fait était celui de Peter)
+        debut_recap = next((k for k, (c, _) in enumerate(plates) if c == len(textes) - 1), len(plates))
+        defauts += faits.recap_pronoms(phrases[debut_recap:], debut_recap)
         self._sauve("controle_texte", {"defauts": defauts})
         fautives = sorted({int(n) for d in defauts for n in re.findall(r"\d+", d.split(":")[0])[-1:]})
         if defauts:

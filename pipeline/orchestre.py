@@ -984,6 +984,7 @@ class Pilote:
                          if self.faits.get(k) and not (souple and k == "texte_vide")]
             if bloquants and (self.cfg.get("controle_publication") or {}).get("bloquer_avant_envoi", True):
                 raise RuntimeError(f"texte refusé avant fabrication : {', '.join(bloquants)}")
+            script = {**script, "phrases": [faits.corriger_accords(str(p)) for p in script["phrases"]]}  # 20/12
             defauts = faits.defauts_texte(script["phrases"], self._sources(sujet).get("complet", ""), nom_sujet)
             if self.faits.get("titre_non_tenu"):  # 12/12 : vu seulement au contrôle final, voix et images perdues
                 titres_refuses.add(str(script.get("titre_ecran") or ""))
