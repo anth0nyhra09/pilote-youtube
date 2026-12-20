@@ -1,5 +1,3 @@
-video=2-eyvXcxn9o
-run=50495481486
-artefact=video-164
-plan=5 | Lizzie Magie | 1 | Magie
-plan=14 | Landlord's Game | 1 | Landlord's Game
+repecher=1
+run=50600752561
+artefact=video-169
