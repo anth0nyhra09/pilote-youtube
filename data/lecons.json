@@ -181,6 +181,25 @@
       "pour": "controle_claude",
       "depuis": "2026-12-20",
       "source": "contrôle 18 h : longue Chocolat repêchée après refus, mêmes défauts"
+    },
+    {
+      "regle": "Maintenir un taux de visionnage supérieur à 70 % sur les shorts en soignant particulièrement le dynamisme de la première phrase et l'impact visuel initial.",
+      "pour": "scenariste",
+      "preuve": "Tour de Pise (88.6 %), Château de Versailles (72.7 %) et Pearl Harbor (71.2 %) ont largement dépassé le millier de vues et affichent d'excellentes rétentions.",
+      "depuis": "2026-12-20",
+      "source": "autopsie (meilleure contre moins bonne vidéo)"
+    },
+    {
+      "regle": "Interdiction de répéter deux fois le même plan visuel dans une vidéo.",
+      "pour": "monteur",
+      "depuis": "2026-12-20",
+      "source": "stratège (bilan du lundi)"
+    },
+    {
+      "regle": "L'accroche des longues doit montrer une scène d'action ou un mystère visuel avant la 10e seconde.",
+      "pour": "architecte",
+      "depuis": "2026-12-20",
+      "source": "stratège (bilan du lundi)"
     }
   ]
 }

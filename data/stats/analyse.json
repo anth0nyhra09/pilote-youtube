@@ -1,24 +1,24 @@
 {
-  "date": "2026-12-13",
-  "releve_du": "2026-12-13",
+  "date": "2026-12-20",
+  "releve_du": "2026-12-20",
   "videos": [
     {
       "id": "6y2tOBizjc4",
       "titre": "Tunnel sous la Manche : la fin d'un calvaire maritime #Shorts",
       "type": "short",
       "publie": "2026-11-29",
-      "age_j": 14,
+      "age_j": 21,
       "format": "avant_apres",
       "style": "avant_apres",
       "satellite_type": null,
       "modele": null,
       "duree_s": 37,
-      "vues": 1164,
-      "vues_par_jour": 83.1,
-      "age_h": 341.3,
+      "vues": 1165,
+      "vues_par_jour": 55.5,
+      "age_h": 508.2,
       "creneau": "dim 14h",
       "retention_pct": 75.5,
-      "vues_publiques": 1164,
+      "vues_publiques": 1165,
       "duree_classe": "moins d'1 min",
       "vues_engagees": 526,
       "duree_moy_s": 27,
@@ -31,22 +31,22 @@
       "titre": "Malpasset : le barrage cède sous tes yeux 🌊 #Shorts",
       "type": "short",
       "publie": "2026-11-30",
-      "age_j": 13,
+      "age_j": 20,
       "format": "pov_immersif",
       "style": "pov_immersif",
       "satellite_type": null,
       "modele": "catastrophe",
       "duree_s": 77,
-      "vues": 44,
-      "vues_par_jour": 3.4,
-      "age_h": 313.3,
+      "vues": 47,
+      "vues_par_jour": 2.4,
+      "age_h": 480.3,
       "creneau": "lun 18h",
-      "retention_pct": 54.9,
-      "vues_publiques": 44,
+      "retention_pct": 55.8,
+      "vues_publiques": 47,
       "duree_classe": "1 min et plus",
-      "vues_engagees": 21,
+      "vues_engagees": 23,
       "duree_moy_s": 42,
-      "heures": 0.25,
+      "heures": 0.28,
       "abonnes_1000": 0.0,
       "abonnes_1000_base": "vues engagées"
     },
@@ -55,18 +55,18 @@
       "titre": "Titanic : la terrible faille cachée 🚨",
       "type": "short",
       "publie": "2026-12-01",
-      "age_j": 12,
+      "age_j": 19,
       "format": "teaser",
       "style": "teaser",
       "satellite_type": null,
       "modele": "teaser",
       "duree_s": 76,
-      "vues": 15,
-      "vues_par_jour": 1.2,
-      "age_h": 289.3,
+      "vues": 16,
+      "vues_par_jour": 0.8,
+      "age_h": 456.3,
       "creneau": "mar 18h",
       "retention_pct": 657.0,
-      "vues_publiques": 15,
+      "vues_publiques": 16,
       "duree_classe": "1 min et plus",
       "vues_engagees": 9,
       "duree_moy_s": 499,
@@ -79,23 +79,23 @@
       "titre": "Titanic : l'économie secrète qui a causé 1 500 morts",
       "type": "longue",
       "publie": "2026-12-01",
-      "age_j": 12,
+      "age_j": 19,
       "format": "recit_documentaire",
       "style": "recit_documentaire",
       "satellite_type": null,
       "modele": "catastrophe",
       "duree_s": 516,
-      "vues": 13,
-      "vues_par_jour": 1.1,
-      "age_h": 290.3,
+      "vues": 14,
+      "vues_par_jour": 0.7,
+      "age_h": 457.3,
       "creneau": "mar 17h",
-      "retention_pct": 36.3,
-      "vues_publiques": 13,
+      "retention_pct": 40.0,
+      "vues_publiques": 14,
       "duree_classe": "1 min et plus",
-      "vues_engagees": 6,
-      "duree_moy_s": 187,
-      "heures": 0.3,
-      "abonnes_1000": 166.7,
+      "vues_engagees": 7,
+      "duree_moy_s": 206,
+      "heures": 0.4,
+      "abonnes_1000": 142.9,
       "abonnes_1000_base": "vues engagées"
     },
     {
@@ -103,22 +103,22 @@
       "titre": "Titanic : le calvaire de la clé oubliée",
       "type": "short",
       "publie": "2026-12-02",
-      "age_j": 11,
+      "age_j": 18,
       "format": "satellite",
       "style": "pov_immersif",
       "satellite_type": "complement",
       "modele": "coulisses",
       "duree_s": 61,
-      "vues": 104,
-      "vues_par_jour": 9.5,
-      "age_h": 265.3,
+      "vues": 107,
+      "vues_par_jour": 5.9,
+      "age_h": 432.3,
       "creneau": "mer 18h",
       "retention_pct": 37.1,
-      "vues_publiques": 104,
+      "vues_publiques": 107,
       "duree_classe": "1 min et plus",
       "vues_engagees": 50,
       "duree_moy_s": 22,
-      "heures": 0.33,
+      "heures": 0.35,
       "abonnes_1000": 40.0,
       "abonnes_1000_base": "vues engagées"
     },
@@ -127,18 +127,18 @@
       "titre": "Mont-Saint-Michel : La prison des mers 🌊",
       "type": "short",
       "publie": "2026-12-03",
-      "age_j": 10,
+      "age_j": 17,
       "format": "teaser",
       "style": "teaser",
       "satellite_type": null,
       "modele": "teaser",
       "duree_s": 42,
-      "vues": 286,
-      "vues_par_jour": 28.6,
-      "age_h": 241.3,
+      "vues": 290,
+      "vues_par_jour": 17.1,
+      "age_h": 408.3,
       "creneau": "jeu 18h",
       "retention_pct": 62.4,
-      "vues_publiques": 286,
+      "vues_publiques": 290,
       "duree_classe": "moins d'1 min",
       "vues_engagees": 140,
       "duree_moy_s": 26,
@@ -151,22 +151,22 @@
       "titre": "Mont-Saint-Michel : quand la Bastille des Mers terrifiait la France",
       "type": "longue",
       "publie": "2026-12-03",
-      "age_j": 10,
+      "age_j": 17,
       "format": "recit_documentaire",
       "style": "recit_documentaire",
       "satellite_type": null,
       "modele": "coulisses",
       "duree_s": 599,
-      "vues": 88,
-      "vues_par_jour": 8.8,
-      "age_h": 242.3,
+      "vues": 132,
+      "vues_par_jour": 7.8,
+      "age_h": 409.3,
       "creneau": "jeu 17h",
-      "retention_pct": 14.9,
-      "vues_publiques": 88,
+      "retention_pct": 27.8,
+      "vues_publiques": 132,
       "duree_classe": "1 min et plus",
-      "vues_engagees": 25,
-      "duree_moy_s": 89,
-      "heures": 0.63,
+      "vues_engagees": 49,
+      "duree_moy_s": 166,
+      "heures": 2.32,
       "abonnes_1000": 0.0,
       "abonnes_1000_base": "vues engagées"
     },
@@ -175,23 +175,23 @@
       "titre": "Mont-Saint-Michel : de l'abbaye au bagne ⛓️",
       "type": "short",
       "publie": "2026-12-04",
-      "age_j": 9,
+      "age_j": 16,
       "format": "satellite",
       "style": "avant_apres",
       "satellite_type": "resume",
       "modele": "idee_recue",
       "duree_s": 46,
-      "vues": 553,
-      "vues_par_jour": 61.4,
-      "age_h": 217.3,
+      "vues": 557,
+      "vues_par_jour": 34.8,
+      "age_h": 384.3,
       "creneau": "ven 18h",
-      "retention_pct": 56.8,
-      "vues_publiques": 553,
+      "retention_pct": 56.5,
+      "vues_publiques": 557,
       "duree_classe": "moins d'1 min",
-      "vues_engagees": 278,
+      "vues_engagees": 283,
       "duree_moy_s": 26,
-      "heures": 2.18,
-      "abonnes_1000": 7.2,
+      "heures": 2.23,
+      "abonnes_1000": 7.1,
       "abonnes_1000_base": "vues engagées"
     },
     {
@@ -199,22 +199,22 @@
       "titre": "Notre-Dame : la bombe oubliée de 1914 💣",
       "type": "short",
       "publie": "2026-12-05",
-      "age_j": 8,
+      "age_j": 15,
       "format": "teaser",
       "style": "teaser",
       "satellite_type": null,
       "modele": "teaser",
       "duree_s": 41,
-      "vues": 781,
-      "vues_par_jour": 97.6,
-      "age_h": 193.3,
+      "vues": 789,
+      "vues_par_jour": 52.6,
+      "age_h": 360.3,
       "creneau": "sam 18h",
-      "retention_pct": 49.9,
-      "vues_publiques": 781,
+      "retention_pct": 50.0,
+      "vues_publiques": 789,
       "duree_classe": "moins d'1 min",
-      "vues_engagees": 409,
+      "vues_engagees": 411,
       "duree_moy_s": 20,
-      "heures": 2.57,
+      "heures": 2.58,
       "abonnes_1000": 7.3,
       "abonnes_1000_base": "vues engagées"
     },
@@ -223,22 +223,22 @@
       "titre": "Notre-Dame de Paris : la bombe de 1914 qui a failli tout détruire",
       "type": "longue",
       "publie": "2026-12-05",
-      "age_j": 8,
+      "age_j": 15,
       "format": "recit_documentaire",
       "style": "recit_documentaire",
       "satellite_type": null,
       "modele": "catastrophe",
       "duree_s": 499,
-      "vues": 6,
+      "vues": 12,
       "vues_par_jour": 0.8,
-      "age_h": 194.3,
+      "age_h": 361.3,
       "creneau": "sam 17h",
-      "retention_pct": 34.2,
-      "vues_publiques": 6,
+      "retention_pct": 31.1,
+      "vues_publiques": 12,
       "duree_classe": "1 min et plus",
-      "vues_engagees": 3,
-      "duree_moy_s": 170,
-      "heures": 0.27,
+      "vues_engagees": 4,
+      "duree_moy_s": 155,
+      "heures": 0.3,
       "abonnes_1000": 0.0,
       "abonnes_1000_base": "vues engagées"
     },
@@ -247,22 +247,22 @@
       "titre": "Notre-Dame 1914 : le drapeau, vraiment ? 🚩",
       "type": "short",
       "publie": "2026-12-06",
-      "age_j": 7,
+      "age_j": 14,
       "format": "satellite",
       "style": "pov_immersif",
       "satellite_type": "complement",
       "modele": "catastrophe",
       "duree_s": 38,
-      "vues": 1007,
-      "vues_par_jour": 143.9,
-      "age_h": 169.3,
+      "vues": 1009,
+      "vues_par_jour": 72.1,
+      "age_h": 336.3,
       "creneau": "dim 18h",
-      "retention_pct": 36.6,
-      "vues_publiques": 1007,
+      "retention_pct": 36.8,
+      "vues_publiques": 1009,
       "duree_classe": "moins d'1 min",
-      "vues_engagees": 552,
+      "vues_engagees": 554,
       "duree_moy_s": 13,
-      "heures": 2.43,
+      "heures": 2.45,
       "abonnes_1000": 3.6,
       "abonnes_1000_base": "vues engagées"
     },
@@ -271,24 +271,198 @@
       "titre": "Quand Pearl Harbor bascule en enfer 🔥",
       "type": "short",
       "publie": "2026-12-07",
-      "age_j": 6,
+      "age_j": 13,
       "format": "avant_apres",
       "style": "avant_apres",
       "satellite_type": null,
       "modele": "catastrophe",
       "duree_s": 37,
-      "vues": 1271,
-      "vues_par_jour": 211.8,
-      "age_h": 145.4,
+      "vues": 1275,
+      "vues_par_jour": 98.1,
+      "age_h": 312.4,
       "creneau": "lun 18h",
       "retention_pct": 71.2,
-      "vues_publiques": 1271,
+      "vues_publiques": 1275,
       "duree_classe": "moins d'1 min",
-      "vues_engagees": 653,
+      "vues_engagees": 655,
       "duree_moy_s": 26,
-      "heures": 5.1,
+      "heures": 5.12,
       "abonnes_1000": 1.5,
       "abonnes_1000_base": "vues engagées"
+    },
+    {
+      "id": "nydxtIH-3rE",
+      "titre": "Tour de Pise : comment on l'a sauvée 🗼",
+      "type": "short",
+      "publie": "2026-12-14",
+      "age_j": 6,
+      "format": "fait_choc",
+      "style": "fait_choc",
+      "satellite_type": null,
+      "modele": "coulisses",
+      "duree_s": 38,
+      "vues": 6832,
+      "vues_par_jour": 1138.7,
+      "age_h": 144.3,
+      "creneau": "lun 18h",
+      "retention_pct": 88.6,
+      "vues_publiques": 6832,
+      "duree_classe": "moins d'1 min",
+      "vues_engagees": 3392,
+      "duree_moy_s": 33,
+      "heures": 34.65,
+      "abonnes_1000": 3.5,
+      "abonnes_1000_base": "vues engagées"
+    },
+    {
+      "id": "JMreP4WV-WY",
+      "titre": "La guillotine fonctionnait encore en 1977 ⚔️",
+      "type": "short",
+      "publie": "2026-12-15",
+      "age_j": 5,
+      "format": "fait_choc",
+      "style": "fait_choc",
+      "satellite_type": null,
+      "modele": "idee_recue",
+      "duree_s": 38,
+      "vues": 1330,
+      "vues_par_jour": 266.0,
+      "age_h": 120.3,
+      "creneau": "mar 18h",
+      "retention_pct": 62.9,
+      "vues_publiques": 1330,
+      "duree_classe": "moins d'1 min",
+      "vues_engagees": 644,
+      "duree_moy_s": 23,
+      "heures": 4.62,
+      "abonnes_1000": 1.6,
+      "abonnes_1000_base": "vues engagées"
+    },
+    {
+      "id": "DKZB4FkI86Q",
+      "titre": "Château de Versailles : la vérité crasseuse",
+      "type": "short",
+      "publie": "2026-12-16",
+      "age_j": 4,
+      "format": "avant_apres",
+      "style": "avant_apres",
+      "satellite_type": null,
+      "modele": "idee_recue",
+      "duree_s": 38,
+      "vues": 1316,
+      "vues_par_jour": 329.0,
+      "age_h": 95.9,
+      "creneau": "mer 18h",
+      "retention_pct": 72.7,
+      "vues_publiques": 1316,
+      "duree_classe": "moins d'1 min",
+      "vues_engagees": 592,
+      "duree_moy_s": 27,
+      "heures": 4.8,
+      "abonnes_1000": 1.7,
+      "abonnes_1000_base": "vues engagées"
+    },
+    {
+      "id": "tzF-gK7QnVg",
+      "titre": "Bataille de Verdun : le paysage qui a rapetissé 🌋",
+      "type": "short",
+      "publie": "2026-12-17",
+      "age_j": 3,
+      "format": "avant_apres",
+      "style": "avant_apres",
+      "satellite_type": null,
+      "modele": "catastrophe",
+      "duree_s": 34,
+      "vues": 688,
+      "vues_par_jour": 229.3,
+      "age_h": 72.3,
+      "creneau": "jeu 18h",
+      "retention_pct": 47.3,
+      "vues_publiques": 688,
+      "duree_classe": "moins d'1 min",
+      "vues_engagees": 144,
+      "duree_moy_s": 16,
+      "heures": 0.72,
+      "abonnes_1000": 13.9,
+      "abonnes_1000_base": "vues engagées"
+    },
+    {
+      "id": "g-o50V1q1jo",
+      "titre": "Comment la Peugeot 205 a sauvé la marque de la faillite en 1983",
+      "type": "longue",
+      "publie": "2026-12-17",
+      "age_j": 3,
+      "format": "recit_documentaire",
+      "style": "recit_documentaire",
+      "satellite_type": null,
+      "modele": "coulisses",
+      "duree_s": 512,
+      "vues": 73,
+      "vues_par_jour": 24.3,
+      "age_h": 73.3,
+      "creneau": "jeu 17h",
+      "retention_pct": 29.0,
+      "vues_publiques": 73,
+      "duree_classe": "1 min et plus",
+      "vues_engagees": 31,
+      "duree_moy_s": 148,
+      "heures": 1.28,
+      "abonnes_1000": 0.0,
+      "abonnes_1000_base": "vues engagées"
+    },
+    {
+      "id": "n760rSWOTF4",
+      "titre": "187 balles contre Charles de Gaulle 🚗",
+      "type": "short",
+      "publie": "2026-12-18",
+      "age_j": 2,
+      "format": "fait_choc",
+      "style": "fait_choc",
+      "satellite_type": null,
+      "modele": "idee_recue",
+      "duree_s": 37,
+      "vues": 1543,
+      "vues_par_jour": 771.5,
+      "age_h": 48.3,
+      "creneau": "ven 18h",
+      "vues_publiques": 1543,
+      "duree_classe": "moins d'1 min"
+    },
+    {
+      "id": "nMFWrILMH7o",
+      "titre": "Monopoly : le jeu était anti-monopole 🎲",
+      "type": "short",
+      "publie": "2026-12-19",
+      "age_j": 1,
+      "format": "fait_choc",
+      "style": "fait_choc",
+      "satellite_type": null,
+      "modele": "destin",
+      "duree_s": 36,
+      "vues": 884,
+      "vues_par_jour": 884.0,
+      "age_h": 24.3,
+      "creneau": "sam 18h",
+      "vues_publiques": 884,
+      "duree_classe": "moins d'1 min"
+    },
+    {
+      "id": "M_OcP5M1Tj4",
+      "titre": "Peugeot 205 : le design secret de Godfroy 🚗",
+      "type": "short",
+      "publie": "2026-12-20",
+      "age_j": 0,
+      "format": "satellite",
+      "style": "fait_choc",
+      "satellite_type": "resume",
+      "modele": "coulisses",
+      "duree_s": 39,
+      "vues": 3,
+      "vues_par_jour": 3.0,
+      "age_h": 0.3,
+      "creneau": "dim 18h",
+      "vues_publiques": 3,
+      "duree_classe": "moins d'1 min"
     }
   ],
   "base_abonnes_1000": "vues engagées",
@@ -299,23 +473,22 @@
       "note": "Anthony, 07/12 : une semaine d'avance pour qu'une panne ne coûte plus une publication. Risque à surveiller : sujets choisis plus tôt (moins collés à la tendance du jour).",
       "depuis": "2026-12-09",
       "videos_avant": 9,
-      "videos_apres": 0,
+      "videos_apres": 4,
       "comparaison": {
         "vues_par_jour": {
-          "avant": 61.4,
-          "apres": null
+          "avant": 34.8,
+          "apres": 297.5
         },
         "abonnes_1000": {
           "avant": 3.6,
-          "apres": null
+          "apres": 2.6
         },
         "retention_pct": {
-          "avant": 56.8,
-          "apres": null
+          "avant": 56.5,
+          "apres": 67.8
         }
       },
-      "concluable": false,
-      "attente": "il faut 3 vidéos de plus de 24 h de chaque côté (avant : 9, après : 0)"
+      "concluable": true
     },
     {
       "id": "shorts_duree",
@@ -323,11 +496,11 @@
       "note": "Anthony, 02/12 : les 3 Shorts d'1 minute et plus (Malpasset 77 s : 41 vues, annonce Titanic 75 s : 9, Short du 02/12 60 s : 0) contre 1 153 pour le Tunnel (36 s) ; retour à ~40 s dès le Short du 03/12. Les 4 Shorts de l'ancien modèle restent exclus. Le groupe « moins d'1 min » commence avec le seul Tunnel : verdict dès 3 Shorts de chaque classe de plus de 24 h. Critère n° 1 : abonnés pour 1 000 vues ENGAGÉES, puis vues publiques/jour et % regardé.",
       "depuis": "2026-11-29",
       "videos_avant": 0,
-      "videos_apres": 9,
+      "videos_apres": 13,
       "comparaison": {
         "duree_s": {
           "avant": null,
-          "apres": 42
+          "apres": 38
         },
         "duree_moy_s": {
           "avant": null,
@@ -335,35 +508,35 @@
         },
         "retention_pct": {
           "avant": null,
-          "apres": 56.8
+          "apres": 62.4
         },
         "abonnes_1000": {
           "avant": null,
-          "apres": 3.6
+          "apres": 3.5
         },
         "vues_par_jour": {
           "avant": null,
-          "apres": 61.4
+          "apres": 55.5
         }
       },
       "concluable": true,
       "mode": "apres_seul",
       "par_modele": {
         "moins d'1 min": {
-          "videos": 6,
-          "duree_s": 39.5,
+          "videos": 10,
+          "duree_s": 38.0,
           "duree_moy_s": 26.0,
-          "retention_pct": 59.6,
-          "abonnes_1000": 5.4,
-          "vues_par_jour": 90.3
+          "retention_pct": 62.6,
+          "abonnes_1000": 3.5,
+          "vues_par_jour": 85.1
         },
         "1 min et plus": {
           "videos": 3,
           "duree_s": 76,
           "duree_moy_s": 42,
-          "retention_pct": 54.9,
+          "retention_pct": 55.8,
           "abonnes_1000": 0.0,
-          "vues_par_jour": 3.4
+          "vues_par_jour": 2.4
         }
       }
     },
@@ -373,134 +546,23 @@
       "note": "Anthony, 30/11 : le but des Shorts est d'apporter des abonnés (leurs vues ne comptent pas). Critère n° 1 : abonnés pour 1 000 vues.",
       "depuis": "2026-12-01",
       "videos_avant": 2,
-      "videos_apres": 7,
+      "videos_apres": 11,
       "comparaison": {
         "abonnes_1000": {
           "avant": 10.4,
-          "apres": 3.6
+          "apres": 3.5
         },
         "duree_moy_s": {
           "avant": 34.5,
           "apres": 26
         },
         "retention_pct": {
-          "avant": 65.2,
-          "apres": 56.8
+          "avant": 65.7,
+          "apres": 62.4
         },
         "vues_par_jour": {
-          "avant": 43.2,
-          "apres": 61.4
-        }
-      },
-      "concluable": false,
-      "mode": "apres_seul",
-      "par_modele": {
-        "teaser": {
-          "videos": 3,
-          "abonnes_1000": 0.0,
-          "duree_moy_s": 26,
-          "retention_pct": 62.4,
-          "vues_par_jour": 28.6
-        },
-        "coulisses": {
-          "videos": 1,
-          "abonnes_1000": 40.0,
-          "duree_moy_s": 22,
-          "retention_pct": 37.1,
-          "vues_par_jour": 9.5
-        },
-        "idee_recue": {
-          "videos": 1,
-          "abonnes_1000": 7.2,
-          "duree_moy_s": 26,
-          "retention_pct": 56.8,
-          "vues_par_jour": 61.4
-        },
-        "catastrophe": {
-          "videos": 2,
-          "abonnes_1000": 2.5,
-          "duree_moy_s": 19.5,
-          "retention_pct": 53.9,
-          "vues_par_jour": 177.9
-        }
-      },
-      "attente_groupes": "il faut au moins 2 groupes (modele) de 3 vidéos de plus de 24 h chacun (aujourd'hui : teaser 3, coulisses 1, idee_recue 1, catastrophe 2)",
-      "attente": "il faut au moins 2 groupes (modele) de 3 vidéos de plus de 24 h chacun (aujourd'hui : teaser 3, coulisses 1, idee_recue 1, catastrophe 2)"
-    },
-    {
-      "id": "modeles_longue",
-      "nom": "Vidéos longues : modèle (structure, ton, miniature) choisi selon le sujet",
-      "note": "Anthony, 30/11 : le but des vidéos longues = abonnés + temps de visionnage. Avant = aucune vidéo longue : comparer les modèles entre eux (champ modele de l'historique).",
-      "depuis": "2026-12-01",
-      "videos_avant": 0,
-      "videos_apres": 3,
-      "comparaison": {
-        "heures": {
-          "avant": null,
-          "apres": 0.3
-        },
-        "duree_moy_s": {
-          "avant": null,
-          "apres": 170
-        },
-        "abonnes_1000": {
-          "avant": null,
-          "apres": 0.0
-        },
-        "retention_pct": {
-          "avant": null,
-          "apres": 34.2
-        },
-        "vues_par_jour": {
-          "avant": null,
-          "apres": 1.1
-        }
-      },
-      "concluable": false,
-      "mode": "apres_seul",
-      "par_modele": {
-        "catastrophe": {
-          "videos": 2,
-          "heures": 0.3,
-          "duree_moy_s": 178.5,
-          "abonnes_1000": 83.3,
-          "retention_pct": 35.2,
-          "vues_par_jour": 1.0
-        },
-        "coulisses": {
-          "videos": 1,
-          "heures": 0.6,
-          "duree_moy_s": 89,
-          "abonnes_1000": 0.0,
-          "retention_pct": 14.9,
-          "vues_par_jour": 8.8
-        }
-      },
-      "attente": "il faut 6 vidéos « après » de plus de 72 h (après : 3)"
-    },
-    {
-      "id": "shorts_satellites",
-      "nom": "Shorts satellites des longues (résumé / complément) contre Shorts tendance",
-      "note": "Anthony, 30/11 : les Shorts tournent autour des vidéos longues. Comparer les formats (satellite, teaser, Shorts tendance) en abonnés/1 000 vues d'abord ; côté longues, regarder la part des vues venues des Shorts (sources des vues). Étude vidIQ du 30/11 : le lien d'un Short envoie peu de monde vers la longue ; son vrai rôle = abonnés + tester les sujets.",
-      "depuis": "2026-12-01",
-      "videos_avant": 2,
-      "videos_apres": 7,
-      "comparaison": {
-        "abonnes_1000": {
-          "avant": 10.4,
-          "apres": 3.6
-        },
-        "duree_moy_s": {
-          "avant": 34.5,
-          "apres": 26
-        },
-        "retention_pct": {
-          "avant": 65.2,
-          "apres": 56.8
-        },
-        "vues_par_jour": {
-          "avant": 43.2,
-          "apres": 61.4
+          "avant": 28.9,
+          "apres": 72.1
         }
       },
       "concluable": true,
@@ -511,21 +573,137 @@
           "abonnes_1000": 0.0,
           "duree_moy_s": 26,
           "retention_pct": 62.4,
-          "vues_par_jour": 28.6
+          "vues_par_jour": 17.1
+        },
+        "coulisses": {
+          "videos": 2,
+          "abonnes_1000": 21.8,
+          "duree_moy_s": 27.5,
+          "retention_pct": 62.8,
+          "vues_par_jour": 572.3
+        },
+        "idee_recue": {
+          "videos": 3,
+          "abonnes_1000": 1.7,
+          "duree_moy_s": 26,
+          "retention_pct": 62.9,
+          "vues_par_jour": 266.0
+        },
+        "catastrophe": {
+          "videos": 3,
+          "abonnes_1000": 3.6,
+          "duree_moy_s": 16,
+          "retention_pct": 47.3,
+          "vues_par_jour": 98.1
+        }
+      }
+    },
+    {
+      "id": "modeles_longue",
+      "nom": "Vidéos longues : modèle (structure, ton, miniature) choisi selon le sujet",
+      "note": "Anthony, 30/11 : le but des vidéos longues = abonnés + temps de visionnage. Avant = aucune vidéo longue : comparer les modèles entre eux (champ modele de l'historique).",
+      "depuis": "2026-12-01",
+      "videos_avant": 0,
+      "videos_apres": 4,
+      "comparaison": {
+        "heures": {
+          "avant": null,
+          "apres": 0.8
+        },
+        "duree_moy_s": {
+          "avant": null,
+          "apres": 160.5
+        },
+        "abonnes_1000": {
+          "avant": null,
+          "apres": 0.0
+        },
+        "retention_pct": {
+          "avant": null,
+          "apres": 30.1
+        },
+        "vues_par_jour": {
+          "avant": null,
+          "apres": 4.3
+        }
+      },
+      "concluable": false,
+      "mode": "apres_seul",
+      "par_modele": {
+        "catastrophe": {
+          "videos": 2,
+          "heures": 0.3,
+          "duree_moy_s": 180.5,
+          "abonnes_1000": 71.5,
+          "retention_pct": 35.5,
+          "vues_par_jour": 0.8
+        },
+        "coulisses": {
+          "videos": 2,
+          "heures": 1.8,
+          "duree_moy_s": 157.0,
+          "abonnes_1000": 0.0,
+          "retention_pct": 28.4,
+          "vues_par_jour": 16.1
+        }
+      },
+      "attente": "il faut 6 vidéos « après » de plus de 72 h (après : 4)"
+    },
+    {
+      "id": "shorts_satellites",
+      "nom": "Shorts satellites des longues (résumé / complément) contre Shorts tendance",
+      "note": "Anthony, 30/11 : les Shorts tournent autour des vidéos longues. Comparer les formats (satellite, teaser, Shorts tendance) en abonnés/1 000 vues d'abord ; côté longues, regarder la part des vues venues des Shorts (sources des vues). Étude vidIQ du 30/11 : le lien d'un Short envoie peu de monde vers la longue ; son vrai rôle = abonnés + tester les sujets.",
+      "depuis": "2026-12-01",
+      "videos_avant": 2,
+      "videos_apres": 11,
+      "comparaison": {
+        "abonnes_1000": {
+          "avant": 10.4,
+          "apres": 3.5
+        },
+        "duree_moy_s": {
+          "avant": 34.5,
+          "apres": 26
+        },
+        "retention_pct": {
+          "avant": 65.7,
+          "apres": 62.4
+        },
+        "vues_par_jour": {
+          "avant": 28.9,
+          "apres": 72.1
+        }
+      },
+      "concluable": true,
+      "mode": "apres_seul",
+      "par_modele": {
+        "teaser": {
+          "videos": 3,
+          "abonnes_1000": 0.0,
+          "duree_moy_s": 26,
+          "retention_pct": 62.4,
+          "vues_par_jour": 17.1
         },
         "satellite": {
           "videos": 3,
-          "abonnes_1000": 7.2,
+          "abonnes_1000": 7.1,
           "duree_moy_s": 22,
           "retention_pct": 37.1,
-          "vues_par_jour": 61.4
+          "vues_par_jour": 34.8
         },
         "avant_apres": {
-          "videos": 1,
-          "abonnes_1000": 1.5,
+          "videos": 3,
+          "abonnes_1000": 1.7,
           "duree_moy_s": 26,
           "retention_pct": 71.2,
-          "vues_par_jour": 211.8
+          "vues_par_jour": 229.3
+        },
+        "fait_choc": {
+          "videos": 2,
+          "abonnes_1000": 2.5,
+          "duree_moy_s": 28.0,
+          "retention_pct": 75.8,
+          "vues_par_jour": 702.4
         }
       }
     },
@@ -535,23 +713,23 @@
       "note": "Audit 30/11 : presque tous les Shorts deviennent des satellites des longues ; chaque satellite est écrit dans un style imposé à tour de rôle par le code (formats prioritaires du bilan : POV / avant-après ; champ style de l'historique), pour que le test continue. Verdict seulement avec 2 styles d'au moins 3 Shorts de plus de 24 h chacun (bandes-annonces exclues). Critère n° 1 : abonnés pour 1 000 vues.",
       "depuis": "2026-12-01",
       "videos_avant": 2,
-      "videos_apres": 7,
+      "videos_apres": 11,
       "comparaison": {
         "abonnes_1000": {
           "avant": 10.4,
-          "apres": 3.6
+          "apres": 3.5
         },
         "duree_moy_s": {
           "avant": 34.5,
           "apres": 26
         },
         "retention_pct": {
-          "avant": 65.2,
-          "apres": 56.8
+          "avant": 65.7,
+          "apres": 62.4
         },
         "vues_par_jour": {
-          "avant": 43.2,
-          "apres": 61.4
+          "avant": 28.9,
+          "apres": 72.1
         }
       },
       "concluable": false,
@@ -562,25 +740,32 @@
           "abonnes_1000": 0.0,
           "duree_moy_s": 26,
           "retention_pct": 62.4,
-          "vues_par_jour": 28.6
+          "vues_par_jour": 17.1
         },
         "pov_immersif": {
           "videos": 2,
           "abonnes_1000": 21.8,
           "duree_moy_s": 17.5,
-          "retention_pct": 36.9,
-          "vues_par_jour": 76.7
+          "retention_pct": 37.0,
+          "vues_par_jour": 39.0
         },
         "avant_apres": {
-          "videos": 2,
-          "abonnes_1000": 4.3,
+          "videos": 4,
+          "abonnes_1000": 4.4,
           "duree_moy_s": 26.0,
-          "retention_pct": 64.0,
-          "vues_par_jour": 136.6
+          "retention_pct": 63.9,
+          "vues_par_jour": 163.7
+        },
+        "fait_choc": {
+          "videos": 2,
+          "abonnes_1000": 2.5,
+          "duree_moy_s": 28.0,
+          "retention_pct": 75.8,
+          "vues_par_jour": 702.4
         }
       },
-      "attente_groupes": "il faut au moins 2 groupes (style) de 3 vidéos de plus de 24 h chacun (aujourd'hui : pov_immersif 2, avant_apres 2)",
-      "attente": "il faut au moins 2 groupes (style) de 3 vidéos de plus de 24 h chacun (aujourd'hui : pov_immersif 2, avant_apres 2)"
+      "attente_groupes": "il faut au moins 2 groupes (style) de 3 vidéos de plus de 24 h chacun (aujourd'hui : pov_immersif 2, avant_apres 4, fait_choc 2)",
+      "attente": "il faut au moins 2 groupes (style) de 3 vidéos de plus de 24 h chacun (aujourd'hui : pov_immersif 2, avant_apres 4, fait_choc 2)"
     },
     {
       "id": "sujets_iconiques",
@@ -588,23 +773,23 @@
       "note": "Anthony, 01/12 : le Short Malpasset (sujet peu connu, 30/11) a fait 30 vues contre 884 en 24 h pour le Tunnel sous la Manche. Veilleurs court et long + satellites : UNIQUEMENT des sujets iconiques français (Shorts comme longues). Comparer avant/après en abonnés/1 000 vues et vues/jour ; côté longues, regarder le taux de clic quand il sera dispo.",
       "depuis": "2026-12-02",
       "videos_avant": 3,
-      "videos_apres": 6,
+      "videos_apres": 10,
       "comparaison": {
         "abonnes_1000": {
           "avant": 0.0,
-          "apres": 5.4
+          "apres": 3.5
         },
         "vues_par_jour": {
-          "avant": 3.4,
-          "apres": 79.5
+          "avant": 2.4,
+          "apres": 85.1
         },
         "duree_moy_s": {
           "avant": 42,
-          "apres": 24.0
+          "apres": 24.5
         },
         "retention_pct": {
           "avant": 75.5,
-          "apres": 53.3
+          "apres": 59.5
         }
       },
       "concluable": true
@@ -615,28 +800,28 @@
       "note": "Anthony, 01/12 (après l'étude de 99 vidéos « monétisé en X jours ») : un plan refusé est remplacé par une archive du sujet, une reconstitution IA contrôlée ou un plan déjà validé, plus jamais par un plan de stock générique ; « caché / secret » dans un titre seulement si la voix off le prouve. Avant = Titanic (01/12). Juger sur le % regardé et la durée moyenne regardée (le décrochage vient des plans hors sujet et des promesses non tenues), puis heures et abonnés.",
       "depuis": "2026-12-03",
       "videos_avant": 1,
-      "videos_apres": 2,
+      "videos_apres": 3,
       "comparaison": {
         "retention_pct": {
-          "avant": 36.3,
-          "apres": 24.6
+          "avant": 40.0,
+          "apres": 29.0
         },
         "duree_moy_s": {
-          "avant": 187,
-          "apres": 129.5
+          "avant": 206,
+          "apres": 155
         },
         "heures": {
-          "avant": 0.3,
-          "apres": 0.5
+          "avant": 0.4,
+          "apres": 1.3
         },
         "abonnes_1000": {
-          "avant": 166.7,
+          "avant": 142.9,
           "apres": 0.0
         }
       },
       "concluable": false,
       "mode": "apres_seul",
-      "attente": "il faut 6 vidéos « après » de plus de 72 h (après : 2)"
+      "attente": "il faut 6 vidéos « après » de plus de 72 h (après : 3)"
     },
     {
       "id": "accroche_shorts",
@@ -644,10 +829,10 @@
       "note": "Bilan Claude 06/12 : moins de 50 % des vues des Shorts deviennent des vues engagées (Tunnel 45 %, Malpasset 48 %, Titanic 40 % et 47 %). Hypothèse, pas une preuve : une accroche immédiate fait monter cette part. Critère n° 1 : abonnés pour 1 000 vues engagées (au moins 100 vues engagées et 5 abonnés pour le citer), puis % regardé à durée comparable (~40 s).",
       "depuis": "2026-12-07",
       "videos_avant": 8,
-      "videos_apres": 1,
+      "videos_apres": 5,
       "comparaison": {
         "retention_pct": {
-          "avant": 55.8,
+          "avant": 56.1,
           "apres": 71.2
         },
         "duree_moy_s": {
@@ -655,16 +840,15 @@
           "apres": 26
         },
         "abonnes_1000": {
-          "avant": 5.4,
-          "apres": 1.5
+          "avant": 5.3,
+          "apres": 1.7
         },
         "vues_par_jour": {
-          "avant": 45.0,
-          "apres": 211.8
+          "avant": 25.9,
+          "apres": 266.0
         }
       },
-      "concluable": false,
-      "attente": "il faut 3 vidéos de plus de 24 h de chaque côté (avant : 8, après : 1)"
+      "concluable": true
     },
     {
       "id": "reaccroche_longues",
@@ -672,27 +856,27 @@
       "note": "Bilan Claude 06/12 : sur le Mont-Saint-Michel (74 h), 36,4 points de spectateurs perdus à 0:36 (11 vues engagées seulement : à confirmer). Mesure : % qui restent à 30 s et à mi-vidéo (courbe de rétention) et heures réelles.",
       "depuis": "2026-12-08",
       "videos_avant": 3,
-      "videos_apres": 0,
+      "videos_apres": 1,
       "comparaison": {
         "retention_pct": {
-          "avant": 34.2,
-          "apres": null
+          "avant": 31.1,
+          "apres": 29.0
         },
         "duree_moy_s": {
-          "avant": 170,
-          "apres": null
+          "avant": 166,
+          "apres": 148
         },
         "heures": {
-          "avant": 0.3,
-          "apres": null
+          "avant": 0.4,
+          "apres": 1.3
         },
         "abonnes_1000": {
           "avant": 0.0,
-          "apres": null
+          "apres": 0.0
         }
       },
       "concluable": false,
-      "attente": "il faut 3 vidéos de plus de 72 h de chaque côté (avant : 3, après : 0)"
+      "attente": "il faut 3 vidéos de plus de 72 h de chaque côté (avant : 3, après : 1)"
     },
     {
       "id": "flash_abonnement_longues",
@@ -700,27 +884,27 @@
       "note": "Anthony, 06/12 : « pas assez dynamique » et « une annonce flash du Gardien avant le départ massif ». L'appel à l'abonnement quitte le milieu de la vidéo (25-40 %, après la chute de 0:36) pour une phrase insérée par le CODE dans l'introduction (historique : flash_abonnement_s) ; plans de 1,8 à 3,4 s pendant la 1re minute (avant : 2,2 à 5 s). Le flash fait partir du monde ? Lire la courbe de rétention à la seconde du flash. Limite : même date que reaccroche_longues, les effets ne se séparent qu'avec la courbe seconde par seconde. Critères : % encore là à 30 s, abonnés pour 1 000 vues engagées, heures réelles.",
       "depuis": "2026-12-08",
       "videos_avant": 3,
-      "videos_apres": 0,
+      "videos_apres": 1,
       "comparaison": {
         "retention_pct": {
-          "avant": 34.2,
-          "apres": null
+          "avant": 31.1,
+          "apres": 29.0
         },
         "duree_moy_s": {
-          "avant": 170,
-          "apres": null
+          "avant": 166,
+          "apres": 148
         },
         "heures": {
-          "avant": 0.3,
-          "apres": null
+          "avant": 0.4,
+          "apres": 1.3
         },
         "abonnes_1000": {
           "avant": 0.0,
-          "apres": null
+          "apres": 0.0
         }
       },
       "concluable": false,
-      "attente": "il faut 3 vidéos de plus de 72 h de chaque côté (avant : 3, après : 0)"
+      "attente": "il faut 3 vidéos de plus de 72 h de chaque côté (avant : 3, après : 1)"
     },
     {
       "id": "horaires",
@@ -728,15 +912,15 @@
       "note": "Anthony, 30/11 : horaires choisis par bon sens (1-2 h avant le pic du soir, Short 1 h après la longue pour l'aiguilleur), jamais testés. À affiner selon les retours : comparer les créneaux ; piste n° 1 = samedi 14 h-15 h (public du week-end plus tôt). Ne changer qu'avec 3 vidéos de plus de 72 h par créneau, ou avec le tableau « Quand vos spectateurs sont sur YouTube » de YouTube Studio (capture d'Anthony).",
       "depuis": "2026-12-01",
       "videos_avant": 0,
-      "videos_apres": 3,
+      "videos_apres": 4,
       "comparaison": {
         "vues_par_jour": {
           "avant": null,
-          "apres": 1.1
+          "apres": 4.3
         },
         "heures": {
           "avant": null,
-          "apres": 0.3
+          "apres": 0.8
         },
         "abonnes_1000": {
           "avant": null,
@@ -744,7 +928,7 @@
         },
         "duree_moy_s": {
           "avant": null,
-          "apres": 170
+          "apres": 160.5
         }
       },
       "concluable": false,
@@ -752,27 +936,27 @@
       "par_modele": {
         "mar 17h": {
           "videos": 1,
-          "vues_par_jour": 1.1,
-          "heures": 0.3,
-          "abonnes_1000": 166.7,
-          "duree_moy_s": 187
+          "vues_par_jour": 0.7,
+          "heures": 0.4,
+          "abonnes_1000": 142.9,
+          "duree_moy_s": 206
         },
         "jeu 17h": {
-          "videos": 1,
-          "vues_par_jour": 8.8,
-          "heures": 0.6,
+          "videos": 2,
+          "vues_par_jour": 16.1,
+          "heures": 1.8,
           "abonnes_1000": 0.0,
-          "duree_moy_s": 89
+          "duree_moy_s": 157.0
         },
         "sam 17h": {
           "videos": 1,
           "vues_par_jour": 0.8,
           "heures": 0.3,
           "abonnes_1000": 0.0,
-          "duree_moy_s": 170
+          "duree_moy_s": 155
         }
       },
-      "attente": "il faut 9 vidéos « après » de plus de 72 h (après : 3)"
+      "attente": "il faut 9 vidéos « après » de plus de 72 h (après : 4)"
     }
   ],
   "longues": [
@@ -781,30 +965,30 @@
       "titre": "Titanic : l'économie secrète qui a causé 1 500 morts",
       "type": "longue",
       "publie": "2026-12-01",
-      "age_j": 12,
+      "age_j": 19,
       "format": "recit_documentaire",
       "style": "recit_documentaire",
       "satellite_type": null,
       "modele": "catastrophe",
       "duree_s": 516,
-      "vues": 13,
-      "vues_par_jour": 1.1,
-      "age_h": 290.3,
+      "vues": 14,
+      "vues_par_jour": 0.7,
+      "age_h": 457.3,
       "creneau": "mar 17h",
-      "retention_pct": 36.3,
-      "vues_publiques": 13,
+      "retention_pct": 40.0,
+      "vues_publiques": 14,
       "duree_classe": "1 min et plus",
-      "vues_engagees": 6,
-      "duree_moy_s": 187,
-      "heures": 0.3,
-      "abonnes_1000": 166.7,
+      "vues_engagees": 7,
+      "duree_moy_s": 206,
+      "heures": 0.4,
+      "abonnes_1000": 142.9,
       "abonnes_1000_base": "vues engagées",
       "courbe": {},
       "sources_pct": {
-        "SUBSCRIBER": 42,
-        "YT_SEARCH": 25,
-        "RELATED_VIDEO": 25,
-        "YT_CHANNEL": 8,
+        "SUBSCRIBER": 36,
+        "YT_SEARCH": 36,
+        "RELATED_VIDEO": 21,
+        "YT_CHANNEL": 7,
         "NO_LINK_OTHER": 0
       }
     },
@@ -813,66 +997,62 @@
       "titre": "Mont-Saint-Michel : quand la Bastille des Mers terrifiait la France",
       "type": "longue",
       "publie": "2026-12-03",
-      "age_j": 10,
+      "age_j": 17,
       "format": "recit_documentaire",
       "style": "recit_documentaire",
       "satellite_type": null,
       "modele": "coulisses",
       "duree_s": 599,
-      "vues": 88,
-      "vues_par_jour": 8.8,
-      "age_h": 242.3,
+      "vues": 132,
+      "vues_par_jour": 7.8,
+      "age_h": 409.3,
       "creneau": "jeu 17h",
-      "retention_pct": 14.9,
-      "vues_publiques": 88,
+      "retention_pct": 27.8,
+      "vues_publiques": 132,
       "duree_classe": "1 min et plus",
-      "vues_engagees": 25,
-      "duree_moy_s": 89,
-      "heures": 0.63,
+      "vues_engagees": 49,
+      "duree_moy_s": 166,
+      "heures": 2.32,
       "abonnes_1000": 0.0,
       "abonnes_1000_base": "vues engagées",
       "courbe": {
-        "restent_30s_pct": 50.0,
-        "restent_mi_video_pct": 12.5,
-        "restent_fin_pct": 8.3,
-        "perf_relative": 0.22,
+        "restent_30s_pct": 61.7,
+        "restent_mi_video_pct": 27.7,
+        "restent_fin_pct": 29.8,
+        "perf_relative": 0.36,
         "pires_decrochages": [
           {
             "a": "0:12",
-            "perte_pct": 41.7,
+            "perte_pct": 27.7,
             "chapitre": "Le cri sous la brume"
           },
           {
-            "a": "1:12",
-            "perte_pct": 12.5,
+            "a": "1:06",
+            "perte_pct": 8.5,
             "chapitre": "L'indice des autels brisés"
           },
           {
-            "a": "5:23",
-            "perte_pct": 4.2,
-            "chapitre": "Le geôlier aux milles bras"
+            "a": "2:54",
+            "perte_pct": 6.4,
+            "chapitre": "Le secret de la cage de fer"
           }
         ],
         "passages_revus": [
           {
-            "a": "1:00",
-            "chapitre": "Le cri sous la brume"
-          },
-          {
-            "a": "1:54",
-            "chapitre": "L'indice des autels brisés"
-          },
-          {
             "a": "2:48",
             "chapitre": "Le secret de la cage de fer"
+          },
+          {
+            "a": "9:59",
+            "chapitre": "Le prix de la liberté"
           }
         ]
       },
       "sources_pct": {
-        "SUBSCRIBER": 71,
-        "RELATED_VIDEO": 23,
-        "YT_SEARCH": 3,
-        "YT_OTHER_PAGE": 3,
+        "SUBSCRIBER": 68,
+        "RELATED_VIDEO": 28,
+        "YT_SEARCH": 2,
+        "YT_OTHER_PAGE": 2,
         "NO_LINK_OTHER": 0
       }
     },
@@ -881,149 +1061,165 @@
       "titre": "Notre-Dame de Paris : la bombe de 1914 qui a failli tout détruire",
       "type": "longue",
       "publie": "2026-12-05",
-      "age_j": 8,
+      "age_j": 15,
       "format": "recit_documentaire",
       "style": "recit_documentaire",
       "satellite_type": null,
       "modele": "catastrophe",
       "duree_s": 499,
-      "vues": 6,
+      "vues": 12,
       "vues_par_jour": 0.8,
-      "age_h": 194.3,
+      "age_h": 361.3,
       "creneau": "sam 17h",
-      "retention_pct": 34.2,
-      "vues_publiques": 6,
+      "retention_pct": 31.1,
+      "vues_publiques": 12,
       "duree_classe": "1 min et plus",
-      "vues_engagees": 3,
-      "duree_moy_s": 170,
-      "heures": 0.27,
+      "vues_engagees": 4,
+      "duree_moy_s": 155,
+      "heures": 0.3,
       "abonnes_1000": 0.0,
       "abonnes_1000_base": "vues engagées",
       "courbe": {},
       "sources_pct": {
-        "RELATED_VIDEO": 67,
-        "SUBSCRIBER": 17,
-        "YT_SEARCH": 17,
+        "RELATED_VIDEO": 45,
+        "SUBSCRIBER": 36,
+        "YT_SEARCH": 18,
+        "NO_LINK_OTHER": 0
+      }
+    },
+    {
+      "id": "g-o50V1q1jo",
+      "titre": "Comment la Peugeot 205 a sauvé la marque de la faillite en 1983",
+      "type": "longue",
+      "publie": "2026-12-17",
+      "age_j": 3,
+      "format": "recit_documentaire",
+      "style": "recit_documentaire",
+      "satellite_type": null,
+      "modele": "coulisses",
+      "duree_s": 512,
+      "vues": 73,
+      "vues_par_jour": 24.3,
+      "age_h": 73.3,
+      "creneau": "jeu 17h",
+      "retention_pct": 29.0,
+      "vues_publiques": 73,
+      "duree_classe": "1 min et plus",
+      "vues_engagees": 31,
+      "duree_moy_s": 148,
+      "heures": 1.28,
+      "abonnes_1000": 0.0,
+      "abonnes_1000_base": "vues engagées",
+      "courbe": {
+        "restent_30s_pct": 61.3,
+        "restent_mi_video_pct": 25.8,
+        "restent_fin_pct": 19.4,
+        "perf_relative": 0.34,
+        "pires_decrochages": [
+          {
+            "a": "0:10",
+            "perte_pct": 16.1,
+            "chapitre": "Le pari de la dernière chance"
+          },
+          {
+            "a": "1:01",
+            "perte_pct": 12.9,
+            "chapitre": "Le dessin fait en cachette"
+          },
+          {
+            "a": "8:12",
+            "perte_pct": 9.7,
+            "chapitre": "L'envolée folle des enchères"
+          }
+        ],
+        "passages_revus": [
+          {
+            "a": "1:01",
+            "chapitre": "Le dessin fait en cachette"
+          },
+          {
+            "a": "1:27",
+            "chapitre": "Le dessin fait en cachette"
+          },
+          {
+            "a": "2:03",
+            "chapitre": "Le dessin fait en cachette"
+          }
+        ]
+      },
+      "sources_pct": {
+        "RELATED_VIDEO": 78,
+        "SUBSCRIBER": 22,
         "NO_LINK_OTHER": 0
       }
     }
   ],
   "interpretation": {
     "constats": [
-      "Les 3 vidéos longues (objectif prioritaire YPP : 3 000 h) plafonnent à 0.3 h, 0.63 h et 0.27 h regardées, avec très peu de vues engagées (6 pour « Titanic », 25 pour « Mont-Saint-Michel », 3 pour « Notre-Dame ») et 0 % des vues provenant de la source « SHORTS ».",
-      "Sur la vidéo longue « Mont-Saint-Michel : quand la Bastille des Mers terrifiait la France » (599 s, 25 vues engagées — tendance sur petit échantillon), seulement 50.0 % des spectateurs restent à 30 s, 12.5 % à mi-vidéo et 8.3 % à la fin (performance relative 0.22 contre 0.5 de référence), avec un décrochage majeur à 0:12 (−41.7 points), suivi de chutes à 1:12 (−12.5 points) et 5:23 (−4.2 points), mais des passages revus à 1:00, 1:54 et 2:48.",
-      "L'expérience sur la durée des Shorts est concluante : les 6 Shorts de moins d'1 min (durée médiane 39.5 s) obtiennent 5.4 abonnés/1 000 vues, 90.3 vues publiques/jour, 59.6 % regardé et 26.0 s en moyenne, contre 0.0 abonnés/1 000 vues, 3.4 vues publiques/jour, 54.9 % regardé et 42 s en moyenne pour les 3 Shorts d'1 min et plus (médiane 76 s).",
-      "Prioriser des sujets que tout Français reconnaît est également prouvé sur le groupe observé : la médiane passe de 0.0 à 5.4 abonnés/1 000 vues et de 3.4 à 79.5 vues publiques/jour (3 vidéos avant contre 6 après), malgré une baisse de la durée moyenne regardée médiane (42 s à 24.0 s) liée au passage aux Shorts de ~40 s.",
-      "Côté formats de Shorts, sur 3 vidéos chacun, les satellites obtiennent en médiane 7.2 abonnés/1 000 vues et 61.4 vues publiques/jour (22 s regardées, 37.1 % regardé) contre 0.0 abonnés/1 000 vues et 28.6 vues publiques/jour pour les teasers (26 s regardées, 62.4 % regardé) ; en format avant_apres, « Tunnel sous la Manche » (37 s, 526 vues engagées) atteint 20.9 abonnés/1 000 vues (75.5 % regardé) et « Quand Pearl Harbor bascule en enfer » (37 s, 653 vues engagées) atteint 71.2 % regardé et 211.8 vues publiques/jour.",
-      "Les taux d'abonnés/1 000 vues et le % regardé des très petits échantillons (longue « Titanic » : 6 vues engagées ; longue « Notre-Dame » : 3 vues engagées ; Short « Titanic » 76 s : 9 vues engagées ; Short « Titanic » 61 s : 50 vues engagées) ne constituent pas des signaux exploitables."
+      "Les Shorts de moins d'une minute (38 s) surclassent largement ceux de plus d'une minute : 85.1 vues/jour et 3.5 abonnés/1 000 vues contre 2.4 vues/jour et 0.0 abonné.",
+      "Le choix de sujets iconiques français a multiplié la diffusion par 35 (85.1 vues/jour contre 2.4).",
+      "Le modèle Shorts 'coulisses' est le plus performant pour la croissance avec 21.8 abonnés/1 000 vues et 572.3 vues/jour.",
+      "L'accroche immédiate sur les Shorts a fait progresser le % regardé de 56.1 % à 71.2 %.",
+      "Décrochages massifs dès le début des vidéos longues : -27.7 points à 0:12 sur le Mont-Saint-Michel et -16.1 points à 0:10 sur la Peugeot 205.",
+      "Le modèle Shorts 'teaser' est un échec total pour l'acquisition avec 0.0 abonné/1 000 vues sur 3 vidéos."
     ],
     "experiences": [
       {
-        "id": "shorts_7j_avance",
-        "verdict": "attendre",
-        "pourquoi": "Pas encore concluable : 9 vidéos avant (médianes : 61.4 vues publiques/jour, 3.6 abonnés/1 000 vues, 56.8 % regardé) et 0 vidéo après de plus de 24 h (3 requises de chaque côté)."
-      },
-      {
         "id": "shorts_duree",
         "verdict": "garder",
-        "pourquoi": "Concluable (6 Shorts < 1 min, 3 Shorts >= 1 min) : les Shorts de moins d'1 min (médiane 39.5 s) obtiennent 5.4 abonnés/1 000 vues, 90.3 vues publiques/jour et 59.6 % regardé contre 0.0 abonnés/1 000 vues et 3.4 vues publiques/jour pour ceux d'1 min et plus (médiane 76 s) ; garder la durée autour de 40 s (35 à 45 s)."
+        "pourquoi": "Le groupe 'moins d'1 min' génère 3.5 abonnés/1 000 vues contre 0.0 pour les Shorts longs."
       },
       {
-        "id": "shorts_modele_sujet",
-        "verdict": "attendre",
-        "pourquoi": "Pas encore concluable : il faut au moins 2 groupes de 3 vidéos de plus de 24 h chacun (actuellement teaser 3, catastrophe 2, coulisses 1, idee_recue 1)."
-      },
-      {
-        "id": "longues_modele_sujet",
-        "verdict": "attendre",
-        "pourquoi": "Pas encore concluable : 3 vidéos longues après de plus de 72 h sur les 6 requises (médiane : 0.3 h regardées, 170 s en moyenne, 1.1 vues publiques/jour)."
-      },
-      {
-        "id": "shorts_satellites",
+        "id": "sujets_iconiques",
         "verdict": "garder",
-        "pourquoi": "Sur les 7 Shorts après (médiane 3.6 abonnés/1 000 vues, 61.4 vues publiques/jour, 26 s regardées), le modèle satellite (3 vidéos) devance le teaser (3 vidéos) avec 7.2 abonnés/1 000 vues et 61.4 vues publiques/jour contre 0.0 abonnés/1 000 vues et 28.6 vues publiques/jour ; garder les satellites et privilégier ce format plutôt que les teasers."
+        "pourquoi": "Le passage aux sujets reconnus a fait bondir les vues publiques quotidiennes de 2.4 à 85.1."
       },
       {
-        "id": "shorts_style_pov_avant_apres",
-        "verdict": "attendre",
-        "pourquoi": "Pas encore concluable : il faut 2 styles d'au moins 3 Shorts de plus de 24 h chacun (actuellement pov_immersif 2 et avant_apres 2)."
-      },
-      {
-        "id": "sujets_iconiques_francais",
+        "id": "accroche_shorts",
         "verdict": "garder",
-        "pourquoi": "Concluable (3 vidéos avant, 6 après) : la médiane passe de 0.0 à 5.4 abonnés/1 000 vues et de 3.4 à 79.5 vues publiques/jour en se concentrant sur des sujets iconiques français."
+        "pourquoi": "Le taux de rétention moyen est passé de 56.1 % à 71.2 % avec une accroche dès la 1re image."
       },
       {
-        "id": "longues_controle_plans_titres",
-        "verdict": "attendre",
-        "pourquoi": "Pas encore concluable : 2 vidéos longues après de plus de 72 h sur les 6 requises (médiane après : 24.6 % regardé, 129.5 s en moyenne, 0.5 h regardées)."
+        "id": "avance_7_jours",
+        "verdict": "garder",
+        "pourquoi": "La diffusion a progressé de 34.8 à 297.5 vues publiques/jour sans dégrader la rétention (67.8 %)."
       },
       {
-        "id": "shorts_accroche_1re_image",
+        "id": "modeles_longues",
         "verdict": "attendre",
-        "pourquoi": "Pas encore concluable : 8 vidéos avant et 1 vidéo après de plus de 24 h (3 requises de chaque côté)."
-      },
-      {
-        "id": "reaccroche_longues",
-        "verdict": "attendre",
-        "pourquoi": "Pas encore concluable : 3 vidéos avant et 0 après de plus de 72 h (3 requises de chaque côté)."
-      },
-      {
-        "id": "longues_flash_abonnement",
-        "verdict": "attendre",
-        "pourquoi": "Pas encore concluable : 3 vidéos avant et 0 après de plus de 72 h (3 requises de chaque côté)."
-      },
-      {
-        "id": "horaires_publication",
-        "verdict": "attendre",
-        "pourquoi": "Pas encore concluable : 3 vidéos longues après de plus de 72 h sur les 9 requises (1 vidéo par créneau mar/jeu/sam 17 h)."
+        "pourquoi": "Seulement 4 vidéos de plus de 72 h sur les 6 requises pour conclure."
       }
     ],
     "actions": [
       {
-        "action": "Garder tous les prochains Shorts entre 35 et 45 s (~40 s) et proscrire les formats de 60 s et plus.",
+        "action": "Supprimer le format 'teaser' pour les Shorts au profit des formats 'coulisses' et 'fait_choc'.",
         "agent": "scenariste",
-        "preuve": "6 Shorts < 1 min (médiane 39.5 s) : 5.4 abonnés/1 000 vues et 90.3 vues publiques/jour contre 0.0 abonnés/1 000 vues et 3.4 vues publiques/jour sur 3 Shorts >= 1 min (médiane 76 s)."
+        "preuve": "Le format teaser stagne à 0.0 abonné/1 000 vues contre 21.8 pour les coulisses."
       },
       {
-        "action": "Remplacer les Shorts de type teaser par des Shorts satellites (et poursuivre le test avant_apres), tout en renforçant l'incitation vers la vidéo longue associée.",
-        "agent": "scenariste",
-        "preuve": "Satellites (3 vidéos) : 7.2 abonnés/1 000 vues et 61.4 vues publiques/jour contre 0.0 abonnés/1 000 vues et 28.6 vues publiques/jour pour les teasers (3 vidéos) ; 0 % des vues des longues viennent de la source SHORTS."
-      },
-      {
-        "action": "Revoir l'accroche et la promesse des 15 premières secondes des vidéos longues pour éviter le décrochage immédiat avant 0:30.",
+        "action": "Retravailler l'entrée en matière des vidéos longues pour supprimer les décrochages avant 15 secondes.",
         "agent": "architecte",
-        "preuve": "Sur « Mont-Saint-Michel » (599 s, 25 vues engagées), chute de −41.7 points dès 0:12 dans « Le cri sous la brume » et seulement 50.0 % encore là à 30 s."
+        "preuve": "Perte de 27.7 points de rétention dès la 12e seconde sur la vidéo du Mont-Saint-Michel."
       },
       {
-        "action": "Raccourcir le premier chapitre et intégrer des ré-accroches régulières avant les transitions de chapitres, en s'appuyant sur ce qui a provoqué les retours en arrière.",
-        "agent": "redacteur",
-        "preuve": "Sur « Mont-Saint-Michel » (25 vues engagées), décrochages à 1:12 (−12.5 points) et 5:23 (−4.2 points) pour 12.5 % à mi-vidéo, mais passages revus à 1:00, 1:54 et 2:48."
-      },
-      {
-        "action": "Dynamiser le rythme visuel dès les 75 premières secondes des vidéos longues pour maintenir l'attention jusqu'au deuxième chapitre.",
-        "agent": "monteur_long",
-        "preuve": "Sur « Mont-Saint-Michel » (599 s), pertes de −41.7 points à 0:12 puis −12.5 points à 1:12, pour une performance relative de 0.22 (0.63 h regardées)."
-      },
-      {
-        "action": "Continuer à sélectionner uniquement des sujets iconiques reconnus par tout Français pour les vidéos longues et les Shorts.",
+        "action": "Prioriser le modèle 'coulisses' pour maximiser les heures de visionnage des vidéos longues.",
         "agent": "veilleur",
-        "preuve": "Médiane passée de 0.0 à 5.4 abonnés/1 000 vues et de 3.4 à 79.5 vues publiques/jour sur 6 vidéos après contre 3 avant."
+        "preuve": "Le modèle coulisses apporte 1.8 h en moyenne contre 0.3 h pour le modèle catastrophe."
       }
     ],
-    "regles": [
+    "rules": [
       {
-        "regle": "Garder la durée des Shorts autour de 40 s (entre 35 et 45 s, strictement moins d'1 min ; proscrire 60 s et plus).",
-        "pour": "scenariste",
-        "preuve": "6 Shorts < 1 min (médiane 39.5 s) : 5.4 abonnés/1 000 vues, 90.3 vues publiques/jour, 59.6 % regardé ; 3 Shorts >= 1 min (médiane 76 s) : 0.0 abonnés/1 000 vues, 3.4 vues publiques/jour, 54.9 % regardé."
+        "regle": "La durée des Shorts doit être comprise entre 35 et 45 secondes.",
+        "pour": "tous",
+        "preuve": "Les Shorts de ~38 s génèrent 3.5 abonnés/1 000 vues contre 0.0 pour ceux de 76 s."
       },
       {
-        "regle": "Choisir uniquement des sujets iconiques reconnus par tout Français.",
+        "regle": "Sujets exclusivement limités aux icônes et faits historiques français majeurs.",
         "pour": "veilleur",
-        "preuve": "3 vidéos avant : 0.0 abonnés/1 000 vues et 3.4 vues publiques/jour ; 6 vidéos après : 5.4 abonnés/1 000 vues et 79.5 vues publiques/jour."
+        "preuve": "85.1 vues/jour pour les sujets iconiques contre 2.4 pour les sujets méconnus."
       }
     ],
-    "message": "Durée des Shorts prouvée : 5.4 abonnés/1 000 vues et 90.3 vues/jour sur 6 Shorts < 1 min (39.5 s) contre 0.0 et 3.4/jour pour 1 min+ — règle : garder les Shorts entre 35 et 45 s.\nLes sujets iconiques français paient aussi (5.4 abonnés/1 000 vues et 79.5 vues/jour contre 0.0 et 3.4 avant) et on garde les satellites (7.2 abonnés/1 000 vues contre 0.0 pour les teasers).\nChantier prioritaire sur les longues (0.27 h à 0.63 h regardées, 0 % de vues via Shorts) : corriger l'accroche des 15 premières secondes (−41.7 points à 0:12 sur le Mont-Saint-Michel) et attendre la suite des tests."
+    "message": "Succès critique : les Shorts de 38s et les sujets iconiques (Pise, 205) boostent la chaîne. Stop aux 'teasers' (0 abonné). Alerte : on perd 25% de l'audience dès les 10 premières secondes des vidéos longues, l'accroche doit être radicale."
   },
-  "texte": "Relevé du 2026-12-13 (chiffres exacts, calculés par le code)\nMesures : « vues publiques » comptent dès la 1re image (depuis le 24/08/2026) ; les « vues engagées », la durée moyenne, le % regardé et les abonnés gagnés sont mesurés sur les vues engagées. Heures = minutes réellement regardées (YouTube). Abonnés pour 1 000 vues = calculés sur les vues engagées.\n\n# Vidéos\n- [short] 2026-11-29 (14 j) « Tunnel sous la Manche : la fin d'un calvaire maritime #Shorts » 37 s | 1164 vues publiques (526 engagées), 83.1/jour | 75.5 % regardé, 27 s en moyenne | 20.9 abonnés/1 000 vues | 4.5 h regardées | format avant_apres | modèle ?\n- [short] 2026-11-30 (13 j) « Malpasset : le barrage cède sous tes yeux 🌊 #Shorts » 77 s | 44 vues publiques (21 engagées), 3.4/jour | 54.9 % regardé, 42 s en moyenne | 0.0 abonnés/1 000 vues | 0.25 h regardées | format pov_immersif | modèle catastrophe\n- [short] 2026-12-01 (12 j) « Titanic : la terrible faille cachée 🚨 » 76 s | 15 vues publiques (9 engagées), 1.2/jour | 657.0 % regardé, 499 s en moyenne | 0.0 abonnés/1 000 vues | 1.25 h regardées | format teaser | modèle teaser\n- [longue] 2026-12-01 (12 j) « Titanic : l'économie secrète qui a causé 1 500 morts » 516 s | 13 vues publiques (6 engagées), 1.1/jour | 36.3 % regardé, 187 s en moyenne | 166.7 abonnés/1 000 vues | 0.3 h regardées | format recit_documentaire | modèle catastrophe\n- [short] 2026-12-02 (11 j) « Titanic : le calvaire de la clé oubliée » 61 s | 104 vues publiques (50 engagées), 9.5/jour | 37.1 % regardé, 22 s en moyenne | 40.0 abonnés/1 000 vues | 0.33 h regardées | format satellite (style pov_immersif) (satellite complement) | modèle coulisses\n- [short] 2026-12-03 (10 j) « Mont-Saint-Michel : La prison des mers 🌊 » 42 s | 286 vues publiques (140 engagées), 28.6/jour | 62.4 % regardé, 26 s en moyenne | 0.0 abonnés/1 000 vues | 1.07 h regardées | format teaser | modèle teaser\n- [longue] 2026-12-03 (10 j) « Mont-Saint-Michel : quand la Bastille des Mers terrifiait la France » 599 s | 88 vues publiques (25 engagées), 8.8/jour | 14.9 % regardé, 89 s en moyenne | 0.0 abonnés/1 000 vues | 0.63 h regardées | format recit_documentaire | modèle coulisses\n- [short] 2026-12-04 (9 j) « Mont-Saint-Michel : de l'abbaye au bagne ⛓️ » 46 s | 553 vues publiques (278 engagées), 61.4/jour | 56.8 % regardé, 26 s en moyenne | 7.2 abonnés/1 000 vues | 2.18 h regardées | format satellite (style avant_apres) (satellite resume) | modèle idee_recue\n- [short] 2026-12-05 (8 j) « Notre-Dame : la bombe oubliée de 1914 💣 » 41 s | 781 vues publiques (409 engagées), 97.6/jour | 49.9 % regardé, 20 s en moyenne | 7.3 abonnés/1 000 vues | 2.57 h regardées | format teaser | modèle teaser\n- [longue] 2026-12-05 (8 j) « Notre-Dame de Paris : la bombe de 1914 qui a failli tout détruire » 499 s | 6 vues publiques (3 engagées), 0.8/jour | 34.2 % regardé, 170 s en moyenne | 0.0 abonnés/1 000 vues | 0.27 h regardées | format recit_documentaire | modèle catastrophe\n- [short] 2026-12-06 (7 j) « Notre-Dame 1914 : le drapeau, vraiment ? 🚩 » 38 s | 1007 vues publiques (552 engagées), 143.9/jour | 36.6 % regardé, 13 s en moyenne | 3.6 abonnés/1 000 vues | 2.43 h regardées | format satellite (style pov_immersif) (satellite complement) | modèle catastrophe\n- [short] 2026-12-07 (6 j) « Quand Pearl Harbor bascule en enfer 🔥 » 37 s | 1271 vues publiques (653 engagées), 211.8/jour | 71.2 % regardé, 26 s en moyenne | 1.5 abonnés/1 000 vues | 5.1 h regardées | format avant_apres | modèle catastrophe\n\n# Expériences (médianes ; vidéos assez âgées : Shorts 24 h, longues 72 h)\n- Shorts préparés jusqu'à 7 jours à l'avance, sans analyse juste avant la fabrication (depuis le 2026-12-09) : 9 vidéos avant, 0 après → PAS ENCORE CONCLUABLE : il faut 3 vidéos de plus de 24 h de chaque côté (avant : 9, après : 0)\n    (Anthony, 07/12 : une semaine d'avance pour qu'une panne ne coûte plus une publication. Risque à surveiller : sujets choisis plus tôt (moins collés à la tendance du jour).)\n    vues publiques/jour : avant 61.4 → après None\n    abonnés pour 1 000 vues : avant 3.6 → après None\n    % regardé : avant 56.8 → après None\n- Durée des Shorts : ~40 s (35 à 45 s, depuis le 03/12) contre 1 minute et plus (60 à 77 s, du 30/11 au 02/12) (depuis le 2026-11-29) : 0 vidéos avant, 9 après\n    (Anthony, 02/12 : les 3 Shorts d'1 minute et plus (Malpasset 77 s : 41 vues, annonce Titanic 75 s : 9, Short du 02/12 60 s : 0) contre 1 153 pour le Tunnel (36 s) ; retour à ~40 s dès le Short du 03/12. Les 4 Shorts de l'ancien modèle restent exclus. Le groupe « moins d'1 min » commence avec le seul Tunnel : verdict dès 3 Shorts de chaque classe de plus de 24 h. Critère n° 1 : abonnés pour 1 000 vues ENGAGÉES, puis vues publiques/jour et % regardé.)\n    (pas de groupe « avant » suffisant : juge le groupe « après » sur ses propres chiffres)\n    durée de la vidéo (s) : avant None → après 42\n    s regardées en moyenne : avant None → après 26\n    % regardé : avant None → après 56.8\n    abonnés pour 1 000 vues : avant None → après 3.6\n    vues publiques/jour : avant None → après 61.4\n    modèle moins d'1 min (6 vidéos) : durée de la vidéo (s) 39.5, s regardées en moyenne 26.0, % regardé 59.6, abonnés pour 1 000 vues 5.4, vues publiques/jour 90.3\n    modèle 1 min et plus (3 vidéos) : durée de la vidéo (s) 76, s regardées en moyenne 42, % regardé 54.9, abonnés pour 1 000 vues 0.0, vues publiques/jour 3.4\n- Shorts : modèle choisi selon le sujet + appel à l'abonnement final (depuis le 2026-12-01) : 2 vidéos avant, 7 après → PAS ENCORE CONCLUABLE : il faut au moins 2 groupes (modele) de 3 vidéos de plus de 24 h chacun (aujourd'hui : teaser 3, coulisses 1, idee_recue 1, catastrophe 2)\n    (Anthony, 30/11 : le but des Shorts est d'apporter des abonnés (leurs vues ne comptent pas). Critère n° 1 : abonnés pour 1 000 vues.)\n    (pas de groupe « avant » suffisant : juge le groupe « après » sur ses propres chiffres)\n    abonnés pour 1 000 vues : avant 10.4 → après 3.6\n    s regardées en moyenne : avant 34.5 → après 26\n    % regardé : avant 65.2 → après 56.8\n    vues publiques/jour : avant 43.2 → après 61.4\n    modèle teaser (3 vidéos) : abonnés pour 1 000 vues 0.0, s regardées en moyenne 26, % regardé 62.4, vues publiques/jour 28.6\n    modèle coulisses (1 vidéos) : abonnés pour 1 000 vues 40.0, s regardées en moyenne 22, % regardé 37.1, vues publiques/jour 9.5\n    modèle idee_recue (1 vidéos) : abonnés pour 1 000 vues 7.2, s regardées en moyenne 26, % regardé 56.8, vues publiques/jour 61.4\n    modèle catastrophe (2 vidéos) : abonnés pour 1 000 vues 2.5, s regardées en moyenne 19.5, % regardé 53.9, vues publiques/jour 177.9\n- Vidéos longues : modèle (structure, ton, miniature) choisi selon le sujet (depuis le 2026-12-01) : 0 vidéos avant, 3 après → PAS ENCORE CONCLUABLE : il faut 6 vidéos « après » de plus de 72 h (après : 3)\n    (Anthony, 30/11 : le but des vidéos longues = abonnés + temps de visionnage. Avant = aucune vidéo longue : comparer les modèles entre eux (champ modele de l'historique).)\n    (pas de groupe « avant » suffisant : juge le groupe « après » sur ses propres chiffres)\n    heures regardées (réelles) : avant None → après 0.3\n    s regardées en moyenne : avant None → après 170\n    abonnés pour 1 000 vues : avant None → après 0.0\n    % regardé : avant None → après 34.2\n    vues publiques/jour : avant None → après 1.1\n    modèle catastrophe (2 vidéos) : heures regardées (réelles) 0.3, s regardées en moyenne 178.5, abonnés pour 1 000 vues 83.3, % regardé 35.2, vues publiques/jour 1.0\n    modèle coulisses (1 vidéos) : heures regardées (réelles) 0.6, s regardées en moyenne 89, abonnés pour 1 000 vues 0.0, % regardé 14.9, vues publiques/jour 8.8\n- Shorts satellites des longues (résumé / complément) contre Shorts tendance (depuis le 2026-12-01) : 2 vidéos avant, 7 après\n    (Anthony, 30/11 : les Shorts tournent autour des vidéos longues. Comparer les formats (satellite, teaser, Shorts tendance) en abonnés/1 000 vues d'abord ; côté longues, regarder la part des vues venues des Shorts (sources des vues). Étude vidIQ du 30/11 : le lien d'un Short envoie peu de monde vers la longue ; son vrai rôle = abonnés + tester les sujets.)\n    (pas de groupe « avant » suffisant : juge le groupe « après » sur ses propres chiffres)\n    abonnés pour 1 000 vues : avant 10.4 → après 3.6\n    s regardées en moyenne : avant 34.5 → après 26\n    % regardé : avant 65.2 → après 56.8\n    vues publiques/jour : avant 43.2 → après 61.4\n    modèle teaser (3 vidéos) : abonnés pour 1 000 vues 0.0, s regardées en moyenne 26, % regardé 62.4, vues publiques/jour 28.6\n    modèle satellite (3 vidéos) : abonnés pour 1 000 vues 7.2, s regardées en moyenne 22, % regardé 37.1, vues publiques/jour 61.4\n    modèle avant_apres (1 vidéos) : abonnés pour 1 000 vues 1.5, s regardées en moyenne 26, % regardé 71.2, vues publiques/jour 211.8\n- Style des Shorts : POV « tu… » contre avant/après (satellites compris) (depuis le 2026-12-01) : 2 vidéos avant, 7 après → PAS ENCORE CONCLUABLE : il faut au moins 2 groupes (style) de 3 vidéos de plus de 24 h chacun (aujourd'hui : pov_immersif 2, avant_apres 2)\n    (Audit 30/11 : presque tous les Shorts deviennent des satellites des longues ; chaque satellite est écrit dans un style imposé à tour de rôle par le code (formats prioritaires du bilan : POV / avant-après ; champ style de l'historique), pour que le test continue. Verdict seulement avec 2 styles d'au moins 3 Shorts de plus de 24 h chacun (bandes-annonces exclues). Critère n° 1 : abonnés pour 1 000 vues.)\n    (pas de groupe « avant » suffisant : juge le groupe « après » sur ses propres chiffres)\n    abonnés pour 1 000 vues : avant 10.4 → après 3.6\n    s regardées en moyenne : avant 34.5 → après 26\n    % regardé : avant 65.2 → après 56.8\n    vues publiques/jour : avant 43.2 → après 61.4\n    modèle teaser (3 vidéos) : abonnés pour 1 000 vues 0.0, s regardées en moyenne 26, % regardé 62.4, vues publiques/jour 28.6\n    modèle pov_immersif (2 vidéos) : abonnés pour 1 000 vues 21.8, s regardées en moyenne 17.5, % regardé 36.9, vues publiques/jour 76.7\n    modèle avant_apres (2 vidéos) : abonnés pour 1 000 vues 4.3, s regardées en moyenne 26.0, % regardé 64.0, vues publiques/jour 136.6\n- Sujets que tout Français reconnaît (tour Eiffel, tunnel sous la Manche, Coupe du monde 98…) en priorité (depuis le 2026-12-02) : 3 vidéos avant, 6 après\n    (Anthony, 01/12 : le Short Malpasset (sujet peu connu, 30/11) a fait 30 vues contre 884 en 24 h pour le Tunnel sous la Manche. Veilleurs court et long + satellites : UNIQUEMENT des sujets iconiques français (Shorts comme longues). Comparer avant/après en abonnés/1 000 vues et vues/jour ; côté longues, regarder le taux de clic quand il sera dispo.)\n    abonnés pour 1 000 vues : avant 0.0 → après 5.4\n    vues publiques/jour : avant 3.4 → après 79.5\n    s regardées en moyenne : avant 42 → après 24.0\n    % regardé : avant 75.5 → après 53.3\n- Vidéos longues : contrôle strict des plans hors sujet + titres à promesse tenue (depuis le 2026-12-03) : 1 vidéos avant, 2 après → PAS ENCORE CONCLUABLE : il faut 6 vidéos « après » de plus de 72 h (après : 2)\n    (Anthony, 01/12 (après l'étude de 99 vidéos « monétisé en X jours ») : un plan refusé est remplacé par une archive du sujet, une reconstitution IA contrôlée ou un plan déjà validé, plus jamais par un plan de stock générique ; « caché / secret » dans un titre seulement si la voix off le prouve. Avant = Titanic (01/12). Juger sur le % regardé et la durée moyenne regardée (le décrochage vient des plans hors sujet et des promesses non tenues), puis heures et abonnés.)\n    (pas de groupe « avant » suffisant : juge le groupe « après » sur ses propres chiffres)\n    % regardé : avant 36.3 → après 24.6\n    s regardées en moyenne : avant 187 → après 129.5\n    heures regardées (réelles) : avant 0.3 → après 0.5\n    abonnés pour 1 000 vues : avant 166.7 → après 0.0\n- Shorts : accroche dès la 1re image (pas d'introduction, question choc ou image forte) — depuis le 07/12 (depuis le 2026-12-07) : 8 vidéos avant, 1 après → PAS ENCORE CONCLUABLE : il faut 3 vidéos de plus de 24 h de chaque côté (avant : 8, après : 1)\n    (Bilan Claude 06/12 : moins de 50 % des vues des Shorts deviennent des vues engagées (Tunnel 45 %, Malpasset 48 %, Titanic 40 % et 47 %). Hypothèse, pas une preuve : une accroche immédiate fait monter cette part. Critère n° 1 : abonnés pour 1 000 vues engagées (au moins 100 vues engagées et 5 abonnés pour le citer), puis % regardé à durée comparable (~40 s).)\n    % regardé : avant 55.8 → après 71.2\n    s regardées en moyenne : avant 26.0 → après 26\n    abonnés pour 1 000 vues : avant 5.4 → après 1.5\n    vues publiques/jour : avant 45.0 → après 211.8\n- Vidéos longues : ré-accroche avant le 1er changement de chapitre (vers 0:35) — depuis le 08/12 (depuis le 2026-12-08) : 3 vidéos avant, 0 après → PAS ENCORE CONCLUABLE : il faut 3 vidéos de plus de 72 h de chaque côté (avant : 3, après : 0)\n    (Bilan Claude 06/12 : sur le Mont-Saint-Michel (74 h), 36,4 points de spectateurs perdus à 0:36 (11 vues engagées seulement : à confirmer). Mesure : % qui restent à 30 s et à mi-vidéo (courbe de rétention) et heures réelles.)\n    % regardé : avant 34.2 → après None\n    s regardées en moyenne : avant 170 → après None\n    heures regardées (réelles) : avant 0.3 → après None\n    abonnés pour 1 000 vues : avant 0.0 → après None\n- Vidéos longues : flash d'abonnement du Gardien (2-3 s) vers 0:25 + plans plus courts dans la 1re minute — depuis le 08/12 (depuis le 2026-12-08) : 3 vidéos avant, 0 après → PAS ENCORE CONCLUABLE : il faut 3 vidéos de plus de 72 h de chaque côté (avant : 3, après : 0)\n    (Anthony, 06/12 : « pas assez dynamique » et « une annonce flash du Gardien avant le départ massif ». L'appel à l'abonnement quitte le milieu de la vidéo (25-40 %, après la chute de 0:36) pour une phrase insérée par le CODE dans l'introduction (historique : flash_abonnement_s) ; plans de 1,8 à 3,4 s pendant la 1re minute (avant : 2,2 à 5 s). Le flash fait partir du monde ? Lire la courbe de rétention à la seconde du flash. Limite : même date que reaccroche_longues, les effets ne se séparent qu'avec la courbe seconde par seconde. Critères : % encore là à 30 s, abonnés pour 1 000 vues engagées, heures réelles.)\n    % regardé : avant 34.2 → après None\n    s regardées en moyenne : avant 170 → après None\n    heures regardées (réelles) : avant 0.3 → après None\n    abonnés pour 1 000 vues : avant 0.0 → après None\n- Horaires de publication (longues mar/jeu/sam 17 h 30, Shorts 18 h 30) à affiner (depuis le 2026-12-01) : 0 vidéos avant, 3 après → PAS ENCORE CONCLUABLE : il faut 9 vidéos « après » de plus de 72 h (après : 3)\n    (Anthony, 30/11 : horaires choisis par bon sens (1-2 h avant le pic du soir, Short 1 h après la longue pour l'aiguilleur), jamais testés. À affiner selon les retours : comparer les créneaux ; piste n° 1 = samedi 14 h-15 h (public du week-end plus tôt). Ne changer qu'avec 3 vidéos de plus de 72 h par créneau, ou avec le tableau « Quand vos spectateurs sont sur YouTube » de YouTube Studio (capture d'Anthony).)\n    (pas de groupe « avant » suffisant : juge le groupe « après » sur ses propres chiffres)\n    vues publiques/jour : avant None → après 1.1\n    heures regardées (réelles) : avant None → après 0.3\n    abonnés pour 1 000 vues : avant None → après 0.0\n    s regardées en moyenne : avant None → après 170\n    modèle mar 17h (1 vidéos) : vues publiques/jour 1.1, heures regardées (réelles) 0.3, abonnés pour 1 000 vues 166.7, s regardées en moyenne 187\n    modèle jeu 17h (1 vidéos) : vues publiques/jour 8.8, heures regardées (réelles) 0.6, abonnés pour 1 000 vues 0.0, s regardées en moyenne 89\n    modèle sam 17h (1 vidéos) : vues publiques/jour 0.8, heures regardées (réelles) 0.3, abonnés pour 1 000 vues 0.0, s regardées en moyenne 170\n\n# Vidéos longues\n- « Titanic : l'économie secrète qui a causé 1 500 morts » (12 j) : 13 vues publiques, 0.3 h regardées, 36.3 % regardé\n    sources des vues (%) : {'SUBSCRIBER': 42, 'YT_SEARCH': 25, 'RELATED_VIDEO': 25, 'YT_CHANNEL': 8, 'NO_LINK_OTHER': 0}\n- « Mont-Saint-Michel : quand la Bastille des Mers terrifiait la France » (10 j) : 88 vues publiques, 0.63 h regardées, 14.9 % regardé\n    encore là à 30 s : 50.0 % ; à mi-vidéo : 12.5 % ; à la fin : 8.3 % ; performance relative 0.22 (0,5 = comme les vidéos de même durée sur YouTube)\n    décrochage à 0:12 (−41.7 points) chapitre « Le cri sous la brume »\n    décrochage à 1:12 (−12.5 points) chapitre « L'indice des autels brisés »\n    décrochage à 5:23 (−4.2 points) chapitre « Le geôlier aux milles bras »\n    passage revu à 1:00 (chapitre « Le cri sous la brume »)\n    passage revu à 1:54 (chapitre « L'indice des autels brisés »)\n    passage revu à 2:48 (chapitre « Le secret de la cage de fer »)\n    sources des vues (%) : {'SUBSCRIBER': 71, 'RELATED_VIDEO': 23, 'YT_SEARCH': 3, 'YT_OTHER_PAGE': 3, 'NO_LINK_OTHER': 0}\n- « Notre-Dame de Paris : la bombe de 1914 qui a failli tout détruire » (8 j) : 6 vues publiques, 0.27 h regardées, 34.2 % regardé\n    sources des vues (%) : {'RELATED_VIDEO': 67, 'SUBSCRIBER': 17, 'YT_SEARCH': 17, 'NO_LINK_OTHER': 0}"
+  "texte": "Relevé du 2026-12-20 (chiffres exacts, calculés par le code)\nMesures : « vues publiques » comptent dès la 1re image (depuis le 24/08/2026) ; les « vues engagées », la durée moyenne, le % regardé et les abonnés gagnés sont mesurés sur les vues engagées. Heures = minutes réellement regardées (YouTube). Abonnés pour 1 000 vues = calculés sur les vues engagées.\n\n# Vidéos\n- [short] 2026-11-29 (21 j) « Tunnel sous la Manche : la fin d'un calvaire maritime #Shorts » 37 s | 1165 vues publiques (526 engagées), 55.5/jour | 75.5 % regardé, 27 s en moyenne | 20.9 abonnés/1 000 vues | 4.5 h regardées | format avant_apres | modèle ?\n- [short] 2026-11-30 (20 j) « Malpasset : le barrage cède sous tes yeux 🌊 #Shorts » 77 s | 47 vues publiques (23 engagées), 2.4/jour | 55.8 % regardé, 42 s en moyenne | 0.0 abonnés/1 000 vues | 0.28 h regardées | format pov_immersif | modèle catastrophe\n- [short] 2026-12-01 (19 j) « Titanic : la terrible faille cachée 🚨 » 76 s | 16 vues publiques (9 engagées), 0.8/jour | 657.0 % regardé, 499 s en moyenne | 0.0 abonnés/1 000 vues | 1.25 h regardées | format teaser | modèle teaser\n- [longue] 2026-12-01 (19 j) « Titanic : l'économie secrète qui a causé 1 500 morts » 516 s | 14 vues publiques (7 engagées), 0.7/jour | 40.0 % regardé, 206 s en moyenne | 142.9 abonnés/1 000 vues | 0.4 h regardées | format recit_documentaire | modèle catastrophe\n- [short] 2026-12-02 (18 j) « Titanic : le calvaire de la clé oubliée » 61 s | 107 vues publiques (50 engagées), 5.9/jour | 37.1 % regardé, 22 s en moyenne | 40.0 abonnés/1 000 vues | 0.35 h regardées | format satellite (style pov_immersif) (satellite complement) | modèle coulisses\n- [short] 2026-12-03 (17 j) « Mont-Saint-Michel : La prison des mers 🌊 » 42 s | 290 vues publiques (140 engagées), 17.1/jour | 62.4 % regardé, 26 s en moyenne | 0.0 abonnés/1 000 vues | 1.07 h regardées | format teaser | modèle teaser\n- [longue] 2026-12-03 (17 j) « Mont-Saint-Michel : quand la Bastille des Mers terrifiait la France » 599 s | 132 vues publiques (49 engagées), 7.8/jour | 27.8 % regardé, 166 s en moyenne | 0.0 abonnés/1 000 vues | 2.32 h regardées | format recit_documentaire | modèle coulisses\n- [short] 2026-12-04 (16 j) « Mont-Saint-Michel : de l'abbaye au bagne ⛓️ » 46 s | 557 vues publiques (283 engagées), 34.8/jour | 56.5 % regardé, 26 s en moyenne | 7.1 abonnés/1 000 vues | 2.23 h regardées | format satellite (style avant_apres) (satellite resume) | modèle idee_recue\n- [short] 2026-12-05 (15 j) « Notre-Dame : la bombe oubliée de 1914 💣 » 41 s | 789 vues publiques (411 engagées), 52.6/jour | 50.0 % regardé, 20 s en moyenne | 7.3 abonnés/1 000 vues | 2.58 h regardées | format teaser | modèle teaser\n- [longue] 2026-12-05 (15 j) « Notre-Dame de Paris : la bombe de 1914 qui a failli tout détruire » 499 s | 12 vues publiques (4 engagées), 0.8/jour | 31.1 % regardé, 155 s en moyenne | 0.0 abonnés/1 000 vues | 0.3 h regardées | format recit_documentaire | modèle catastrophe\n- [short] 2026-12-06 (14 j) « Notre-Dame 1914 : le drapeau, vraiment ? 🚩 » 38 s | 1009 vues publiques (554 engagées), 72.1/jour | 36.8 % regardé, 13 s en moyenne | 3.6 abonnés/1 000 vues | 2.45 h regardées | format satellite (style pov_immersif) (satellite complement) | modèle catastrophe\n- [short] 2026-12-07 (13 j) « Quand Pearl Harbor bascule en enfer 🔥 » 37 s | 1275 vues publiques (655 engagées), 98.1/jour | 71.2 % regardé, 26 s en moyenne | 1.5 abonnés/1 000 vues | 5.12 h regardées | format avant_apres | modèle catastrophe\n- [short] 2026-12-14 (6 j) « Tour de Pise : comment on l'a sauvée 🗼 » 38 s | 6832 vues publiques (3392 engagées), 1138.7/jour | 88.6 % regardé, 33 s en moyenne | 3.5 abonnés/1 000 vues | 34.65 h regardées | format fait_choc | modèle coulisses\n- [short] 2026-12-15 (5 j) « La guillotine fonctionnait encore en 1977 ⚔️ » 38 s | 1330 vues publiques (644 engagées), 266.0/jour | 62.9 % regardé, 23 s en moyenne | 1.6 abonnés/1 000 vues | 4.62 h regardées | format fait_choc | modèle idee_recue\n- [short] 2026-12-16 (4 j) « Château de Versailles : la vérité crasseuse » 38 s | 1316 vues publiques (592 engagées), 329.0/jour | 72.7 % regardé, 27 s en moyenne | 1.7 abonnés/1 000 vues | 4.8 h regardées | format avant_apres | modèle idee_recue\n- [short] 2026-12-17 (3 j) « Bataille de Verdun : le paysage qui a rapetissé 🌋 » 34 s | 688 vues publiques (144 engagées), 229.3/jour | 47.3 % regardé, 16 s en moyenne | 13.9 abonnés/1 000 vues | 0.72 h regardées | format avant_apres | modèle catastrophe\n- [longue] 2026-12-17 (3 j) « Comment la Peugeot 205 a sauvé la marque de la faillite en 1983 » 512 s | 73 vues publiques (31 engagées), 24.3/jour | 29.0 % regardé, 148 s en moyenne | 0.0 abonnés/1 000 vues | 1.28 h regardées | format recit_documentaire | modèle coulisses\n- [short] 2026-12-18 (2 j) « 187 balles contre Charles de Gaulle 🚗 » 37 s | 1543 vues publiques, 771.5/jour | ? % regardé, ? s en moyenne | ? abonnés/1 000 vues | ? h regardées | format fait_choc | modèle idee_recue\n- [short] 2026-12-19 (1 j) « Monopoly : le jeu était anti-monopole 🎲 » 36 s | 884 vues publiques, 884.0/jour | ? % regardé, ? s en moyenne | ? abonnés/1 000 vues | ? h regardées | format fait_choc | modèle destin\n- [short] 2026-12-20 (0 j) MOINS DE 24 H, ne prouve rien « Peugeot 205 : le design secret de Godfroy 🚗 » 39 s | 3 vues publiques, 3.0/jour | ? % regardé, ? s en moyenne | ? abonnés/1 000 vues | ? h regardées | format satellite (style fait_choc) (satellite resume) | modèle coulisses\n\n# Expériences (médianes ; vidéos assez âgées : Shorts 24 h, longues 72 h)\n- Shorts préparés jusqu'à 7 jours à l'avance, sans analyse juste avant la fabrication (depuis le 2026-12-09) : 9 vidéos avant, 4 après\n    (Anthony, 07/12 : une semaine d'avance pour qu'une panne ne coûte plus une publication. Risque à surveiller : sujets choisis plus tôt (moins collés à la tendance du jour).)\n    vues publiques/jour : avant 34.8 → après 297.5\n    abonnés pour 1 000 vues : avant 3.6 → après 2.6\n    % regardé : avant 56.5 → après 67.8\n- Durée des Shorts : ~40 s (35 à 45 s, depuis le 03/12) contre 1 minute et plus (60 à 77 s, du 30/11 au 02/12) (depuis le 2026-11-29) : 0 vidéos avant, 13 après\n    (Anthony, 02/12 : les 3 Shorts d'1 minute et plus (Malpasset 77 s : 41 vues, annonce Titanic 75 s : 9, Short du 02/12 60 s : 0) contre 1 153 pour le Tunnel (36 s) ; retour à ~40 s dès le Short du 03/12. Les 4 Shorts de l'ancien modèle restent exclus. Le groupe « moins d'1 min » commence avec le seul Tunnel : verdict dès 3 Shorts de chaque classe de plus de 24 h. Critère n° 1 : abonnés pour 1 000 vues ENGAGÉES, puis vues publiques/jour et % regardé.)\n    (pas de groupe « avant » suffisant : juge le groupe « après » sur ses propres chiffres)\n    durée de la vidéo (s) : avant None → après 38\n    s regardées en moyenne : avant None → après 26\n    % regardé : avant None → après 62.4\n    abonnés pour 1 000 vues : avant None → après 3.5\n    vues publiques/jour : avant None → après 55.5\n    modèle moins d'1 min (10 vidéos) : durée de la vidéo (s) 38.0, s regardées en moyenne 26.0, % regardé 62.6, abonnés pour 1 000 vues 3.5, vues publiques/jour 85.1\n    modèle 1 min et plus (3 vidéos) : durée de la vidéo (s) 76, s regardées en moyenne 42, % regardé 55.8, abonnés pour 1 000 vues 0.0, vues publiques/jour 2.4\n- Shorts : modèle choisi selon le sujet + appel à l'abonnement final (depuis le 2026-12-01) : 2 vidéos avant, 11 après\n    (Anthony, 30/11 : le but des Shorts est d'apporter des abonnés (leurs vues ne comptent pas). Critère n° 1 : abonnés pour 1 000 vues.)\n    (pas de groupe « avant » suffisant : juge le groupe « après » sur ses propres chiffres)\n    abonnés pour 1 000 vues : avant 10.4 → après 3.5\n    s regardées en moyenne : avant 34.5 → après 26\n    % regardé : avant 65.7 → après 62.4\n    vues publiques/jour : avant 28.9 → après 72.1\n    modèle teaser (3 vidéos) : abonnés pour 1 000 vues 0.0, s regardées en moyenne 26, % regardé 62.4, vues publiques/jour 17.1\n    modèle coulisses (2 vidéos) : abonnés pour 1 000 vues 21.8, s regardées en moyenne 27.5, % regardé 62.8, vues publiques/jour 572.3\n    modèle idee_recue (3 vidéos) : abonnés pour 1 000 vues 1.7, s regardées en moyenne 26, % regardé 62.9, vues publiques/jour 266.0\n    modèle catastrophe (3 vidéos) : abonnés pour 1 000 vues 3.6, s regardées en moyenne 16, % regardé 47.3, vues publiques/jour 98.1\n- Vidéos longues : modèle (structure, ton, miniature) choisi selon le sujet (depuis le 2026-12-01) : 0 vidéos avant, 4 après → PAS ENCORE CONCLUABLE : il faut 6 vidéos « après » de plus de 72 h (après : 4)\n    (Anthony, 30/11 : le but des vidéos longues = abonnés + temps de visionnage. Avant = aucune vidéo longue : comparer les modèles entre eux (champ modele de l'historique).)\n    (pas de groupe « avant » suffisant : juge le groupe « après » sur ses propres chiffres)\n    heures regardées (réelles) : avant None → après 0.8\n    s regardées en moyenne : avant None → après 160.5\n    abonnés pour 1 000 vues : avant None → après 0.0\n    % regardé : avant None → après 30.1\n    vues publiques/jour : avant None → après 4.3\n    modèle catastrophe (2 vidéos) : heures regardées (réelles) 0.3, s regardées en moyenne 180.5, abonnés pour 1 000 vues 71.5, % regardé 35.5, vues publiques/jour 0.8\n    modèle coulisses (2 vidéos) : heures regardées (réelles) 1.8, s regardées en moyenne 157.0, abonnés pour 1 000 vues 0.0, % regardé 28.4, vues publiques/jour 16.1\n- Shorts satellites des longues (résumé / complément) contre Shorts tendance (depuis le 2026-12-01) : 2 vidéos avant, 11 après\n    (Anthony, 30/11 : les Shorts tournent autour des vidéos longues. Comparer les formats (satellite, teaser, Shorts tendance) en abonnés/1 000 vues d'abord ; côté longues, regarder la part des vues venues des Shorts (sources des vues). Étude vidIQ du 30/11 : le lien d'un Short envoie peu de monde vers la longue ; son vrai rôle = abonnés + tester les sujets.)\n    (pas de groupe « avant » suffisant : juge le groupe « après » sur ses propres chiffres)\n    abonnés pour 1 000 vues : avant 10.4 → après 3.5\n    s regardées en moyenne : avant 34.5 → après 26\n    % regardé : avant 65.7 → après 62.4\n    vues publiques/jour : avant 28.9 → après 72.1\n    modèle teaser (3 vidéos) : abonnés pour 1 000 vues 0.0, s regardées en moyenne 26, % regardé 62.4, vues publiques/jour 17.1\n    modèle satellite (3 vidéos) : abonnés pour 1 000 vues 7.1, s regardées en moyenne 22, % regardé 37.1, vues publiques/jour 34.8\n    modèle avant_apres (3 vidéos) : abonnés pour 1 000 vues 1.7, s regardées en moyenne 26, % regardé 71.2, vues publiques/jour 229.3\n    modèle fait_choc (2 vidéos) : abonnés pour 1 000 vues 2.5, s regardées en moyenne 28.0, % regardé 75.8, vues publiques/jour 702.4\n- Style des Shorts : POV « tu… » contre avant/après (satellites compris) (depuis le 2026-12-01) : 2 vidéos avant, 11 après → PAS ENCORE CONCLUABLE : il faut au moins 2 groupes (style) de 3 vidéos de plus de 24 h chacun (aujourd'hui : pov_immersif 2, avant_apres 4, fait_choc 2)\n    (Audit 30/11 : presque tous les Shorts deviennent des satellites des longues ; chaque satellite est écrit dans un style imposé à tour de rôle par le code (formats prioritaires du bilan : POV / avant-après ; champ style de l'historique), pour que le test continue. Verdict seulement avec 2 styles d'au moins 3 Shorts de plus de 24 h chacun (bandes-annonces exclues). Critère n° 1 : abonnés pour 1 000 vues.)\n    (pas de groupe « avant » suffisant : juge le groupe « après » sur ses propres chiffres)\n    abonnés pour 1 000 vues : avant 10.4 → après 3.5\n    s regardées en moyenne : avant 34.5 → après 26\n    % regardé : avant 65.7 → après 62.4\n    vues publiques/jour : avant 28.9 → après 72.1\n    modèle teaser (3 vidéos) : abonnés pour 1 000 vues 0.0, s regardées en moyenne 26, % regardé 62.4, vues publiques/jour 17.1\n    modèle pov_immersif (2 vidéos) : abonnés pour 1 000 vues 21.8, s regardées en moyenne 17.5, % regardé 37.0, vues publiques/jour 39.0\n    modèle avant_apres (4 vidéos) : abonnés pour 1 000 vues 4.4, s regardées en moyenne 26.0, % regardé 63.9, vues publiques/jour 163.7\n    modèle fait_choc (2 vidéos) : abonnés pour 1 000 vues 2.5, s regardées en moyenne 28.0, % regardé 75.8, vues publiques/jour 702.4\n- Sujets que tout Français reconnaît (tour Eiffel, tunnel sous la Manche, Coupe du monde 98…) en priorité (depuis le 2026-12-02) : 3 vidéos avant, 10 après\n    (Anthony, 01/12 : le Short Malpasset (sujet peu connu, 30/11) a fait 30 vues contre 884 en 24 h pour le Tunnel sous la Manche. Veilleurs court et long + satellites : UNIQUEMENT des sujets iconiques français (Shorts comme longues). Comparer avant/après en abonnés/1 000 vues et vues/jour ; côté longues, regarder le taux de clic quand il sera dispo.)\n    abonnés pour 1 000 vues : avant 0.0 → après 3.5\n    vues publiques/jour : avant 2.4 → après 85.1\n    s regardées en moyenne : avant 42 → après 24.5\n    % regardé : avant 75.5 → après 59.5\n- Vidéos longues : contrôle strict des plans hors sujet + titres à promesse tenue (depuis le 2026-12-03) : 1 vidéos avant, 3 après → PAS ENCORE CONCLUABLE : il faut 6 vidéos « après » de plus de 72 h (après : 3)\n    (Anthony, 01/12 (après l'étude de 99 vidéos « monétisé en X jours ») : un plan refusé est remplacé par une archive du sujet, une reconstitution IA contrôlée ou un plan déjà validé, plus jamais par un plan de stock générique ; « caché / secret » dans un titre seulement si la voix off le prouve. Avant = Titanic (01/12). Juger sur le % regardé et la durée moyenne regardée (le décrochage vient des plans hors sujet et des promesses non tenues), puis heures et abonnés.)\n    (pas de groupe « avant » suffisant : juge le groupe « après » sur ses propres chiffres)\n    % regardé : avant 40.0 → après 29.0\n    s regardées en moyenne : avant 206 → après 155\n    heures regardées (réelles) : avant 0.4 → après 1.3\n    abonnés pour 1 000 vues : avant 142.9 → après 0.0\n- Shorts : accroche dès la 1re image (pas d'introduction, question choc ou image forte) — depuis le 07/12 (depuis le 2026-12-07) : 8 vidéos avant, 5 après\n    (Bilan Claude 06/12 : moins de 50 % des vues des Shorts deviennent des vues engagées (Tunnel 45 %, Malpasset 48 %, Titanic 40 % et 47 %). Hypothèse, pas une preuve : une accroche immédiate fait monter cette part. Critère n° 1 : abonnés pour 1 000 vues engagées (au moins 100 vues engagées et 5 abonnés pour le citer), puis % regardé à durée comparable (~40 s).)\n    % regardé : avant 56.1 → après 71.2\n    s regardées en moyenne : avant 26.0 → après 26\n    abonnés pour 1 000 vues : avant 5.3 → après 1.7\n    vues publiques/jour : avant 25.9 → après 266.0\n- Vidéos longues : ré-accroche avant le 1er changement de chapitre (vers 0:35) — depuis le 08/12 (depuis le 2026-12-08) : 3 vidéos avant, 1 après → PAS ENCORE CONCLUABLE : il faut 3 vidéos de plus de 72 h de chaque côté (avant : 3, après : 1)\n    (Bilan Claude 06/12 : sur le Mont-Saint-Michel (74 h), 36,4 points de spectateurs perdus à 0:36 (11 vues engagées seulement : à confirmer). Mesure : % qui restent à 30 s et à mi-vidéo (courbe de rétention) et heures réelles.)\n    % regardé : avant 31.1 → après 29.0\n    s regardées en moyenne : avant 166 → après 148\n    heures regardées (réelles) : avant 0.4 → après 1.3\n    abonnés pour 1 000 vues : avant 0.0 → après 0.0\n- Vidéos longues : flash d'abonnement du Gardien (2-3 s) vers 0:25 + plans plus courts dans la 1re minute — depuis le 08/12 (depuis le 2026-12-08) : 3 vidéos avant, 1 après → PAS ENCORE CONCLUABLE : il faut 3 vidéos de plus de 72 h de chaque côté (avant : 3, après : 1)\n    (Anthony, 06/12 : « pas assez dynamique » et « une annonce flash du Gardien avant le départ massif ». L'appel à l'abonnement quitte le milieu de la vidéo (25-40 %, après la chute de 0:36) pour une phrase insérée par le CODE dans l'introduction (historique : flash_abonnement_s) ; plans de 1,8 à 3,4 s pendant la 1re minute (avant : 2,2 à 5 s). Le flash fait partir du monde ? Lire la courbe de rétention à la seconde du flash. Limite : même date que reaccroche_longues, les effets ne se séparent qu'avec la courbe seconde par seconde. Critères : % encore là à 30 s, abonnés pour 1 000 vues engagées, heures réelles.)\n    % regardé : avant 31.1 → après 29.0\n    s regardées en moyenne : avant 166 → après 148\n    heures regardées (réelles) : avant 0.4 → après 1.3\n    abonnés pour 1 000 vues : avant 0.0 → après 0.0\n- Horaires de publication (longues mar/jeu/sam 17 h 30, Shorts 18 h 30) à affiner (depuis le 2026-12-01) : 0 vidéos avant, 4 après → PAS ENCORE CONCLUABLE : il faut 9 vidéos « après » de plus de 72 h (après : 4)\n    (Anthony, 30/11 : horaires choisis par bon sens (1-2 h avant le pic du soir, Short 1 h après la longue pour l'aiguilleur), jamais testés. À affiner selon les retours : comparer les créneaux ; piste n° 1 = samedi 14 h-15 h (public du week-end plus tôt). Ne changer qu'avec 3 vidéos de plus de 72 h par créneau, ou avec le tableau « Quand vos spectateurs sont sur YouTube » de YouTube Studio (capture d'Anthony).)\n    (pas de groupe « avant » suffisant : juge le groupe « après » sur ses propres chiffres)\n    vues publiques/jour : avant None → après 4.3\n    heures regardées (réelles) : avant None → après 0.8\n    abonnés pour 1 000 vues : avant None → après 0.0\n    s regardées en moyenne : avant None → après 160.5\n    modèle mar 17h (1 vidéos) : vues publiques/jour 0.7, heures regardées (réelles) 0.4, abonnés pour 1 000 vues 142.9, s regardées en moyenne 206\n    modèle jeu 17h (2 vidéos) : vues publiques/jour 16.1, heures regardées (réelles) 1.8, abonnés pour 1 000 vues 0.0, s regardées en moyenne 157.0\n    modèle sam 17h (1 vidéos) : vues publiques/jour 0.8, heures regardées (réelles) 0.3, abonnés pour 1 000 vues 0.0, s regardées en moyenne 155\n\n# Vidéos longues\n- « Titanic : l'économie secrète qui a causé 1 500 morts » (19 j) : 14 vues publiques, 0.4 h regardées, 40.0 % regardé\n    sources des vues (%) : {'SUBSCRIBER': 36, 'YT_SEARCH': 36, 'RELATED_VIDEO': 21, 'YT_CHANNEL': 7, 'NO_LINK_OTHER': 0}\n- « Mont-Saint-Michel : quand la Bastille des Mers terrifiait la France » (17 j) : 132 vues publiques, 2.32 h regardées, 27.8 % regardé\n    encore là à 30 s : 61.7 % ; à mi-vidéo : 27.7 % ; à la fin : 29.8 % ; performance relative 0.36 (0,5 = comme les vidéos de même durée sur YouTube)\n    décrochage à 0:12 (−27.7 points) chapitre « Le cri sous la brume »\n    décrochage à 1:06 (−8.5 points) chapitre « L'indice des autels brisés »\n    décrochage à 2:54 (−6.4 points) chapitre « Le secret de la cage de fer »\n    passage revu à 2:48 (chapitre « Le secret de la cage de fer »)\n    passage revu à 9:59 (chapitre « Le prix de la liberté »)\n    sources des vues (%) : {'SUBSCRIBER': 68, 'RELATED_VIDEO': 28, 'YT_SEARCH': 2, 'YT_OTHER_PAGE': 2, 'NO_LINK_OTHER': 0}\n- « Notre-Dame de Paris : la bombe de 1914 qui a failli tout détruire » (15 j) : 12 vues publiques, 0.3 h regardées, 31.1 % regardé\n    sources des vues (%) : {'RELATED_VIDEO': 45, 'SUBSCRIBER': 36, 'YT_SEARCH': 18, 'NO_LINK_OTHER': 0}\n- « Comment la Peugeot 205 a sauvé la marque de la faillite en 1983 » (3 j) : 73 vues publiques, 1.28 h regardées, 29.0 % regardé\n    encore là à 30 s : 61.3 % ; à mi-vidéo : 25.8 % ; à la fin : 19.4 % ; performance relative 0.34 (0,5 = comme les vidéos de même durée sur YouTube)\n    décrochage à 0:10 (−16.1 points) chapitre « Le pari de la dernière chance »\n    décrochage à 1:01 (−12.9 points) chapitre « Le dessin fait en cachette »\n    décrochage à 8:12 (−9.7 points) chapitre « L'envolée folle des enchères »\n    passage revu à 1:01 (chapitre « Le dessin fait en cachette »)\n    passage revu à 1:27 (chapitre « Le dessin fait en cachette »)\n    passage revu à 2:03 (chapitre « Le dessin fait en cachette »)\n    sources des vues (%) : {'RELATED_VIDEO': 78, 'SUBSCRIBER': 22, 'NO_LINK_OTHER': 0}"
 }

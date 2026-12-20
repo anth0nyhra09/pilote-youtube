@@ -75,6 +75,43 @@
       ],
       "message": "Ton meilleur Short est « Tunnel sous la Manche » (+11 abonnés, soit 9,45 pour 1 000 vues et 75,5 % regardé), alors que « Pearl Harbor » a fait plus de vues le jour anniversaire (1 271) mais n'a ramené qu'un seul abonné. Les sujets trop rebattus et les titres vagues (« Titanic : la terrible faille cachée » à 15 vues) ne décollent pas : ton public s'abonne clairement pour des faits concrets et méconnus, surtout liés à l'histoire française ou européenne. Côté vidéos longues, le trafic reste très faible (6 à 88 vues) et la rétention s'effondre à 14,9 % sur le Mont-Saint-Michel, ce qui pointe un vrai travail à faire sur l'accroche du début et le packaging titre/miniature. Pour la suite, on mise sur des histoires précises moins vues ailleurs et on teste le créneau du dimanche début d'après-midi.",
       "le": "2026-12-13"
+    },
+    {
+      "meilleure": "Tour de Pise : comment on l'a sauvée 🗼",
+      "moins_bonne": "Titanic : la terrible faille cachée 🚨",
+      "pourquoi_meilleure": [
+        "Sujet extrêmement intrigant et universel sur un monument mondialement connu avec une promesse de résolution claire dès le titre.",
+        "Excellente rétention globale (88.6 %) portée par un rythme soutenu et une forte tension narrative dès les premières secondes.",
+        "Volume de vues par jour très élevé (1137/jour) montrant une excellente attractivité de la miniature et du thème."
+      ],
+      "pourquoi_moins_bonne": [
+        "Faible performance globale avec seulement 16 vues et un taux d'engagement anecdotique.",
+        "Sujet déjà traité sous d'autres angles (« Titanic : l'économie secrète ») entraînant une lassitude ou un manque de curiosité immédiate de l'audience.",
+        "Promesse moins percutante et accroche initiale moins efficace pour retenir l'attention face à la concurrence."
+      ],
+      "regles": [
+        {
+          "regle": "Privilégier les sujets sur des monuments iconiques ou des mystères architecturaux universels pour maximiser la viralité des shorts.",
+          "pour": "veilleur",
+          "preuve": "Tour de Pise : comment on l'a sauvée 🗼 (6832 vues, 88.6 % de rétention) vs Titanic : la terrible faille cachée 🚨 (16 vues)"
+        },
+        {
+          "regle": "Maintenir un taux de visionnage supérieur à 70 % sur les shorts en soignant particulièrement le dynamisme de la première phrase et l'impact visuel initial.",
+          "pour": "scenariste",
+          "preuve": "Tour de Pise (88.6 %), Château de Versailles (72.7 %) et Pearl Harbor (71.2 %) ont largement dépassé le millier de vues et affichent d'excellentes rétentions."
+        }
+      ],
+      "principes_concurrents": [
+        "Utiliser une démonstration visuelle directe ou un objet tangible dès les premières secondes pour ancrer la curiosité du spectateur (ex: le psyllium dans un verre d'eau).",
+        "Poser une question provocquante ou surprenante dans l'accroche pour briller par le contre-pied des idées reçues.",
+        "Multiplier les micro-actions et les astuces pratiques ou cachées pour rythmer le contenu et maintenir une tension constante (ex: GTA 6)."
+      ],
+      "a_tester": [
+        "Tester un short basé sur une astuce méconnue ou un 'life hack' historique surprenant lié à un objet du quotidien.",
+        "Varier les angles d'attaque sur les thématiques maritimes ou de catastrophes pour relancer l'intérêt après les essais sur le Titanic."
+      ],
+      "message": "Salut Anthony. La Tour de Pise cartonne grâce à un sujet universel et une rétention frôlant les 90 %. Continuons à miser sur ces icônes architecturales et ces mystères surprenants pour nos prochains shorts, tout en soignant nos accroches.",
+      "le": "2026-12-20"
     }
   ]
 }

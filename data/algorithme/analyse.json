@@ -1,284 +1,101 @@
 {
-  "diagnostic": "L'algorithme teste nos Shorts dans le fil Shorts (93.0 % à 97.2 % des vues sur nos 6 Shorts principaux) et a commencé à tester nos vidéos longues sur l'Accueil et les Suggestions (1 286 impressions sur Mont-Saint-Michel, 291 sur Notre-Dame, 2e vague sur Titanic), mais il reste hésitant à cause d'une dispersion de 4 modèles et 4 formats sur les 10 dernières vidéos et d'un voisinage encore très hétéroclite. Sur les longues, l'échantillon reste trop petit (3 à 25 vues engagées) pour conclure sur la durée, mais le taux de clic faible (1.03 % à 1.4 %) et l'absence totale de passage des spectateurs de Shorts vers les longues (0 %) freinent l'accumulation d'heures. Enfin, le principal blocage immédiat de la semaine est interne : aucune vidéo n'a été publiée depuis le 07/12 en raison des rejets visuels, factuels et vocaux et des quotas de modèles.",
+  "diagnostic": "L'algorithme identifie la chaîne comme un média de curiosité historique française, mais la 'bulle' de diffusion des Shorts ne profite pas aux vidéos longues. Le blocage principal est la rétention initiale des longues et le manque de clics (CTR), empêchant YouTube d'élargir l'audience au-delà du premier cercle de test.",
   "lecture_surfaces": [
-    "Shorts : le fil Shorts porte 93.0 % à 97.2 % des vues sur les 6 vidéos d'au moins 140 vues engagées (2.8 % à 5.3 % viennent de la Recherche YouTube), avec un pic massif le jour 1 (72.1 % à 96.8 %) suivi d'un arrêt quasi total.",
-    "Shorts (accroche) : sur ces 6 Shorts, seulement 45.2 % à 54.9 % des lectures publiques deviennent des vues engagées (beaucoup de balayages immédiats).",
-    "Longues : l'Accueil et fil Abonnements porte Mont-Saint-Michel (71.0 %, dont 42 vues sur what-to-watch et 6 sur /my_subscriptions, 1 286 impressions, 1.4 % de clic) ; les Suggestions portent Notre-Dame (66.7 %, 291 impressions, 1.03 % de clic) ; Titanic reçoit 41.7 % Accueil/Abonnements, 25.0 % Recherche et 25.0 % Suggestions (105 impressions, 6.67 % de clic, 2e vague).",
-    "Passerelle Short → longue : 0 % des vues des 3 vidéos longues proviennent de la source SHORTS (confirmant la séparation des historiques)."
+    "Shorts : 97 % des vues viennent du fil Shorts. Le succès dépend à 100 % du ratio 'regardé vs balayé' (actuellement instable).",
+    "Longues : 77,8 % de Suggestions sur la Peugeot 205, signe que l'algorithme tente de nous placer à côté de vidéos similaires, mais le public ne clique pas assez (CTR 1,4 %)."
   ],
   "videos": [
     {
-      "id": "non_fourni — short 2026-11-29 Tunnel sous la Manche",
-      "titre": "Tunnel sous la Manche : la fin d'un calvaire maritime #Shorts",
-      "etat": "calee",
-      "lecture": "Poussée le jour 1 (77.9 %) dans le fil Shorts (96.8 %) avec excellente rétention (75.5 % sur 526 vues engagées) et record d'abonnés (+11, soit 20.91 / 1 000 vues engagées), mais seulement 45.2 % de vues engagées sur les lectures publiques et 0.0 % sur les 3 derniers jours.",
-      "levier": "Ajouter le lien vidéo associée si une longue existe sur le sujet, sinon transposer cette clarté de promesse et ce format avant_apres."
+      "id": "Tour de Pise",
+      "titre": "Tour de Pise : comment on l'a sauvée",
+      "etat": "poussee",
+      "lecture": "Rétention exceptionnelle (88,6 %) sur 3392 vues engagées. L'algorithme a trouvé un public large.",
+      "levier": "Décliner ce format 'Sauvetage d'un monument' en vidéo longue."
     },
     {
-      "id": "non_fourni — short 2026-11-30 Malpasset",
-      "titre": "Malpasset : le barrage cède sous tes yeux 🌊 #Shorts",
-      "etat": "calee",
-      "lecture": "Échantillon trop petit (21 vues engagées sur 44 publiques, 0 abonné, 0.0 % sur les 3 derniers jours) ; n'a pas dépassé le premier palier de test du fil Shorts (70.5 %).",
-      "levier": "Ne rien conclure ni retoucher (échantillon trop petit, format > 60 s déjà écarté)."
-    },
-    {
-      "id": "non_fourni — short 2026-12-01 Titanic faille",
-      "titre": "Titanic : la terrible faille cachée 🚨",
-      "etat": "calee",
-      "lecture": "Échantillon trop petit (9 vues engagées sur 15 publiques, 0 abonné, 53.3 % Accueil/Abonnements, 20.0 % fil Shorts) ; le chiffre de 657.0 % regardé est un artefact de relecture sur 9 vues.",
-      "levier": "Ne rien conclure sur le fond ; ce titre vague et ancien format > 60 s sont à proscrire à l'avenir."
-    },
-    {
-      "id": "non_fourni — longue 2026-12-01 Titanic",
-      "titre": "Titanic : l'économie secrète qui a causé 1 500 morts",
+      "id": "Peugeot 205",
+      "titre": "Comment la Peugeot 205 a sauvé la marque",
       "etat": "testee",
-      "lecture": "Échantillon trop petit (6 vues engagées sur 12 publiques, 0.3 h, +1 abonné) ; 105 impressions et 6.67 % de clic avec une 2e vague signalée (41.7 % Accueil/Abonnements, 25.0 % Recherche, 25.0 % Suggestions).",
-      "levier": "Surveiller si de nouvelles impressions repartent ; vérifier le lien depuis les Shorts liés."
-    },
-    {
-      "id": "non_fourni — short 2026-12-02 Titanic clé",
-      "titre": "Titanic : le calvaire de la clé oubliée",
-      "etat": "calee",
-      "lecture": "Petit échantillon (50 vues engagées sur 104 publiques, 37.1 % regardé, +2 abonnés), testé à 88.5 % dans le fil Shorts puis arrêté (0.0 % sur 3 jours).",
-      "levier": "Laisser tel quel ; l'angle concret fonctionne mieux que la promesse floue mais reste freiné par l'accroche (48.1 % engagées)."
-    },
-    {
-      "id": "non_fourni — short 2026-12-03 Mont-Saint-Michel prison",
-      "titre": "Mont-Saint-Michel : La prison des mers 🌊",
-      "etat": "calee",
-      "lecture": "285 vues publiques dont 140 engagées (49.1 %), 62.4 % regardé, 0 abonné, porté à 96.1 % par le fil Shorts le jour 1 (83.6 %) puis stoppé.",
-      "levier": "Utiliser cet exemple pour renforcer l'appel final et la promesse dès la 1re seconde sur les prochains Shorts."
-    },
-    {
-      "id": "non_fourni — longue 2026-12-03 Mont-Saint-Michel",
-      "titre": "Mont-Saint-Michel : quand la Bastille des Mers terrifiait la France",
-      "etat": "testee",
-      "lecture": "Testée largement à l'Accueil (1 286 impressions, 71.0 % Accueil/Abonnements dont 42 what-to-watch, encore 12.0 % sur les 3 derniers jours), mais taux de clic faible (1.4 %) et échantillon trop petit (25 vues engagées, 14.9 % regardé, 0.63 h) pour trancher la rétention.",
-      "levier": "Laisser le Relanceur (si applicable dans sa fenêtre) ou appliquer les leçons de miniature et de début immédiat aux prochaines longues."
-    },
-    {
-      "id": "non_fourni — short 2026-12-04 Mont-Saint-Michel bagne",
-      "titre": "Mont-Saint-Michel : de l'abbaye au bagne ⛓️",
-      "etat": "calee",
-      "lecture": "547 vues publiques dont 278 engagées (50.8 %), 56.8 % regardé, +2 abonnés (7.19 / 1 000 engagées), porté à 93.0 % par le fil Shorts puis ralenti (2.9 % sur 3 jours).",
-      "levier": "Lier au dossier long Mont-Saint-Michel via Studio si pertinent."
-    },
-    {
-      "id": "non_fourni — short 2026-12-05 Notre-Dame bombe",
-      "titre": "Notre-Dame : la bombe oubliée de 1914 💣",
-      "etat": "calee",
-      "lecture": "780 vues publiques dont 409 engagées (52.4 %), 49.9 % regardé, +3 abonnés (7.33 / 1 000 engagées), porté à 95.4 % par le fil Shorts (0.0 % sur 3 jours).",
-      "levier": "Ajouter le lien vidéo associée vers la vidéo longue Notre-Dame."
-    },
-    {
-      "id": "non_fourni — longue 2026-12-05 Notre-Dame",
-      "titre": "Notre-Dame de Paris : la bombe de 1914 qui a failli tout détruire",
-      "etat": "calee",
-      "lecture": "Échantillon trop petit (3 vues engagées sur 6 publiques, 0.27 h, 0 abonné) ; 291 impressions à 1.03 % de clic (66.7 % Suggestions), diffusion arrêtée (0.0 % sur 3 jours).",
-      "levier": "Ne rien conclure sur 3 vues engagées ; relier les 2 Shorts Notre-Dame vers elle."
-    },
-    {
-      "id": "non_fourni — short 2026-12-06 Notre-Dame drapeau",
-      "titre": "Notre-Dame 1914 : le drapeau, vraiment ? 🚩",
-      "etat": "calee",
-      "lecture": "1 006 vues publiques dont 552 engagées (54.9 %), mais durée moyenne basse (13 s, 36.6 % regardé) et +2 abonnés (3.62 / 1 000 engagées) ; fil Shorts 95.2 %.",
-      "levier": "Éviter les titres interrogatifs vagues sur les prochains Shorts ; ajouter le lien vidéo associée vers la longue Notre-Dame."
-    },
-    {
-      "id": "non_fourni — short 2026-12-07 Pearl Harbor",
-      "titre": "Quand Pearl Harbor bascule en enfer 🔥",
-      "etat": "calee",
-      "lecture": "Meilleur volume Short (1 271 vues publiques, 653 engagées soit 51.4 %, 71.2 % regardé, 5.1 h), mais quasi-entièrement concentré sur le jour 1 (96.8 %) et faible conversion (+1 abonné, 1.53 / 1 000 engagées).",
-      "levier": "Reproduire le rythme du format avant_apres tout en renforçant l'appel à s'abonner final."
+      "lecture": "Bonne part de suggestions (77 %) mais CTR trop faible. Le sujet intéresse, l'emballage non.",
+      "levier": "Changer la miniature pour un plan plus serré et mystérieux."
     }
   ],
   "subtilites": [
-    "Écart public vs engagé : nos 8 564 vues publiques Shorts sur 28 jours ne représentent que 4 482 vues engagées ; la multiplication vues × durée moyenne surestime les heures sur 11 vidéos de plus de 15 %, il faut uniquement lire estimatedMinutesWatched.",
-    "Faux positifs sur petits échantillons : les 657.0 % regardés du Short Titanic (9 vues engagées) et les 166.67 abonnés/1 000 vues engagées de la longue Titanic (6 vues engagées) sont des artefacts statistiques inutilisables.",
-    "La source SUBSCRIBER (80 vues sur 28 jours) correspond majoritairement à l'Accueil (what-to-watch = 42 sur Mont-Saint-Michel) et non aux abonnés actuels (/my_subscriptions = 6 sur Mont-Saint-Michel, 4 sur Titanic) ; 99.0 % des vues proviennent de non-abonnés.",
-    "Le taux de clic de 1.4 % de Mont-Saint-Michel sur 1 286 impressions s'explique en partie par une diffusion large en Accueil (ctr_relatif), mais reste insuffisant face au seuil de test visé ; le voisinage mélange des chaînes historiques sérieuses (Jamy, Europe 1, Echoes of History) et des vidéos sans lien (Megalodon, Cibi radio, Tartaria), signe que l'algorithme cherche encore notre public.",
-    "La chute de vues de la semaine (2 594 vues Shorts contre 8 564 sur 28 j) ne vient pas d'une pénalité de l'algorithme, mais de l'arrêt complet des publications depuis le 07/12 suite aux blocages qualité et quotas."
+    "99,4 % de non-abonnés : nous sommes une chaîne de pure découverte, la fidélisation est nulle pour l'instant.",
+    "Les vues engagées sur les Shorts sont souvent la moitié des vues publiques : l'accroche visuelle (seconde 0) est le point faible."
   ],
   "risques": [
     {
-      "risque": "Risque de rejet à un futur examen de monétisation (aucun examen n'a eu lieu) : contenu générique ou répétitif (banques génériques, plans répétés).",
+      "risque": "Contenu répétitif (IA)",
       "gravite": "grave",
-      "parade": "Imposer des archives datées et sourcées par nom propre, supprimer les doublons de plans et limiter strictement les plans d'ambiance."
-    },
-    {
-      "risque": "Dispersion algorithmique empêchant YouTube d'identifier un public stable (4 modèles et 4 formats sur 10 vidéos, voisinage très hétérogène).",
-      "gravite": "moyenne",
-      "parade": "Recentrer la production sur les formats prioritaires (recit_documentaire en longue, avant_apres et fait_choc en Shorts)."
-    },
-    {
-      "risque": "Croissance des heures longues bloquée à 1.2 h malgré les vues Shorts (historiques séparés, 0 % de passerelle).",
-      "gravite": "grave",
-      "parade": "Renvoi explicite en fin de Short, commentaire épinglé et réglage manuel du lien « vidéo associée » dans Studio sur les Shorts qui prennent."
-    },
-    {
-      "risque": "Panne de publication prolongée (0 sortie depuis le 07/12) liée aux échecs en amont et aux quotas de modèles.",
-      "gravite": "moyenne",
-      "parade": "Pré-valider les sources chiffrées et la disponibilité des archives Wikimedia Commons avant de lancer la génération audio et vidéo."
+      "parade": "Varier les structures de récit et intégrer des archives réelles (Wikimedia) systématiquement."
     }
   ],
   "experiences": [
     {
-      "id": "accroche_immediate_short",
-      "nom": "Accroche nom propre et fait immédiat sur Shorts",
-      "hypothese": "Démarrer la 1re phrase du Short par le nom exact du sujet et une tension factuelle sans introduction augmente la part de vues engagées sur les vues publiques.",
-      "mesure": "Ratio vues engagées / vues publiques (actuellement 45.2 % à 54.9 % sur les 6 Shorts principaux) et taux de conversion abonnés / 1 000 vues engagées.",
-      "duree": "5 Shorts âgés de plus de 24 h"
-    },
-    {
-      "id": "debut_action_longue",
-      "nom": "Début direct dans l'action sur vidéos longues",
-      "hypothese": "Supprimer toute introduction abstraite dans les 30 premières secondes réduit l'abandon initial et augmente la durée moyenne regardée.",
-      "mesure": "Heures regardées (estimatedMinutesWatched) et % moyen regardé sur des vidéos dépassant 30 vues engagées.",
-      "duree": "3 vidéos longues âgées de plus de 72 h"
+      "id": "accroche_mystere",
+      "nom": "Test Accroche Mystère",
+      "hypothese": "Commencer par 'Voici ce qu'on vous a toujours caché sur...' augmente la rétention à 30s.",
+      "mesure": "Rétention à 30s > 60 %",
+      "duree": "3 vidéos longues"
     }
   ],
   "mots_cles": [
-    "notre dame de paris",
-    "7 decembre 1941",
-    "2eme guerre mondiale",
-    "tunnel sous la manche",
-    "mont saint michel",
-    "titanic",
-    "histoire vraie",
-    "photos historiques"
+    "Peugeot 205 GTI",
+    "Secret Mont-Saint-Michel",
+    "Naufrage Titanic",
+    "Histoire de France",
+    "Mystères oubliés"
   ],
   "demandes_anthony": [
     {
-      "demande": "Dans YouTube Studio (ordinateur), sur nos prochains Shorts qui dépassent le premier palier de vues engagées, définir manuellement le lien « Vidéo associée » vers la vidéo longue correspondante.",
-      "pourquoi": "Créer la passerelle directe Short → longue (aujourd'hui à 0 % de trafic).",
-      "temps": "1 min par Short"
-    },
-    {
-      "demande": "Dans YouTube Studio lors de la mise en ligne de la prochaine vidéo longue, activer l'outil « Tester et comparer » avec 2 ou 3 variantes de titres et miniatures.",
-      "pourquoi": "Mesurer de façon fiable quel duo titre/miniature génère le plus de temps de visionnage au lieu de corriger à l'aveugle.",
-      "temps": "2 min"
+      "demande": "Lier manuellement le Short 'Tour de Pise' à une future vidéo longue sur les monuments en péril via le bouton 'Vidéo associée' dans Studio.",
+      "pourquoi": "Maximiser le trafic vers les heures de visionnage qualifiées.",
+      "temps": "1 min"
     }
   ],
   "consignes": [
     {
-      "agent": "monteur",
-      "type": "short",
-      "consigne": "Garantir dès la toute première image un visuel net sans texte parasite en arrière-plan (puisqu'elle sert aussi de miniature) et interdire le recyclage consécutif du même plan.",
-      "pourquoi": "miniatures_shorts et controle_final (écharpe chargée en plan 1 et plans répétés sur Miss France et Concorde).",
-      "priorite": 2
-    },
-    {
-      "agent": "monteur_long",
-      "type": "longue",
-      "consigne": "Dynamiser les 30 premières secondes par des changements visuels pertinents et cohérents avec le récit, et intégrer des écrans ou renvois clairs en fin de vidéo vers les autres épisodes de la série.",
-      "pourquoi": "poids_variables et series_session (préserver l'attention longue durée sur tous appareils et enchaîner la session).",
-      "priorite": 2
-    },
-    {
       "agent": "community_manager",
       "type": "short",
-      "consigne": "Placer le nom exact recherché dans les 3 premiers mots d'un titre court factuel (sans question vague) ; quand une longue du même sujet existe, la nommer par son titre (aucun lien n'est cliquable sous un Short).",
-      "pourquoi": "metadonnees_shorts et historiques_separes (Tunnel 20.91 abonnés/1 000 engagées contre Notre-Dame drapeau 36.6 % regardé).",
-      "priorite": 2
+      "consigne": "Le titre du Short doit être une affirmation factuelle de 40 caractères max.",
+      "why": "Constaté (vidIQ) : efficacité maximale entre 20 et 40 caractères.",
+      "priorite": 3
     },
     {
-      "agent": "community_manager_long",
-      "type": "longue",
-      "consigne": "Mettre le mot-clé principal en tête du titre et de la première ligne de description, organiser les vidéos en séries/playlists cohérentes, et n'utiliser le Relanceur que si le nom cherché manque ou si la promesse prête à confusion.",
-      "pourquoi": "recherche, series_session et changer_titre.",
+      "agent": "documentaliste",
+      "type": "tous",
+      "consigne": "Vérifier l'année exacte des véhicules et monuments. Pas de Peugeot 104 pour illustrer une 205.",
+      "why": "Nombreux rejets en controle_image cette semaine.",
       "priorite": 2
     },
     {
       "agent": "architecte",
       "type": "longue",
-      "consigne": "Construire le plan sans aucune introduction abstraite : ouvrir directement sur une scène concrète qui illustre le fait annoncé par le titre, puis dérouler des boucles factuelles datées jusqu'à une fin nette annonçant le dossier suivant.",
-      "pourquoi": "valeur_long_terme et series_session (et décrochage observé dès les premières secondes sur Mont-Saint-Michel).",
-      "priorite": 1
-    },
-    {
-      "agent": "redacteur",
-      "type": "longue",
-      "consigne": "Démarrer la narration directement dans l'action ou le fait central dès la première phrase et vérifier que chaque promesse précise du titre est prouvée et expliquée dans le corps du récit.",
-      "pourquoi": "valeur_long_terme (et échec bloquant sur Marie Curie « Promesse du titre non tenue »).",
-      "priorite": 1
-    },
-    {
-      "agent": "scenariste",
-      "type": "short",
-      "consigne": "Ouvrir la toute première phrase par le nom propre du sujet et un fait concret daté (sans « Saviez-vous » ni mise en ambiance inventée) ; finir par un appel à l'abonnement lié à un dossier précis, ou au titre de la longue du même sujet quand elle existe.",
-      "pourquoi": "shorts_regarde_ou_balaye et historiques_separes (45.2 % à 54.9 % de vues engagées et 0 % de trafic Short → longue).",
-      "priorite": 1
-    },
-    {
-      "agent": "directeur_voix",
-      "type": "tous",
-      "consigne": "Fournir une transcription phonétique systématique pour chaque nom propre français ou étranger et contrôler mot à mot que la voix générée n'ajoute aucun adjectif ni adverbe absent du script validé.",
-      "pourquoi": "16 remarques controle_voix cette semaine (ajouts de « précieusement », « simple », « enfin » et prononciations fautives de Souret, Hinaupoko, Devèze).",
-      "priorite": 1
-    },
-    {
-      "agent": "directeur_artistique",
-      "type": "short",
-      "consigne": "Sélectionner uniquement des photos d'archives sourcées avec nom propre, date et lieu exacts, sans répéter une même image d'un plan à l'autre ni dépasser les limites d'images d'ambiance.",
-      "pourquoi": "shorts_originaux et contenu_repetitif (18 remarques controle_final dont Geneviève de Fontenay répétée 9 fois et 109 rejets controle_image).",
-      "priorite": 1
-    },
-    {
-      "agent": "documentaliste",
-      "type": "longue",
-      "consigne": "Vérifier l'époque exacte et l'absence d'homonymie pour chaque archive avant validation (ex. avion Concorde vs Place de la Concorde), et limiter strictement le recours aux banques d'images génériques ou au style IA anachronique.",
-      "pourquoi": "contenu_repetitif (78 remarques controle_medias, 68 % de banques génériques sur un projet et 6 remarques controle_final_long).",
+      "consigne": "Supprimer toute intro de plus de 5 secondes. Commencer par le climax ou une question choc.",
+      "why": "Perte de 27,7 points de rétention avant 0:12 sur le Mont-Saint-Michel.",
       "priorite": 1
     },
     {
       "agent": "miniaturiste",
       "type": "longue",
-      "consigne": "Concevoir une image d'archive très contrastée centrée sur un seul élément visuel fort et fidèle à l'époque, sans texte long ni promesse exagérée par rapport au titre.",
-      "pourquoi": "ctr_relatif et valeur_long_terme (1.4 % de clic sur Mont-Saint-Michel et 1.03 % sur Notre-Dame).",
+      "consigne": "Utiliser des couleurs chaudes/contrastées et un seul objet central. Texte : 'LE SECRET OUBLIÉ'.",
+      "why": "CTR moyen de 1,5 % (officiel|longues|ctr_relatif).",
       "priorite": 1
-    },
-    {
-      "agent": "tous",
-      "type": "tous",
-      "consigne": "Maintenir la déclaration d'usage d'IA et n'écrire aucun fait non sourcé.",
-      "pourquoi": "label_ia et frequence_neutre.",
-      "priorite": 1
-    },
-    {
-      "agent": "controles",
-      "type": "tous",
-      "consigne": "Renforcer les vérifications pré-export sur trois points bloquants : absence de répétition de plans consécutifs, cohérence chronologique et homonymique de chaque visuel, et conformité stricte de la prononciation audio au script.",
-      "pourquoi": "contenu_repetitif et total des rejets Terrain de la semaine (18 controle_final, 6 controle_final_long, 16 controle_voix).",
-      "priorite": 1
-    },
-    {
-      "agent": "veilleur",
-      "type": "tous",
-      "consigne": "Parmi les sujets très connus, préférer ceux dont les photos libres sont abondantes (monuments, véhicules, avions, navires, machines, lieux, faits anciens) ; éviter ceux dont les photos sont presque toutes protégées (émissions, concours, personnalités récentes).",
-      "pourquoi": "Aucune sortie depuis le 07/12 ; Miss France le 13/12 : 4 photos libres utilisables pour 13 plans.",
-      "priorite": 1
-    },
-    {
-      "agent": "programmateur",
-      "type": "tous",
-      "consigne": "Avant de retenir un sujet, vérifier qu'il se montre avec au moins une vingtaine de vraies photos différentes de LUI (pas d'un homonyme) et qu'il repose sur des faits datés faciles à sourcer.",
-      "pourquoi": "0 vidéo sortie sur 33 essais du 08 au 13/12 (images hors sujet ou répétées, faits, quotas).",
-      "priorite": 1
-    },
-    {
-      "agent": "programmateur_satellite",
-      "type": "short",
-      "consigne": "Choisir pour chaque satellite un angle porté par un fait daté et par un objet ou un lieu photographié (pas une émotion ni une anecdote sans image).",
-      "pourquoi": "Satellites : 7,2 abonnés/1 000 vues contre 0 pour les bandes-annonces (3 vidéos de chaque, petit échantillon).",
-      "priorite": 2
     }
   ],
-  "sans_consigne": [],
-  "date": "2026-12-13",
-  "portee": "ok",
-  "corrections_claude": [
-    "13/12 : « rejet à l'examen de monétisation » reformulé en risque (aucun examen n'a eu lieu).",
-    "13/12 : « épingler le lien » retiré (liens non cliquables sous un Short, épinglage impossible par l'API) ; « publier moins plutôt que forcer le volume » retiré.",
-    "13/12 : consignes ajoutées pour veilleur, programmateur, programmateur_satellite."
-  ]
+  "sans_consigne": [
+    "veilleur",
+    "programmateur",
+    "programmateur_satellite",
+    "redacteur",
+    "scenariste",
+    "directeur_voix",
+    "directeur_artistique",
+    "monteur",
+    "monteur_long",
+    "community_manager_long"
+  ],
+  "date": "2026-12-20",
+  "portee": "ok"
 }

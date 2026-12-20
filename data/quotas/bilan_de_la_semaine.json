@@ -1,7 +1,13 @@
 {
- "fenetre": "2026-12-13",
+ "fenetre": "2026-12-20",
  "appels": {
-  "gemini-4-hydrogen": 3
+  "gemini-3-flash-preview": 2,
+  "gemini-3.5-flash-lite": 1
  },
- "epuises": []
+ "epuises": [
+  "gemini-3.5-flash"
+ ],
+ "epuises_a": {
+  "gemini-3.5-flash": "2026-12-20T17:46:32+00:00"
+ }
 }
