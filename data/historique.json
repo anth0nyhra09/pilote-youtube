@@ -4366,7 +4366,6 @@
     "video_id": "M_OcP5M1Tj4",
     "url": "https://youtube.com/shorts/M_OcP5M1Tj4",
     "publication": "2026-12-20T17:30:00Z",
-    "dossier_avance": "data/controle_claude/M_OcP5M1Tj4",
     "temps_s": 1402,
     "neurones": 30,
     "vues": 0,
@@ -4377,7 +4376,8 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-20T14:31+00:00"
+    "stats_le": "2026-12-20T14:31+00:00",
+    "en_ligne_verifie": true
   },
   {
     "type": "longue",
