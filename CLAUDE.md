@@ -234,6 +234,11 @@
    fausses, Short dont il ne resterait que 3-4 phrases) ; la note de la décision dit quel moyen a été essayé et pourquoi il ne
    suffit pas. Un repêchage rend la MÊME fabrication (leçon 20/12) : il ne remplace pas une correction.
 
+32. **Refonte du 21/12** (Anthony : « il faut tout revoir… reprogrammer les agents pour que tout soit béton ») : audit autorisé par lui (exception
+   à la directive 19), plan et reste à faire dans `docs/refonte_21-12.md`. Plan B du quota Gemini = fournisseurs gratuits externes
+   (clés `MISTRAL_API_KEY`, `CEREBRAS_API_KEY`, `GROQ_API_KEY` posées par Anthony ; outil `secours` valide un modèle avant de l'inscrire dans
+   `modeles.forts_externes` ; seuls les écrivains l'utilisent, jamais le vérificateur). Objet réel nommé (marque + numéro) = photos réelles seules.
+
 ## Règles de travail
 - Tests en simulation : `PILOTE_MOCK=1 python main.py test`, `test-longue`, `python tests/test_pannes.py` ; les autres
   `tests/test_*.py` se lancent sans la variable. **Une seule exécution à la fois.** Vérifier `git status` : la

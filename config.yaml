@@ -472,6 +472,12 @@ algorithme:
 # les agents facultatifs ci-dessous sont sautés quand les 2 meilleurs modèles texte sont épuisés.
 quotas:
   facultatifs: [relanceur]
+  # 21/12 (audit budget) : limite observée ≈ 18 appels/jour par modèle fort (16 avant épuisement le 21/12) ; une longue ne démarre que
+  # s'il reste de quoi la finir (≈ 35 forts attendus, plafond d'un mauvais jour ≈ 60) ET, tant que le Short du jour manque, de quoi
+  # écrire celui-ci (≈ 10). À mesurer : `entree["appels_llm"]` (historique) pour ajuster ces trois nombres.
+  rpd_fort: 18
+  forts_short: 10
+  forts_longue: 40
 
 # --- Contrôle OBLIGATOIRE de Claude pour les sujets sensibles (Anthony, 06/12/2026) -----------------------
 # « Il faut faire super attention avant ce genre de vidéos ! Un contrôle par toi avant chaque publication est

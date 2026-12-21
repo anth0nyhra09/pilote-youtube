@@ -286,5 +286,29 @@ fiche_longue = {"promesse": "p" * 160, "chapitres": ["c" * 200], "extraits": ["e
 ok("bande-annonce : la fiche de la longue arrive entière au vérificateur (6 700 caractères, pas 3 000)",
    len(__import__("json").dumps(fiche_longue, ensure_ascii=False)[:orchestre.CONTEXTE_LONGUE]) > 6500)
 
+# 21/12 (audit budget) : un échec de moins d'une minute « aucun modèle fort » n'a rien consommé et ne compte pas dans l'abandon ;
+# une longue ne démarre que s'il reste assez d'appels Gemini forts pour la finir
+vite = {**ech("short", "09:16"), "raison": sans_fort, "temps_s": 20}
+ok("Short : 2 échecs « aucun modèle fort » en 20 s ne déclenchent pas l'abandon",
+   not calendrier.abandon([vite, {**vite, "heure": "11:53"}], "short", a("2026-12-19", "12:10")))
+ok("Short : 2 échecs « aucun modèle fort » après 12 min comptent toujours",
+   calendrier.abandon([{**vite, "temps_s": 700}, {**vite, "heure": "11:53", "temps_s": 700}], "short", a("2026-12-19", "12:10")))
+import json as _json, tempfile as _tf  # noqa: E402
+
+with _tf.TemporaryDirectory() as _t:
+    _d = Path(_t)
+    forts = [m for m in CFG["modeles"]["texte"] if "lite" not in m]
+    (_d / "a.json").write_text(_json.dumps({"fenetre": "2026-12-21", "appels": {forts[0]: 10, forts[1]: 5}}), encoding="utf-8")
+    (_d / "b.json").write_text(_json.dumps({"fenetre": "2026-12-21", "appels": {forts[0]: 3}}), encoding="utf-8")
+    (_d / "vieux.json").write_text(_json.dumps({"fenetre": "2026-12-20", "appels": {forts[2]: 18}}), encoding="utf-8")
+    rpd = CFG["quotas"]["rpd_fort"]
+    attendu = len(forts) * rpd - 10 - 5 - 3
+    ok("forts_restants : appels additionnés sur tous les workflows, fenêtre d'hier ignorée",
+       calendrier.forts_restants(CFG, "2026-12-21", _d) == attendu, calendrier.forts_restants(CFG, "2026-12-21", _d))
+    (_d / "c.json").write_text(_json.dumps({"fenetre": "2026-12-21", "appels": {}, "epuises": [forts[3]],
+                                            "epuises_a": {forts[3]: dt.datetime.now(dt.timezone.utc).isoformat()}}), encoding="utf-8")
+    ok("forts_restants : un modèle épuisé compte 0",
+       calendrier.forts_restants(CFG, "2026-12-21", _d) == attendu - rpd, calendrier.forts_restants(CFG, "2026-12-21", _d))
+
 print("\n✅ tout est bon" if not ratés else f"\n❌ {len(ratés)} test(s) raté(s)")
 sys.exit(1 if ratés else 0)

@@ -75,8 +75,10 @@ def abandon(histo: list[dict], type_video: str, maintenant: dt.datetime) -> bool
         return True
     if quotas_vides(histo, type_video, maintenant):
         return True
+    # 21/12 (audit budget) : un échec de moins d'une minute « aucun modèle fort » n'a rien consommé : il ne compte pas dans les essais
     rates = [h["statut"] for h in histo if h.get("date") == auj and h.get("type", "short") == type_video
-             and h.get("statut") in RATE]
+             and h.get("statut") in RATE
+             and not (float(h.get("temps_s") or 999) < 60 and "aucun modèle fort" in str(h.get("raison") or ""))]
     # après 15 h, un dernier essai si la vidéo du jour manque encore (la panne du matin est peut-être finie)
     limite = 3 if maintenant.hour >= LIMITE_RELECTURE and not rempli(histo, type_video, maintenant.date()) else 2
     return len(rates) >= limite or (type_video == "longue" and rates.count("bloquee") >= 2)
@@ -137,6 +139,27 @@ def modeles_epuises(fenetre: str, dossier: Path | None = None) -> set[str]:
     return morts
 
 
+def forts_restants(cfg: dict, fenetre: str, dossier: Path | None = None) -> float:
+    """21/12 (audit budget) : appels Gemini FORTS encore possibles aujourd'hui = Σ (limite par modèle − appels déjà faits, tous
+    workflows confondus). Un modèle signalé épuisé compte 0. Estimation : `quotas.rpd_fort` (≈ 18 observé, config.yaml)."""
+    from .gemini import epuises_actifs
+
+    rpd = float((cfg.get("quotas") or {}).get("rpd_fort", 18))
+    appels: dict[str, int] = {}
+    morts: set[str] = set()
+    for f in sorted((dossier or DATA / "quotas").glob("*.json")):
+        try:
+            q = json.loads(f.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            continue
+        if q.get("fenetre") == fenetre:
+            morts |= epuises_actifs(q)
+            for m, n in (q.get("appels") or {}).items():
+                appels[m] = appels.get(m, 0) + int(n)
+    forts = [m for m in cfg["modeles"]["texte"] if "lite" not in m]
+    return sum(0.0 if m in morts else max(0.0, rpd - appels.get(m, 0)) for m in forts)
+
+
 def pas_de_rab(cfg: dict, histo: list[dict], type_video: str, maintenant: dt.datetime,
                epuises: set[str] | None = None) -> str | None:
     """Raison pour laquelle on ne prend PAS d'avance maintenant, ou None s'il reste du rab."""
@@ -166,6 +189,14 @@ def manque_de_quotas(cfg: dict, histo: list[dict], type_video: str, maintenant: 
         from .gemini import Gemini
 
         epuises = modeles_epuises(Gemini._fenetre())
+        q = cfg.get("quotas") or {}
+        if type_video == "longue" and q.get("forts_longue"):
+            # 21/12 : une longue ne démarre que si le budget fort du jour la mène au bout (3 longues perdues le 19/12) ; tant que le
+            # Short du jour manque, on lui garde `forts_short` appels
+            besoin = float(q["forts_longue"]) + (0 if rempli(histo, "short", maintenant.date()) else float(q.get("forts_short", 10)))
+            reste_f = forts_restants(cfg, Gemini._fenetre())
+            if reste_f < besoin:
+                return f"plus assez d'appels Gemini forts aujourd'hui (≈ {reste_f:.0f} restants, il en faut ≈ {besoin:.0f})"
     requis = reglages(cfg).get("modeles_requis") or cfg["modeles"]["texte"][:2]
     if all(m in epuises for m in requis):
         return "plus de bon modèle de texte libre aujourd'hui"

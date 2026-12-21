@@ -154,9 +154,9 @@ def bloc_croise(src: dict, phrases: list[str], maxi: int = 8000) -> str:
     if not passages:
         return ""
     return ("\n\n[SECONDE SOURCE — Wikipédia anglais, à confronter avec les sources françaises]\n" + passages
-            + "\n\nRÈGLE des deux sources : si elles se contredisent (chiffre, quantité, méthode, matériau, cause), ou si "
-              "la source anglaise raconte le même épisode sans ce détail technique précis ou autrement, la phrase est "
-              "« imprecis » même si la source française la confirme ; la correction RETIRE le détail contesté (ne choisis "
+            + "\n\nRÈGLE des deux sources : si elles se contredisent (chiffre, quantité, méthode, matériau, cause : deux valeurs "
+              "DIFFÉRENTES), la phrase est « imprecis » même si la source française la confirme ; le SILENCE de l'article anglais "
+              "(il ne mentionne pas le détail) n'est PAS un désaccord et ne retire rien (21/12 : 3 retraits à tort le 19/12) ; la correction RETIRE le détail contesté (ne choisis "
               "aucune des deux valeurs, n'ajoute aucun chiffre venu de l'anglais). Une conversion d'unité ou un arrondi "
               "n'est pas un désaccord.")
 

@@ -428,6 +428,50 @@ def recap_pronoms(phrases: list[str], debut: int = 0) -> list[str]:
     return out
 
 
+_AN = re.compile(r"\b(1[0-9]{3}|20[0-9]{2})\b")
+_RETOUR = re.compile(r"(?i)\b(avant|dès|des|déjà|auparavant|depuis|jusqu'|jadis|à l'origine|plus tôt|précédemment)\b")
+
+
+def chronologie(phrases: list[str]) -> list[str]:
+    """21/12 (audit textes) : le Short Peugeot 205 disait « décembre 1982 », puis « fin 1985 », puis « 24 février 1983 », puis
+    « 1984 ». Entre la 2e et l'avant-dernière phrase, une année plus ancienne que la plus récente déjà citée est une faute de
+    récit, sauf retour en arrière annoncé (« avant », « dès », « déjà »…, au début de la phrase ou de la précédente).
+    Une seule inversion n'est PAS signalée (flash-back voulu, test_ferme) : il en faut deux."""
+    out, vu = [], 0
+    for n, p in enumerate(phrases or [], 1):
+        if n == 1 or n == len(phrases):
+            continue
+        annees = [int(a) for a in _AN.findall(str(p))]
+        if not annees:
+            continue
+        a = annees[0]
+        if vu and a < vu and not _RETOUR.search(str(p)) and not _RETOUR.search(str(phrases[n - 2])):
+            out.append(f"phrase {n} : « {str(p)[:70]} » : {a} après {vu} (ordre chronologique : classe ou annonce le retour en arrière)")
+        vu = max(vu, a)
+    # une seule inversion = souvent un retour en arrière voulu (« 2003 … puis 2000 ») : on ne réécrit qu'à partir de deux
+    return out if len(out) >= 2 else []
+
+
+_LIEUX = ("usine", "ville", "village", "bâtiment", "batiment", "entreprise", "société", "societe", "marque", "équipe", "equipe",
+          "école", "ecole", "hôtel", "hotel", "château", "chateau", "pont", "tour", "église", "eglise", "port", "île", "ile",
+          "mine", "ferme", "gare", "prison", "ligne", "route")
+_CETTE = re.compile(r"^\s*(?:Cette|Ce|Cet|Ces)\s+(\w+)", re.I)
+
+
+def referents(phrases: list[str]) -> list[str]:
+    """21/12 : « Cette usine livre son millionième exemplaire » sans qu'aucune usine soit nommée dans la phrase d'avant.
+    Seuls les noms de lieux et d'organisations sont suivis (« Cette fois », « Ce jour-là » ne sont pas concernés)."""
+    out = []
+    for n, p in enumerate(phrases or [], 1):
+        m = _CETTE.match(str(p))
+        if not m or n == 1:
+            continue
+        nom = m.group(1).lower()
+        if nom in _LIEUX and _plat(nom)[:4] not in _plat(str(phrases[n - 2])):
+            out.append(f"phrase {n} : « {str(p)[:70]} » : « {m.group(0).strip()} » ne renvoie à rien (nomme-le dans cette phrase)")
+    return out
+
+
 # ---------------------------------------------------------------------------------------------- tout
 def defauts_texte(phrases: list[str], sources: str, sujet: str = "", *, sans_fait: bool = True) -> list[str]:
     """Tous les défauts du texte, dans l'ordre des phrases. Liste vide = texte conforme. `sans_fait` = règles d'un
@@ -440,4 +484,5 @@ def defauts_texte(phrases: list[str], sources: str, sujet: str = "", *, sans_fai
     d += [f"phrase {n} : phrase vague « {str(p)[:70]} »" for n, p in enumerate(phrases or [], 1) if p in molles]
     if sans_fait:
         d += phrases_sans_fait(phrases, sujet, sources)
+        d += chronologie(phrases) + referents(phrases)  # 21/12 : règles de récit d'un Short (le récap d'une longue est libre)
     return d
