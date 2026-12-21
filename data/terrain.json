@@ -1,66 +1,6 @@
 [
  {
   "date": "2026-12-17",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Son incroyable destin le portera à l'Élysée jusqu'à sa démission en 1969."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : C'est un modèle récent et non une 205."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Le fichier montre une autre voiture de rallye."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : L'image montre une Peugeot 203 et non une T16."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Le fichier montre une autre génération de Peugeot."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucune proposition ne correspond aux usines Peugeot en 1980."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Voiture modifiée ou photo étrangère peu representative."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Le fichier ne montre pas le design de la 205."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Les véhicules montrés ne sont pas le prototype de 205."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Carte géographique générique sans rapport direct net."
- },
- {
-  "date": "2026-12-17",
   "agent": "controle_medias",
   "type": "longue",
   "remarque": "plan sans image valable : La photo montre des militaires et non la production."
@@ -1798,5 +1738,65 @@
   "agent": "verificateur",
   "type": "short",
   "remarque": "phrase imprecis → La 205 devient la Peugeot la plus produite de l'histoire jusqu'à ce que la 206 la dépasse."
+ },
+ {
+  "date": "2026-12-21",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Doublon exact de l'image 1 (et d'autres index sur la même statue), redondant."
+ },
+ {
+  "date": "2026-12-21",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Doublon visuel de la statue de Dom Pérignon."
+ },
+ {
+  "date": "2026-12-21",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Doublon visuel exact de la statue de Dom Pérignon déjà présente plusieurs fois."
+ },
+ {
+  "date": "2026-12-21",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Doublon visuel de la statue de Dom Pérignon."
+ },
+ {
+  "date": "2026-12-21",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Doublon de la statue de Dom Pérignon, ne montre pas le verre épais en Angleterre."
+ },
+ {
+  "date": "2026-12-21",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Montre une bouteille de 'Brut Grande Réserve Champagne Gauthier' au lieu d'une Dom Pérignon ou d'un visuel neutre lié au sujet."
+ },
+ {
+  "date": "2026-12-21",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre une cabine d'avion de première classe (First Class), complètement hors sujet par rapport au champagne ou à l'histoire de Dom Pérignon."
+ },
+ {
+  "date": "2026-12-21",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre l'intérieur de cabines de repos ou de sièges d'avion (style capsule bed), totalement hors sujet."
+ },
+ {
+  "date": "2026-12-21",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre la face avant d'un train (motrice ferroviaire britannique), complètement hors sujet."
+ },
+ {
+  "date": "2026-12-21",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un train sur des voies ferrées, sans aucun rapport avec le champagne ou la pression d'une bouteille."
  }
 ]
