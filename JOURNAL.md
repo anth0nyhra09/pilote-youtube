@@ -297,3 +297,8 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 - Conversion mesurée : Shorts 7 j = 16 abonnés pour 9 234 vues (≈ 0,17 %) ; bilan : 3,5 abonnés/1 000 vues pour les Shorts < 1 min (0,35 %). Donc 50 000 vues ≈ 85-175 abonnés ; 100 000 ≈ 170-350 ; 300 000 ≈ 500-1 050. Un Short à centaines de milliers de vues peut donc donner à lui seul les 500 abonnés.
 - Les heures ne suivent pas : seules les LONGUES comptent pour les 3 000 h. Alternative YouTube (page YPP, 21/12) : 3 M de vues Shorts sur 90 j (palier 500 abonnés). Ajoutée dans CLAUDE.md ; à confirmer pour la France dans Studio.
 - 1er contrôle : sans objet.
+
+## 21/12/2026 (13 h) — Anthony : « tester d'autres pistes que les monuments : des sujets viraux, qui touchent plus de monde »
+- Décision d'Anthony : les monuments ont marché (Pise) mais « on ne fera jamais des milliers de vues avec un monument » ; il veut tester des sujets plus larges, retenir dès le début (rythme), partages massifs, commentaires. Cap d7 (choses courantes) maintenu, monuments pas exclusifs.
+- Étude web (sans vidIQ) : signal n° 1 d'un Short = « vu vs balayé » (la 1re seconde) ; rétention visée ≥ 70 % (un Short de 20 s à 85 % bat 60 s à 50 %) ; partages = poids élevé, commentaires = moyen ; formats répétables (révélation « attends la fin », listes « 5 choses que vous ne saviez pas ») plutôt que copier un clip ; micro-tendances (YouTube a supprimé l'onglet Tendances). À tester : 3 pistes × 3 Shorts, lecture à 24 h sur le « vu vs balayé » (outil `statisticien`).
+- 1er contrôle : sans objet.
