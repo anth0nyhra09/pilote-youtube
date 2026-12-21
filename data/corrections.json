@@ -318,5 +318,19 @@
       ]
     ],
     "fait": "2026-12-19"
+  },
+  {
+    "video_id": "4f2oEIv8OfU",
+    "raison": "Short Champagne du 21/12 (plan B) : titre de l'agent léger « les bulles n'étaient pas prévues » faux (les tonneliers anglais ajoutaient du sucre exprès en 1662) ; description vague",
+    "remplacer": [
+      [
+        "Champagne : les bulles n'étaient pas prévues 🍾",
+        "Dom Pérignon n'a pas inventé le champagne 🍾"
+      ],
+      [
+        "Le champagne et son histoire insolite avec la pression en bouteille.",
+        "Le vrai début du champagne : un Anglais décrit les bulles en 1662, avant Dom Pérignon."
+      ]
+    ]
   }
 ]

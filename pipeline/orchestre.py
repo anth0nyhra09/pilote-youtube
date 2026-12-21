@@ -1442,6 +1442,12 @@ class Pilote:
             t = {}
         t["description"] = str(t.get("description") or "")
         t["commentaire"] = str(t.get("commentaire") or "")
+        # 21/12 (plan B, Short Champagne) : le community manager « lite » avait titré « les bulles n'étaient pas prévues », à l'inverse
+        # du texte vérifié par Claude. Un texte écrit par Claude peut porter son titre et le début de sa description : ils priment.
+        if str(script.get("titre_youtube") or "").strip():
+            t["titre"] = str(script["titre_youtube"]).strip()
+        if str(script.get("description_youtube") or "").strip():
+            t["description"] = str(script["description_youtube"]).strip()
         titre = str(t.get("titre") or script.get("titre_ecran") or sujet.get("sujet") or "").strip()
         t["titre"] = titre_short(titre)
         de_banque = [x for x in imgs or [] if str(x.get("media_id") or "").startswith(("pexels", "pixabay"))]
