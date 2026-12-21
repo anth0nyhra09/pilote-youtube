@@ -156,6 +156,7 @@ ok("dernier tour : la correction non relue n'est pas gardée (phrase retirée)",
 p = Pilote(CFG, SORTIE / "fiable", forcer=True)
 p._src = {"cle": "Concorde|None", "llm": SOURCE, "complet": SOURCE, "titre": "Concorde"}
 p.completer = lambda sujet, sc: sc
+faits.source_pauvre = lambda texte: None  # 21/12 : le pré-vol des sources a son propre test (test_source_pauvre) ; ici la source de démonstration est courte
 appels: list[str] = []
 BON = ["Traverser l'Atlantique en 3 h 30 semblait impossible avant l'arrivée du Concorde.",
        "Comment cet avion supersonique a-t-il pu disparaître des pistes ?",
