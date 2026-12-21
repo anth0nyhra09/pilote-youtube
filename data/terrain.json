@@ -1,186 +1,6 @@
 [
  {
   "date": "2026-12-17",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucun visuel ne montre de pistolet de carburant ou de station-service."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : L'image montre l'extérieur de la voiture, pas une jauge de carburant."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : L'image montre une Peugeot 205 au lieu de la Volkswagen Golf."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Voitures à l'arrêt ; ne montre pas la tenue de route en virage."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Conduite à droite et intérieur statique, ne respecte pas l'intention."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Simple voiture en ville, n'illustre pas la détresse financière industrielle."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Photos de rassemblement moderne sans rapport avec l'étouffement par la dette."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Voitures sur pelouse, aucun lien avec la pression bureaucratique ou financière."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Ne montre ni Chrysler ni la notion de faillite imminente."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Voitures de série, n'illustre pas le travail en bureau d'études."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Voitures sur parking, ne symbolise pas le bord du gouffre."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre une borne commémorative gravée au lieu de la photo d'artillerie lourde allemande de 1916 demandée."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Pêle-mêle désordonné de vignettes miniatures disparates, incluant des navires de guerre hors sujet pour la bataille terrestre de Verdun."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Photo moderne montrant une stèle à Antibes entourée de voitures contemporaines, de feux de circulation et d'immeubles récents."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Répétition exacte de la carte déjà affichée à l'image 8."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Caricature de presse allégorique américaine sans rapport visuel évident avec le sol lunaire et dévasté de Verdun."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Borne commémorative de la Somme en 1917 (Siegfriedstellung), hors sujet pour l'artillerie allemande à Verdun en 1916."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Planche de photographies d'un aérodrome et de hangars militaires, hors sujet pour la cote 304 ravagée par les tirs d'artillerie."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Planche de photographies d'un terrain d'aviation plat et intact, en totale contradiction avec le sol lunaire pilonné par 53 millions d'obus."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Document textuel en russe illisible sur smartphone et sans impact visuel pour évoquer le déclenchement de la bataille de Verdun."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Document administratif textuel d'époque sans aucun lien visuel évident avec le changement d'altitude ou le relief bouleversé du champ de bataille."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Carte d'ensemble du front occidental centrée sur la Belgique, non pertinente pour illustrer la pulvérisation des forêts de la Meuse par l'artillerie."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Photo d'une médaille commémorative, sans rapport direct avec les combats acharnés et la destruction du village de Fleury."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Montre des baraquements et véhicules d'arrière-front, hors sujet pour illustrer la violence extrême et l'arasement de la cote 304."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Carte schématique moderne avec légende textuelle, ne montrant pas le paysage lunaire de quatorze mille hectares décrit par le texte."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Répétition à l'identique des visuels : la capture 13 réutilise exactement l'image de la capture 11, et la capture 14 réutilise exactement celle de la capture 12."
- },
- {
-  "date": "2026-12-17",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Tu regardes les balles cribler la DS de Charles de Gaulle."
- },
- {
-  "date": "2026-12-17",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Ce colonel veut stopper net sa politique en Algérie."
- },
- {
-  "date": "2026-12-17",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Tu observes un projectile passer tout près du visage de de Gaulle."
- },
- {
-  "date": "2026-12-17",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Blessé à la jambe, ce militaire né à Lille en 1890 est opéré à Paris."
- },
- {
-  "date": "2026-12-17",
   "agent": "verificateur",
   "type": "short",
   "remarque": "phrase imprecis → Son incroyable destin le portera à l'Élysée jusqu'à sa démission en 1969."
@@ -1798,5 +1618,185 @@
   "agent": "controle_final",
   "type": "short",
   "remarque": "Plusieurs images de voitures ne correspondent pas au modèle exact d'une Peugeot 205 (notamment les images de voitures orange ou bleue générées par IA qui ne sont pas fidèles au des"
+ },
+ {
+  "date": "2026-12-21",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Pourquoi cette petite citadine a-t-elle conquis de nombreuses auto-écoles de France ?"
+ },
+ {
+  "date": "2026-12-21",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Elles embarquent le moteur XUD7 de 1 769 cm3 réputé pour sa robustesse."
+ },
+ {
+  "date": "2026-12-21",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Ce bloc diesel égale les performances de l'essence en conduite usuelle."
+ },
+ {
+  "date": "2026-12-21",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Peugeot produira plus de cinq millions d'exemplaires jusqu'au 31 décembre 1998."
+ },
+ {
+  "date": "2026-12-21",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Peugeot lance les versions diesel GLD, GRD et SRD au cours de l'année 1983."
+ },
+ {
+  "date": "2026-12-21",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Elle devient une championne de l'économie grâce à sa très faible consommation de gazole."
+ },
+ {
+  "date": "2026-12-21",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Ce bloc diesel offre des performances comparables aux versions essence en conduite usuelle."
+ },
+ {
+  "date": "2026-12-21",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → La 205 rencontre un immense succès commercial en France dès l'année 1984."
+ },
+ {
+  "date": "2026-12-21",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Peugeot produira plus de cinq millions d'exemplaires jusqu'à la fin de l'année 1998."
+ },
+ {
+  "date": "2026-12-21",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Elle devient une championne de l'économie avec une consommation de seulement 3,9 litres de gazole aux 100 km."
+ },
+ {
+  "date": "2026-12-21",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Peugeot produira plus de cinq millions d'exemplaires de sa citadine durant ses seize années de carrière."
+ },
+ {
+  "date": "2026-12-21",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Le projet M24 de Jean Boillot sauve Peugeot de la faillite dès 1983."
+ },
+ {
+  "date": "2026-12-21",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Sa production dépasse cinq millions d'exemplaires jusqu'en 1998."
+ },
+ {
+  "date": "2026-12-21",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Sa production atteint un volume record jusqu'à la fin de l'année 1998."
+ },
+ {
+  "date": "2026-12-21",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Sa production totale dépasse les cinq millions d'exemplaires jusqu'à la fin de l'année 1998."
+ },
+ {
+  "date": "2026-12-21",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Pourquoi cette citadine est-elle devenue le modèle de prédilection des auto-écoles françaises ?"
+ },
+ {
+  "date": "2026-12-21",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Elles embarquent le moteur XUD7 de 1 769 cm3 qui développe une puissance de 60 chevaux."
+ },
+ {
+  "date": "2026-12-21",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Elles embarquent le moteur XUD7 de 1 769 cm3 développant une puissance d'environ 60 chevaux."
+ },
+ {
+  "date": "2026-12-21",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Le projet secret M24 sauve Peugeot de la faillite dès son lancement en 1983."
+ },
+ {
+  "date": "2026-12-21",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Elles embarquent le moteur XUD7 de 1 769 cm3 développant une puissance adaptée à la ville."
+ },
+ {
+  "date": "2026-12-21",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Son bloc XUD7 de 1,8 litre offre une grande robustesse aux élèves."
+ },
+ {
+  "date": "2026-12-21",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Peugeot décline rapidement sa citadine en plusieurs versions motorisées par un bloc diesel."
+ },
+ {
+  "date": "2026-12-21",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Son moteur diesel équipe les versions de la citadine très utilisées par les auto-écoles."
+ },
+ {
+  "date": "2026-12-21",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Cette motorisation se distingue par sa faible consommation de gazole en conduite usuelle."
+ },
+ {
+  "date": "2026-12-21",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Le projet M24 rencontre un succès immédiat dès son lancement en 1983."
+ },
+ {
+  "date": "2026-12-21",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → La 205 devient ainsi l'un des modèles les plus produits de l'histoire de la marque."
+ },
+ {
+  "date": "2026-12-21",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase faux → à retirer"
+ },
+ {
+  "date": "2026-12-21",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Ce moteur fait de la 205 une championne de la faible consommation de gazole."
+ },
+ {
+  "date": "2026-12-21",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Avec 3,9 L de gazole aux 100 km, ce moteur en fait une championne de l'économie."
+ },
+ {
+  "date": "2026-12-21",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → La 205 devient la Peugeot la plus produite de l'histoire jusqu'à ce que la 206 la dépasse."
  }
 ]
