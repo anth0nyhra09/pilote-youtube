@@ -271,3 +271,9 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 - En ligne : plan B externe (Mistral/Cerebras/Groq, clés à poser par Anthony, écrivains seulement) ; objet réel nommé = photos seules (la 205 en IA, 17 plans faux) ; satellites « resume » seulement ; budget de forts avant une longue ; chronologie et référents des Shorts ; silence de l'article anglais neutre ; prompts veilleur sans contradiction. Tests : plan_b_externe, style_recit, securite, calendrier.
 - Reste (reprise par étape, pré-vol des sources, « citer ou couper », stock de photos avant voix…) : voir `docs/refonte_21-12.md`. Short du jour 20/12 (M_OcP5M1Tj4) déjà public avec « 5 278 300 » : titre/description seulement corrigeables.
 - 1er contrôle : sans objet (aucune vidéo relue après 18 h ; refus de 18 h : voir plus haut).
+
+## 21/12/2026 (11 h 30) — Anthony : « lance tout ce que tu peux ; les clés plus tard, garde-le en tête »
+- CLAUDE.md allégé : 29,5 Ko → ~12 Ko, mêmes règles regroupées par thème (numéros d1-d32 gardés pour le code et le journal) ; ancienne version intégrale : `docs/CLAUDE_avant_21-12.md`. But : moins de tokens Claude à chaque session.
+- Reprise par étape (étape 1 de `docs/refonte_21-12.md`) : `reprise.garder_brouillon/brouillon/retirer_brouillon`, `orchestre.texte_fiable` garde le brouillon écrit AVANT la vérification ; un vérificateur sans quota ou en panne ne fait plus jeter le texte (−5 à −8 appels forts par échec). Refus sur le fond (faits, titre) = brouillon lâché. `tests/test_reprise_brouillon.py` ; simulation OK. Reste de la reprise (plan, chapitres de la longue, verdicts par phrase) : à faire.
+- Clés Mistral/Cerebras/Groq : reportées par Anthony (« plus tard »), rappelées dans CLAUDE.md.
+- 1er contrôle : sans objet.

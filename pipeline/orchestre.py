@@ -968,8 +968,19 @@ class Pilote:
             return deja["script"]
         if not (self._sources(sujet).get("complet") or "").strip():  # audit 11/12 : rien pour vérifier = rien n'est écrit
             raise RuntimeError("aucune source (Wikipédia, actualités) pour vérifier le texte : sujet abandonné")
-        script = self.ecrire_script(sujet, analyse)
         nom_sujet = str(sujet.get("sujet") or "")
+        script = reprise.brouillon(self.type_video, nom_sujet)  # 21/12 : brouillon déjà écrit, panne avant la vérification
+        if not script:
+            script = self.ecrire_script(sujet, analyse)
+            reprise.garder_brouillon(self.type_video, sujet, script)
+        try:
+            return self._texte_verifie(sujet, script, nom_sujet)
+        except RuntimeError as e:  # refus sur le FOND : jamais repris ; panne ou quota : le brouillon reste
+            if any(k in str(e) for k in ("texte non conforme", "texte refusé", "faits impossibles", "titre écran")):
+                reprise.retirer_brouillon(self.type_video, nom_sujet)
+            raise
+
+    def _texte_verifie(self, sujet: dict, script: dict, nom_sujet: str) -> dict:
         titres_refuses: set[str] = set()
         for essai in range(3):
             self._brouillon = script

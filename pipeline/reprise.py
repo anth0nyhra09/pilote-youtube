@@ -40,6 +40,48 @@ def garder(type_video: str, sujet: dict, contenu: dict) -> None:
     _ecrire(d)
 
 
+def garder_brouillon(type_video: str, sujet: dict, brouillon: dict) -> None:
+    """21/12 (refonte, reprise par étape) : le brouillon écrit par les agents forts est gardé AVANT la vérification.
+    Un vérificateur sans quota ou en panne ne fait plus jeter un texte qui vient d'être écrit (5-8 appels forts)."""
+    if not _actif():
+        return
+    d = _lire()
+    ancien = d.get(type_video) or {}
+    meme = (ancien.get("sujet") or {}).get("sujet") == sujet.get("sujet")
+    e = {"date": dt.date.today().isoformat(), "reprises": ancien.get("reprises", 0) if meme else 0,
+         "sujet": sujet, "brouillon": brouillon}
+    if meme and ancien.get("contenu"):
+        e["contenu"] = ancien["contenu"]
+    d[type_video] = e
+    _ecrire(d)
+
+
+def brouillon(type_video: str, nom: str) -> dict | None:
+    """Brouillon non encore vérifié de ce sujet (compte une reprise)."""
+    e = _valable(type_video)
+    if not e or e["sujet"].get("sujet") != nom or not e.get("brouillon"):
+        return None
+    d = _lire()
+    d[type_video]["reprises"] = e.get("reprises", 0) + 1
+    _ecrire(d)
+    log(f"  ♻ brouillon de « {nom} » repris (pas de nouvelle écriture)")
+    return json.loads(json.dumps(e["brouillon"]))
+
+
+def retirer_brouillon(type_video: str, nom: str) -> None:
+    """Brouillon refusé sur le fond (faits, titre) : jamais repris. Sans texte vérifié derrière, le sujet est lâché aussi."""
+    if not _actif():
+        return
+    d = _lire()
+    e = d.get(type_video)
+    if not e or (e.get("sujet") or {}).get("sujet") != nom:
+        return
+    e.pop("brouillon", None)
+    if not e.get("contenu"):
+        del d[type_video]
+    _ecrire(d)
+
+
 def _valable(type_video: str) -> dict | None:
     if not _actif():
         return None
@@ -62,7 +104,7 @@ def sujet(type_video: str, deja_faits: list[dict]) -> dict | None:
 def contenu(type_video: str, nom: str) -> dict | None:
     """Texte déjà vérifié de ce sujet (compte une reprise)."""
     e = _valable(type_video)
-    if not e or e["sujet"].get("sujet") != nom:
+    if not e or e["sujet"].get("sujet") != nom or not e.get("contenu"):
         return None
     d = _lire()
     d[type_video]["reprises"] = e.get("reprises", 0) + 1
