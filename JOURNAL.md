@@ -307,3 +307,7 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 - Short « Dom Pérignon n'a pas inventé le champagne » (4f2oEIv8OfU) : texte écrit et vérifié sur 3 sources (National Geographic, The Conversation, Royal College of Physicians), fabriqué en 20 min avec 10 appels LLM (`appels_llm`), voix 10/10, 16 photos d'archive. Relu à la planche complète, titre et description corrigés (l'agent léger avait écrit « les bulles n'étaient pas prévues », faux).
 - 1er contrôle : corrigée (titre de l'agent léger contraire au texte → `titre_youtube` / `description_youtube` du `script_claude` priment, `tests/test_titre_claude.py`).
 - CI `tests.yml` : 1er rouge réel = `test_quotas_et_reserve` (lisait `data/sujets_forces.json` : le texte forcé du jour activait le plan B). Test isolé des données vivantes ; le lendemain d'un texte forcé, la CI ne doit plus rougir pour ça.
+
+## 21/12/2026 (soir) — Anthony : « les longues pas assez mouvementées ; aucune transition entre 2 images des Shorts »
+- Shorts : coupe franche seule (`montage.normaliser` et `plan_par_defaut` imposent « cut », prompt monteur mis à jour), `tests/test_shorts_sans_transition.py`. Appliqué à tous les Shorts à venir (Champagne de ce soir déjà fabriqué, inchangé).
+- Longues : plus de mouvement = à traiter (plans plus courts, mouvements de caméra, `montage_long.py`) ; renoncé à les alléger.

@@ -90,7 +90,7 @@ def plan_par_defaut(mots: list[dict], images_phrase: list[int], total: float, cf
         cands = [i for i, p in enumerate(images_phrase) if p == ph] or list(range(len(images_phrase)))
         img = cands[deja.get(ph, 0) % len(cands)]
         deja[ph] = deja.get(ph, 0) + 1
-        tr = "cut" if k == 0 or k % 3 else ("whip_gauche" if k % 2 else "whip_droite")
+        tr = "cut"  # 21/12 (Anthony) : aucune transition entre deux images d'un Short
         plans.append({"debut": c, "image": img, "mouvement": mouvs[k % len(mouvs)],
                       "transition": tr, "sfx": "impact" if k == 0 else "auto"})
     return {"plans": plans, "mots_forts": []}
@@ -127,7 +127,7 @@ def normaliser(edl: dict, mots: list[dict], images_phrase: list[int], total: flo
         img = p.get("image", len(plans))
         img = int(img) % n_images if str(img).lstrip("-").isdigit() else len(plans) % n_images
         mv = p.get("mouvement") if p.get("mouvement") in MOUVEMENTS else list(MOUVEMENTS)[len(plans) % 7]
-        tr = p.get("transition") if p.get("transition") in TRANSITIONS else "cut"
+        tr = "cut"  # 21/12 (Anthony : « aucune transition ferait bien l'affaire ») : coupe franche, quoi que propose le monteur
         sfx = p.get("sfx") if p.get("sfx") in BRUITAGES or p.get("sfx") == "auto" else "auto"
         plans.append({"debut": round(t, 3), "image": img, "mouvement": mv, "transition": "cut" if not plans else tr,
                       "sfx": sfx})
