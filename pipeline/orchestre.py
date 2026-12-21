@@ -971,6 +971,9 @@ class Pilote:
         nom_sujet = str(sujet.get("sujet") or "")
         script = reprise.brouillon(self.type_video, nom_sujet)  # 21/12 : brouillon déjà écrit, panne avant la vérification
         if not script:
+            pauvre = faits.source_pauvre(self._sources(sujet).get("complet", ""))  # 21/12 : pré-vol gratuit
+            if pauvre:
+                raise RuntimeError(f"sujet abandonné avant tout appel fort : {pauvre}")
             script = self.ecrire_script(sujet, analyse)
             reprise.garder_brouillon(self.type_video, sujet, script)
         try:

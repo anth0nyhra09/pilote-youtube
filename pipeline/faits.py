@@ -486,3 +486,19 @@ def defauts_texte(phrases: list[str], sources: str, sujet: str = "", *, sans_fai
         d += phrases_sans_fait(phrases, sujet, sources)
         d += chronologie(phrases) + referents(phrases)  # 21/12 : règles de récit d'un Short (le récap d'une longue est libre)
     return d
+
+
+def source_pauvre(texte: str, mini_car: int = 800, mini_nombres: int = 6) -> str | None:
+    """21/12 (refonte, pré-vol) : GRATUIT, avant tout appel fort. Une source sans matière (courte, ou presque sans date ni
+    chiffre) ne peut pas porter 8 phrases chacune sourcée : les sujets « abandonnés par prudence » (14, 15, 19, 21/12)
+    brûlaient 5-8 appels forts pour rien. Renvoie la raison, ou None si la source suffit. Seuils volontairement bas."""
+    import re
+
+    t = texte or ""
+    if len(t.strip()) < mini_car:
+        return f"source trop courte ({len(t.strip())} caractères, {mini_car} minimum)"
+    nombres = set(re.findall(r"\d[\d\s.,]*\d|\d", t))
+    if len(nombres) < mini_nombres:
+        return f"source sans matière chiffrée ({len(nombres)} nombres ou dates distincts, {mini_nombres} minimum)"
+    return None
+

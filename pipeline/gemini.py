@@ -449,9 +449,7 @@ class Gemini:
             except Exception as e:  # noqa: BLE001
                 derniere = e
                 # audit 30/11 : un modèle surchargé (503) coûte ≈ 50 s à chaque appel → abandonné après 2 échecs
-                self.echecs_texte[model] = self.echecs_texte.get(model, 0) + 1
-                if self.echecs_texte[model] >= 2:
-                    self.morts.add(model)
+                self.noter_echec_texte(model, e)
                 log(f"  ↪ {model} ({agent}) : {str(e)[:160]} — modèle suivant")
         if web:  # plus de recherche web gratuite : on continue sans, avec les sources fournies dans la demande
             log("  ↪ recherche Google indisponible, vérification sur les sources fournies")
@@ -494,6 +492,13 @@ class Gemini:
             log(f"  ↪ {agent} : liste reçue au lieu d'un objet, remise sous « {cle} »")
             return {cle: r}
         return r if isinstance(r, dict) else {}
+
+    def noter_echec_texte(self, model: str, e: Exception) -> None:
+        """21/12 (refonte) : un modèle muet (« pas de réponse en 300 s », gemini-4-hydrogen) coûtait 5 min PAR essai et 2 essais
+        avant d'être écarté : il l'est dès le premier silence. Les autres pannes (503…) gardent 2 essais."""
+        self.echecs_texte[model] = self.echecs_texte.get(model, 0) + 1
+        if self.echecs_texte[model] >= 2 or "pas de réponse en" in str(e):
+            self.morts.add(model)
 
     # ------------------------------------------------------------------ voix
     def tts(self, texte: str, voix: str) -> bytes:

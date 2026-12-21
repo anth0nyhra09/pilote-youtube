@@ -277,3 +277,9 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 - Reprise par étape (étape 1 de `docs/refonte_21-12.md`) : `reprise.garder_brouillon/brouillon/retirer_brouillon`, `orchestre.texte_fiable` garde le brouillon écrit AVANT la vérification ; un vérificateur sans quota ou en panne ne fait plus jeter le texte (−5 à −8 appels forts par échec). Refus sur le fond (faits, titre) = brouillon lâché. `tests/test_reprise_brouillon.py` ; simulation OK. Reste de la reprise (plan, chapitres de la longue, verdicts par phrase) : à faire.
 - Clés Mistral/Cerebras/Groq : reportées par Anthony (« plus tard »), rappelées dans CLAUDE.md.
 - 1er contrôle : sans objet.
+
+## 21/12/2026 (11 h 45) — Anthony : « ne me demande plus l'autorisation sur cette conversation, fais ce qui est judicieux »
+- Pré-vol des sources (étape 2 de `docs/refonte_21-12.md`) : `faits.source_pauvre` (< 800 caractères ou < 6 nombres/dates distincts) arrête le Short AVANT le scénariste et le vérificateur (gratuit ; seuils bas pour ne pas écarter de bons sujets). `tests/test_source_pauvre.py`. Longue : pas encore.
+- Modèle muet : `Gemini.noter_echec_texte` écarte dès le 1er « pas de réponse en N s » (gemini-4-hydrogen : 2 × 300 s perdues par run avant) ; les 503 gardent 2 essais. `tests/test_modele_muet.py`.
+- Reste du plan : « citer ou couper », code avant vérificateur, nombres par contexte, stock de photos avant la voix, `appels_llm` dans l'historique, reprise de la longue (plan, chapitres), clés externes (Anthony, plus tard).
+- 1er contrôle : sans objet.
