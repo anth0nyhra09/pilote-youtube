@@ -657,6 +657,7 @@ class PiloteLong(Pilote):
         ia_restantes = [self.L["images_ia_max"]]
         secours_ia = [self.L.get("images_ia_secours", 8)]  # en plus, si aucune vraie image n'est trouvée
         utilises: set[str] = set()
+        empreintes: list[int] = []  # 21/12 : photos déjà gardées (contrôle local : unie, floue, doublon)
         proposes: set[str] = set()  # 12/12 : un fichier n'est proposé qu'à UN plan (sinon tous prenaient les mêmes)
         relais: list[dict] = []      # archives trouvées pour des plans refusés : passent par le contrôle avant usage
         reserve_en_cours = [False]
@@ -842,7 +843,7 @@ class PiloteLong(Pilote):
                         if cand["id"] in utilises:
                             continue
                         utilises.add(cand["id"])
-                    f = medias.telecharger(cand, dossier / f"plan_{p['k']:03d}")
+                    f = medias.telecharger(cand, dossier / f"plan_{p['k']:03d}", empreintes=empreintes)
                     if f:
                         p.update(fichier=f, est_video=cand["genre"] == "video", credit=cand.get("credit"),
                                  media=cand["id"], depart=0.6 if cand.get("duree", 0) >= 6 else 0.0)
@@ -1585,6 +1586,10 @@ class PiloteLong(Pilote):
         finally:
             entree["temps_s"] = round(time.time() - t0)
             entree["neurones"] = round(self.compteur.neurones)
+            # 21/12 (refonte) : budget réel de la tentative (le bilan et `calendrier.forts_restants` s'y appuient)
+            entree["appels_llm"] = sum(v for k, v in self.compteur.appels.items() if k.startswith("Gemini ") and k != "Gemini voix")
+            entree["appels_par_modele"] = {k[len("modèle "):]: v for k, v in sorted(self.compteur.appels.items())
+                                           if k.startswith("modèle ")}
             if entree.get("statut") != "test" and (entree.get("sujet") or entree.get("pour") or entree["statut"] != "echec"):
                 self.histo.append(entree)
             sauver_historique(self.histo)

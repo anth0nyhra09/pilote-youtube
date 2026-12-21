@@ -156,7 +156,7 @@ def lancer_longue() -> str:
 vrai_planche, vrai_dl, vus_au_controle, pris = medias.planche_candidats, medias.telecharger, set(), []
 medias.planche_candidats = lambda groupes, dest: (vus_au_controle.update(x["id"] for _, g in groupes for x in g),
                                                   vrai_planche(groupes, dest))[1]
-medias.telecharger = lambda c, dest, max_mo=90: (pris.append(c["id"]), vrai_dl(c, dest))[1]
+medias.telecharger = lambda c, dest, max_mo=90, **k: (pris.append(c["id"]), vrai_dl(c, dest, **k))[1]
 demandes_plan, vrai_llm = [], mock.fake_llm
 mock.fake_llm = lambda agent, user: (demandes_plan.append(user) if agent == "architecte" else None,
                                      vrai_llm(agent, user))[1]

@@ -412,8 +412,78 @@ def reservoir(sujet: str, ancre: str, n: int = 150, exclus: set[str] | None = No
     return out
 
 
+# ---------------------------------------------------------------------- contrôle local des photos (21/12)
+# Refonte du 21/12 : un plan flou, une image vide ou la MÊME photo deux fois (Short Peugeot 205 du 20/12 : plan flouté à
+# 12,6 s) sont refusés par le CODE, gratuitement, avant le montage — sans appel Gemini. Seuils volontairement larges :
+# une vieille photo d'archive douce passe, seule une image quasi illisible est écartée.
+FLOU_MAX = 6.0         # variance du laplacien (image réduite à 256 px) : photo nette 50-500, scan doux 10-40, flou franc < 5
+UNIE_MAX = 6.0         # écart-type des gris : au-dessous, image vide ou unie
+DOUBLON_BITS = 5       # distance de Hamming (sur 64 bits) au-dessous de laquelle deux photos sont « la même »
+_EMPREINTES_VERROU = threading.Lock()
+
+
+def _gris(chemin, cote: int = 256):
+    import numpy as np
+    from PIL import Image
+
+    with Image.open(chemin) as im:
+        im = im.convert("L")
+        im.thumbnail((cote, cote))
+        return np.asarray(im, dtype="float64")
+
+
+def empreinte(chemin) -> int | None:
+    """dHash 64 bits : survit au redimensionnement et à la recompression JPEG."""
+    try:
+        from PIL import Image
+
+        with Image.open(chemin) as im:
+            g = im.convert("L").resize((9, 8))
+        px = list(g.getdata())
+        bits = 0
+        for y in range(8):
+            for x in range(8):
+                bits = (bits << 1) | (1 if px[y * 9 + x] > px[y * 9 + x + 1] else 0)
+        return bits
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def defaut_image(chemin) -> str | None:
+    """« image unie » ou « image floue » ; None si la photo est exploitable (ou illisible : le reste du code juge)."""
+    try:
+        g = _gris(chemin)
+    except Exception:  # noqa: BLE001
+        return None
+    if g.shape[0] < 8 or g.shape[1] < 8:
+        return None
+    if float(g.std()) < UNIE_MAX:
+        return "image unie ou vide"
+    lap = 4 * g[1:-1, 1:-1] - g[:-2, 1:-1] - g[2:, 1:-1] - g[1:-1, :-2] - g[1:-1, 2:]
+    if float(lap.var()) < FLOU_MAX:
+        return "image floue"
+    return None
+
+
+def controle_local(chemin, empreintes: list[int]) -> str | None:
+    """Défaut de la photo (unie, floue, doublon d'une déjà gardée) ou None ; l'empreinte d'une photo acceptée est ajoutée."""
+    d = defaut_image(chemin)
+    if d:
+        return d
+    h = empreinte(chemin)
+    if h is None:
+        return None
+    with _EMPREINTES_VERROU:
+        if any(bin(h ^ autre).count("1") <= DOUBLON_BITS for autre in empreintes):
+            return "photo déjà utilisée dans cette vidéo"
+        empreintes.append(h)
+    return None
+
+
 # ---------------------------------------------------------------------- téléchargement
-def telecharger(c: dict, dest: Path, max_mo: int = 90) -> Path | None:
+def telecharger(c: dict, dest: Path, max_mo: int = 90, empreintes: list[int] | None = None) -> Path | None:
+    """`empreintes` (liste partagée par la vidéo en cours) active le contrôle local d'une PHOTO : unie, floue ou doublon
+    = refusée (None), le candidat suivant est alors essayé par l'appelant."""
     if mock_mode():
         from .mock import fake_media
 
@@ -430,7 +500,15 @@ def telecharger(c: dict, dest: Path, max_mo: int = 90) -> Path | None:
                     if taille > max_mo << 20:
                         raise RuntimeError("fichier trop lourd")
                     f.write(bloc)
-        return out if out.stat().st_size > 10_000 else None
+        if out.stat().st_size <= 10_000:
+            return None
+        if empreintes is not None and c["genre"] != "video":
+            defaut = controle_local(out, empreintes)
+            if defaut:
+                log(f"  ✗ {c['id']} écartée : {defaut}")
+                out.unlink(missing_ok=True)
+                return None
+        return out
     except Exception as e:  # noqa: BLE001
         log(f"  ! téléchargement {c['id']} : {str(e)[:100]}")
         out.unlink(missing_ok=True)

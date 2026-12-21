@@ -949,6 +949,25 @@ class Pilote:
         titre = str(r.get("titre_ecran") or "").strip() or script.get("titre_ecran")
         return {**script, "phrases": nouv, "titre_ecran": titre}
 
+    def _corriger_avant_verif(self, sujet: dict, script: dict, nom_sujet: str) -> dict:
+        """21/12 (refonte) : un défaut que le CODE voit déjà (chiffre absent des sources, phrase vague, chronologie, référent
+        orphelin…) est réécrit AVANT le vérificateur LLM : celui-ci ne relit pas un texte condamné (−2 à −6 appels forts par
+        échec, quota Gemini épuisé presque chaque jour). Une réécriture au plus ; si elle échoue, le texte passe tel quel."""
+        src = self._sources(sujet).get("complet", "")
+        defauts = faits.defauts_texte(script["phrases"], src, nom_sujet)
+        if not defauts:
+            return script
+        log(f"  ! le code voit {len(defauts)} défaut(s) avant le vérificateur : réécriture d'abord — {defauts[0][:100]}")
+        try:
+            nouveau = self.reecrire(sujet, script, defauts)
+        except CleRefusee:
+            raise
+        except Exception as e:  # noqa: BLE001
+            log(f"  réécriture avant vérification impossible ({str(e)[:100]}) : le texte passe tel quel")
+            return script
+        self._sauve("controle_texte_avant_verif", {"avant": script["phrases"], "defauts": defauts, "apres": nouveau["phrases"]})
+        return nouveau
+
     @staticmethod
     def _titre_neutre(sujet: dict) -> str:
         """Titre à l'écran sans promesse : le nom du sujet, jamais coupé (un satellite a une phrase pour sujet)."""
@@ -988,6 +1007,7 @@ class Pilote:
         for essai in range(3):
             self._brouillon = script
             script = self._raccourcir(script)  # 12/12 : avant la vérification, pour ne rien retirer après
+            script = self._corriger_avant_verif(sujet, script, nom_sujet)  # 21/12 : le code d'abord, les appels forts ensuite
             script = self.verifier(sujet, script, nom=f"verification_{essai + 1}")
             avant = list(script["phrases"])
             script = self.completer(sujet, script)
@@ -1146,6 +1166,7 @@ class Pilote:
 
         verrou = threading.Lock()
         utilises: set[str] = set()
+        empreintes: list[int] = []  # 21/12 : photos déjà gardées (contrôle local : unie, floue, doublon)
 
         def nom_fichier(x: dict, prefixe: str) -> Path:
             # jamais le même nom deux fois : une image reprise ailleurs ne doit pas être écrasée par un nouvel essai
@@ -1178,7 +1199,7 @@ class Pilote:
                         continue
                     utilises.add(c["id"])
                 dest = nom_fichier(x, "media")
-                f = medias.telecharger(c, dest)
+                f = medias.telecharger(c, dest, empreintes=empreintes)
                 if f:
                     poser(x, fichier=f, genre="video" if c["genre"] == "video" else "photo", media_id=c["id"],
                           vignette=montage.vignette(f, dest.with_name(dest.name + "_vignette.jpg")), **infos)
@@ -1666,6 +1687,10 @@ class Pilote:
         finally:
             entree["temps_s"] = round(time.time() - t0)
             entree["neurones"] = round(self.compteur.neurones)
+            # 21/12 (refonte) : budget réel de la tentative (le bilan et `calendrier.forts_restants` s'y appuient)
+            entree["appels_llm"] = sum(v for k, v in self.compteur.appels.items() if k.startswith("Gemini ") and k != "Gemini voix")
+            entree["appels_par_modele"] = {k[len("modèle "):]: v for k, v in sorted(self.compteur.appels.items())
+                                           if k.startswith("modèle ")}
             if entree.get("statut") != "test" and (entree.get("sujet") or entree.get("pour") or entree["statut"] != "echec"):
                 self.histo.append(entree)
             sauver_historique(self.histo)

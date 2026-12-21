@@ -26,17 +26,17 @@ Un Short coûte 5-8 appels Gemini forts (≈ 44 au pire), une longue 22-28 (≈ 
 2. **Pré-vol des sources** avant les agents forts : fiche de faits gratuite (Wikipédia FR+EN + fiche de la longue), seuil de faits confirmés ;
    les sujets « abandonnés par prudence » (14, 15, 19, 21/12) ne consomment plus de quota.
 3. **« Citer ou couper »** : chaque phrase rattachée à un fait de la fiche ; nombres, années, noms propres ⊂ faits cités ; vérificateur LLM réduit à l'entailment.
-4. **Code avant vérificateur** (Short) : `faits.defauts_texte` + réécriture AVANT le 1er vérificateur (−2 à −6 appels par échec).
+4. ~~Code avant vérificateur~~ **FAIT le 21/12 soir** (`orchestre._corriger_avant_verif`, `tests/test_code_avant_verificateur.py`).
 5. **Nombres par contexte** (`faits.nombres_absents`) et désaccord FR/EN détecté par code (5 278 300 / 5 278 050) → formulation arrondie.
-6. **Images** : stock de photos DISTINCTES compté avant texte et voix (≥ 12 Short, ≥ 50 longue) ; catégories Commons (`categorymembers`) ;
-   filtre des devantures par catégories ; 1 fichier = 1 plan ; image fautive remplacée par une réserve validée ; pas de « glitch » sur une photo ;
-   plan flou (écart-type < 12) refusé ; hauteur ≥ 1 100 px.
+6. **Images** : ~~photo floue / unie / doublon refusée par le code~~ **FAIT le 21/12 soir** (`medias.controle_local`, `tests/test_controle_local_photos.py`) ;
+   reste : stock de photos DISTINCTES compté avant texte et voix (≥ 12 Short, ≥ 50 longue) ; catégories Commons (`categorymembers`) ;
+   filtre des devantures par catégories ; image fautive remplacée par une réserve validée ; pas de « glitch » sur une photo.
 7. Documentaliste en « lite d'abord » (contrôle fort derrière) ; `gemini-4-hydrogen` muet 300 s à chaque run → mémoriser la panne ;
    `entree["appels_llm"]` dans l'historique pour mesurer le budget réel.
 8. CLAUDE.md : consolider les directives empilées (2/19, 12/17/31, 15/20/21/26).
 
 
-## Ce soir (Anthony) — à garder en tête
+## Clés externes (Anthony, quand il voudra) — à garder en tête
 1. Créer un compte gratuit **Mistral** (console.mistral.ai, offre « Experiment », sans carte, vérification par téléphone) → clé API →
    secret GitHub `MISTRAL_API_KEY` (dépôt → Settings → Secrets and variables → Actions). Facultatif : `CEREBRAS_API_KEY`, `GROQ_API_KEY`.
    Jamais de carte bancaire ; si le site en demande une, s'arrêter.
@@ -49,3 +49,9 @@ Un Short coûte 5-8 appels Gemini forts (≈ 44 au pire), une longue 22-28 (≈ 
 - Limites RPD **observées** par modèle (`quotas["limites"]`, fusion de tous les workflows) : `calendrier.forts_restants` s'appuie dessus
   au lieu de 18 par défaut (3.8-flash : 1 appel, 3.7-flash : 3 appels le 21/12).
 - `secours` publie `cles_externes` (booléens, jamais les valeurs).
+- Code avant vérificateur (Short) : un défaut vu par `faits.defauts_texte` est réécrit AVANT le vérificateur LLM.
+- Photos : une photo floue (laplacien < 6), unie (écart-type < 6) ou déjà prise dans la vidéo (dHash ≤ 5 bits) est écartée au téléchargement,
+  Short et longue, sans appel Gemini ; le candidat suivant est essayé (retouche et miniature : inchangées).
+- CI : `.github/workflows/tests.yml` lance tous les `tests/test_*.py` après chaque push de code, prompts ou config (sans clé, 60 min au plus).
+  Tests périmés, à réparer : `test_doublons` (style des satellites lu dans les données vivantes) et `test_sujet_force` (attend un sujet forcé
+  « Peugeot 205 » dans `data/sujets_forces.json`). Le contrôle programmé lit le dernier run de `tests.yml` ; rouge = le dire à Anthony.

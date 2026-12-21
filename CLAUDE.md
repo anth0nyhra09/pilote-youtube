@@ -96,6 +96,9 @@ renvoient aux anciennes directives citées dans le code et le journal.
 - Tous les bilans le dimanche soir après le Short : `bilan.yml` puis la tâche « Bilan hebdo » (19 h 47, rattrapage lun/mar/mer),
   restitution **PDF** lisible sur téléphone (`scripts/bilan_pdf.py`, `BILAN_CLAUDE.md`). Jamais une semaine perdue.
 - « Contrôle des vidéos avant sortie » : 14 h 47 et 17 h 47 (règles d26 et d30). Une tâche qui n'accède pas au dépôt prévient Anthony.
+- À chaque contrôle (21/12) : (a) dernier run de `tests.yml` rouge (`gh api repos/anth0nyhra09/pilote-youtube/actions/workflows/tests.yml/runs?per_page=1`)
+  = réparer le test ou le code, le dire ; (b) `data/modeles_secours.json → cles_externes` : dès qu'une clé (Mistral, Cerebras, Groq) est posée, lancer
+  l'outil `secours` et inscrire les modèles validés dans `modeles.forts_externes` (`docs/refonte_21-12.md`).
 - Mesures : vues publiques dès la 1re image ; durée, rétention, clic, YPP en vues ENGAGÉES ; heures = `estimatedMinutesWatched` ;
   impressions/clic : `signaux.json` (si `api_desactivee`, Anthony active « YouTube Reporting API », projet pilote-youtube-516212).
 

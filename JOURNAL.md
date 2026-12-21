@@ -283,3 +283,8 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 - Modèle muet : `Gemini.noter_echec_texte` écarte dès le 1er « pas de réponse en N s » (gemini-4-hydrogen : 2 × 300 s perdues par run avant) ; les 503 gardent 2 essais. `tests/test_modele_muet.py`.
 - Reste du plan : « citer ou couper », code avant vérificateur, nombres par contexte, stock de photos avant la voix, `appels_llm` dans l'historique, reprise de la longue (plan, chapitres), clés externes (Anthony, plus tard).
 - 1er contrôle : sans objet.
+
+## 21/12/2026 soir — « que peux-tu mettre de plus en place pour réduire drastiquement les erreurs de production ? » (Anthony)
+- En ligne : limites de quota OBSERVÉES par modèle (3.8-flash : 1 appel, 3.7-flash : 3 → budget fort réel ≈ 30-40/jour, pas 126) ; le code corrige le texte AVANT le vérificateur LLM ; photo floue, unie ou déjà prise = écartée au téléchargement (Short et longue, 0 appel Gemini) ; `appels_llm` et `appels_par_modele` dans chaque ligne de l'historique ; CI `tests.yml` (tous les tests après chaque push de code/prompts/config). Tests : code_avant_verificateur, controle_local_photos, limites_quotas.
+- Tests périmés vus (cassés avant la refonte, lisent des données vivantes) : `test_doublons`, `test_sujet_force` ; exclus de la CI, à réparer. Clés Mistral/Cerebras/Groq : quand Anthony voudra (docs/refonte_21-12.md) ; ensuite `secours` puis `forts_externes`.
+- Reste (par gain) : « citer ou couper », nombres par contexte, stock de photos distinctes avant la voix, reprise de la longue. Décision produit à lui : longues plus légères (moins de plans).
