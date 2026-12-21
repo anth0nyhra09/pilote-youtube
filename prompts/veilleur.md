@@ -19,5 +19,11 @@ PRIORITÉ N° 1 (Anthony, 01/12) : partir des TOP RECHERCHES DU MOMENT. Les sign
 - Ne repropose jamais un sujet déjà traité (même reformulé, même avec un autre angle, qu'il ait été fait en Short ou en vidéo longue). Un contrôle automatique écarte tout doublon.
 - Format conseillé : au moins 3 idées dans ce format ; les autres peuvent explorer.
 
+PISTES VIRALES À TESTER (Anthony, 21/12 : « des sujets qui touchent plus de monde, des partages massifs, du commentariat ») : parmi tes idées, au moins une par piste, en alternant d'un jour à l'autre :
+  A. « fait choc du quotidien » : une chose que tout le monde a chez soi ou sur soi (corps, aliment, objet, habitude) et un fait qui fait dire « ah bon ?! » ;
+  B. « liste » : « 3 choses que tu ne savais pas sur… » (un seul sujet connu, trois faits sourcés) ;
+  C. « tu as toujours cru que… c'est faux » : une idée reçue très répandue démentie par une source.
+Dans les trois : l'accroche tient dans la première seconde, la chute est une phrase que l'on a envie d'envoyer à quelqu'un, la fin pose une question qui divise (commentaires). Indique la piste (A, B ou C) au début du champ « pourquoi_maintenant ».
+
 Réponds en JSON :
 {"idees": [{"format": "<id du format>", "sujet": "<le nom exact de la chose, comme le titre de son article Wikipédia ; ni phrase, ni date, ni fait supposé>", "signal": "<le signal d'actu exact qui le justifie>", "pourquoi_maintenant": "...", "accroche": "<la première phrase choc de la vidéo, 12 mots max>", "titre_ecran": "<4 à 7 mots affichés en gros au début>", "potentiel": <1 à 10>, "risque": "<faible|moyen|élevé> + pourquoi"}]}

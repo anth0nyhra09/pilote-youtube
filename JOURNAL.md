@@ -311,3 +311,8 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 ## 21/12/2026 (soir) — Anthony : « les longues pas assez mouvementées ; aucune transition entre 2 images des Shorts »
 - Shorts : coupe franche seule (`montage.normaliser` et `plan_par_defaut` imposent « cut », prompt monteur mis à jour), `tests/test_shorts_sans_transition.py`. Appliqué à tous les Shorts à venir (Champagne de ce soir déjà fabriqué, inchangé).
 - Longues : plus de mouvement = à traiter (plans plus courts, mouvements de caméra, `montage_long.py`) ; renoncé à les alléger.
+
+## 21/12/2026 (15 h) — Contrôle programmé de 14 h 47 + « tu gères la chaîne » (Anthony)
+- Contrôle : Short du jour (Champagne, 4f2oEIv8OfU) déjà relu et validé à 13 h, programmé 18 h 30 ; longue du 22/12 (Coca-Cola) bloquée « aucun modèle fort » (quotas Gemini épuisés : 6 modèles forts sur 7, 50 appels aujourd'hui), le garde-fou de budget (commit 7c40339) l'empêche de repartir, elle reprend demain 9 h 13 aux quotas neufs ; aucune vidéo à repêcher. Tests CI du 13 h 25 : verts. `cles_externes` : vide (clés à poser par Anthony).
+- Pistes virales (décision d'Anthony, 13 h) mises en consigne : `prompts/veilleur.md` (pistes A fait choc du quotidien, B liste « 3 choses », C idée reçue démentie ; accroche 1re seconde, chute à partager, question qui divise) + expérience `pistes_virales` dans `config.yaml` (3 pistes × 3 Shorts, lecture à 24 h).
+- 1er contrôle : Champagne : corrigée (titre de l'agent léger contraire au texte → `titre_youtube` fixé par Claude, déjà au journal de 13 h).

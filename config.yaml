@@ -540,6 +540,13 @@ statistiques:
   #   heures = estimatedMinutesWatched / 60 (jamais vues × durée moyenne) ; abonnés pour 1 000 vues = vues ENGAGÉES ;
   #   « vues publiques » gardées pour vues/jour. Une seule base par tableau (voir pipeline/statisticien.py).
   experiences:                   # chaque changement important est suivi ici jusqu'au verdict
+    - id: pistes_virales
+      nom: "Pistes virales : A fait choc du quotidien, B liste « 3 choses », C idée reçue démentie (veilleur, depuis le 21/12)"
+      depuis: "2026-12-21"
+      type: short
+      note: "Anthony, 21/12 : les monuments ont marché (Pise) mais ne feront jamais des dizaines de milliers de vues ; tester des sujets plus larges, rythme dès la 1re seconde, partages, commentaires. 3 pistes × 3 Shorts, lecture à 24 h (vu vs balayé, rétention, abonnés/1 000 vues) ; garder ce qui dépasse la moyenne du pilote, abandonner le reste."
+      metriques: [vues_par_jour, abonnes_1000, retention_pct]
+      seuil_apres: 3
     - id: videos_avance
       nom: "Shorts préparés jusqu'à 7 jours à l'avance, sans analyse juste avant la fabrication"
       depuis: "2026-12-09"
