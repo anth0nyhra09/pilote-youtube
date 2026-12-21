@@ -9,6 +9,8 @@ renvoient aux anciennes directives citées dans le code et le journal.
 - Chaîne « Faits Cachés » (@faits.caches, ID UCOWGwdi0pCDClfHvHmMwDpw), 100 % automatique via GitHub Actions.
 - **Objectif n° 1 : chaîne MONÉTISABLE au plus vite.** Palier 1 YPP (500 abonnés + 3 000 h de LONGUES sur 12 mois) visé 31/05/2027,
   dernier délai 31/08/2027 ; pubs (1 000 abonnés + 8 000 h dès le 01/02/2027) 30/11/2027. Chaque vidéo doit faire mieux que la précédente.
+  **Voie Shorts (YouTube, vérifiée le 21/12)** : 500 abonnés + 3 vidéos publiques sur 90 j + **3 M de vues Shorts publiques sur 90 j** à la place des 3 000 h
+  (pubs : 1 000 abonnés + 10 M). Disponibilité en France à confirmer dans Studio > Gagner (« Être informé »).
 - **YouTube seul. 100 % gratuit** : aucun service payant, aucune carte bancaire, jamais de facturation.
 - Secrets : ne jamais lire, afficher ni écrire une clé (Anthony les colle). Pas de CAPTCHA.
 - **À garder en tête (Anthony, 21/12 : « nous ferons l'installation des clés plus tard »)** : poser `MISTRAL_API_KEY` (facultatif

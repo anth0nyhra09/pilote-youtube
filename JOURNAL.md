@@ -292,3 +292,8 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 ## 21/12/2026 (13 h) — longue Coca-Cola ratée à 12 h 01 : 12 min perdues, quotas vidés (cause corrigée)
 - Cause : le garde-fou « forts restants » comptait 18 appels par modèle jamais observé épuisé (3.5 et 3.6 : épuisés après 1 appel) et gemini-4-hydrogen (muet, 3 × 90 s) comme dispo ; 56 comptés pour ≈ 10 réels → la longue démarre, les écrivains passent en lite, le vérificateur (jamais lite) n'a plus de modèle fort.
 - Correctif : limite d'un modèle = observée AUJOURD'HUI (exacte) sinon prior d'un autre jour (plancher 5) sinon 8 (`quotas.rpd_fort_inconnu`) ; modèle muet noté dans le fichier de quotas (6 h, tous runs, y compris après 9 h) et compté 0. Tests : `test_calendrier`, `test_limites_quotas`.
+
+## 21/12/2026 (12 h 50) — Anthony : « une vidéo virale = plusieurs dizaines ou centaines de milliers de vues »
+- Conversion mesurée : Shorts 7 j = 16 abonnés pour 9 234 vues (≈ 0,17 %) ; bilan : 3,5 abonnés/1 000 vues pour les Shorts < 1 min (0,35 %). Donc 50 000 vues ≈ 85-175 abonnés ; 100 000 ≈ 170-350 ; 300 000 ≈ 500-1 050. Un Short à centaines de milliers de vues peut donc donner à lui seul les 500 abonnés.
+- Les heures ne suivent pas : seules les LONGUES comptent pour les 3 000 h. Alternative YouTube (page YPP, 21/12) : 3 M de vues Shorts sur 90 j (palier 500 abonnés). Ajoutée dans CLAUDE.md ; à confirmer pour la France dans Studio.
+- 1er contrôle : sans objet.
