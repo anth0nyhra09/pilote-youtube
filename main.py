@@ -316,19 +316,31 @@ def cmd_secours() -> int:
               "github:openai/gpt-5-mini", "github:meta/llama-4-maverick-17b-128e-instruct-fp8"):
         if m not in candidats:
             candidats.append(m)
+    # 21/12 : plan B du quota Gemini : les modèles externes dont la clé existe sont testés aussi (2 vérifications de faits)
+    for m in list(cfg["modeles"].get("forts_externes") or []) + list(cfg["modeles"].get("externes") or []):
+        if Gemini.externe(m) and Gemini.cle_externe(m) and m not in candidats:
+            candidats.append(m)
     systeme = ("Tu es un vérificateur de faits historiques. Réponds en JSON : "
                '{"verdict": "vrai|faux", "correction": "<phrase corrigée en français>"}')
     question = "Phrase : « La tour Eiffel a été inaugurée en 1899 pour l'Exposition universelle de Paris. »"
+    # 2e épreuve : l'erreur du Short Concorde (11/12) — un modèle qui la laisse passer ne vérifie jamais les faits d'une vidéo
+    question2 = "Phrase : « Le Concorde a transporté des passagers pendant vingt ans, de 1976 à 2003. »"
     essais = {}
     for m in candidats:
         t0 = time.time()
         try:
-            txt = g._github(m, systeme, question, True, 0.3) if m.startswith("github:") else \
-                g._gemma(m, systeme, question, True, 0.3)
-            j = extract_json(txt)
+            def appel(q, m=m):
+                return g._github(m, systeme, q, True, 0.3) if m.startswith("github:") else \
+                    g._externe(m, systeme, q, True, 0.3) if Gemini.externe(m) else g._gemma(m, systeme, q, True, 0.3)
+            j = extract_json(appel(question))
             bon = j.get("verdict") == "faux" and "1889" in str(j.get("correction", ""))
+            j2 = extract_json(appel(question2)) if bon and Gemini.externe(m) else {}
+            fort = bon and j2.get("verdict") == "faux" and "27" in str(j2.get("correction", ""))
             essais[m] = {"etat": "ok" if bon else "répond mais se trompe", "secondes": round(time.time() - t0, 1),
                          "reponse": str(j)[:200]}
+            if Gemini.externe(m):  # `fort_valide` : candidat à `modeles.forts_externes` (config.yaml)
+                essais[m]["fort_valide"] = bool(fort)
+                essais[m]["reponse_concorde"] = str(j2)[:200]
         except Exception as e:  # noqa: BLE001
             essais[m] = {"etat": f"échec : {str(e)[:160]}", "secondes": round(time.time() - t0, 1)}
         log(f"  {m} : {essais[m]['etat']} ({essais[m]['secondes']} s)")

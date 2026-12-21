@@ -400,6 +400,13 @@ modeles:
   # GitHub Models répond « OK » en texte brut à tout appel depuis Actions (service inactif) → retiré ; le code reste
   # prêt (préfixe github:), à remettre si l'outil « secours » le trouve un jour fonctionnel.
   secours: [gemma-4-31b-it, gemma-4-26b-a4b-it]
+  # 21/12 (Anthony : « trouve un plan B au quota Gemini, efficace et fiable ») : fournisseurs gratuits SANS carte, au format OpenAI,
+  # actifs seulement si leur secret GitHub existe (MISTRAL_API_KEY, CEREBRAS_API_KEY, GROQ_API_KEY ; sinon ignorés).
+  # `externes` = secours des agents simples (jamais un agent fort ni image/son/vidéo). `forts_externes` = modèles que l'outil
+  # « secours » a VALIDÉS (2 vérifications de faits justes, data/modeles_secours.json) : ils servent aussi les agents forts,
+  # avant les « lite » et sans relecture de Claude. Vide tant qu'aucune clé n'a été testée.
+  externes: ["mistral:mistral-large-latest", "cerebras:gpt-oss-120b", "groq:llama-3.3-70b-versatile"]
+  forts_externes: []
   # 11/12 (audit : Short Concorde écrit et « vérifié » par 3.5-flash-lite après une longue de rattrapage qui avait épuisé
   # les flash ; « vingt ans de service » au lieu de 27) : ces agents n'utilisent JAMAIS un modèle « lite » ni de secours.
   # Plus de modèle fort = la vidéo attend des quotas frais (9 h) au lieu de sortir un texte faux.

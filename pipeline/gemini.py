@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import base64
 import io
+import os
 import re
 import threading
 import time
@@ -17,6 +18,13 @@ _VERROU_QUOTAS = threading.Lock()
 
 BASE = "https://generativelanguage.googleapis.com/v1beta/models"
 GITHUB_MODELS = "https://models.github.ai/inference/chat/completions"
+# 21/12 (Anthony : « trouve un plan B au quota Gemini, efficace et fiable »). Fournisseurs gratuits SANS carte bancaire, au format
+# OpenAI ; chacun n'existe que si son secret GitHub est posé (sinon il est ignoré). Préfixe du modèle = fournisseur.
+# Cloudflare (déjà là) n'est PAS retenu pour le texte : ses 10 000 neurones/jour sont réservés aux images (≈ 7 500 par jour).
+COMPAT = {"mistral": ("https://api.mistral.ai/v1/chat/completions", "MISTRAL_API_KEY"),
+          "cerebras": ("https://api.cerebras.ai/v1/chat/completions", "CEREBRAS_API_KEY"),
+          "groq": ("https://api.groq.com/openai/v1/chat/completions", "GROQ_API_KEY")}
+_DERNIER_APPEL: dict[str, float] = {}
 MIME = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png",
         ".wav": "audio/wav", ".mp3": "audio/mp3"}
 
@@ -129,6 +137,8 @@ class Gemini:
     def forts_epuises(cls, cfg: dict, epuises: set[str]) -> bool:
         """12/12 : plus un seul modèle fort aujourd'hui → aucune vidéo ne peut être écrite ni contrôlée."""
         forts = [m for m in cfg["modeles"]["texte"] if not cls.faible(m)]
+        # 21/12 : un modèle externe validé et dont la clé existe est un modèle fort de plus
+        forts += [m for m in cfg["modeles"].get("forts_externes") or [] if cls.cle_externe(m)]
         return bool(forts) and all(m in epuises for m in forts)
 
     def economiser(self, agent: str) -> bool:
@@ -197,17 +207,31 @@ class Gemini:
         exclus = self.morts | (self.morts_recherche if liste == "recherche" else set())
         modeles = list(self.cfg["modeles"][liste])
         if liste == "texte":  # secours : seulement quand tous les Gemini sont épuisés ou en panne
+            # 21/12 : modèles externes VALIDÉS (outil « secours ») = juste avant les « lite », donc avant toute relecture de Claude
+            fe = [m for m in self.cfg["modeles"].get("forts_externes") or [] if m not in modeles]
+            i = next((k for k, m in enumerate(modeles) if "lite" in m), len(modeles))
+            modeles[i:i] = fe
             modeles += [m for m in self.cfg["modeles"].get("secours", []) if m not in modeles]
+            modeles += [m for m in self.cfg["modeles"].get("externes") or [] if m not in modeles]
             if agent in (self.cfg["modeles"].get("agents_lite_dabord") or []):
                 # 17/12 (Anthony) : les ≈ 20 requêtes par jour de chaque modèle fort sont gardées aux agents forts
                 rang = lambda m: 0 if "lite" in m else 1 if self.secours(m) else 2
                 modeles.sort(key=rang)
-        return [m for m in modeles if m not in exclus]
+        return [m for m in modeles if m not in exclus and not (self.externe(m) and not self.cle_externe(m))]
 
     # ------------------------------------------------------------------ modèles de secours (texte seul)
     @staticmethod
-    def secours(model: str) -> bool:
-        return model.startswith(("gemma", "github:"))
+    def externe(model: str) -> bool:
+        """« mistral:… », « cerebras:… », « groq:… » : fournisseur externe gratuit (plan B du quota Gemini)."""
+        return ":" in model and model.split(":", 1)[0] in COMPAT
+
+    @staticmethod
+    def cle_externe(model: str) -> str | None:
+        return (os.environ.get(COMPAT[model.split(":", 1)[0]][1]) or "").strip() or None
+
+    @classmethod
+    def secours(cls, model: str) -> bool:
+        return model.startswith(("gemma", "github:")) or cls.externe(model)
 
     @classmethod
     def faible(cls, model: str) -> bool:
@@ -263,6 +287,59 @@ class Gemini:
             raise RuntimeError(f"GitHub Models HTTP {r.status_code} : {r.text[:200]}")
         raise RuntimeError(f"{model} : pas de réponse")
 
+    def _externe(self, model: str, system: str, user: str, json_mode: bool, temperature: float) -> str:
+        """Fournisseur gratuit externe au format OpenAI (plan B, 21/12). Limite atteinte ou clé refusée = modèle suivant ;
+        jamais une panne du run."""
+        prefixe, nom = model.split(":", 1)
+        url, _ = COMPAT[prefixe]
+        cle = self.cle_externe(model)
+        if not cle:
+            raise QuotaEpuise(f"{model} : pas de clé {COMPAT[prefixe][1]}")
+        consigne = "\n\nRéponds UNIQUEMENT avec le JSON demandé, sans aucun texte autour." if json_mode else ""
+        body: dict = {"model": nom, "temperature": min(temperature, 1.0),
+                      "messages": [{"role": "system", "content": system + consigne}, {"role": "user", "content": user}]}
+        if json_mode:
+            body["response_format"] = {"type": "json_object"}
+        for essai in range(3):
+            attente = 1.2 - (time.time() - _DERNIER_APPEL.get(prefixe, 0))  # offres gratuites : ≈ 1 requête/s
+            if attente > 0:
+                time.sleep(attente)
+            _DERNIER_APPEL[prefixe] = time.time()
+            try:
+                r = requests.post(url, json=body, timeout=(15, 180), headers={"Authorization": f"Bearer {cle}"})
+            except requests.RequestException:
+                if essai == 2:
+                    raise
+                time.sleep(5)
+                continue
+            if r.status_code == 200:
+                try:
+                    msg = (r.json().get("choices") or [{}])[0].get("message") or {}
+                except ValueError:
+                    raise RuntimeError(f"réponse illisible ({r.headers.get('content-type')}) : {r.text[:120]!r}")
+                txt = msg.get("content") or ""
+                if isinstance(txt, list):  # certains modèles renvoient des blocs
+                    txt = "".join(b.get("text", "") for b in txt if isinstance(b, dict))
+                if not txt.strip():
+                    raise RuntimeError("réponse vide")
+                return txt
+            if r.status_code in (401, 402, 403, 404):
+                raise QuotaEpuise(f"{model} indisponible (HTTP {r.status_code})")
+            if r.status_code == 400 and json_mode and "response_format" in body:
+                body.pop("response_format")  # modèle sans mode JSON forcé : la consigne du message suffit
+                continue
+            if r.status_code == 429:
+                attente = float(r.headers.get("retry-after") or 0) if str(r.headers.get("retry-after") or "").replace(".", "").isdigit() else 0
+                if 0 < attente <= 20 and essai < 2:
+                    time.sleep(attente)
+                    continue
+                raise QuotaEpuise(f"{model} : limite gratuite atteinte du jour")
+            if r.status_code >= 500:
+                time.sleep(5 * (essai + 1))
+                continue
+            raise RuntimeError(f"{model} HTTP {r.status_code} : {r.text[:200]}")
+        raise RuntimeError(f"{model} : pas de réponse")
+
     # ------------------------------------------------------------------ agents
     def ask(self, agent: str, system: str, user: str, *, web: bool = False, json_mode: bool = True,
             fichiers: list[Path] | None = None, temperature: float = 0.9,
@@ -309,16 +386,21 @@ class Gemini:
         for model in self._chaine("recherche" if web else "texte", agent):
             if self.secours(model) and (fichiers or videos):
                 continue  # les secours ne lisent ni image, ni son, ni vidéo : ces agents restent sur Gemini
-            if fort and self.faible(model) and (self.secours(model) or not lite_permis):
+            valide = model in (m_cfg.get("forts_externes") or [])  # 21/12 : externe validé par l'outil « secours » = fort
+            if fort and self.faible(model) and not valide and (self.secours(model) or not lite_permis):
                 continue  # 11/12 : jamais Gemma pour un agent fort, jamais de modèle faible pour vérifier les faits
             try:
                 if model.startswith("github:"):
                     txt = self._github(model, system, user, json_mode, temperature)
+                elif self.externe(model):
+                    txt = self._externe(model, system, user, json_mode, temperature)
                 elif self.secours(model):
                     txt = self._gemma(model, system, user, json_mode, temperature)
                 else:
                     txt = self._texte(self._post(model, body, timeout=420) if videos else self._post(model, body))
-                if self.secours(model):
+                if valide:
+                    log(f"  ↪ {agent} : plan B validé {model} (quota Gemini épuisé)")
+                elif self.secours(model):
                     log(f"  ↪ {agent} : modèle de secours {model}")
                 elif fort and self.faible(model):
                     self.lite_fort = getattr(self, "lite_fort", set()) | {agent}
