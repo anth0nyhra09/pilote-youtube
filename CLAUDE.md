@@ -226,6 +226,14 @@
    Après chaque défaut vu : l'ajustement dans le code (ex. 18/12 : `faits.redites`, `tests/test_redites.py`).
    Décision dans `decisions.json` : ne JAMAIS écrire la clé `fait` (posée par le code une fois appliquée ; sinon « 0 décision appliquée »). Vérifier dans le log du run « Outils » que la décision est bien appliquée.
 
+31. **Corriger d'abord, supprimer seulement si c'est impossible, jamais de vidéo gardée en privé** (Anthony, 21/12 : « je ne veux plus
+   de suppression… tu ne gardes pas en privé, tu corriges et si c'est impossible, tu supprimes »). Précise 12, 17, 23 et 26 : avant
+   tout `refuser`, essayer dans l'ordre (a) titre, description, crédits : `corriger` ; (b) Short : image = `retoucher` (`plan=N`),
+   phrase fausse = `couper=` ; (c) texte à refaire : `script_claude` vérifié sur 2 sources + `short forcer` (directive 23) ;
+   (d) longue : `couper=`, miniature, titre. Supprimer seulement quand aucun de ces moyens ne suffit (longue aux images
+   fausses, Short dont il ne resterait que 3-4 phrases) ; la note de la décision dit quel moyen a été essayé et pourquoi il ne
+   suffit pas. Un repêchage rend la MÊME fabrication (leçon 20/12) : il ne remplace pas une correction.
+
 ## Règles de travail
 - Tests en simulation : `PILOTE_MOCK=1 python main.py test`, `test-longue`, `python tests/test_pannes.py` ; les autres
   `tests/test_*.py` se lancent sans la variable. **Une seule exécution à la fois.** Vérifier `git status` : la
