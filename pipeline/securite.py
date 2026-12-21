@@ -151,11 +151,25 @@ _ANNEE_RECENTE = re.compile(_ANNEE.pattern.replace("(1[0-9]{3})", "((?:1[0-9]|20
 _DECENNIE_RECENTE = re.compile(r"\bannees (?:90|2000|2010|2020)\b")
 
 
+# 21/12 (audit images) : « photos seules » ne se décidait que par une ANNÉE ou une époque. « Peugeot 205 : le design secret »
+# n'a ni l'une ni l'autre : 17 plans = 17 voitures inventées par l'IA (LDlMmoupXIw). Un OBJET RÉEL NOMMÉ (marque + numéro de
+# modèle : Peugeot 205, Boeing 747, Apollo 11) ne se dessine jamais : photos réelles seulement, sinon le sujet est écarté
+# avant la fabrication (medias.assez_de_photos). Les années (1000-2099) et les quantités ne comptent pas.
+_OBJET_REEL = re.compile(r"\b[A-ZÀ-Ý][\wÀ-ÿ'’-]{2,}\s+(\d{2,4})\b(?!\s*(?:%|ans\b|euros?\b|francs?\b|km\b|kg\b|m\b|heures?\b|"
+                         r"jours?\b|fois\b|millions?\b|milliards?\b|exemplaires?\b|personnes?\b|morts?\b|points?\b))")
+
+
+def objet_reel_nomme(sujet) -> bool:
+    return any(not 1000 <= int(m.group(1)) <= 2099 for m in _OBJET_REEL.finditer(str(sujet or "")))
+
+
 def archives_seules(*textes) -> bool:
     """Short illustré UNIQUEMENT par des photos d'archive Wikimedia (jamais d'image IA ni de banque) : sujet d'époque
     OU fait réel DATÉ jusqu'à aujourd'hui (une année dans le sujet ou l'époque/lieu). 11/12 : Short Florence Arthaud
     (naufrage de 2011) refusé avec une fausse Florence Arthaud dessinée par l'IA ; Concorde (2000) et Jean Gabin avant
     lui. Fonction distincte d'est_historique, qui décide aussi quels sujets récents sont bloqués (risque_sujet)."""
+    if textes and objet_reel_nomme(textes[0]):  # 21/12 : le 1er argument est toujours le sujet
+        return True
     t = _norm(*(str(x or "").replace("€", " euros") for x in textes))
     if _EPOQUE.search(t) or _DECENNIE_RECENTE.search(t):
         return True

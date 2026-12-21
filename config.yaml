@@ -320,7 +320,7 @@ satellites:
   actif: true
   par_longue: 2                  # satellites max par vidéo longue (en plus de la bande-annonce)
   fenetre_jours: 6               # au-delà, la longue ne reçoit plus de satellite
-  types: [resume, complement]    # résumé d'UN point fort / complément inédit lié au sujet
+  types: [resume]                # 21/12 : « complement » = 3 échecs sur 3 (faits hors fiche, introuvables) ; « resume » tire de la fiche vérifiée de la longue
   description: "Short satellite d'une vidéo longue de la chaîne : une vraie petite histoire complète en 35 à 45 s (un point fort de la vidéo raconté autrement, ou un fait lié qu'elle ne développe pas), puis renvoi vers la vidéo complète"
 
 publication:
@@ -407,6 +407,9 @@ modeles:
   # avant les « lite » et sans relecture de Claude. Vide tant qu'aucune clé n'a été testée.
   externes: ["mistral:mistral-large-latest", "cerebras:gpt-oss-120b", "groq:llama-3.3-70b-versatile"]
   forts_externes: []
+  # Seuls les ÉCRIVAINS peuvent passer d'abord par un modèle de `forts_externes` (ménage 8 à 25 appels Gemini forts par longue) ;
+  # vérificateur, contrôles et agents qui regardent une image restent sur Gemini fort (audit 21/12).
+  agents_ecrivains: [architecte, scenariste, redacteur]
   # 11/12 (audit : Short Concorde écrit et « vérifié » par 3.5-flash-lite après une longue de rattrapage qui avait épuisé
   # les flash ; « vingt ans de service » au lieu de 27) : ces agents n'utilisent JAMAIS un modèle « lite » ni de secours.
   # Plus de modèle fort = la vidéo attend des quotas frais (9 h) au lieu de sortir un texte faux.

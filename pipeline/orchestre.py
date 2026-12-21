@@ -1218,6 +1218,9 @@ class Pilote:
                         return x
                 except Exception as e:  # noqa: BLE001
                     log(f"  ! photo d'archive {x['index']} : {str(e)[:100]}")
+            if securite.objet_reel_nomme(sujet.get("sujet")):  # 21/12 : une 205 dessinée par l'IA n'est pas une 205
+                poser(x, fichier=None, genre="photo", vignette=None)  # le plan reprendra la photo réelle la plus proche
+                return x
             x["prompt"] = securite.prompt_sans_personne(x["prompt"], sujet.get("sujet"))  # aussi « prompt_corrige »
             gen_ia(x)
             if not x.get("fichier"):

@@ -69,24 +69,29 @@ except RuntimeError as e:
     assert "aucun modèle fort" in str(e) and not any(Gemini.externe(m) for m in appels), (e, appels)
 print("✅ vérificateur : jamais d'externe non validé")
 
-# 4. externe VALIDÉ (forts_externes) : il sert aussi les agents forts, avant les « lite », sans relecture de Claude
+# 4. externe VALIDÉ (forts_externes) : il ÉCRIT (rédacteur) en premier et épargne le quota Gemini fort ; jamais le vérificateur
 cfg2 = {**cfg, "modeles": {**cfg["modeles"], "forts_externes": [externes[0]]}}
 appels.clear()
-g = nouveau(cfg2, set(texte))  # tous les Gemini (lite compris) épuisés
-assert g.ask_json("verificateur", "s", "u") == {"ok": externes[0]}, appels
-assert not g.lite_fort, "un externe validé ne déclenche pas la relecture obligatoire de Claude"
-chaine = g._chaine("texte", "verificateur")
-premier_lite = next(i for i, m in enumerate(chaine) if "lite" in m)
-assert chaine.index(externes[0]) < premier_lite, chaine
-print("✅ externe validé : sert le vérificateur, placé avant les « lite »")
+g = nouveau(cfg2, set())  # Gemini disponible : l'écrivain passe quand même d'abord par l'externe
+assert g.ask_json("redacteur", "s", "u") == {"ok": externes[0]}, appels
+assert not g.lite_fort and appels == [externes[0]], appels
+appels.clear()
+g = nouveau(cfg2, set())
+assert g.ask_json("verificateur", "s", "u") == {"ok": texte[0]}, appels  # le vérificateur reste sur Gemini fort
+assert externes[0] not in appels
+appels.clear()
+g = nouveau(cfg2, set(texte))  # plus aucun Gemini : le vérificateur n'est PAS servi par l'externe validé
+try:
+    g.ask_json("verificateur", "s", "u")
+    raise SystemExit("le vérificateur a été servi par un externe")
+except RuntimeError as e:
+    assert "aucun modèle fort" in str(e) and externes[0] not in appels, (e, appels)
+print("✅ externe validé : écrit d'abord, ne vérifie jamais")
 
-# 5. forts_epuises : un externe validé avec clé empêche de déclarer « plus aucun modèle fort »
+# 5. forts_epuises : seuls les Gemini forts comptent (le vérificateur en dépend)
 forts = {m for m in texte if not Gemini.faible(m)}
-assert Gemini.forts_epuises(cfg, forts) is True
-assert Gemini.forts_epuises(cfg2, forts) is False
-os.environ.pop("MISTRAL_API_KEY")
-assert Gemini.forts_epuises(cfg2, forts) is True, "sans clé, l'externe ne compte pas"
-print("✅ forts_epuises tient compte du plan B")
+assert Gemini.forts_epuises(cfg, forts) is True and Gemini.forts_epuises(cfg2, forts) is True
+print("✅ forts_epuises inchangé")
 
 # 6. _externe : 429 = modèle suivant, 401 = indisponible, réponse vide = erreur, JSON forcé retiré si le modèle le refuse
 os.environ["MISTRAL_API_KEY"] = "m"

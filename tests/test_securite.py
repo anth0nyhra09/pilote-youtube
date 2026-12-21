@@ -153,6 +153,15 @@ verifie(po.startswith("Close-up of an old patent drawing") and securite.IA_SANS_
 verifie(securite.prompt_sans_personne(po, "Monopoly").count(securite.IA_SANS_PERSONNE) == 1, "la consigne n'est jamais doublée")
 verifie(securite.prompt_sans_personne("Louis XVI portrait", "").startswith("Still life"), "portrait nommé : nature morte")
 
+# 21/12 : objet réel nommé (marque + numéro de modèle) = photos réelles seules, jamais une voiture dessinée par l'IA
+for t in ["Peugeot 205", "L'évolution du design de la Peugeot 205 entre 1977 et 1983", "Apollo 11", "Boeing 747", "Windows 95"]:
+    verifie(securite.objet_reel_nomme(t) and securite.archives_seules(t, "", ""), f"objet réel nommé : {t}")
+for t in ["Chocolat", "Monopoly", "Barry Callebaut 40 % du marché", "Le 14 juillet", "Mars 1983", "Le naufrage a fait 1500 morts"]:
+    verifie(not securite.objet_reel_nomme(t), f"pas un objet réel nommé : {t}")
+# numéro de modèle : une 405 n'est pas une 205 (medias.pertinent), une 205 GTI en est une
+verifie(not medias.pertinent("Peugeot 405 SRi Rallye", "Peugeot 205", "Peugeot 205", "Peugeot 405 SRi Rallye"), "405 refusée pour la 205")
+verifie(medias.pertinent("Peugeot 205 GTI 1990", "Peugeot 205", "Peugeot 205", "Peugeot 205 GTI 1990"), "205 GTI acceptée")
+
 print()
 if echecs:
     print(f"{len(echecs)} ÉCHEC(S)")

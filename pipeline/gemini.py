@@ -137,8 +137,6 @@ class Gemini:
     def forts_epuises(cls, cfg: dict, epuises: set[str]) -> bool:
         """12/12 : plus un seul modèle fort aujourd'hui → aucune vidéo ne peut être écrite ni contrôlée."""
         forts = [m for m in cfg["modeles"]["texte"] if not cls.faible(m)]
-        # 21/12 : un modèle externe validé et dont la clé existe est un modèle fort de plus
-        forts += [m for m in cfg["modeles"].get("forts_externes") or [] if cls.cle_externe(m)]
         return bool(forts) and all(m in epuises for m in forts)
 
     def economiser(self, agent: str) -> bool:
@@ -207,12 +205,14 @@ class Gemini:
         exclus = self.morts | (self.morts_recherche if liste == "recherche" else set())
         modeles = list(self.cfg["modeles"][liste])
         if liste == "texte":  # secours : seulement quand tous les Gemini sont épuisés ou en panne
-            # 21/12 : modèles externes VALIDÉS (outil « secours ») = juste avant les « lite », donc avant toute relecture de Claude
-            fe = [m for m in self.cfg["modeles"].get("forts_externes") or [] if m not in modeles]
-            i = next((k for k, m in enumerate(modeles) if "lite" in m), len(modeles))
-            modeles[i:i] = fe
             modeles += [m for m in self.cfg["modeles"].get("secours", []) if m not in modeles]
             modeles += [m for m in self.cfg["modeles"].get("externes") or [] if m not in modeles]
+            # 21/12 (audit : « Gemini fort = vérité + vision ; l'externe écrit ») : les ÉCRIVAINS (architecte, scénariste, rédacteur :
+            # 8 à 25 appels forts par longue) passent d'abord par un externe VALIDÉ (outil « secours »), Gemini fort ensuite ;
+            # le quota Gemini fort est gardé aux vérificateurs et aux contrôles, qui ne vont jamais chez un externe.
+            if agent in (self.cfg["modeles"].get("agents_ecrivains") or []):
+                fe = [m for m in self.cfg["modeles"].get("forts_externes") or [] if m not in exclus]
+                modeles = fe + [m for m in modeles if m not in fe]
             if agent in (self.cfg["modeles"].get("agents_lite_dabord") or []):
                 # 17/12 (Anthony) : les ≈ 20 requêtes par jour de chaque modèle fort sont gardées aux agents forts
                 rang = lambda m: 0 if "lite" in m else 1 if self.secours(m) else 2
@@ -386,7 +386,8 @@ class Gemini:
         for model in self._chaine("recherche" if web else "texte", agent):
             if self.secours(model) and (fichiers or videos):
                 continue  # les secours ne lisent ni image, ni son, ni vidéo : ces agents restent sur Gemini
-            valide = model in (m_cfg.get("forts_externes") or [])  # 21/12 : externe validé par l'outil « secours » = fort
+            # 21/12 : un externe validé par l'outil « secours » peut ÉCRIRE (agents_ecrivains), jamais vérifier ni contrôler
+            valide = model in (m_cfg.get("forts_externes") or []) and agent in (m_cfg.get("agents_ecrivains") or [])
             if fort and self.faible(model) and not valide and (self.secours(model) or not lite_permis):
                 continue  # 11/12 : jamais Gemma pour un agent fort, jamais de modèle faible pour vérifier les faits
             try:

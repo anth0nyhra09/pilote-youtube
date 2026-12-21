@@ -240,7 +240,10 @@ def pertinent(texte: str, requete: str, ancre: str = "", principal: str | None =
     noms = []
     for alt in (ancre or "").split("|"):
         alt = re.sub(r"\([^)]*\)", " ", alt).split(":")[0]  # « Concorde (avion) », « Michel-Ange : les secrets… »
-        mots = [m for m in _mots(alt) if len(m) >= 3 and not re.fullmatch(r"\d+s?", m) and m not in _GENERIQUES]
+        # 21/12 : un numéro de modèle de 2 à 4 chiffres (hors années) fait partie du nom : « Peugeot 405 SRi » n'est pas une 205
+        mots = [m for m in _mots(alt) if (len(m) >= 3 or (m.isdigit() and 2 <= len(m)))
+                and (not re.fullmatch(r"\d+s?", m) or (m.isdigit() and 2 <= len(m) <= 4 and not 1000 <= int(m) <= 2099))
+                and m not in _GENERIQUES]
         if mots:
             noms.append(mots)
     if noms and principal is not None and not any(_nomme(n, principal) for n in noms):
