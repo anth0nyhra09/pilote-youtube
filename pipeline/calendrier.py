@@ -126,7 +126,7 @@ def jours_vides(cfg: dict, histo: list[dict], type_video: str, maintenant: dt.da
 
 # ------------------------------------------------------------------ rab des quotas gratuits
 def modeles_epuises(fenetre: str, dossier: Path | None = None) -> set[str]:
-    from .gemini import epuises_actifs
+    from .gemini import epuises_actifs, muets_actifs
 
     morts: set[str] = set()
     for f in sorted((dossier or DATA / "quotas").glob("*.json")):
@@ -134,6 +134,7 @@ def modeles_epuises(fenetre: str, dossier: Path | None = None) -> set[str]:
             q = json.loads(f.read_text(encoding="utf-8"))
         except Exception:  # noqa: BLE001
             continue
+        morts |= muets_actifs(q)  # 21/12 : un modèle muet l'est aussi après la remise à zéro de 9 h
         if q.get("fenetre") == fenetre:
             morts |= epuises_actifs(q)
     return morts
@@ -141,27 +142,42 @@ def modeles_epuises(fenetre: str, dossier: Path | None = None) -> set[str]:
 
 def forts_restants(cfg: dict, fenetre: str, dossier: Path | None = None) -> float:
     """21/12 (audit budget) : appels Gemini FORTS encore possibles aujourd'hui = Σ (limite par modèle − appels déjà faits, tous
-    workflows confondus). Un modèle signalé épuisé compte 0. Limite par modèle = la plus basse observée à l'épuisement
-    (`limites` des fichiers de quotas), sinon `quotas.rpd_fort` (≈ 18, config.yaml)."""
-    from .gemini import epuises_actifs
+    workflows confondus). Épuisé ou muet = 0. Limite d'un modèle : (1) celle OBSERVÉE aujourd'hui à son épuisement (exacte) ;
+    (2) sinon la plus basse observée un autre jour, au moins `quotas.limite_plancher` (une journée anormale ne bloque pas les
+    suivantes) ; (3) sinon `quotas.rpd_fort_inconnu` (8 : le 21/12 trois modèles sur sept étaient épuisés après 1 à 3 appels,
+    le budget réel est ≈ 35 appels forts par jour, pas 18 × 7)."""
+    from .gemini import epuises_actifs, muets_actifs
 
-    rpd = float((cfg.get("quotas") or {}).get("rpd_fort", 18))
+    q_cfg = cfg.get("quotas") or {}
+    inconnu = float(q_cfg.get("rpd_fort_inconnu", q_cfg.get("rpd_fort", 18)))
+    plancher = float(q_cfg.get("limite_plancher", 5))
     appels: dict[str, int] = {}
     morts: set[str] = set()
-    limites: dict[str, float] = {}  # limites OBSERVÉES (toutes dates) : la plus basse, par prudence
+    avant: dict[str, float] = {}   # limites observées un autre jour : la plus basse
+    exactes: dict[str, float] = {}  # limites observées AUJOURD'HUI : la plus basse
     for f in sorted((dossier or DATA / "quotas").glob("*.json")):
         try:
             q = json.loads(f.read_text(encoding="utf-8"))
         except Exception:  # noqa: BLE001
             continue
+        morts |= muets_actifs(q)
         for m, n in (q.get("limites") or {}).items():
-            limites[m] = min(float(n), limites.get(m, float(n)))
+            if (q.get("limites_fenetre") or {}).get(m) == fenetre:
+                exactes[m] = min(float(n), exactes.get(m, float(n)))
+            else:
+                avant[m] = min(float(n), avant.get(m, float(n)))
         if q.get("fenetre") == fenetre:
             morts |= epuises_actifs(q)
             for m, n in (q.get("appels") or {}).items():
                 appels[m] = appels.get(m, 0) + int(n)
+
+    def limite(m: str) -> float:
+        if m in exactes:
+            return exactes[m]
+        return max(plancher, avant[m]) if m in avant else inconnu
+
     forts = [m for m in cfg["modeles"]["texte"] if "lite" not in m]
-    return sum(0.0 if m in morts else max(0.0, limites.get(m, rpd) - appels.get(m, 0)) for m in forts)
+    return sum(0.0 if m in morts else max(0.0, limite(m) - appels.get(m, 0)) for m in forts)
 
 
 def pas_de_rab(cfg: dict, histo: list[dict], type_video: str, maintenant: dt.datetime,

@@ -39,3 +39,27 @@ with tempfile.TemporaryDirectory() as t:
     h._charger_quotas()
     assert h.quotas["limites"] == {"x": 4}, h.quotas
 print("OK limites de quotas")
+
+# 21/12 : un modèle muet est noté dans le fichier de quotas et écarté par les runs suivants (même le lendemain)
+with tempfile.TemporaryDirectory() as t:
+    d = Path(t)
+    g = Gemini.__new__(Gemini)
+    g.cfg, g.compteur, g.cle, g.jeton_github = cfg, Compteur(9500), "x", None
+    g.echecs_voix, g.echecs_texte, g.morts, g.morts_recherche, g.lite_fort = {}, {}, set(), set(), set()
+    g._fenetre = staticmethod(lambda: "2026-12-21")  # type: ignore[assignment]
+    g._fichier_quotas = lambda: d / "pilote_youtube.json"  # type: ignore[assignment]
+    g.quotas = {"fenetre": "2026-12-21", "appels": {}, "epuises": []}
+    g.noter_echec_texte("gemini-4-hydrogen", RuntimeError("gemini-4-hydrogen : pas de réponse en 90 s"))
+    q = json.loads((d / "pilote_youtube.json").read_text(encoding="utf-8"))
+    assert "gemini-4-hydrogen" in q["muets"] and "gemini-4-hydrogen" in g.morts, q
+    g.noter_echec_texte("gemini-3.6-flash", RuntimeError("503 surchargé"))  # une panne ordinaire n'est pas « muette »
+    q = json.loads((d / "pilote_youtube.json").read_text(encoding="utf-8"))
+    assert "gemini-3.6-flash" not in q["muets"], q
+    h = Gemini.__new__(Gemini)
+    h.cfg, h.morts = cfg, set()
+    h.quotas = {"fenetre": "2026-12-22", "appels": {}, "epuises": []}
+    h._fenetre = staticmethod(lambda: "2026-12-22")  # type: ignore[assignment]
+    h._fichier_quotas = lambda: d / "pilote_youtube.json"  # type: ignore[assignment]
+    h._charger_quotas()
+    assert "gemini-4-hydrogen" in h.morts, h.morts
+print("OK modèle muet mémorisé")

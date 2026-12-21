@@ -475,7 +475,9 @@ quotas:
   # 21/12 (audit budget) : limite observée ≈ 18 appels/jour par modèle fort (16 avant épuisement le 21/12) ; une longue ne démarre que
   # s'il reste de quoi la finir (≈ 35 forts attendus, plafond d'un mauvais jour ≈ 60) ET, tant que le Short du jour manque, de quoi
   # écrire celui-ci (≈ 10). À mesurer : `entree["appels_llm"]` (historique) pour ajuster ces trois nombres.
-  rpd_fort: 18
+  rpd_fort: 18                   # limite annoncée par Google (non fiable : le 21/12, 3 modèles sur 7 épuisés après 1 à 3 appels)
+  rpd_fort_inconnu: 8            # 21/12 : limite supposée d'un modèle fort sans épuisement observé (budget ≈ 7 × 8 = 56 au mieux)
+  limite_plancher: 5             # une limite observée un AUTRE jour ne descend jamais sous ce nombre (jour anormal ≠ règle)
   forts_short: 10
   forts_longue: 40
 

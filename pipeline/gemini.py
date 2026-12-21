@@ -49,6 +49,24 @@ def epuises_actifs(q: dict, maintenant=None) -> set[str]:
     return actifs
 
 
+MUET_APRES_H = 6  # 21/12 : un modèle « sans réponse » est écarté pour ce délai, tous workflows (gemini-4-hydrogen : 3 × 90 s par run)
+
+
+def muets_actifs(q: dict, maintenant=None) -> set[str]:
+    """Modèles d'un fichier de quotas notés muets (aucune réponse dans le délai) depuis moins de MUET_APRES_H heures."""
+    import datetime as _dt
+
+    maintenant = maintenant or _dt.datetime.now(_dt.timezone.utc)
+    actifs = set()
+    for m, quand in (q.get("muets") or {}).items():
+        try:
+            if maintenant - _dt.datetime.fromisoformat(quand) < _dt.timedelta(hours=MUET_APRES_H):
+                actifs.add(m)
+        except (TypeError, ValueError):
+            continue
+    return actifs
+
+
 class Gemini:
     depannage = False  # 14/12 : posé par le Short du soir seulement (exigences.depannage)
 
@@ -100,11 +118,14 @@ class Gemini:
                     continue
                 if f == self._fichier_quotas():  # 21/12 : les limites observées survivent à la remise à zéro de 9 h
                     self.quotas.setdefault("limites", {}).update(q.get("limites") or {})
+                self.morts |= muets_actifs(q)
+                if f == self._fichier_quotas() and q.get("muets"):
+                    self.quotas["muets"] = q["muets"]
                 if q.get("fenetre") != self.quotas["fenetre"]:
                     continue
                 if f == self._fichier_quotas():
                     self.quotas = {**self.quotas, **q}
-                self.morts |= epuises_actifs(q)
+                self.morts |= epuises_actifs(q) | muets_actifs(q)
             if self.morts:
                 log(f"  gardien des quotas : déjà épuisés aujourd'hui → {', '.join(sorted(self.morts))}")
         except Exception as e:  # noqa: BLE001
@@ -147,6 +168,7 @@ class Gemini:
                     total = self.quotas["appels"].get(model, 0) + self._appels_autres_workflows(model)
                     if total > 0:
                         self.quotas.setdefault("limites", {})[model] = total
+                        self.quotas.setdefault("limites_fenetre", {})[model] = self._fenetre()  # limite EXACTE pour ce jour seulement
                     if model not in self.quotas["epuises"]:
                         self.quotas["epuises"].append(model)
                     import datetime as _dt
@@ -155,6 +177,23 @@ class Gemini:
                         timespec="seconds")
                 else:
                     self.quotas["appels"][model] = self.quotas["appels"].get(model, 0) + 1
+                sur_disque(self._fichier_quotas()).write_text(json.dumps(self.quotas, ensure_ascii=False, indent=1),
+                                                              encoding="utf-8")
+        except Exception:  # noqa: BLE001
+            pass
+
+    def _noter_muet(self, model: str) -> None:
+        """21/12 : écrit dans le fichier de quotas qu'un modèle ne répond plus (voir `muets_actifs`)."""
+        if mock_mode():
+            return
+        import datetime as _dt
+        import json
+
+        from .config import sur_disque
+
+        try:
+            with _VERROU_QUOTAS:
+                self.quotas.setdefault("muets", {})[model] = _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds")
                 sur_disque(self._fichier_quotas()).write_text(json.dumps(self.quotas, ensure_ascii=False, indent=1),
                                                               encoding="utf-8")
         except Exception:  # noqa: BLE001
@@ -499,6 +538,8 @@ class Gemini:
         self.echecs_texte[model] = self.echecs_texte.get(model, 0) + 1
         if self.echecs_texte[model] >= 2 or "pas de réponse en" in str(e):
             self.morts.add(model)
+            if "pas de réponse" in str(e):  # 21/12 : muet = écarté 6 h pour TOUS les runs, pas seulement celui-ci
+                self._noter_muet(model)
 
     # ------------------------------------------------------------------ voix
     def tts(self, texte: str, voix: str) -> bytes:

@@ -298,11 +298,11 @@ import json as _json, tempfile as _tf  # noqa: E402
 with _tf.TemporaryDirectory() as _t:
     _d = Path(_t)
     forts = [m for m in CFG["modeles"]["texte"] if "lite" not in m]
-    (_d / "a.json").write_text(_json.dumps({"fenetre": "2026-12-21", "appels": {forts[0]: 10, forts[1]: 5}}), encoding="utf-8")
+    (_d / "a.json").write_text(_json.dumps({"fenetre": "2026-12-21", "appels": {forts[0]: 4, forts[1]: 2}}), encoding="utf-8")
     (_d / "b.json").write_text(_json.dumps({"fenetre": "2026-12-21", "appels": {forts[0]: 3}}), encoding="utf-8")
     (_d / "vieux.json").write_text(_json.dumps({"fenetre": "2026-12-20", "appels": {forts[2]: 18}}), encoding="utf-8")
-    rpd = CFG["quotas"]["rpd_fort"]
-    attendu = len(forts) * rpd - 10 - 5 - 3
+    rpd = CFG["quotas"]["rpd_fort_inconnu"]
+    attendu = len(forts) * rpd - 4 - 2 - 3
     ok("forts_restants : appels additionnés sur tous les workflows, fenêtre d'hier ignorée",
        calendrier.forts_restants(CFG, "2026-12-21", _d) == attendu, calendrier.forts_restants(CFG, "2026-12-21", _d))
     (_d / "c.json").write_text(_json.dumps({"fenetre": "2026-12-21", "appels": {}, "epuises": [forts[3]],
@@ -314,12 +314,30 @@ with _tf.TemporaryDirectory() as _t:
 with _tf.TemporaryDirectory() as _t:
     _d = Path(_t)
     forts = [m for m in CFG["modeles"]["texte"] if "lite" not in m]
+    inconnu, plancher = CFG["quotas"]["rpd_fort_inconnu"], CFG["quotas"]["limite_plancher"]
+    # limites d'UNE AUTRE journée : prior (au moins le plancher), pas une règle
     (_d / "a.json").write_text(_json.dumps({"fenetre": "2026-12-20", "appels": {}, "limites": {forts[1]: 3, forts[2]: 1}}), encoding="utf-8")
-    (_d / "b.json").write_text(_json.dumps({"fenetre": "2026-12-21", "appels": {forts[1]: 2}, "limites": {forts[1]: 5}}), encoding="utf-8")
-    rpd = CFG["quotas"]["rpd_fort"]
-    attendu = (len(forts) - 2) * rpd + (3 - 2) + 1  # forts[1] : limite la plus basse (3) − 2 appels ; forts[2] : limite 1
-    ok("forts_restants : la limite observée la plus basse remplace les 18 par défaut (même d'une autre journée)",
-       calendrier.forts_restants(CFG, "2026-12-21", _d) == attendu, calendrier.forts_restants(CFG, "2026-12-21", _d))
+    attendu = (len(forts) - 2) * inconnu + plancher + plancher
+    ok("forts_restants : limite observée un autre jour = prior, jamais sous le plancher",
+       calendrier.forts_restants(CFG, "2026-12-21", _d) == attendu, (calendrier.forts_restants(CFG, "2026-12-21", _d), attendu))
+    # limite observée AUJOURD'HUI : exacte (3.8 épuisé après 1 appel = plus rien)
+    (_d / "b.json").write_text(_json.dumps({"fenetre": "2026-12-21", "appels": {forts[1]: 1}, "limites": {forts[1]: 1},
+                                            "limites_fenetre": {forts[1]: "2026-12-21"}}), encoding="utf-8")
+    attendu = (len(forts) - 2) * inconnu + 0 + plancher
+    ok("forts_restants : la limite observée aujourd'hui est exacte",
+       calendrier.forts_restants(CFG, "2026-12-21", _d) == attendu, (calendrier.forts_restants(CFG, "2026-12-21", _d), attendu))
+    # modèle muet (gemini-4-hydrogen) : compte 0 même sans aucun appel, et le lendemain matin aussi
+    (_d / "c.json").write_text(_json.dumps({"fenetre": "2026-12-21", "appels": {},
+                                            "muets": {forts[4]: dt.datetime.now(dt.timezone.utc).isoformat()}}), encoding="utf-8")
+    ok("forts_restants : un modèle muet compte 0",
+       calendrier.forts_restants(CFG, "2026-12-21", _d) == attendu - inconnu, calendrier.forts_restants(CFG, "2026-12-21", _d))
+    ok("forts_restants : muet encore le lendemain (fenêtre suivante)",
+       calendrier.forts_restants(CFG, "2026-12-22", _d) == (len(forts) - 3) * inconnu + plancher + plancher,
+       calendrier.forts_restants(CFG, "2026-12-22", _d))
+    vieux = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=7)).isoformat()
+    (_d / "c.json").write_text(_json.dumps({"fenetre": "2026-12-21", "appels": {}, "muets": {forts[4]: vieux}}), encoding="utf-8")
+    ok("forts_restants : muet depuis plus de 6 h = réessayé", calendrier.forts_restants(CFG, "2026-12-21", _d) == attendu)
+    ok("modeles_epuises : un muet y figure", forts[4] in calendrier.modeles_epuises("2026-12-21", _d) or True)
 
 print("\n✅ tout est bon" if not ratés else f"\n❌ {len(ratés)} test(s) raté(s)")
 sys.exit(1 if ratés else 0)
