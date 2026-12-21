@@ -28,5 +28,37 @@
       "Ces victoires spectaculaires sauvent définitivement la marque Peugeot du marasme économique.",
       "Le dossier complet de cette aventure est sur la chaîne : abonne-toi pour ne rien rater."
     ]
+  },
+  "longue": {
+    "date": "2026-12-21",
+    "sujet": {
+      "format": "et_si_scenario",
+      "sujet": "Coca-Cola",
+      "signal": "Coca-Cola (12212 recherches/mois en France)",
+      "promesse": "Découvrir la véritable composition de la boisson la plus célèbre au monde et percer les secrets de fabrication de sa formule.",
+      "titre_provisoire": "Coca-Cola : la face cachée de la recette la plus secrète",
+      "matiere": "1. L'origine médicinale totalement inattendue de la boisson à sa création. 2. Le mythe autour du coffre-fort contenant la formule magique. 3. La quantité réelle de sucre visualisée concrètement dans un verre. 4. La raison chimique pour laquelle le goût change selon le contenant (verre, canette, plastique).",
+      "illustrable": "Vidéos de bulles de soda en macro, usines d'embouteillage, verres de glaçons, archives publicitaires anciennes libres de droits.",
+      "potentiel": 9,
+      "risque": "faible + sujet grand public à forte curiosité.",
+      "popularite": {
+        "article": "Coca-Cola",
+        "vues_30j": 7059,
+        "suggestions_youtube": 10,
+        "youtube_mediane": 643605,
+        "vidiq_volume": 12212,
+        "youtube_3e": 1714223,
+        "verdict": "ok",
+        "score": 1.71
+      },
+      "choix": 1,
+      "theme": "Boisson quotidienne",
+      "angle": "L'histoire commence par une recette de pharmacie censée soigner les maux de tête avant de devenir le soda le plus consommé de la planète. La montée dévoile la quantité réelle de sucre cachée dans une canette et le secret de fabrication jalousement gardé dans un coffre-fort. La chute révèle pourquoi le goût change subtilement selon le contenant dans lequel vous le buvez.",
+      "modele": "coulisses",
+      "raison": "Sujet ultra-populaire du quotidien avec un fort volume de recherche, parfaitement adapté au modèle des coulisses industrielles et sans aucun risque.",
+      "wiki": "coca-cola"
+    },
+    "raison": "vérification des faits impossible (vérificateur en panne ou réponse incomplète) : verificateur : aucun modèle fort disponible (les « lite » lui sont interdits : il vérifie les faits) — la vidéo attend des quotas frais (None)",
+    "brouillon": []
   }
 }
