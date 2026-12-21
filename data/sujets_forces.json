@@ -1,42 +1,42 @@
 {
-  "longue": {
-    "jusqu_au": "2026-12-19",
-    "sujet": "Peugeot 205",
-    "format": "recit_documentaire",
-    "theme": "Automobile",
-    "wiki": "Peugeot 205",
-    "angle": "Comment la 205, lancée en 1983, a redressé Peugeot",
-    "signal": "Nostalgie intacte autour de la voiture populaire préférée des Français"
-  },
-  "short": {
-    "jusqu_au": "2026-12-19",
-    "sujet": "Monopoly",
-    "format": "fait_choc",
-    "theme": "jeux et objets du quotidien",
-    "wiki": "Monopoly",
-    "angle": "Le Monopoly est né d'un jeu de Lizzie Magie (brevet de 1904) créé pour dénoncer les propriétaires qui accaparent la terre ; Parker Brothers a ensuite présenté Charles Darrow comme l'unique inventeur",
-    "signal": "Monopoly (19 911 recherches/mois en France, +52 % en 1 jour, cadeaux de Noël)",
-    "script_claude": {
-      "titre_ecran": "Le Monopoly était anti-monopole",
-      "phrases": [
-        "Le Monopoly est né d'un jeu créé pour dénoncer les propriétaires qui accaparent la terre.",
-        "En 1904, l'Américaine Lizzie Magie obtient le brevet de son « Jeu du propriétaire ».",
-        "Il a deux jeux de règles : l'un enrichit tout le monde, l'autre ruine les adversaires.",
-        "En 1935, Parker Brothers achète les droits du jeu à Charles Darrow, un chômeur américain.",
-        "Le fabricant le présente comme l'unique inventeur.",
-        "Lizzie Magie, elle, a vendu son brevet 500 dollars.",
-        "Dans les années 1970, un professeur, Ralph Anspach, retrouve ses brevets lors d'un procès.",
-        "Abonne-toi pour les faits cachés du quotidien."
-      ],
-      "ambiance": "mysterieux",
-      "epoque_lieu": "1904 à 1935, États-Unis",
-      "mots_forts": [
-        "1904",
-        "deux jeux de règles",
-        "1935",
-        "500 dollars",
-        "années 1970"
-      ]
-    }
+ "longue": {
+  "jusqu_au": "2026-12-19",
+  "sujet": "Peugeot 205",
+  "format": "recit_documentaire",
+  "theme": "Automobile",
+  "wiki": "Peugeot 205",
+  "angle": "Comment la 205, lancée en 1983, a redressé Peugeot",
+  "signal": "Nostalgie intacte autour de la voiture populaire préférée des Français"
+ },
+ "short": {
+  "jusqu_au": "2026-12-21",
+  "sujet": "Champagne",
+  "format": "fait_choc",
+  "theme": "aliments et boissons du quotidien",
+  "wiki": "Champagne (vin)",
+  "angle": "Dom Pérignon n'a pas inventé le champagne : l'Anglais Christopher Merret décrit en 1662 devant la Royal Society l'ajout de sucre qui fait mousser le vin, et Pérignon (cellérier d'Hautvillers vers 1668) cherchait au contraire à supprimer les bulles ; la légende de l'inventeur date du XIXe siècle",
+  "signal": "Champagne (45 700 recherches/mois en France, fêtes de fin d'année, mesure vidIQ du 18/12)",
+  "script_claude": {
+   "titre_ecran": "Dom Pérignon n'a pas inventé le champagne",
+   "phrases": [
+    "Dom Pérignon n'a pas inventé le champagne : il cherchait à supprimer ses bulles.",
+    "En 1662, l'Anglais Christopher Merret explique à la Royal Society que l'on ajoute du sucre au vin pour le faire mousser.",
+    "Pierre Pérignon, lui, dirige la cave de l'abbaye d'Hautvillers vers 1668, six ans plus tard.",
+    "Car au XVIIe siècle, la fermentation repart au printemps et les bouteilles explosent dans les caves.",
+    "En Angleterre, le verre plus épais résiste mieux à la pression.",
+    "Aujourd'hui, une bouteille de champagne à 6 °C contient environ 5 bars de pression.",
+    "Au XIXe siècle, la légende fait de Dom Pérignon l'inventeur du champagne.",
+    "Abonne-toi pour les faits cachés du quotidien."
+   ],
+   "ambiance": "mysterieux",
+   "epoque_lieu": "1662 à 1668, Angleterre et Champagne",
+   "mots_forts": [
+    "1662",
+    "Royal Society",
+    "1668",
+    "5 bars",
+    "XIXe siècle"
+   ]
   }
+ }
 }
