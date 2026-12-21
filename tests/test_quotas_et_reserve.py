@@ -20,7 +20,7 @@ os.environ["PILOTE_MOCK"] = "1"
 
 import requests  # noqa: E402
 
-from pipeline import calendrier, gemini, medias, mock  # noqa: E402
+from pipeline import calendrier, exigences, gemini, medias, mock  # noqa: E402
 from pipeline.config import ROOT, Compteur, load_config  # noqa: E402
 from pipeline.longue import PiloteLong  # noqa: E402
 from pipeline.orchestre import Pilote, chemin_historique  # noqa: E402
@@ -65,6 +65,7 @@ forts = [m for m in CFG["modeles"]["texte"] if not gemini.Gemini.faible(m)]
 verifie(gemini.Gemini.forts_epuises(CFG, set(forts)), "tous les forts épuisés = détecté (même si les « lite » restent)")
 verifie(not gemini.Gemini.forts_epuises(CFG, set(forts[1:])), "un fort libre = on produit")
 CFG["modeles"] = {**CFG["modeles"], "depannage": ""}  # le dépannage d'un jour ne doit pas casser ce test
+exigences.plan_b_claude = lambda *a, **k: False  # 21/12 : un texte forcé par Claude dans data/sujets_forces.json (plan B du jour) ne doit pas non plus casser ce test
 p = Pilote(CFG, ROOT / "sortie" / "test_reserve_creneau")
 p.histo = []
 p.gemini.morts = set(forts)

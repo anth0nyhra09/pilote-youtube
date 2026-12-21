@@ -306,3 +306,4 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 ## 21/12/2026 (13 h) — Short du jour : Champagne (plan B, texte de Claude), validé
 - Short « Dom Pérignon n'a pas inventé le champagne » (4f2oEIv8OfU) : texte écrit et vérifié sur 3 sources (National Geographic, The Conversation, Royal College of Physicians), fabriqué en 20 min avec 10 appels LLM (`appels_llm`), voix 10/10, 16 photos d'archive. Relu à la planche complète, titre et description corrigés (l'agent léger avait écrit « les bulles n'étaient pas prévues », faux).
 - 1er contrôle : corrigée (titre de l'agent léger contraire au texte → `titre_youtube` / `description_youtube` du `script_claude` priment, `tests/test_titre_claude.py`).
+- CI `tests.yml` : 1er rouge réel = `test_quotas_et_reserve` (lisait `data/sujets_forces.json` : le texte forcé du jour activait le plan B). Test isolé des données vivantes ; le lendemain d'un texte forcé, la CI ne doit plus rougir pour ça.
