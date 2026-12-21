@@ -74,6 +74,7 @@ renvoient aux anciennes directives citées dans le code et le journal.
   contrôle, lire `historique.json` (`bloquee`/`echec` sans `video_id`, `en_attente`) → repêcher (`repecher=1`, `run=`, `artefact=`), relire,
   `retoucher`/`corriger`, sinon `refuser` pour que le pilote refasse. Rien de fabriqué : `script_claude` + `short forcer` (plan B, relecture
   obligatoire). « Le pilote réessaiera » n'est jamais une raison. Silence seulement si TOUT est prêt.
+- Un `script_claude` peut porter `titre_youtube` et `description_youtube` (le community manager « lite » du plan B avait titré à l'inverse du texte, 21/12) : ils priment.
 - d24 quota Gemini épuisé : lire `data/a_rattraper.json`, écrire le texte vérifié (`script_claude`, `jusqu_au`), relancer ; défaut mineur = corriger.
 - **d18/d22/d23/d28/d29 Chaque erreur = corriger la CAUSE dans la même session** : code ou prompt de l'agent fautif + test ciblé (qui aurait
   arrêté l'erreur) + une ligne au journal, sans demander. Un défaut vu deux fois = premier correctif insuffisant. Phrase inexacte : la couper

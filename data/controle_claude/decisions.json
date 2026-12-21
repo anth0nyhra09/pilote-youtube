@@ -195,5 +195,11 @@
     "publier_a": null,
     "note": "20/12 (18 h) : Short Peugeot 205 du 21/12 : les 17 plans sont des voitures dessinées par IA qui ne sont pas des 205 (citadine bleue moderne, croquis d'une voiture actuelle, usine de robots) ; faits non confirmés (Godfroy 1977, production Mulhouse déc. 1982, 31/12/1998 ; total 5 278 300 alors que Peugeot donne 5 278 050 ; « cette usine » mal référencée, ordre chronologique faux). Non réparable à moindre coût. Supprimé, le pilote refait le Short du 21/12 demain 9 h 13.",
     "fait": "2026-12-20"
+  },
+  {
+    "video_id": "4f2oEIv8OfU",
+    "decision": "valider",
+    "publier_a": null,
+    "note": "21/12 13 h : Short Champagne (plan B, texte écrit et vérifié par Claude : NatGeo, The Conversation, RCP). Planche complète vue : 16 plans, tous des photos/gravures de champagne (aucune IA), rien de flou ni de répété ; voix 10/10. Titre et description corrigés (corriger). 1er contrôle : corrigée (titre de l'agent léger contraire au texte → titre_youtube/description_youtube fixés par Claude, tests/test_titre_claude.py)."
   }
 ]
