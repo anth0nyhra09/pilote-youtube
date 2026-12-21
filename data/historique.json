@@ -4666,7 +4666,7 @@
     "type": "short",
     "date": "2026-12-21",
     "heure": "12:25",
-    "statut": "fabriquee",
+    "statut": "programmee",
     "jour_utc": "2026-12-21",
     "pour": "2026-12-21",
     "format": "fait_choc",
@@ -4689,13 +4689,15 @@
     "url": "https://youtube.com/shorts/4f2oEIv8OfU",
     "heure_prevue": "2026-12-21T17:30:00Z",
     "controle_claude": {
-      "etat": "en_attente",
+      "etat": "valide",
       "motifs": [
         "plan B (modèles légers) : relecture de Claude obligatoire",
         "texte fourni par Claude : relecture"
       ],
       "dossier": "data/controle_claude/4f2oEIv8OfU",
-      "depuis": "2026-12-21T11:45:21Z"
+      "depuis": "2026-12-21T11:45:21Z",
+      "decide_le": "2026-12-21T11:54:08Z",
+      "note": "21/12 13 h : Short Champagne (plan B, texte écrit et vérifié par Claude : NatGeo, The Conversation, RCP). Planche complète vue : 16 plans, tous des photos/gravures de champagne (aucune IA), rien de flou ni de répété ; voix 10/10. Titre et description corrigés (corriger). 1er contrôle : corrigée (titre de l'agent léger contraire au texte → titre_youtube/description_youtube fixés par Claude, tests/test_titre_claude.py)."
     },
     "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nTu le savais ?",
     "temps_s": 1176,
@@ -4704,6 +4706,7 @@
     "appels_par_modele": {
       "gemini-2.5-flash-preview-tts": 1,
       "gemini-3.5-flash-lite": 10
-    }
+    },
+    "publication": "2026-12-21T17:30:00Z"
   }
 ]
