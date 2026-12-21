@@ -293,7 +293,7 @@ def cmd_secours() -> int:
     import requests
 
     from pipeline.config import Compteur, extract_json, secret
-    from pipeline.gemini import Gemini
+    from pipeline.gemini import COMPAT, Gemini
 
     cfg = load_config()
     g = Gemini(cfg, Compteur(9500))
@@ -345,7 +345,9 @@ def cmd_secours() -> int:
             essais[m] = {"etat": f"échec : {str(e)[:160]}", "secondes": round(time.time() - t0, 1)}
         log(f"  {m} : {essais[m]['etat']} ({essais[m]['secondes']} s)")
     rapport = {"date": dt.datetime.now(ZoneInfo("Europe/Paris")).strftime("%Y-%m-%d %H:%M"),
-               "jeton_github": bool(jeton), "catalogue_github": catalogue, "essais": essais}
+               "jeton_github": bool(jeton), "catalogue_github": catalogue, "essais": essais,
+               # 21/12 : quelles clés externes existent (jamais leur valeur) ; à lire avant d'inscrire un modèle dans forts_externes
+               "cles_externes": {p: bool(os.environ.get(env, "").strip()) for p, (_, env) in COMPAT.items()}}
     f = ROOT / "data" / "modeles_secours.json"
     f.write_text(json.dumps(rapport, ensure_ascii=False, indent=2), encoding="utf-8")
     log(f"Secours : {sum(v['etat'] == 'ok' for v in essais.values())}/{len(essais)} modèles justes")

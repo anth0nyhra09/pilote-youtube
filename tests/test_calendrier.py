@@ -310,5 +310,16 @@ with _tf.TemporaryDirectory() as _t:
     ok("forts_restants : un modèle épuisé compte 0",
        calendrier.forts_restants(CFG, "2026-12-21", _d) == attendu - rpd, calendrier.forts_restants(CFG, "2026-12-21", _d))
 
+# 21/12 : limites OBSERVÉES (gemini-3.8-flash épuisé après 1 appel, 3.7 après 3) : le budget fort réel est bien plus bas que 18 × 7
+with _tf.TemporaryDirectory() as _t:
+    _d = Path(_t)
+    forts = [m for m in CFG["modeles"]["texte"] if "lite" not in m]
+    (_d / "a.json").write_text(_json.dumps({"fenetre": "2026-12-20", "appels": {}, "limites": {forts[1]: 3, forts[2]: 1}}), encoding="utf-8")
+    (_d / "b.json").write_text(_json.dumps({"fenetre": "2026-12-21", "appels": {forts[1]: 2}, "limites": {forts[1]: 5}}), encoding="utf-8")
+    rpd = CFG["quotas"]["rpd_fort"]
+    attendu = (len(forts) - 2) * rpd + (3 - 2) + 1  # forts[1] : limite la plus basse (3) − 2 appels ; forts[2] : limite 1
+    ok("forts_restants : la limite observée la plus basse remplace les 18 par défaut (même d'une autre journée)",
+       calendrier.forts_restants(CFG, "2026-12-21", _d) == attendu, calendrier.forts_restants(CFG, "2026-12-21", _d))
+
 print("\n✅ tout est bon" if not ratés else f"\n❌ {len(ratés)} test(s) raté(s)")
 sys.exit(1 if ratés else 0)

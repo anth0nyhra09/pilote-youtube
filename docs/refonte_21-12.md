@@ -34,3 +34,18 @@ Un Short coûte 5-8 appels Gemini forts (≈ 44 au pire), une longue 22-28 (≈ 
 7. Documentaliste en « lite d'abord » (contrôle fort derrière) ; `gemini-4-hydrogen` muet 300 s à chaque run → mémoriser la panne ;
    `entree["appels_llm"]` dans l'historique pour mesurer le budget réel.
 8. CLAUDE.md : consolider les directives empilées (2/19, 12/17/31, 15/20/21/26).
+
+
+## Ce soir (Anthony) — à garder en tête
+1. Créer un compte gratuit **Mistral** (console.mistral.ai, offre « Experiment », sans carte, vérification par téléphone) → clé API →
+   secret GitHub `MISTRAL_API_KEY` (dépôt → Settings → Secrets and variables → Actions). Facultatif : `CEREBRAS_API_KEY`, `GROQ_API_KEY`.
+   Jamais de carte bancaire ; si le site en demande une, s'arrêter.
+2. Ensuite (Claude, au contrôle suivant) : lancer l'outil `secours`, lire `data/modeles_secours.json` (`cles_externes`, `fort_valide`),
+   inscrire seulement les modèles VALIDÉS dans `config.yaml → modeles.forts_externes`, test, journal.
+3. Tant que `cles_externes` est vide : budget Gemini fort réel ≈ 30-40 appels/jour (limites inégales, voir `quotas.limites`) =
+   1 Short + 1 longue par jour au mieux ; ne pas lancer d'essais en série.
+
+## Mesures ajoutées le 21/12 soir
+- Limites RPD **observées** par modèle (`quotas["limites"]`, fusion de tous les workflows) : `calendrier.forts_restants` s'appuie dessus
+  au lieu de 18 par défaut (3.8-flash : 1 appel, 3.7-flash : 3 appels le 21/12).
+- `secours` publie `cles_externes` (booléens, jamais les valeurs).

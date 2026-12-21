@@ -98,6 +98,8 @@ class Gemini:
                     q = json.loads(f.read_text(encoding="utf-8"))
                 except Exception:  # noqa: BLE001  (audit n°5 : un fichier abîmé n'efface pas les autres)
                     continue
+                if f == self._fichier_quotas():  # 21/12 : les limites observées survivent à la remise à zéro de 9 h
+                    self.quotas.setdefault("limites", {}).update(q.get("limites") or {})
                 if q.get("fenetre") != self.quotas["fenetre"]:
                     continue
                 if f == self._fichier_quotas():
@@ -107,6 +109,25 @@ class Gemini:
                 log(f"  gardien des quotas : déjà épuisés aujourd'hui → {', '.join(sorted(self.morts))}")
         except Exception as e:  # noqa: BLE001
             log(f"  ! gardien des quotas : lecture impossible ({str(e)[:80]})")
+
+    def _appels_autres_workflows(self, model: str) -> int:
+        import json
+
+        n = 0
+        try:
+            propre = self._fichier_quotas()
+            for f in propre.parent.glob("*.json"):
+                if f == propre:
+                    continue
+                try:
+                    q = json.loads(f.read_text(encoding="utf-8"))
+                except Exception:  # noqa: BLE001
+                    continue
+                if q.get("fenetre") == self._fenetre():
+                    n += int((q.get("appels") or {}).get(model, 0))
+        except Exception:  # noqa: BLE001
+            pass
+        return n
 
     def _noter(self, model: str, epuise: bool = False) -> None:
         if mock_mode():
@@ -118,8 +139,14 @@ class Gemini:
         try:
             with _VERROU_QUOTAS:  # audit n°5 : plusieurs fils écrivent ce fichier en même temps
                 if self.quotas.get("fenetre") != self._fenetre():
-                    self.quotas = {"fenetre": self._fenetre(), "appels": {}, "epuises": []}
+                    self.quotas = {"fenetre": self._fenetre(), "appels": {}, "epuises": [],
+                                   "limites": self.quotas.get("limites", {})}
                 if epuise:
+                    # 21/12 : la limite réelle du modèle = tous les appels du jour (tous workflows) au moment où il se déclare épuisé.
+                    # Le 21/12, gemini-3.8-flash et 3.7-flash étaient épuisés après 1 et 3 appels, pas 18 : le budget fort réel est ≈ 35/jour.
+                    total = self.quotas["appels"].get(model, 0) + self._appels_autres_workflows(model)
+                    if total > 0:
+                        self.quotas.setdefault("limites", {})[model] = total
                     if model not in self.quotas["epuises"]:
                         self.quotas["epuises"].append(model)
                     import datetime as _dt

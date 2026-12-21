@@ -141,23 +141,27 @@ def modeles_epuises(fenetre: str, dossier: Path | None = None) -> set[str]:
 
 def forts_restants(cfg: dict, fenetre: str, dossier: Path | None = None) -> float:
     """21/12 (audit budget) : appels Gemini FORTS encore possibles aujourd'hui = Σ (limite par modèle − appels déjà faits, tous
-    workflows confondus). Un modèle signalé épuisé compte 0. Estimation : `quotas.rpd_fort` (≈ 18 observé, config.yaml)."""
+    workflows confondus). Un modèle signalé épuisé compte 0. Limite par modèle = la plus basse observée à l'épuisement
+    (`limites` des fichiers de quotas), sinon `quotas.rpd_fort` (≈ 18, config.yaml)."""
     from .gemini import epuises_actifs
 
     rpd = float((cfg.get("quotas") or {}).get("rpd_fort", 18))
     appels: dict[str, int] = {}
     morts: set[str] = set()
+    limites: dict[str, float] = {}  # limites OBSERVÉES (toutes dates) : la plus basse, par prudence
     for f in sorted((dossier or DATA / "quotas").glob("*.json")):
         try:
             q = json.loads(f.read_text(encoding="utf-8"))
         except Exception:  # noqa: BLE001
             continue
+        for m, n in (q.get("limites") or {}).items():
+            limites[m] = min(float(n), limites.get(m, float(n)))
         if q.get("fenetre") == fenetre:
             morts |= epuises_actifs(q)
             for m, n in (q.get("appels") or {}).items():
                 appels[m] = appels.get(m, 0) + int(n)
     forts = [m for m in cfg["modeles"]["texte"] if "lite" not in m]
-    return sum(0.0 if m in morts else max(0.0, rpd - appels.get(m, 0)) for m in forts)
+    return sum(0.0 if m in morts else max(0.0, limites.get(m, rpd) - appels.get(m, 0)) for m in forts)
 
 
 def pas_de_rab(cfg: dict, histo: list[dict], type_video: str, maintenant: dt.datetime,
