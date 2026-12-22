@@ -1,2 +1,2 @@
 secours
-2026-12-22 19h07 : clés Mistral et Groq posées
+2026-12-22 19h13 : retest avec le nouveau modèle Groq
