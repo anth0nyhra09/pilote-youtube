@@ -1,138 +1,6 @@
 [
  {
   "date": "2026-12-17",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : La photo montre des militaires et non la production."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_miniature",
-  "type": "longue",
-  "remarque": "L'image ne montre pas clairement la Peugeot 205 ni son lien avec l'histoire, le parking est trop neutre et sombre sur la gauche."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Buste peu reconnaissable et hors sujet."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Monument de Pleumeur-Bodou hors sujet."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Statue ne représentant pas Charles de Gaulle."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Intérieur de maison hors sujet."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Homonyme (oncle poète de Charles de Gaulle)."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Répétition visuelle identique à l'image 10."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre une voiture Citroën DS moderne (restaurée ou de collection) dans un contexte d'exposition, ce qui ne correspond pas à l'événement historique de 1962."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un avion de ligne moderne (Boeing 747) sur un tarmac, hors sujet avec l'événement historique de 1962."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre des touristes modernes dans un intérieur, sans aucun rapport avec Charles de Gaulle ou l'événement."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un monument moderne avec une plaque, ce qui est hors sujet par rapport à l'action du gendarme Francis Marroux."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un avion EasyJet moderne, anachronisme total pour 1962."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre une sculpture moderne, ce n'est pas une archive historique de Bastien-Thiry."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un monument commémoratif moderne et non Charles de Gaulle lui-même."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre une foule avec des pancartes en allemand, hors sujet avec l'attentat du Petit-Clamart."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre une foule avec des pancartes en allemand, hors sujet avec le trajet vers Villacoublay."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un enfant (Charles de Gaulle jeune), hors sujet avec l'attentat de 1962."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un enfant (Charles de Gaulle jeune), hors sujet avec la citation de 1962."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un enfant (Charles de Gaulle jeune), hors sujet avec Jean Bastien-Thiry."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "La capture 4 montre de Gaulle jeune, ce qui est hors sujet pour l'attentat de 1962."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Répétition excessive des plans de tribunal (10, 11, 12 identiques)."
- },
- {
-  "date": "2026-12-17",
   "agent": "controle_final",
   "type": "short",
   "remarque": "Répétition des portraits (6 et 9 identiques)."
@@ -1798,5 +1666,137 @@
   "agent": "controle_image",
   "type": "short",
   "remarque": "image rejetée : L'image montre un train sur des voies ferrées, sans aucun rapport avec le champagne ou la pression d'une bouteille."
+ },
+ {
+  "date": "2026-12-22",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → La fève est fermentée, torréfiée puis broyée pour devenir une pâte de cacao liquide."
+ },
+ {
+  "date": "2026-12-22",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Le chocolat est constitué de pâte de cacao, de beurre de cacao et de sucre en proportions variables."
+ },
+ {
+  "date": "2026-12-22",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → L'industrie y ajoute souvent du lait, des matières grasses végétales, du caramel ou des fruits."
+ },
+ {
+  "date": "2026-12-22",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Le chocolat est un aliment plus ou moins sucré produit à partir de la fève de cacao."
+ },
+ {
+  "date": "2026-12-22",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → L'analyse des étiquettes permet de distinguer les composants ajoutés à la pâte de cacao."
+ },
+ {
+  "date": "2026-12-22",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → L'industrie chocolatière a connu plusieurs grandes innovations techniques depuis le XIXe siècle."
+ },
+ {
+  "date": "2026-12-22",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → L'ajout de lécithine de soja dans les chocolats industriels permet de prolonger l'homogénéité du mélange."
+ },
+ {
+  "date": "2026-12-22",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase faux → à retirer"
+ },
+ {
+  "date": "2026-12-22",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → L'usine de Noisiel suivait un parcours de fabrication industrialisé où chaque bâtiment correspondait à une étape précise."
+ },
+ {
+  "date": "2026-12-22",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase faux → à retirer"
+ },
+ {
+  "date": "2026-12-22",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Le beurre de cacao est une graisse polymorphe qui peut exister sous six formes cristallines différentes."
+ },
+ {
+  "date": "2026-12-22",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Le beurre de cacao possède une forme cristalline stable obtenue en réchauffant la pâte à 32 °C maximum."
+ },
+ {
+  "date": "2026-12-22",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → La traçabilité du chocolat s'appuie sur des analyses chimiques, biomoléculaires et isotopiques."
+ },
+ {
+  "date": "2026-12-22",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Les Européens ont remplacé le piment par de la vanille pour neutraliser l'amertume naturelle du breuvage."
+ },
+ {
+  "date": "2026-12-22",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → L'ajout de sucres et de lait par les fabricants augmente le contenu calorique du chocolat."
+ },
+ {
+  "date": "2026-12-22",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → La vanille a remplacé le piment dans la préparation européenne pour neutraliser l'amertume naturelle du breuvage."
+ },
+ {
+  "date": "2026-12-22",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → La certification belge AMBAO garantit qu'aucune matière grasse végétale autre que le beurre de cacao n'a été utilisée."
+ },
+ {
+  "date": "2026-12-22",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Les Européens ont ajouté du sucre et du lait pour neutraliser l'amertume du breuvage et remplacé le piment par de la vanille."
+ },
+ {
+  "date": "2026-12-22",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → La vanille a remplacé le piment dans la préparation européenne alors que le sucre servait à en neutraliser l'amertume."
+ },
+ {
+  "date": "2026-12-22",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase faux → Savais-tu qu'à son arrivée en France, certains médecins ont d'abord jugé cette boisson néfaste ?"
+ },
+ {
+  "date": "2026-12-22",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Hernán Cortés découvre ce breuvage et en rapporte en Espagne en 1527."
+ },
+ {
+  "date": "2026-12-22",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Daniel Peter crée le premier chocolat au lait à Vevey en 1875 ou 1876."
  }
 ]
