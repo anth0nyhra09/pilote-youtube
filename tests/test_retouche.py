@@ -78,6 +78,17 @@ except ValueError:
 d = retouche.credits_ajoutes("Desc", ["Image — Auteur (CC BY-SA 4.0), Wikimedia Commons"])
 assert d.endswith("- Image — Auteur (CC BY-SA 4.0), Wikimedia Commons") and retouche.credits_ajoutes(d, [d.split("- ")[-1]]) == d
 
+# 22/12 (longue Chocolat) : les images retirées restaient créditées, et un crédit neuf ajouté au bout d'une description
+# presque pleine était coupé à l'envoi (youtube.octets, 4 900 octets) : attribution CC BY perdue
+m = retouche.credits_retouches({"description": "Desc\n- Vieux, Wikimedia Commons\n- Gardé, Wikimedia Commons",
+                                "commentaire": "Question ?\n- Vieux, Wikimedia Commons"},
+                               ["Neuf, Wikimedia Commons"], ["Vieux, Wikimedia Commons"])
+assert "Vieux" not in m["description"] + m["commentaire"] and "Gardé" in m["description"] and "Neuf" in m["description"], m
+plein = {"description": "é" * 2400, "commentaire": "Question ?"}  # 4 800 octets
+m = retouche.credits_retouches(plein, ["Neuf 1 — " + "a" * 60, "Neuf 2 — " + "b" * 60], [])
+assert len(m["description"].encode()) <= 4850 and all(n in m["description"] + m["commentaire"] for n in ("Neuf 1", "Neuf 2")), m
+assert "Neuf 2" in m["commentaire"] and m["commentaire"].startswith("Question ?"), m
+
 # --- 2. vraie retouche : seul le plan du milieu change, le son est intact
 with tempfile.TemporaryDirectory() as tmp:
     tmp = Path(tmp)
@@ -117,6 +128,12 @@ with tempfile.TemporaryDirectory() as tmp:
             self.appels.append(("serie", vid, nom))
             return True
 
+    credites = [{**x, "credit": f"Photo {i}, Wikimedia Commons"} for i, x in enumerate(PLANS)]
+    origine = tmp / "reprise" / "run"
+    (origine / "montage_final.json").write_text(json.dumps({"plans": credites}), encoding="utf-8")
+    bloc = "\n".join(f"- Photo {i}, Wikimedia Commons" for i in range(3))
+    (origine / "textes.json").write_text(json.dumps({"titre": "Titre", "description": "Desc\n" + bloc, "tags": ["a"],
+                                                     "commentaire": "Question ?\n" + bloc}), encoding="utf-8")
     cmd = retouche.lire_commande(f"video=ANCIENNE\ncapture=3 | fichier:{tmp / 'magenta.jpg'}\n")
     histo = [{"video_id": "ANCIENNE", "type": "short", "sujet": "Louis XVI", "statut": "programmee", "serie": "Avant / Après",
               "publication": "2099-01-01T17:30:00Z", "titre": "Titre"}]
@@ -131,6 +148,9 @@ with tempfile.TemporaryDirectory() as tmp:
     assert yt.appels[0][:3] == ("televerser", None, True), yt.appels
     assert ("supprimer", "ANCIENNE") in yt.appels and ("serie", "NOUVELLE", "Avant / Après | Faits Cachés") in yt.appels
     assert h["dossier_avance"].endswith("NOUVELLE")
+    envoyee = yt.appels[0][3]
+    for texte in (envoyee, h["commentaire_en_attente"]):
+        assert "Photo 1," not in texte and "Photo 0," in texte and "Photo 2," in texte, texte
 
     # plan=N : le plan n° 2 (le 2e des 3) est remplacé comme avec capture=3, et la note le dit
     histo = [{"video_id": "ANCIENNE", "type": "short", "sujet": "x", "statut": "programmee", "publication": "2099-01-01T17:30:00Z"}]

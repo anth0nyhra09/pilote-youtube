@@ -99,6 +99,26 @@ def credits_ajoutes(description: str, credits: list[str]) -> str:
     return description.rstrip() + "\n\nArchives (Wikimedia Commons) :\n" + "\n".join(f"- {c}" for c in neufs)
 
 
+def credits_retouches(meta: dict, ajoutes: list[str], retires: list[str], maxi: int = 4850) -> dict:
+    """22/12 (longue Chocolat) : après retouche, les images retirées restaient créditées (clowns « Chocolat ») et les crédits
+    neufs étaient ajoutés au bout de la description sans compter la place (youtube.octets coupe à 4 900 octets : attribution
+    perdue). Les lignes des images retirées sortent ; ce qui ne tient pas dans la description va dans le commentaire."""
+    perimes = {f"- {c[:200]}" for c in retires if c}
+
+    def sans(texte: str) -> str:
+        return "\n".join(x for x in str(texte or "").split("\n") if x not in perimes)
+
+    description, commentaire = sans(meta.get("description")), sans(meta.get("commentaire"))
+    neufs = [c for c in dict.fromkeys(str(x)[:200] for x in ajoutes if x) if c not in description and c not in commentaire]
+    n = len(neufs)
+    while n and len(credits_ajoutes(description, neufs[:n]).encode()) > maxi:
+        n -= 1
+    if neufs[n:]:
+        commentaire = (commentaire.rstrip() + "\n\nCrédits d'archives (Wikimedia Commons) :\n"
+                       + "\n".join(f"- {c}" for c in neufs[n:])).strip()[:9000]
+    return {**meta, "description": credits_ajoutes(description, neufs[:n]), "commentaire": commentaire}
+
+
 # ---------------------------------------------------------------------------------------------- l'outil complet
 def lire_commande(texte: str) -> dict:
     """commandes/retouche.txt :
@@ -390,6 +410,10 @@ def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, che
         quoi = f"plan {-capture}" if capture < 0 else f"capture {capture}"
         notes.append(f"{quoi} (plans {', '.join(str(i + 1) for i in cibles)}) : {requete}")
 
+    # crédits des images retirées (une image encore utilisée ailleurs reste créditée)
+    gardes = {p.get("credit") for i, p in enumerate(plans) if i not in remplacements}
+    retires = [plans[i]["credit"] for i in remplacements if plans[i].get("credit") and plans[i]["credit"] not in gardes]
+
     neuve = mp4
     if remplacements:
         neuve = remplacer_plans(mp4, origine / ("habillage.ass" if longue else "sous_titres.ass"), plans, total,
@@ -408,7 +432,8 @@ def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, che
     if abs(montage.duree(neuve) - attendu) > 0.3 or neuve.stat().st_size < 20_000:
         raise RuntimeError(f"vidéo retouchée anormale ({montage.duree(neuve):.2f} s au lieu de {attendu:.2f} s)")
 
-    meta = {**meta, "description": credits_ajoutes(meta["description"], credits)}
+    commentaire = entree.get("commentaire_en_attente") or meta.get("commentaire") or ""
+    meta = credits_retouches({**meta, "commentaire": commentaire}, credits, retires)
     quand = entree.get("publication")
     maintenant = maintenant or dt.datetime.now(dt.timezone.utc)
     futur = bool(quand) and dt.datetime.fromisoformat(quand.replace("Z", "+00:00")) > maintenant + dt.timedelta(minutes=10)
@@ -427,6 +452,8 @@ def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, che
                   retouches=[*(entree.get("retouches") or []), *notes], titre=meta.get("titre", entree.get("titre")))
     if ancienne_restee:
         entree["orphelines"] = [*(entree.get("orphelines") or []), ancien]
+    if meta.get("commentaire"):  # nouvel envoi = aucun commentaire : celui-ci, crédits à jour, sera posté à la sortie
+        entree["commentaire_en_attente"] = meta["commentaire"]
     entree["statut"] = "fabriquee"
     entree.pop("publication", None)
     # l'heure prévue est gardée même si la vidéo attendait déjà la relecture (« publication » déjà retirée) : sinon

@@ -324,3 +324,6 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 - 22/12 après-midi : Short Chocolat (WqJueHVHIos) envoyé mais historique perdu (push refusé, `git rebase --abort` arrêtait la boucle sous `bash -e`) → workflows corrigés, `tests/test_push_workflows.py`, entrée réinscrite depuis le log.
 - 22/12 14 h : longue Chocolat (cFPVvJVcEcM, 17 h 30) et Short Chocolat (9DU4ctNKOIc, 18 h 30) validés et programmés.
 - 1er contrôle : longue : corrigée (Wikimedia confondait avec le clown « Chocolat » → filtre d'homonymes + planche d'une image par plan) ; Short : corrigée (5 images hors sujet).
+
+## 22/12/2026 (18 h) — Contrôle programmé : Short (9DU4ctNKOIc, 18 h 30) et longue (cFPVvJVcEcM, sortie) du jour prêts
+- 1er contrôle : longue : corrigée dans le code (la retouche gardait les crédits des images retirées et pouvait perdre les neufs à la coupe des 4 900 octets → `retouche.credits_retouches`, `tests/test_retouche.py`). En ligne : images bonnes, crédits en trop laissés au commentaire.
