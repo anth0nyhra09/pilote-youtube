@@ -330,3 +330,7 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 
 ## 22/12/2026 (19 h) — Anthony : « go installer les nouvelles clés »
 - Aucune clé posée (outil `secours`, 19 h 05). Cerebras écarté (carte exigée). Modèle Groq arrêté le 16/08 (`llama-3.3-70b-versatile`) remplacé par `openai/gpt-oss-120b` dans `config.yaml`. Reste : Anthony colle `MISTRAL_API_KEY` (+ `GROQ_API_KEY`), puis `secours` → `forts_externes`.
+
+## 22/12/2026 (19 h 35) — Clés Mistral et Groq posées, testées
+- Groq (`gpt-oss-120b`) : clé OK, reste secours des agents simples seulement. NON inscrit dans `forts_externes` : Concorde « 27 ans » à un essai, « 28 ans » (faux) au suivant. `secours` accepte désormais « vingt-sept » en lettres (`tests/test_secours_nombres.py`).
+- Mistral : HTTP 403 « model not available in your subscription tier » sur `mistral-large-latest` ; offre gratuite, la console demande d’activer le paiement à l’usage pour l’API : rien activé. Cerebras écarté (carte).
