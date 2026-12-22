@@ -405,16 +405,13 @@ modeles:
   # `externes` = secours des agents simples (jamais un agent fort ni image/son/vidéo). `forts_externes` = modèles que l'outil
   # « secours » a VALIDÉS (2 vérifications de faits justes, data/modeles_secours.json) : ils servent aussi les agents forts,
   # avant les « lite » et sans relecture de Claude. Vide tant qu'aucune clé n'a été testée.
-  externes: ["mistral:mistral-large-latest", "cerebras:gpt-oss-120b", "groq:openai/gpt-oss-120b"]
-  forts_externes: []
+  # 22/12 : Mistral (HTTP 402/403, abonnement exigé) et Cerebras (carte) retirés. Cloudflare en DERNIER : ses neurones sont
+  # partagés avec les images.
+  externes: ["groq:openai/gpt-oss-120b", "groq:qwen/qwen3.8-27b", "groq:openai/gpt-oss-20b", "cloudflare:@cf/zai-org/glm-4.7-flash"]
+  forts_externes: ["groq:openai/gpt-oss-120b", "groq:qwen/qwen3.8-27b"]   # examen 14/14 le 22/12
+  relecture_externes: true   # vidéo écrite par un externe = relecture de Claude avant sortie (à lever après une vidéo réussie)
   # 22/12 : examinés par l'outil « secours » (jamais utilisés en production tant qu'ils ne sont pas dans les listes ci-dessus)
   candidats_externes:
-    - "mistral:mistral-small-latest"
-    - "mistral:mistral-medium-latest"
-    - "mistral:magistral-small-latest"
-    - "mistral:open-mistral-nemo"
-    - "mistral:ministral-8b-latest"
-    - "mistral:codestral-latest"
     - "cloudflare:@cf/openai/gpt-oss-120b"
     - "cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast"
     - "cloudflare:@cf/mistralai/mistral-small-3.1-24b-instruct"

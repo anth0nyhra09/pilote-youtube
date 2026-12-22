@@ -334,3 +334,9 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 ## 22/12/2026 (19 h 35) — Clés Mistral et Groq posées, testées
 - Groq (`gpt-oss-120b`) : clé OK, reste secours des agents simples seulement. NON inscrit dans `forts_externes` : Concorde « 27 ans » à un essai, « 28 ans » (faux) au suivant. `secours` accepte désormais « vingt-sept » en lettres (`tests/test_secours_nombres.py`).
 - Mistral : HTTP 403 « model not available in your subscription tier » sur `mistral-large-latest` ; offre gratuite, la console demande d’activer le paiement à l’usage pour l’API : rien activé. Cerebras écarté (carte).
+
+## 22/12/2026 (20 h 30) — Anthony : « essaie tout ce qui permet de suppléer Gemini »
+- Examen (7 faits × 2) : 14/14 pour Groq `gpt-oss-120b`, `gpt-oss-20b`, `qwen3.8-27b` et Cloudflare `qwen3.8-27b`, `gemma-4-26b`, `glm-4.7-flash` ; Mistral : tous refusés (402/403) → retiré.
+- En service : Groq écrit d'abord (architecte, scénariste, rédacteur), relecture de Claude obligatoire ; vérificateur et contrôles restent sur Gemini. Cloudflare GLM en dernier secours des agents simples (neurones partagés avec les images).
+- À faire au prochain contrôle : relire la 1re vidéo écrite par Groq ; si elle est bonne, `relecture_externes: false`. Surveiller les HTTP 413 (limite Groq de 8 000 jetons par minute).
+- `tests/test_pannes.py` : dépasse 10 min dans la session, à vérifier sur la CI.

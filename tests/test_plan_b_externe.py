@@ -14,7 +14,7 @@ cfg = load_config()
 texte = cfg["modeles"]["texte"]
 externes = cfg["modeles"]["externes"]
 assert externes and all(Gemini.externe(m) and Gemini.secours(m) and Gemini.faible(m) for m in externes), externes
-assert cfg["modeles"]["forts_externes"] == [], "aucun modèle externe n'est fort tant que l'outil « secours » ne l'a pas validé"
+cfg["modeles"]["forts_externes"] = []  # les scénarios ci-dessous partent d'un état sans modèle validé
 for k in ("MISTRAL_API_KEY", "CEREBRAS_API_KEY", "GROQ_API_KEY"):
     os.environ.pop(k, None)
 appels: list[str] = []
@@ -54,6 +54,7 @@ print("✅ sans clé : chaîne inchangée")
 
 # 2. AVEC clé : un agent simple est servi par l'externe quand tous les Gemini et Gemma sont épuisés
 os.environ["MISTRAL_API_KEY"] = "m"
+os.environ["GROQ_API_KEY"] = "g"
 appels.clear()
 g = nouveau(cfg, tout)
 assert g.ask_json("community_manager", "s", "u") == {"ok": externes[0]}, appels
@@ -70,7 +71,7 @@ except RuntimeError as e:
 print("✅ vérificateur : jamais d'externe non validé")
 
 # 4. externe VALIDÉ (forts_externes) : il ÉCRIT (rédacteur) en premier et épargne le quota Gemini fort ; jamais le vérificateur
-cfg2 = {**cfg, "modeles": {**cfg["modeles"], "forts_externes": [externes[0]]}}
+cfg2 = {**cfg, "modeles": {**cfg["modeles"], "forts_externes": [externes[0]], "relecture_externes": False}}
 appels.clear()
 g = nouveau(cfg2, set())  # Gemini disponible : l'écrivain passe quand même d'abord par l'externe
 assert g.ask_json("redacteur", "s", "u") == {"ok": externes[0]}, appels

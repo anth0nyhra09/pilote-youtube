@@ -368,6 +368,8 @@ class Gemini:
                       "messages": [{"role": "system", "content": system + consigne}, {"role": "user", "content": user}]}
         if json_mode:
             body["response_format"] = {"type": "json_object"}
+        if prefixe == "cloudflare":
+            body["max_tokens"] = 8000  # 22/12 : la valeur par défaut coupait la réponse au milieu
         for essai in range(3):
             attente = 1.2 - (time.time() - _DERNIER_APPEL.get(prefixe, 0))  # offres gratuites : ≈ 1 requête/s
             if attente > 0:
@@ -470,6 +472,8 @@ class Gemini:
                 else:
                     txt = self._texte(self._post(model, body, timeout=420) if videos else self._post(model, body))
                 if valide:
+                    if m_cfg.get("relecture_externes"):
+                        self.lite_fort = getattr(self, "lite_fort", set()) | {agent}
                     log(f"  ↪ {agent} : plan B validé {model} (quota Gemini épuisé)")
                 elif self.secours(model):
                     log(f"  ↪ {agent} : modèle de secours {model}")
