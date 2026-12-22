@@ -1,2 +1,2 @@
 secours
-2026-12-22 19h00 : vérifier les clés externes
+2026-12-22 19h07 : clés Mistral et Groq posées
