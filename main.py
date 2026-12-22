@@ -287,6 +287,13 @@ def cmd_modeles() -> int:
     return 0
 
 
+def dit_27_ans(texte: str) -> bool:
+    """La correction du Concorde est juste en chiffres comme en lettres (22/12 : « vingt‑sept ans » refusé à tort)."""
+    import re
+
+    return bool(re.search(r"\b27\b|\bvingt[\s\-\u2010\u2011\u2013]sept\b", texte, re.I))
+
+
 def cmd_secours() -> int:
     """Teste les modèles de SECOURS (Gemma via la clé Gemini, GitHub Models via le jeton Actions) par le vrai chemin
     du pilote (consigne + JSON), sans toucher aux quotas des modèles Gemini habituels → data/modeles_secours.json."""
@@ -335,7 +342,7 @@ def cmd_secours() -> int:
             j = extract_json(appel(question))
             bon = j.get("verdict") == "faux" and "1889" in str(j.get("correction", ""))
             j2 = extract_json(appel(question2)) if bon and Gemini.externe(m) else {}
-            fort = bon and j2.get("verdict") == "faux" and "27" in str(j2.get("correction", ""))
+            fort = bon and j2.get("verdict") == "faux" and dit_27_ans(str(j2.get("correction", "")))
             essais[m] = {"etat": "ok" if bon else "répond mais se trompe", "secondes": round(time.time() - t0, 1),
                          "reponse": str(j)[:200]}
             if Gemini.externe(m):  # `fort_valide` : candidat à `modeles.forts_externes` (config.yaml)
