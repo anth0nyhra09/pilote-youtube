@@ -30,6 +30,12 @@ def chercher_images(chercher, requete: str, ancre: str, rang: int) -> list[dict]
     return trouves
 
 
+def liste_plans(brut) -> list[dict]:
+    """22/12 : une longue écrit montage_final.json en LISTE (un Short : {"plans": […]}) ; « image » = le fichier."""
+    plans = brut.get("plans") if isinstance(brut, dict) else brut
+    return [{**p, "image": str(p.get("image") or p.get("fichier"))} for p in plans]
+
+
 def plan_a_la_capture(plans: list[dict], total: float, n: int, temps: list[float] | None = None) -> int:
     """Numéro (0, 1, …) du plan affiché à la capture n (1 à 6) de la planche de relecture."""
     temps = temps or montage.temps_planche(total)
@@ -343,7 +349,7 @@ def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, che
     longue = entree.get("type") == "longue"
     if longue and cmd["remplacements"] and not (origine / "montage_final.json").exists():
         raise ValueError("longue fabriquée avant le 22/12 : pas de retouche d'image, seulement couper= ou miniature=")
-    plans = [] if longue and not cmd["remplacements"] else lire("montage_final.json")["plans"]
+    plans = [] if longue and not cmd["remplacements"] else liste_plans(lire("montage_final.json"))
     meta = lire("textes.json")
     if longue and not (origine / "script.json").exists():  # texte repris : la relecture en garde la copie
         script = json.loads((DATA / "controle_claude" / ancien / "voix_off.txt").read_text(encoding="utf-8"))
@@ -453,7 +459,7 @@ def apercu(texte: str, racine: Path) -> int:
     total = round(montage.duree(mp4), 3)
     dest = DATA / "controle_claude" / f"apercu_{vid}"
     dest.mkdir(parents=True, exist_ok=True)
-    plans = json.loads((origine / "montage_final.json").read_text(encoding="utf-8"))["plans"]
+    plans = liste_plans(json.loads((origine / "montage_final.json").read_text(encoding="utf-8")))
     if plans and "chapitre" in plans[0]:  # 22/12 : longue = une image par plan
         montage.planche_plans(mp4, plans, total, dest)
     else:

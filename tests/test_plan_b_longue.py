@@ -48,3 +48,8 @@ with tempfile.TemporaryDirectory() as d:
     f = montage.planche_plans(d / "v.mp4", [{"debut": 0.0}, {"debut": 2.0}], 4.0, d)
     assert len(f) == 1 and f[0].stat().st_size > 1000
 print("OK homonymes et planche par plan")
+
+# 22/12 : l'aperçu d'une longue plantait (montage_final.json en liste)
+assert retouche.liste_plans([{"debut": 0, "fichier": "a.jpg"}])[0]["image"] == "a.jpg"
+assert retouche.liste_plans({"plans": [{"debut": 0, "image": "b"}]})[0]["image"] == "b"
+print("OK liste des plans")
