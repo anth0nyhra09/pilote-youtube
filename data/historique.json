@@ -4914,20 +4914,17 @@
         "Dernier indice, et il est écrit au dos de l'emballage. Depuis une directive de l'an 2000, l'Union européenne autorise jusqu'à 5 % de graisses végétales autres que le beurre de cacao. Le produit garde le nom de chocolat, mais l'étiquette doit le signaler. Si tu préfères du pur beurre de cacao, lis la liste des ingrédients avant d'acheter. Autre chos … 40 grammes de chocolat noir. Alors pendant les fêtes, garde les boîtes hors de portée des animaux. Résumons le dossier : une boisson amère, une monnaie, une presse, du lait en poudre et des cristaux. La prochaine fois que ton carré claque sous la dent, tu sauras pourquoi. Et toi, plutôt noir, au lait ou blanc ? Réponds-moi en commentaire."
       ]
     },
-    "video_id": "CX9sPWLJXUI",
-    "url": "https://youtu.be/CX9sPWLJXUI",
+    "video_id": "cFPVvJVcEcM",
+    "url": "https://youtu.be/cFPVvJVcEcM",
     "hashtag": "#FaitsCachesChocolat",
     "heure_prevue": "2026-12-22T16:30:00Z",
     "controle_claude": {
       "etat": "en_attente",
       "motifs": [
-        "miniature à remplacer par Claude : miniature refusée : La miniature montre un vieux pot en céramique avec l'inscription 'Je suis à Magd",
-        "plan B (modèles légers) : relecture de Claude obligatoire",
-        "texte fourni par Claude : relecture",
-        "images IA sur un fait réel : relecture de Claude (13/12)"
+        "vidéo retouchée : nouvelle relecture obligatoire"
       ],
-      "dossier": "data/controle_claude/CX9sPWLJXUI",
-      "depuis": "2026-12-22T11:58:45Z"
+      "dossier": "data/controle_claude/cFPVvJVcEcM",
+      "depuis": "2026-12-22T12:44:45Z"
     },
     "miniature": true,
     "sous_titres": true,
@@ -4939,7 +4936,25 @@
       "gemini-2.5-flash-preview-tts": 3,
       "gemini-3.1-flash-lite": 1,
       "gemini-3.5-flash-lite": 20
-    }
+    },
+    "retouchee_de": "CX9sPWLJXUI",
+    "video_origine": "CX9sPWLJXUI",
+    "retouches": [
+      "plan 35 (plans 35) : cocoa beans",
+      "plan 44 (plans 44) : cacao pods",
+      "plan 53 (plans 53) : chocolate bar",
+      "plan 57 (plans 57) : cocoa press",
+      "plan 67 (plans 67) : chocolate conche",
+      "plan 70 (plans 70) : chocolate factory",
+      "plan 71 (plans 71) : cocoa beans drying",
+      "plan 72 (plans 72) : cocoa beans",
+      "plan 86 (plans 86) : cocoa beans",
+      "plan 94 (plans 94) : chocolate tempering",
+      "plan 100 (plans 100) : chocolate bar",
+      "plan 101 (plans 101) : chocolate mould",
+      "plan 109 (plans 109) : dark chocolate"
+    ],
+    "dossier_avance": "data/controle_claude/cFPVvJVcEcM"
   },
   {
     "type": "short",
