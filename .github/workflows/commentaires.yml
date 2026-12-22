@@ -57,4 +57,4 @@ jobs:
           git add data/commentaires.json 2>/dev/null || true; git add data/quotas/ 2>/dev/null || true
           git diff --cached --quiet || git commit -q -m "Commentaires $(date -u +%F_%H%M)"
           # conflit (audit n°4) : notre version gagne (la vidéo reste inscrite) ; rebase annulé si échec
-          for i in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push -q && break; git rebase --abort 2>/dev/null; sleep $((i * 5)); done
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push -q && break; git rebase --abort 2>/dev/null || true; sleep $((i * 5)); done

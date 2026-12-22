@@ -321,3 +321,4 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 - Cause du jour : quotas Gemini « forts » réduits à quelques appels ; la longue Chocolat du matin (29 phrases sur 114 rejetées) les a vidés, et les longues n'avaient pas de plan B.
 - Correctif : `script_claude` pour la longue (+ modèles légers, relecture obligatoire, titre/description fixés), `tests/test_plan_b_longue.py`. Longue et Short Chocolat écrits (Wikipédia FR + EN) et relancés.
 - d33 suite : longue bloquée → privée pour Claude ; `retoucher plan=N` marche aussi sur les longues (fabriquées à partir de maintenant). Tests `test_doublons` et `test_sujet_force` isolés des données vivantes.
+- 22/12 après-midi : Short Chocolat (WqJueHVHIos) envoyé mais historique perdu (push refusé, `git rebase --abort` arrêtait la boucle sous `bash -e`) → workflows corrigés, `tests/test_push_workflows.py`, entrée réinscrite depuis le log.
