@@ -1,36 +1,4 @@
 {
-  "longue": {
-    "date": "2026-12-22",
-    "sujet": {
-      "format": "actu_decryptee",
-      "sujet": "Chocolat",
-      "signal": "Chocolat (98068 recherches/mois en France)",
-      "pourquoi_maintenant": "Forte recherche persistante et pic de consommation saisonnier en cette période de fêtes de fin d'année.",
-      "promesse": "Découvrir le secret industriel et la composition réelle cachée derrière le carré de chocolat que vous mangez tous les jours sans le savoir.",
-      "titre_provisoire": "Chocolat : ce qu'on ne vous dit jamais sur sa vraie composition",
-      "matiere": "1. La différence invisible entre le vrai chocolat et les imitations industrielles riches en matières grasses végétales. 2. Le secret de fabrication de la texture fondante qui trompe nos sens. 3. L'origine réelle des fèves et la vérité sur les labels éthiques.",
-      "illustrable": "Vidéos libres de laboratoires de transformation du cacao, gros plans sur des mains qui cassent du chocolat, plantations de cacaoyers, machines industrielles de lissage.",
-      "potentiel": 9,
-      "risque": "faible + sujet universel ultra recherché sans aucun contenu lourd ou grave.",
-      "popularite": {
-        "article": "Chocolat",
-        "vues_30j": 5524,
-        "suggestions_youtube": 10,
-        "youtube_mediane": 605779,
-        "vidiq_volume": 98068,
-        "youtube_3e": 8682296,
-        "verdict": "ok",
-        "score": 8.68
-      },
-      "theme": "Alimentation du quotidien",
-      "angle": "On commence par croquer un carré de chocolat en pensant tout savoir sur sa gourmandise, puis on découvre comment l'industrie remplace le beurre de cacao par des matières grasses cachées, pour finir par comprendre le piège invisible qui trompe notre palais au quotidien.",
-      "modele": "coulisses",
-      "raison": "Sujet ultra recherché sur un produit de consommation courant, sans risque, parfaitement aligné avec le cap d'Anthony sur les choses du quotidien.",
-      "wiki": "chocolat"
-    },
-    "raison": "vérification des faits impossible (vérificateur en panne ou réponse incomplète) : verificateur : aucun modèle fort disponible (les « lite » lui sont interdits : il vérifie les faits) — la vidéo attend des quotas frais (None)",
-    "brouillon": []
-  },
   "short": {
     "date": "2026-12-22",
     "sujet": {

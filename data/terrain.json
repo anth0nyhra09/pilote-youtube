@@ -1,95 +1,5 @@
 [
  {
-  "date": "2026-12-17",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Répétition des portraits (6 et 9 identiques)."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Absence de variété visuelle pour illustrer le récit."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Utilisation répétée et incohérente d'une image d'un jeune officier (captures 5, 6, 9) pour illustrer Bastien-Thiry, ce qui est factuellement erroné et répétitif."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Répétition de portraits de de Gaulle (3, 12) et de plans de tribunal (7, 10)."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Plus d'une capture sur six est hors sujet (les captures 5, 6 et 9 ne représentent pas Bastien-Thiry mais un officier anonyme ou un autre personnage)."
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Répétition excessive des mêmes portraits de De Gaulle"
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Utilisation de la même photo pour les captures 2, 6 et 11"
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Utilisation de la même photo pour les captures 3, 9 et 12"
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Utilisation de la même photo pour les captures 4 et 8"
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Utilisation de la même photo pour les captures 7 et 10"
- },
- {
-  "date": "2026-12-17",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "La structure visuelle est trop répétitive"
- },
- {
-  "date": "2026-12-18",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Le gouvernement britannique avait tenté de convaincre Paul Reynaud d'installer le gouvernement à Londres."
- },
- {
-  "date": "2026-12-18",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Le 17 juin 1940, Philippe Pétain prend la tête du gouvernement français à Bordeaux."
- },
- {
-  "date": "2026-12-18",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Charles de Gaulle lance son appel à résister depuis les studios de la BBC à Londres."
- },
- {
-  "date": "2026-12-18",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Le discours du 18 juin 1940 est diffusé sur les ondes de la BBC en fin de soirée."
- },
- {
   "date": "2026-12-18",
   "agent": "verificateur",
   "type": "longue",
@@ -1798,5 +1708,95 @@
   "agent": "verificateur",
   "type": "short",
   "remarque": "phrase imprecis → Daniel Peter crée le premier chocolat au lait à Vevey en 1875 ou 1876."
+ },
+ {
+  "date": "2026-12-22",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Gâteaux et publicité ancienne non pertinents pour le carré."
+ },
+ {
+  "date": "2026-12-22",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Croissants et petit-déjeuner moderne trop éloignés."
+ },
+ {
+  "date": "2026-12-22",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Tasses de chocolat chaud moderne sans rapport historique."
+ },
+ {
+  "date": "2026-12-22",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Barre de chocolat différente et biscuits non pertinents."
+ },
+ {
+  "date": "2026-12-22",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Pâtisseries modernes non adaptées à l'origine brute."
+ },
+ {
+  "date": "2026-12-22",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Tasses de chocolat chaud moderne sans valeur historique."
+ },
+ {
+  "date": "2026-12-22",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Montre des gâteaux modernes et non de la poudre."
+ },
+ {
+  "date": "2026-12-22",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Image peu claire sans lien direct avec le beurre."
+ },
+ {
+  "date": "2026-12-22",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Montre une glace moderne et non un chocolat à croquer."
+ },
+ {
+  "date": "2026-12-22",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Montre un donut moderne au lieu d'une texture brute."
+ },
+ {
+  "date": "2026-12-22",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Photo de famille moderne sans rapport avec le cacao."
+ },
+ {
+  "date": "2026-12-22",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Sculpture contemporaine sans lien direct avec l'histoire."
+ },
+ {
+  "date": "2026-12-22",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Présente une boîte moderne de chocolats Merci sans pertinence historique"
+ },
+ {
+  "date": "2026-12-22",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Montre un chocolat Suchard moderne sans lien avec le sujet"
+ },
+ {
+  "date": "2026-12-22",
+  "agent": "controle_miniature",
+  "type": "longue",
+  "remarque": "La miniature montre un vieux pot en céramique avec l'inscription 'Je suis à Magdelon', ce qui ne correspond pas du tout au sujet du titre sur le chocolat et sa tablette."
  }
 ]

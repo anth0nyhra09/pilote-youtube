@@ -55,7 +55,7 @@
     "likes": 21,
     "commentaires": 7,
     "visibilite": "public",
-    "stats_le": "2026-12-22T09:11+00:00",
+    "stats_le": "2026-12-22T10:15+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
     "mots_cles": "Été 98, Coupe du monde 1998, Mondial 98, France 98",
@@ -86,7 +86,7 @@
     "likes": 28,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-22T09:11+00:00",
+    "stats_le": "2026-12-22T10:15+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
     "mots_cles": "Tour Eiffel, Gustave Eiffel, Exposition universelle 1889",
@@ -117,7 +117,7 @@
     "likes": 7,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-22T09:11+00:00",
+    "stats_le": "2026-12-22T10:15+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
     "mots_cles": "Gladiateur, Colisée, Rome antique, arène",
@@ -148,7 +148,7 @@
     "likes": 9,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-22T09:11+00:00",
+    "stats_le": "2026-12-22T10:15+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
     "mots_cles": "Black Friday 1961, Philadelphie, policier",
@@ -208,7 +208,7 @@
     "likes": 32,
     "commentaires": 3,
     "visibilite": "public",
-    "stats_le": "2026-12-22T09:11+00:00",
+    "stats_le": "2026-12-22T10:15+00:00",
     "wiki": "tunnel sous la manche",
     "synthetique": null,
     "pour_enfants": false,
@@ -286,7 +286,7 @@
     "likes": 4,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-22T09:11+00:00",
+    "stats_le": "2026-12-22T10:15+00:00",
     "wiki": "barrage de malpasset",
     "synthetique": null,
     "pour_enfants": false,
@@ -608,7 +608,7 @@
     "likes": 0,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-22T09:11+00:00",
+    "stats_le": "2026-12-22T10:15+00:00",
     "en_ligne_verifie": true,
     "synthetique": null,
     "pour_enfants": false,
@@ -680,7 +680,7 @@
     "likes": 1,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-22T09:11+00:00",
+    "stats_le": "2026-12-22T10:15+00:00",
     "synthetique": null,
     "pour_enfants": false,
     "envoi": "processed",
@@ -731,7 +731,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-22T09:11+00:00",
+    "stats_le": "2026-12-22T10:15+00:00",
     "duree_moy_s": 22,
     "retention_pct": 37.1,
     "abonnes_gagnes": 2,
@@ -843,7 +843,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-22T09:11+00:00",
+    "stats_le": "2026-12-22T10:15+00:00",
     "en_ligne_verifie": true,
     "hashtag": "#FaitsCachesMontSaintMichel",
     "verrouillee": true,
@@ -891,7 +891,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-22T09:11+00:00",
+    "stats_le": "2026-12-22T10:15+00:00",
     "duree_moy_s": 26,
     "retention_pct": 62.4,
     "abonnes_gagnes": 0,
@@ -938,7 +938,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-22T09:11+00:00",
+    "stats_le": "2026-12-22T10:15+00:00",
     "duree_moy_s": 25,
     "retention_pct": 56.2,
     "abonnes_gagnes": 2,
@@ -1050,7 +1050,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-22T09:11+00:00",
+    "stats_le": "2026-12-22T10:15+00:00",
     "en_ligne_verifie": true,
     "hashtag": "#FaitsCachesNotreDameDeParis",
     "verrouillee": true,
@@ -1106,7 +1106,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-22T09:11+00:00",
+    "stats_le": "2026-12-22T10:15+00:00",
     "duree_moy_s": 20,
     "retention_pct": 50.0,
     "abonnes_gagnes": 3,
@@ -1153,7 +1153,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-22T09:11+00:00",
+    "stats_le": "2026-12-22T10:15+00:00",
     "duree_moy_s": 13,
     "retention_pct": 36.8,
     "abonnes_gagnes": 2,
@@ -1430,7 +1430,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-22T09:11+00:00",
+    "stats_le": "2026-12-22T10:15+00:00",
     "duree_moy_s": 26,
     "retention_pct": 71.2,
     "abonnes_gagnes": 1,
@@ -3301,7 +3301,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-22T09:11+00:00",
+    "stats_le": "2026-12-22T10:15+00:00",
     "duree_moy_s": 33,
     "retention_pct": 87.7,
     "abonnes_gagnes": 13,
@@ -3412,7 +3412,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-22T09:11+00:00",
+    "stats_le": "2026-12-22T10:15+00:00",
     "retouchee_de": "EpY0N4HnkJ4",
     "video_origine": "O8GsgD7A8dA",
     "retouches": [
@@ -3665,7 +3665,7 @@
     "heure_prevue": null,
     "publication": "2026-12-16T17:52:30Z",
     "en_ligne_verifie": true,
-    "vues": 1417,
+    "vues": 1418,
     "likes": 9,
     "commentaires": 1,
     "visibilite": "public",
@@ -3673,7 +3673,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-22T09:11+00:00",
+    "stats_le": "2026-12-22T10:15+00:00",
     "duree_moy_s": 27,
     "retention_pct": 71.3,
     "abonnes_gagnes": 1,
@@ -3748,7 +3748,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-22T09:11+00:00",
+    "stats_le": "2026-12-22T10:15+00:00",
     "retouchee_de": "odc9iZiCqzg",
     "video_origine": "U7-g8HLVN-0",
     "retouches": [
@@ -3956,7 +3956,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-22T09:11+00:00",
+    "stats_le": "2026-12-22T10:15+00:00",
     "en_ligne_verifie": true,
     "duree_moy_s": 164,
     "retention_pct": 32.2,
@@ -4042,7 +4042,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-22T09:11+00:00",
+    "stats_le": "2026-12-22T10:15+00:00",
     "en_ligne_verifie": true,
     "duree_moy_s": 29,
     "retention_pct": 80.0,
@@ -4320,7 +4320,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-22T09:11+00:00",
+    "stats_le": "2026-12-22T10:15+00:00",
     "en_ligne_verifie": true,
     "duree_moy_s": 17,
     "retention_pct": 49.4,
@@ -4378,15 +4378,15 @@
     "publication": "2026-12-20T17:30:00Z",
     "temps_s": 1402,
     "neurones": 30,
-    "vues": 2147,
-    "likes": 27,
-    "commentaires": 2,
+    "vues": 2156,
+    "likes": 26,
+    "commentaires": 3,
     "visibilite": "public",
     "synthetique": null,
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-22T09:11+00:00",
+    "stats_le": "2026-12-22T10:15+00:00",
     "en_ligne_verifie": true
   },
   {
@@ -4713,7 +4713,7 @@
     },
     "publication": "2026-12-21T17:30:00Z",
     "en_ligne_verifie": true,
-    "vues": 1091,
+    "vues": 1082,
     "likes": 20,
     "commentaires": 2,
     "visibilite": "public",
@@ -4721,7 +4721,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-22T09:11+00:00"
+    "stats_le": "2026-12-22T10:15+00:00"
   },
   {
     "type": "longue",
@@ -4817,6 +4817,128 @@
     "appels_llm": 15,
     "appels_par_modele": {
       "gemini-3.5-flash-lite": 15
+    }
+  },
+  {
+    "type": "longue",
+    "date": "2026-12-22",
+    "heure": "11:15",
+    "statut": "fabriquee",
+    "jour_utc": "2026-12-22",
+    "pour": "2026-12-22",
+    "format": "fait_choc",
+    "theme": "aliments du quotidien",
+    "sujet": "Chocolat",
+    "signal": "Chocolat (98 068 recherches/mois en France)",
+    "serie": null,
+    "modele": "idee_recue",
+    "wiki": "Chocolat",
+    "structure": "mythe_realite",
+    "voix": "Gemini Charon",
+    "note_voix": 10,
+    "musique": "Firesong, Carefree, Interloper",
+    "flash_abonnement_s": 21.5,
+    "duree": 399.748,
+    "plans": 113,
+    "chapitres": 8,
+    "chapitres_debuts": [
+      {
+        "t": 0,
+        "titre": "Le secret dans ta tablette"
+      },
+      {
+        "t": 48,
+        "titre": "Une boisson amère"
+      },
+      {
+        "t": 104,
+        "titre": "Des fèves en guise d'argent"
+      },
+      {
+        "t": 149,
+        "titre": "La presse qui change tout"
+      },
+      {
+        "t": 206,
+        "titre": "Le coup des Suisses"
+      },
+      {
+        "t": 258,
+        "titre": "De la cabosse au carré"
+      },
+      {
+        "t": 301,
+        "titre": "La brillance au degré près"
+      },
+      {
+        "t": 355,
+        "titre": "Le verdict du Gardien"
+      }
+    ],
+    "vraies_videos": 0,
+    "monetisation": {
+      "note": 10,
+      "constats": []
+    },
+    "titre": "Chocolat : ce que cache vraiment ta tablette 🍫",
+    "fiche": {
+      "promesse": "Comprendre comment une boisson amère est devenue la tablette d'aujourd'hui",
+      "chapitres": [
+        "Le secret dans ta tablette",
+        "Une boisson amère",
+        "Des fèves en guise d'argent",
+        "La presse qui change tout",
+        "Le coup des Suisses",
+        "De la cabosse au carré",
+        "La brillance au degré près",
+        "Le verdict du Gardien"
+      ],
+      "extraits": [
+        "Tu croques un carré de chocolat et tu crois connaître ce que tu manges. Pourtant, pendant l'essentiel de son histoire, le chocolat ne se croquait pas : il se buvait.",
+        "Le cacaoyer a été domestiqué il y a plus de cinq mille ans, dans l'actuel sud-est de l'Équateur. Des fouilles y ont retrouvé des traces de cacao laissées par la culture Mayo-Chinchipe.",
+        "Les fèves de cacao ne finissaient pas toutes dans les bols. En Mésoamérique, elles servaient de monnaie bien avant l'arrivée des Espagnols.",
+        "Le problème de cette boisson, c'est le gras. La fève de cacao contient beaucoup de beurre de cacao, qui remonte à la surface.",
+        "Reste un défaut : ce chocolat est amer et sa texture n'est pas très fine. Vers 1875, à Vevey, en Suisse, Daniel Peter cherche à y ajouter du lait.",
+        "Suis maintenant une fève, de l'arbre jusqu'au moule. Elle pousse dans un gros fruit appelé cabosse, entourée d'une pulpe.",
+        "Avant le moulage, il reste l'étape la plus délicate : le tempérage. Le beurre de cacao peut se figer sous six formes de cristaux différentes.",
+        "Dernier indice, et il est écrit au dos de l'emballage. Depuis une directive de l'an 2000, l'Union européenne autorise jusqu'à 5 % de graisses végétales autres que le beurre de cacao."
+      ],
+      "points": [
+        "Tu croques un carré de chocolat et tu crois connaître ce que tu manges. Pourtant, pendant l'essentiel de son histoire, le chocolat ne se croquait pas : il se buvait. Sa boisson d'origine était amère, parfois relevée au piment. Et les fèves qui la composaient servaient aussi d'argent. La tablette lisse que tu connais doit beaucoup à une série d'inve … sterait pas sous cette forme. Même sa brillance et son petit claquement sous la dent se jouent au degré près. Et la loi autorise, dans certaines tablettes, une graisse qui ne vient pas du cacao. Je suis le Gardien, et ce soir je démonte ta tablette carré par carré. On commence loin des rayons du supermarché, sous les cacaoyers d'Amérique.",
+        "Le cacaoyer a été domestiqué il y a plus de cinq mille ans, dans l'actuel sud-est de l'Équateur. Des fouilles y ont retrouvé des traces de cacao laissées par la culture Mayo-Chinchipe. Plus au nord, en Mésoamérique, la boisson au cacao a laissé des traces vieilles de près de quatre mille ans. Les plus anciennes viennent des régions actuelles du Chi … éens. Chez les Aztèques, le chocolat était une boisson réservée à l'élite. Une version rouge était colorée avec du roucou, une graine que l'on utilise encore comme colorant. Des galettes de cacao étaient aussi distribuées aux soldats. Voilà un premier indice pour mon dossier : à l'origine, rien de tout cela ne ressemblait à une friandise.",
+        "Les fèves de cacao ne finissaient pas toutes dans les bols. En Mésoamérique, elles servaient de monnaie bien avant l'arrivée des Espagnols. Un document de 1545 donne les tarifs de l'époque. Trente fèves permettaient d'acheter un petit lapin. Pour une dinde, il fallait en compter cent. Au seizième siècle, des colons payaient encore des travailleurs  … tion en présentent à la cour d'Espagne. Le premier envoi officiel de cacao enregistré vers l'Europe date de 1585. Les Européens adoptent la boisson, puis la sucrent et la parfument à la cannelle. En Angleterre, on en trouve à la vente vers 1657. Pause sur le montage : à ce moment de l'histoire, le chocolat se boit toujours dans une tasse.",
+        "Le problème de cette boisson, c'est le gras. La fève de cacao contient beaucoup de beurre de cacao, qui remonte à la surface. En 1828, le Néerlandais Van Houten fait breveter un procédé pour en retirer une grande partie. Sa presse sépare le beurre de cacao et laisse une masse sèche, que l'on réduit en poudre. Cette poudre se mélange bien plus facil … x ans plus tard, en 1849, Fry présente son chocolat lors d'une exposition à Birmingham. En France, la maison Menier proposait déjà une tablette en 1836. Le carré que tu casses aujourd'hui doit donc beaucoup à un problème de graisse. Retour en arrière de monteur : sans la presse, pas de beurre en trop, et pas de pâte aussi facile à mouler.",
+        "Reste un défaut : ce chocolat est amer et sa texture n'est pas très fine. Vers 1875, à Vevey, en Suisse, Daniel Peter cherche à y ajouter du lait. L'eau du lait frais se mélange très mal au gras du cacao. Il se sert donc de lait en poudre, et le chocolat au lait en tablette voit le jour. En 1879, il s'allie avec Henri Nestlé. La même année, un autr …  des billes de métal aident à broyer les particules sous les vingt microns. À cette taille, ta langue ne sent plus les grains. En 1899, la Suisse voit aussi naître une future célébrité : le Toblerone. Le chocolat blanc arrive plus tard, dans les années 1930, chez Nestlé. Il contient du beurre de cacao, mais pas la partie brune de la fève.",
+        "Suis maintenant une fève, de l'arbre jusqu'au moule. Elle pousse dans un gros fruit appelé cabosse, entourée d'une pulpe. Première étape : fèves et pulpe fermentent pendant plusieurs jours, jusqu'à une semaine. Des levures puis des bactéries se relaient dans ce tas. C'est là que se préparent les arômes que tu reconnaîtras plus tard. Les fèves sèche …  y ajoute du sucre, du beurre de cacao et parfois du lait. Il ajoute souvent un peu de lécithine, qui aide la pâte à rester homogène. Aujourd'hui, la Côte d'Ivoire et le Ghana fournissent à eux deux environ 60 % du cacao mondial. Ta tablette a donc très probablement commencé son voyage en Afrique de l'Ouest, loin de son berceau américain.",
+        "Avant le moulage, il reste l'étape la plus délicate : le tempérage. Le beurre de cacao peut se figer sous six formes de cristaux différentes. Les chocolatiers en recherchent une seule, appelée la forme cinq. C'est elle qui donne une surface brillante et une cassure nette. Pour l'obtenir, on fait refroidir puis réchauffer le chocolat à des températu … isparaît quand on le frotte, et il est sans danger. Il existe aussi un voile de sucre, causé par l'humidité ou un froid trop vif. Pour l'éviter, on conserve le chocolat entre 15 et 17 degrés, à l'abri de l'humidité. Le réfrigérateur n'est donc pas son meilleur ami. Note de montage du Gardien : ton placard fait mieux que ta porte de frigo.",
+        "Dernier indice, et il est écrit au dos de l'emballage. Depuis une directive de l'an 2000, l'Union européenne autorise jusqu'à 5 % de graisses végétales autres que le beurre de cacao. Le produit garde le nom de chocolat, mais l'étiquette doit le signaler. Si tu préfères du pur beurre de cacao, lis la liste des ingrédients avant d'acheter. Autre chos … 40 grammes de chocolat noir. Alors pendant les fêtes, garde les boîtes hors de portée des animaux. Résumons le dossier : une boisson amère, une monnaie, une presse, du lait en poudre et des cristaux. La prochaine fois que ton carré claque sous la dent, tu sauras pourquoi. Et toi, plutôt noir, au lait ou blanc ? Réponds-moi en commentaire."
+      ]
+    },
+    "video_id": "CX9sPWLJXUI",
+    "url": "https://youtu.be/CX9sPWLJXUI",
+    "hashtag": "#FaitsCachesChocolat",
+    "heure_prevue": "2026-12-22T16:30:00Z",
+    "controle_claude": {
+      "etat": "en_attente",
+      "motifs": [
+        "miniature à remplacer par Claude : miniature refusée : La miniature montre un vieux pot en céramique avec l'inscription 'Je suis à Magd",
+        "plan B (modèles légers) : relecture de Claude obligatoire",
+        "texte fourni par Claude : relecture",
+        "images IA sur un fait réel : relecture de Claude (13/12)"
+      ],
+      "dossier": "data/controle_claude/CX9sPWLJXUI",
+      "depuis": "2026-12-22T11:58:45Z"
+    },
+    "miniature": true,
+    "sous_titres": true,
+    "commentaire_en_attente": "Quel est ton type de chocolat préféré entre le noir, le lait et le blanc, et savais-tu qu'il a autant évolué au fil des siècles ?\n\nCrédits d'archives (Wikimedia Commons) :\n- Menier and Fry's (1864) — Unknown authorUnknown author (Public domain), Wikimedia Commons\n- 1908 Chocolat Lombart postcard (10990902404) — totallymystified (Public domain), Wikimedia Commons\n- 251, RUE ST. HONORE NOUVEAU CIRQUE LA NOCE DE CHOCOLAT, AFF1029 — Imprimerie Emile Lévy (Paris), dessinateur (CC0), Wikimedia Commons\n- Chocolat Louit — Unknown author (Public domain), Wikimedia Commons\n- The Nutritive Value of Chocolate and Cocoa Booklet — Unknown authorUnknown author or not provided (Public domain), Wikimedia Commons\n- D ration chocolate bar — U.S. Army Center Of Military History (Public domain), Wikimedia Commons\n- Industries of War - Cocoa - MANUFACTURE OF CHOCOLATE AND COCOA… — Unknown authorUnknown author or not provided (Public domain), Wikimedia Commons\n- Chocolat — Alex Bignell (CC BY 3.0), Wikimedia Commons\n- Chocolat - Cimetière protestant de Bordeaux — Wallaby27 (CC BY-SA 4.0), Wikimedia Commons\n- Fein und Herb Chocolate wrapper - dark DDR 1988 (3122234486) — Sludge G (CC BY-SA 2.0), Wikimedia Commons\n- Chocolate factory. (32579013621) — MIKI Yoshihito from Sapporo City,Hokkaido., JAPAN (CC BY 2.0), Wikimedia Commons\n- Chocolat - Louit (14173504688) — UBC Library Digitization Centre (Public domain), Wikimedia Commons\n- (Albi) Scènes de cirque avec les clowns Footit et Chocolat (~1895)… — Didier Descouens (Public domain), Wikimedia Commons\n- Chocolat : dessin / Charles Gir — Gir, Charles (1883-1941). Dessinateur (Public domain), Wikimedia Commons\n- Chocolat 100% cacao-Terreiro Velho-Sao Tomé-et-Principe — Ji-Elle (CC BY-SA 4.0), Wikimedia Commons\n- Industries of War - Cocoa - INDUSTRIES OF WAR. Ground cocoa ready for… — Unknown authorUnknown author or not provided (Public domain), Wikimedia Commons\n- Industries of War - Cocoa - MANUFACTURING COCOA AND CHOCOLATE FOR THE… — Unknown authorUnknown author or not provided (Public domain), Wikimedia Commons\n- Chocolat Art Nouveau - panoramio — Schölla Schwarz (CC BY 3.0), Wikimedia Commons\n- Cacao beans for Davao chocolates at the Davao City Museum — MadayawDavao (CC BY-SA 4.0), Wikimedia Commons\n- Chocolat Bernrain — JoachimKohler-HB (CC BY-SA 4.0), Wikimedia Commons\n- Chocolat C1 — Vi..Cult... (CC BY-SA 3.0), Wikimedia Commons\n- The Chocolate girl.label QS:Lfr,\"La Belle Chocolatière.\"label… — After Jean-Étienne Liotard (Public domain), Wikimedia Commons\n- Chocolate melanger — Sanjay Acharya (CC BY-SA 3.0), Wikimedia Commons\n- Chocolat Carpentier, AFF1361 — Gerbault, Henri (Châtenay-Malabry, 24–06–1863 - Roscoff, 16–10–1930)… (CC0), Wikimedia Commons\n- Chocolat Poulain - Les mots historiques (1ère série, n° 03)… — AnonymousUnknown author (Public domain), Wikimedia Commons\n- Chocolate workshop carambole — Khlebnikova.yulia (CC BY-SA 4.0), Wikimedia Commons\n- Chocolat Carpentier 1er PRIX de SANTE CHOCOLAT CARPENTIER, AFF1362 — Gerbault, Henri (Châtenay-Malabry, 24–06–1863 - Roscoff, 16–10–1930)… (CC0), Wikimedia Commons\n- Sculpture en chocolat en chocolat Léonidas représentant la Tour… — Eunostos (CC BY-SA 4.0), Wikimedia Commons\n- Chocolat Carpentier affiche, H. Gerbault — Gerbault, Henry (1863-1930). Illustrateur (Public domain), Wikimedia Commons\n- Chocolate tempering 2 — Roozitaa (CC BY-SA 3.0), Wikimedia Commons\n- Chocolat Carpentier publicité — CaptJGarry (CC BY-SA 4.0), Wikimedia Commons\n- Telegram from Hershey Chocolate Company to Dr. S. C. Brinton, Chief… — Unknown authorUnknown author or not provided (Public domain), Wikimedia Commons\n- Warm Double Chocolate Chip Cookie — Tcbeane (CC BY-SA 4.0), Wikimedia Commons\n- Industries of War - Cocoa - MANUFACTURE OF CHOCOLATE AND COCOA. Sugar… — Unknown authorUnknown author or not provided (Public domain), Wikimedia Commons\n- Industries of War - Cocoa - MANUFACTURE OF CHOCOLATE AND COCOA. Het… — Unknown authorUnknown author or not provided (Public domain), Wikimedia Commons\n- Chocolat Cima-Norma S.A. — Spyridon (CC BY-SA 4.0), Wikimedia Commons\n- Footit and Chocolat (Footit et Chocolat) — after Henri de Toulouse-Lautrec (CC0), Wikimedia Commons\n- Industries of War - Cocoa - MANUFACTURE OF COCOA AND CHOCOLATE. New… — Unknown authorUnknown author or not provided (Public domain), Wikimedia Commons\n- Tasses à chocolat et chocolatières françaises, XVIII-XIXe siècles… — Eunostos (CC BY-SA 4.0), Wikimedia Commons\n- Chocolat de Royat (FR-631136102 GRA 2037) — Clermont Auvergne Métropole (CC BY-SA 4.0), Wikimedia Commons\n- Chocolat menier broyage — auteur inconnu (Public domain), Wikimedia Commons\n- Chocolat Suchard logo — Sommeregger (CC BY-SA 3.0), Wikimedia Commons\n- Cocoa Powder and Chocolate on Marble Background — formulatehealth (CC BY 2.0), Wikimedia Commons\n- Milk chocolate bar from Poland (3) — Allo002 (CC BY-SA 4.0), Wikimedia Commons\n- Dalou Image Chocolat Poulain — Own work (Public domain), Wikimedia Commons\n- Cambo Musée du Chocolat Tablettes de chocolat — Marianne Casamance (CC BY-SA 4.0), Wikimedia Commons\n- மிட்டாய்களின் தொகுப்பு — Kaviya Sakthivel (CC BY 4.0), Wikimedia Commons",
+    "temps_s": 6197,
+    "neurones": 5310,
+    "appels_llm": 21,
+    "appels_par_modele": {
+      "gemini-2.5-flash-preview-tts": 3,
+      "gemini-3.1-flash-lite": 1,
+      "gemini-3.5-flash-lite": 20
     }
   }
 ]
