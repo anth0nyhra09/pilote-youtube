@@ -1,4 +1,8 @@
-apercu=1
 video=WqJueHVHIos
 run=51056640706
 artefact=video-191
+plan=4! | cocoa beans | 1 | cocoa
+plan=8! | Meleagris gallopavo | 1 | Meleagris
+plan=12! | chocolate bar | 1 | chocolate
+plan=13! | Fry chocolate advertisement | 1 | Fry
+plan=14! | chocolate mould | 1 | chocolate
