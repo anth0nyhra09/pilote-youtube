@@ -36,3 +36,15 @@ with tempfile.TemporaryDirectory() as d:
     infos = montage_long.infos(out)
     assert (infos["largeur"], infos["hauteur"]) == (w, h) and abs(infos["duree"] - 4) < 0.3
 print("OK retouche longue")
+
+# homonyme écarté (clown « Chocolat ») et une image par plan d'une longue
+from pipeline import medias
+assert not medias.pertinent("Chocolat dansant au bar, clown, Toulouse-Lautrec", "chocolat affiche", "Chocolat")
+assert not medias.pertinent("Chocolat - Cimetière protestant de Bordeaux", "chocolat", "Chocolat")
+assert medias.pertinent("Chocolat Menier advertisement", "chocolat Menier", "Chocolat")
+with tempfile.TemporaryDirectory() as d:
+    d = Path(d)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "testsrc=s=640x360:d=4", "-pix_fmt", "yuv420p", str(d / "v.mp4")], check=True)
+    f = montage.planche_plans(d / "v.mp4", [{"debut": 0.0}, {"debut": 2.0}], 4.0, d)
+    assert len(f) == 1 and f[0].stat().st_size > 1000
+print("OK homonymes et planche par plan")

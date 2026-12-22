@@ -477,6 +477,31 @@ def planche_video(video: Path, total: float, dest: Path) -> Path:
     return dest
 
 
+def planche_plans(video: Path, plans: list[dict], total: float, dest: Path, colonnes: int = 8) -> list[Path]:
+    """22/12 : la planche d'une longue (1 image / 6 s) cachait la moitié des plans. Ici une image par PLAN, marquée de son
+    numéro (« p12 » = ligne `plan=12` de retoucher), 64 par feuille : planche_plans_1.jpg, _2.jpg…"""
+    police = str(FONTS / "Anton-Regular.ttf").replace(":", r"\:")
+    feuilles = []
+    for f, a in enumerate(range(0, len(plans), 64), 1):
+        entrees, filtres, lot = [], [], plans[a:a + 64]
+        for k, p in enumerate(lot):
+            fin = plans[a + k + 1]["debut"] if a + k + 1 < len(plans) else total
+            t = min(total - 0.05, p["debut"] + max(0.0, fin - p["debut"]) * 0.6)
+            entrees += ["-ss", f"{t:.2f}", "-i", str(video)]
+            filtres.append(f"[{k}:v]scale=320:180:force_original_aspect_ratio=increase,crop=320:180,setsar=1,"
+                           f"drawtext=fontfile='{police}':text='p{a + k + 1}':x=6:y=6:fontsize=34:fontcolor=yellow:"
+                           f"borderw=3:bordercolor=black,trim=end_frame=1[i{k}]")
+        cases = -(-len(lot) // colonnes) * colonnes
+        filtres += [f"color=c=black:s=320x180:d=1,trim=end_frame=1[i{k}]" for k in range(len(lot), cases)]
+        disposition = "|".join(f"{(k % colonnes) * 320}_{(k // colonnes) * 180}" for k in range(cases))
+        filtres.append("".join(f"[i{k}]" for k in range(cases)) + f"xstack=inputs={cases}:layout={disposition}[out]")
+        sortie = dest / f"planche_plans_{f}.jpg"
+        run(["ffmpeg", "-y", "-v", "error", *entrees, "-filter_complex", ";".join(filtres), "-map", "[out]",
+             "-frames:v", "1", "-q:v", "4", str(sortie)])
+        feuilles.append(sortie)
+    return feuilles
+
+
 def planche_complete(video: Path, total: float, dest: Path, pas: float = 1.2, colonnes: int = 7) -> Path:
     """09/12 (Claude, relecture du Short Louis XVI) : les 6 captures de `planche_video` ne montrent que 6 des ~22 plans
     d'un Short (et une image toutes les 2 s en rate encore : un plan dure parfois 1,3 s). Ici : une image toutes les `pas` secondes sur TOUTE la vidéo, chacune marquée de son instant (« 12.0s »),

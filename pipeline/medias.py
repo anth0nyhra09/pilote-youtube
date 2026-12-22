@@ -225,6 +225,13 @@ def _nomme(mots: list[str], texte: str) -> bool:
     return len(mots) > 1 and len(soude) >= 6 and any(p.startswith(soude) for p in presents)
 
 
+_HOMONYMES_CHOCOLAT = re.compile(r"footit|clown|cirque|circus|cimetiere|charles gir|chocolat dansant")
+
+
+def _plat_homonyme(t: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFD", (t or "").lower()) if unicodedata.category(c) != "Mn")
+
+
 def pertinent(texte: str, requete: str, ancre: str = "", principal: str | None = None) -> bool:
     """Le fichier (titre, description, catégories, auteur) nomme-t-il un nom propre de la requête ou le sujet ?
     11/12 (audit) : un seul mot commun suffisait (« Seneca Lake…, Geneva, New York » passait pour Sissi via « Geneva »,
@@ -252,6 +259,12 @@ def pertinent(texte: str, requete: str, ancre: str = "", principal: str | None =
     polaire = r"(?i)antarcti|terre ad[eé]lie|penguin|manchot"
     if re.search(polaire, texte or "") and not re.search(polaire, f"{requete} {ancre}"):
         return False
+    # 22/12 (longue Chocolat) : Wikimedia confondait l'aliment avec le clown « Chocolat » (affiches de cirque,
+    # croquis caricaturaux) et une tombe : homonymes écartés sauf si le sujet les demande
+    if "chocolat" in _plat_homonyme(f"{requete} {ancre}"):
+        intrus = _HOMONYMES_CHOCOLAT.search(_plat_homonyme(texte))
+        if intrus and intrus.group(0) not in _plat_homonyme(f"{requete} {ancre}"):
+            return False
     sujet = {m for n in noms for m in n}
     propres = " ".join(w for w in re.findall(r"[^\W\d_][\w'’-]*", requete or "") if w[0].isupper())
     reperes = precis(_mots(propres)) | sujet or precis(_mots(requete))

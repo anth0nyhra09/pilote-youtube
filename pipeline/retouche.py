@@ -453,8 +453,11 @@ def apercu(texte: str, racine: Path) -> int:
     total = round(montage.duree(mp4), 3)
     dest = DATA / "controle_claude" / f"apercu_{vid}"
     dest.mkdir(parents=True, exist_ok=True)
-    montage.planche_video(mp4, total, dest / "planche.jpg")
-    montage.planche_complete(mp4, total, dest / "planche_complete.jpg")  # 09/12 : toutes les images, pas seulement 6
     plans = json.loads((origine / "montage_final.json").read_text(encoding="utf-8"))["plans"]
+    if plans and "chapitre" in plans[0]:  # 22/12 : longue = une image par plan
+        montage.planche_plans(mp4, plans, total, dest)
+    else:
+        montage.planche_video(mp4, total, dest / "planche.jpg")
+        montage.planche_complete(mp4, total, dest / "planche_complete.jpg")  # 09/12 : toutes les images, pas seulement 6
     (dest / "plans.json").write_text(json.dumps(plans, ensure_ascii=False, indent=1), encoding="utf-8")
     return 0
