@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-22 19:10",
+  "date": "2026-12-22 19:12",
   "jeton_github": true,
   "catalogue_github": [
     "HTTP 200 text/plain https://models.github.ai/catalog/models 'OK\\r\\n'",
@@ -7,37 +7,41 @@
   ],
   "essais": {
     "gemma-4-31b-it": {
-      "etat": "échec : gemma-4-31b-it : pas de réponse après plusieurs essais",
-      "secondes": 211.0
+      "etat": "ok",
+      "secondes": 36.2,
+      "reponse": "{'verdict': 'faux', 'correction': \"La tour Eiffel a été inaugurée en 1889 pour l'Exposition universelle de Paris.\"}"
     },
     "gemma-4-26b-a4b-it": {
       "etat": "ok",
-      "secondes": 7.5,
+      "secondes": 12.4,
       "reponse": "{'verdict': 'faux', 'correction': \"La tour Eiffel a été inaugurée en 1889 pour l'Exposition universelle de Paris.\"}"
     },
     "github:openai/gpt-4.1": {
       "etat": "échec : réponse illisible (text/plain, https://models.github.ai/inference/chat/completions) : 'OK\\r\\n'",
-      "secondes": 0.2
+      "secondes": 0.1
     },
     "github:openai/gpt-4.1-mini": {
       "etat": "échec : réponse illisible (text/plain, https://models.github.ai/inference/chat/completions) : 'OK\\r\\n'",
-      "secondes": 0.2
+      "secondes": 0.1
     },
     "github:openai/gpt-5-mini": {
       "etat": "échec : réponse illisible (text/plain, https://models.github.ai/inference/chat/completions) : 'OK\\r\\n'",
-      "secondes": 0.2
+      "secondes": 0.0
     },
     "github:meta/llama-4-maverick-17b-128e-instruct-fp8": {
       "etat": "échec : réponse illisible (text/plain, https://models.github.ai/inference/chat/completions) : 'OK\\r\\n'",
-      "secondes": 0.2
+      "secondes": 0.1
     },
     "mistral:mistral-large-latest": {
       "etat": "échec : mistral:mistral-large-latest indisponible (HTTP 403)",
-      "secondes": 0.3
+      "secondes": 0.2
     },
-    "groq:llama-3.3-70b-versatile": {
-      "etat": "échec : groq:llama-3.3-70b-versatile indisponible (HTTP 404)",
-      "secondes": 0.1
+    "groq:openai/gpt-oss-120b": {
+      "etat": "ok",
+      "secondes": 1.8,
+      "reponse": "{'verdict': 'faux', 'correction': \"La tour Eiffel a été inaugurée en 1889 pour l'Exposition universelle de Paris.\"}",
+      "fort_valide": false,
+      "reponse_concorde": "{'verdict': 'faux', 'correction': 'Le Concorde a transporté des passagers pendant près de vingt‑sept ans, de 1976 à 2003.'}"
     }
   },
   "cles_externes": {
