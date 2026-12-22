@@ -4982,17 +4982,16 @@
     "duree": 31.249,
     "plans": 13,
     "titre": "Avec du chocolat, on achetait un lapin 🍫",
-    "video_id": "WqJueHVHIos",
-    "url": "https://youtube.com/shorts/WqJueHVHIos",
+    "video_id": "9DU4ctNKOIc",
+    "url": "https://youtube.com/shorts/9DU4ctNKOIc",
     "heure_prevue": "2026-12-22T17:30:00Z",
     "controle_claude": {
       "etat": "en_attente",
       "motifs": [
-        "plan B (modèles légers) : relecture de Claude obligatoire",
-        "texte fourni par Claude : relecture"
+        "vidéo retouchée : nouvelle relecture obligatoire"
       ],
-      "dossier": "data/controle_claude/WqJueHVHIos",
-      "depuis": "2026-12-22T12:32:46Z"
+      "dossier": "data/controle_claude/9DU4ctNKOIc",
+      "depuis": "2026-12-22T13:08:10Z"
     },
     "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nCombien de fèves pour une dinde ?",
     "temps_s": 460,
@@ -5002,6 +5001,16 @@
       "gemini-2.5-flash-preview-tts": 1,
       "gemini-3-flash-preview": 5,
       "gemini-3.5-flash-lite": 6
-    }
+    },
+    "retouchee_de": "WqJueHVHIos",
+    "video_origine": "WqJueHVHIos",
+    "retouches": [
+      "plan 4 (plans 4) : cocoa beans",
+      "plan 8 (plans 8) : Meleagris gallopavo",
+      "plan 12 (plans 12) : chocolate bar",
+      "plan 13 (plans 13) : Fry chocolate advertisement",
+      "plan 14 (plans 14) : chocolate mould"
+    ],
+    "dossier_avance": "data/controle_claude/9DU4ctNKOIc"
   }
 ]
