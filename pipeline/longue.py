@@ -1187,8 +1187,8 @@ class PiloteLong(Pilote):
                 dernier = t
         audio = montage_long.mixer_long(v["wav"], pistes, espaces, total, self.L["musique_sous_voix_db"],
                                         self.dossier / "mix.wav")
-        self._sauve("montage_final", [{k: (str(v) if isinstance(v, Path) else v) for k, v in p.items()}
-                                      for p in plans])  # 22/12 : après réparation aussi (retoucher d'une longue)
+        # 22/12 : après réparation aussi (retoucher d'une longue) ; default=str : des chemins sont imbriqués
+        self._sauve("montage_final", json.loads(json.dumps(plans, ensure_ascii=False, default=str)))
         corps = montage_long.rendre_corps(plans, debuts_ch, total, self.dossier)
         video = montage_long.finaliser(corps, audio, ass, total, self.dossier)
         return video, total, chapitres, srt
