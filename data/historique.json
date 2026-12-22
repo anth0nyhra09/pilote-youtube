@@ -4962,7 +4962,7 @@
     "type": "short",
     "date": "2026-12-22",
     "heure": "13:25",
-    "statut": "programmee",
+    "statut": "publiee",
     "jour_utc": "2026-12-22",
     "pour": "2026-12-22",
     "format": "fait_choc",
@@ -4994,7 +4994,6 @@
       "decide_le": "2026-12-22T13:23:50Z",
       "note": "22/12 : Short Chocolat (plan B). Planche complète vue ; 5 plans remplacés (faux manuscrit, chocolat à la place de la dinde, rue hors sujet, moules à tartelettes). 1er contrôle : corrigée."
     },
-    "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nCombien de fèves pour une dinde ?",
     "temps_s": 460,
     "neurones": 2368,
     "appels_llm": 11,
