@@ -327,3 +327,6 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 
 ## 22/12/2026 (18 h) — Contrôle programmé : Short (9DU4ctNKOIc, 18 h 30) et longue (cFPVvJVcEcM, sortie) du jour prêts
 - 1er contrôle : longue : corrigée dans le code (la retouche gardait les crédits des images retirées et pouvait perdre les neufs à la coupe des 4 900 octets → `retouche.credits_retouches`, `tests/test_retouche.py`). En ligne : images bonnes, crédits en trop laissés au commentaire.
+
+## 22/12/2026 (19 h) — Anthony : « go installer les nouvelles clés »
+- Aucune clé posée (outil `secours`, 19 h 05). Cerebras écarté (carte exigée). Modèle Groq arrêté le 16/08 (`llama-3.3-70b-versatile`) remplacé par `openai/gpt-oss-120b` dans `config.yaml`. Reste : Anthony colle `MISTRAL_API_KEY` (+ `GROQ_API_KEY`), puis `secours` → `forts_externes`.

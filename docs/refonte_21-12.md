@@ -38,7 +38,8 @@ Un Short coûte 5-8 appels Gemini forts (≈ 44 au pire), une longue 22-28 (≈ 
 
 ## Clés externes (Anthony, quand il voudra) — à garder en tête
 1. Créer un compte gratuit **Mistral** (console.mistral.ai, offre « Experiment », sans carte, vérification par téléphone) → clé API →
-   secret GitHub `MISTRAL_API_KEY` (dépôt → Settings → Secrets and variables → Actions). Facultatif : `CEREBRAS_API_KEY`, `GROQ_API_KEY`.
+   secret GitHub `MISTRAL_API_KEY` (dépôt → Settings → Secrets and variables → Actions). Facultatif : `GROQ_API_KEY` (console.groq.com).
+   Cerebras : ne plus le demander, une carte est exigée (constaté le 22/12 sur des sites tiers).
    Jamais de carte bancaire ; si le site en demande une, s'arrêter.
 2. Ensuite (Claude, au contrôle suivant) : lancer l'outil `secours`, lire `data/modeles_secours.json` (`cles_externes`, `fort_valide`),
    inscrire seulement les modèles VALIDÉS dans `config.yaml → modeles.forts_externes`, test, journal.

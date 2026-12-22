@@ -14,7 +14,7 @@ renvoient aux anciennes directives citées dans le code et le journal.
 - **YouTube seul. 100 % gratuit** : aucun service payant, aucune carte bancaire, jamais de facturation.
 - Secrets : ne jamais lire, afficher ni écrire une clé (Anthony les colle). Pas de CAPTCHA.
 - **À garder en tête (Anthony, 21/12 : « nous ferons l'installation des clés plus tard »)** : poser `MISTRAL_API_KEY` (facultatif
-  `CEREBRAS_API_KEY`, `GROQ_API_KEY`) comme secrets GitHub ; ensuite outil `secours` → `modeles.forts_externes` (`docs/refonte_21-12.md`).
+  `GROQ_API_KEY`) comme secrets GitHub ; **pas Cerebras** (carte exigée, constaté le 22/12) ; ensuite outil `secours` → `modeles.forts_externes` (`docs/refonte_21-12.md`).
 
 ## Comment ça tourne
 - Sorties : **1 Short par jour à 18 h 30**, **longue mardi, jeudi, samedi à 17 h 30**. Une semaine d'avance visée (d13) avec le « rab ».

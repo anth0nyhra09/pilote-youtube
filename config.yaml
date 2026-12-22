@@ -405,7 +405,7 @@ modeles:
   # `externes` = secours des agents simples (jamais un agent fort ni image/son/vidéo). `forts_externes` = modèles que l'outil
   # « secours » a VALIDÉS (2 vérifications de faits justes, data/modeles_secours.json) : ils servent aussi les agents forts,
   # avant les « lite » et sans relecture de Claude. Vide tant qu'aucune clé n'a été testée.
-  externes: ["mistral:mistral-large-latest", "cerebras:gpt-oss-120b", "groq:llama-3.3-70b-versatile"]
+  externes: ["mistral:mistral-large-latest", "cerebras:gpt-oss-120b", "groq:openai/gpt-oss-120b"]
   forts_externes: []
   # Seuls les ÉCRIVAINS peuvent passer d'abord par un modèle de `forts_externes` (ménage 8 à 25 appels Gemini forts par longue) ;
   # vérificateur, contrôles et agents qui regardent une image restent sur Gemini fort (audit 21/12).
