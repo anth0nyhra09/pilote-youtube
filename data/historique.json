@@ -4823,7 +4823,7 @@
     "type": "longue",
     "date": "2026-12-22",
     "heure": "11:15",
-    "statut": "fabriquee",
+    "statut": "programmee",
     "jour_utc": "2026-12-22",
     "pour": "2026-12-22",
     "format": "fait_choc",
@@ -4919,12 +4919,14 @@
     "hashtag": "#FaitsCachesChocolat",
     "heure_prevue": "2026-12-22T16:30:00Z",
     "controle_claude": {
-      "etat": "en_attente",
+      "etat": "valide",
       "motifs": [
         "vidéo retouchée : nouvelle relecture obligatoire"
       ],
       "dossier": "data/controle_claude/cFPVvJVcEcM",
-      "depuis": "2026-12-22T12:44:45Z"
+      "depuis": "2026-12-22T12:44:45Z",
+      "decide_le": "2026-12-22T12:48:11Z",
+      "note": "22/12 : longue Chocolat (plan B, texte de Claude, Wikipédia FR+EN). 113 plans vus un par un : 13 hors sujet (clown « Chocolat », soldats, mauvais peuple) remplacés ; miniature remplacée. 1er contrôle : corrigée (homonyme Wikimedia → filtre medias + planche par plan)."
     },
     "miniature": true,
     "sous_titres": true,
@@ -4954,7 +4956,8 @@
       "plan 101 (plans 101) : chocolate mould",
       "plan 109 (plans 109) : dark chocolate"
     ],
-    "dossier_avance": "data/controle_claude/cFPVvJVcEcM"
+    "dossier_avance": "data/controle_claude/cFPVvJVcEcM",
+    "publication": "2026-12-22T16:30:00Z"
   },
   {
     "type": "short",
