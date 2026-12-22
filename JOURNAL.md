@@ -322,3 +322,5 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 - Correctif : `script_claude` pour la longue (+ modèles légers, relecture obligatoire, titre/description fixés), `tests/test_plan_b_longue.py`. Longue et Short Chocolat écrits (Wikipédia FR + EN) et relancés.
 - d33 suite : longue bloquée → privée pour Claude ; `retoucher plan=N` marche aussi sur les longues (fabriquées à partir de maintenant). Tests `test_doublons` et `test_sujet_force` isolés des données vivantes.
 - 22/12 après-midi : Short Chocolat (WqJueHVHIos) envoyé mais historique perdu (push refusé, `git rebase --abort` arrêtait la boucle sous `bash -e`) → workflows corrigés, `tests/test_push_workflows.py`, entrée réinscrite depuis le log.
+- 22/12 14 h : longue Chocolat (cFPVvJVcEcM, 17 h 30) et Short Chocolat (9DU4ctNKOIc, 18 h 30) validés et programmés.
+- 1er contrôle : longue : corrigée (Wikimedia confondait avec le clown « Chocolat » → filtre d'homonymes + planche d'une image par plan) ; Short : corrigée (5 images hors sujet).
