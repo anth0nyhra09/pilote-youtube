@@ -5,6 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 os.environ["GROQ_API_KEY"] = "test"
+os.environ["GEMINI_API_KEY"] = "test"  # aucun appel réseau ; la CI tourne sans clé
 from pipeline.config import Compteur, load_config  # noqa: E402
 from pipeline.gemini import Gemini  # noqa: E402
 
