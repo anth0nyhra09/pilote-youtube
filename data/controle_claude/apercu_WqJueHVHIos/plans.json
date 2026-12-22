@@ -1,0 +1,138 @@
+[
+ {
+  "debut": 0.0,
+  "image": "None",
+  "mouvement": "zoom_avant",
+  "transition": "cut",
+  "sfx": "impact",
+  "fin": 1.4
+ },
+ {
+  "debut": 1.4,
+  "image": "None",
+  "mouvement": "punch",
+  "transition": "cut",
+  "sfx": "aucun",
+  "fin": 3.32
+ },
+ {
+  "debut": 3.32,
+  "image": "1",
+  "mouvement": "punch",
+  "transition": "cut",
+  "sfx": "impact",
+  "fin": 4.38
+ },
+ {
+  "debut": 4.38,
+  "image": "2",
+  "mouvement": "derive",
+  "transition": "cut",
+  "sfx": "aucun",
+  "fin": 7.06
+ },
+ {
+  "debut": 7.06,
+  "image": "3",
+  "mouvement": "pan_gauche",
+  "transition": "cut",
+  "sfx": "aucun",
+  "fin": 8.66
+ },
+ {
+  "debut": 8.66,
+  "image": "3",
+  "mouvement": "punch",
+  "transition": "cut",
+  "sfx": "aucun",
+  "fin": 10.26
+ },
+ {
+  "debut": 10.26,
+  "image": "4",
+  "mouvement": "zoom_avant",
+  "transition": "cut",
+  "sfx": "aucun",
+  "fin": 11.44
+ },
+ {
+  "debut": 11.44,
+  "image": "5",
+  "mouvement": "punch",
+  "transition": "cut",
+  "sfx": "impact",
+  "fin": 12.76
+ },
+ {
+  "debut": 12.76,
+  "image": "6",
+  "mouvement": "lent_avant",
+  "transition": "cut",
+  "sfx": "aucun",
+  "fin": 15.12
+ },
+ {
+  "debut": 15.12,
+  "image": "7",
+  "mouvement": "pan_droite",
+  "transition": "cut",
+  "sfx": "aucun",
+  "fin": 16.44
+ },
+ {
+  "debut": 16.44,
+  "image": "8",
+  "mouvement": "zoom_avant",
+  "transition": "cut",
+  "sfx": "aucun",
+  "fin": 19.06
+ },
+ {
+  "debut": 19.06,
+  "image": "9",
+  "mouvement": "secousse",
+  "transition": "cut",
+  "sfx": "riser",
+  "fin": 21.9
+ },
+ {
+  "debut": 21.9,
+  "image": "11",
+  "mouvement": "pan_gauche",
+  "transition": "cut",
+  "sfx": "aucun",
+  "fin": 23.14
+ },
+ {
+  "debut": 23.14,
+  "image": "12",
+  "mouvement": "zoom_avant",
+  "transition": "cut",
+  "sfx": "impact",
+  "fin": 25.5
+ },
+ {
+  "debut": 25.5,
+  "image": "13",
+  "mouvement": "lent_avant",
+  "transition": "cut",
+  "sfx": "aucun",
+  "fin": 26.62
+ },
+ {
+  "debut": 26.62,
+  "image": "14",
+  "mouvement": "punch",
+  "transition": "cut",
+  "sfx": "aucun",
+  "fin": 28.84
+ },
+ {
+  "debut": 28.84,
+  "image": "15",
+  "mouvement": "zoom_avant",
+  "transition": "cut",
+  "sfx": "aucun",
+  "fin": 31.249388
+ }
+]
