@@ -127,6 +127,14 @@ txt, envois = essai([R(400, text="response_format unsupported"), ok])
 assert "response_format" not in envois[1], "JSON forcé non retiré"
 txt, envois = essai([R(429, headers={"retry-after": "3"}), ok])
 assert txt == '{"a": 1}' and len(envois) == 2
+# 22/12 : clés posées, Mistral répondait 403 sans qu'on sache pourquoi (le message du fournisseur était jeté)
+os.environ["MISTRAL_API_KEY"] = "cle-secrete-ABCDEF0123456789"
+try:
+    essai([R(403, text='{"message":"Subscription inactive","key":"cle-secrete-ABCDEF0123456789","x":"sk-zzzzzzzzzzzzzzzzzzzz"}')])
+    raise SystemExit("HTTP 403 accepté")
+except QuotaEpuise as e:
+    assert "Subscription inactive" in str(e) and "ABCDEF" not in str(e) and "zzzz" not in str(e), e
+os.environ["MISTRAL_API_KEY"] = "m"
 for code in (429, 401, 404):
     try:
         essai([R(code)])

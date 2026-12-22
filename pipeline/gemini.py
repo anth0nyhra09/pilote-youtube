@@ -390,7 +390,9 @@ class Gemini:
                     raise RuntimeError("réponse vide")
                 return txt
             if r.status_code in (401, 402, 403, 404):
-                raise QuotaEpuise(f"{model} indisponible (HTTP {r.status_code})")
+                # 22/12 : le motif du fournisseur, sans rien qui ressemble à une clé (il finit dans un fichier du dépôt)
+                motif = re.sub(r"[A-Za-z0-9_\-]{16,}", "…", str(r.text or "").replace(cle, "…"))
+                raise QuotaEpuise(f"{model} indisponible (HTTP {r.status_code}) {' '.join(motif.split())[:100]}".rstrip())
             if r.status_code == 400 and json_mode and "response_format" in body:
                 body.pop("response_format")  # modèle sans mode JSON forcé : la consigne du message suffit
                 continue
