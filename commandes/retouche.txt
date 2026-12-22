@@ -1,4 +1,16 @@
-apercu=1
 video=CX9sPWLJXUI
 run=51031604411
 artefact=video-188
+plan=35! | Codex Tudela cacao | 1 | cacao
+plan=44! | cacao pods tree | 1 | cacao
+plan=53! | chocolate squares dark | 1 | chocolate
+plan=57! | cocoa press | 1 | cocoa
+plan=67! | conche chocolate | 1 | conche
+plan=70! | chocolate factory workers | 1 | chocolate
+plan=71! | cocoa beans drying | 1 | cocoa
+plan=72! | cocoa beans sacks | 1 | cocoa
+plan=86! | roasted cocoa beans | 1 | cocoa
+plan=94! | chocolate tempering marble | 1 | chocolate
+plan=100! | chocolate bloom | 1 | chocolate
+plan=101! | chocolate mould | 1 | chocolate
+plan=109! | chocolate pieces | 1 | chocolate
