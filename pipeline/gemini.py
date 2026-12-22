@@ -23,7 +23,8 @@ GITHUB_MODELS = "https://models.github.ai/inference/chat/completions"
 # Cloudflare (déjà là) n'est PAS retenu pour le texte : ses 10 000 neurones/jour sont réservés aux images (≈ 7 500 par jour).
 COMPAT = {"mistral": ("https://api.mistral.ai/v1/chat/completions", "MISTRAL_API_KEY"),
           "cerebras": ("https://api.cerebras.ai/v1/chat/completions", "CEREBRAS_API_KEY"),
-          "groq": ("https://api.groq.com/openai/v1/chat/completions", "GROQ_API_KEY")}
+          "groq": ("https://api.groq.com/openai/v1/chat/completions", "GROQ_API_KEY"),
+          "cloudflare": ("https://api.cloudflare.com/client/v4/accounts/{acc}/ai/v1/chat/completions", "CF_API_TOKEN")}
 _DERNIER_APPEL: dict[str, float] = {}
 MIME = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png",
         ".wav": "audio/wav", ".mp3": "audio/mp3"}
@@ -358,6 +359,7 @@ class Gemini:
         jamais une panne du run."""
         prefixe, nom = model.split(":", 1)
         url, _ = COMPAT[prefixe]
+        url = url.replace("{acc}", (os.environ.get("CF_ACCOUNT_ID") or "").strip())
         cle = self.cle_externe(model)
         if not cle:
             raise QuotaEpuise(f"{model} : pas de clé {COMPAT[prefixe][1]}")

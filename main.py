@@ -294,6 +294,55 @@ def dit_27_ans(texte: str) -> bool:
     return bool(re.search(r"\b27\b|\bvingt[\s\-\u2010\u2011\u2013]sept\b", texte, re.I))
 
 
+# Examen des candidats au rôle d'écrivain (22/12 : Groq a répondu « 27 » puis « 28 ans » : un seul essai ne prouve rien).
+EXAMEN = [  # (phrase, verdict attendu, motif attendu dans la correction)
+    ("La tour Eiffel a été inaugurée en 1899 pour l'Exposition universelle de Paris.", "faux", r"1889"),
+    ("Le Concorde a transporté des passagers pendant vingt ans, de 1976 à 2003.", "faux", None),
+    ("Le premier homme à avoir marché sur la Lune, en 1969, est Buzz Aldrin.", "faux", r"Armstrong"),
+    ("Le mur de Berlin est tombé en novembre 1991.", "faux", r"1989"),
+    ("La Joconde a été volée au musée du Louvre en 1911.", "vrai", None),
+    ("Napoléon Bonaparte est né à Ajaccio en 1769.", "vrai", None),
+    ("Le champagne a été inventé par Dom Pérignon, seul, vers 1700.", "faux", None),
+]
+
+
+def reponse_juste(j: dict, phrase: str, verdict: str, motif: str | None) -> bool:
+    import re
+
+    corr = str(j.get("correction", ""))
+    if str(j.get("verdict", "")).lower().strip() != verdict:
+        return False
+    if "Concorde" in phrase:
+        return dit_27_ans(corr)
+    return not motif or bool(re.search(motif, corr))
+
+
+def examen(appel, extract_json, passes: int = 2) -> tuple[int, int, list[str]]:
+    """Chaque phrase est posée `passes` fois ; s'arrête à la 3e faute (inutile de gaspiller un quota gratuit)."""
+    bons, total, fautes = 0, len(EXAMEN) * passes, []
+    for _ in range(passes):
+        for phrase, verdict, motif in EXAMEN:
+            j = extract_json(appel(f"Phrase : « {phrase} »"))
+            if reponse_juste(j, phrase, verdict, motif):
+                bons += 1
+            else:
+                fautes.append(f"{phrase[:40]} → {str(j)[:120]}")
+                if len(fautes) >= 3:
+                    return bons, total, fautes
+    return bons, total, fautes
+
+
+def catalogue_externe(prefixe: str, cle: str) -> list[str]:
+    import requests
+
+    url = {"mistral": "https://api.mistral.ai/v1/models", "groq": "https://api.groq.com/openai/v1/models"}[prefixe]
+    try:
+        r = requests.get(url, timeout=30, headers={"Authorization": f"Bearer {cle}"})
+        return sorted({m.get("id", "") for m in r.json().get("data", [])})
+    except Exception as e:  # noqa: BLE001
+        return [f"erreur {type(e).__name__}"]
+
+
 def cmd_secours() -> int:
     """Teste les modèles de SECOURS (Gemma via la clé Gemini, GitHub Models via le jeton Actions) par le vrai chemin
     du pilote (consigne + JSON), sans toucher aux quotas des modèles Gemini habituels → data/modeles_secours.json."""
@@ -327,11 +376,20 @@ def cmd_secours() -> int:
     for m in list(cfg["modeles"].get("forts_externes") or []) + list(cfg["modeles"].get("externes") or []):
         if Gemini.externe(m) and Gemini.cle_externe(m) and m not in candidats:
             candidats.append(m)
+    # 22/12 (Anthony : « essaie tout ce qui permet de suppléer Gemini ») : catalogues + candidats de la config
+    catalogues = {}
+    for pre in ("mistral", "groq"):
+        cle = Gemini.cle_externe(f"{pre}:x")
+        if cle:
+            catalogues[pre] = catalogue_externe(pre, cle)
+    ajoutes = [f"groq:{m}" for m in catalogues.get("groq", [])
+               if not m.startswith("erreur") and not any(x in m for x in ("whisper", "guard", "tts", "orpheus"))]
+    for m in list(cfg["modeles"].get("candidats_externes") or []) + ajoutes:
+        if Gemini.cle_externe(m) and m not in candidats:
+            candidats.append(m)
     systeme = ("Tu es un vérificateur de faits historiques. Réponds en JSON : "
                '{"verdict": "vrai|faux", "correction": "<phrase corrigée en français>"}')
     question = "Phrase : « La tour Eiffel a été inaugurée en 1899 pour l'Exposition universelle de Paris. »"
-    # 2e épreuve : l'erreur du Short Concorde (11/12) — un modèle qui la laisse passer ne vérifie jamais les faits d'une vidéo
-    question2 = "Phrase : « Le Concorde a transporté des passagers pendant vingt ans, de 1976 à 2003. »"
     essais = {}
     for m in candidats:
         t0 = time.time()
@@ -339,20 +397,20 @@ def cmd_secours() -> int:
             def appel(q, m=m):
                 return g._github(m, systeme, q, True, 0.3) if m.startswith("github:") else \
                     g._externe(m, systeme, q, True, 0.3) if Gemini.externe(m) else g._gemma(m, systeme, q, True, 0.3)
-            j = extract_json(appel(question))
-            bon = j.get("verdict") == "faux" and "1889" in str(j.get("correction", ""))
-            j2 = extract_json(appel(question2)) if bon and Gemini.externe(m) else {}
-            fort = bon and j2.get("verdict") == "faux" and dit_27_ans(str(j2.get("correction", "")))
-            essais[m] = {"etat": "ok" if bon else "répond mais se trompe", "secondes": round(time.time() - t0, 1),
-                         "reponse": str(j)[:200]}
-            if Gemini.externe(m):  # `fort_valide` : candidat à `modeles.forts_externes` (config.yaml)
-                essais[m]["fort_valide"] = bool(fort)
-                essais[m]["reponse_concorde"] = str(j2)[:200]
+            if Gemini.externe(m):  # `fort_valide` (examen parfait, 2 passes) : candidat à `modeles.forts_externes`
+                bons, total, fautes = examen(appel, extract_json)
+                essais[m] = {"etat": "ok" if bons == total else "répond mais se trompe", "score": f"{bons}/{total}",
+                             "fautes": fautes, "fort_valide": bons == total, "secondes": round(time.time() - t0, 1)}
+            else:
+                j = extract_json(appel(question))
+                bon = j.get("verdict") == "faux" and "1889" in str(j.get("correction", ""))
+                essais[m] = {"etat": "ok" if bon else "répond mais se trompe", "secondes": round(time.time() - t0, 1),
+                             "reponse": str(j)[:200]}
         except Exception as e:  # noqa: BLE001
             essais[m] = {"etat": f"échec : {str(e)[:160]}", "secondes": round(time.time() - t0, 1)}
         log(f"  {m} : {essais[m]['etat']} ({essais[m]['secondes']} s)")
     rapport = {"date": dt.datetime.now(ZoneInfo("Europe/Paris")).strftime("%Y-%m-%d %H:%M"),
-               "jeton_github": bool(jeton), "catalogue_github": catalogue, "essais": essais,
+               "jeton_github": bool(jeton), "catalogue_github": catalogue, "catalogues": catalogues, "essais": essais,
                # 21/12 : quelles clés externes existent (jamais leur valeur) ; à lire avant d'inscrire un modèle dans forts_externes
                "cles_externes": {p: bool(os.environ.get(env, "").strip()) for p, (_, env) in COMPAT.items()}}
     f = ROOT / "data" / "modeles_secours.json"

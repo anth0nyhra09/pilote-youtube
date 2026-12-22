@@ -407,6 +407,21 @@ modeles:
   # avant les « lite » et sans relecture de Claude. Vide tant qu'aucune clé n'a été testée.
   externes: ["mistral:mistral-large-latest", "cerebras:gpt-oss-120b", "groq:openai/gpt-oss-120b"]
   forts_externes: []
+  # 22/12 : examinés par l'outil « secours » (jamais utilisés en production tant qu'ils ne sont pas dans les listes ci-dessus)
+  candidats_externes:
+    - "mistral:mistral-small-latest"
+    - "mistral:mistral-medium-latest"
+    - "mistral:magistral-small-latest"
+    - "mistral:open-mistral-nemo"
+    - "mistral:ministral-8b-latest"
+    - "mistral:codestral-latest"
+    - "cloudflare:@cf/openai/gpt-oss-120b"
+    - "cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+    - "cloudflare:@cf/mistralai/mistral-small-3.1-24b-instruct"
+    - "cloudflare:@cf/qwen/qwen3.8-27b"
+    - "cloudflare:@cf/nvidia/nemotron-3-120b-a12b"
+    - "cloudflare:@cf/google/gemma-4-26b-a4b-it"
+    - "cloudflare:@cf/zai-org/glm-4.7-flash"
   # Seuls les ÉCRIVAINS peuvent passer d'abord par un modèle de `forts_externes` (ménage 8 à 25 appels Gemini forts par longue) ;
   # vérificateur, contrôles et agents qui regardent une image restent sur Gemini fort (audit 21/12).
   agents_ecrivains: [architecte, scenariste, redacteur]
