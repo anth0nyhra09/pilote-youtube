@@ -8,7 +8,7 @@ import shutil
 import time
 from pathlib import Path
 
-from . import montage
+from . import montage, montage_long
 from .config import FONTS
 
 FPS, W, H = montage.FPS, montage.W, montage.H
@@ -30,9 +30,9 @@ def chercher_images(chercher, requete: str, ancre: str, rang: int) -> list[dict]
     return trouves
 
 
-def plan_a_la_capture(plans: list[dict], total: float, n: int) -> int:
+def plan_a_la_capture(plans: list[dict], total: float, n: int, temps: list[float] | None = None) -> int:
     """Numéro (0, 1, …) du plan affiché à la capture n (1 à 6) de la planche de relecture."""
-    temps = montage.temps_planche(total)
+    temps = temps or montage.temps_planche(total)
     if not 1 <= n <= len(temps):
         raise ValueError(f"capture {n} inconnue (1 à {len(temps)})")
     avant = [k for k, p in enumerate(plans) if p["debut"] <= temps[n - 1]]
@@ -56,7 +56,7 @@ def fenetre(plans: list[dict], k: int, total: float) -> tuple[float, float]:
 
 
 def remplacer_plans(video: Path, ass: Path, plans: list[dict], total: float, remplacements: dict[int, Path],
-                    dossier: Path, dest: Path) -> Path:
+                    dossier: Path, dest: Path, taille: tuple[int, int] = (W, H), barre: bool = True) -> Path:
     """remplacements : numéro de plan → nouvelle image. Sous-titres du plan refaits (mêmes temps), barre de progression
     redessinée (identique : sans effet là où elle existait déjà)."""
     dossier.mkdir(parents=True, exist_ok=True)
@@ -68,13 +68,16 @@ def remplacer_plans(video: Path, ass: Path, plans: list[dict], total: float, rem
     for i, (k, image) in enumerate(sorted(remplacements.items()), start=1):
         t0, t1 = fenetre(plans, k, total)
         n = max(2, round((t1 - t0) * FPS) + 1)
-        clip = montage._rendre_plan(Path(image).resolve(), plans[k]["mouvement"], n, dossier / f"retouche_plan_{k:02d}.mp4")
+        clip = montage._rendre_plan(Path(image).resolve(), plans[k]["mouvement"], n, dossier / f"retouche_plan_{k:02d}.mp4", taille)
         entrees += ["-i", str(clip.resolve())]
         filtres.append(f"[{i}:v]setpts=PTS-STARTPTS+{t0:.3f}/TB,subtitles={ass.name}:fontsdir='{fonts}'[s{i}]")
         filtres.append(f"{courant}[s{i}]overlay=enable='between(t,{t0:.3f},{t1:.3f})':eof_action=pass[o{i}]")
         courant = f"[o{i}]"
-    filtres.append(f"color=c=0xFFD400:s={W}x12:r={FPS}:d={total + 1:.3f}[barre]")
-    filtres.append(f"{courant}[barre]overlay=x='-w+w*t/{total:.3f}':y=0:shortest=1,format=yuv420p[vid]")
+    if barre:  # Short seulement : la longue n'a pas de barre de progression
+        filtres.append(f"color=c=0xFFD400:s={taille[0]}x12:r={FPS}:d={total + 1:.3f}[barre]")
+        filtres.append(f"{courant}[barre]overlay=x='-w+w*t/{total:.3f}':y=0:shortest=1,format=yuv420p[vid]")
+    else:
+        filtres.append(f"{courant}format=yuv420p[vid]")
     montage.run(["ffmpeg", "-y", "-v", "error", *entrees, "-filter_complex", ";".join(filtres), "-map", "[vid]",
                  "-map", "0:a", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-profile:v", "main",
                  "-level", "4.0", "-pix_fmt", "yuv420p", "-r", str(FPS), "-c:a", "copy", "-t", f"{total:.3f}",
@@ -338,9 +341,9 @@ def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, che
         raise FileNotFoundError(f"vidéo {ancien} introuvable dans {racine} (artefact expiré ou mauvais run ?)")
     lire = lambda nom: json.loads((origine / nom).read_text(encoding="utf-8"))  # noqa: E731
     longue = entree.get("type") == "longue"
-    if longue and cmd["remplacements"]:
-        raise ValueError("longue : pas de retouche d'image, seulement couper= ou miniature=")
-    plans = [] if longue else lire("montage_final.json")["plans"]
+    if longue and cmd["remplacements"] and not (origine / "montage_final.json").exists():
+        raise ValueError("longue fabriquée avant le 22/12 : pas de retouche d'image, seulement couper= ou miniature=")
+    plans = [] if longue and not cmd["remplacements"] else lire("montage_final.json")["plans"]
     meta = lire("textes.json")
     if longue and not (origine / "script.json").exists():  # texte repris : la relecture en garde la copie
         script = json.loads((DATA / "controle_claude" / ancien / "voix_off.txt").read_text(encoding="utf-8"))
@@ -362,7 +365,7 @@ def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, che
                 raise ValueError(f"plan {-capture} inconnu (1 à {len(plans)})")
             k = -capture - 1
         else:
-            k = plan_a_la_capture(plans, total, capture)
+            k = plan_a_la_capture(plans, total, capture, montage_long.temps_planche(total) if longue else None)
         if requete.lower().startswith("fichier:"):
             image = Path(requete.split(":", 1)[1].strip())
         else:
@@ -383,8 +386,9 @@ def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, che
 
     neuve = mp4
     if remplacements:
-        neuve = remplacer_plans(mp4, origine / "sous_titres.ass", plans, total, remplacements, travail / "rendu",
-                                travail / "video_retouchee.mp4")
+        neuve = remplacer_plans(mp4, origine / ("habillage.ass" if longue else "sous_titres.ass"), plans, total,
+                                remplacements, travail / "rendu", travail / "video_retouchee.mp4",
+                                *((montage_long.TAILLE, False) if longue else ()))
     attendu = total
     if cmd.get("couper"):
         coupes = intervalles_a_couper(lire("mots.json"), cmd["couper"], total)

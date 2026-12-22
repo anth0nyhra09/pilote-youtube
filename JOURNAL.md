@@ -320,3 +320,4 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 ## 22/12/2026 (11 h) — Anthony : « tous les plans B des Shorts valent pour les longues ; quand je dis vidéo, cela vaut pour tout » (d33)
 - Cause du jour : quotas Gemini « forts » réduits à quelques appels ; la longue Chocolat du matin (29 phrases sur 114 rejetées) les a vidés, et les longues n'avaient pas de plan B.
 - Correctif : `script_claude` pour la longue (+ modèles légers, relecture obligatoire, titre/description fixés), `tests/test_plan_b_longue.py`. Longue et Short Chocolat écrits (Wikipédia FR + EN) et relancés.
+- d33 suite : longue bloquée → privée pour Claude ; `retoucher plan=N` marche aussi sur les longues (fabriquées à partir de maintenant). Tests `test_doublons` et `test_sujet_force` isolés des données vivantes.

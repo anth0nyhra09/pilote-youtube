@@ -149,6 +149,8 @@ class FauxSat:
 
 def tester_satellite() -> None:
     import datetime as dt
+    from pipeline import orchestre
+    orchestre.formats_prioritaires = lambda longue: []  # 22/12 : test isolé des priorités vivantes du bilan
     pub = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=26)).strftime("%Y-%m-%dT%H:%M:%SZ")
     longue = {"type": "longue", "statut": "publiee", "video_id": "L1", "url": "https://youtu.be/L1", "publication": pub,
               "titre": "Le Concorde : l'avion qui allait trop vite", "fiche": {
@@ -170,7 +172,7 @@ def tester_satellite() -> None:
             "style": "pov_immersif", "format": "satellite", "sujet": "Le Concorde : le dernier vol"}
     f = FauxSat(histo + [fait], [dict(bon, sujet="Le Concorde : le prix du billet en 1976")])
     s = f.satellite()
-    assert s["style"] == "avant_apres" and s["satellite_type"] == "complement", s
+    assert s["style"] == "avant_apres" and s["satellite_type"] in f.cfg["satellites"]["types"], s  # 21/12 : « resume » seul
     # 4) 2 satellites ratés pour cette longue → on n'insiste plus
     rate = {"type": "short", "statut": "echec", "satellite_de": "L1"}
     f = FauxSat(histo + [rate, dict(rate)], [dict(bon)])

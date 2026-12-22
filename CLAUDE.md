@@ -66,7 +66,7 @@ renvoient aux anciennes directives citées dans le code et le journal.
 - d16 relecture image par image (`planche.jpg`, `planche_complete.jpg`) et phrase par phrase dès qu'une vidéo est relue : un fait précis par
   phrase, rien d'inventé ; ne « valider » qu'après avoir tout vu ; « OK » à Anthony seulement après.
 - **d31 Corriger d'abord, supprimer en dernier recours, jamais de vidéo gardée en privé** (21/12) : avant tout `refuser`, dans l'ordre :
-  (a) titre/description/crédits : `corriger` (`data/corrections.json`) ; (b) Short : image = `retoucher` (`plan=N`), phrase fausse = `couper=` ;
+  (a) titre/description/crédits : `corriger` (`data/corrections.json`) ; (b) Short et longue : image = `retoucher` (`plan=N`), phrase fausse = `couper=` ;
   (c) texte à refaire : `script_claude` vérifié sur 2 sources + `short forcer` (d23) ; (d) longue : `couper=`, miniature, titre. Supprimer
   seulement si rien ne suffit ; la note dit quel moyen a été essayé. Refuser = SUPPRIMER de YouTube (d12/d17). Un repêchage rend la MÊME
   fabrication : il ne remplace pas une correction. Ne restent en privé que les vidéos du programme d'avance.

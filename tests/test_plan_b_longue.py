@@ -15,3 +15,24 @@ with tempfile.TemporaryDirectory() as d:
 src = (Path(__file__).resolve().parents[1] / "pipeline" / "longue.py").read_text(encoding="utf-8")
 assert src.count('get("script_claude")') >= 2 and "texte fourni par Claude : relecture" in src
 print("OK plan B longue")
+
+# retouche d'une image dans une longue : paysage, sans barre de progression
+import subprocess
+from pipeline import montage, montage_long, retouche
+
+with tempfile.TemporaryDirectory() as d:
+    d = Path(d)
+    w, h = montage_long.TAILLE
+    def ff(*a): subprocess.run(["ffmpeg", "-y", "-v", "error", *a], check=True)
+    ff("-f", "lavfi", "-i", f"color=c=black:s={w}x{h}:r={montage.FPS}:d=4", "-f", "lavfi", "-i", "anullsrc", "-t", "4",
+       "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-c:a", "aac", str(d / "v.mp4"))
+    ff("-f", "lavfi", "-i", "testsrc=s=640x480:d=1", "-frames:v", "1", str(d / "i.png"))
+    ass = montage_long.ecrire_ass([], [], None, 4.0, [], d / "habillage.ass")
+    plans = [{"debut": 0.0, "transition": "cut", "mouvement": "zoom_avant"},
+             {"debut": 2.0, "transition": "cut", "mouvement": "zoom_avant"}]
+    plans = [{**p, "transition": next(iter(montage.TRANSITIONS))} for p in plans]
+    out = retouche.remplacer_plans(d / "v.mp4", ass, plans, 4.0, {1: d / "i.png"}, d / "rendu", d / "o.mp4",
+                                   montage_long.TAILLE, False)
+    infos = montage_long.infos(out)
+    assert (infos["largeur"], infos["hauteur"]) == (w, h) and abs(infos["duree"] - 4) < 0.3
+print("OK retouche longue")

@@ -1187,6 +1187,8 @@ class PiloteLong(Pilote):
                 dernier = t
         audio = montage_long.mixer_long(v["wav"], pistes, espaces, total, self.L["musique_sous_voix_db"],
                                         self.dossier / "mix.wav")
+        self._sauve("montage_final", {"plans": [{**{k: p.get(k) for k in ("debut", "transition", "mouvement", "chapitre")},
+                                                 "image": str(p.get("image") or p.get("fichier"))} for p in plans]})
         corps = montage_long.rendre_corps(plans, debuts_ch, total, self.dossier)
         video = montage_long.finaliser(corps, audio, ass, total, self.dossier)
         return video, total, chapitres, srt
@@ -1534,9 +1536,12 @@ class PiloteLong(Pilote):
                 bloque = exigences.motifs_bloquants(self.cfg, qa, monet, self.faits, longue=True,
                                                     phrases=[p for ch in textes for p in ch], alertes=self.alertes)
                 a_corriger = []
-                if exigences.miniature_seule(bloque) and exigences.confier_a_claude(self.cfg, self.yt):
-                    a_corriger, bloque = [f"miniature à remplacer par Claude : {'; '.join(bloque)}"[:300]], []
-                if (not qa.get("publier", True) or bloque) and not self.essai:
+                refus = bool(bloque) or not qa.get("publier", True)
+                if refus and exigences.confier_a_claude(self.cfg, self.yt):  # 22/12 (d33) : comme un Short, Claude corrige
+                    quoi = "; ".join(bloque + [str(x) for x in qa.get("problemes") or []]) or "avis défavorable"
+                    prefixe = "miniature à remplacer" if exigences.miniature_seule(bloque) else "à corriger"
+                    a_corriger, bloque = [f"{prefixe} par Claude : {quoi}"[:300]], []
+                if (bloque or (not qa.get("publier", True) and not a_corriger)) and not self.essai:
                     entree["statut"] = "bloquee"
                     entree["raison"] = "; ".join(bloque + [str(x) for x in qa.get("problemes") or []])[:300]
                     log(f"  ✋ vidéo bloquée avant l'envoi, non publiée : {entree['raison']}")
