@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-22 19:32",
+  "date": "2026-12-22 19:34",
   "jeton_github": true,
   "catalogue_github": [
     "HTTP 200 text/plain https://models.github.ai/catalog/models 'OK\\r\\n'",
@@ -8,17 +8,17 @@
   "essais": {
     "gemma-4-31b-it": {
       "etat": "ok",
-      "secondes": 37.6,
+      "secondes": 44.0,
       "reponse": "{'verdict': 'faux', 'correction': \"La tour Eiffel a été inaugurée en 1889 pour l'Exposition universelle de Paris.\"}"
     },
     "gemma-4-26b-a4b-it": {
       "etat": "ok",
-      "secondes": 7.2,
+      "secondes": 22.8,
       "reponse": "{'verdict': 'faux', 'correction': \"La tour Eiffel a été inaugurée en 1889 pour l'Exposition universelle de Paris.\"}"
     },
     "github:openai/gpt-4.1": {
       "etat": "échec : réponse illisible (text/plain, https://models.github.ai/inference/chat/completions) : 'OK\\r\\n'",
-      "secondes": 0.2
+      "secondes": 0.1
     },
     "github:openai/gpt-4.1-mini": {
       "etat": "échec : réponse illisible (text/plain, https://models.github.ai/inference/chat/completions) : 'OK\\r\\n'",
@@ -38,10 +38,10 @@
     },
     "groq:openai/gpt-oss-120b": {
       "etat": "ok",
-      "secondes": 1.8,
+      "secondes": 1.9,
       "reponse": "{'verdict': 'faux', 'correction': \"La tour Eiffel a été inaugurée en 1889 pour l'Exposition universelle de Paris.\"}",
       "fort_valide": false,
-      "reponse_concorde": "{'verdict': 'faux', 'correction': 'Le Concorde a transporté des passagers pendant près de vingt‑sept ans, de 1976 à 2003.'}"
+      "reponse_concorde": "{'verdict': 'faux', 'correction': 'Le Concorde a transporté des passagers pendant près de vingt-huit ans, de 1976 à 2003.'}"
     }
   },
   "cles_externes": {
