@@ -4955,8 +4955,8 @@
       "plan 101 (plans 101) : chocolate mould",
       "plan 109 (plans 109) : dark chocolate"
     ],
-    "dossier_avance": "data/controle_claude/cFPVvJVcEcM",
-    "publication": "2026-12-22T16:30:00Z"
+    "publication": "2026-12-22T16:30:00Z",
+    "en_ligne_verifie": true
   },
   {
     "type": "short",
@@ -5011,7 +5011,7 @@
       "plan 13 (plans 13) : Fry chocolate advertisement",
       "plan 14 (plans 14) : chocolate mould"
     ],
-    "dossier_avance": "data/controle_claude/9DU4ctNKOIc",
-    "publication": "2026-12-22T17:30:00Z"
+    "publication": "2026-12-22T17:30:00Z",
+    "en_ligne_verifie": true
   }
 ]
