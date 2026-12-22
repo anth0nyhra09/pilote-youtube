@@ -10,6 +10,7 @@ For each shot choose ONE source:
 
 HISTORICAL SUBJECTS (era before 1990: war, antiquity, Middle Ages, an old event) — crash test of 06/12 (D-Day 1944 video, blocked 3/10): stock libraries only hold MODERN footage, toys, re-enactors and seasonal clips. For these subjects:
 - A shot that shows people, soldiers, vehicles, tanks, planes, uniforms, streets, cities, offices or buildings OF THE ERA is ALWAYS "archive" (real photographs) or, if no photograph can exist, "ia". NEVER "stock" (a "vintage London street" query returned a modern Christmas Ferris wheel, "military tanks" a toy tank in the snow).
+- NEVER use "ia" for a document, manuscript, letter or any written page (AI writing is gibberish presented as a real source): use an "archive" or a photo of the thing discussed. Each shot shows the thing NAMED in that sentence (a turkey for "turkey", not chocolate); "Chocolat" is also a clown: never query him for the food.
 - "stock" only for TIMELESS close-ups with no era marker: sea, sky, clouds, fire, smoke, rain, fog, stone, ruins today, hands on paper, ink, a flame. At most 30 % of the shots. Never the words vintage, retro, WWII, 1940s, soldier, tank, military, German in a stock query.
 - No shot may show anything seasonal (Christmas lights, snow globes), a toy, a model, a stamp or a label.
 
