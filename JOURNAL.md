@@ -316,3 +316,7 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 - Contrôle : Short du jour (Champagne, 4f2oEIv8OfU) déjà relu et validé à 13 h, programmé 18 h 30 ; longue du 22/12 (Coca-Cola) bloquée « aucun modèle fort » (quotas Gemini épuisés : 6 modèles forts sur 7, 50 appels aujourd'hui), le garde-fou de budget (commit 7c40339) l'empêche de repartir, elle reprend demain 9 h 13 aux quotas neufs ; aucune vidéo à repêcher. Tests CI du 13 h 25 : verts. `cles_externes` : vide (clés à poser par Anthony).
 - Pistes virales (décision d'Anthony, 13 h) mises en consigne : `prompts/veilleur.md` (pistes A fait choc du quotidien, B liste « 3 choses », C idée reçue démentie ; accroche 1re seconde, chute à partager, question qui divise) + expérience `pistes_virales` dans `config.yaml` (3 pistes × 3 Shorts, lecture à 24 h).
 - 1er contrôle : Champagne : corrigée (titre de l'agent léger contraire au texte → `titre_youtube` fixé par Claude, déjà au journal de 13 h).
+
+## 22/12/2026 (11 h) — Anthony : « tous les plans B des Shorts valent pour les longues ; quand je dis vidéo, cela vaut pour tout » (d33)
+- Cause du jour : quotas Gemini « forts » réduits à quelques appels ; la longue Chocolat du matin (29 phrases sur 114 rejetées) les a vidés, et les longues n'avaient pas de plan B.
+- Correctif : `script_claude` pour la longue (+ modèles légers, relecture obligatoire, titre/description fixés), `tests/test_plan_b_longue.py`. Longue et Short Chocolat écrits (Wikipédia FR + EN) et relancés.

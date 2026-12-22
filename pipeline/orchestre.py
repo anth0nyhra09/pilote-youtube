@@ -126,8 +126,8 @@ class Pilote:
         if deja:
             log(f"  budget images du jour : {deja:.0f} neurones déjà utilisés, {max(0.0, plafond):.0f} disponibles")
         self.gemini = Gemini(cfg, self.compteur)
-        if self.type_video == "short" and (exigences.depannage(cfg)
-                                           or exigences.plan_b_claude(DATA / "sujets_forces.json")):
+        if exigences.depannage(cfg) or exigences.plan_b_claude(DATA / "sujets_forces.json",
+                                                              type_video=self.type_video):
             self.gemini.depannage = True
             self.gemini.morts.add("gemini-4-hydrogen")  # 14/12 : 2 × 300 s sans réponse, l'heure presse
         self.creneau_courant = 0

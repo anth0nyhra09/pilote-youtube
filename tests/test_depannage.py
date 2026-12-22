@@ -18,7 +18,7 @@ non["modeles"]["depannage"] = (jour - dt.timedelta(days=1)).isoformat()
 m = lambda c, longue: exigences.motifs_retenue(c, jour.isoformat(), {}, {}, {}, longue=longue)
 cas = [("actif le jour dit", exigences.depannage(oui)), ("inactif un autre jour", not exigences.depannage(non)),
        ("Short gardé pour relecture", any("dépannage" in x for x in m(oui, False))),
-       ("longue jamais concernée", not any("dépannage" in x for x in m(oui, True))),
+       ("longue gardée pour relecture aussi (22/12)", any("dépannage" in x for x in m(oui, True))),
        ("hors dépannage : pas de motif", not any("dépannage" in x for x in m(non, False)))]
 for nom, ok in cas:
     print(("✓ " if ok else "✗ ") + nom)

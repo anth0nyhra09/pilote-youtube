@@ -1308,6 +1308,11 @@ class PiloteLong(Pilote):
         except Exception as e:  # noqa: BLE001  (audit 30/11 : titre de secours plutôt que vidéo perdue)
             log(f"  ! community manager impossible ({str(e)[:100]}) : titre provisoire et description minimale")
             t = {}
+        ecrit = sujet.get("script_claude") or {}  # 22/12 : titre et description fixés par Claude, comme pour un Short
+        if str(ecrit.get("titre_youtube") or "").strip():
+            t["titre"] = str(ecrit["titre_youtube"]).strip()
+        if str(ecrit.get("description_youtube") or "").strip():
+            t["description"] = str(ecrit["description_youtube"]).strip()
         titre = re.sub(r"#\w+", "", (t.get("titre") or sujet.get("titre_provisoire") or plan.get("titre_travail", ""))
                        ).strip()[:100]
         titre = casse_titre(titre, [plan.get("titre_travail") or "", str(sujet.get("sujet") or ""),
@@ -1398,6 +1403,12 @@ class PiloteLong(Pilote):
             self._sauve("script", {"chapitres": [{"titre": c.get("titre"), "phrases": t}
                                                  for c, t in zip(deja["plan"].get("chapitres") or [], deja["textes"])]})
             return deja["plan"], deja["textes"]
+        ecrit = sujet.get("script_claude")  # 22/12 : même plan B que le Short (texte écrit et vérifié par Claude)
+        if ecrit:
+            log("  texte fourni par Claude : ni architecte, ni rédacteur, ni vérificateur")
+            plan, textes = self.texte_claude(sujet, ecrit)
+            entree["structure"] = self.structure_choisie["id"]
+            return plan, textes
         with self.etape("3/12 Architecte + rédacteur"):
             plan = self.plan(sujet, analyse)
             entree["structure"] = self.structure_choisie["id"]
@@ -1413,6 +1424,26 @@ class PiloteLong(Pilote):
                 "structure": self.structure_choisie, "cadre": getattr(self, "cadre_txt", ""),
                 "flash": getattr(self, "flash_phrase", None), "apparitions": getattr(self, "apparitions", {}),
                 "poses": getattr(self, "poses_gardien", {}), "faits": self.faits}})
+        return plan, textes
+
+    def texte_claude(self, sujet: dict, ecrit: dict) -> tuple[dict, list[list[str]]]:
+        """Plan B : plan et phrases viennent de `script_claude` ; le code place le Gardien et le flash comme d'habitude."""
+        plan = {k: v for k, v in ecrit.items() if k != "textes"}
+        plan["chapitres"] = [dict(c) for c in ecrit["chapitres"]]
+        textes = [list(ch) for ch in ecrit["textes"]]
+        if len(plan["chapitres"]) != len(textes) or len(textes) < 3 or any(len(ch) < 3 for ch in textes):
+            raise RuntimeError("script_claude de longue incomplet : un texte d'au moins 3 phrases par chapitre")
+        self.structure_choisie = self.structure()
+        self.cadre_txt, self.faits = securite.texte_cadre(sujet), {}
+        abo = max(1, round(len(textes) * 0.35))
+        plan["abonnement_apres_chapitre"] = abo
+        self.apparitions = self.apparitions_gardien(len(textes), abo, True)
+        self.poses_gardien = {i: self.poses_valides(m, None) for i, m in self.apparitions.items()}
+        self._sources_longue(sujet)  # sources gratuites (Wikipédia), utiles à la description
+        textes = self.inserer_flash(textes)
+        self._sauve("plan", plan)
+        self._sauve("script", {"chapitres": [{"titre": c["titre"], "phrases": t}
+                                             for c, t in zip(plan["chapitres"], textes)]})
         return plan, textes
 
     # ------------------------------------------------------------------ lancement
@@ -1527,6 +1558,10 @@ class PiloteLong(Pilote):
                         exigences.motifs_retenue(self.cfg, entree["pour"], qa, monet, self.faits, longue=True,
                                          phrases=[p for ch in textes for p in ch]))
                     motifs += a_corriger + exigences.motifs_lite(self.gemini)
+                    if self.gemini.depannage:
+                        motifs.append("plan B (modèles légers) : relecture de Claude obligatoire")
+                    if sujet.get("script_claude"):
+                        motifs.append("texte fourni par Claude : relecture")
                     if getattr(self, "ia_sur_fait_reel", False):
                         motifs.append(securite.MOTIF_IA_FAIT_REEL)
                     garde = bool(motifs)

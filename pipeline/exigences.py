@@ -172,17 +172,18 @@ def confier_a_claude(cfg: dict | None, yt) -> bool:
                 and (cfg.get("controle_publication") or {}).get("short_bloque_a_corriger"))
 
 
-def plan_b_claude(fichier, jour: dt.date | None = None) -> bool:
+def plan_b_claude(fichier, jour: dt.date | None = None, type_video: str = "short") -> bool:
     """16/12 (Anthony : « même avec des quotas Gemini vides tu trouves un plan B ») : Claude a écrit et vérifié le texte du
     Short (`script_claude` encore valable) → les autres agents peuvent passer en modèles légers, relecture obligatoire."""
     import json
 
     jour = jour or dt.datetime.now(ZoneInfo("Europe/Paris")).date()
     try:
-        s = json.loads(fichier.read_text(encoding="utf-8")).get("short") or {}
+        s = json.loads(fichier.read_text(encoding="utf-8")).get(type_video) or {}
     except (OSError, ValueError, AttributeError):
         return False
-    return bool((s.get("script_claude") or {}).get("phrases")) and str(s.get("jusqu_au") or "") >= jour.isoformat()
+    cle = "textes" if type_video == "longue" else "phrases"  # 22/12 : la longue a le même plan B que le Short
+    return bool((s.get("script_claude") or {}).get(cle)) and str(s.get("jusqu_au") or "") >= jour.isoformat()
 
 
 def motifs_retenue(cfg: dict | None, date_jour: str, qa: dict | None, monet: dict | None, faits: dict | None, *,
@@ -210,7 +211,7 @@ def motifs_retenue(cfg: dict | None, date_jour: str, qa: dict | None, monet: dic
     dates = ctl.get("dates_relecture") or []
     if longue and date_jour in [str(d) for d in dates]:
         motifs.append("relecture demandée avant publication")
-    if not longue and depannage(cfg):
+    if depannage(cfg):
         motifs.append("dépannage (modèles légers) : relecture de Claude obligatoire")
     # 09/12 (Anthony) : AUCUNE vidéo ne sort sans la relecture de Claude (images une par une, voix off phrase par phrase)
     if ctl.get("relecture_claude_toutes"):
