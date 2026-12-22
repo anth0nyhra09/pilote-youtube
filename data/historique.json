@@ -4963,7 +4963,7 @@
     "type": "short",
     "date": "2026-12-22",
     "heure": "13:25",
-    "statut": "fabriquee",
+    "statut": "programmee",
     "jour_utc": "2026-12-22",
     "pour": "2026-12-22",
     "format": "fait_choc",
@@ -4986,12 +4986,14 @@
     "url": "https://youtube.com/shorts/9DU4ctNKOIc",
     "heure_prevue": "2026-12-22T17:30:00Z",
     "controle_claude": {
-      "etat": "en_attente",
+      "etat": "valide",
       "motifs": [
         "vidéo retouchée : nouvelle relecture obligatoire"
       ],
       "dossier": "data/controle_claude/9DU4ctNKOIc",
-      "depuis": "2026-12-22T13:08:10Z"
+      "depuis": "2026-12-22T13:08:10Z",
+      "decide_le": "2026-12-22T13:23:50Z",
+      "note": "22/12 : Short Chocolat (plan B). Planche complète vue ; 5 plans remplacés (faux manuscrit, chocolat à la place de la dinde, rue hors sujet, moules à tartelettes). 1er contrôle : corrigée."
     },
     "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nCombien de fèves pour une dinde ?",
     "temps_s": 460,
@@ -5011,6 +5013,7 @@
       "plan 13 (plans 13) : Fry chocolate advertisement",
       "plan 14 (plans 14) : chocolate mould"
     ],
-    "dossier_avance": "data/controle_claude/9DU4ctNKOIc"
+    "dossier_avance": "data/controle_claude/9DU4ctNKOIc",
+    "publication": "2026-12-22T17:30:00Z"
   }
 ]
