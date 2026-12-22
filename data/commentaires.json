@@ -69,6 +69,22 @@
    "video": "n760rSWOTF4",
    "commentaire": "Malheureusement",
    "raison": "Commentaire vide de sens et trop court."
+  },
+  "UgwgC-iBNzXMV6nnqzV4AaABAg": {
+   "date": "2026-12-22T09:16:09+00:00",
+   "action": "ignorer",
+   "video": "4f2oEIv8OfU",
+   "commentaire": "Et la bulle de l'immobilier tu l'amas supprimée celle là Warren Buffet !?",
+   "raison": "Commentaire hors sujet sans lien avec la vidéo"
+  },
+  "Ugx-gjqnobSbkou7wsN4AaABAg": {
+   "date": "2026-12-22T09:16:09+00:00",
+   "action": "repondre",
+   "video": "M_OcP5M1Tj4",
+   "commentaire": "Pq avoir stoppé la production ?!",
+   "raison": "Réponse simple et factuelle sur l'arrêt de la production",
+   "texte": "Les normes de sécurité et les standards ont évolué.",
+   "reponse_id": "Ugx-gjqnobSbkou7wsN4AaABAg.AegvymUmtwxAeiDHpG4-6o"
   }
  },
  "journal": [
@@ -140,6 +156,23 @@
    "commentaire": "Malheureusement",
    "raison": "Commentaire vide de sens et trop court.",
    "lien": "https://www.youtube.com/watch?v=n760rSWOTF4&lc=Ugz_lcZbswDXGmFa0xh4AaABAg"
+  },
+  {
+   "date": "2026-12-22T09:16:09+00:00",
+   "action": "ignorer",
+   "video": "4f2oEIv8OfU",
+   "commentaire": "Et la bulle de l'immobilier tu l'amas supprimée celle là Warren Buffet !?",
+   "raison": "Commentaire hors sujet sans lien avec la vidéo",
+   "lien": "https://www.youtube.com/watch?v=4f2oEIv8OfU&lc=UgwgC-iBNzXMV6nnqzV4AaABAg"
+  },
+  {
+   "date": "2026-12-22T09:16:09+00:00",
+   "action": "repondre",
+   "video": "M_OcP5M1Tj4",
+   "commentaire": "Pq avoir stoppé la production ?!",
+   "raison": "Réponse simple et factuelle sur l'arrêt de la production",
+   "texte": "Les normes de sécurité et les standards ont évolué.",
+   "lien": "https://www.youtube.com/watch?v=M_OcP5M1Tj4&lc=Ugx-gjqnobSbkou7wsN4AaABAg"
   }
  ]
 }
