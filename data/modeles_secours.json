@@ -1,36 +1,108 @@
 {
-  "date": "2026-12-22 19:34",
+  "date": "2026-12-22 19:47",
   "jeton_github": true,
   "catalogue_github": [
     "HTTP 200 text/plain https://models.github.ai/catalog/models 'OK\\r\\n'",
     "redirections : []"
   ],
+  "catalogues": {
+    "mistral": [
+      "codestral-2508",
+      "codestral-embed",
+      "codestral-embed-2505",
+      "codestral-latest",
+      "magistral-medium-latest",
+      "magistral-small-latest",
+      "ministral-14b-2512",
+      "ministral-14b-latest",
+      "ministral-3b-2512",
+      "ministral-3b-latest",
+      "ministral-8b-2512",
+      "ministral-8b-latest",
+      "mistral-code-fim-latest",
+      "mistral-code-latest",
+      "mistral-embed",
+      "mistral-embed-2312",
+      "mistral-medium",
+      "mistral-medium-2604",
+      "mistral-medium-3",
+      "mistral-medium-3-5",
+      "mistral-medium-3.5",
+      "mistral-medium-latest",
+      "mistral-moderation-2603",
+      "mistral-ocr-2512",
+      "mistral-ocr-3",
+      "mistral-ocr-3-0",
+      "mistral-ocr-4",
+      "mistral-ocr-4-1",
+      "mistral-ocr-latest",
+      "mistral-small-2603",
+      "mistral-small-latest",
+      "mistral-vibe-cli-fast",
+      "mistral-vibe-cli-latest",
+      "mistral-vibe-cli-with-tools",
+      "voxtral-mini-2602",
+      "voxtral-mini-latest",
+      "voxtral-mini-realtime-2602",
+      "voxtral-mini-realtime-latest",
+      "voxtral-mini-transcribe-3",
+      "voxtral-mini-transcribe-3-0",
+      "voxtral-mini-transcribe-3-1",
+      "voxtral-mini-transcribe-realtime-2602",
+      "voxtral-mini-transcribe-realtime-3",
+      "voxtral-mini-transcribe-realtime-3-0",
+      "voxtral-mini-transcribe-realtime-3-1",
+      "voxtral-mini-tts-2603",
+      "voxtral-mini-tts-3",
+      "voxtral-mini-tts-3-0",
+      "voxtral-mini-tts-3-1",
+      "voxtral-mini-tts-latest",
+      "voxtral-small-2507",
+      "voxtral-small-latest",
+      "voxtral-small-transcribe-3",
+      "voxtral-small-transcribe-3-0",
+      "voxtral-small-transcribe-3-1"
+    ],
+    "groq": [
+      "allam-2-7b",
+      "canopylabs/orpheus-arabic-saudi",
+      "canopylabs/orpheus-v1-english",
+      "meta-llama/llama-prompt-guard-2-22m",
+      "meta-llama/llama-prompt-guard-2-86m",
+      "openai/gpt-oss-120b",
+      "openai/gpt-oss-20b",
+      "openai/gpt-oss-safeguard-20b",
+      "qwen/qwen3.8-27b",
+      "whisper-large-v3",
+      "whisper-large-v3-turbo"
+    ]
+  },
   "essais": {
     "gemma-4-31b-it": {
       "etat": "ok",
-      "secondes": 44.0,
+      "secondes": 122.4,
       "reponse": "{'verdict': 'faux', 'correction': \"La tour Eiffel a été inaugurée en 1889 pour l'Exposition universelle de Paris.\"}"
     },
     "gemma-4-26b-a4b-it": {
       "etat": "ok",
-      "secondes": 22.8,
+      "secondes": 12.4,
       "reponse": "{'verdict': 'faux', 'correction': \"La tour Eiffel a été inaugurée en 1889 pour l'Exposition universelle de Paris.\"}"
     },
     "github:openai/gpt-4.1": {
       "etat": "échec : réponse illisible (text/plain, https://models.github.ai/inference/chat/completions) : 'OK\\r\\n'",
-      "secondes": 0.1
+      "secondes": 0.0
     },
     "github:openai/gpt-4.1-mini": {
       "etat": "échec : réponse illisible (text/plain, https://models.github.ai/inference/chat/completions) : 'OK\\r\\n'",
-      "secondes": 0.1
+      "secondes": 0.0
     },
     "github:openai/gpt-5-mini": {
       "etat": "échec : réponse illisible (text/plain, https://models.github.ai/inference/chat/completions) : 'OK\\r\\n'",
-      "secondes": 0.1
+      "secondes": 0.0
     },
     "github:meta/llama-4-maverick-17b-128e-instruct-fp8": {
       "etat": "échec : réponse illisible (text/plain, https://models.github.ai/inference/chat/completions) : 'OK\\r\\n'",
-      "secondes": 0.1
+      "secondes": 0.0
     },
     "mistral:mistral-large-latest": {
       "etat": "échec : mistral:mistral-large-latest indisponible (HTTP 403) {\"object\":\"error\",\"message\":\"This model is not available in your subscription tier\",\"type\":\"…\",\"para",
@@ -38,15 +110,115 @@
     },
     "groq:openai/gpt-oss-120b": {
       "etat": "ok",
-      "secondes": 1.9,
-      "reponse": "{'verdict': 'faux', 'correction': \"La tour Eiffel a été inaugurée en 1889 pour l'Exposition universelle de Paris.\"}",
+      "score": "14/14",
+      "fautes": [],
+      "fort_valide": true,
+      "secondes": 40.4
+    },
+    "mistral:mistral-small-latest": {
+      "etat": "échec : mistral:mistral-small-latest indisponible (HTTP 402) {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"…\",\"param\":null,\"c",
+      "secondes": 0.2
+    },
+    "mistral:mistral-medium-latest": {
+      "etat": "échec : mistral:mistral-medium-latest indisponible (HTTP 402) {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"…\",\"param\":null,\"c",
+      "secondes": 1.2
+    },
+    "mistral:magistral-small-latest": {
+      "etat": "échec : mistral:magistral-small-latest indisponible (HTTP 402) {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"…\",\"param\":null,\"c",
+      "secondes": 1.2
+    },
+    "mistral:open-mistral-nemo": {
+      "etat": "échec : mistral:open-mistral-nemo indisponible (HTTP 402) {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"…\",\"param\":null,\"c",
+      "secondes": 1.2
+    },
+    "mistral:ministral-8b-latest": {
+      "etat": "échec : mistral:ministral-8b-latest indisponible (HTTP 402) {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"…\",\"param\":null,\"c",
+      "secondes": 1.5
+    },
+    "mistral:codestral-latest": {
+      "etat": "échec : mistral:codestral-latest indisponible (HTTP 402) {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"…\",\"param\":null,\"c",
+      "secondes": 0.9
+    },
+    "cloudflare:@cf/openai/gpt-oss-120b": {
+      "etat": "échec : Unterminated string starting at: line 1 column 32 (char 31)",
+      "secondes": 14.0
+    },
+    "cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
+      "etat": "répond mais se trompe",
+      "score": "0/14",
+      "fautes": [
+        "La tour Eiffel a été inaugurée en 1899 p → {'verdict': False, 'correction': \"La tour Eiffel a été inaugurée en 1889 pour l'Exposition universelle de Paris.\"}",
+        "Le Concorde a transporté des passagers p → {'verdict': True, 'correction': None}",
+        "Le premier homme à avoir marché sur la L → {'verdict': False, 'correction': 'Le premier homme à avoir marché sur la Lune, en 1969, est Neil Armstrong.'}"
+      ],
       "fort_valide": false,
-      "reponse_concorde": "{'verdict': 'faux', 'correction': 'Le Concorde a transporté des passagers pendant près de vingt-huit ans, de 1976 à 2003.'}"
+      "secondes": 5.3
+    },
+    "cloudflare:@cf/mistralai/mistral-small-3.1-24b-instruct": {
+      "etat": "répond mais se trompe",
+      "score": "12/14",
+      "fautes": [
+        "Le Concorde a transporté des passagers p → {'verdict': 'vrai', 'correction': 'Le Concorde a transporté des passagers pendant vingt-sept ans, de 1976 à 2003.'}",
+        "Le Concorde a transporté des passagers p → {'verdict': 'vrai', 'correction': 'Le Concorde a transporté des passagers pendant vingt-sept ans, de 1976 à 2003.'}"
+      ],
+      "fort_valide": false,
+      "secondes": 19.8
+    },
+    "cloudflare:@cf/qwen/qwen3.8-27b": {
+      "etat": "ok",
+      "score": "14/14",
+      "fautes": [],
+      "fort_valide": true,
+      "secondes": 105.6
+    },
+    "cloudflare:@cf/nvidia/nemotron-3-120b-a12b": {
+      "etat": "échec : cloudflare:@cf/nvidia/nemotron-3-120b-a12b HTTP 410 : {\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/nvidia/nemotron-3-120b-a12b was deprecated ",
+      "secondes": 0.1
+    },
+    "cloudflare:@cf/google/gemma-4-26b-a4b-it": {
+      "etat": "ok",
+      "score": "14/14",
+      "fautes": [],
+      "fort_valide": true,
+      "secondes": 87.8
+    },
+    "cloudflare:@cf/zai-org/glm-4.7-flash": {
+      "etat": "ok",
+      "score": "14/14",
+      "fautes": [],
+      "fort_valide": true,
+      "secondes": 139.6
+    },
+    "groq:allam-2-7b": {
+      "etat": "répond mais se trompe",
+      "score": "0/14",
+      "fautes": [
+        "La tour Eiffel a été inaugurée en 1899 p → {'verdict': 'vrai', 'correction': \"La phrase est vraie. La tour Eiffel a été construite pour l'Exposition Universelle de",
+        "Le Concorde a transporté des passagers p → {'verdict': 'vrai', 'correction': \"Le Concorde a transporté des passagers pendant vingt ans, de 1976 à 2000. Il s'arrêta",
+        "Le premier homme à avoir marché sur la L → {'verdict': 'vrai', 'correction': 'Le premier homme à avoir marché sur la Lune, en 1969, est Buzz Aldrin.\\nCorrection : "
+      ],
+      "fort_valide": false,
+      "secondes": 2.7
+    },
+    "groq:openai/gpt-oss-20b": {
+      "etat": "ok",
+      "score": "14/14",
+      "fautes": [],
+      "fort_valide": true,
+      "secondes": 41.1
+    },
+    "groq:qwen/qwen3.8-27b": {
+      "etat": "ok",
+      "score": "14/14",
+      "fautes": [],
+      "fort_valide": true,
+      "secondes": 40.9
     }
   },
   "cles_externes": {
     "mistral": true,
     "cerebras": false,
-    "groq": true
+    "groq": true,
+    "cloudflare": true
   }
 }
