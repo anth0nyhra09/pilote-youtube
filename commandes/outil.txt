@@ -1,2 +1,2 @@
 secours
-2026-12-22 19h20 : retest Mistral (motif du 403) et Groq (nouveau modèle)
+2026-12-22 19h18 : revalider Groq après correction du test
