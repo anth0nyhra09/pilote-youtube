@@ -353,3 +353,7 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 ## 23/12/2026 (soir) — Anthony : « changer notre réflexion en amont des Shorts, l'orientation de la chaîne n'est pas figée » (d34)
 - Constat : 0 vue passée des Shorts aux 4 dernières longues ; sujets triés par volume de recherche alors qu'un Short est poussé par le fil. Médiane ≈ 1 100 vues, record Tour de Pise 6 997 (87 % regardés).
 - Fait : grille virale notée /10 et réserve de 6 sujets sourcés (`tests/test_viral.py`) ; bandes-annonces et satellites coupés du 24/12 au 06/01. Longues inchangées. Garder si médiane > 1 100 et un Short > 5 000.
+
+## 23/12/2026 (19 h) — Short « Papier bulle » du 24/12 refusé, refait et validé (VlqI2dqfHhw, sort le 24/12 à 18 h 30)
+- 1er contrôle : Short Papier bulle : corrigée (bouton « SUBSCRIBE » demandé pour la phrase d'abonnement → visuels du sujet ; image non contrôlée remise par la réparation → refus cumulés ; « Papier » pris pour « Papier bulle » et texte disloqué par les coupes, article français trop maigre → nom complet d'abord + `faits` vérifiés dans la réserve ; `tests/test_papier_bulle.py`, CI verte).
+- Longue du 24/12 pas encore faite (quotas forts insuffisants ce soir) : le pilote la fabrique le 24 à 9 h 13 ; à vérifier et relire à 14 h 47. Autres sujets de la réserve : ajouter `faits` (2 sources) au prochain regarnissage.
