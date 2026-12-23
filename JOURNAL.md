@@ -340,3 +340,8 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 - En service : Groq écrit d'abord (architecte, scénariste, rédacteur), relecture de Claude obligatoire ; vérificateur et contrôles restent sur Gemini. Cloudflare GLM en dernier secours des agents simples (neurones partagés avec les images).
 - À faire au prochain contrôle : relire la 1re vidéo écrite par Groq ; si elle est bonne, `relecture_externes: false`. Surveiller les HTTP 413 (limite Groq de 8 000 jetons par minute).
 - `tests/test_pannes.py` : dépasse 10 min dans la session, à vérifier sur la CI.
+
+## 23/12/2026 (11 h) — Poivrons dans le Short Chocolat du 22/12 (signalé par Anthony)
+- Vers 14-15 s de 9DU4ctNKOIc, sur « relevé au piment » : photo de banque d'un saladier de gros piments, pris pour des poivrons. Raté aussi à la relecture du 22/12.
+- 1er contrôle : Short Chocolat : corrigée (cause : la banque d'images rend de gros piments pour « chili » → correctif : `medias.precise_piment`, toujours « dried red chili », `tests/test_piment.py`).
+- Vidéo déjà publiée : laissée en ligne, sauf demande contraire d'Anthony (d6).

@@ -55,6 +55,15 @@ def _get(url: str, **kw) -> dict:
 
 
 # ---------------------------------------------------------------------- recherche
+_PIMENT = re.compile(r"\b(?:(?:dried|red|hot) )*(?:(?:chil+i(?:es)?|chile(?= pepper))(?: peppers?)?|piments?)\b|\bhot peppers?\b", re.I)
+
+
+def precise_piment(requete: str) -> str:
+    """Les banques d'images rendent pour « chili peppers » un saladier de gros piments qu'on prend pour des
+    poivrons (Short Chocolat du 22/12) : on demande toujours le petit piment rouge séché."""
+    return _PIMENT.sub("dried red chili", requete or "")
+
+
 def pexels(requete: str, genre: str, orientation: str, n: int = 4) -> list[dict]:
     cle = secret("PEXELS_API_KEY", False)
     if not cle:
@@ -298,6 +307,7 @@ def court(texte: str, n: int) -> str:
 def commons(requete: str, n: int = 4, exige: str = "", ancre: str = "", offset: int = 0,
             vertical: bool = False) -> list[dict]:
     """Archives et photos libres de Wikimedia Commons (licences domaine public, CC0, CC BY, CC BY-SA)."""
+    requete = precise_piment(requete)
     params = {
         "action": "query", "format": "json", "generator": "search", "gsrsearch": f"{requete} filetype:bitmap",
         "gsrnamespace": 6, "gsrlimit": min(50, n * 5), "prop": "imageinfo", "iiprop": "url|size|extmetadata|mime",
@@ -349,6 +359,7 @@ def chercher(requete: str, source: str, orientation: str = "landscape", n: int =
     « BEST QUALITY », char jouet dans la neige sur une vidéo du Débarquement).
     historique (sujet d'époque, pipeline/securite.py) : même effet que commons_seul, avec en plus un 2e essai sur la
     requête raccourcie (audit 06/12 : le repli sur Pexels/Pixabay mettait des photos MODERNES à la place des archives)."""
+    requete = precise_piment(requete)
     if mock_mode():
         from .mock import fake_candidats
 
