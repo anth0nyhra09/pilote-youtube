@@ -1,42 +1,6 @@
 [
  {
   "date": "2026-12-18",
-  "agent": "controle_final_long",
-  "type": "longue",
-  "remarque": "Texte parasite 'Studios de la BBC' sur un décor de bibliothèque en 45."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Statue hors-sujet, aéroport moderne ou monument récent."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Libération de 1944, mémorial moderne ou plaque récente."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Monuments et plaques modernes sans rapport avec Bordeaux 1940."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Document sur De Gaulle au lieu de Pétain."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aéroport moderne ou photo anachronique de 1963."
- },
- {
-  "date": "2026-12-18",
   "agent": "controle_medias",
   "type": "longue",
   "remarque": "plan sans image valable : Porte-avions moderne, plaque récente ou photo de 1914-18."
@@ -1798,5 +1762,41 @@
   "agent": "controle_final",
   "type": "short",
   "remarque": "Capture 12 : texte en anglais (« SUBSCRIBE ») sur une vidéo en français."
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Ne montre pas du papier bulle, mais une personne habillée avec une robe en plastique."
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Ne montre pas de papier bulle, mais un vieux document manuscrit scellé."
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Ne montre pas de papier bulle, mais une vieille gravure ancienne avec des figures allégoriques."
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Ne montre pas de papier bulle, mais un document ou facture ancienne manuscrite."
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Ne montre pas de papier bulle, mais un tableau de chiffres ou de données typographiques."
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Ne montre pas de papier bulle, mais une gravure ancienne de portraits de profil."
  }
 ]
