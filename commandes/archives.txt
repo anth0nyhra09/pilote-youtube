@@ -1,14 +1,6 @@
 portrait: Chocolat
-cocoa beans | cocoa
-Sylvilagus floridanus | Sylvilagus
-Codex Mendoza cacao | Mendoza
-Codex Tudela cacao | Tudela
-Meleagris gallopavo hen | Meleagris
-Theobroma cacao pods | Theobroma
-Van Houten cacao affiche | Houten
-cocoa press | cocoa
-cocoa powder | cocoa
-Chocolat Menier affiche | Menier
-Menier chocolat tablette | Menier
-shea butter | shea
-chocolate bar | chocolate
+Flag of Europe | Europe
+European flag | flag
+dark chocolate squares | chocolate
+chocolate tablet pieces | chocolate
+cocoa butter | butter
