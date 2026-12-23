@@ -8,4 +8,4 @@ plan=11! | Luftpolsterfolie | 1 | Luftpolsterfolie
 plan=13! | IBM 1401 | 1 | 1401
 plan=14! | IBM 1401 | 3 | 1401
 plan=16! | cardboard boxes | 1 | cardboard
-plan=17! | Luftpolsterfolie | 3 | Luftpolsterfolie
+plan=17! | cardboard boxes | 3 | cardboard
