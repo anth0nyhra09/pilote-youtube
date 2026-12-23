@@ -5041,7 +5041,7 @@
     "type": "short",
     "date": "2026-12-23",
     "heure": "09:16",
-    "statut": "fabriquee",
+    "statut": "programmee",
     "jour_utc": "2026-12-23",
     "pour": "2026-12-23",
     "format": "teaser",
@@ -5065,12 +5065,14 @@
     "url": "https://youtube.com/shorts/k-YAkAZrN4M",
     "heure_prevue": "2026-12-23T17:30:00Z",
     "controle_claude": {
-      "etat": "en_attente",
+      "etat": "valide",
       "motifs": [
         "vidéo retouchée : nouvelle relecture obligatoire"
       ],
       "dossier": "data/controle_claude/k-YAkAZrN4M",
-      "depuis": "2026-12-23T14:20:47Z"
+      "depuis": "2026-12-23T14:20:47Z",
+      "decide_le": "2026-12-23T14:23:59Z",
+      "note": "23/12 : Short Chocolat (bande-annonce). Planche complète vue ; 17 plans remplacés (images IA toutes identiques) et description corrigée. Voix off = faits déjà vérifiés pour la longue. 1er contrôle : corrigée."
     },
     "commentaire_en_attente": "▶ Vidéo complète sur notre chaîne\nCombien de fèves donnerais-tu pour un lapin ?",
     "temps_s": 2473,
@@ -5139,6 +5141,7 @@
       "plan 18 (plans 18) : Theobroma cacao pods",
       "plan 19 (plans 19) : cocoa beans"
     ],
-    "dossier_avance": "data/controle_claude/k-YAkAZrN4M"
+    "dossier_avance": "data/controle_claude/k-YAkAZrN4M",
+    "publication": "2026-12-23T17:30:00Z"
   }
 ]
