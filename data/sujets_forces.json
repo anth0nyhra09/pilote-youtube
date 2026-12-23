@@ -232,26 +232,35 @@
   }
  },
  "short": {
-  "jusqu_au": "2026-12-22",
-  "sujet": "Chocolat",
+  "jusqu_au": "2026-12-24",
+  "sujet": "Papier bulle",
   "format": "fait_choc",
-  "theme": "aliments du quotidien",
-  "wiki": "Chocolat",
-  "angle": "Le chocolat s'est bu amer et ses fèves servaient de monnaie",
-  "signal": "Chocolat (98 068 recherches/mois en France)",
+  "theme": "objet",
+  "wiki": "Papier bulle",
+  "angle": "Le papier bulle devait être un papier peint en relief avant d'emballer nos colis",
+  "signal": "Réserve virale : « Le papier bulle devait décorer tes murs » (10/10)",
   "script_claude": {
-   "titre_ecran": "Le chocolat servait d'argent",
-   "titre_youtube": "Avec du chocolat, on achetait un lapin 🍫",
-   "description_youtube": "Avant la tablette, le cacao se buvait amer et ses fèves servaient de monnaie. 🍫 #chocolat #histoire",
+   "titre_ecran": "Le papier bulle, un papier peint raté",
+   "titre_youtube": "Le papier bulle devait décorer tes murs 📦",
+   "description_youtube": "Deux inventeurs soudent des rideaux de douche pour créer un papier peint en relief. Raté. Voici comment leur invention a fini autour de tes colis. 📦 #papierbulle #invention #shorts",
+   "ambiance": "dynamique",
+   "epoque_lieu": "1957-1961, New Jersey, États-Unis",
+   "mots_forts": [
+    "1957",
+    "Fielding",
+    "Chavannes",
+    "Sealed",
+    "IBM"
+   ],
    "phrases": [
-    "Avec trente fèves de cacao, on pouvait acheter un lapin.",
-    "Ce tarif vient d'un document de 1545, en Amérique centrale.",
-    "Pour une dinde, il fallait en compter cent.",
-    "Les Aztèques buvaient aussi le cacao, souvent relevé au piment.",
-    "Chez les Aztèques, ce chocolat à boire était réservé à l'élite.",
-    "Le chocolat à croquer arrive bien plus tard en Angleterre.",
-    "En 1847, la famille Fry la coule dans des moules.",
-    "Aujourd'hui, tu croques donc une ancienne monnaie."
+    "Le papier bulle devait finir sur tes murs, en papier peint.",
+    "En 1957, Alfred Fielding et Marc Chavannes soudent deux rideaux de douche et emprisonnent des bulles d'air.",
+    "Ils veulent en faire un papier peint en relief : c'est un échec.",
+    "Ils essaient alors d'isoler des serres avec : encore raté.",
+    "En 1960, ils fondent pourtant leur société, Sealed Air.",
+    "En 1961, le déclic : IBM s'en sert pour protéger son ordinateur 1401 pendant le transport.",
+    "Voilà comment un papier peint raté a fini autour de tes colis.",
+    "Des coulisses comme celle-là, j'en sors une chaque jour : abonne-toi."
    ]
   }
  }
