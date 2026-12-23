@@ -1,96 +1,6 @@
 [
  {
   "date": "2026-12-18",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Le message du général de Gaulle appelle les militaires français à le rejoindre à Londres."
- },
- {
-  "date": "2026-12-18",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Le 17 juin 1940, Charles de Gaulle s'envole de Bordeaux pour rejoindre le Royaume-Uni."
- },
- {
-  "date": "2026-12-18",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Le 22 juin 1940, l'armistice entre la France et l'Allemagne nazie est signé à Rethondes."
- },
- {
-  "date": "2026-12-18",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Le général de Gaulle dirigera la France libre depuis Londres puis Alger au cours de la Seconde Guerre mondiale."
- },
- {
-  "date": "2026-12-18",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Le 22 juin 1940, l'armistice entre la France et l'Allemagne nazie est signé."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucun visuel ne montre la façade historique de la BBC."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Monuments modernes ou aéroport au lieu de la scène historique."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Photo d'un château sans rapport avec le gouvernement Reynaud."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Document sur l'Appel, pas sur la prise de pouvoir de Pétain."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Stèles et monuments modernes au lieu du document historique."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Plaque moderne ou photos d'autres époques (1922, captivité)."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Plaque commémorative moderne inadaptée pour illustrer l'été 1940."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : L'image montre un panneau de police, pas le nom de l'avenue."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Présence d'automobiles modernes anachroniques."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Avions modernes anachroniques hors sujet pour 1940."
- },
- {
-  "date": "2026-12-18",
   "agent": "controle_medias",
   "type": "longue",
   "remarque": "plan sans image valable : Cadrage tronqué et contexte d'après-guerre inadapté."
@@ -1798,5 +1708,95 @@
   "agent": "controle_miniature",
   "type": "longue",
   "remarque": "La miniature montre un vieux pot en céramique avec l'inscription 'Je suis à Magdelon', ce qui ne correspond pas du tout au sujet du titre sur le chocolat et sa tablette."
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Domestiqué il y a plus de 5 000 ans en Équateur, le cacao se buvait parfois pimenté."
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Tout change en 1828 quand le Néerlandais Van Houten fait breveter un procédé pour retirer une grande partie du gras du cacao."
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Sa presse sépare le beurre de cacao et laisse une masse sèche, que l'on réduit en poudre."
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → En France, la maison Menier proposait déjà une tablette de chocolat en 1836."
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Pourtant, depuis l'an 2000, l'Union européenne autorise jusqu'à 5 % d'autres graisses végétales, ce que l'étiquette doit signaler."
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un emballage de chocolat hallucinogène américain (« Magic Chocolate », « Walls might melt »), hors sujet par rapport aux étiquettes de chocolat et à "
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Montre le devant de boîtes de chocolat avec du texte cyrillique (« ЖАДАЮ ВАМ ») et non une étiquette d'ingrédients."
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Image à l'envers montrant un emballage américain de complément alimentaire (« male enhancement »), hors sujet par rapport à l'étiquetage européen du chocolat."
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Anachronismes visuels : tablettes modernes et stylos sur des scènes de 1545 et d'il y a 5 000 ans."
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Couteaux aux taches rougeâtres évoquant du sang (captures 3 et 7)."
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Visuels très répétitifs avec artefacts IA sur loupes et couteaux (captures 12 et 14)."
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Captures 8 et 12 hors sujet (détective sans rapport avec Van Houten ou l'étiquetage)"
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Forte répétition des mêmes visuels génériques (5/11, 6/9/13, 7/10, 8/12)"
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Trop d'images d'ambiance redondantes (réutilisation de la même table avec le chocolat et la loupe sur de nombreuses captures)."
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Manque de diversité visuelle pour illustrer les différents faits historiques (pas de portraits, pas de vrais documents d'époque spécifiques mentionnés)."
  }
 ]
