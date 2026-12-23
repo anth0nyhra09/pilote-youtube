@@ -1,168 +1,6 @@
 [
  {
   "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Cadrage tronqué et contexte d'après-guerre inadapté."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Visage inventé présenté comme Charles de Gaulle (personne réelle nommée)."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Visage inventé présenté comme Charles de Gaulle (personne réelle nommée)."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Visages de personnages historiques (De Gaulle et Reynaud) remplacés par des visages IA non ressemblants."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Visage inventé présenté comme Paul Reynaud (personne réelle nommée)."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Anachronisme et incohérence : présence d'un drapeau français sur un bâtiment censé représenter le gouvernement britannique à Londres."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Silhouette et visage ne correspondant pas au Maréchal Pétain (trop jeune, allure générique)."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Seule option : porte-avions moderne, hors sujet historique."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Image identique à la plaque validée au plan 60."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Infrastructures modernes et produit dérivé sans rapport historique."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Même événement photographié que pour le plan 65."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Vue d'un aéroport moderne, anachronisme pour le sujet."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Navires de guerre modernes, hors contexte historique 1940."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Même statue londonienne déjà sélectionnée au plan 72."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Fresque moderne, ne montre pas le sujet lui-même."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Maquette ou pont moderne, simple homonyme du sujet."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Porte-avions moderne ou maquette, simple homonyme du sujet."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aéroport moderne, simple homonyme ne montrant pas le sujet."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Bâtiment historique, ne montre pas le sujet lui-même."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aéroport, navire moderne ou document sans portrait clair."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : "
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : "
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_final_long",
-  "type": "longue",
-  "remarque": "Répétitions multiples de plans consécutifs (34/35, 52 à 56, 57 à 59)."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_final_long",
-  "type": "longue",
-  "remarque": "Anachronisme majeur : présence d'un porte-avions nucléaire moderne (R91) dans un sujet sur 1940."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_final_long",
-  "type": "longue",
-  "remarque": "Nombreuses répétitions de plans (34, 35, 55, 56, 57)."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_final_long",
-  "type": "longue",
-  "remarque": "Anachronismes majeurs : écran d'ordinateur moderne en 51 et scène d'inauguration contemporaine en 54."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_final_long",
-  "type": "longue",
-  "remarque": "Incohérence historique : De Gaulle âgé en 58 pour un sujet sur 1940."
- },
- {
-  "date": "2026-12-18",
   "agent": "controle_final_long",
   "type": "longue",
   "remarque": "Texte parasite 'Studios de la BBC' sur un décor de bibliothèque en 45."
@@ -1798,5 +1636,167 @@
   "agent": "controle_final",
   "type": "short",
   "remarque": "Manque de diversité visuelle pour illustrer les différents faits historiques (pas de portraits, pas de vrais documents d'époque spécifiques mentionnés)."
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → L’air emprisonné dans les cavités fait office d’amortisseur pour protéger les objets."
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Sous le nom de Bubble Wrap, il est devenu une marque déposée de Sealed Air Corporation."
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Même les plus petites bulles suffisent pour protéger vos objets précieux."
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Ils visaient un papier peint texturé et lavable, mais l'AirCap fut un échec."
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → La taille des bulles varie de 6 millimètres à 2,5 centimètres selon le niveau de protection requis."
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Les bulles ont un diamètre variant de quelques millimètres à plusieurs centimètres."
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase faux → à retirer"
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Le procédé crée des cavités d'air qui font office d'amortisseur."
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Les bulles ont un diamètre variant de 6,2 millimètres à 2,54 centimètres."
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre des médicaments sur une enveloppe au lieu de papier bulle."
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image est une publicité vintage pour un produit nettoyant, sans rapport avec le papier bulle."
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre des pieds et des mains sales, aucun lien avec les inventeurs ou le sujet."
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un masque en bois sculpté au lieu de papier bulle."
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un masque traditionnel chinois au lieu de papier bulle."
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre l'intérieur sombre d'un camion, le lien avec le papier bulle n'est pas évident."
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image est trop floue et ne permet pas d'identifier clairement le sujet (papier bulle)."
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Image hors sujet : montre un masque ou une tête de statue asiatique au lieu de papier bulle."
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Image hors sujet : montre des piles de papiers ou d'encens dans un magasin au lieu de l'invention du papier bulle."
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Image hors sujet : montre une sculpture en papier mâché au lieu de papier bulle."
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Image hors sujet : montre un homme tenant un livre au lieu de l'emballage d'objets fragiles."
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un bâtiment générique sans le logo ou le nom de la marque 'Sealed Air' demandé."
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Texte déformé et illisible sur l'étiquette générée par IA."
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "La capture 2 montre d'étranges fioles dans du papier aluminium, sans aucun rapport avec l'invention du papier bulle ni avec un revêtement mural."
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Capture 3 : visages IA fictifs pour les inventeurs nommés (Fielding et Chavannes)."
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Capture 7 : rendu IA irréaliste d'un cylindre vertical brûlant du plastique."
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Capture 10 : enseigne illisible générée par IA sur le bâtiment."
+ },
+ {
+  "date": "2026-12-23",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Capture 12 : texte en anglais (« SUBSCRIBE ») sur une vidéo en français."
  }
 ]
