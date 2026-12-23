@@ -1,12 +1,11 @@
-video=aNxibDb7pHQ
+video=ul_uRviK01c
 run=51393203065
 artefact=video-202
-plan=6! | shower curtain | 1 | curtain
 plan=8! | embossed wallpaper | 1 | wallpaper
 plan=9! | greenhouse interior | 1 | greenhouse
 plan=10! | greenhouse interior | 3 | greenhouse
-plan=11! | bubble wrap roll | 1 | bubble
+plan=11! | Luftpolsterfolie | 1 | Luftpolsterfolie
 plan=13! | IBM 1401 | 1 | 1401
 plan=14! | IBM 1401 | 3 | 1401
-plan=16! | parcels | 1 | parcel
-plan=17! | bubble wrap popping | 1 | bubble
+plan=16! | cardboard boxes | 1 | cardboard
+plan=17! | Luftpolsterfolie | 3 | Luftpolsterfolie
