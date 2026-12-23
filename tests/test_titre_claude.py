@@ -35,4 +35,15 @@ assert m["description"].startswith("Le vrai début du champagne"), m["descriptio
 assert "Voix" in m["description"], "les mentions IA et crédits sont toujours ajoutées"
 m = pilote().textes(sujet, {"phrases": PH, "titre_ecran": "Dom Pérignon n'a pas inventé le champagne"}, {}, "")
 assert "les bulles n'étaient pas prévues" in m["titre"], m["titre"]  # sans titre de Claude : l'agent décide, comme avant
+# 23/12 : sans texte de Claude, la description vient de la voix off vérifiée, jamais des mots de l'agent
+cacao = ["Tu penses que le chocolat a toujours été sucré.", "En 1545, trente fèves de cacao achetaient un petit lapin.",
+         "Un document de 1545 révèle que 100 fèves payaient une dinde.", "Le cacao se buvait parfois pimenté.", "La suite ici."]
+p = Pilote(CFG, SORTIE, forcer=True)
+p._ask = lambda agent, user, **k: {"titre": "Chocolat : 30 fèves", "commentaire": "Combien ?", "tags": [],
+                                   "description": "Le cacao s'achetait avec des fèves.\n\n#histoire #chocolat #shorts"}
+d = p.textes({"sujet": "Chocolat", "format": "fait_choc", "signal": "s"},
+             {"phrases": cacao, "titre_ecran": "Chocolat : de la monnaie à la tablette"}, {}, "")["description"]
+assert "s'achetait" not in d, d
+assert d.startswith("Chocolat : de la monnaie à la tablette. En 1545, trente fèves de cacao achetaient un petit lapin."), d
+assert "#chocolat" in d and "#shorts" in d and "Voix" in d, d
 print("OK titre et description écrits par Claude")

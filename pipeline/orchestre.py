@@ -1448,6 +1448,8 @@ class Pilote:
             t["titre"] = str(script["titre_youtube"]).strip()
         if str(script.get("description_youtube") or "").strip():
             t["description"] = str(script["description_youtube"]).strip()
+        else:  # 23/12 : « le cacao s'achetait avec des fèves » (l'inverse du texte) : la description vient du texte vérifié
+            t["description"] = description_du_texte(script, t["description"])
         titre = str(t.get("titre") or script.get("titre_ecran") or sujet.get("sujet") or "").strip()
         t["titre"] = titre_short(titre)
         de_banque = [x for x in imgs or [] if str(x.get("media_id") or "").startswith(("pexels", "pixabay"))]
@@ -1732,6 +1734,18 @@ def description_short(description: str, maxi: int = 5) -> str:
     autres = [h for h in tags if h.lower() != "#shorts"][: maxi - 1]
     ligne = " ".join(autres + (shorts[:1] or ["#shorts"]))
     return (corps + "\n\n" + ligne).strip()
+
+
+def description_du_texte(script: dict, proposee: str) -> str:
+    """Titre écran + 2e et 3e phrases de la voix off vérifiée, hashtags du community manager. Ses phrases à lui ne sont
+    plus publiées : 2 contresens en 3 jours (champagne le 21/12, « le cacao s'achetait avec des fèves » le 23/12)."""
+    phrases = [str(p).strip() for p in script.get("phrases") or [] if str(p).strip()]
+    if len(phrases) < 4:  # pas assez de texte : on garde la proposition
+        return proposee
+    titre = str(script.get("titre_ecran") or "").strip()
+    if titre and titre[-1] not in "?!.…":
+        titre += "."
+    return (f"{titre} {phrases[1]} {phrases[2]}".strip() + "\n\n" + " ".join(_HASHTAG.findall(proposee or ""))).strip()
 
 
 def lien_apres_accroche(description: str, lien: str) -> str:
