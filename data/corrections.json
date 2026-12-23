@@ -333,5 +333,19 @@
       ]
     ],
     "fait": "2026-12-21"
+  },
+  {
+    "video_id": "k-YAkAZrN4M",
+    "raison": "23/12 : Short Chocolat : description à l'envers (« le cacao s'achetait avec des fèves ») et mention d'images IA alors que toutes ont été remplacées",
+    "remplacer": [
+      [
+        "Le chocolat et son histoire révèlent comment le cacao s'achetait autrefois avec des fèves. Découvre l'évolution de la tablette depuis le XVIe siècle jusqu'aux recettes modernes.",
+        "Chocolat : de la monnaie à la tablette. En 1545, trente fèves de cacao achetaient un petit lapin, et 100 fèves une dinde."
+      ],
+      [
+        "Voix et certaines images générées par IA.",
+        "Voix générée par IA."
+      ]
+    ]
   }
 ]
