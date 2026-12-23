@@ -5230,16 +5230,16 @@
     "duree": 33.262,
     "plans": 16,
     "titre": "Le papier bulle devait décorer tes murs 📦",
-    "video_id": "ul_uRviK01c",
-    "url": "https://youtube.com/shorts/ul_uRviK01c",
+    "video_id": "aaOcCbpQ9SI",
+    "url": "https://youtube.com/shorts/aaOcCbpQ9SI",
     "heure_prevue": "2026-12-24T17:30:00Z",
     "controle_claude": {
       "etat": "en_attente",
       "motifs": [
         "vidéo retouchée : nouvelle relecture obligatoire"
       ],
-      "dossier": "data/controle_claude/ul_uRviK01c",
-      "depuis": "2026-12-23T17:33:54Z"
+      "dossier": "data/controle_claude/aaOcCbpQ9SI",
+      "depuis": "2026-12-23T17:44:30Z"
     },
     "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nTu le savais ?",
     "temps_s": 407,
@@ -5249,7 +5249,7 @@
       "gemini-2.5-flash-preview-tts": 1,
       "gemini-3.5-flash-lite": 8
     },
-    "retouchee_de": "aNxibDb7pHQ",
+    "retouchee_de": "ul_uRviK01c",
     "video_origine": "aNxibDb7pHQ",
     "retouches": [
       "plan 6 (plans 6) : shower curtain",
@@ -5260,8 +5260,16 @@
       "plan 13 (plans 13) : IBM 1401",
       "plan 14 (plans 14) : IBM 1401",
       "plan 16 (plans 16) : parcels",
-      "plan 17 (plans 17) : bubble wrap popping"
+      "plan 17 (plans 17) : bubble wrap popping",
+      "plan 8 (plans 8) : embossed wallpaper",
+      "plan 9 (plans 9) : greenhouse interior",
+      "plan 10 (plans 10) : greenhouse interior",
+      "plan 11 (plans 11) : Luftpolsterfolie",
+      "plan 13 (plans 13) : IBM 1401",
+      "plan 14 (plans 14) : IBM 1401",
+      "plan 16 (plans 16) : cardboard boxes",
+      "plan 17 (plans 17) : cardboard boxes"
     ],
-    "dossier_avance": "data/controle_claude/ul_uRviK01c"
+    "dossier_avance": "data/controle_claude/aaOcCbpQ9SI"
   }
 ]

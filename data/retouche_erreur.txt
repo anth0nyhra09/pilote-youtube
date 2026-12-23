@@ -1,1 +1,0 @@
-LookupError : capture -17 : « Luftpolsterfolie » ne donne que 1 image(s) libre(s)
