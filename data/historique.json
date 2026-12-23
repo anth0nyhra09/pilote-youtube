@@ -5061,16 +5061,16 @@
     "plans": 14,
     "titre": "Chocolat : 30 fèves pour un lapin 🍫",
     "raison": "Trop d'images d'ambiance redondantes (réutilisation de la même table avec le chocolat et la loupe sur de nombreuses captures).; Manque de diversité visuelle pour illustrer les différents faits historiques (pas de portraits, pas de vrais documents d'époque spécifiques mentionnés).; trop d'images d'am",
-    "video_id": "dc55I4pUUB8",
-    "url": "https://youtube.com/shorts/dc55I4pUUB8",
+    "video_id": "fqNn_XtPu1c",
+    "url": "https://youtube.com/shorts/fqNn_XtPu1c",
     "heure_prevue": "2026-12-23T17:30:00Z",
     "controle_claude": {
       "etat": "en_attente",
       "motifs": [
         "vidéo retouchée : nouvelle relecture obligatoire"
       ],
-      "dossier": "data/controle_claude/dc55I4pUUB8",
-      "depuis": "2026-12-23T14:00:41Z"
+      "dossier": "data/controle_claude/fqNn_XtPu1c",
+      "depuis": "2026-12-23T14:11:53Z"
     },
     "commentaire_en_attente": "▶ Vidéo complète sur notre chaîne\nCombien de fèves donnerais-tu pour un lapin ?",
     "temps_s": 2473,
@@ -5084,7 +5084,7 @@
       "gemini-4-hydrogen": 6,
       "groq:openai/gpt-oss-120b": 2
     },
-    "retouchee_de": "VLwll1sXmj4",
+    "retouchee_de": "dc55I4pUUB8",
     "video_origine": "VLwll1sXmj4",
     "retouches": [
       "plan 3 (plans 3) : cocoa beans",
@@ -5103,8 +5103,25 @@
       "plan 16 (plans 16) : shea butter",
       "plan 17 (plans 17) : chocolate bar",
       "plan 18 (plans 18) : Theobroma cacao pods",
+      "plan 19 (plans 19) : cocoa beans",
+      "plan 3 (plans 3) : cocoa beans",
+      "plan 4 (plans 4) : Sylvilagus floridanus",
+      "plan 5 (plans 5) : Codex Mendoza cacao",
+      "plan 6 (plans 6) : Meleagris gallopavo hen",
+      "plan 7 (plans 7) : Theobroma cacao pods",
+      "plan 8 (plans 8) : dried red chili",
+      "plan 9 (plans 9) : Van Houten cacao affiche",
+      "plan 10 (plans 10) : Van Houten cacao affiche",
+      "plan 11 (plans 11) : cocoa butter",
+      "plan 12 (plans 12) : cocoa powder",
+      "plan 13 (plans 13) : Chocolat Menier affiche",
+      "plan 14 (plans 14) : Menier chocolat tablette",
+      "plan 15 (plans 15) : Flag of Europe",
+      "plan 16 (plans 16) : shea butter",
+      "plan 17 (plans 17) : shea butter",
+      "plan 18 (plans 18) : Theobroma cacao pods",
       "plan 19 (plans 19) : cocoa beans"
     ],
-    "dossier_avance": "data/controle_claude/dc55I4pUUB8"
+    "dossier_avance": "data/controle_claude/fqNn_XtPu1c"
   }
 ]
