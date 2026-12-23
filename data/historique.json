@@ -5140,7 +5140,6 @@
       "plan 18 (plans 18) : Theobroma cacao pods",
       "plan 19 (plans 19) : cocoa beans"
     ],
-    "dossier_avance": "data/controle_claude/k-YAkAZrN4M",
     "publication": "2026-12-23T17:30:00Z",
     "vues": 0,
     "likes": 0,
@@ -5150,7 +5149,8 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-23T17:22+00:00"
+    "stats_le": "2026-12-23T17:22+00:00",
+    "en_ligne_verifie": true
   },
   {
     "type": "short",
