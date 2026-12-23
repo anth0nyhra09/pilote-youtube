@@ -1165,6 +1165,8 @@ class Pilote:
                 x["prompt"] = securite.prompt_sans_personne(x["prompt"], sujet.get("sujet"))
             if style and style[:25].lower() not in x["prompt"].lower():
                 x["prompt"] = f"{x['prompt']}. {style}"
+        if securite.visuels_sans_bouton(imgs, phrases):
+            log("  phrase d'abonnement : visuels du sujet (jamais un bouton « subscribe »)")
 
         verrou = threading.Lock()
         utilises: set[str] = set()
@@ -1610,11 +1612,12 @@ class Pilote:
                 temps = montage.temps_plans(edl["plans"], total)
                 qa = reparation.nettoyer(self.controle_final(video, total, script, temps))
                 log(f"  contrôle final : {qa.get('note')}/10 {qa.get('problemes') or ''}")
-                avant = [p["image"] for p in edl["plans"]]
+                refusees: set[str] = set()  # 23/12 : les refus s'ADDITIONNENT d'un tour à l'autre
                 for _ in range(2 if exigences.reparer_au_lieu_de_bloquer(self.cfg) else 1):  # 13/12 : 2 réparations
+                    mauvaises = reparation.images_fautives(edl, temps, qa, fichiers)
                     if not (reparation.a_retoucher(qa) and reparation.reparer_short(edl, temps, qa)):
                         break
-                    refusees = {str(fichiers[a]) for a, p in zip(avant, edl["plans"]) if p["image"] != a}
+                    refusees |= mauvaises
                     montage.sans_repetition(edl, fichiers, total, exclus=refusees)  # l'image refusée ne revient pas
                     temps = montage.temps_plans(edl["plans"], total)
                     log("  🔧 image refusée remplacée : nouveau montage et nouveau contrôle")

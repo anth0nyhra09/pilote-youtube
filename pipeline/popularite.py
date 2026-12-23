@@ -97,7 +97,7 @@ def article(texte: str) -> str | None:
         t = doublons._chercher(q)
         if t is None:
             return None
-        if t and (doublons.mots(t) & doublons.mots(texte)):
+        if t and (doublons.mots(t) & doublons.mots(texte)) and not doublons._trop_court(t, texte):
             return t
     return ""
 
@@ -205,11 +205,23 @@ def sujets_viraux() -> list[dict]:
         return []
 
 
-def viral(texte: str) -> bool:
-    """Le sujet est-il dans la réserve virale ? (nom entier, « Post-it » compris)"""
+def _fiche_reserve(texte: str) -> dict | None:
+    """Entrée de la réserve virale dont le nom entier figure dans le texte (« Post-it » compris)."""
     def net(t: str) -> str:
         return " " + " ".join(re.findall(r"[a-z0-9]+", _sans_accents(str(t)).lower())) + " "
-    return any(net(e.get("sujet")).strip() and net(e.get("sujet")) in net(texte) for e in sujets_viraux())
+    return next((e for e in sujets_viraux() if net(e.get("sujet")).strip() and net(e.get("sujet")) in net(texte)), None)
+
+
+def viral(texte: str) -> bool:
+    """Le sujet est-il dans la réserve virale ?"""
+    return _fiche_reserve(texte) is not None
+
+
+def faits_reserve(texte: str) -> str:
+    """23/12 (Papier bulle : article français trop maigre, le vérificateur a coupé l'histoire) : faits vérifiés par Claude
+    sur 2 sources, donnés comme source au scénariste et au vérificateur."""
+    faits = (_fiche_reserve(texte) or {}).get("faits") or []
+    return "[Faits vérifiés sur 2 sources]\n" + "\n".join(f"- {f}" for f in faits) if faits else ""
 
 
 def mesurer(idee: dict, yt=None, c: dict | None = None) -> dict:

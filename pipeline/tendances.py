@@ -201,6 +201,11 @@ def sources_sujet(sujet: dict, maxi: int = 9000) -> dict:
     except Exception as e:  # noqa: BLE001
         log(f"  ! Wikipédia anglais (2e source) indisponible : {str(e)[:100]}")
     fiche = str(sujet.get("contexte") or "")
+    from . import popularite
+
+    verifies = popularite.faits_reserve(nom)  # 23/12 : faits de la réserve virale
+    if verifies:
+        intros = f"{verifies}\n\n{intros}"
     llm = intros + (f"\n\n[Passages de l'article « {titre} »]\n{passages}" if passages else "") \
         + (f"\n\n[Fiche de la vidéo longue]\n{fiche}" if fiche else "")
     complet = intros + (f"\n\n[Article « {titre} »]\n{texte}" if texte else "") \

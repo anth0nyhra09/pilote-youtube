@@ -18,3 +18,5 @@ Answer in JSON:
 {"archive": "<exact event, object or place>", "style": "<shared style keywords>", "images": [{"phrase": <sentence number>, "stock": "<english query or empty>", "commons": "<historical subjects or SUJET HISTORIQUE: Commons search with a proper noun, else empty>", "prompt": "..."}]}
 
 Personne nommée (16/12, Short Versailles : le Grand Dauphin montré pour Louis XIV) : un portrait ne montre QUE la personne nommée dans la phrase. Lire le nom dans le titre du fichier ou le crédit : fils, père, homonyme ou autre règne = image fausse. Au moindre doute, préférer le lieu ou l'événement.
+
+Phrase d'abonnement (23/12, Short Papier bulle : téléphone « SUBSCRIBE » à l'écran) : montre le SUJET, jamais un téléphone, un bouton, un pouce ni un mot écrit (subscribe, like, abonne).

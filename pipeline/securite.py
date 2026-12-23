@@ -263,12 +263,35 @@ _SUSPECTS = re.compile(
     r"\b(christmas|xmas|noel|santa|snow ?globe|new year|toys?|lego|figurines?|miniatures?|diorama|models?|stamps?|"
     r"stamped|labels?|badges?|stickers?|quality|guarantee|sale|discount|promo\w*|logo|watermark|template|"
     r"green ?screen|motion graphics?|animation|animated|cartoon|3d|render\w*|clipart|vector|illustration|wallpaper|"
-    r"loop|intro|countdown|ferris wheel|carnival|fireworks)\b", re.I)
+    r"loop|intro|countdown|ferris wheel|carnival|fireworks|subscri\w*|(?:like|follow) button|notification bell)\b", re.I)
 
 
 def suspect(c: dict) -> bool:
     """Candidat de banque d'images à écarter d'après ses mots-clés (saisonnier, jouet, tampon, logo, animation…)."""
     return bool(_SUSPECTS.search(str(c.get("tags") or "")))
+
+
+# 23/12 (Short Papier bulle : un téléphone « SUBSCRIBE » en anglais dès la 3e seconde) : la phrase d'abonnement montre le
+# sujet, jamais un bouton ; et aucune image ne demande un bouton d'application.
+_APPEL = re.compile(r"\babonne", re.I)
+_BOUTON = re.compile(r"\b(subscri\w*|(?:like|follow) button|notification bell|abonne\w*)\b", re.I)
+
+
+def visuels_sans_bouton(imgs: list[dict], phrases: list[str]) -> int:
+    """Remplace ces visuels par ceux du début de la vidéo (le sujet lui-même). Renvoie le nombre remplacé."""
+    def fautif(x: dict) -> bool:
+        return bool(_BOUTON.search(" ".join(str(x.get(k) or "") for k in ("stock", "commons", "prompt"))))
+
+    appel = {i for i, p in enumerate(phrases) if _APPEL.search(str(p))}
+    sains = [x for x in imgs if x.get("phrase") not in appel and not fautif(x)]
+    mauvais = [x for x in imgs if x.get("phrase") in appel or fautif(x)]
+    if not sains:
+        return 0
+    for k, x in enumerate(mauvais):
+        modele = sains[k % len(sains)]
+        x["stock"], x["commons"] = modele.get("stock") or "", modele.get("commons") or ""
+        x["prompt"] = f"{modele.get('prompt') or ''}, extreme close-up from another angle"
+    return len(mauvais)
 
 
 # ---------------------------------------------------------------------------------------------- fichiers d'archive

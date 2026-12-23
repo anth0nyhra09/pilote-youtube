@@ -234,7 +234,26 @@ def _requetes(texte: str) -> list[str]:
     for r in (mots_uniques([b for _, p, b, _ in l if p], 6), mots_uniques([b for _, _, b, _ in l], 8)):
         if r and r not in out:
             out.append(r)
+    nom, tete = _compose(texte)
+    if nom and out and _plat(out[0]) == _plat(tete):
+        out.insert(0, nom)  # « Papier bulle » avant « Papier »
     return out
+
+
+def _compose(texte: str) -> tuple[str, str]:
+    """23/12 : (nom complet, 1er mot) d'un nom commun composé (« Papier bulle », « Balle de golf »), dont le 1er mot n'a
+    sa majuscule que parce qu'il ouvre la phrase ; sinon ('', '')."""
+    nu = _PREFIXES.sub("", (texte or "").strip())
+    m = nu.split()
+    if 2 <= len(m) <= 5 and ":" not in nu and m[0][:1].isupper() and m[1][:1].islower():
+        return nu, m[0]
+    return "", ""
+
+
+def _trop_court(titre: str, texte: str) -> bool:
+    """L'article « Papier » ne désigne pas « Papier bulle »."""
+    tete = _compose(texte)[1]
+    return bool(tete) and _requetes(texte)[0] == _compose(texte)[0] and _plat(titre).strip() == _plat(tete).strip()
 
 
 def _requete(texte: str) -> str:
@@ -269,7 +288,8 @@ def cle_wiki(texte: str) -> str | None:
             return None
         n = re.sub(r"\s+", " ", _plat(t)).strip()
         # audit 30/11 : un article fourre-tout ou sans rapport (« 1998 en France », « Liste de… ») ne prouve rien
-        if n and n not in WIKI_TROP_LARGES and not _DEBUTS_LARGES.match(n) and (mots(t) & mots(texte)):
+        if n and n not in WIKI_TROP_LARGES and not _DEBUTS_LARGES.match(n) and (mots(t) & mots(texte)) \
+                and not _trop_court(t, texte):
             return n
     return AUCUN
 

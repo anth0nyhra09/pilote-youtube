@@ -65,6 +65,11 @@ def a_retoucher(qa: dict) -> bool:
     return not qa.get("publier", True) or bool(qa.get("captures_fautives"))
 
 
+def images_fautives(edl: dict, temps: list[float], qa: dict, fichiers: list) -> set[str]:
+    """Fichiers affichés aux captures désignées (à relever AVANT la réparation)."""
+    return {str(fichiers[i]) for i in _fautives(qa, temps, edl["plans"], "image")}
+
+
 def reparer_short(edl: dict, temps: list[float], qa: dict) -> bool:
     return _remplacer(edl["plans"], _fautives(qa, temps, edl["plans"], "image"), "image", ("image",))
 
