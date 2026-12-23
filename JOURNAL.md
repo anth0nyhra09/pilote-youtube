@@ -345,3 +345,7 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 - Vers 14-15 s de 9DU4ctNKOIc, sur « relevé au piment » : photo de banque d'un saladier de gros piments, pris pour des poivrons. Raté aussi à la relecture du 22/12.
 - 1er contrôle : Short Chocolat : corrigée (cause : la banque d'images rend de gros piments pour « chili » → correctif : `medias.precise_piment`, toujours « dried red chili », `tests/test_piment.py`).
 - Vidéo déjà publiée : laissée en ligne, sauf demande contraire d'Anthony (d6).
+
+## 23/12/2026 (15 h 30) — Short Chocolat du jour (k-YAkAZrN4M) validé, sort à 18 h 30
+- 1er contrôle : Short Chocolat 23/12 : corrigée (la règle « sans personne » passait 2 fois et sa propre consigne la redéclenchait : toute image IA devenait la même table → `prompt_sans_personne` idempotente et qui garde les objets, `tests/test_securite.py` ; 17 plans remplacés).
+- Description à l'envers (« le cacao s'achetait avec des fèves ») → description des Shorts tirée de la voix off vérifiée (`tests/test_titre_claude.py`), mention IA retirée après retouche totale (`tests/test_retouche.py`). Longue de jeudi 24 : à vérifier demain 14 h 47 (quotas forts vides aujourd'hui).
