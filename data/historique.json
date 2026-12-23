@@ -5157,7 +5157,7 @@
     "type": "short",
     "date": "2026-12-23",
     "heure": "16:47",
-    "statut": "fabriquee",
+    "statut": "reserve",
     "jour_utc": "2026-12-23",
     "pour": "2026-12-24",
     "format": "fait_choc",
@@ -5180,15 +5180,16 @@
     "url": "https://youtube.com/shorts/46xivks5XjM",
     "heure_prevue": "2026-12-24T17:30:00Z",
     "controle_claude": {
-      "etat": "en_attente",
+      "etat": "refuse",
       "motifs": [
         "modèle lite utilisé (controle_final, scenariste) : relecture de Claude obligatoire",
         "images IA sur un fait réel : relecture de Claude (13/12)"
       ],
       "dossier": "data/controle_claude/46xivks5XjM",
-      "depuis": "2026-12-23T16:52:29Z"
+      "depuis": "2026-12-23T16:52:29Z",
+      "decide_le": "2026-12-23T17:09:35Z",
+      "note": "23/12 : Short Papier bulle du 24/12. Planche complète vue : téléphone « SUBSCRIBE » en anglais à 3 s ; voix off disloquée par les coupes du vérificateur (AirCap sorti de nulle part, ni serres ni IBM). Retouche impossible (texte) : refait avec un texte de Claude vérifié sur 2 sources (short forcer)."
     },
-    "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nÀ quoi devait servir ce papier au départ ?",
     "temps_s": 3905,
     "neurones": 2371,
     "appels_llm": 30,
@@ -5201,6 +5202,9 @@
       "gemini-3.8-flash": 1,
       "gemini-4-hydrogen": 1,
       "groq:qwen/qwen3.8-27b": 7
-    }
+    },
+    "verrouillee": true,
+    "a_supprimer": true,
+    "supprimee": "2026-12-23T17:09:35Z"
   }
 ]
