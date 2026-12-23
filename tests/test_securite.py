@@ -153,6 +153,23 @@ verifie(po.startswith("Close-up of an old patent drawing") and securite.IA_SANS_
 verifie(securite.prompt_sans_personne(po, "Monopoly").count(securite.IA_SANS_PERSONNE) == 1, "la consigne n'est jamais doublée")
 verifie(securite.prompt_sans_personne("Louis XVI portrait", "").startswith("Still life"), "portrait nommé : nature morte")
 
+# --- 23/12 : la règle passe deux fois ; sa consigne (« person », « face ») transformait TOUTE image en la même nature morte
+a = securite.prompt_sans_personne("Macro photo of a ripe cacao pod split open on a jungle floor", "Chocolat")
+verifie(securite.prompt_sans_personne(a, "Chocolat") == a, "appliquée deux fois = une fois")
+b = securite.prompt_sans_personne(f"{a}. 35mm film, warm palette", "Chocolat")
+verifie("cacao pod" in b and "Still life" not in b, f"2e passage après le style : le sujet du plan reste ({b[:60]}…)")
+
+
+def sans_personne(p: str) -> bool:
+    return not securite._PERSONNE.search(p.replace(securite.IA_SANS_PERSONNE, "").replace(securite._NATURE_MORTE, ""))
+
+
+c = securite.prompt_sans_personne("Close-up of hands holding roasted cocoa beans over a clay bowl, soft light", "Chocolat")
+d = securite.prompt_sans_personne("Aztec merchant counting cocoa beans on a woven mat", "Chocolat")
+verifie("roasted cocoa beans over a clay bowl" in c and sans_personne(c), f"les mains partent, l'objet reste ({c[:60]}…)")
+verifie("cocoa beans on a woven mat" in d and sans_personne(d), f"le marchand part, l'objet reste ({d[:60]}…)")
+verifie(securite.prompt_sans_personne(c, "Chocolat") == c, "nature morte : stable au 2e passage")
+
 # 21/12 : objet réel nommé (marque + numéro de modèle) = photos réelles seules, jamais une voiture dessinée par l'IA
 for t in ["Peugeot 205", "L'évolution du design de la Peugeot 205 entre 1977 et 1983", "Apollo 11", "Boeing 747", "Windows 95"]:
     verifie(securite.objet_reel_nomme(t) and securite.archives_seules(t, "", ""), f"objet réel nommé : {t}")

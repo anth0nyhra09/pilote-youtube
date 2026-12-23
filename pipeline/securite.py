@@ -216,13 +216,27 @@ _PERSONNE = re.compile(r"\b(wom[ae]n|m[ae]n|girl|boy|lady|ladies|gentlem[ae]n|pe
                        r"femme|homme|visage|personnage|inventrice|inventeur)\b", re.I)
 
 
+_NATURE_MORTE = "nobody in the frame, no human figure at all"
+# « hands holding cocoa beans », « merchant counting coins » : on retire le porteur et le geste, l'objet du plan reste
+_GESTE = re.compile(r"(?:^|(?<=[,.;]))[^,.;]*?\b(?:hands?|merchants?|workers?|m[ae]n|wom[ae]n|people|person|child(?:ren)?|boy|girl)\b"
+                    r"[^,.;]*?\b(?:holding|pouring|grinding|counting|writing|placing|lifting|sorting|stirring|measuring|"
+                    r"examining|picking|breaking|cutting|wrapping|opening|touching|carrying)\s+", re.I)
+
+
 def prompt_sans_personne(prompt: str, sujet: str = "") -> str:
-    """Prompt d'image IA d'un sujet daté : jamais une personne ; un prompt qui en décrit une devient une nature morte."""
-    p = str(prompt or "")
-    if _PERSONNE.search(p):
-        p = ((f"Still life of objects only, related to « {str(sujet)[:60]} »" if sujet else "Still life of period objects")
-             + " (documents, tools, a wooden table, warm light), nobody in the frame, no human figure at all")
-    return p if IA_SANS_PERSONNE in p else p + IA_SANS_PERSONNE
+    """Prompt d'image IA d'un sujet daté : jamais une personne ; un prompt qui en décrit une garde ses objets.
+    23/12 (Short Chocolat : 14 images IA, toutes la même « table, vieux papiers, couteau ») : la règle passe deux fois
+    (direction artistique, puis dessin) et nos propres consignes disent « person », « face », « figure » : au 2e passage
+    TOUTE image devenait la même nature morte. Elles sont retirées avant l'examen (appliquer deux fois = une fois)."""
+    p = str(prompt or "").replace(IA_SANS_PERSONNE, "")
+    if _PERSONNE.search(p.replace(_NATURE_MORTE, "")):
+        morceaux = [m.strip() for m in re.split(r"[,.;]", _GESTE.sub("", p.replace(_NATURE_MORTE, ""))) if m.strip()]
+        gardes = [m for m in morceaux if not _PERSONNE.search(m)]
+        if not (morceaux and morceaux[0] in gardes):  # le sujet de l'image était la personne : l'objet de la vidéo
+            quoi = f"Still life of objects only, close-up of « {str(sujet)[:60]} » itself" if sujet else "Still life of period objects"
+            gardes = [quoi, *gardes]
+        p = ", ".join([*gardes, _NATURE_MORTE])
+    return p.strip().rstrip(".") + IA_SANS_PERSONNE
 
 
 MOTIF_IA_FAIT_REEL = "images IA sur un fait réel : relecture de Claude (13/12)"
