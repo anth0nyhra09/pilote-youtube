@@ -5229,16 +5229,16 @@
     "duree": 33.262,
     "plans": 16,
     "titre": "Le papier bulle devait décorer tes murs 📦",
-    "video_id": "xeRCqIfwz2c",
-    "url": "https://youtube.com/shorts/xeRCqIfwz2c",
+    "video_id": "VlqI2dqfHhw",
+    "url": "https://youtube.com/shorts/VlqI2dqfHhw",
     "heure_prevue": "2026-12-24T17:30:00Z",
     "controle_claude": {
       "etat": "en_attente",
       "motifs": [
         "vidéo retouchée : nouvelle relecture obligatoire"
       ],
-      "dossier": "data/controle_claude/xeRCqIfwz2c",
-      "depuis": "2026-12-23T17:51:32Z"
+      "dossier": "data/controle_claude/VlqI2dqfHhw",
+      "depuis": "2026-12-23T17:55:54Z"
     },
     "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nTu le savais ?",
     "temps_s": 407,
@@ -5248,7 +5248,7 @@
       "gemini-2.5-flash-preview-tts": 1,
       "gemini-3.5-flash-lite": 8
     },
-    "retouchee_de": "aaOcCbpQ9SI",
+    "retouchee_de": "xeRCqIfwz2c",
     "video_origine": "aNxibDb7pHQ",
     "retouches": [
       "plan 6 (plans 6) : shower curtain",
@@ -5274,8 +5274,15 @@
       "plan 13 (plans 13) : IBM 1401 Control Panel",
       "plan 14 (plans 14) : IBM 1401 card cage",
       "plan 16 (plans 16) : A Courier Delivering a Parcel",
+      "plan 17 (plans 17) : Bubble-wrap closeup",
+      "plan 8 (plans 8) : embossed wallpaper",
+      "plan 9 (plans 9) : Greenhouse interior Calypso Farm",
+      "plan 10 (plans 10) : Greenhouse interior Gora Park Hakone",
+      "plan 13 (plans 13) : IBM 1401 Control Panel",
+      "plan 14 (plans 14) : IBM 1401 card cage",
+      "plan 16 (plans 16) : Sealing a parcel while booking shipping on a laptop",
       "plan 17 (plans 17) : Bubble-wrap closeup"
     ],
-    "dossier_avance": "data/controle_claude/xeRCqIfwz2c"
+    "dossier_avance": "data/controle_claude/VlqI2dqfHhw"
   }
 ]
