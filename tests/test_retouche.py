@@ -11,6 +11,7 @@ os.environ["PILOTE_MOCK"] = "1"  # tout ce qui vise data/ part dans sortie/simul
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from PIL import Image  # noqa: E402
 
+from pipeline import medias as retouche_medias  # noqa: E402
 from pipeline import montage, retouche  # noqa: E402
 
 ASS = """[Script Info]
@@ -151,6 +152,26 @@ with tempfile.TemporaryDirectory() as tmp:
     envoyee = yt.appels[0][3]
     for texte in (envoyee, h["commentaire_en_attente"]):
         assert "Photo 1," not in texte and "Photo 0," in texte and "Photo 2," in texte, texte
+
+    # 23/12 : plus aucune image IA à l'écran → la mention ne le dit plus ; il en reste une → elle reste
+    mention = "Voix et certaines images générées par IA."
+    for plans_ecrits, attendu in ((credites, False), ([credites[0], credites[1], {**credites[2], "credit": None}], True)):
+        (origine / "montage_final.json").write_text(json.dumps({"plans": plans_ecrits}), encoding="utf-8")
+        (origine / "textes.json").write_text(json.dumps({"titre": "Titre", "description": mention, "tags": []}), encoding="utf-8")
+        h9 = [{"video_id": "ANCIENNE", "type": "short", "sujet": "x", "statut": "programmee"}]
+        yt9 = FauxYT()
+        sans_credit = lambda requete, ancre: [{"genre": "image", "url": "", "id": "c", "credit": "Neuve, Wikimedia Commons"}]  # noqa: E731
+        vrai_tel = retouche_medias.telecharger
+        retouche_medias.telecharger = lambda c, dest, **k: tmp / "magenta.jpg"
+        try:
+            retouche.retoucher(retouche.lire_commande("video=ANCIENNE\nplan=2! | x | 1\n"), tmp / "reprise", h9, yt9,
+                               tmp / f"travail9{int(attendu)}", chercher=sans_credit)
+        finally:
+            retouche_medias.telecharger = vrai_tel
+        assert (mention in yt9.appels[0][3]) is attendu, yt9.appels[0][3]
+    (origine / "montage_final.json").write_text(json.dumps({"plans": credites}), encoding="utf-8")
+    (origine / "textes.json").write_text(json.dumps({"titre": "Titre", "description": "Desc\n" + bloc, "tags": ["a"],
+                                                     "commentaire": "Question ?\n" + bloc}), encoding="utf-8")
 
     # plan=N : le plan n° 2 (le 2e des 3) est remplacé comme avec capture=3, et la note le dit
     histo = [{"video_id": "ANCIENNE", "type": "short", "sujet": "x", "statut": "programmee", "publication": "2099-01-01T17:30:00Z"}]

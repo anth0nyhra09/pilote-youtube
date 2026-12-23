@@ -385,6 +385,7 @@ def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, che
     chercher = chercher or (lambda requete, ancre: medias.chercher(requete, "archive", cadre, 6,
                                                                    commons_seul=True, ancre=ancre))
     remplacements, credits, notes = {}, [], []
+    credit_neuf: dict[int, str] = {}
     for capture, requete, rang in cmd["remplacements"]:
         if capture < 0:  # plan=N : le plan n° N (1 à len(plans)), pas une des 6 captures de la planche
             if -capture > len(plans):
@@ -405,8 +406,10 @@ def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, che
             if trouves[rang - 1].get("credit"):
                 credits.append(trouves[rang - 1]["credit"])
         cibles = [k] if capture in (cmd.get("seuls") or ()) else plans_de_l_image(plans, k)
+        neuf = "" if requete.lower().startswith("fichier:") else str(trouves[rang - 1].get("credit") or "")
         for i in cibles:
             remplacements[i] = image
+            credit_neuf[i] = neuf
         quoi = f"plan {-capture}" if capture < 0 else f"capture {capture}"
         notes.append(f"{quoi} (plans {', '.join(str(i + 1) for i in cibles)}) : {requete}")
 
@@ -434,6 +437,9 @@ def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, che
 
     commentaire = entree.get("commentaire_en_attente") or meta.get("commentaire") or ""
     meta = credits_retouches({**meta, "commentaire": commentaire}, credits, retires)
+    # 23/12 : les images IA toutes remplacées par des archives, la description disait encore « certaines images générées par IA »
+    if plans and all(credit_neuf.get(i, p.get("credit")) for i, p in enumerate(plans)):
+        meta["description"] = meta["description"].replace("Voix et certaines images générées par IA.", "Voix générée par IA.")
     quand = entree.get("publication")
     maintenant = maintenant or dt.datetime.now(dt.timezone.utc)
     futur = bool(quand) and dt.datetime.fromisoformat(quand.replace("Z", "+00:00")) > maintenant + dt.timedelta(minutes=10)
