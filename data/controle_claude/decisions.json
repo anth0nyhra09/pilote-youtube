@@ -223,5 +223,11 @@
     "publier_a": null,
     "note": "23/12 : Short Chocolat (bande-annonce). Planche complète vue ; 17 plans remplacés (images IA toutes identiques) et description corrigée. Voix off = faits déjà vérifiés pour la longue. 1er contrôle : corrigée.",
     "fait": "2026-12-23"
+  },
+  {
+    "video_id": "46xivks5XjM",
+    "decision": "refuser",
+    "publier_a": null,
+    "note": "23/12 : Short Papier bulle du 24/12. Planche complète vue : téléphone « SUBSCRIBE » en anglais à 3 s ; voix off disloquée par les coupes du vérificateur (AirCap sorti de nulle part, ni serres ni IBM). Retouche impossible (texte) : refait avec un texte de Claude vérifié sur 2 sources (short forcer)."
   }
 ]
