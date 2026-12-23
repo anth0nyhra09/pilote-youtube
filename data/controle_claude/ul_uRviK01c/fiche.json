@@ -1,10 +1,10 @@
 {
-  "video_id": "aNxibDb7pHQ",
-  "url": "https://youtube.com/shorts/aNxibDb7pHQ",
+  "video_id": "ul_uRviK01c",
+  "url": "https://youtube.com/shorts/ul_uRviK01c",
   "type": "short",
   "sujet": "Papier bulle",
   "titre": "Le papier bulle devait décorer tes murs 📦",
-  "description": "Deux inventeurs soudent des rideaux de douche pour créer un papier peint en relief. Raté. Voici comment leur invention a fini autour de tes colis. 📦\n\n#papierbulle #invention #shorts\n\nMusique : « Deep Haze » de Kevin MacLeod (incompetech.com), licence Creative Commons Attribution 4.0 — http://creativecommons.org/licenses/by/4.0/\nVoix et certaines images générées par IA.\n\n📁 Série « Le fait caché du jour » — Faits Cachés, présenté par le Gardien (personnage fictif).",
+  "description": "Deux inventeurs soudent des rideaux de douche pour créer un papier peint en relief. Raté. Voici comment leur invention a fini autour de tes colis. 📦\n\n#papierbulle #invention #shorts\n\nMusique : « Deep Haze » de Kevin MacLeod (incompetech.com), licence Creative Commons Attribution 4.0 — http://creativecommons.org/licenses/by/4.0/\nVoix et certaines images générées par IA.\n\n📁 Série « Le fait caché du jour » — Faits Cachés, présenté par le Gardien (personnage fictif).\n\nArchives (Wikimedia Commons) :\n- Water drops on clear plastic shower curtain — FuriousYogi (CC BY-SA 4.0), Wikimedia Commons\n- Wallpaper — auteur inconnu (CC BY 4.0), Wikimedia Commons\n- Oxburgh Hall, greenhouse, Interior - geograph.org.uk - 7511340 — Michael Garlick (CC BY-SA 2.0), Wikimedia Commons\n- Belgrade Botanical Garden - greenhouse 16 — Miomir Magdevski (CC BY-SA 4.0), Wikimedia Commons\n- Bubble wrap play — Miika Silfverberg (MiikaS) from Vantaa, Finland (CC BY-SA 2.0), Wikimedia Commons\n- IBM 1401 Control Panel — Swtpc6800 en:User:Swtpc6800 Michael Holley (Public domain), Wikimedia Commons\n- IBM 1401 card cage — ArnoldReinhold (CC BY-SA 3.0), Wikimedia Commons\n- Wbw16 parcels - 2 — ©Martin Schumann / Wikipedia (CC BY-SA 3.0), Wikimedia Commons\n- Return of the Wrap (16751153134) — Michael Pardo from Niagara, Canada (CC0), Wikimedia Commons",
   "tags": [
     "papier bulle",
     "papier bulle invention",
@@ -14,11 +14,7 @@
     "marc chavannes"
   ],
   "commentaire_epingle": "▶ Nos vidéos complètes sont sur la chaîne\nTu le savais ?",
-  "motifs": [
-    "plan B (modèles légers) : relecture de Claude obligatoire",
-    "texte fourni par Claude : relecture",
-    "images IA sur un fait réel : relecture de Claude (13/12)"
-  ],
+  "motifs": [],
   "ou_dans_le_texte": [],
   "voix_off": {
     "titre_ecran": "Le papier bulle, un papier peint raté",
@@ -44,7 +40,7 @@
       "Des coulisses comme celle-là, j'en sors une chaque jour : abonne-toi."
     ]
   },
-  "cree_le": "2026-12-23T17:28:58Z",
+  "cree_le": "2026-12-23T17:33:58Z",
   "a_verifier": [
     "Le sujet est-il traité de façon factuelle et pédagogique, sans glorification ni propos haineux ?",
     "Aucun symbole interdit (croix gammée, etc.) dans les images, la miniature ni le titre.",
@@ -52,5 +48,16 @@
     "Titre et miniature tiennent leur promesse (pas de « secret » ou de « caché » sans preuve).",
     "Faits : l'événement central et les chiffres sont-ils confirmés par une source fiable ?",
     "Pas de contenu pouvant être limité par les annonceurs : détails violents, victimes, propos choquants."
+  ],
+  "retouches": [
+    "plan 6 (plans 6) : shower curtain",
+    "plan 8 (plans 8) : embossed wallpaper",
+    "plan 9 (plans 9) : greenhouse interior",
+    "plan 10 (plans 10) : greenhouse interior",
+    "plan 11 (plans 11) : bubble wrap roll",
+    "plan 13 (plans 13) : IBM 1401",
+    "plan 14 (plans 14) : IBM 1401",
+    "plan 16 (plans 16) : parcels",
+    "plan 17 (plans 17) : bubble wrap popping"
   ]
 }
