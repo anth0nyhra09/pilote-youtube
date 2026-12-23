@@ -232,7 +232,7 @@ class Pilote:
     def _idees_sans_doublon(self, agent: str, demande: str) -> list[dict]:
         """Anti-doublon par le CODE (Anthony, 30/11) : les idées qui reprennent un sujet déjà traité sont écartées ;
         si toutes le sont, le veilleur est relancé (2 fois au plus) avec la liste des sujets interdits."""
-        from . import popularite, securite
+        from . import popularite, securite, viralite
 
         refus: list[str] = []
         a_risque: list[str] = []  # Anthony, 06/12 : sujets au point focal non monétisable, écartés par le CODE
@@ -260,6 +260,8 @@ class Pilote:
             ecartees: list[dict] = []
             if liste:
                 liste, ecartees = popularite.filtrer(liste, self.cfg, log, yt=self.yt)
+            if agent == "veilleur":  # Shorts : le potentiel de partage passe avant le volume de recherche
+                liste = viralite.classer(liste, self.cfg, log)
             pauvres = [i for i in liste if not medias.assez_de_photos(i, agent.endswith("_long"))]
             liste = [i for i in liste if i not in pauvres]
             refus += [str(i.get("sujet")) for i in pauvres]

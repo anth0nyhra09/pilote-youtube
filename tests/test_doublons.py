@@ -134,6 +134,7 @@ class FauxSat:
     def __init__(self, histo, reponses):
         from pipeline.config import load_config
         self.cfg, self.histo, self.reponses, self.demandes = load_config(), histo, list(reponses), []
+        self.cfg["satellites"]["actif"] = True  # 23/12 : coupés en production (essai), le mécanisme reste testé
         self.formats = self.cfg["strategie"]["formats"]
 
     def horaire(self, _):

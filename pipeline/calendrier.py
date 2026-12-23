@@ -252,6 +252,8 @@ def apres_validation(cfg: dict, histo: list[dict], entree: dict, maintenant: dt.
 # ------------------------------------------------------------------ choix
 def attend_sa_longue(cfg: dict, histo: list[dict], type_video: str, jour: dt.date) -> bool:
     """Short d'un jour de longue pas encore faite : la longue d'abord, son Short en sera la bande-annonce."""
+    if not (cfg.get("teaser") or {}).get("actif", True):  # 23/12 : sans bande-annonce, le Short n'attend plus sa longue
+        return False
     return (type_video == "short" and bool(cfg["longue"].get("actif")) and jour.weekday() in cfg["longue"].get("jours", [])
             and not rempli(histo, "longue", jour))
 

@@ -42,6 +42,10 @@ renvoient aux anciennes directives citées dans le code et le journal.
 - d7 (Anthony, 18/12) : faits cachés sur des CHOSES COURANTES (objets, aliments, habitudes, corps, maison, culture populaire), ton léger ;
   histoire ~1 sur 5 ; ni sujet grave ni grande Histoire. Seul Anthony change ce cap. d6 : bon sujet dès la 1re vidéo (tendances YouTube,
   `pipeline/popularite.py`), jamais de vidéo refaite sans sa demande. Un sujet ne sert qu'une fois (`doublons.py`), sauf bande-annonce/satellites.
+- **d34 (Anthony, 23/12) orientation non figée, viralité d'abord pour les Shorts** (complète d7) : grille /10 (connu, question, réponse, partage,
+  visuel ; `pipeline/viralite.py`), réserve sourcée `data/sujets_viraux.json` (à regarnir : `vidiq_outliers` FR + réponse lue sur Wikipédia).
+  Familles : corps, constructions, « et si », objets, origines d'aliments. Sans polémique ni conseil de santé. Bande-annonce et satellites COUPÉS
+  du 24/12 au 06/01 (essai `grille_virale`) ; verdict au bilan du 10/01.
 - d8 anti « contenu IA de masse » : vrai apport dans chaque longue, aucun plan hors sujet, titre à promesse tenue, théorie débattue = hypothèse.
 - d9 **abonnés ×2 par semaine** (base 06/12) : chaque bilan donne cible / réel / écart, cause chiffrée et 3 changements si manqué.
 - Shorts = ABONNÉS (35-45 s, 8-10 phrases) ; longues = ABONNÉS + HEURES (flash d'abonnement du Gardien vers 0:25, plans 1,8-3,4 s la

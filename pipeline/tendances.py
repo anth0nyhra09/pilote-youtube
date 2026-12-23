@@ -222,6 +222,7 @@ def collecter(youtube=None) -> dict:
         return [f"{e['sujet']} ({e.get('volume_mensuel_fr')} recherches/mois en France)" for e in d.get("sujets", [])]
 
     sources = {
+        "reserve_virale": lambda: [f"{e['sujet']} — {e.get('question')} ({e.get('source')})" for e in popularite.sujets_viraux()],
         "recherches_youtube_france_vidiq": vidiq,
         "les_plus_lus_wikipedia_fr_hier": popularite.top_wikipedia_jour,
         "les_plus_lus_wikipedia_fr_mois_dernier": popularite.top_wikipedia_mois,

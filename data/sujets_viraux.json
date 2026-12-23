@@ -1,0 +1,17 @@
+{
+ "date": "2026-12-23",
+ "source": "vidIQ outliers, Shorts FR, chaînes < 200 000 abonnés (23/12). La preuve porte sur le FILON (objet du quotidien + question que tout le monde s'est posée), pas sur chaque sujet. Réponses lues sur Wikipédia FR.",
+ "preuves": [
+  "Filet de basket : 1,1 M de vues (25x la chaîne), 312 000 (chaîne de 2 100 abonnés)",
+  "Chargeur débranché le soir : 1,2 M (chaîne de 8 300 abonnés)",
+  "Brosses des escalators : 330 000 et 108 000"
+ ],
+ "sujets": [
+  {"sujet": "Papier bulle", "question": "Le papier bulle devait décorer tes murs", "source": "papier peint texturé raté, 1957, Fielding et Chavannes"},
+  {"sujet": "Four à micro-ondes", "question": "Une barre de chocolat fondue dans une poche", "source": "Percy Spencer, Raytheon, 1945 ; Wikipédia nuance : mise au point progressive et collective"},
+  {"sujet": "Balle de golf", "question": "Pourquoi une balle de golf est pleine de trous", "source": "les alvéoles favorisent la portance et réduisent la traînée ; William Taylor"},
+  {"sujet": "Post-it", "question": "Le Post-it vient d'une colle qui colle mal", "source": "3M : Spencer Silver 1968, Arthur Fry 1974, signets d'un hymnaire"},
+  {"sujet": "AZERTY", "question": "Pourquoi ton clavier n'est pas dans l'ordre", "source": "QWERTY étudié contre le blocage des machines ; origine exacte d'AZERTY inconnue : le dire"},
+  {"sujet": "Jeans", "question": "À quoi servent les rivets de ton jean", "source": "rivets en cuivre aux points sensibles, Jacob Davis"}
+ ]
+}

@@ -19,8 +19,8 @@
   "sujets_porteurs": [
     "Faits cachés sur des choses courantes que tout le monde connaît ou utilise : objets du quotidien, aliments et boissons, habitudes, corps humain, maison, voiture, téléphone, argent, animaux, météo, sport populaire, jeux, fêtes, marques et produits (sans logo), séries et films cultes.",
     "Ton léger, curieux, surprenant : « tu fais ça tous les jours sans savoir pourquoi ». Un fait qui fait dire « ah bon ?! ».",
-    "Histoire en général seulement comme petite dose (l'origine d'un objet, d'une coutume) : environ 1 vidéo sur 5 au plus.",
-    "Parmi eux, les plus recherchés du moment (contrôle de popularité : vidIQ via data/vidiq_sujets.json, Wikipédia, Google, YouTube)."
+    "Monuments et constructions célèbres sous l'angle « comment ça tient / comment ils ont fait » (Tour de Pise : notre record) ; l'Histoire pure reste une petite dose.",
+    "Shorts : le potentiel de partage d'abord (question que tout le monde s'est posée, réponse à répéter), la recherche ensuite. Longues : les plus recherchés d'abord."
   ],
   "a_eviter": [
     "Sujets graves ou lourds : guerres, génocides, attentats, catastrophes avec victimes, crimes, affaires criminelles, dictateurs, drames récents.",

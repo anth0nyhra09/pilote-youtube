@@ -349,3 +349,7 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 ## 23/12/2026 (15 h 30) — Short Chocolat du jour (k-YAkAZrN4M) validé, sort à 18 h 30
 - 1er contrôle : Short Chocolat 23/12 : corrigée (la règle « sans personne » passait 2 fois et sa propre consigne la redéclenchait : toute image IA devenait la même table → `prompt_sans_personne` idempotente et qui garde les objets, `tests/test_securite.py` ; 17 plans remplacés).
 - Description à l'envers (« le cacao s'achetait avec des fèves ») → description des Shorts tirée de la voix off vérifiée (`tests/test_titre_claude.py`), mention IA retirée après retouche totale (`tests/test_retouche.py`). Longue de jeudi 24 : à vérifier demain 14 h 47 (quotas forts vides aujourd'hui).
+
+## 23/12/2026 (soir) — Anthony : « changer notre réflexion en amont des Shorts, l'orientation de la chaîne n'est pas figée » (d34)
+- Constat : 0 vue passée des Shorts aux 4 dernières longues ; sujets triés par volume de recherche alors qu'un Short est poussé par le fil. Médiane ≈ 1 100 vues, record Tour de Pise 6 997 (87 % regardés).
+- Fait : grille virale notée /10 et réserve de 6 sujets sourcés (`tests/test_viral.py`) ; bandes-annonces et satellites coupés du 24/12 au 06/01. Longues inchangées. Garder si médiane > 1 100 et un Short > 5 000.

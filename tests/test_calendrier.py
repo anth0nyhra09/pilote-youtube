@@ -13,6 +13,7 @@ from pipeline.config import ids_ignores, load_config  # noqa: E402
 from pipeline.orchestre import Pilote  # noqa: E402
 
 CFG = load_config()
+CFG["teaser"]["actif"] = CFG["satellites"]["actif"] = True  # 23/12 : coupés en production (essai), le mécanisme reste testé
 P = calendrier.PARIS
 ratés: list[str] = []
 

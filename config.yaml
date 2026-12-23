@@ -293,6 +293,11 @@ modeles_sujet:
 # Notre-Dame 20 k, Concorde 16 k, Versailles 11 k, tunnel sous la Manche 8 k (meilleur Short : 884 vues/24 h),
 # TGV 8 k, Malpasset 6,7 k, CM 98 5,2 k, béret 1,4 k, Chicago Pile-1 0,3 k. Wikipédia sépare mal « connu » et
 # « très connu » mais écarte sûrement les sujets de niche → seuil bas, à remonter avec nos chiffres réels.
+viralite:                        # 23/12 : grille des idées de Shorts (pipeline/viralite.py), note sur 10
+  actif: true
+  minimum: 7
+  excellent: 9                   # à partir de là, un sujet « faible » en recherche est accepté
+
 popularite:
   actif: true
   seuil_vues_30j: 5000
@@ -307,8 +312,10 @@ popularite:
   plancher_youtube_3e: 500000
   youtube_max_recherches: 10     # par passage du veilleur (≈ 1 000 unités sur 10 000/jour ; un envoi = 1 600)
 
+# 23/12 (Anthony : « changer notre réflexion en amont ») : bilan du 20/12 = 0 vue passée des Shorts aux 4 dernières longues ;
+# vues : bandes-annonces 16 / 290 / 789. Coupées pour l'essai du 24/12 au 06/01 (true = retour en arrière).
 teaser:
-  actif: true                    # le Short du jour J (mar/jeu/sam) est la bande-annonce de la longue du jour
+  actif: false                   # le Short du jour J (mar/jeu/sam) est la bande-annonce de la longue du jour
   description: "Bande-annonce d'une vidéo longue de la chaîne : le moment le plus fort, sans tout révéler, puis renvoi vers la vidéo complète"
 
 # --- Shorts satellites (Anthony, 30/11 : « adapter les Shorts à propos des longues, en complément ou en résumé ») ---
@@ -317,7 +324,7 @@ teaser:
 # seul (vraie petite histoire) et renvoie vers la longue (description + commentaire épinglé ; le lien « vidéo associée »
 # de YouTube Studio n'existe pas dans l'API). 1 requête Gemini au lieu de 2 (veilleur + programmateur).
 satellites:
-  actif: true
+  actif: false                  # 23/12 : coupés pour le même essai
   par_longue: 2                  # satellites max par vidéo longue (en plus de la bande-annonce)
   fenetre_jours: 6               # au-delà, la longue ne reçoit plus de satellite
   types: [resume]                # 21/12 : « complement » = 3 échecs sur 3 (faits hors fiche, introuvables) ; « resume » tire de la fiche vérifiée de la longue
@@ -534,8 +541,8 @@ gel_sujets:
   sujets_porteurs:
     - "Faits cachés sur des choses courantes que tout le monde connaît ou utilise : objets du quotidien, aliments et boissons, habitudes, corps humain, maison, voiture, téléphone, argent, animaux, météo, sport populaire, jeux, fêtes, marques et produits (sans logo), séries et films cultes."
     - "Ton léger, curieux, surprenant : « tu fais ça tous les jours sans savoir pourquoi ». Un fait qui fait dire « ah bon ?! »."
-    - "Histoire en général seulement comme petite dose (l'origine d'un objet, d'une coutume) : environ 1 vidéo sur 5 au plus."
-    - "Parmi eux, les plus recherchés du moment (contrôle de popularité : vidIQ via data/vidiq_sujets.json, Wikipédia, Google, YouTube)."
+    - "Monuments et constructions célèbres sous l'angle « comment ça tient / comment ils ont fait » (Tour de Pise : notre record) ; l'Histoire pure reste une petite dose."
+    - "Shorts : le potentiel de partage d'abord (question que tout le monde s'est posée, réponse à répéter), la recherche ensuite. Longues : les plus recherchés d'abord."
   a_eviter:
     - "Sujets graves ou lourds : guerres, génocides, attentats, catastrophes avec victimes, crimes, affaires criminelles, dictateurs, drames récents."
     - "Les sujets historiques pointus ou biographies de personnages politiques (de Gaulle, Napoléon…) : plus de dossiers « grande Histoire »."
@@ -552,6 +559,12 @@ statistiques:
   #   heures = estimatedMinutesWatched / 60 (jamais vues × durée moyenne) ; abonnés pour 1 000 vues = vues ENGAGÉES ;
   #   « vues publiques » gardées pour vues/jour. Une seule base par tableau (voir pipeline/statisticien.py).
   experiences:                   # chaque changement important est suivi ici jusqu'au verdict
+    - id: grille_virale
+      nom: "Shorts choisis sur la grille virale (partage d'abord), sans bande-annonce ni satellite, depuis le 24/12"
+      depuis: "2026-12-24"
+      type: short
+      note: "Anthony, 23/12. Essai de 14 jours, lecture à 24 h : garder si la médiane des vues dépasse 1 100 et si au moins un Short dépasse 5 000 ; sinon revoir les familles."
+      metriques: [vues_par_jour, abonnes_1000, retention_pct]
     - id: pistes_virales
       nom: "Pistes virales : A fait choc du quotidien, B liste « 3 choses », C idée reçue démentie (veilleur, depuis le 21/12)"
       depuis: "2026-12-21"

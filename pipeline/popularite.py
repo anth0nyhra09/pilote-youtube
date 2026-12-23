@@ -21,7 +21,7 @@ from urllib.parse import quote
 
 import requests
 
-from . import doublons
+from . import doublons, viralite
 from .config import ROOT
 from .config import log as _log
 from .config import mock_mode
@@ -197,6 +197,21 @@ def vidiq_volume(texte: str) -> int | None:
     return None
 
 
+def sujets_viraux() -> list[dict]:
+    """23/12 (Anthony : « des sujets pouvant devenir viraux en priorité ») : réserve tenue par Claude, data/sujets_viraux.json."""
+    try:
+        return json.loads((ROOT / "data" / "sujets_viraux.json").read_text(encoding="utf-8")).get("sujets") or []
+    except Exception:  # noqa: BLE001
+        return []
+
+
+def viral(texte: str) -> bool:
+    """Le sujet est-il dans la réserve virale ? (nom entier, « Post-it » compris)"""
+    def net(t: str) -> str:
+        return " " + " ".join(re.findall(r"[a-z0-9]+", _sans_accents(str(t)).lower())) + " "
+    return any(net(e.get("sujet")).strip() and net(e.get("sujet")) in net(texte) for e in sujets_viraux())
+
+
 def mesurer(idee: dict, yt=None, c: dict | None = None) -> dict:
     """{'article', 'vues_30j', 'suggestions_youtube', 'youtube_mediane'} ; None = source muette (on ne sait pas).
     La demande YouTube est toujours mesurée quand l'accès existe (juge prioritaire, plafond par passage)."""
@@ -211,7 +226,7 @@ def mesurer(idee: dict, yt=None, c: dict | None = None) -> dict:
     v = vues_30j(t) if t else None  # audit 01/12 : sans article trouvé, on ne sait pas (≠ 0 lecture)
     q = _requete(texte)
     m = {"article": t, "vues_30j": v, "suggestions_youtube": suggestions(q[:80]) if q else None,
-         "youtube_mediane": None, "vidiq_volume": vq}
+         "youtube_mediane": None, "vidiq_volume": vq, "viral": viral(texte)}
     if yt is not None and q:  # Anthony 01/12 : YouTube est le juge prioritaire → toujours mesuré
         m["youtube_mediane"] = youtube_demande(yt, q, c)
         m["youtube_3e"] = _CACHE.get("haut:" + q[:80].strip().lower())  # 3e vidéo la plus vue (calibrage à venir)
@@ -253,6 +268,8 @@ def verdict(m: dict, c: dict) -> str:
     - YouTube « ok » mais article Wikipédia très peu lu (« non ») → « faible » ;
     - YouTube « faible » mais Wikipédia « ok » (sujet que les Français lisent) → « ok » ; (calibrage 02/12 : la recherche YouTube ramène des vidéos hors sujet, ex. tour Eiffel « non », béret 35 M ; elle ne peut plus à elle seule refuser un sujet que les Français lisent beaucoup).
     Wikipédia tranche seul si YouTube est muet."""
+    if m.get("viral"):  # un Short viral est poussé par le fil, pas trouvé par la recherche : le volume ne l'écarte pas
+        return "ok"
     vq = m.get("vidiq_volume")  # analyse vidIQ faite avant production : la plus fiable, elle tranche
     if vq is not None:
         return "ok" if vq >= c["vidiq_ok"] else ("faible" if vq >= c["vidiq_faible"] else "non")
@@ -294,14 +311,15 @@ def filtrer(idees: list[dict], cfg: dict, log=_log, yt=None) -> tuple[list[dict]
         i["popularite"] = {**m, "verdict": verdict(m, c), "score": round(score(m, c), 2)}
         tag = (f"{m.get('vues_30j')} lectures Wikipédia/30 j, {m.get('suggestions_youtube')} suggestions YouTube, "
                f"3e vidéo YouTube {m.get('youtube_3e')} vues")
-        if i["popularite"]["verdict"] in ("ok", "inconnu"):
+        if i["popularite"]["verdict"] in ("ok", "inconnu") or (
+                i["popularite"]["verdict"] == "faible" and viralite.excellente(i, cfg)):  # 23/12 : le fil, pas la recherche
             gardees.append(i)
             log(f"  ✓ recherché : « {i.get('sujet')} » ({tag})")
         else:
             ecartees.append(i)
             log(f"  ✗ trop peu recherché : « {i.get('sujet')} » ({tag} ; seuils {c['seuil_vues_30j']} lectures "
                 f"ou 3e vidéo YouTube à {c['seuil_youtube_3e']} vues)")
-    gardees.sort(key=lambda x: -(x["popularite"].get("score") or 0))
+    gardees.sort(key=lambda x: (not x["popularite"].get("viral"), -(x["popularite"].get("score") or 0)))
     return gardees, ecartees
 
 

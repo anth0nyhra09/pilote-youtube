@@ -50,6 +50,7 @@ def lancer(nom: str, longue: bool, pannes: str = "", histo: list | None = None, 
     dossier = SORTIE / nom
     shutil.rmtree(dossier, ignore_errors=True)
     cfg = load_config()
+    cfg["teaser"]["actif"] = cfg["satellites"]["actif"] = True  # 23/12 : coupés en production (essai), toujours testés
     if reglages:
         reglages(cfg)
     histo_f = chemin_historique()  # fichier de simulation, jamais data/historique.json
