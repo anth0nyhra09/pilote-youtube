@@ -3,54 +3,6 @@
   "date": "2026-12-19",
   "agent": "controle_image",
   "type": "short",
-  "remarque": "image rejetée : Photo contemporaine de rassemblement de voitures, pas une archive historique de développement de projet."
- },
- {
-  "date": "2026-12-19",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Montre une voiture moderne dans une rue avec signalétique contemporaine, pas le studio Pininfarina de 1981."
- },
- {
-  "date": "2026-12-19",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Scène de rue moderne avec des voitures et des terrasses récentes, anachronique pour évoquer le rachat de Chrysler Europe."
- },
- {
-  "date": "2026-12-19",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Voiture de rallye moderne ou modifiée sur un plateau récent, ne correspond pas à l'archive historique demandée."
- },
- {
-  "date": "2026-12-19",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Image de piètre qualité montrant un plateau moderne encombré de nourriture, inadaptée pour illustrer l'origine historique du jeu."
- },
- {
-  "date": "2026-12-19",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Image hors sujet montrant un panneau humoristique moderne sans rapport avec le brevet historique de 1904."
- },
- {
-  "date": "2026-12-19",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Erreur d'homonymie : l'image montre un monument sur le monopole du tabac aux Philippines au lieu de l'inventrice Lizzie Magie."
- },
- {
-  "date": "2026-12-19",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Anachronisme et hors sujet : caricature de 1883 sur les monopoles industriels utilisée pour illustrer un événement des années 1970."
- },
- {
-  "date": "2026-12-19",
-  "agent": "controle_image",
-  "type": "short",
   "remarque": "image rejetée : Texte factice et incohérent sur un document historique."
  },
  {
@@ -1798,5 +1750,53 @@
   "agent": "controle_final",
   "type": "short",
   "remarque": "Redondance visuelle entre certaines captures."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre le clavier d'une machine à écrire ancienne et non un portrait de l'inventeur Christopher Sholes comme requis."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Image en double strict avec la vignette 1."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Gros plan sur une illustration décorative sans rapport direct avec la disposition des touches."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Image identique à la vignette 0."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Image identique à la vignette 0."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Image identique à la vignette 6."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Lien non évident avec la phrase : montre un détail décoratif (peinture d'une femme lisant) au lieu de l'invention ou du clavier AZERTY."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Lien non évident avec la phrase : montre une roue mécanique de profil au lieu de l'action de taper ou d'un clavier moderne pour illustrer la continuité."
  }
 ]
