@@ -6,5 +6,5 @@ plan=4! | laboratory glassware | 1 | laboratory
 plan=64! | Post-it notes colorful | 4 | Post
 plan=70! | Post-it notes colorful | 2 | Post
 plan=105! | Post-it war window | 1 | Post
-plan=106! | Post-it notes colorful | 5 | Post
-plan=109! | airliner flying sky | 1 | airliner
+plan=106! | Post-it notes colorful | 3 | Post
+plan=109! | Airliner flying over Tokyo gate bridge | 1 | airliner
