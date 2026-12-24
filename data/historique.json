@@ -5215,7 +5215,7 @@
     "type": "short",
     "date": "2026-12-23",
     "heure": "18:22",
-    "statut": "programmee",
+    "statut": "publiee",
     "jour_utc": "2026-12-23",
     "pour": "2026-12-24",
     "format": "fait_choc",
@@ -5247,7 +5247,6 @@
       "decide_le": "2026-12-23T17:57:16Z",
       "note": "23/12 : Short Papier bulle du 24/12, refait (texte de Claude vérifié : Smithsonian + Wikipédia EN). Planche complète vue : photos réelles (IBM 1401, serres, papier peint, colis), aucun bouton ni texte IA ; titre, description, crédits justes. 1er contrôle : corrigée."
     },
-    "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nTu le savais ?",
     "temps_s": 407,
     "neurones": 2526,
     "appels_llm": 8,
