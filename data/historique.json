@@ -55,7 +55,7 @@
     "likes": 21,
     "commentaires": 7,
     "visibilite": "public",
-    "stats_le": "2026-12-23T17:22+00:00",
+    "stats_le": "2026-12-24T08:16+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
     "mots_cles": "Été 98, Coupe du monde 1998, Mondial 98, France 98",
@@ -86,7 +86,7 @@
     "likes": 28,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-23T17:22+00:00",
+    "stats_le": "2026-12-24T08:16+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
     "mots_cles": "Tour Eiffel, Gustave Eiffel, Exposition universelle 1889",
@@ -117,7 +117,7 @@
     "likes": 7,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-23T17:22+00:00",
+    "stats_le": "2026-12-24T08:16+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
     "mots_cles": "Gladiateur, Colisée, Rome antique, arène",
@@ -148,7 +148,7 @@
     "likes": 9,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-23T17:22+00:00",
+    "stats_le": "2026-12-24T08:16+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
     "mots_cles": "Black Friday 1961, Philadelphie, policier",
@@ -208,7 +208,7 @@
     "likes": 32,
     "commentaires": 3,
     "visibilite": "public",
-    "stats_le": "2026-12-23T17:22+00:00",
+    "stats_le": "2026-12-24T08:16+00:00",
     "wiki": "tunnel sous la manche",
     "synthetique": null,
     "pour_enfants": false,
@@ -282,11 +282,11 @@
     "temps_s": 2261,
     "neurones": 3761,
     "en_ligne_verifie": true,
-    "vues": 47,
+    "vues": 48,
     "likes": 4,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-23T17:22+00:00",
+    "stats_le": "2026-12-24T08:16+00:00",
     "wiki": "barrage de malpasset",
     "synthetique": null,
     "pour_enfants": false,
@@ -608,7 +608,7 @@
     "likes": 0,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-23T17:22+00:00",
+    "stats_le": "2026-12-24T08:16+00:00",
     "en_ligne_verifie": true,
     "synthetique": null,
     "pour_enfants": false,
@@ -680,7 +680,7 @@
     "likes": 1,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-23T17:22+00:00",
+    "stats_le": "2026-12-24T08:16+00:00",
     "synthetique": null,
     "pour_enfants": false,
     "envoi": "processed",
@@ -731,7 +731,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-23T17:22+00:00",
+    "stats_le": "2026-12-24T08:16+00:00",
     "duree_moy_s": 22,
     "retention_pct": 37.1,
     "abonnes_gagnes": 2,
@@ -843,16 +843,16 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-23T17:22+00:00",
+    "stats_le": "2026-12-24T08:16+00:00",
     "en_ligne_verifie": true,
     "hashtag": "#FaitsCachesMontSaintMichel",
     "verrouillee": true,
     "verrou_raison": "07/12 : faits contestés (audit) ; plus de Short dérivé ni de lien vers elle tant qu'Anthony n'a pas décidé",
-    "duree_moy_s": 156,
-    "retention_pct": 26.0,
+    "duree_moy_s": 149,
+    "retention_pct": 24.9,
     "abonnes_gagnes": 0,
-    "vues_engagees": 56,
-    "minutes_regardees": 148.0
+    "vues_engagees": 59,
+    "minutes_regardees": 149.0
   },
   {
     "type": "short",
@@ -883,7 +883,7 @@
     "temps_s": 396,
     "neurones": 2689,
     "en_ligne_verifie": true,
-    "vues": 290,
+    "vues": 292,
     "likes": 6,
     "commentaires": 1,
     "visibilite": "public",
@@ -891,7 +891,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-23T17:22+00:00",
+    "stats_le": "2026-12-24T08:16+00:00",
     "duree_moy_s": 26,
     "retention_pct": 62.4,
     "abonnes_gagnes": 0,
@@ -930,7 +930,7 @@
     "temps_s": 272,
     "neurones": 1910,
     "en_ligne_verifie": true,
-    "vues": 557,
+    "vues": 559,
     "likes": 20,
     "commentaires": 1,
     "visibilite": "public",
@@ -938,7 +938,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-23T17:22+00:00",
+    "stats_le": "2026-12-24T08:16+00:00",
     "duree_moy_s": 25,
     "retention_pct": 56.2,
     "abonnes_gagnes": 2,
@@ -1050,7 +1050,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-23T17:22+00:00",
+    "stats_le": "2026-12-24T08:16+00:00",
     "en_ligne_verifie": true,
     "hashtag": "#FaitsCachesNotreDameDeParis",
     "verrouillee": true,
@@ -1106,7 +1106,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-23T17:22+00:00",
+    "stats_le": "2026-12-24T08:16+00:00",
     "duree_moy_s": 20,
     "retention_pct": 50.0,
     "abonnes_gagnes": 3,
@@ -1153,7 +1153,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-23T17:22+00:00",
+    "stats_le": "2026-12-24T08:16+00:00",
     "duree_moy_s": 13,
     "retention_pct": 36.8,
     "abonnes_gagnes": 2,
@@ -1430,7 +1430,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-23T17:22+00:00",
+    "stats_le": "2026-12-24T08:16+00:00",
     "duree_moy_s": 26,
     "retention_pct": 71.2,
     "abonnes_gagnes": 1,
@@ -3293,7 +3293,7 @@
     ],
     "publication": "2026-12-14T17:30:00Z",
     "en_ligne_verifie": true,
-    "vues": 6998,
+    "vues": 6999,
     "likes": 79,
     "commentaires": 1,
     "visibilite": "public",
@@ -3301,12 +3301,12 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-23T17:22+00:00",
+    "stats_le": "2026-12-24T08:16+00:00",
     "duree_moy_s": 33,
-    "retention_pct": 87.3,
+    "retention_pct": 87.2,
     "abonnes_gagnes": 13,
-    "vues_engagees": 3565,
-    "minutes_regardees": 2157.0
+    "vues_engagees": 3578,
+    "minutes_regardees": 2162.0
   },
   {
     "type": "longue",
@@ -3404,7 +3404,7 @@
     },
     "temps_s": 2847,
     "neurones": 967,
-    "vues": 1333,
+    "vues": 1335,
     "likes": 5,
     "commentaires": 4,
     "visibilite": "public",
@@ -3412,7 +3412,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-23T17:22+00:00",
+    "stats_le": "2026-12-24T08:16+00:00",
     "retouchee_de": "EpY0N4HnkJ4",
     "video_origine": "O8GsgD7A8dA",
     "retouches": [
@@ -3665,7 +3665,7 @@
     "heure_prevue": null,
     "publication": "2026-12-16T17:52:30Z",
     "en_ligne_verifie": true,
-    "vues": 1449,
+    "vues": 1458,
     "likes": 9,
     "commentaires": 1,
     "visibilite": "public",
@@ -3673,12 +3673,12 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-23T17:22+00:00",
-    "duree_moy_s": 27,
-    "retention_pct": 71.2,
+    "stats_le": "2026-12-24T08:16+00:00",
+    "duree_moy_s": 26,
+    "retention_pct": 70.9,
     "abonnes_gagnes": 1,
-    "vues_engagees": 736,
-    "minutes_regardees": 352.0
+    "vues_engagees": 754,
+    "minutes_regardees": 359.0
   },
   {
     "type": "longue",
@@ -3748,7 +3748,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-23T17:22+00:00",
+    "stats_le": "2026-12-24T08:16+00:00",
     "retouchee_de": "odc9iZiCqzg",
     "video_origine": "U7-g8HLVN-0",
     "retouches": [
@@ -3768,9 +3768,9 @@
     "publication": "2026-12-17T17:30:00Z",
     "en_ligne_verifie": true,
     "duree_moy_s": 17,
-    "retention_pct": 50.5,
+    "retention_pct": 50.7,
     "abonnes_gagnes": 2,
-    "vues_engagees": 307,
+    "vues_engagees": 308,
     "minutes_regardees": 99.0
   },
   {
@@ -3948,7 +3948,7 @@
     "heure_prevue": null,
     "miniature": true,
     "publication": "2026-12-17T16:30:00Z",
-    "vues": 135,
+    "vues": 138,
     "likes": 0,
     "commentaires": 1,
     "visibilite": "public",
@@ -3956,13 +3956,13 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-23T17:22+00:00",
+    "stats_le": "2026-12-24T08:16+00:00",
     "en_ligne_verifie": true,
-    "duree_moy_s": 158,
-    "retention_pct": 30.9,
+    "duree_moy_s": 161,
+    "retention_pct": 31.5,
     "abonnes_gagnes": 0,
-    "vues_engagees": 50,
-    "minutes_regardees": 134.0
+    "vues_engagees": 61,
+    "minutes_regardees": 166.0
   },
   {
     "type": "short",
@@ -4042,13 +4042,13 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-23T17:22+00:00",
+    "stats_le": "2026-12-24T08:16+00:00",
     "en_ligne_verifie": true,
     "duree_moy_s": 29,
     "retention_pct": 80.4,
     "abonnes_gagnes": 2,
-    "vues_engagees": 929,
-    "minutes_regardees": 485.0
+    "vues_engagees": 942,
+    "minutes_regardees": 491.0
   },
   {
     "type": "longue",
@@ -4312,7 +4312,7 @@
       "plan 14 (plans 14) : Landlord's Game"
     ],
     "publication": "2026-12-19T17:30:00Z",
-    "vues": 1018,
+    "vues": 1021,
     "likes": 10,
     "commentaires": 1,
     "visibilite": "public",
@@ -4320,13 +4320,13 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-23T17:22+00:00",
+    "stats_le": "2026-12-24T08:16+00:00",
     "en_ligne_verifie": true,
     "duree_moy_s": 17,
-    "retention_pct": 47.5,
+    "retention_pct": 47.8,
     "abonnes_gagnes": 2,
-    "vues_engagees": 522,
-    "minutes_regardees": 174.0
+    "vues_engagees": 530,
+    "minutes_regardees": 177.0
   },
   {
     "type": "longue",
@@ -4378,7 +4378,7 @@
     "publication": "2026-12-20T17:30:00Z",
     "temps_s": 1402,
     "neurones": 30,
-    "vues": 2779,
+    "vues": 2850,
     "likes": 39,
     "commentaires": 3,
     "visibilite": "public",
@@ -4386,13 +4386,13 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-23T17:22+00:00",
+    "stats_le": "2026-12-24T08:16+00:00",
     "en_ligne_verifie": true,
-    "duree_moy_s": 27,
-    "retention_pct": 70.4,
+    "duree_moy_s": 26,
+    "retention_pct": 67.1,
     "abonnes_gagnes": 1,
-    "vues_engagees": 768,
-    "minutes_regardees": 370.0
+    "vues_engagees": 1066,
+    "minutes_regardees": 492.0
   },
   {
     "type": "longue",
@@ -4718,7 +4718,7 @@
     },
     "publication": "2026-12-21T17:30:00Z",
     "en_ligne_verifie": true,
-    "vues": 1209,
+    "vues": 1228,
     "likes": 21,
     "commentaires": 2,
     "visibilite": "public",
@@ -4726,7 +4726,12 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-23T17:22+00:00"
+    "stats_le": "2026-12-24T08:16+00:00",
+    "duree_moy_s": 22,
+    "retention_pct": 59.6,
+    "abonnes_gagnes": 3,
+    "vues_engagees": 633,
+    "minutes_regardees": 247.0
   },
   {
     "type": "longue",
@@ -4962,7 +4967,7 @@
     ],
     "publication": "2026-12-22T16:30:00Z",
     "en_ligne_verifie": true,
-    "vues": 54,
+    "vues": 65,
     "likes": 1,
     "commentaires": 1,
     "visibilite": "public",
@@ -4970,7 +4975,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-23T17:22+00:00"
+    "stats_le": "2026-12-24T08:16+00:00"
   },
   {
     "type": "short",
@@ -5027,7 +5032,7 @@
     ],
     "publication": "2026-12-22T17:30:00Z",
     "en_ligne_verifie": true,
-    "vues": 80,
+    "vues": 118,
     "likes": 2,
     "commentaires": 1,
     "visibilite": "public",
@@ -5035,7 +5040,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-23T17:22+00:00"
+    "stats_le": "2026-12-24T08:16+00:00"
   },
   {
     "type": "short",
@@ -5141,15 +5146,15 @@
       "plan 19 (plans 19) : cocoa beans"
     ],
     "publication": "2026-12-23T17:30:00Z",
-    "vues": 0,
-    "likes": 0,
-    "commentaires": 0,
-    "visibilite": "private",
+    "vues": 226,
+    "likes": 5,
+    "commentaires": 1,
+    "visibilite": "public",
     "synthetique": null,
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-23T17:22+00:00",
+    "stats_le": "2026-12-24T08:16+00:00",
     "en_ligne_verifie": true
   },
   {
@@ -5286,6 +5291,132 @@
       "plan 17 (plans 17) : Bubble-wrap closeup"
     ],
     "dossier_avance": "data/controle_claude/VlqI2dqfHhw",
-    "publication": "2026-12-24T17:30:00Z"
+    "publication": "2026-12-24T17:30:00Z",
+    "vues": 0,
+    "likes": 0,
+    "commentaires": 0,
+    "visibilite": "private",
+    "synthetique": null,
+    "pour_enfants": false,
+    "envoi": "processed",
+    "rejet": null,
+    "stats_le": "2026-12-24T08:16+00:00"
+  },
+  {
+    "type": "longue",
+    "date": "2026-12-24",
+    "heure": "09:16",
+    "statut": "fabriquee",
+    "jour_utc": "2026-12-24",
+    "pour": "2026-12-24",
+    "format": "comment_ca_marche",
+    "theme": "Objet du quotidien",
+    "sujet": "Post-it",
+    "signal": "Post-it — Le Post-it vient d'une colle qui colle mal (3M : Spencer Silver 1968, Arthur Fry 1974)",
+    "serie": "Les Coulisses",
+    "modele": "coulisses",
+    "wiki": "post-it",
+    "structure": "enquete_indices",
+    "voix": "Gemini Charon",
+    "note_voix": 10,
+    "musique": "Easy Lemon, Interloper, Classic Horror 1",
+    "flash_abonnement_s": 24.4,
+    "duree": 524.569,
+    "plans": 111,
+    "chapitres": 7,
+    "chapitres_debuts": [
+      {
+        "t": 0,
+        "titre": "Adhésif qui ne colle"
+      },
+      {
+        "t": 55,
+        "titre": "Le secret du labo"
+      },
+      {
+        "t": 132,
+        "titre": "Le chant décisif"
+      },
+      {
+        "t": 215,
+        "titre": "Bricolage du dimanche"
+      },
+      {
+        "t": 284,
+        "titre": "Sept ans d'ombre"
+      },
+      {
+        "t": 385,
+        "titre": "Regard propre aujourd'hui"
+      },
+      {
+        "t": 438,
+        "titre": "Révélation finale"
+      }
+    ],
+    "vraies_videos": 0,
+    "monetisation": {
+      "note": 10,
+      "constats": [
+        "précision ajoutée à la description"
+      ]
+    },
+    "titre": "Post-it : l'erreur de laboratoire devenue indispensable",
+    "fiche": {
+      "promesse": "Découvrez comment le post‑it, l’outil de bureau incontournable, est né d’une colle ratée et d’un bricolage du dimanche qui a changé nos habitudes de travail.",
+      "chapitres": [
+        "Adhésif qui ne colle",
+        "Le secret du labo",
+        "Le chant décisif",
+        "Bricolage du dimanche",
+        "Sept ans d'ombre",
+        "Regard propre aujourd'hui",
+        "Révélation finale"
+      ],
+      "extraits": [
+        "En 1968, un chimiste américain crée par erreur la colle la moins adhésive. Dans le laboratoire 3M du Minnesota, Spencer Silver teste un mélange de monomères.",
+        "Ce polymère acrylique a la particularité d'être plus cohésif qu'adhésif et de ne coller qu'à lui-même. En 1972, le chimiste réussit à obtenir le brevet américain numéro 3691140 pour sa formule d'adhésif faible.",
+        "En 1974, une difficulté très concrète relance ce projet d'adhésif laissé au placard. Arthur Fry travaille comme chimiste pour la firme 3M, aux côtés de Spencer Silver.",
+        "Constamment agacé par ses signets de papier qui glissent de son hymnaire, il recherche une solution durable. Il se rappelle la formule créée par Spencer Silver et décide de l'utiliser pour un bricolage du dimanche.",
+        "En 1977, la firme 3M lance une première tentative de commercialisation auprès du grand public sous le nom Press 'n Peel. L'entreprise organise des tests de marché dans quatre villes américaines : Tulsa, Denver, Richmond en Virginie et Tampa.",
+        "Aujourd'hui, la fabrication industrielle de ces papillons adhésifs repose principalement sur deux usines stratégiques. Le site de Cynthiana, situé dans le Kentucky, approvisionne le marché américain.",
+        "Ce qui a démarré comme une colle ratée en laboratoire s'impose aujourd'hui dans absolument tous les bureaux du monde. Fabriquées à Cynthiana dans le Kentucky et à Beauchamp en France, ces feuilles colorent notre organisation quotidienne."
+      ],
+      "points": [
+        "En 1968, un chimiste américain crée par erreur la colle la moins adhésive. Dans le laboratoire 3M du Minnesota, Spencer Silver teste un mélange de monomères. Dans le cadre d'un programme de recherche lancé en 1964, il manipule ces composés. Ce nouveau polymère adhésif acrylique colle uniquement à lui-même. Appliqué sur une autre surface, le produit …  conférencier auto-collant pour les bureaux. Sans idée d'application concrète, la formule inédite reste rangée aux archives. Tu penses sans doute à un échec scientifique oublié de tous. Je suis le Gardien, et j'ouvre aujourd'hui le dossier de cet incroyable accident. Pourquoi 3M a-t-elle laissé cette découverte dormir pendant des années ?",
+        "Ce polymère acrylique a la particularité d'être plus cohésif qu'adhésif et de ne coller qu'à lui-même. En 1972, le chimiste réussit à obtenir le brevet américain numéro 3691140 pour sa formule d'adhésif faible. Son directeur de département, Geoffrey Nicholson, accepte de financer ce dépôt officiel de brevet aux États-Unis. Silver cherche alors une  …  que pour la direction, l'histoire de cet adhésif faible semble définitivement terminée. Spencer Silver continue pourtant d'évoquer sa découverte auprès de ses collègues du groupe 3M. Il est convaincu que ce matériau singulier finira par trouver une vraie utilité pratique. Un problème de chœur va bientôt réveiller cette invention oubliée…",
+        "En 1974, une difficulté très concrète relance ce projet d'adhésif laissé au placard. Arthur Fry travaille comme chimiste pour la firme 3M, aux côtés de Spencer Silver. En dehors de son travail, Fry est aussi chef de chœur dans l’église presbytérienne de North St-Paul. Durant les offices chantés, il rencontre un problème récurrent avec son livre de  … e alors le potentiel de cet adhésif faible pour créer un marque-page réutilisable. La colle sans adhérence de Spencer Silver vient enfin de trouver un usage parfaitement adapté. Ce petit bricolage répond à un besoin simple, mais l'aventure industrielle ne fait que débuter. Comment transformer ce simple marque-page en un produit de masse ?",
+        "Constamment agacé par ses signets de papier qui glissent de son hymnaire, il recherche une solution durable. Il se rappelle la formule créée par Spencer Silver et décide de l'utiliser pour un bricolage du dimanche. Fry découpe des feuilles de papier jaune et applique une fine bande de cet adhésif particulier au dos. Il teste immédiatement son proto …  La démonstration suscite un enthousiasme immédiat et les équipes réclament déjà une production régulière pour leurs bureaux. Je dresse le bilan : tous les employés de 3M adorent l'objet, mais personne ne sait comment le commercialiser. Suis-moi pour la suite, car le produit va rester invisible aux yeux du public pendant plusieurs années…",
+        "En 1977, la firme 3M lance une première tentative de commercialisation auprès du grand public sous le nom Press 'n Peel. L'entreprise organise des tests de marché dans quatre villes américaines : Tulsa, Denver, Richmond en Virginie et Tampa. Le produit est alors proposé en deux tailles différentes, mais les ventes s'avèrent très décevantes. Les con … lons adhésifs traversent l'Atlantique et arrivent sur les marchés du Canada et d'Europe en 1981. En pointant ces villes de Tulsa à Boise sur la carte, je mesure l'impact exact de cette opération. Je montre dans mon montage la suite du dossier : quel rôle la couleur jaune et la stratégie de distribution gratuite ont-elles réellement joué ?",
+        "Aujourd'hui, la fabrication industrielle de ces papillons adhésifs repose principalement sur deux usines stratégiques. Le site de Cynthiana, situé dans le Kentucky, approvisionne le marché américain. La fabrication globale s'élève aujourd'hui à des volumes élevés chaque année. Il a été calculé qu'il faudrait 506 880 000 Post-it pour faire le tour d …  feuillets sur les écrans d'ordinateurs. Pourtant, ces versions numériques ne remplacent pas le besoin tactile et physique du papier. Le principe s'est transposé au numérique avec des notes virtuelles intégrées à MacOS, Linux ou Windows. Je prends un instant dans mon montage pour contempler cette incroyable évolution d'un objet quotidien.",
+        "Ce qui a démarré comme une colle ratée en laboratoire s'impose aujourd'hui dans absolument tous les bureaux du monde. Fabriquées à Cynthiana dans le Kentucky et à Beauchamp en France, ces feuilles colorent notre organisation quotidienne. L'objet a profondément transformé le travail d'équipe, des séances de remue-méninges jusqu'à la création de plan … verte accidentelle est ainsi devenue l'un des outils de prise de notes les plus célèbres de l'Histoire. Dans mon montage, je referme ce dossier fascinant pour préparer déjà notre toute prochaine exploration d'un autre objet culte. Quelle autre invention née d'une erreur inattendue aimerais-tu que j'analyse avec toi dans les commentaires ?"
+      ]
+    },
+    "video_id": "bYs4e9WQd2c",
+    "url": "https://youtu.be/bYs4e9WQd2c",
+    "hashtag": "#FaitsCachesPostIt",
+    "heure_prevue": "2026-12-24T16:30:00Z",
+    "controle_claude": {
+      "etat": "en_attente",
+      "motifs": [
+        "modèle lite utilisé (architecte) : relecture de Claude obligatoire",
+        "images IA sur un fait réel : relecture de Claude (13/12)"
+      ],
+      "dossier": "data/controle_claude/bYs4e9WQd2c",
+      "depuis": "2026-12-24T10:38:48Z"
+    },
+    "miniature": true,
+    "sous_titres": true,
+    "commentaire_en_attente": "As-tu plutôt tendance à coller des Post-it partout pour t'organiser, ou détestes-tu voir ton bureau envahi de petits papiers colorés ?\n\nCrédits d'archives (Wikimedia Commons) :\n- Post-it notes, paquete, Madrid, España, 2015 — Benjamín Núñez González (CC BY-SA 4.0), Wikimedia Commons\n- Post-it wall del progetto \"Noi la pensiamo così\" — Francodavi (CC BY-SA 3.0), Wikimedia Commons\n- Post-it notes (19887417780) — Dean Hochman (CC BY 2.0), Wikimedia Commons\n- Dash Coffee at Gate 1 Dasma - Interior - Post-it notes wall 1 — UndueMarmot (CC0), Wikimedia Commons\n- Postitmosiac — Russell Elbert (CC BY-SA 2.0), Wikimedia Commons\n- SZ 深圳 Shenzhen 龍華 Longhua 深圳美術館 Shenzhen Art Museum ladies taking… — TANNMY NAISZE Wanguo (CC0), Wikimedia Commons\n- HK 123 Gloucester Road 舊灣仔警署 Old Wan Chai Police Station interior… — Cawpwoa (CC BY-SA 3.0), Wikimedia Commons\n- Post-it notes (16087144141) — Dean Hochman from Overland Park, Kansas, U.S. (CC BY 2.0), Wikimedia Commons\n- 20260423105743 Wikipédia post-it at Museu da Comunicação Hipólito… — Lenny Maidana (CC BY-SA 4.0), Wikimedia Commons\n- Post-it war — Elen Nivrae (CC BY 2.0), Wikimedia Commons\n- Photo post it — Frédéric Sultan (CC BY-SA 4.0), Wikimedia Commons\n- WMF Movement Strategy Mexico event - May 2017 02 — JVargas (WMF) (CC BY-SA 4.0), Wikimedia Commons\n- Assume Good Faith Post-It Instagrammed — Lori Byrd Phillips (CC0), Wikimedia Commons\n- Greenemoticone — Vincent1602 (Public domain), Wikimedia Commons\n- Sticky Note colors — Ramesh NG (CC BY-SA 2.0), Wikimedia Commons\n- Women's Day Editathon in Kaisa House (25648964765) — Wikimedia Finland (CC BY-SA 2.0), Wikimedia Commons\n- Wikimedia Conference 2014 - chapters dialogue questions — Photograph by Mike Peel (www.mikepeel.net). (CC BY-SA 4.0), Wikimedia Commons\n- SZ 深圳 Shenzhen 龍華 Longhua 深圳美術館 Shenzhen Art Museum 黃色告示貼 yellow… — TANNMY NAISZE Wanguo (CC0), Wikimedia Commons\n- Assume Good Faith Post-It 01 — Lori Byrd Phillips (CC0), Wikimedia Commons\n- Women's Day Editathon in Kaisa House (25018420364) — Wikimedia Finland (CC BY-SA 2.0), Wikimedia Commons\n- Post-it del progetto \"Noi la pensiamo così\" (6) — Francodavi (CC BY-SA 3.0), Wikimedia Commons\n- Post-it car in Puçol 01 — Pacopac (CC BY-SA 4.0), Wikimedia Commons\n- CH7 post-it notes 20191019 — Solomon203 (CC BY-SA 4.0), Wikimedia Commons\n- 2017 Stockholm attack post it Kulturhuset - 3 — AleWi (CC BY-SA 4.0), Wikimedia Commons\n- Post-Its — Lil 81 (CC BY-SA 3.0), Wikimedia Commons\n- Post-it notes, esquina, paquete, Madrid, España, 2015 — Benjamín Núñez González (CC BY-SA 4.0), Wikimedia Commons\n- Post-it del progetto \"Noi la pensiamo così\" (21) — Francodavi (CC BY-SA 3.0), Wikimedia Commons\n- The World Does Not Need More Post It Notes (4154718770) — cogdogblog (CC BY 2.0), Wikimedia Commons\n- Post it Board 005 DSC 1228 (13887075550) — US Department of Labor (Public domain), Wikimedia Commons\n- Post-its do brainstorming — Matheusmramiro (CC BY-SA 4.0), Wikimedia Commons\n- Wall with post-its — Nevit Dilmen (CC BY-SA 3.0), Wikimedia Commons\n- Post-it del progetto \"Noi la pensiamo così\" (11) — Francodavi (CC BY-SA 3.0), Wikimedia Commons\n- Post-it del progetto \"Noi la pensiamo così\" (22) — Francodavi (CC BY-SA 3.0), Wikimedia Commons\n- Post-it del progetto \"Noi la pensiamo così\" (15) — Francodavi (CC BY-SA 3.0), Wikimedia Commons\n- Geek Post-it notes - 2017-09-06 - Andy Mabbett — Andy Mabbett (CC BY-SA 4.0), Wikimedia Commons\n- Rosas Post its — Bdlarue (CC BY-SA 4.0), Wikimedia Commons\n- Post-its Brainstorming — Victor Costa de Paula (CC BY-SA 4.0), Wikimedia Commons\n- 3MPostItNote2 — Raysonho @ Open Grid Scheduler / Grid Engine (CC0), Wikimedia Commons\n- Post it Board 001 DSC 1247 (14093725353) — US Department of Labor (Public domain), Wikimedia Commons\n- Post-its on poster — eevelchenn (CC BY-SA 3.0), Wikimedia Commons\n- Post-its cards — User:Superzerocool (CC BY-SA 3.0), Wikimedia Commons\n- Post it — raulalbores (CC BY-SA 3.0), Wikimedia Commons\n- Grouped Post-Its — Lil 81 (CC BY-SA 3.0), Wikimedia Commons\n- Post-its (10122840533) — Justin Dolske from Cupertino, USA (CC BY-SA 2.0), Wikimedia Commons\n- Post-itbloc — txd (CC BY 2.0), Wikimedia Commons\n- Gele post-it — Michiel1972 at Dutch Wikipedia (CC BY-SA 3.0), Wikimedia Commons\n- Notebook with Post-its — Lensim (CC BY-SA 3.0), Wikimedia Commons\n- Post its of patterns 1 — Wikimedia Foundation (CC BY-SA 4.0), Wikimedia Commons\n- Post its of patterns 2 — Wikimedia Foundation (CC BY-SA 4.0), Wikimedia Commons\n- Post it Board 002 DSC 1235 (13887055907) — US Department of Labor (Public domain), Wikimedia Commons\n- Post it Board 006 DSC 1225 (14073664225) — US Department of Labor (Public domain), Wikimedia Commons\n- Post It (17050774818) — Andreia from Lisboa, Portugal (CC BY 2.0), Wikimedia Commons\n- PostItNotePad — DangApricot (Erik Breedon) (CC BY-SA 3.0), Wikimedia Commons\n- Post it Board 003 DSC 1232 (14093723193) — US Department of Labor (Public domain), Wikimedia Commons\n- Post it Board-004 DSC 1231 (13887066908) — US Department of Labor (Public domain), Wikimedia Commons\n- Post-its on Manchester Arndale peace wall, 2011 riots — Yohan euan o4 (CC BY-SA 3.0), Wikimedia Commons",
+    "temps_s": 8613,
+    "neurones": 5406,
+    "appels_llm": 37,
+    "appels_par_modele": {
+      "gemini-2.5-flash-preview-tts": 4,
+      "gemini-3-flash-preview": 13,
+      "gemini-3.5-flash": 15,
+      "gemini-3.5-flash-lite": 8,
+      "groq:openai/gpt-oss-120b": 1
+    }
   }
 ]

@@ -1,269 +1,5 @@
 [
  {
-  "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Porte-avions moderne, plaque récente ou photo de 1914-18."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Anachronisme : uniforme blanc et lieu inadaptés pour juin 1940."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Objet moderne (plaque) et confusion de date (18 vs 22 juin)."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : "
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Représentation IA d'une personne historique (De Gaulle) interdite."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Représentation IA d'une personne historique (Pétain) interdite."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Représentation IA de personnes historiques nommées (Pétain et ministres)."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Représentation IA d'une personne historique (Weygand) interdite."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Composition scindée confuse et lien symbolique peu explicite."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Image composite divisée en deux panneaux, manque de lisibilité."
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : "
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : "
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : "
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : "
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : "
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : "
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : "
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : "
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : "
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : "
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : "
- },
- {
-  "date": "2026-12-18",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : "
- },
- {
-  "date": "2026-12-19",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → En dehors de ses heures de travail, le styliste Gérard Godfroy réalise plusieurs esquisses."
- },
- {
-  "date": "2026-12-19",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → En décembre 1977, il finalise en dehors de ses heures une maquette au 1/5ème."
- },
- {
-  "date": "2026-12-19",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Son travail aboutit au prototype puis au lancement du 24 février 1983."
- },
- {
-  "date": "2026-12-19",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Au total, plus de cinq millions d'exemplaires vont sortir des chaînes d'assemblage."
- },
- {
-  "date": "2026-12-19",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Le styliste Gérard Godfroy réalise plusieurs esquisses du modèle."
- },
- {
-  "date": "2026-12-19",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Son travail aboutit au prototype puis au lancement en février 1983."
- },
- {
-  "date": "2026-12-19",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Au total, plus de 5 millions d'exemplaires sortent des chaînes d'assemblage."
- },
- {
-  "date": "2026-12-19",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → En 1977, le bureau d'études de Peugeot lance officiellement le projet M24."
- },
- {
-  "date": "2026-12-19",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Son travail clandestin aboutit au lancement commercial du modèle en février 1983."
- },
- {
-  "date": "2026-12-19",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → La citadine relance l'usine de Poissy et devient la voiture la plus vendue en 1984."
- },
- {
-  "date": "2026-12-19",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Au total, plus de cinq millions d'exemplaires sortent des chaînes jusqu'en 1998."
- },
- {
-  "date": "2026-12-19",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → La citadine relance l'usine de Poissy et devient la voiture la plus vendue en France en 1984."
- },
- {
-  "date": "2026-12-19",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Au total, plus de cinq millions d'exemplaires sortent des chaînes de production."
- },
- {
-  "date": "2026-12-19",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Ce travail, repris par Gérard Welter, aboutit au lancement commercial du modèle en février 1983."
- },
- {
-  "date": "2026-12-19",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Au total, plusieurs millions d'exemplaires sortent des chaînes de production."
- },
- {
-  "date": "2026-12-19",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → L'équipe de style interne réalise alors plusieurs esquisses du futur modèle."
- },
- {
-  "date": "2026-12-19",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → En 1977, il finalise en dehors de ses heures de travail une maquette du futur modèle."
- },
- {
-  "date": "2026-12-19",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → La citadine rencontre un succès immédiat et devient l'un des modèles les plus populaires du marché européen."
- },
- {
-  "date": "2026-12-19",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Mais connais-tu l'histoire derrière son design emblématique ?"
- },
- {
-  "date": "2026-12-19",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Le projet M24 est alors lancé pour définir les lignes du futur modèle."
- },
- {
-  "date": "2026-12-19",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Ce projet permet finalement le lancement commercial du modèle en février 1983."
- },
- {
-  "date": "2026-12-19",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → En février 1983, Peugeot joue son avenir sur cette citadine."
- },
- {
   "date": "2026-12-19",
   "agent": "verificateur",
   "type": "short",
@@ -1798,5 +1534,269 @@
   "agent": "controle_image",
   "type": "short",
   "remarque": "image rejetée : Ne montre pas de papier bulle, mais une gravure ancienne de portraits de profil."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → La fabrication globale s'élève aujourd'hui à des volumes élevés chaque année."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Cela représente une immense quantité de notes fabriquées chaque année à travers le monde."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → L'ensemble de ces feuillets en papier est aujourd'hui totalement recyclable."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase faux → En réalité, Spencer Silver cherchait à créer un adhésif très puissant lorsqu'il a découvert cette formule par hasard."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Sur le plan juridique, le brevet de base est désormais entré dans le domaine public."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → La technologie continue de progresser avec la numérisation des notes et le développement d'applications dédiées."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Il a été calculé qu'il faudrait 506 880 000 Post-it pour faire le tour de la Terre."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Le principe s'est transposé au numérique avec des notes virtuelles intégrées à MacOS, Linux ou Windows."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Ne montre pas l'action de découpe, seulement le produit fini."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Caricatures de 1829 totalement hors sujet et anachroniques."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Photos du XIXe siècle anachroniques pour un sujet des années 70."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Voiture de 1939 sans aucun rapport avec les Post-it."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Image trop abstraite ne montrant ni bureau ni Post-it identifiables."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Hors sujet total : montre des bureaux de poste (bâtiments) au lieu d'écrans."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Publicité pour jardin sans aucun rapport avec la chimie."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Gravure politique historique sans lien avec des collègues de bureau."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Gravure sur la Révolution française totalement hors sujet."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Timbres postaux sans rapport avec un tampon de brevet."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Photo politique moderne sans rapport avec le sujet."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Images choquantes et artistiques totalement hors sujet."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Texte incohérent et illisible (gibberish) sur l'étiquette du vaporisateur."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Composition confuse en collage avec des visages et des mains déformés dans les vignettes secondaires."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Texte factice et illisible sur un document présenté comme un brevet officiel."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Texte incohérent (gibberish) à l'intérieur du tampon officiel."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Image IA représentant une personne réelle nommée (Geoffrey Nicholson) et collage de mauvaise qualité."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Sujet hors-propos montrant des scènes agricoles et de cuisine sans rapport avec le marketing industriel chez 3M."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Trop similaire au plan 63 montrant le même mémorial."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Redondant avec la note verte du plan 58."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Répétition superflue de la série de notes manuscrites."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Répétition superflue de la série de notes manuscrites."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Doublon de l'emballage déjà montré au plan 66."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Répétition superflue de la série de notes manuscrites."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Doublon exact du plan 41a, à rejeter."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Mémorial de victimes d'attentat, interdit par les consignes de sécurité."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Street art avec texte proéminent, lien trop éloigné du sujet."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Présence d'un hashtag moderne, anachronique pour le récit historique."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Mention d'une personne célèbre vivante et contenu textuel polémique."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Logo de marque ALBA très visible sur le bloc."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Logo Wikipedia présent sur tous les feuillets du bloc."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Le nom du fichier indique qu'il s'agit d'une simulation."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Le fichier précise qu'il s'agit d'une alternative au produit."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Le fichier indique une alternative, pas le produit réel."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_final_long",
+  "type": "longue",
+  "remarque": "Texte parasite 'ABONNE-TOI POUR LA SUITE' sur la capture 6."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_final_long",
+  "type": "longue",
+  "remarque": "Texte parasite 'Abonne-toi' sur la capture 6"
  }
 ]
