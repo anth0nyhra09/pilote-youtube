@@ -232,34 +232,35 @@
   }
  },
  "short": {
-  "jusqu_au": "2026-12-22",
-  "sujet": "Papier bulle",
+  "jusqu_au": "2026-12-24",
+  "sujet": "AZERTY",
   "format": "fait_choc",
-  "theme": "objet",
-  "wiki": "Papier bulle",
-  "angle": "Le papier bulle devait être un papier peint en relief avant d'emballer nos colis",
-  "signal": "Réserve virale : « Le papier bulle devait décorer tes murs » (10/10)",
+  "theme": "technologie",
+  "wiki": "AZERTY",
+  "angle": "Pourquoi les lettres du clavier ne sont pas dans l'ordre alphabétique",
+  "signal": "Réserve virale : « Pourquoi ton clavier n'est pas dans l'ordre »",
   "script_claude": {
-   "titre_ecran": "Le papier bulle, un papier peint raté",
-   "titre_youtube": "Le papier bulle devait décorer tes murs 📦",
-   "description_youtube": "Deux inventeurs soudent des rideaux de douche pour créer un papier peint en relief. Raté. Voici comment leur invention a fini autour de tes colis. 📦 #papierbulle #invention #shorts",
+   "titre_ecran": "Ton clavier n'est pas dans l'ordre",
+   "titre_youtube": "Pourquoi ton clavier n'est pas dans l'ordre ⌨️",
+   "description_youtube": "Une machine à écrire américaine, des tiges qui se coincent, des télégraphistes : voici d'où vient l'ordre de tes touches, et comment il est devenu l'AZERTY. ⌨️ #azerty #clavier #shorts",
    "ambiance": "dynamique",
-   "epoque_lieu": "1957-1961, New Jersey, États-Unis",
+   "epoque_lieu": "XIXe siècle, États-Unis et France",
    "mots_forts": [
-    "1957",
-    "Fielding",
-    "Chavannes",
-    "Sealed",
-    "IBM"
+    "1874",
+    "Remington",
+    "télégraphistes",
+    "AZERTY",
+    "personne"
    ],
    "phrases": [
-    "Le papier bulle devait finir sur tes murs, en papier peint.",
-    "En 1957, Alfred Fielding et Marc Chavannes soudent deux rideaux de douche et emprisonnent des bulles d'air.",
-    "Ils veulent en faire un papier peint en relief : c'est un échec.",
-    "Ils essaient alors d'isoler des serres avec : encore raté.",
-    "En 1960, ils fondent pourtant leur société, Sealed Air.",
-    "En 1961, le déclic : IBM s'en sert pour protéger son ordinateur 1401 pendant le transport.",
-    "Voilà comment un papier peint raté a fini autour de tes colis.",
+    "Pourquoi ton clavier n'est-il pas rangé de A à Z ?",
+    "Tout part d'une machine à écrire américaine, celle de Christopher Sholes, vendue par Remington à partir de 1874.",
+    "Sur ces machines, les tiges des lettres pouvaient se coincer.",
+    "L'explication la plus connue : Sholes aurait séparé des lettres souvent tapées à la suite.",
+    "Des chercheurs japonais la contestent : pour eux, ce sont surtout les télégraphistes qui ont dicté l'ordre.",
+    "En France, dans les années 1890, le A prend la place du Q, et le Z celle du W.",
+    "C'est l'AZERTY, et personne ne sait qui l'a inventé.",
+    "Plus d'un siècle après, tu tapes encore dessus.",
     "Des coulisses comme celle-là, j'en sors une chaque jour : abonne-toi."
    ]
   }
