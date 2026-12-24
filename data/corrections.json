@@ -348,5 +348,27 @@
       ]
     ],
     "fait": "2026-12-23"
+  },
+  {
+    "video_id": "R-A4Wdmi4Wc",
+    "raison": "24/12 : source hors sujet (Il Post, journal italien), « bricolage du dimanche » coupé du texte, titre de chapitre mal tourné",
+    "remplacer": [
+      [
+        "- Wikipédia — Il Post : https://fr.wikipedia.org/wiki/Il_Post\n",
+        ""
+      ],
+      [
+        "un simple bricolage du dimanche",
+        "un simple marque-page pour hymnaire"
+      ],
+      [
+        "Bricolage du dimanche",
+        "Le prototype"
+      ],
+      [
+        "Regard propre aujourd'hui",
+        "Le Post-it aujourd'hui"
+      ]
+    ]
   }
 ]
