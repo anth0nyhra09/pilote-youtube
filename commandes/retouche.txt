@@ -1,4 +1,10 @@
-apercu=1
 video=bYs4e9WQd2c
 run=51543592189
 artefact=video-205
+couper=3,5,9,16,19,20,22,23,31,46,47,56,57,58,61,62,64,65,71,74,75,76,78,79,89,90,92,93
+plan=4! | laboratory glassware | 1 | laboratory
+plan=64! | Post-it notes colorful | 4 | Post
+plan=70! | Post-it notes colorful | 2 | Post
+plan=105! | Post-it war window | 1 | Post
+plan=106! | Post-it notes colorful | 5 | Post
+plan=109! | airliner flying sky | 1 | airliner
