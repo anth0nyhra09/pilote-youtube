@@ -1,138 +1,6 @@
 [
  {
   "date": "2026-12-19",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Sous la direction de Jean Todt, Peugeot gagne le titre mondial en 1985 avec la Turbo 16."
- },
- {
-  "date": "2026-12-19",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Ce pari fou s'écoule finalement à plus de cinq millions d'exemplaires."
- },
- {
-  "date": "2026-12-19",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → En 1983, Peugeot joue son avenir sur cette citadine."
- },
- {
-  "date": "2026-12-19",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → En réalité, le styliste Gérard Godfroy dessine sa ligne iconique en dehors de ses heures de travail."
- },
- {
-  "date": "2026-12-19",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Dès décembre 1977, il finalise une maquette au 1/5ème en dehors de ses heures de travail."
- },
- {
-  "date": "2026-12-19",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Elle remporte le titre de voiture de l'année 1984 et connaît un succès commercial immédiat."
- },
- {
-  "date": "2026-12-19",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Au début des années 1980, Peugeot frôle la faillite sous des dettes colossales."
- },
- {
-  "date": "2026-12-19",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Dès 1977, les équipes internes de Peugeot dessinent les lignes de la future citadine."
- },
- {
-  "date": "2026-12-19",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → En 1983, Peugeot joue tout son avenir sur cette citadine lancée en février."
- },
- {
-  "date": "2026-12-19",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Ce pari fou s'écoule à plus de cinq millions d'exemplaires jusqu'en 1998."
- },
- {
-  "date": "2026-12-19",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Ce pari fou dépasse finalement les cinq millions d'exemplaires produits jusqu'au 31 décembre 1998."
- },
- {
-  "date": "2026-12-19",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Affiche publicitaire Peugeot du début du XXe siècle au lieu du siège social de 1980."
- },
- {
-  "date": "2026-12-19",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Voiture de série dans la rue au lieu d'un prototype en studio de design."
- },
- {
-  "date": "2026-12-19",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Cabriolet moderne sur l'herbe au lieu du studio Pininfarina de 1981."
- },
- {
-  "date": "2026-12-19",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Bâtiment industriel au bord de l'eau au lieu d'un rapport financier."
- },
- {
-  "date": "2026-12-19",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Montre une Austin Mini au lieu de croquis de style Peugeot de 1977."
- },
- {
-  "date": "2026-12-19",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Anachronisme total : montre un véhicule du début du XXe siècle au lieu du siège social Peugeot des années 1980."
- },
- {
-  "date": "2026-12-19",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Montre une Peugeot 205 de série courante au lieu d'une archive de studio de design ou d'un prototype."
- },
- {
-  "date": "2026-12-19",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Montre une Peugeot 504 en extérieur au lieu des archives du studio de design Pininfarina."
- },
- {
-  "date": "2026-12-19",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Image hors sujet montrant l'arrière d'un véhicule d'une autre marque (Opel) sur piste en terre."
- },
- {
-  "date": "2026-12-19",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Ne montre pas les quartiers généraux de Peugeot de 1980 mais un bâtiment moderne quelconque sans lien direct évident."
- },
- {
-  "date": "2026-12-19",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Gros plan moderne d'une Peugeot 205 GTI avec plaque moderne, ne correspond pas à l'archive d'époque demandée."
- },
- {
-  "date": "2026-12-19",
   "agent": "controle_image",
   "type": "short",
   "remarque": "image rejetée : Photo contemporaine de rassemblement de voitures, pas une archive historique de développement de projet."
@@ -1798,5 +1666,137 @@
   "agent": "controle_final_long",
   "type": "longue",
   "remarque": "Texte parasite 'Abonne-toi' sur la capture 6"
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → On a donc éloigné les paires de lettres fréquentes pour éviter ce blocage mécanique."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → En 2019, l'AFNOR a normalisé le BÉPO en même temps qu'un nouvel AZERTY."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → En 1878, la disposition QWERTY de Sholes est proposée pour les machines Remington."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → On a donc écarté les barres des paires de lettres fréquentes pour éviter ce blocage."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Résultat, tu réalises près de 59 % des frappes avec la main gauche."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Tu réalises près de 59 % des frappes à gauche, abonne-toi pour le prochain."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Sur les Remington, les tiges des touches voisines se coinçaient fréquemment l'une avec l'autre."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Sholes a donc écarté les barres des paires de lettres fréquentes pour éviter ce blocage."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → La touche du ù ne sert que pour 1 seul mot de la langue française : « où »."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Vue d'une fenêtre sur des décombres, totalement hors sujet."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Schéma manuscrit sans rapport avec un clavier ou le sujet AZERTY."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Disposition et lettrage incohérents générés par IA."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Clavier sans lettrage lisible et morphologie des doigts imprécise."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Touches de clavier totalement vierges ne montrant aucune disposition."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Mécanisme métallique rouillé sans lettres lisibles ni disposition identifiable."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Disposition et lettrage incohérents sur les touches générées par IA."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Glyphes et caractères illisibles et déformés par l'IA au lieu du marquage BÉPO."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Touches déformées avec lettres imaginaires et texte incohérent."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Répétition de la phrase sur les 59 % de frappes à gauche"
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Capture 12 identique à la capture 11"
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Répétition de la statistique de 59 % des frappes à la fin du texte."
+ },
+ {
+  "date": "2026-12-24",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Redondance visuelle entre certaines captures."
  }
 ]
