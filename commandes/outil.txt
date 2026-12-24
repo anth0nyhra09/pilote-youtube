@@ -1,2 +1,2 @@
 controle-claude
-2026-12-24 15h32 : longue Post-it validee, Short AZERTY refuse (refait)
+2026-12-24 15h47 : Short AZERTY refait, valide

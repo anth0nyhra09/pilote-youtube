@@ -357,3 +357,7 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 ## 23/12/2026 (19 h) — Short « Papier bulle » du 24/12 refusé, refait et validé (VlqI2dqfHhw, sort le 24/12 à 18 h 30)
 - 1er contrôle : Short Papier bulle : corrigée (bouton « SUBSCRIBE » demandé pour la phrase d'abonnement → visuels du sujet ; image non contrôlée remise par la réparation → refus cumulés ; « Papier » pris pour « Papier bulle » et texte disloqué par les coupes, article français trop maigre → nom complet d'abord + `faits` vérifiés dans la réserve ; `tests/test_papier_bulle.py`, CI verte).
 - Longue du 24/12 pas encore faite (quotas forts insuffisants ce soir) : le pilote la fabrique le 24 à 9 h 13 ; à vérifier et relire à 14 h 47. Autres sujets de la réserve : ajouter `faits` (2 sources) au prochain regarnissage.
+
+## 24/12/2026 (16 h 45) — Contrôle : longue Post-it (17 h 30) corrigée et programmée ; Short AZERTY du 25/12 refait et validé
+- 1er contrôle : longue Post-it : corrigée (28 phrases fausses ou non confirmées coupées ; photos d'attentat/émeutes jusqu'à la miniature, « Il Post » cité en source → `photo_de_drame`, mots composés dans `wiki_pertinentes`, consigne vérificateur sur les rôles, tests).
+- 1er contrôle : Short AZERTY : corrigée (question jamais répondue, « 59 % » dit deux fois → réserve virale sans `faits` écartée, redite chiffrée bloquée, texte de Claude ; Jeans, micro-ondes, balle de golf attendent leurs `faits` au bilan).
