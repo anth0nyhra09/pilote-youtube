@@ -179,6 +179,12 @@ for t in ["Chocolat", "Monopoly", "Barry Callebaut 40 % du marché", "Le 14 juil
 verifie(not medias.pertinent("Peugeot 405 SRi Rallye", "Peugeot 205", "Peugeot 205", "Peugeot 405 SRi Rallye"), "405 refusée pour la 205")
 verifie(medias.pertinent("Peugeot 205 GTI 1990", "Peugeot 205", "Peugeot 205", "Peugeot 205 GTI 1990"), "205 GTI acceptée")
 
+# 24/12 (longue Post-it) : attentat et émeutes écartés des sujets qui n'en parlent pas
+for t in ["2017 Stockholm attack post it Kulturhuset", "Post-its on Manchester Arndale peace wall, 2011 riots", "Après les émeutes"]:
+    verifie(securite.photo_de_drame(t, "Post-it wall | Post-it"), f"écartée : {t}")
+verifie(not securite.photo_de_drame("Post-it war, La Défense", "Post-it"), "la « Post-it war » reste")
+verifie(not securite.photo_de_drame("Brixton riots 1981", "Brixton riots 1981"), "gardée si le sujet en parle")
+
 print()
 if echecs:
     print(f"{len(echecs)} ÉCHEC(S)")

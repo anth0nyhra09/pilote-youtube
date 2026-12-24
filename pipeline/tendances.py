@@ -69,8 +69,12 @@ def _mots_cles(texte: str) -> set[str]:
 def wiki_pertinentes(sujet: str, titres: list[str]) -> list[str]:
     """09/12 : la recherche Wikipédia renvoie parfois des pages sans lien (Orsay → Bazaine, Isis…). Seules les pages
     dont le titre partage un mot significatif avec le sujet vont dans « Pour aller plus loin »."""
-    voulus = _mots_cles(sujet)
-    return [t for t in titres if voulus & _mots_cles(t)]
+    def mots(t: str) -> set[str]:
+        # 24/12 (« Il Post », journal italien, cité comme source du Post-it) : un mot composé compte d'un seul bloc
+        return _mots_cles(re.sub(r"(?<=\w)[-‐‑](?=\w)", "", t))
+
+    voulus = mots(sujet)
+    return [t for t in titres if voulus & mots(t)]
 
 
 def wikipedia_contexte(requete: str, n: int = 2) -> str:

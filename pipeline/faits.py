@@ -350,6 +350,13 @@ def doublons(phrases: list[str], seuil: float = 0.85) -> list[str]:
                 continue
             if SequenceMatcher(None, ph[a][0], ph[b][0]).ratio() >= seuil:
                 out.append(f"phrases {ph[a][1]} et {ph[b][1]} : la même phrase répétée")
+                continue
+            # 24/12 (Short AZERTY : « tu réalises près de 59 % des frappes » dit deux fois, fin habillée autrement) : même
+            # chiffre ET cinq mots de suite. La redite à retirer est citée en dernier, jamais la phrase d'abonnement.
+            ma, mb = (re.findall(r"[a-z0-9]+", ph[i][0]) for i in (a, b))
+            if ph[a][2] and SequenceMatcher(None, ma, mb).find_longest_match(0, len(ma), 0, len(mb)).size >= 5:
+                i, j = (ph[b][1], ph[a][1]) if "abonne" in ph[b][0] else (ph[a][1], ph[b][1])
+                out.append(f"phrases {i} et {j} : la même phrase répétée")
     return out
 
 

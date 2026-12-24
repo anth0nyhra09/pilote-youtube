@@ -25,5 +25,8 @@ verifie("aucun lien : liste vide", f("Le Titanic", ["Isis", "Bazaine"]) == [])
 verifie("mots vides seuls ne suffisent pas", f("La mort de Louis XVI", ["Mort de Marat", "La Joconde"]) == [])
 verifie("ordre conservé", f("Napoléon Bonaparte", ["Bonaparte", "Napoléon Ier"]) == ["Bonaparte", "Napoléon Ier"])
 
+verifie("24/12 : « Il Post » n'est pas le Post-it", f("Post-it", ["Il Post", "Post-it"]) == ["Post-it"],
+        f("Post-it", ["Il Post", "Post-it"]))
+
 print("\nÉCHECS : " + ", ".join(echecs) if echecs else "\nTout est vert.")
 sys.exit(1 if echecs else 0)

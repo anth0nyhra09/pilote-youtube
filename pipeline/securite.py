@@ -24,6 +24,17 @@ import unicodedata
 from .config import log as _log
 
 
+# 24/12 (longue Post-it : mémorial de l'attentat de Stockholm et murs des émeutes de Londres et Manchester, jusqu'à la
+# miniature) : une photo de drame n'illustre jamais un sujet qui n'en parle pas.
+_DRAME = re.compile(r"\b(attentats?|terror\w*|attack\w*|riots?|emeutes?|shootings?|bombing\w*|massacre\w*)\b")
+
+
+def photo_de_drame(texte: str, demande: str = "") -> bool:
+    """Le fichier montre un attentat ou une émeute alors que ni la requête ni le sujet n'en parlent."""
+    voulu = set(_DRAME.findall(_norm(demande)))
+    return any(m not in voulu for m in _DRAME.findall(_norm(texte)))
+
+
 def _norm(*textes) -> str:
     t = " ".join(str(x or "") for x in textes)
     t = t.replace("\u2019", "'").replace("\u2018", "'").replace("\u02bc", "'")  # audit 06/12 : « d’otages » (apostrophe courbe)

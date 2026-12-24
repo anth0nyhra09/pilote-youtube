@@ -200,9 +200,11 @@ def vidiq_volume(texte: str) -> int | None:
 def sujets_viraux() -> list[dict]:
     """23/12 (Anthony : « des sujets pouvant devenir viraux en priorité ») : réserve tenue par Claude, data/sujets_viraux.json."""
     try:
-        return json.loads((ROOT / "data" / "sujets_viraux.json").read_text(encoding="utf-8")).get("sujets") or []
+        sujets = json.loads((ROOT / "data" / "sujets_viraux.json").read_text(encoding="utf-8")).get("sujets") or []
     except Exception:  # noqa: BLE001
         return []
+    # 24/12 (Short AZERTY pris sans faits : la question posée n'avait aucune réponse) : sans `faits` vérifiés, pas de réserve
+    return [e for e in sujets if e.get("faits")]
 
 
 def _fiche_reserve(texte: str) -> dict | None:

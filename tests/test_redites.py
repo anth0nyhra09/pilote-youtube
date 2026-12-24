@@ -37,6 +37,15 @@ def test_texte_sain():
     assert faits.redites(sain) == []
 
 
+def test_short_meme_chiffre_meme_tournure():
+    azerty = ["Résultat, tu réalises près de 59 % des frappes avec la main gauche.",
+              "En 2019, l'AFNOR a normalisé le BÉPO en même temps qu'un nouvel AZERTY.",
+              "Tu réalises près de 59 % des frappes à gauche, abonne-toi pour le prochain."]
+    assert faits.doublons(azerty) == ["phrases 3 et 1 : la même phrase répétée"]  # l'abonnement reste
+    assert faits.doublons(["Le premier vol du Concorde a eu lieu en 1969 à Toulouse.",
+                           "Le dernier vol du Concorde a eu lieu en 2003 à Toulouse."]) == []
+
+
 if __name__ == "__main__":
     for nom, f in list(globals().items()):
         if nom.startswith("test_"):

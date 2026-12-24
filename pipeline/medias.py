@@ -339,6 +339,9 @@ def commons(requete: str, n: int = 4, exige: str = "", ancre: str = "", offset: 
             continue
         if vitrine_commerciale(tout, f"{exige} {requete}"):
             continue
+        if securite.photo_de_drame(tout, f"{exige} {requete} {ancre}"):
+            log(f"  ! photo d'attentat ou d'émeute écartée : {titre[:70]}")
+            continue
         if not pertinent(tout, exige or requete, ancre, principal=" ".join([p.get("title", ""), titre, description])):
             continue
         out.append({"id": f"commons-{p.get('pageid')}", "genre": "image", "apercu": apercu, "url": url,

@@ -6,6 +6,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from pipeline import popularite as p  # noqa: E402
 
+# 24/12 : une entrée sans faits vérifiés n'est pas dans la réserve (AZERTY : question posée, jamais répondue)
+assert all(e.get("faits") for e in p.sujets_viraux()) and p.sujets_viraux()
 p.sujets_viraux = lambda: [{"sujet": "Post-it"}, {"sujet": "Four à micro-ondes"}]
 assert p.viral("Post-it") and p.viral("Le four à micro-ondes de 1945") and not p.viral("Poste") and not p.viral("Béret basque")
 c = dict(p.DEFAUT)
