@@ -210,6 +210,8 @@ try:
         verifie(cc.get("etat") == "en_attente" and "contrôle final IA impossible" in cc.get("motifs", []),
                 f"{nom} : retenue en attente avec son motif")
         verifie("publication" not in r, f"{nom} : aucune date de publication")
+    verifie(exigences.phrases_molles(["La fabrication s'élève aujourd'hui à des volumes élevés chaque année."]) != [],
+            "24/12 : « des volumes élevés » est une phrase creuse")
 finally:
     exigences.motifs_retenue = vrai
     shutil.rmtree(dossier_sim, ignore_errors=True)

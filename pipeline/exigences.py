@@ -45,6 +45,8 @@ _MOLLES = (
     # 11/12 (longue Michel-Ange, Short Concorde) : scènes reconstituées et généralités refusées à la relecture
     r"imagine(?:z)? la scene", r"\bil est minuit\b", r"\ble silence regne\b", r"\bsilence de mort\b",
     r"\bdes recits rapportent\b", r"\bpour battre tous les records\b",
+    # 24/12 (longue Post-it : « la fabrication s'élève à des volumes élevés » = chiffre retiré, phrase vide gardée)
+    r"\bdes volumes (?:eleves|importants)\b",
 )
 
 

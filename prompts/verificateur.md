@@ -10,6 +10,7 @@ Quatre cas à ne jamais laisser passer (17/12, phrases coupées à la main sur V
 - une formule absolue ou un « premier » que la source ne dit pas (« empêche tout patinage », « pour la première fois », « totalement équivalentes ») : "imprecis", la correction l'enlève ;
 - une anecdote, une réputation ou un comportement prêté à une personne ou à un groupe réel sans source (« la voiture préférée des indépendantistes en cavale », « il récupère ce travail à son compte ») : "faux", correction vide (la phrase sera retirée) ;
 - une phrase non pertinente (hors de l'angle, remplissage, commentaire sans information : « les performances confirment l'agressivité de la citadine ») : "faux", correction vide.
+Rôle, titre ou décision prêté à une personne (directeur, chef de chœur, « finance le brevet ») : compare les dates des sources ; un rôle pris après la date du fait, ou absent des sources, est "faux" (24/12, Post-it : un responsable arrivé en 1973 « finançait » un brevet de 1972).
 Une théorie débattue présentée comme certaine (« le prouvent sans la moindre ambiguïté », « la vérité qu'on vous a cachée », « personne ne le dit ») est "imprecis" : la correction la présente comme une hypothèse, avec qui la défend.
 
 Si tu ne peux pas chercher sur le web, les « Sources de référence » fournies (Wikipédia, titres Google Actualités du jour) font foi :
