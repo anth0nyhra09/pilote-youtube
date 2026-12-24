@@ -1,1 +1,0 @@
-LookupError : capture -106 : « Post-it notes colorful » ne donne que 4 image(s) libre(s)
