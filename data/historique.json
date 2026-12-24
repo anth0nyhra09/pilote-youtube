@@ -5306,7 +5306,7 @@
     "type": "longue",
     "date": "2026-12-24",
     "heure": "09:16",
-    "statut": "fabriquee",
+    "statut": "programmee",
     "jour_utc": "2026-12-24",
     "pour": "2026-12-24",
     "format": "comment_ca_marche",
@@ -5397,12 +5397,14 @@
     "hashtag": "#FaitsCachesPostIt",
     "heure_prevue": "2026-12-24T16:30:00Z",
     "controle_claude": {
-      "etat": "en_attente",
+      "etat": "valide",
       "motifs": [
         "vidéo retouchée : nouvelle relecture obligatoire"
       ],
       "dossier": "data/controle_claude/R-A4Wdmi4Wc",
-      "depuis": "2026-12-24T14:26:45Z"
+      "depuis": "2026-12-24T14:26:45Z",
+      "decide_le": "2026-12-24T14:32:18Z",
+      "note": "24/12 : longue Post-it corrigée : 28 phrases fausses ou non confirmées coupées (chef de chœur, Nicholson avant 1973, aucune adhérence, 11 États…), images de drames/hors sujet et miniature remplacées, description corrigée. Sources : Wikipédia EN, MNopedia, post-it.com, Lemelson. 1er contrôle : corrigée."
     },
     "miniature": true,
     "sous_titres": true,
@@ -5498,13 +5500,14 @@
       "phrase 92 coupée",
       "phrase 93 coupée"
     ],
-    "dossier_avance": "data/controle_claude/R-A4Wdmi4Wc"
+    "dossier_avance": "data/controle_claude/R-A4Wdmi4Wc",
+    "publication": "2026-12-24T16:30:00Z"
   },
   {
     "type": "short",
     "date": "2026-12-24",
     "heure": "11:40",
-    "statut": "fabriquee",
+    "statut": "reserve",
     "jour_utc": "2026-12-24",
     "pour": "2026-12-25",
     "format": "fait_choc",
@@ -5527,15 +5530,16 @@
     "url": "https://youtube.com/shorts/oXTFCKCUr7E",
     "heure_prevue": "2026-12-25T17:30:00Z",
     "controle_claude": {
-      "etat": "en_attente",
+      "etat": "refuse",
       "motifs": [
         "modèle lite utilisé (scenariste) : relecture de Claude obligatoire",
         "images IA sur un fait réel : relecture de Claude (13/12)"
       ],
       "dossier": "data/controle_claude/oXTFCKCUr7E",
-      "depuis": "2026-12-24T11:04:08Z"
+      "depuis": "2026-12-24T11:04:08Z",
+      "decide_le": "2026-12-24T14:32:18Z",
+      "note": "24/12 : Short AZERTY du 25/12. La question posée (pourquoi cet ordre) n'a jamais de réponse, « Ton clavier te ralentit » incrusté et non prouvé, « 59 % » dit deux fois, machine IA au nom illisible. Titre/retouche/coupe ne suffisent pas : refait avec un texte de Claude vérifié (Smithsonian, Techno-Science, Vikidia), short forcer."
     },
-    "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nTu le savais ?",
     "temps_s": 1416,
     "neurones": 1746,
     "appels_llm": 19,
@@ -5545,6 +5549,9 @@
       "gemini-3.5-flash-lite": 7,
       "gemini-3.8-flash": 5,
       "groq:qwen/qwen3.8-27b": 3
-    }
+    },
+    "verrouillee": true,
+    "a_supprimer": true,
+    "supprimee": "2026-12-24T14:32:18Z"
   }
 ]
