@@ -5392,8 +5392,8 @@
         "Ce qui a démarré comme une colle ratée en laboratoire s'impose aujourd'hui dans absolument tous les bureaux du monde. Fabriquées à Cynthiana dans le Kentucky et à Beauchamp en France, ces feuilles colorent notre organisation quotidienne. L'objet a profondément transformé le travail d'équipe, des séances de remue-méninges jusqu'à la création de plan … verte accidentelle est ainsi devenue l'un des outils de prise de notes les plus célèbres de l'Histoire. Dans mon montage, je referme ce dossier fascinant pour préparer déjà notre toute prochaine exploration d'un autre objet culte. Quelle autre invention née d'une erreur inattendue aimerais-tu que j'analyse avec toi dans les commentaires ?"
       ]
     },
-    "video_id": "CwTb73wO5gY",
-    "url": "https://youtu.be/CwTb73wO5gY",
+    "video_id": "R-A4Wdmi4Wc",
+    "url": "https://youtu.be/R-A4Wdmi4Wc",
     "hashtag": "#FaitsCachesPostIt",
     "heure_prevue": "2026-12-24T16:30:00Z",
     "controle_claude": {
@@ -5401,8 +5401,8 @@
       "motifs": [
         "vidéo retouchée : nouvelle relecture obligatoire"
       ],
-      "dossier": "data/controle_claude/CwTb73wO5gY",
-      "depuis": "2026-12-24T14:17:12Z"
+      "dossier": "data/controle_claude/R-A4Wdmi4Wc",
+      "depuis": "2026-12-24T14:26:45Z"
     },
     "miniature": true,
     "sous_titres": true,
@@ -5426,7 +5426,7 @@
     "envoi": "processed",
     "rejet": null,
     "stats_le": "2026-12-24T10:40+00:00",
-    "retouchee_de": "bYs4e9WQd2c",
+    "retouchee_de": "CwTb73wO5gY",
     "video_origine": "bYs4e9WQd2c",
     "retouches": [
       "plan 4 (plans 4) : laboratory glassware",
@@ -5462,9 +5462,43 @@
       "phrase 89 coupée",
       "phrase 90 coupée",
       "phrase 92 coupée",
+      "phrase 93 coupée",
+      "plan 4 (plans 4) : laboratory glassware",
+      "plan 64 (plans 64) : Post-it notes colorful",
+      "plan 70 (plans 70) : Post-it notes colorful",
+      "plan 105 (plans 105) : Post-it notes colorful",
+      "plan 106 (plans 106) : Post-it notes colorful",
+      "plan 109 (plans 109) : Airliner flying over Tokyo gate bridge",
+      "phrase 3 coupée",
+      "phrase 5 coupée",
+      "phrase 9 coupée",
+      "phrase 16 coupée",
+      "phrase 19 coupée",
+      "phrase 20 coupée",
+      "phrase 22 coupée",
+      "phrase 23 coupée",
+      "phrase 31 coupée",
+      "phrase 46 coupée",
+      "phrase 47 coupée",
+      "phrase 56 coupée",
+      "phrase 57 coupée",
+      "phrase 58 coupée",
+      "phrase 61 coupée",
+      "phrase 62 coupée",
+      "phrase 64 coupée",
+      "phrase 65 coupée",
+      "phrase 71 coupée",
+      "phrase 74 coupée",
+      "phrase 75 coupée",
+      "phrase 76 coupée",
+      "phrase 78 coupée",
+      "phrase 79 coupée",
+      "phrase 89 coupée",
+      "phrase 90 coupée",
+      "phrase 92 coupée",
       "phrase 93 coupée"
     ],
-    "dossier_avance": "data/controle_claude/CwTb73wO5gY"
+    "dossier_avance": "data/controle_claude/R-A4Wdmi4Wc"
   },
   {
     "type": "short",
