@@ -5558,7 +5558,7 @@
     "type": "short",
     "date": "2026-12-24",
     "heure": "15:33",
-    "statut": "fabriquee",
+    "statut": "programmee",
     "jour_utc": "2026-12-24",
     "pour": "2026-12-25",
     "format": "fait_choc",
@@ -5581,13 +5581,15 @@
     "url": "https://youtube.com/shorts/dg2e2RN2sa8",
     "heure_prevue": "2026-12-25T17:30:00Z",
     "controle_claude": {
-      "etat": "en_attente",
+      "etat": "valide",
       "motifs": [
         "plan B (modèles légers) : relecture de Claude obligatoire",
         "texte fourni par Claude : relecture"
       ],
       "dossier": "data/controle_claude/dg2e2RN2sa8",
-      "depuis": "2026-12-24T14:44:51Z"
+      "depuis": "2026-12-24T14:44:51Z",
+      "decide_le": "2026-12-24T14:46:21Z",
+      "note": "24/12 : Short AZERTY du 25/12, refait avec le texte de Claude (Smithsonian, Techno-Science, Vikidia). Planche complète vue : photos réelles de la machine Sholes & Glidden, aucune image IA ; titre tenu, description, crédits, commentaire justes. 1er contrôle : corrigée."
     },
     "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nSur quelle touche appuies-tu le plus ?",
     "temps_s": 669,
@@ -5598,6 +5600,7 @@
       "gemini-3-flash-preview": 2,
       "gemini-3.5-flash": 2,
       "gemini-3.5-flash-lite": 5
-    }
+    },
+    "publication": "2026-12-25T17:30:00Z"
   }
 ]
