@@ -1,2 +1,2 @@
-retoucher
-2026-12-24 15h30 : miniature de la longue Post-it (l ancienne montrait des messages d emeutes)
+controle-claude
+2026-12-24 15h32 : longue Post-it validee, Short AZERTY refuse (refait)
