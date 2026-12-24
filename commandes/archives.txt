@@ -1,9 +1,9 @@
 Post-it
-Post-it war window | Post
-Post-it mosaic wall | Post
-Post-it pad yellow | Post
-laboratory glassware chemistry | laboratory
-chemistry laboratory researcher | laboratory
-airliner in flight | airliner
-stationery shop shelves | stationery
-3M Post-it notes pack | Post
+Post-it notes colorful | Post
+Post-it wall office | Post
+Post-it block yellow | Post
+laboratory glassware | laboratory
+airliner flying sky | airliner
+aircraft in flight | aircraft
+sticky notes window | notes
+brainstorming sticky notes | brainstorming
