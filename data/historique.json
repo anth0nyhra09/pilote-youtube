@@ -5289,7 +5289,6 @@
       "plan 16 (plans 16) : Sealing a parcel while booking shipping on a laptop",
       "plan 17 (plans 17) : Bubble-wrap closeup"
     ],
-    "dossier_avance": "data/controle_claude/VlqI2dqfHhw",
     "publication": "2026-12-24T17:30:00Z",
     "vues": 0,
     "likes": 0,
@@ -5299,7 +5298,8 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-24T14:33+00:00"
+    "stats_le": "2026-12-24T14:33+00:00",
+    "en_ligne_verifie": true
   },
   {
     "type": "longue",
@@ -5498,8 +5498,8 @@
       "phrase 92 coupée",
       "phrase 93 coupée"
     ],
-    "dossier_avance": "data/controle_claude/R-A4Wdmi4Wc",
-    "publication": "2026-12-24T16:30:00Z"
+    "publication": "2026-12-24T16:30:00Z",
+    "en_ligne_verifie": true
   },
   {
     "type": "short",
