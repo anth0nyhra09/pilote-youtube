@@ -1,215 +1,5 @@
 [
  {
-  "date": "2026-12-19",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Texte factice et incohérent sur un document historique."
- },
- {
-  "date": "2026-12-19",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : IA remplaçant une personne réelle nommée."
- },
- {
-  "date": "2026-12-19",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : IA remplaçant une personne réelle nommée."
- },
- {
-  "date": "2026-12-19",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Visage IA générique utilisé pour représenter une personne réelle nommée (Ralph Anspach), avec un aspect trop moderne pour les années 1970."
- },
- {
-  "date": "2026-12-19",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Excès massif d'images d'ambiance (6 sur 15, limite de 2 dépassée)"
- },
- {
-  "date": "2026-12-19",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Capture 10 : décor moderne (salon/convention) incohérent avec le récit historique"
- },
- {
-  "date": "2026-12-19",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Capture 14 : le dé comporte des gravures de personnages/robots n'appartenant pas au jeu Monopoly"
- },
- {
-  "date": "2026-12-19",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "La capture 11 affiche des cartes néerlandaises, créant un léger anachronisme géographique avec le sujet américain."
- },
- {
-  "date": "2026-12-20",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Son assemblage débute à l'usine de Mulhouse en décembre 1982."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Affiche publicitaire ancienne en russe hors sujet, ne montrant pas le siège de Peugeot."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Simple vue de bord de route floue sans aucun lien avec l'usine de Mulhouse."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Voiture ancienne sur du gazon au lieu de la ligne d'assemblage de l'usine."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Image montrant une Opel Corsa et non une Peugeot 205."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre une automobile du début du XXe siècle au lieu du siège de Peugeot."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre une Peugeot 104 au lieu de l'usine de production de Mulhouse."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Bâtiment moderne sans lien évident avec la faillite de Peugeot ou le siège historique."
- },
- {
-  "date": "2026-12-20",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Le chocolat moderne se présente principalement sous forme de tablettes solides ou de confiseries."
- },
- {
-  "date": "2026-12-20",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → L'ancêtre du chocolat moderne était consommé exclusivement sous forme de boisson amère."
- },
- {
-  "date": "2026-12-20",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Les premières traces de consommation du cacao remontent aux civilisations anciennes de Mésoamérique."
- },
- {
-  "date": "2026-12-20",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Les fèves de cacao contiennent naturellement une molécule stimulante appelée la théobromine."
- },
- {
-  "date": "2026-12-20",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → En Amérique centrale, la boisson à base de cacao était préparée sans aucun ajout de sucre."
- },
- {
-  "date": "2026-12-20",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Il commercialise une tablette de chocolat, composée de 6 barres semi-cylindriques enveloppées dans du papier."
- },
- {
-  "date": "2026-12-20",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → L'ancêtre du chocolat était initialement consommé en Mésoamérique sous la forme d'une boisson épicée."
- },
- {
-  "date": "2026-12-20",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Les premières traces de domestication du cacaoyer remontent à plusieurs millénaires en Amérique du Sud."
- },
- {
-  "date": "2026-12-20",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → En 1836, Antoine Brutus Menier commercialise une tablette composée de six barres semi-cylindriques enveloppées de papier."
- },
- {
-  "date": "2026-12-20",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → En 1828, Coenraad Van Houten brevète une presse hydraulique pour extraire le beurre de cacao."
- },
- {
-  "date": "2026-12-20",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Le conchage réduit la taille des particules de cacao et de sucre à environ 20 micromètres."
- },
- {
-  "date": "2026-12-20",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Au XIXe siècle, l'industrialisation permet au chocolat de devenir un aliment solide de consommation courante."
- },
- {
-  "date": "2026-12-20",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Le conchage est un procédé d'affinage qui rend la pâte de cacao plus onctueuse et savoureuse."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : "
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : "
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : "
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : "
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucune image ne montre l'ouverture d'une tablette de chocolat."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Les images ne montrent pas des tablettes solides nettes."
- },
- {
   "date": "2026-12-20",
   "agent": "controle_medias",
   "type": "longue",
@@ -1798,5 +1588,215 @@
   "agent": "controle_image",
   "type": "short",
   "remarque": "image rejetée : Lien non évident avec la phrase : montre une roue mécanique de profil au lieu de l'action de taper ou d'un clavier moderne pour illustrer la continuité."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Pour façonner la nation de Panem, la production a privilégié des décors et des monuments réels."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Le premier volet est réalisé par Gary Ross d'après le roman paru en 2008."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Le tournage des suites s'est déroulé dans des lieux comme Atlanta, Paris et Berlin."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Chaque année, le Capitole impose l'organisation des Hunger Games à la population."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Vingt-quatre adolescents recrutés dans douze districts s'affrontent au cours d'un combat à mort."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Katniss Everdeen se porte volontaire pour remplacer sa jeune sœur Primrose lors du tirage au sort."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Le tournage des scènes d'arène de L'Embrasement s'est déroulé à Hawaï, tandis qu'Atlanta a servi pour le Capitole."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Woody Harrelson incarne Haymitch Abernathy, le mentor du District 12."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : "
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : "
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : "
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucune image ne montre des décors réels en béton brutaliste."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucune proposition ne montre la couverture originale du livre."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : "
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : "
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Architecture brutaliste générique ne correspondant pas aux monuments réels de Noisy ou Ivry."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Hallucination IA ne représentant pas fidèlement les sites iconiques d'Ivry-sur-Seine."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Livre générique sans aucun lien visuel avec l'œuvre ou l'adaptation mentionnée."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Le réalisateur Gary Ross est absent de l'image."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : L'image montre un objet au lieu de la personne nommée (Katniss Everdeen)."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Représentation IA infidèle de l'architecture historique de Mussolini et des aigles impériaux."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Simple abeille sur une fleur, lien thématique beaucoup trop faible."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Activité récréative avec battes en mousse, lien thématique trop éloigné."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Présence de texte incrusté et logo, interdit par le règlement."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Présence de célébrités vivantes, interdit par les consignes de sécurité."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Acteur célèbre vivant, interdit par les consignes de sécurité."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Acteur célèbre vivant, interdit par les consignes de sécurité."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Sujet caritatif sans rapport avec la franchise cinématographique Hunger Games."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Image floue sans contenu identifiable, qualité insuffisante pour la diffusion."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Événement local en bibliothèque, lien trop faible avec le sujet professionnel."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Jeu Wii dans une bibliothèque, hors sujet pour un documentaire cinéma."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Scène de vie quotidienne en bibliothèque sans rapport direct avec la saga."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Doublon quasi identique du plan 59, à éviter pour la diversité."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Tête coupée en a et personnalités hors casting principal."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_miniature",
+  "type": "longue",
+  "remarque": "L'image est très sombre et ressemble davantage à une avant-première ou un événement promotionnel qu'à un véritable plateau de tournage du film."
  }
 ]
