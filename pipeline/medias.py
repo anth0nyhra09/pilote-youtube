@@ -274,6 +274,10 @@ def pertinent(texte: str, requete: str, ancre: str = "", principal: str | None =
         intrus = _HOMONYMES_CHOCOLAT.search(_plat_homonyme(texte))
         if intrus and intrus.group(0) not in _plat_homonyme(f"{requete} {ancre}"):
             return False
+    # 25/12 (Short Jeans) : « Levi Strauss portrait » rendait Claude Lévi-Strauss, l'anthropologue, posé sur « avec
+    # l'appui financier de Levi Strauss » : homonyme écarté dès que le sujet parle de jeans
+    if re.search(r"(?i)\bjeans?\b|\blevi", f"{requete} {ancre}") and re.search(r"(?i)\bl[eé]vi-strauss|\b(claude|raymond|david) l[eé]vi", texte or ""):
+        return False
     sujet = {m for n in noms for m in n}
     propres = " ".join(w for w in re.findall(r"[^\W\d_][\w'’-]*", requete or "") if w[0].isupper())
     reperes = precis(_mots(propres)) | sujet or precis(_mots(requete))

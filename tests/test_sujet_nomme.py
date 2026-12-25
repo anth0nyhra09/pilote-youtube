@@ -81,6 +81,13 @@ def test_deux_images_en_boucle_bloquees():
     assert exigences.images_repetees([f"{i}.jpg" for i in range(8)] * 2) == []
 
 
+def test_claude_levi_strauss_ecarte():
+    for t in ["Levi-strauss 260 (cropped) UNESCO/Michel Ravassard", "Raymond Lévi-Strauss Fillette de l'Aven",
+              "uit aan prof Claude Levi Strauss in Tropenmuseum"]:
+        assert not medias.pertinent(t, "Levi Strauss portrait", "Jeans | Jeans"), t
+    assert medias.pertinent("Levi Strauss-Museum Buttenheim 01", "Levi Strauss portrait", "Strauss")
+
+
 def test_promesse_sans_preuve():
     for t in ["SANS FOND VERT", "SANS TRUCAGE", "Sans abuser du fond vert", "sans abuser des effets numériques"]:
         assert faits.promesse_sans_preuve(t), t
