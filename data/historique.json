@@ -5624,7 +5624,7 @@
     "type": "longue",
     "date": "2026-12-25",
     "heure": "09:16",
-    "statut": "fabriquee",
+    "statut": "reserve",
     "jour_utc": "2026-12-25",
     "pour": "2026-12-26",
     "format": "recit_documentaire",
@@ -5722,7 +5722,7 @@
     "hashtag": "#FaitsCachesHungerGames",
     "heure_prevue": "2026-12-26T16:30:00Z",
     "controle_claude": {
-      "etat": "en_attente",
+      "etat": "refuse",
       "motifs": [
         "mussolini",
         "dictateur",
@@ -5733,11 +5733,12 @@
         "images IA sur un fait réel : relecture de Claude (13/12)"
       ],
       "dossier": "data/controle_claude/lG64SYquKWU",
-      "depuis": "2026-12-25T09:42:29Z"
+      "depuis": "2026-12-25T09:42:29Z",
+      "decide_le": "2026-12-25T14:12:03Z",
+      "note": "25/12 : longue Hunger Games du 26/12. Titre, miniature, couper= et retouche envisagés et insuffisants : environ 60 plans sur 109 hors sujet (conférences Comic-Con, tapis rouges), une trentaine de phrases redites ou non prouvées sur une centaine, promesse du titre non tenue, « SANS FOND VERT » faux. Refaite sur un autre sujet (galette des rois)."
     },
     "miniature": true,
     "sous_titres": true,
-    "commentaire_en_attente": "Quel décor ou monument de la saga t'a le plus marqué par son atmosphère oppressante ?\n\nCrédits d'archives (Wikimedia Commons) :\n- Hunger Games Shot (7073649123) — Marines from Arlington, VA, United States (Public domain), Wikimedia Commons\n- Hunger Games cosplay at Fan Expo Denver 2026 01 — SpiritedMichelle (CC BY-SA 4.0), Wikimedia Commons\n- Hunger Games cosplay at Fan Expo Denver 2026 02 — SpiritedMichelle (CC BY-SA 4.0), Wikimedia Commons\n- SDCC 2015 - Willow Shields (19649629342) — Gage Skidmore from Peoria, AZ, United States of America (CC BY-SA 2.0), Wikimedia Commons\n- SDCC 2015 - Nina Jacobson (19034070504) — Gage Skidmore from Peoria, AZ, United States of America (CC BY-SA 2.0), Wikimedia Commons\n- SDCC 2015 - Francis Lawrence (19469985269) — Gage Skidmore from Peoria, AZ, United States of America (CC BY-SA 2.0), Wikimedia Commons\n- SDCC 2015 - Jennifer Lawrence & Liam Hemsworth (19035531883) — Gage Skidmore from Peoria, AZ, United States of America (CC BY-SA 2.0), Wikimedia Commons\n- Los Juegos del Hambre — Rjcastillo (CC BY-SA 4.0), Wikimedia Commons\n- 2014 Dragon Con Cosplay - Hunger Games group (14937213787) — Amy from United States (CC BY 2.0), Wikimedia Commons\n- WonderCon 2012 - Katniss from the Hunger Games (6873355224) — The Conmunity - Pop Culture Geek from Los Angeles, CA, USA (CC BY 2.0), Wikimedia Commons\n- SDCC 2015 - Josh Hutcherson & Jennifer Lawrence (19470021929) — Gage Skidmore from Peoria, AZ, United States of America (CC BY-SA 2.0), Wikimedia Commons\n- Jena Malone San Diego Comic Con 2013 — Gage Skidmore from Peoria, AZ, United States of America (CC BY-SA 2.0), Wikimedia Commons\n- The Hunger Games-On Stage, Troubadour Canary Wharf Theatre, 2026-08-16 — k7hpn (CC BY 4.0), Wikimedia Commons\n- SDCC 2015 - Josh Hutcherson & Jennifer Lawrence (19630301246) — Gage Skidmore from Peoria, AZ, United States of America (CC BY-SA 2.0), Wikimedia Commons\n- The Hunger Games-On Stage, Troubadour Canary Wharf Theatre 2026-08-16 — k7hpn (CC BY 4.0), Wikimedia Commons\n- SDCC 2015 - Josh Hutcherson & Jennifer Lawrence (19035542773) — Gage Skidmore from Peoria, AZ, United States of America (CC BY-SA 2.0), Wikimedia Commons\n- SDCC 2015 - Josh Hutcherson, Jennifer Lawrence & Liam Hemsworth… — Gage Skidmore from Peoria, AZ, United States of America (CC BY-SA 2.0), Wikimedia Commons\n- Joseph Zada at the world premiere of the hunger games sunrise on the… — Bookishfanatic (CC0), Wikimedia Commons\n- Stef Dawson of The Hunger Games — Tara Bitran/Neon Tommy (CC BY-SA 2.0), Wikimedia Commons\n- Josh Hutcherson SDCC 2015 — Gage Skidmore (CC BY-SA 4.0), Wikimedia Commons\n- Josh Hutcherson & Jennifer Lawrence — Gage Skidmore (CC BY-SA 2.0), Wikimedia Commons\n- SDCC 2015 - Francis Lawrence, Josh Hutcherson, Jennifer Lawrence… — Gage Skidmore from Peoria, AZ, United States of America (CC BY-SA 2.0), Wikimedia Commons\n- SDCC 2015 - Liam Hemsworth (19656548325) — Gage Skidmore from Peoria, AZ, United States of America (CC BY-SA 2.0), Wikimedia Commons\n- Willow Shields SDCC 2015 — Gage Skidmore (CC BY-SA 4.0), Wikimedia Commons\n- Liam Hemsworth SDCC 2015 (file) — Gage Skidmore (CC BY-SA 4.0), Wikimedia Commons\n- Jennifer Lawrence SDCC 2015 — Gage Skidmore (CC BY-SA 4.0), Wikimedia Commons\n- SDCC 2015 - Francis Lawrence (19656312915) — Gage Skidmore from Peoria, AZ, United States of America (CC BY-SA 2.0), Wikimedia Commons\n- SDCC 2015 - Jennifer Lawrence (19033759034) — Gage Skidmore from Peoria, AZ, United States of America (CC BY-SA 2.0), Wikimedia Commons\n- Rachelzegler — Brutallygolden (CC BY-SA 4.0), Wikimedia Commons\n- SDCC 2015 - Willow Shields (19649330152) — Gage Skidmore from Peoria, AZ, United States of America (CC BY-SA 2.0), Wikimedia Commons\n- Josh Hutcherson SDCC 2013 — Gage - Flickr user Gage Skidmore (CC BY-SA 2.0), Wikimedia Commons\n- SDCC 2015 - Jennifer Lawrence (19035526593) — Gage Skidmore from Peoria, AZ, United States of America (CC BY-SA 2.0), Wikimedia Commons\n- Jennifer Lawrence — Gage Skidmore (CC BY-SA 2.0), Wikimedia Commons\n- SDCC 2015 - Josh Hutcherson (19033871084) — Gage Skidmore from Peoria, AZ, United States of America (CC BY-SA 2.0), Wikimedia Commons\n- SDCC 2015 - Nina Jacobson (19035441933) — Gage Skidmore from Peoria, AZ, United States of America (CC BY-SA 2.0), Wikimedia Commons\n- SDCC 2015 - Liam Hemsworth (19649402172) — Gage Skidmore from Peoria, AZ, United States of America (CC BY-SA 2.0), Wikimedia Commons\n- SDCC 2015 - Jennifer Lawrence (19661090181) — Gage Skidmore from Peoria, AZ, United States of America (CC BY-SA 2.0), Wikimedia Commons\n- SDCC 2015 - Josh Hutcherson (19469939079) — Gage Skidmore from Peoria, AZ, United States of America (CC BY-SA 2.0), Wikimedia Commons\n- SDCC 2015 - Liam Hemsworth (19649564882) — Gage Skidmore from Peoria, AZ, United States of America (CC BY-SA 2.0), Wikimedia Commons\n- SDCC 2015 - Jennifer Lawrence (19469774119) — Gage Skidmore from Peoria, AZ, United States of America (CC BY-SA 2.0), Wikimedia Commons\n- SDCC 2015 - Francis Lawrence (19035692153) — Gage Skidmore from Peoria, AZ, United States of America (CC BY-SA 2.0), Wikimedia Commons\n- SDCC 2015 - Willow Shields (19630217746) — Gage Skidmore from Peoria, AZ, United States of America (CC BY-SA 2.0), Wikimedia Commons\n- SDCC 2015 - Conan O'Brien (19470110429) — Gage Skidmore from Peoria, AZ, United States of America (CC BY-SA 2.0), Wikimedia Commons\n- Jennifer Lawrence SDCC 2015 2 — Gage Skidmore (CC BY-SA 2.0), Wikimedia Commons\n- SDCC 2015 - Josh Hutcherson (19649488422) — Gage Skidmore from Peoria, AZ, United States of America (CC BY-SA 2.0), Wikimedia Commons\n- SDCC 2015 - Francis Lawrence (19468686518) — Gage Skidmore from Peoria, AZ, United States of America (CC BY-SA 2.0), Wikimedia Commons\n- SDCC 2015 - Nina Jacobson (19034070504) (cropped) — Gage Skidmore from Peoria, AZ, United States of America (CC BY-SA 2.0), Wikimedia Commons\n- SDCC 2015 - Jennifer Lawrence (19035552713) — Gage Skidmore from Peoria, AZ, United States of America (CC BY-SA 2.0), Wikimedia Commons\n- Robert Knepper (55223059454) (cropped) — Miguel Discart & Kiri Karma (CC BY-SA 4.0), Wikimedia Commons\n- SDCC 2015 - Josh Hutcherson (19468435820) — Gage Skidmore from Peoria, AZ, United States of America (CC BY-SA 2.0), Wikimedia Commons\n- SDCC 2015 - Liam Hemsworth (19034081084) — Gage Skidmore from Peoria, AZ, United States of America (CC BY-SA 2.0), Wikimedia Commons\n- SDCC 2015 - Jennifer Lawrence (19468599280) — Gage Skidmore from Peoria, AZ, United States of America (CC BY-SA 2.0), Wikimedia Commons\n- SDCC 2015 - Conan O'Brien (19034153024) — Gage Skidmore from Peoria, AZ, United States of America (CC BY-SA 2.0), Wikimedia Commons\n- SDCC 2015 - Liam Hemsworth (19656669495) — Gage Skidmore from Peoria, AZ, United States of America (CC BY-SA 2.0), Wikimedia Commons\n- SDCC 2015 - Jennifer Lawrence (19033999584) — Gage Skidmore from Peoria, AZ, United States of America (CC BY-SA 2.0), Wikimedia Commons\n- SDCC 2015 - Conan O'Brien (19630132976) — Gage Skidmore from Peoria, AZ, United States of America (CC BY-SA 2.0), Wikimedia Commons\n- SDCC 2015 - Liam Hemsworth (19033961074) — Gage Skidmore from Peoria, AZ, United States of America (CC BY-SA 2.0), Wikimedia Commons",
     "temps_s": 5236,
     "neurones": 5392,
     "appels_llm": 37,
@@ -5756,7 +5757,10 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-25T11:01+00:00"
+    "stats_le": "2026-12-25T11:01+00:00",
+    "verrouillee": true,
+    "a_supprimer": true,
+    "supprimee": "2026-12-25T14:12:03Z"
   },
   {
     "type": "short",
@@ -5778,7 +5782,7 @@
     "type": "short",
     "date": "2026-12-25",
     "heure": "12:01",
-    "statut": "fabriquee",
+    "statut": "reserve",
     "jour_utc": "2026-12-25",
     "pour": "2026-12-26",
     "format": "et_si",
@@ -5802,7 +5806,7 @@
     "url": "https://youtube.com/shorts/zYY5CQPGizk",
     "heure_prevue": "2026-12-26T17:30:00Z",
     "controle_claude": {
-      "etat": "en_attente",
+      "etat": "refuse",
       "motifs": [
         "à corriger par Claude : images sans rapport avec le sujet (captures 4); La capture 4 est une illustration IA stylisée et non une vraie photo de séquoia.; La capture 13 est un doublon exact de la capture 2 réutilisée telle quelle.; La capture 14 est un doublon exact de la capture 12 réutilisée deux plans plus loin.; capture",
         "texte largement réécrit à la vérification (risque de texte creux)",
@@ -5810,9 +5814,10 @@
         "modèle lite utilisé (scenariste) : relecture de Claude obligatoire"
       ],
       "dossier": "data/controle_claude/zYY5CQPGizk",
-      "depuis": "2026-12-25T11:30:49Z"
+      "depuis": "2026-12-25T11:30:49Z",
+      "decide_le": "2026-12-25T14:12:03Z",
+      "note": "25/12 : Short General Sherman du 26/12. La voix ne nomme jamais l'arbre et commence par « Sa plus grosse branche » ; « organisme le plus imposant » contesté ; singe et fausses photos sépia IA. Retoucher, couper et corriger ne suffisent pas (texte cassé) : remplacé par un Short au texte de Claude vérifié (Archives nationales US, Levi Strauss & Co., Smithsonian)."
     },
-    "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nQuel âge penses-tu que cet arbre possède ?",
     "temps_s": 1766,
     "neurones": 1750,
     "appels_llm": 22,
@@ -5823,6 +5828,9 @@
       "gemini-3.7-flash": 1,
       "gemini-3.8-flash": 9,
       "groq:qwen/qwen3.8-27b": 1
-    }
+    },
+    "verrouillee": true,
+    "a_supprimer": true,
+    "supprimee": "2026-12-25T14:12:03Z"
   }
 ]
