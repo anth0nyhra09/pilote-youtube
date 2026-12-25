@@ -1237,6 +1237,9 @@ class PiloteLong(Pilote):
             log(f"  ! miniaturiste : {str(e)[:100]}")
             r = {}
         concepts = [c for c in r.get("concepts", []) if isinstance(c, dict) and c.get("prompt")][:2]
+        for c in concepts:  # 25/12 : « SANS FOND VERT » ne s'affiche jamais sans preuve : le nom du sujet à la place
+            if faits.promesse_sans_preuve(str(c.get("texte") or "")):
+                c["texte"], c["mot_couleur"] = "", ""
         faites = []
         # 11/12 (audit) : sujet d'époque ou daté = jamais de fond IA (fausse Sissi) : une archive du sujet
         for i, c in enumerate([] if getattr(self, "historique", False) else concepts):

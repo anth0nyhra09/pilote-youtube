@@ -703,7 +703,7 @@ class Pilote:
         v = self.cfg["voix"]
         return int(v.get("debit_reel", v["debit_cible"]) * self.cfg["format"]["duree_max"] * 0.95)
 
-    def _raccourcir(self, script: dict) -> dict:
+    def _raccourcir(self, script: dict, sujet: str = "") -> dict:
         """Audit 02/12 : plus aucun contrôle ne bloquait un Short trop long après les 2 tours de corrections (ancien
         réflexe de 12-15 phrases → plus de 45 s, voire plus de 60 s, ce qui fausserait l'expérience shorts_duree).
         On retire alors, parmi les phrases du MILIEU (l'accroche et les 2 dernières, chute + appel, restent), la plus
@@ -716,7 +716,9 @@ class Pilote:
         avant = (len(ph), total)
         while (len(ph) > f["phrases_max"] or total > maxi) and len(ph) > 4:
             # la plus longue parmi celles dont le retrait laisse le texte au-dessus du minimum
-            retirables = [k for k in range(1, len(ph) - 2) if total - nb_mots(ph[k]) >= mini]
+            noms = faits.noms_du_sujet(sujet)  # 25/12 : jamais la seule phrase qui nomme le sujet
+            nommees = [k for k, p in enumerate(ph) if faits.nomme(p, noms)]
+            retirables = [k for k in range(1, len(ph) - 2) if total - nb_mots(ph[k]) >= mini and nommees != [k]]
             if len(ph) - 1 < f["phrases_min"] or not retirables:
                 break  # on préfère un Short un peu long à un Short trop court
             i = max(retirables, key=lambda k: nb_mots(ph[k]))
@@ -735,7 +737,7 @@ class Pilote:
         on retire les phrases les plus longues du milieu (`_raccourcir`)."""
         f = self.cfg["format"]
         mini = int(self.cfg["voix"]["debit_cible"] * f.get("duree_min", 30) * 0.97)
-        script = self._raccourcir(script)
+        script = self._raccourcir(script, str(sujet.get("sujet") or ""))
         ph = script.get("phrases") or []
         total = sum(nb_mots(p) for p in ph)
         if total >= mini and len(ph) >= f["phrases_min"]:
@@ -1008,7 +1010,7 @@ class Pilote:
         titres_refuses: set[str] = set()
         for essai in range(3):
             self._brouillon = script
-            script = self._raccourcir(script)  # 12/12 : avant la vérification, pour ne rien retirer après
+            script = self._raccourcir(script, nom_sujet)  # 12/12 : avant la vérification, pour ne rien retirer après
             script = self._corriger_avant_verif(sujet, script, nom_sujet)  # 21/12 : le code d'abord, les appels forts ensuite
             script = self.verifier(sujet, script, nom=f"verification_{essai + 1}")
             avant = list(script["phrases"])

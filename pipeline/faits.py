@@ -230,6 +230,8 @@ _ABSOLUS = {
     "preferee des": r"prefere",
     "a son propre compte": r"propre compte",
     "jamais vu": r"jamais vu",
+    # 25/12 (Short General Sherman) : « l'organisme le plus imposant » est contesté (champignon Armillaria, Pando) : jamais
+    r"(?:organisme|etre vivant)(?: vivant)? le plus (?:imposant|grand|gros|lourd|volumineux)": r"(?!x)x",
 }
 _PAR = re.compile(r"\b(\d+(?:[.,]\d+)?|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze)\s+(?:[a-z'-]+\s+){0,2}?"
                   r"par\s+(metre carre|m2|hectare|kilometre carre|km2|seconde|minute|heure|jour|habitant)\b")
@@ -372,7 +374,8 @@ def redites(phrases: list[str], seuil: float = 0.55, partages: int = 3) -> list[
     `seuil` du plus court. C'est la PLUS TARDIVE qui est retirée (le contrôle retire le dernier numéro cité)."""
     from collections import Counter
 
-    jeux = [{w for w in re.findall(r"[a-z0-9]{4,}", _plat(p)) if w not in _MOTS_VIDES} for p in phrases or []]
+    jeux = [{w.rstrip("s") if len(w) > 4 else w for w in re.findall(r"[a-z0-9]{4,}", _plat(p)) if w not in _MOTS_VIDES}
+            for p in phrases or []]
     freq = Counter(w for j in jeux for w in j)
     limite = max(3, 0.12 * len(jeux))
     rares = [{w for w in j if freq[w] <= limite} for j in jeux]
@@ -381,7 +384,7 @@ def redites(phrases: list[str], seuil: float = 0.55, partages: int = 3) -> list[
         for b in range(a + 1, len(rares)):
             commun = len(rares[a] & rares[b])
             if commun >= partages and min(len(rares[a]), len(rares[b])) >= 3 \
-                    and commun / min(len(rares[a]), len(rares[b])) >= seuil:
+                    and commun / min(len(rares[a]), len(rares[b])) >= (min(seuil, 0.4) if b == a + 1 else seuil):
                 out.append(f"phrases {a + 1} et {b + 1} : même idée redite")
     return out
 
@@ -479,6 +482,42 @@ def referents(phrases: list[str]) -> list[str]:
     return out
 
 
+# 25/12 (Short General Sherman) : « texte trop long » avait retiré la seule phrase qui nommait l'arbre ; la voix off commençait
+# par « Sa plus grosse branche » et ne disait jamais de quoi elle parlait.
+_ORPHELIN = re.compile(r"(?i)^\W*(?:(?:sa|son|ses|leur|leurs)\b|(?:il|elle|ils|elles)\b(?!\s+(?:y\s+a|faut|existe|suffit)))")
+
+
+def noms_du_sujet(sujet: str) -> set[str]:
+    """Mots qui désignent le sujet (parenthèse ignorée), au singulier ; « POV : … » ou « Et si : … » gardent leurs mots."""
+    nom = re.sub(r"\([^)]*\)", " ", str(sujet or ""))
+    return {m.rstrip("s") or m for m in re.findall(r"[a-z0-9]{3,}", _plat(nom)) if m not in _MOTS_VIDES}
+
+
+def nomme(phrase: str, noms: set[str]) -> bool:
+    return bool(noms & {m.rstrip("s") or m for m in re.findall(r"[a-z0-9]{3,}", _plat(phrase))})
+
+
+def referents_de_tete(phrases: list[str], sujet: str = "") -> list[str]:
+    """La voix off d'un Short nomme son sujet, et sa 1re phrase ne renvoie pas à quelque chose qui n'a pas été dit."""
+    ph, noms, out = list(phrases or []), noms_du_sujet(sujet), []
+    if not ph:
+        return out
+    if _ORPHELIN.match(str(ph[0])):
+        out.append(f"phrase 1 : « {str(ph[0])[:60]} » renvoie à rien (nomme la chose dès la 1re phrase)")
+    if noms and not any(nomme(p, noms) for p in ph):
+        out.append(f"voix off : le sujet « {sujet} » n'est jamais nommé (écris son nom dans la 1re ou la 2e phrase)")
+    return out
+
+
+# « sans fond vert », « sans trucage » : une négation flatteuse qu'aucune source n'établit (miniature Hunger Games du 25/12)
+_SANS_PREUVE = re.compile(r"(?i)\bsans (?:abuser (?:du|des) |aucun(?:e)? )?(?:fond vert|effets? (?:speciaux|numeriques)|"
+                          r"effets?\b|trucages?|images? de synthese|cgi)")
+
+
+def promesse_sans_preuve(texte: str) -> bool:
+    return bool(_SANS_PREUVE.search(_plat(texte)))
+
+
 # ---------------------------------------------------------------------------------------------- tout
 def defauts_texte(phrases: list[str], sources: str, sujet: str = "", *, sans_fait: bool = True) -> list[str]:
     """Tous les défauts du texte, dans l'ordre des phrases. Liste vide = texte conforme. `sans_fait` = règles d'un
@@ -492,6 +531,7 @@ def defauts_texte(phrases: list[str], sources: str, sujet: str = "", *, sans_fai
     if sans_fait:
         d += phrases_sans_fait(phrases, sujet, sources)
         d += chronologie(phrases) + referents(phrases)  # 21/12 : règles de récit d'un Short (le récap d'une longue est libre)
+        d += referents_de_tete(phrases, sujet)  # 25/12
     return d
 
 

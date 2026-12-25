@@ -293,6 +293,17 @@ def vitrine_commerciale(texte: str, requete: str = "") -> bool:
     return any(m.group(1).lower() not in demande for m in _COMMERCE.finditer(texte or ""))
 
 
+# 25/12 (longue Hunger Games) : 60 plans sur 109 étaient des photos de conférence (Comic-Con, dont son présentateur), de tapis
+# rouge, de tournée promotionnelle ou de cosplay : hors sujet. Écartées sauf si la demande les nomme.
+_EVENEMENT = re.compile(r"(?i)\b(sdcc|comic[- ]?con|wondercon|dragon ?con|fan ?expo|japan expo|cosplay\w*|mall tour|"
+                        r"red carpet|tapis rouge|press conference|world premiere|film premiere|premiere of)\b")
+
+
+def photo_d_evenement(texte: str, demande: str = "") -> bool:
+    voulu = (demande or "").lower()
+    return any(m.group(1).lower() not in voulu for m in _EVENEMENT.finditer(texte or ""))
+
+
 def court(texte: str, n: int) -> str:
     """Coupe au dernier mot entier avec « … » (09/12 : crédits d'images coupés en plein mot dans la description :
     « Duples », « costum », « Pari »)."""
@@ -337,7 +348,7 @@ def commons(requete: str, n: int = 4, exige: str = "", ancre: str = "", offset: 
         if securite.fichier_interdit(tout):
             log(f"  ! archive interdite écartée : {titre[:70]}")
             continue
-        if vitrine_commerciale(tout, f"{exige} {requete}"):
+        if vitrine_commerciale(tout, f"{exige} {requete}") or photo_d_evenement(tout, f"{exige} {requete}"):
             continue
         if securite.photo_de_drame(tout, f"{exige} {requete} {ancre}"):
             log(f"  ! photo d'attentat ou d'émeute écartée : {titre[:70]}")
