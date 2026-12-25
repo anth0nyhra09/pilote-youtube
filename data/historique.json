@@ -5837,7 +5837,7 @@
     "type": "short",
     "date": "2026-12-25",
     "heure": "15:13",
-    "statut": "fabriquee",
+    "statut": "programmee",
     "jour_utc": "2026-12-25",
     "pour": "2026-12-26",
     "format": "fait_choc",
@@ -5860,12 +5860,14 @@
     "url": "https://youtube.com/shorts/aYtHB8Wx20Y",
     "heure_prevue": "2026-12-26T17:30:00Z",
     "controle_claude": {
-      "etat": "en_attente",
+      "etat": "valide",
       "motifs": [
         "vidéo retouchée : nouvelle relecture obligatoire"
       ],
       "dossier": "data/controle_claude/aYtHB8Wx20Y",
-      "depuis": "2026-12-25T15:25:19Z"
+      "depuis": "2026-12-25T15:25:19Z",
+      "decide_le": "2026-12-25T15:27:00Z",
+      "note": "25/12 : Short Jeans du 26/12, texte de Claude vérifié (Archives nationales US, Levi Strauss & Co., Smithsonian). Planche complète vue après 2 retouches : 2 images en boucle remplacées, portrait de Claude Lévi-Strauss (homonyme) et bouton de marque retirés ; titre tenu, description et crédits justes. 1er contrôle : corrigée."
     },
     "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nPortes-tu ton jean tous les jours ?",
     "temps_s": 1416,
@@ -5911,6 +5913,7 @@
       "plan 15 (plans 15) : Spijkerbroek merk Levi's 501 objectnr 75214",
       "plan 16 (plans 16) : Rivets Flickr flickrohit"
     ],
-    "dossier_avance": "data/controle_claude/aYtHB8Wx20Y"
+    "dossier_avance": "data/controle_claude/aYtHB8Wx20Y",
+    "publication": "2026-12-26T17:30:00Z"
   }
 ]
