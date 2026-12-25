@@ -361,3 +361,7 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 ## 24/12/2026 (16 h 45) — Contrôle : longue Post-it (17 h 30) corrigée et programmée ; Short AZERTY du 25/12 refait et validé
 - 1er contrôle : longue Post-it : corrigée (28 phrases fausses ou non confirmées coupées ; photos d'attentat/émeutes jusqu'à la miniature, « Il Post » cité en source → `photo_de_drame`, mots composés dans `wiki_pertinentes`, consigne vérificateur sur les rôles, tests).
 - 1er contrôle : Short AZERTY : corrigée (question jamais répondue, « 59 % » dit deux fois → réserve virale sans `faits` écartée, redite chiffrée bloquée, texte de Claude ; Jeans, micro-ondes, balle de golf attendent leurs `faits` au bilan).
+
+## 25/12/2026 (16 h 30) — Contrôle : Short et longue du 26/12 refusés ; Short Jeans validé (26/12, 18 h 30), longue refaite en « Galette des rois » (fabrication le 26 au matin, relecture à 14 h 47)
+- 1er contrôle : Short General Sherman : corrigée (« texte trop long » retirait la phrase qui nommait l'arbre → `faits.referents_de_tete`, `_raccourcir`) ; Short Jeans : corrigée (Wikimedia saturé = 2 images en boucle notées 9/10, Claude Lévi-Strauss pris pour Levi Strauss → `exigences.images_repetees`, homonyme écarté, `tests/test_sujet_nomme.py`).
+- 1er contrôle : longue Hunger Games : corrigée (photos de Comic-Con faute d'images libres d'un film, phrases redites, « SANS FOND VERT » → photos d'événement écartées, redites voisines, miniature sans négation non prouvée).
