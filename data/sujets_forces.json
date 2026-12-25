@@ -1,266 +1,45 @@
 {
  "longue": {
-  "jusqu_au": "2026-12-22",
-  "sujet": "Chocolat",
-  "format": "fait_choc",
+  "jusqu_au": "2026-12-26",
+  "sujet": "Galette des rois",
+  "format": "recit_documentaire",
   "theme": "aliments du quotidien",
-  "wiki": "Chocolat",
-  "angle": "De la boisson amère des Mayas à la tablette : les inventions cachées dans un carré de chocolat",
-  "signal": "Chocolat (98 068 recherches/mois en France)",
-  "titre_provisoire": "Chocolat : ce que cache vraiment ta tablette",
-  "script_claude": {
-   "titre_travail": "Chocolat : ce que cache vraiment ta tablette",
-   "titre_youtube": "Chocolat : ce que cache vraiment ta tablette 🍫",
-   "description_youtube": "Le chocolat s'est d'abord bu, amer et parfois pimenté, et ses fèves servaient de monnaie. De la presse de Van Houten au conchage de Lindt, voici comment est née ta tablette, ce qui la fait briller, pourquoi elle blanchit et ce que la loi autorise à y mettre.",
-   "promesse": "Comprendre comment une boisson amère est devenue la tablette d'aujourd'hui",
-   "epoque_lieu": "Mésoamérique ancienne, Europe du XIXe siècle, chocolaterie actuelle",
-   "mots_cles_seo": [
-    "histoire du chocolat",
-    "comment est fabriqué le chocolat",
-    "chocolat blanc sur le chocolat",
-    "origine du chocolat",
-    "chocolat au lait invention"
-   ],
-   "chapitres": [
-    {
-     "titre": "Le secret dans ta tablette",
-     "objectif": "tablette de chocolat cassée en gros plan",
-     "points": [
-      "tablette de chocolat cassée en gros plan",
-      "cabosses et fèves de cacao"
-     ],
-     "relance": "",
-     "ambiance": "mysterieux"
-    },
-    {
-     "titre": "Une boisson amère",
-     "objectif": "cacaoyer et cabosses",
-     "points": [
-      "cacaoyer et cabosses",
-      "art maya : boisson au cacao",
-      "piments et vanille"
-     ],
-     "relance": "",
-     "ambiance": "mysterieux"
-    },
-    {
-     "titre": "Des fèves en guise d'argent",
-     "objectif": "fèves de cacao en tas comme monnaie",
-     "points": [
-      "fèves de cacao en tas comme monnaie",
-      "Cortés et Moctezuma",
-      "cour d'Espagne"
-     ],
-     "relance": "",
-     "ambiance": "dynamique"
-    },
-    {
-     "titre": "La presse qui change tout",
-     "objectif": "presse à cacao ancienne",
-     "points": [
-      "presse à cacao ancienne",
-      "poudre de cacao",
-      "première tablette Fry"
-     ],
-     "relance": "",
-     "ambiance": "epique"
-    },
-    {
-     "titre": "Le coup des Suisses",
-     "objectif": "lait en poudre et cacao",
-     "points": [
-      "lait en poudre et cacao",
-      "conche de chocolat",
-      "fondant qui coule"
-     ],
-     "relance": "",
-     "ambiance": "joyeux"
-    },
-    {
-     "titre": "De la cabosse au carré",
-     "objectif": "cabosse ouverte, fèves blanches",
-     "points": [
-      "cabosse ouverte, fèves blanches",
-      "fèves qui sèchent au soleil",
-      "torréfaction et moulage"
-     ],
-     "relance": "",
-     "ambiance": "dynamique"
-    },
-    {
-     "titre": "La brillance au degré près",
-     "objectif": "tempérage du chocolat sur marbre",
-     "points": [
-      "tempérage du chocolat sur marbre",
-      "chocolat brillant qui casse",
-      "voile blanc sur une tablette"
-     ],
-     "relance": "",
-     "ambiance": "tension"
-    },
-    {
-     "titre": "Le verdict du Gardien",
-     "objectif": "liste d'ingrédients sur un emballage",
-     "points": [
-      "liste d'ingrédients sur un emballage",
-      "chien près d'une tablette",
-      "carré de chocolat noir"
-     ],
-     "relance": "",
-     "ambiance": "calme"
-    }
-   ],
-   "textes": [
-    [
-     "Tu croques un carré de chocolat et tu crois connaître ce que tu manges.",
-     "Pourtant, pendant l'essentiel de son histoire, le chocolat ne se croquait pas : il se buvait.",
-     "Sa boisson d'origine était amère, parfois relevée au piment.",
-     "Et les fèves qui la composaient servaient aussi d'argent.",
-     "La tablette lisse que tu connais doit beaucoup à une série d'inventions du dix-neuvième siècle.",
-     "Sans une presse néerlandaise, un confiseur anglais et deux Suisses, ton carré n'existerait pas sous cette forme.",
-     "Même sa brillance et son petit claquement sous la dent se jouent au degré près.",
-     "Et la loi autorise, dans certaines tablettes, une graisse qui ne vient pas du cacao.",
-     "Je suis le Gardien, et ce soir je démonte ta tablette carré par carré.",
-     "On commence loin des rayons du supermarché, sous les cacaoyers d'Amérique."
-    ],
-    [
-     "Le cacaoyer a été domestiqué il y a plus de cinq mille ans, dans l'actuel sud-est de l'Équateur.",
-     "Des fouilles y ont retrouvé des traces de cacao laissées par la culture Mayo-Chinchipe.",
-     "Plus au nord, en Mésoamérique, la boisson au cacao a laissé des traces vieilles de près de quatre mille ans.",
-     "Les plus anciennes viennent des régions actuelles du Chiapas et de Veracruz, au Mexique.",
-     "Les Mayas mélangeaient des fèves broyées avec de l'eau et du maïs.",
-     "Ils appelaient le cacao « kakaw », un mot proche de celui que nous utilisons encore.",
-     "On pouvait y ajouter de la vanille, des fleurs ou du piment.",
-     "Le piment était même l'ajout le plus populaire.",
-     "Le sucre de canne, lui, était inconnu en Amérique avant l'arrivée des Européens.",
-     "Chez les Aztèques, le chocolat était une boisson réservée à l'élite.",
-     "Une version rouge était colorée avec du roucou, une graine que l'on utilise encore comme colorant.",
-     "Des galettes de cacao étaient aussi distribuées aux soldats.",
-     "Voilà un premier indice pour mon dossier : à l'origine, rien de tout cela ne ressemblait à une friandise."
-    ],
-    [
-     "Les fèves de cacao ne finissaient pas toutes dans les bols.",
-     "En Mésoamérique, elles servaient de monnaie bien avant l'arrivée des Espagnols.",
-     "Un document de 1545 donne les tarifs de l'époque.",
-     "Trente fèves permettaient d'acheter un petit lapin.",
-     "Pour une dinde, il fallait en compter cent.",
-     "Au seizième siècle, des colons payaient encore des travailleurs mayas avec ces fèves.",
-     "Vers 1520, les Espagnols d'Hernán Cortés découvrent la boisson à la cour de l'empereur Moctezuma.",
-     "En 1544, des nobles mayas venus en délégation en présentent à la cour d'Espagne.",
-     "Le premier envoi officiel de cacao enregistré vers l'Europe date de 1585.",
-     "Les Européens adoptent la boisson, puis la sucrent et la parfument à la cannelle.",
-     "En Angleterre, on en trouve à la vente vers 1657.",
-     "Pause sur le montage : à ce moment de l'histoire, le chocolat se boit toujours dans une tasse."
-    ],
-    [
-     "Le problème de cette boisson, c'est le gras.",
-     "La fève de cacao contient beaucoup de beurre de cacao, qui remonte à la surface.",
-     "En 1828, le Néerlandais Van Houten fait breveter un procédé pour en retirer une grande partie.",
-     "Sa presse sépare le beurre de cacao et laisse une masse sèche, que l'on réduit en poudre.",
-     "Cette poudre se mélange bien plus facilement dans une boisson.",
-     "Mais il reste un produit dont il faut savoir quoi faire : tout ce beurre mis de côté.",
-     "En 1847, la famille Fry, en Angleterre, a une idée.",
-     "Elle mélange du sucre, de la poudre de cacao et une partie de ce beurre fondu.",
-     "On obtient une pâte que l'on peut couler dans un moule.",
-     "C'est le début du chocolat à croquer en Grande-Bretagne.",
-     "Deux ans plus tard, en 1849, Fry présente son chocolat lors d'une exposition à Birmingham.",
-     "En France, la maison Menier proposait déjà une tablette en 1836.",
-     "Le carré que tu casses aujourd'hui doit donc beaucoup à un problème de graisse.",
-     "Retour en arrière de monteur : sans la presse, pas de beurre en trop, et pas de pâte aussi facile à mouler."
-    ],
-    [
-     "Reste un défaut : ce chocolat est amer et sa texture n'est pas très fine.",
-     "Vers 1875, à Vevey, en Suisse, Daniel Peter cherche à y ajouter du lait.",
-     "L'eau du lait frais se mélange très mal au gras du cacao.",
-     "Il se sert donc de lait en poudre, et le chocolat au lait en tablette voit le jour.",
-     "En 1879, il s'allie avec Henri Nestlé.",
-     "La même année, un autre Suisse, Rodolphe Lindt, met au point le conchage.",
-     "Le principe : brasser longuement la pâte de chocolat à chaud.",
-     "La texture devient lisse et le chocolat fond bien mieux en bouche.",
-     "Lindt garde son secret pendant plus de vingt ans, jusqu'en 1901.",
-     "Aujourd'hui, des billes de métal aident à broyer les particules sous les vingt microns.",
-     "À cette taille, ta langue ne sent plus les grains.",
-     "En 1899, la Suisse voit aussi naître une future célébrité : le Toblerone.",
-     "Le chocolat blanc arrive plus tard, dans les années 1930, chez Nestlé.",
-     "Il contient du beurre de cacao, mais pas la partie brune de la fève."
-    ],
-    [
-     "Suis maintenant une fève, de l'arbre jusqu'au moule.",
-     "Elle pousse dans un gros fruit appelé cabosse, entourée d'une pulpe.",
-     "Première étape : fèves et pulpe fermentent pendant plusieurs jours, jusqu'à une semaine.",
-     "Des levures puis des bactéries se relaient dans ce tas.",
-     "C'est là que se préparent les arômes que tu reconnaîtras plus tard.",
-     "Les fèves sèchent ensuite, souvent au soleil, pendant cinq à sept jours.",
-     "Puis elles sont nettoyées, torréfiées et débarrassées de leur coque.",
-     "Une fois broyées, elles donnent une pâte appelée liqueur de cacao, qui ne contient pas d'alcool.",
-     "Le fabricant y ajoute du sucre, du beurre de cacao et parfois du lait.",
-     "Il ajoute souvent un peu de lécithine, qui aide la pâte à rester homogène.",
-     "Aujourd'hui, la Côte d'Ivoire et le Ghana fournissent à eux deux environ 60 % du cacao mondial.",
-     "Ta tablette a donc très probablement commencé son voyage en Afrique de l'Ouest, loin de son berceau américain."
-    ],
-    [
-     "Avant le moulage, il reste l'étape la plus délicate : le tempérage.",
-     "Le beurre de cacao peut se figer sous six formes de cristaux différentes.",
-     "Les chocolatiers en recherchent une seule, appelée la forme cinq.",
-     "C'est elle qui donne une surface brillante et une cassure nette.",
-     "Pour l'obtenir, on fait refroidir puis réchauffer le chocolat à des températures précises.",
-     "Et ce voile blanchâtre sur une vieille tablette, tu l'as déjà vu ?",
-     "Ce n'est généralement pas de la moisissure.",
-     "Quand la tablette a eu trop chaud, du gras remonte et recristallise en surface.",
-     "Une température qui grimpe au-dessus de 24 degrés suffit à le provoquer.",
-     "Ce voile gras disparaît quand on le frotte, et il est sans danger.",
-     "Il existe aussi un voile de sucre, causé par l'humidité ou un froid trop vif.",
-     "Pour l'éviter, on conserve le chocolat entre 15 et 17 degrés, à l'abri de l'humidité.",
-     "Le réfrigérateur n'est donc pas son meilleur ami.",
-     "Note de montage du Gardien : ton placard fait mieux que ta porte de frigo."
-    ],
-    [
-     "Dernier indice, et il est écrit au dos de l'emballage.",
-     "Depuis une directive de l'an 2000, l'Union européenne autorise jusqu'à 5 % de graisses végétales autres que le beurre de cacao.",
-     "Le produit garde le nom de chocolat, mais l'étiquette doit le signaler.",
-     "Si tu préfères du pur beurre de cacao, lis la liste des ingrédients avant d'acheter.",
-     "Autre chose à savoir : le cacao contient de la théobromine.",
-     "Ton corps l'élimine assez facilement, mais celui d'un chien beaucoup plus lentement.",
-     "Cent grammes de chocolat au lait en apportent environ 200 milligrammes.",
-     "Un chien de vingt kilos peut être malade avec moins de 240 grammes de chocolat noir.",
-     "Alors pendant les fêtes, garde les boîtes hors de portée des animaux.",
-     "Résumons le dossier : une boisson amère, une monnaie, une presse, du lait en poudre et des cristaux.",
-     "La prochaine fois que ton carré claque sous la dent, tu sauras pourquoi.",
-     "Et toi, plutôt noir, au lait ou blanc ? Réponds-moi en commentaire."
-    ]
-   ]
-  }
+  "wiki": "Galette des Rois",
+  "angle": "Qui a caché une fève dans la galette ? De la fête romaine aux fèves de porcelaine, les coulisses d'un gâteau de saison",
+  "signal": "galette des rois (≈ 34 900 recherches/mois, vidIQ 25/12), pic de début janvier",
+  "titre_provisoire": "Galette des rois : pourquoi y cache-t-on une fève ?"
  },
  "short": {
-  "jusqu_au": "2026-12-24",
-  "sujet": "AZERTY",
+  "jusqu_au": "2026-12-26",
+  "sujet": "Jeans",
   "format": "fait_choc",
-  "theme": "technologie",
-  "wiki": "AZERTY",
-  "angle": "Pourquoi les lettres du clavier ne sont pas dans l'ordre alphabétique",
-  "signal": "Réserve virale : « Pourquoi ton clavier n'est pas dans l'ordre »",
+  "theme": "objets du quotidien",
+  "wiki": "Jeans",
+  "angle": "À quoi servent les petits rivets en métal de ton jean",
+  "signal": "Réserve virale : « À quoi servent les rivets de ton jean »",
   "script_claude": {
-   "titre_ecran": "Ton clavier n'est pas dans l'ordre",
-   "titre_youtube": "Pourquoi ton clavier n'est pas dans l'ordre ⌨️",
-   "description_youtube": "Une machine à écrire américaine, des tiges qui se coincent, des télégraphistes : voici d'où vient l'ordre de tes touches, et comment il est devenu l'AZERTY. ⌨️ #azerty #clavier #shorts",
+   "titre_ecran": "Les petits clous de ton jean",
+   "titre_youtube": "À quoi servent les petits clous de ton jean ? 👖",
+   "description_youtube": "Un tailleur de Reno, une commande, des poches qui lâchent : voici pourquoi ton jean a des rivets, et pourquoi ceux de derrière ont disparu. 👖 #jean #rivets #shorts",
    "ambiance": "dynamique",
-   "epoque_lieu": "XIXe siècle, États-Unis et France",
+   "epoque_lieu": "XIXe siècle, Nevada et Californie",
    "mots_forts": [
-    "1874",
-    "Remington",
-    "télégraphistes",
-    "AZERTY",
-    "personne"
+    "rivets",
+    "1871",
+    "Jacob Davis",
+    "1873",
+    "Levi Strauss"
    ],
    "phrases": [
-    "Pourquoi ton clavier n'est-il pas rangé de A à Z ?",
-    "Tout part d'une machine à écrire américaine, celle de Christopher Sholes, vendue par Remington à partir de 1874.",
-    "Sur ces machines, les tiges des lettres pouvaient se coincer.",
-    "L'explication la plus connue : Sholes aurait séparé des lettres souvent tapées à la suite.",
-    "Des chercheurs japonais la contestent : pour eux, ce sont surtout les télégraphistes qui ont dicté l'ordre.",
-    "En France, dans les années 1890, le A prend la place du Q, et le Z celle du W.",
-    "C'est l'AZERTY, et personne ne sait qui l'a inventé.",
-    "Plus d'un siècle après, tu tapes encore dessus.",
+    "À quoi servent les petits clous de métal sur ton jean ?",
+    "En 1871, à Reno, le tailleur Jacob Davis reçoit une commande.",
+    "Une femme veut pour son mari un pantalon très solide.",
+    "Or les poches sont un point faible : leurs coutures se déchirent.",
+    "Davis y fixe des rivets, comme sur les sangles de ses couvertures pour chevaux.",
+    "En 1873, il obtient un brevet, avec l'appui financier de Levi Strauss.",
+    "Derrière, les rivets rayaient les chaises et les selles.",
+    "Levi's les cache en 1937, puis les remplace par des coutures en 1966.",
+    "Devant, ils tiennent toujours les coins de tes poches.",
     "Des coulisses comme celle-là, j'en sors une chaque jour : abonne-toi."
    ]
   }
