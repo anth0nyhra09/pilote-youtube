@@ -1,138 +1,6 @@
 [
  {
   "date": "2026-12-20",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Images de la navette spatiale sans rapport avec le chocolat."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Train touristique moderne avec décorations anachroniques pour le sujet."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucune machine industrielle du XIXe siècle n'est représentée ici."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Fondue moderne ne correspondant pas à la boisson précolombienne."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Archives noir et blanc anachroniques pour illustrer l'industrie d'aujourd'hui."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Anachronisme flagrant : mélange de structures aztèques antiques et de cheminées d'usines modernes au second plan."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Anachronisme et incohérence : déesse aztèque représentée au milieu d'une zone industrielle moderne avec fumée."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Incohérence visuelle : le panneau de droite montre un couloir d'usine moderne aseptisé sans aucun lien avec le plat de Mole Poblano."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Incohérence et anachronisme : juxtaposition d'un codex avec des usines polluantes et des labos modernes sans rapport direct."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Anachronisme : le navire du XVIe siècle est représenté avec des cheminées d'usine fumantes sur le pont."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : "
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Options répétitives ou hors-sujet (clown homonyme)."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Graphique moderne, clown homonyme ou objet sans rapport direct."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Produits commerciaux modernes de banques d'images, sans valeur documentaire."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Dessin du clown Chocolat (homonyme) ou personne célèbre vivante."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Plaque textuelle moderne ou objet décoratif sans rapport évident."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Boutique moderne ou viennoiserie générique de banque d'images."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_final_long",
-  "type": "longue",
-  "remarque": "Répétition identique de plans consécutifs (25 et 26), ce qui est un point bloquant selon les consignes du stratège."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_miniature",
-  "type": "longue",
-  "remarque": "Le sujet principal (chocolat) est absent de l'image ; lien visuel trop ténu avec le titre."
- },
- {
-  "date": "2026-12-20",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → En 1983, la Peugeot 205 arrive sur le marché avec une dotation d'entrée de gamme particulièrement dépouillée."
- },
- {
-  "date": "2026-12-20",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → À son lancement commercial le 24 février 1983, le rétroviseur droit n'est pas encore monté en série sur toutes les versions."
- },
- {
-  "date": "2026-12-20",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → À son lancement commercial en février 1983, le rétroviseur droit n'est pas encore monté en série sur toutes les versions."
- },
- {
-  "date": "2026-12-20",
   "agent": "controle_image",
   "type": "short",
   "remarque": "image rejetée : Ce n'est pas une Peugeot 205, mais une Fiat Barchetta (cabriolet italien des années 90) : véhicule totalement hors sujet."
@@ -1798,5 +1666,137 @@
   "agent": "controle_miniature",
   "type": "longue",
   "remarque": "L'image est très sombre et ressemble davantage à une avant-première ou un événement promotionnel qu'à un véritable plateau de tournage du film."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Sa plus grosse branche, tombée en 2006, mesurait plus de deux mètres de diamètre."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → En 1931, il est identifié comme étant le plus grand arbre au monde."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Son tronc massif possède un diamètre de 7,7 mètres à sa base."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Protégé du feu en 2021, ce géant millénaire résiste encore."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase faux → Avec une hauteur de 83,8 mètres, il est considéré comme l'organisme vivant le plus imposant."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Son tronc massif possède un diamètre de 7,7 mètres selon les mesures relevées."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → En janvier 2006, une branche de plus de 30 mètres se brise au sol."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → S'il mesure 83,8 mètres de haut, c'est son volume qui en fait l'organisme le plus imposant."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Image hors sujet montrant un calao dans un arbre au lieu d'une branche massive tombée au sol."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Image hors sujet montrant un chalet sous les étoiles au lieu du sol forestier avec rondins."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Image totalement hors sujet montrant un éléphant au lieu d'une personne devant un tronc géant."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Image hors sujet montrant un couturier ou dessinateur en atelier moderne."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Image hors sujet montrant un pompier dans une cage d'escalier métallique urbaine plutôt qu'en forêt."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Mains et doigts déformés sur le tronc."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Hors sujet : allée d'arbres fins sans forestier ni mesure visible."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Incohérence visuelle : le mètre ruban flotte sans fixation à gauche et la main est mal proportionnée."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "La capture 15 montre des champignons en gros plan, ce qui est totalement hors sujet pour conclure une vidéo consacrée au séquoia géant."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Trop de plans d'ambiance génériques en fin de vidéo (11, 13, 14) qui diluent le propos sur le General Sherman."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Trop de plans d'ambiance génériques en fin de vidéo (plans 10, 12 et 13)."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "La capture 4 est une illustration IA stylisée et non une vraie photo de séquoia."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "La capture 13 est un doublon exact de la capture 2 réutilisée telle quelle."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "La capture 14 est un doublon exact de la capture 12 réutilisée deux plans plus loin."
  }
 ]
