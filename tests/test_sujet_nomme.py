@@ -36,6 +36,11 @@ def test_texte_qui_nomme_son_sujet():
     assert faits.referents_de_tete(["Pourquoi ton clavier est-il en désordre ?", "C'est l'AZERTY."], "AZERTY") == []
 
 
+def test_sujet_phrase_non_exige():
+    titre = "La forêt de Notre-Dame : 1 300 chênes au-dessus des voûtes"
+    assert faits.referents_de_tete(["La charpente brûle le 15 avril 2019.", "Elle datait du XIIIe siècle."], titre) == []
+
+
 def test_le_raccourci_garde_la_phrase_qui_nomme():
     class P:
         cfg = {"format": {"phrases_max": 5, "phrases_min": 4, "duree_min": 10, "duree_max": 60},

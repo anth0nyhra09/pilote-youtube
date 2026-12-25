@@ -504,7 +504,8 @@ def referents_de_tete(phrases: list[str], sujet: str = "") -> list[str]:
         return out
     if _ORPHELIN.match(str(ph[0])):
         out.append(f"phrase 1 : « {str(ph[0])[:60]} » renvoie à rien (nomme la chose dès la 1re phrase)")
-    if noms and not any(nomme(p, noms) for p in ph):
+    # un sujet-phrase (satellite, « La forêt de Notre-Dame : 1 300 chênes… ») n'est pas un nom à prononcer : règle des noms courts
+    if 0 < len(noms) <= 4 and not any(nomme(p, noms) for p in ph):
         out.append(f"voix off : le sujet « {sujet} » n'est jamais nommé (écris son nom dans la 1re ou la 2e phrase)")
     return out
 
