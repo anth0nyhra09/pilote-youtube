@@ -5617,7 +5617,8 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-25T14:13+00:00"
+    "stats_le": "2026-12-25T14:13+00:00",
+    "en_ligne_verifie": true
   },
   {
     "type": "longue",
