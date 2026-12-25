@@ -1,132 +1,6 @@
 [
  {
   "date": "2026-12-20",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Ce n'est pas une Peugeot 205, mais une Fiat Barchetta (cabriolet italien des années 90) : véhicule totalement hors sujet."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Tableau de bord de phase 1 vétuste avec un couvre-volant usé en tissu, en totale contradiction avec le texte qui évoque l'arrivée des options haut de gamme (cuir, c"
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Montre une fourgonnette utilitaire Peugeot 205 Multi de livraison au lieu de la célèbre Peugeot 205 GTI blindée par Labbé pour Bernard Arnault."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Montre une camionnette utilitaire 205 artisanale blanche au lieu de la série spéciale Peugeot 205 Génération de 1996."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Montage composite amateur constitué de plusieurs photos miniatures séparées par de larges bandes blanches, inexploitable pour un format vidéo."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre l'habitacle sportif d'une 205 GTI Phase 2 (volant GTI, moquette rouge, sièges baquets, tableau de bord post-1987), ce qui est un anachronisme complet"
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre l'extérieur de la portière et une vitre pleine de reflets devant un mur avec graffiti ; l'intérieur de la version Roland Garros et ses sièges en semi"
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Image floue, terne et mal cadrée à travers un pare-brise sale, montrant un reflet marron délavé sans sujet identifiable."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre l'extérieur avant de la voiture alors que la requête exigeait l'intérieur ('Peugeot 205 Roland Garros interior') pour illustrer la sellerie en semi-c"
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre une Peugeot 205 standard bleue à 5 portes sans aucun rapport avec la commande unique de Peugeot 205 GTI blindée par le carrossier Labbé pour Bernard "
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre deux Peugeot 205 civiles classiques sur un parking au lieu du modèle blindé Labbé de 1990 de Bernard Arnault évoqué dans la phrase."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Le cadrage est tronqué et de mauvaise qualité : l'image ne montre qu'un flanc partiel de carrosserie rouge avec une moitié inférieure vide occupée par du bitume."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Répétition de plans identiques : la capture 11 est réutilisée à l'identique sur les captures 13 et 14 (plans consécutifs 13 et 14 dupliqués)."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Capture 12 non conforme : montre une version utilitaire à toit surélevé (type Multi/Gruau) alors que le texte mentionne la série finale civile '205 Génération'."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Répétition à l'identique des plans 1 à 4 sur les captures 11 à 14."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Boucle massive de plans dupliqués : les captures 7 à 14 réutilisent à l'identique les captures 1 à 6 (7=3, 8=4, 9=5, 10=6, 11=5, 12=6, 13=1, 14=2)."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Manque total d'exactitude historique sur les versions mentionnées : le cabriolet Roland Garros (semi-cuir blanc), la 205 blindée Labbé de Bernard Arnault et la 205 Génération (velo"
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Contresens visuel au plan 1 : une 205 GTI haut de gamme illustre une phrase parlant d'entrée de gamme dépouillée."
- },
- {
-  "date": "2026-12-20",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Cette usine livre son millionième exemplaire de 205 à la fin de l'année 1985."
- },
- {
-  "date": "2026-12-20",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase faux → En 1977, le rachat de Chrysler Europe mène Peugeot au bord d'une faillite imminente."
- },
- {
-  "date": "2026-12-20",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase faux → à retirer"
- },
- {
-  "date": "2026-12-20",
   "agent": "verificateur",
   "type": "short",
   "remarque": "phrase imprecis → Au début des années 1980, le rachat de Chrysler Europe mène Peugeot au bord d'une faillite imminente."
@@ -1798,5 +1672,131 @@
   "agent": "controle_final",
   "type": "short",
   "remarque": "La capture 14 est un doublon exact de la capture 12 réutilisée deux plans plus loin."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Image de mode moderne ne montrant pas le sujet (rivets) et n'étant pas une archive historique comme demandé."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Personne moderne qui pose et anachronisme flagrant ; ne montre pas l'usure d'une poche d'archive."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Anachronisme flagrant : boutique moderne dans un centre commercial pour illustrer l'année 1873."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre des boîtes d'emballage et non un jean ; le lien avec le sujet n'est pas évident."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre une personne moderne avec un badge, ce qui est hors sujet et anachronique pour illustrer des coutures qui se déchirent au XIXe siècle."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre une maquette d'architecture urbaine moderne au lieu du bâtiment historique de Levi Strauss en 1873."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Lien non évident : montre un bâtiment moderne au lieu des rivets mentionnés dans la question."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Anachronisme : montre l'étiquette rouge (Red Tab) créée en 1936 pour une scène se déroulant en 1871."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Lien non évident : des taches de peinture n'illustrent pas la solidité du pantalon demandée par la phrase."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Lien non évident : montre un bâtiment au lieu d'une poche qui se déchire."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Hors sujet : montre une couture décorative (Arcuate) mais aucun rivet alors que la phrase parle de leur fixation."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Hors sujet : montre une couture mais aucun rivet."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Images répétitives : les captures 5, 8 et 9 sont identiques. Les captures 6, 10, 11 et 12 sont identiques. La capture 13 est identique à la 7."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Trop d'images d'ambiance : la limite d'une image d'ambiance sur six est dépassée (4/13)."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Manque de pertinence visuelle : la vidéo traite des rivets (clous en métal), mais on ne voit presque que des coutures et des étiquettes modernes."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Rendu non professionnel dû au recyclage excessif des mêmes plans."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Anachronisme majeur en capture 7 : montre l'étiquette rouge (créée en 1936) pour illustrer l'année 1873."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Utilisation de jeans modernes avec taches de peinture (captures 2, 6, 12) pour illustrer le XIXe siècle."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "L'étiquette en captures 4 et 9 est moderne (tailles industrielles W/L) alors que le texte parle de l'origine historique."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Le sujet principal (les rivets) n'est jamais montré de près en photo réelle, seulement via un logo illustré."
+ },
+ {
+  "date": "2026-12-25",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Répétition abusive de seulement 5 images pour 13 plans, manque de professionnalisme."
  }
 ]
