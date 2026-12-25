@@ -188,6 +188,15 @@ def plan_b_claude(fichier, jour: dt.date | None = None, type_video: str = "short
     return bool((s.get("script_claude") or {}).get(cle)) and str(s.get("jusqu_au") or "") >= jour.isoformat()
 
 
+def images_repetees(fichiers: list[str], mini: int = 6) -> list[str]:
+    """25/12 (Short Jeans : Wikimedia saturé, 2 images en alternance sur 37 s, et le contrôle final IA l'a notée 9/10) :
+    compté par le CODE sur le montage final (un nom de fichier par plan)."""
+    vus = len(set(fichiers))
+    if fichiers and vus < min(mini, len(fichiers)):
+        return [f"images répétées : {vus} fichiers différents seulement pour {len(fichiers)} plans"]
+    return []
+
+
 def motifs_retenue(cfg: dict | None, date_jour: str, qa: dict | None, monet: dict | None, faits: dict | None, *,
                    longue: bool, phrases: list[str] | None = None) -> list[str]:
     """Raisons de garder la vidéo en PRIVÉ jusqu'au contrôle de Claude. Liste vide = elle peut sortir."""

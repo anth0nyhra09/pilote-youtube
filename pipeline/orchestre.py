@@ -1640,6 +1640,7 @@ class Pilote:
                 # 11/12 (directive 18) : un contrôle en panne ou imparfait BLOQUE avant l'envoi (plus de « motif »)
                 bloque = exigences.motifs_bloquants(self.cfg, qa, None, self.faits, longue=False,
                                                     phrases=script.get("phrases"), alertes=self.alertes)
+                bloque = bloque + exigences.images_repetees([str(fichiers[p["image"]]) for p in edl["plans"]])  # 25/12
                 a_corriger = not qa.get("publier", True) or bool(bloque)
                 if a_corriger:
                     entree["raison"] = "; ".join(bloque + [str(x) for x in qa.get("problemes") or []])[:300]

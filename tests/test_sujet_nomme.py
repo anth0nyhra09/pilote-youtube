@@ -10,7 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 os.environ["PILOTE_MOCK"] = "1"
 
-from pipeline import faits, medias  # noqa: E402
+from pipeline import exigences, faits, medias  # noqa: E402
 from pipeline.config import nb_mots  # noqa: E402
 from pipeline.orchestre import Pilote  # noqa: E402
 
@@ -74,6 +74,11 @@ def test_photos_d_evenement_ecartees():
     for t in ["Hala Stulecia we Wrocławiu", "Swan House Atlanta", "Panneaux solaires", "Premiere locomotive 1829"]:
         assert not medias.photo_d_evenement(t, "Hunger Games"), t
     assert not medias.photo_d_evenement("Cosplay at Japan Expo", "cosplay japan expo")
+
+
+def test_deux_images_en_boucle_bloquees():
+    assert exigences.images_repetees(["a.jpg", "b.jpg"] * 9)
+    assert exigences.images_repetees([f"{i}.jpg" for i in range(8)] * 2) == []
 
 
 def test_promesse_sans_preuve():
