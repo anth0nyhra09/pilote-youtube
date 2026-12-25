@@ -5856,17 +5856,16 @@
     "duree": 37.128,
     "plans": 13,
     "titre": "À quoi servent les petits clous de ton jean ? 👖",
-    "video_id": "n-i9T2AClLA",
-    "url": "https://youtube.com/shorts/n-i9T2AClLA",
+    "video_id": "MwhwHuLdUM4",
+    "url": "https://youtube.com/shorts/MwhwHuLdUM4",
     "heure_prevue": "2026-12-26T17:30:00Z",
     "controle_claude": {
       "etat": "en_attente",
       "motifs": [
-        "plan B (modèles légers) : relecture de Claude obligatoire",
-        "texte fourni par Claude : relecture"
+        "vidéo retouchée : nouvelle relecture obligatoire"
       ],
-      "dossier": "data/controle_claude/n-i9T2AClLA",
-      "depuis": "2026-12-25T14:36:27Z"
+      "dossier": "data/controle_claude/MwhwHuLdUM4",
+      "depuis": "2026-12-25T15:10:33Z"
     },
     "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nPortes-tu ton jean tous les jours ?",
     "temps_s": 1416,
@@ -5877,6 +5876,26 @@
       "gemini-3-flash-preview": 5,
       "gemini-3.5-flash-lite": 5,
       "gemini-3.6-flash": 1
-    }
+    },
+    "retouchee_de": "n-i9T2AClLA",
+    "video_origine": "n-i9T2AClLA",
+    "retouches": [
+      "plan 1 (plans 1) : Closeup of copper rivet on jeans",
+      "plan 2 (plans 2) : Rivet sur toile selvedge",
+      "plan 3 (plans 3) : Virginia Street Bridge Reno",
+      "plan 4 (plans 4) : Antique leather sewing machine",
+      "plan 5 (plans 5) : Jeansfabric",
+      "plan 6 (plans 6) : Jeansfabric",
+      "plan 7 (plans 7) : Spijkerbroek merk Levi's 501 objectnr 75214",
+      "plan 8 (plans 8) : Denim Hole",
+      "plan 9 (plans 9) : Spijkerbroek merk Levi's 501 objectnr 75214",
+      "plan 10 (plans 10) : Horse blankets Bridge of Canny",
+      "plan 12 (plans 12) : Levi-strauss 260 cropped 3x4",
+      "plan 13 (plans 13) : Parade Saddle Mexican Style",
+      "plan 14 (plans 14) : 501xx-rivet-back",
+      "plan 15 (plans 15) : Spijkerbroek merk Levi's 501 objectnr 75214",
+      "plan 16 (plans 16) : Closeup of copper rivet on jeans"
+    ],
+    "dossier_avance": "data/controle_claude/MwhwHuLdUM4"
   }
 ]
