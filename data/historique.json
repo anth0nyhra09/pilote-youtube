@@ -5566,7 +5566,7 @@
     "type": "short",
     "date": "2026-12-24",
     "heure": "15:33",
-    "statut": "programmee",
+    "statut": "publiee",
     "jour_utc": "2026-12-24",
     "pour": "2026-12-25",
     "format": "fait_choc",
@@ -5599,7 +5599,6 @@
       "decide_le": "2026-12-24T14:46:21Z",
       "note": "24/12 : Short AZERTY du 25/12, refait avec le texte de Claude (Smithsonian, Techno-Science, Vikidia). Planche complète vue : photos réelles de la machine Sholes & Glidden, aucune image IA ; titre tenu, description, crédits, commentaire justes. 1er contrôle : corrigée."
     },
-    "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nSur quelle touche appuies-tu le plus ?",
     "temps_s": 669,
     "neurones": 0,
     "appels_llm": 9,
