@@ -1,11 +1,15 @@
 portrait: Jeans
-rivet jeans | rivet
-Virginia Street Reno 1900 | Reno
-antique sewing machine | sewing
-overalls worker 1900 | overalls
-denim fabric close up | denim
-ripped jeans pocket | jeans
-horse blanket strap | horse
-Levi Strauss portrait | Strauss
-western saddle leather | saddle
-Levi's jeans back pocket | pocket
+Closeup of copper rivet on jeans | rivet
+Rivet sur toile selvedge | Rivet
+Virginia Street Bridge Reno | Reno
+Antique leather sewing machine | sewing
+Jeansfabric | Jeansfabric
+Spijkerbroek denim scheuren | Spijkerbroek
+Denim Hole | Denim
+Spijkerbroek merk Levi's 501 objectnr 75214 | Spijkerbroek
+Horse blankets Bridge of Canny | Horse
+Levi-strauss 260 cropped 3x4 | strauss
+Parade Saddle Mexican Style | Saddle
+501xx-rivet-back | rivet
+Levi's 506 back pocket | pocket
+Levi's 506 front pocket | pocket
