@@ -510,6 +510,7 @@ class Gemini:
 
     # agents qui renvoient {"<clé>": [...]} : si l'IA renvoie directement la liste, on la remet sous sa clé
     # (crash test 30/11 : le documentaliste a renvoyé une liste → plantage ; audit 30/11 : idem possible partout)
+    CHOIX_FACULTATIF = ("programmateur", "programmateur_long")  # ils ne font que choisir une idée déjà vérifiée
     LISTES = {"documentaliste": "plans", "controle_medias": "choix", "controle_image": "rejets",
               "monteur_long": "plans", "monteur": "plans", "miniaturiste": "concepts", "veilleur": "idees",
               "veilleur_long": "idees", "directeur_artistique": "images", "repondeur": "reponses",
@@ -530,7 +531,14 @@ class Gemini:
                 return {**part, "tronque": True}
             log(f"  ! {agent} : JSON illisible, je redemande")
             txt = self.ask(agent, system, user + "\n\nRéponds UNIQUEMENT avec le JSON demandé.", **kw)
-            r = extract_json(txt)
+            try:
+                r = extract_json(txt)
+            except ValueError:
+                # 25/12 : deux « \u » cassés du programmateur ont fait perdre un Short entier
+                if agent not in self.CHOIX_FACULTATIF:
+                    raise
+                log(f"  ! {agent} : toujours illisible, je garde la première idée vérifiée")
+                return {}
         if isinstance(r, list):
             # audit n°6 : [{"phrases": [...]}] = l'objet entier mis dans une liste → on le déballe
             if len(r) == 1 and isinstance(r[0], dict) and (agent not in self.LISTES or self.LISTES[agent] in r[0]):

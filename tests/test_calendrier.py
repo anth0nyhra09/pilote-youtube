@@ -263,6 +263,14 @@ ok("abandon du matin : la raison est dite, avec le plan B de Claude", "VIDÉO DU
 ok("rien d'abandonné : pas de raison inventée", calendrier.raison_arret(CFG, [], a("2026-12-19", "13:15")) == "")
 ok("Short du jour déjà prêt : l'abandon ne réclame pas de plan B",
    "MANQUE" not in calendrier.raison_arret(CFG, histo_19 + [v("short", "2026-12-19")], a("2026-12-19", "13:15")).split(";")[-1])
+# --- 25/12 (vendredi) : longue du samedi refusée par Claude → ni « vidéo du jour manque » ni « 0 essai raté » ----------
+refusee_25 = {"type": "longue", "date": "2026-12-25", "pour": "2026-12-26", "statut": "reserve", "video_id": "x",
+              "controle_claude": {"etat": "refuse"}}
+r = calendrier.raison_arret(CFG, [refusee_25, v("short", "2026-12-25")], a("2026-12-25", "16:45"))
+ok("vendredi : aucune longue du jour à réclamer, la cause est le refus",
+   "MANQUE" not in r and "refusée par Claude" in r and "0 essai" not in r, r)
+r = calendrier.raison_arret(CFG, histo_19, a("2026-12-19", "13:15"))
+ok("le plan B nomme la bonne commande", "short forcer" in r and "longue forcer" in r and "{t}" not in r, r)
 # --- 19/12 15 h 31 : une 3e longue sur des quotas vides (le 10 h 57 avait déjà échoué « aucun modèle fort ») ----------
 sans_fort = "RuntimeError: vérification des faits impossible : verificateur : aucun modèle fort disponible (les « lite » lui sont interdits)"
 json_coupe = "RuntimeError: vérification des faits impossible (vérificateur en panne ou réponse incomplète) : Expecting value: line 1"

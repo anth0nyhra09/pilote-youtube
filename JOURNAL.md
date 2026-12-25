@@ -365,3 +365,6 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 ## 25/12/2026 (16 h 30) — Contrôle : Short et longue du 26/12 refusés ; Short Jeans validé (26/12, 18 h 30), longue refaite en « Galette des rois » (fabrication le 26 au matin, relecture à 14 h 47)
 - 1er contrôle : Short General Sherman : corrigée (« texte trop long » retirait la phrase qui nommait l'arbre → `faits.referents_de_tete`, `_raccourcir`) ; Short Jeans : corrigée (Wikimedia saturé = 2 images en boucle notées 9/10, Claude Lévi-Strauss pris pour Levi Strauss → `exigences.images_repetees`, homonyme écarté, `tests/test_sujet_nomme.py`).
 - 1er contrôle : longue Hunger Games : corrigée (photos de Comic-Con faute d'images libres d'un film, phrases redites, « SANS FOND VERT » → photos d'événement écartées, redites voisines, miniature sans négation non prouvée).
+
+## 25/12/2026 (17 h 55) — Contrôle : Shorts des 25 et 26/12 programmés et validés ; longue « Galette des rois » prévue demain 9 h 13 (calendrier simulé), à relire à 14 h 47
+- 1er contrôle : Short du 26/12, essai de 10 h 44 : corrigée (deux JSON illisibles du programmateur = Short perdu → la 1re idée vérifiée est gardée, `tests/test_choix_illisible.py` ; « la vidéo du jour manque » annoncé à tort un vendredi → `raison_arret`, `tests/test_calendrier.py`).

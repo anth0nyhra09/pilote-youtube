@@ -288,12 +288,17 @@ def raison_arret(cfg: dict, histo: list[dict], maintenant: dt.datetime) -> str:
             continue
         n = sum(1 for h in histo if h.get("date") == auj.isoformat() and h.get("type", "short") == t
                 and h.get("statut") in RATE)
-        manque = not rempli(histo, t, auj)
+        # 25/12 (vendredi) : « LA VIDÉO DU JOUR MANQUE » et « 0 essai raté » pour une longue refusée, un jour sans longue
+        jour_de_sortie = t != "longue" or auj.weekday() in cfg["longue"].get("jours", [1, 3, 5])
+        manque = jour_de_sortie and not rempli(histo, t, auj)
         vides = quotas_vides(histo, t, maintenant)
-        morceaux.append(f"{t} : {n} essai(s) raté(s) aujourd'hui, arrêt jusqu'à "
+        refusee = t == "longue" and any(h.get("date") == auj.isoformat() and h.get("type") == "longue"
+                                        and (h.get("controle_claude") or {}).get("etat") == "refuse" for h in histo)
+        cause = "refusée par Claude aujourd'hui" if refusee and not n else f"{n} essai(s) raté(s) aujourd'hui"
+        morceaux.append(f"{t} : {cause}, arrêt jusqu'à "
                         + ("15 h" if maintenant.hour < LIMITE_RELECTURE and not vides else "demain")
                         + (" (quotas Gemini vides jusqu'à 9 h)" if vides else "")
-                        + (" — LA VIDÉO DU JOUR MANQUE : plan B de Claude (script_claude + short forcer)" if manque else ""))
+                        + (f" — LA VIDÉO DU JOUR MANQUE : plan B de Claude (script_claude + {t} forcer)" if manque else ""))
     return " ; ".join(morceaux)
 
 
