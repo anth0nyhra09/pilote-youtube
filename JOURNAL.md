@@ -369,6 +369,6 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 ## 25/12/2026 (17 h 55) — Contrôle : Shorts des 25 et 26/12 programmés et validés ; longue « Galette des rois » prévue demain 9 h 13 (calendrier simulé), à relire à 14 h 47
 - 1er contrôle : Short du 26/12, essai de 10 h 44 : corrigée (deux JSON illisibles du programmateur = Short perdu → la 1re idée vérifiée est gardée, `tests/test_choix_illisible.py` ; « la vidéo du jour manque » annoncé à tort un vendredi → `raison_arret`, `tests/test_calendrier.py`).
 
-## 26/12/2026 (15 h) — Longue « Galette des rois » du jour : 2 essais perdus, relancée (15 h)
-- Cause : Commons « recherche trop occupée » → repli par nom (14 fichiers), budget images IA vide → 32 plans réutilisés. Correctif : la réserve prend d’abord les fichiers liés (articles Wikipédia FR/EN, catégorie Commons, en base, sans moteur de recherche), `medias._commons_lies`, `tests/test_commons_lies.py`.
-- 26/12 17 h 10 : la session du contrôle de 14 h 47 retouche la longue « Galette des rois » (o_18dZAaLAI) : ne pas la corriger ni la refuser en parallèle.
+## 26/12/2026 (17 h 30) — Longue « Galette des rois » du jour publiée à 17 h 30 (https://youtu.be/lqZXQ98v-64)
+- 1er contrôle : longue Galette des rois : corrigée (2 essais perdus, Commons saturé → images liées aux articles, `medias._commons_lies` ; boutiques King Cake à Versailles → hors article français le fichier doit nommer le sujet ; 39 images reprises d'autres plans avec `plan:N`, 21 phrases fausses coupées dont « guillotine 1791 » et « Tacite : un esclave roi », miniature « Interdit par la loi » remplacée).
+- Short du 27/12 : quotas du jour vides (voix, images), fabrication demain à 9 h 13 ; à vérifier à 14 h 47.
