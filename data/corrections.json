@@ -371,5 +371,15 @@
       ]
     ],
     "fait": "2026-12-24"
+  },
+  {
+    "video_id": "lqZXQ98v-64",
+    "raison": "26/12 : plus aucune phrase sur la guillotine dans la vidéo : titre de chapitre corrigé",
+    "remplacer": [
+      [
+        "Le gâteau de la guillotine",
+        "Le gâteau sous la Révolution"
+      ]
+    ]
   }
 ]
