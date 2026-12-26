@@ -124,5 +124,53 @@
    "[imprecis] Ce moteur fait de la 205 une championne de la faible consommation de gazole. — Wikipédia — Peugeot 205",
    "[imprecis] La 205 devient ainsi l'un des modèles les plus produits de l'histoire de la marque. — Wikipédia — Peugeot 205"
   ]
+ },
+ {
+  "quand": "2026-12-26T10:35Z",
+  "genre": "longue",
+  "sujet": "Galette des rois",
+  "raison": "visuels insuffisants",
+  "differents": 29,
+  "mini": 20,
+  "reprises": 42,
+  "plans": 82,
+  "verdicts": {
+   "aucun": 82,
+   "a": 12
+  },
+  "par_chapitre": {
+   "0": {
+    "plans": 19,
+    "reprises": 0
+   },
+   "1": {
+    "plans": 5,
+    "reprises": 2
+   },
+   "2": {
+    "plans": 8,
+    "reprises": 6
+   },
+   "3": {
+    "plans": 12,
+    "reprises": 5
+   },
+   "4": {
+    "plans": 9,
+    "reprises": 6
+   },
+   "5": {
+    "plans": 11,
+    "reprises": 9
+   },
+   "6": {
+    "plans": 6,
+    "reprises": 6
+   },
+   "7": {
+    "plans": 12,
+    "reprises": 8
+   }
+  }
  }
 ]

@@ -1,221 +1,5 @@
 [
  {
-  "date": "2026-12-20",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Au début des années 1980, le rachat de Chrysler Europe mène Peugeot au bord d'une faillite imminente."
- },
- {
-  "date": "2026-12-20",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → La direction retient cette silhouette moderne pour séduire une clientèle plus jeune."
- },
- {
-  "date": "2026-12-20",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Le lancement commercial grand public de la voiture intervient le 24 février 1983."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre une vraie Peugeot 205 Rallye britannique finie sur un parking, au lieu d'un croquis de conception ou dessin de style du prototype initial de 1977."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre le flanc arrière d'une Peugeot 104 orange et non une Peugeot 205."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre une simple barrière d'autoroute sans aucun rapport évident avec le sujet automobile."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre une Peugeot 308 moderne des années 2000 avec une plaque 10 000 000, hors sujet pour l'histoire de la 205."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre une Peugeot 104 blanche garée devant une église de village, hors sujet."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un cyclomoteur Peugeot bleu, sans aucun rapport avec le designer de la 205 ou le projet automobile M24."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre la photo réelle d'une Peugeot 205 de série et non un dessin/croquis de prototype (prototype design sketch)."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre une Peugeot 104 et non une Peugeot 205."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre une Peugeot 104 (plaque 104 BER) et non une Peugeot 205."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre une Peugeot 104 et non une Peugeot 205."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre l'arrière d'une Peugeot 104 (sigle 104 visible) et non une Peugeot 205."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre une Peugeot 104 et non une Peugeot 205."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image ne montre pas une archive réelle du sujet demandé (usine de Mulhouse ou Peugeot 205 de 1977), mais une voiture moderne banale sur un parking de rue avec le "
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre une voiture moderne banale (stationnée dans une rue avec un panneau d'affichage moderne) et non une ligne de production d'usine de 1982."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre une voiture récente ou un modèle non conforme (immatriculation et design ne correspondant pas à une archive 1984 authentique de Peugeot 205 GTI)."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "plusieurs vehicules ne sont pas la vraie peugeot 205 (maquette ou autre modele)"
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "presence de captures hors sujet"
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "plusieurs plans repetes consecutivement ou proches comme 4, 5, 11 et 12 qui montrent exactement le meme vehicule blanc sous le meme angle"
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Présence de plans répétés consécutivement ou presque (les plans 2 et 11 sont quasiment identiques, les plans 3 et 12, les plans 5 et 10)."
- },
- {
-  "date": "2026-12-20",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Plusieurs images de voitures ne correspondent pas au modèle exact d'une Peugeot 205 (notamment les images de voitures orange ou bleue générées par IA qui ne sont pas fidèles au des"
- },
- {
-  "date": "2026-12-21",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Pourquoi cette petite citadine a-t-elle conquis de nombreuses auto-écoles de France ?"
- },
- {
-  "date": "2026-12-21",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Elles embarquent le moteur XUD7 de 1 769 cm3 réputé pour sa robustesse."
- },
- {
-  "date": "2026-12-21",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Ce bloc diesel égale les performances de l'essence en conduite usuelle."
- },
- {
-  "date": "2026-12-21",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Peugeot produira plus de cinq millions d'exemplaires jusqu'au 31 décembre 1998."
- },
- {
-  "date": "2026-12-21",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Peugeot lance les versions diesel GLD, GRD et SRD au cours de l'année 1983."
- },
- {
-  "date": "2026-12-21",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Elle devient une championne de l'économie grâce à sa très faible consommation de gazole."
- },
- {
-  "date": "2026-12-21",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Ce bloc diesel offre des performances comparables aux versions essence en conduite usuelle."
- },
- {
-  "date": "2026-12-21",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → La 205 rencontre un immense succès commercial en France dès l'année 1984."
- },
- {
-  "date": "2026-12-21",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Peugeot produira plus de cinq millions d'exemplaires jusqu'à la fin de l'année 1998."
- },
- {
-  "date": "2026-12-21",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Elle devient une championne de l'économie avec une consommation de seulement 3,9 litres de gazole aux 100 km."
- },
- {
-  "date": "2026-12-21",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Peugeot produira plus de cinq millions d'exemplaires de sa citadine durant ses seize années de carrière."
- },
- {
-  "date": "2026-12-21",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Le projet M24 de Jean Boillot sauve Peugeot de la faillite dès 1983."
- },
- {
-  "date": "2026-12-21",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Sa production dépasse cinq millions d'exemplaires jusqu'en 1998."
- },
- {
   "date": "2026-12-21",
   "agent": "verificateur",
   "type": "short",
@@ -1798,5 +1582,221 @@
   "agent": "controle_final",
   "type": "short",
   "remarque": "Répétition abusive de seulement 5 images pour 13 plans, manque de professionnalisme."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → La tradition veut que le plus jeune enfant présent à l'assemblée se glisse sous la table."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Une main innocente coupe alors les parts de la galette hors de son champ de vision."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → L'enfant désigne ensuite la répartition des parts entre les convives en annonçant leurs noms."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → L'histoire de ce dessert montre comment une tradition païenne a été récupérée par l'Église."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Désigné comme roi d'un jour, l'esclave préside alors le banquet des Saturnales."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase faux → à retirer"
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Sous la Révolution, la symbolique royale de ce gâteau devient un motif de poursuite politique."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Les boulangers maintiennent la tradition en adaptant les symboles cachés dans la pâte."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Malgré les tentatives d'interdiction, la République a fini par intégrer la galette à ses propres usages officiels."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → En Belgique, certaines pratiques artisanales introduisent une dimension luxueuse absente du protocole républicain français."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → L'insertion de métaux précieux dans la frangipane transforme la dégustation en une opportunité de gain financier."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → La France reste divisée par une frontière culinaire entre deux recettes traditionnelles de l'Épiphanie."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Aujourd'hui, la galette demeure une tradition collective et sécularisée basée sur le hasard du tirage au sort."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Vous avez vu comment un rite romain d'inversion sociale est devenu un sujet de débat politique sous la Révolution."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → C'est désormais une application des principes républicains pour le palais de l'Élysée qui refuse chaque année de couronner son président."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Elle prouve que ce dessert retrace l'évolution des mœurs et des systèmes politiques depuis l'Antiquité."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → La galette est aujourd'hui livrée chaque année à l'Élysée dans un format quarante fois plus gros qu'une galette classique."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Cette pratique est attestée dès l'Antiquité romaine lors des célébrations du solstice d'hiver."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → L'historien Tacite rapporte que ce tirage au sort désignait un esclave comme roi d'un jour."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → En 1311, une charte de Robert II de Fouilloy mentionne déjà l'existence de gâteaux feuilletés."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Pendant la Révolution, les boulangers remplacent la figurine de l'enfant Jésus par un bonnet phrygien."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → À Bruxelles, des artisans insèrent désormais de véritables pièces d'or de 18 carats dans la pâte."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Les fabophiles collectionnent ces figurines qui sont passées de la porcelaine au plastique après 1870."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Pendant la Révolution, la figurine de l'enfant Jésus est remplacée par un bonnet phrygien."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Les fabophiles collectionnent ces figurines qui ont systématiquement remplacé la graine par de la porcelaine après 1870."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Un sondage de 2014 révèle qu'une grande majorité des Français consomment ce gâteau à l'Épiphanie."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : "
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : "
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Anachronisme : présence de mobilier de bureau et d'intérieurs modernes."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Anachronisme : paysages urbains contemporains associés à l'historien antique."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Anachronisme : présence de la Tour Eiffel et d'une ville moderne en arrière-plan."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Anachronisme : rue moderne avec drapeaux et bâtiments récents."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Anachronisme : scènes de manifestations et rues commerçantes modernes."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Anachronisme : paysages de rues urbaines contemporaines."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Présence d'un logo de groupe musical moderne interdit."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Forme fantaisie peu représentative du sujet documentaire."
  }
 ]
