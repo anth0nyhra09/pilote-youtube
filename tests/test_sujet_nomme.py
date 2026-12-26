@@ -93,6 +93,12 @@ def test_promesse_sans_preuve():
         assert faits.promesse_sans_preuve(t), t
     for t in ["DES DÉCORS RÉELS", "SANS LE SAVOIR", "PERSONNE NE SAVAIT"]:
         assert not faits.promesse_sans_preuve(t), t
+    # 26/12 : « INTERDIT PAR LA LOI » alors que la voix off ne parlait que d'une coutume
+    voix = "Il est formellement interdit d'y cacher la moindre fève. La Loire sépare deux recettes."
+    for t in ["INTERDIT PAR LA LOI", "C'EST ILLÉGAL", "PEINE DE PRISON"]:
+        assert faits.promesse_sans_preuve(t, voix), t
+    assert not faits.promesse_sans_preuve("INTERDIT PAR LA LOI", "Une loi de 1905 l'interdit.")
+    assert not faits.promesse_sans_preuve("PAS DE FÈVE À L'ÉLYSÉE", voix)
 
 
 if __name__ == "__main__":

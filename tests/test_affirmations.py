@@ -17,4 +17,18 @@ assert not f(["On compte 6 obus par mètre carré."], "Il est tombé six obus pa
 assert not f(["Pour la première fois, un avion se pose ici."], "C'est la première fois qu'un avion s'y pose.")
 assert not f(["La 205 est produite de 1983 à 1998.", "Verdun dure dix mois."], SRC)
 assert not f(["Pour la première fois."], "")
+# 26/12 (longue Galette des rois) : détail prêté à un auteur nommé, menace pénale inventée
+from pipeline.faits import titres_prudents  # noqa: E402
+SRC2 = ("Durant les Saturnales, les Romains tiraient au sort le roi du festin, comme le rapporte Tacite. "
+        "La Convention voulut supprimer la fête des rois, rebaptisée fête des sans-culottes.")
+for p in ["L'historien Tacite rapporte que ce tirage au sort désignait un esclave comme roi d'un jour.",
+          "Selon l'historien Suétone, les empereurs cachaient une fève dans chaque gâteau.",
+          "En 1791, le nom même du gâteau aurait pu vous envoyer à la guillotine.",
+          "Commander ce dessert par son nom habituel peut devenir une condamnation à mort."]:
+    assert f([p], SRC2), p
+assert not f(["L'historien Tacite rapporte que les Romains tiraient au sort le roi du festin."], SRC2)
+assert not f(["Louis XVI est condamné à mort puis guillotiné."], "Louis XVI, condamné à mort, est guillotiné en 1793.")
+ch = [{"titre": "Le gâteau de la guillotine"}, {"titre": "La loterie des esclaves"}]
+titres_prudents(ch, SRC2)
+assert [c["titre"] for c in ch] == ["La suite de l'histoire", "La loterie des esclaves"], ch
 print("OK affirmations")

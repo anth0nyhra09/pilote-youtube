@@ -232,7 +232,22 @@ _ABSOLUS = {
     "jamais vu": r"jamais vu",
     # 25/12 (Short General Sherman) : « l'organisme le plus imposant » est contesté (champignon Armillaria, Pando) : jamais
     r"(?:organisme|etre vivant)(?: vivant)? le plus (?:imposant|grand|gros|lourd|volumineux)": r"(?!x)x",
+    # 26/12 (longue Galette) : « à la guillotine », « condamnation à mort » pour avoir commandé un gâteau
+    r"guillotine[esr]{0,2}": r"guillotin",
+    r"(?:condamnation|condamnee?s?|punie?s?|peine) (?:a|de) mort":
+        r"(?:condamnation|condamne\w*|puni\w*|peine)\s+(?:\w+\s+)?(?:a|de) mort",
 }
+# 26/12 : « L'historien Tacite rapporte que ce tirage au sort désignait un esclave » : ce qu'on prête à un auteur nommé
+# doit se lire près de son nom dans les sources
+_AUTEUR = r"(?:l'historien(?:ne)?|le chroniqueur|l'ecrivain|le philosophe|le poete|le naturaliste)"
+_NOM = r"([a-z][a-z'-]+(?:\s+[a-z][a-z'-]+){0,2}?)"
+_ATTRIBUTIONS = (
+    re.compile(rf"\b{_AUTEUR}\s+(?:(?:romaine?|grecque?|latine?|francaise?)\s+)?{_NOM}\s+(?:nous\s+)?"
+               r"(?:rapporte|raconte|ecrit|affirme|note|decrit|mentionne|temoigne)\b(.*)"),
+    re.compile(rf"\b(?:selon|d'apres)\s+{_AUTEUR}\s+{_NOM}\s*,(.*)"),
+)
+_VIDES = {"comme", "cette", "leurs", "avait", "etait", "ainsi", "alors", "apres", "avant", "entre", "depui", "penda",
+          "chaqu"}
 _PAR = re.compile(r"\b(\d+(?:[.,]\d+)?|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze)\s+(?:[a-z'-]+\s+){0,2}?"
                   r"par\s+(metre carre|m2|hectare|kilometre carre|km2|seconde|minute|heure|jour|habitant)\b")
 _CHIFFRES = {m: str(i) for i, m in enumerate("deux trois quatre cinq six sept huit neuf dix onze douze".split(), 2)}
@@ -256,9 +271,35 @@ def affirmations_sans_appui(phrases: list[str], sources: str) -> list[str]:
             out.append(f"phrase {n} : « {val} par {unite} » ne figure pas dans les sources (aucun calcul : le chiffre "
                        f"de la source ou rien)")
         for formule, appui in _ABSOLUS.items():
-            if re.search(rf"\b{formule}\b", plat) and not re.search(appui, src):
-                out.append(f"phrase {n} : affirmation « {formule} » que les sources ne disent pas (retire-la)")
+            m = re.search(rf"\b(?:{formule})\b", plat)
+            if m and not re.search(appui, src):
+                out.append(f"phrase {n} : affirmation « {m.group(0)} » que les sources ne disent pas (retire-la)")
+        out += _attribution_sans_appui(n, plat, src)
     return out
+
+
+def _attribution_sans_appui(n: int, plat: str, src: str) -> list[str]:
+    """Auteur nommé : au moins la moitié des mots pleins de ce qu'on lui prête se lit près de son nom."""
+    for motif in _ATTRIBUTIONS:
+        m = motif.search(plat)
+        if not m:
+            continue
+        nom = m.group(1).split()[-1]
+        blocs = re.split(r"(?<=[.!?])\s+|\n+", src)
+        pres = " ".join(" ".join(blocs[max(0, i - 1):i + 2]) for i, b in enumerate(blocs)
+                        if re.search(rf"\b{re.escape(nom)}\b", b))
+        mots = {w[:5] for w in re.findall(r"[a-z]{5,}", m.group(2))} - _VIDES
+        lus = sum(1 for w in mots if re.search(rf"\b{w}", pres))
+        if not pres or 2 * lus < len(mots):
+            return [f"phrase {n} : ce qui est prêté à « {nom} » ne se lit pas dans les sources (retire l'auteur et le détail)"]
+    return []
+
+
+def titres_prudents(chapitres: list[dict], sources: str) -> None:
+    """26/12 : « Le gâteau de la guillotine » : un titre de chapitre ne promet que ce que les sources disent."""
+    for c in chapitres:
+        if affirmations_sans_appui([str(c.get("titre") or "")], sources):
+            c["titre"] = "La suite de l'histoire"
 
 
 # ---------------------------------------------------------------------------------------------- phrases sans fait
@@ -515,8 +556,15 @@ _SANS_PREUVE = re.compile(r"(?i)\bsans (?:abuser (?:du|des) |aucun(?:e)? )?(?:fo
                           r"effets?\b|trucages?|images? de synthese|cgi)")
 
 
-def promesse_sans_preuve(texte: str) -> bool:
-    return bool(_SANS_PREUVE.search(_plat(texte)))
+# 26/12 : « INTERDIT PAR LA LOI » sur la miniature d'une coutume : un mot pénal ne s'affiche que si la voix off le dit
+_PENAL = ((r"par la loi|la loi l'interdit|illegal|hors[- ]la[- ]loi", r"\blois?\b|\billegal"),
+          (r"\bprison\b", r"\bprison"), (r"guillotine", r"guillotin"),
+          (r"peine de mort|condamnee?s? a mort", r"\b(?:a|de) mort\b"))
+
+
+def promesse_sans_preuve(texte: str, script: str = "") -> bool:
+    t, s = _plat(texte), _plat(script)
+    return bool(_SANS_PREUVE.search(t)) or any(re.search(m, t) and not re.search(a, s) for m, a in _PENAL)
 
 
 # ---------------------------------------------------------------------------------------------- tout
