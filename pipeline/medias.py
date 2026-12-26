@@ -338,7 +338,7 @@ def commons(requete: str, n: int = 4, exige: str = "", ancre: str = "", offset: 
 
 
 def _retenus(pages: list[dict], requete: str, n: int, exige: str, ancre: str, vertical: bool = False,
-             nommer: bool = True) -> list[dict]:
+             nommer: bool = True, reperes: set[str] | None = None, surs: set[str] | None = None) -> list[dict]:
     """Pages Commons → candidats libres et sûrs. nommer=False : fichiers liés au sujet par un article ou une catégorie,
     sans obligation de le nommer (le contrôle médias les regarde de toute façon)."""
     out, larges = [], []
@@ -366,6 +366,8 @@ def _retenus(pages: list[dict], requete: str, n: int, exige: str, ancre: str, ve
         if securite.photo_de_drame(tout, f"{exige} {requete} {ancre}"):
             log(f"  ! photo d'attentat ou d'émeute écartée : {titre[:70]}")
             continue
+        if reperes and p.get("title") not in (surs or ()) and not _trouve(reperes, tout):
+            continue  # 26/12 : la catégorie « King cakes » mettait des boutiques de La Nouvelle-Orléans à Versailles
         if nommer and not pertinent(tout, exige or requete, ancre,
                                     principal=" ".join([p.get("title", ""), titre, description])):
             continue
@@ -446,11 +448,12 @@ def _lecture(url: str, params: dict) -> dict:
             _COMMONS_DERNIERE[0] = time.monotonic()
 
 
-def _commons_lies(noms: list[str]) -> list[str]:
+def _commons_lies(noms: list[str]) -> tuple[list[str], set[str]]:
     """26/12 (longue Galette des rois : « recherche trop occupée », 32 plans réutilisés) : fichiers LIÉS au sujet, sans
     moteur de recherche : images des articles Wikipédia (FR puis EN) et catégorie Commons donnée par Wikidata (P373),
     avec 8 sous-catégories au plus."""
     fichiers: dict[str, None] = {}
+    surs: set[str] = set()  # images de l'article français lui-même : choisies à la main, elles passent sans nommer le sujet
     categories: dict[str, None] = {}
     for nom in noms:
         attente = [("fr", nom)]
@@ -462,6 +465,8 @@ def _commons_lies(noms: list[str]) -> list[str]:
             for page in ((j.get("query") or {}).get("pages") or {}).values():
                 for im in page.get("images") or []:
                     fichiers["File:" + im["title"].split(":", 1)[-1]] = None
+                    if langue == "fr":
+                        surs.add("File:" + im["title"].split(":", 1)[-1])
                 if langue != "fr":
                     continue
                 attente += [("en", x["*"]) for x in page.get("langlinks") or []]
@@ -489,17 +494,19 @@ def _commons_lies(noms: list[str]) -> list[str]:
                 fichiers[m["title"]] = None
     for categorie in sous[:8]:
         fichiers.update({m["title"]: None for m in membres(categorie) if m.get("ns") == 6})
-    return [t for t in fichiers if t.lower().endswith((".jpg", ".jpeg", ".png"))]
+    return [t for t in fichiers if t.lower().endswith((".jpg", ".jpeg", ".png"))], surs
 
 
 def _candidats_lies(noms: list[str], contexte: str, n: int, exclus: set[str]) -> list[dict]:
-    titres, out = _commons_lies(noms), []
+    (titres, surs), out = _commons_lies(noms), []
+    reperes = {m for nom in noms for m in _mots(nom) if len(m) >= 4}
     for i in range(0, len(titres), 50):
         j = _lecture("https://commons.wikimedia.org/w/api.php",
                      {"action": "query", "titles": "|".join(titres[i:i + 50]), **_INFOS})
         trouves = {p.get("title"): p for p in ((j.get("query") or {}).get("pages") or {}).values()}
         pages = [trouves[t] for t in titres[i:i + 50] if t in trouves] or list(trouves.values())
-        out += [c for c in _retenus(pages, contexte, 50, "", contexte, nommer=False) if c["id"] not in exclus]
+        out += [c for c in _retenus(pages, contexte, 50, "", contexte, nommer=False, reperes=reperes, surs=surs)
+                if c["id"] not in exclus]
         if len(out) >= n:
             break
     if out:

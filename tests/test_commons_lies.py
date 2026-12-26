@@ -11,17 +11,18 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from pipeline import medias  # noqa: E402
 
 
-def page(n: int, titre: str, licence: str = "CC0") -> dict:
-    """Description qui ne nomme PAS le sujet : seule l'appartenance à l'article ou à la catégorie la relie."""
+def page(n: int, titre: str, licence: str = "CC0", categorie: str = "Divers") -> dict:
+    """Image de l'article français : gardée sans nommer le sujet. Ailleurs (catégorie, article anglais) elle doit le nommer."""
     return {"pageid": n, "title": titre, "imageinfo": [{
         "url": f"https://exemple.org/{n}.jpg", "thumburl": f"https://exemple.org/thumb/{n}.jpg/1280px-{n}.jpg",
         "width": 1000, "height": 700, "mime": "image/jpeg", "extmetadata": {
             "LicenseShortName": {"value": licence}, "Artist": {"value": "Anonyme"}, "ObjectName": {"value": f"objet {n}"},
-            "ImageDescription": {"value": "Une photo"}, "Categories": {"value": "Divers"}}}]}
+            "ImageDescription": {"value": "Une photo"}, "Categories": {"value": categorie}}}]}
 
 
 FICHIERS = {"File:Le roi boit.jpg": page(1, "File:Le roi boit.jpg"), "File:King cake.jpg": page(2, "File:King cake.jpg"),
-            "File:Porcelaine.jpg": page(3, "File:Porcelaine.jpg"), "File:Ancienne.jpg": page(4, "File:Ancienne.jpg"),
+            "File:Porcelaine.jpg": page(3, "File:Porcelaine.jpg", categorie="Galettes des Rois"),
+            "File:Ancienne.jpg": page(4, "File:Ancienne.jpg", categorie="Fèves de galette"),
             "File:Payante.jpg": page(5, "File:Payante.jpg", "CC BY-NC")}
 appels = []
 
@@ -56,7 +57,7 @@ medias.COMMONS_INTERVALLE_S = 0.0
 
 trouves = medias.reservoir("Galette des rois", "fève", 10, wiki="Galette des Rois")
 ids = [c["id"] for c in trouves]
-assert ids == ["commons-1", "commons-2", "commons-3", "commons-4"], (ids, "articles puis catégorie, licence filtrée")
+assert ids == ["commons-1", "commons-3", "commons-4"], (ids, "article puis catégorie ; King cake (boutiques) et NC écartés")
 assert "Wikimedia Commons" in trouves[0]["credit"] and trouves[0]["genre"] == "image", trouves[0]
 
 # lire la base ne doit pas faire croire que le moteur de recherche est revenu (sinon 65 s de pauses à chaque plan)
@@ -65,7 +66,7 @@ medias._commons_lies(["Galette des Rois"])
 assert medias._COMMONS_OCCUPE_JUSQUA[0] > 0, "drapeau « occupé » effacé par une lecture en base"
 
 # déjà proposés : jamais deux fois ; sans article wiki : rien ne change
-assert [c["id"] for c in medias.reservoir("Galette des rois", "fève", 10, exclus={"commons-1", "commons-2"},
+assert [c["id"] for c in medias.reservoir("Galette des rois", "fève", 10, exclus={"commons-1"},
                                           wiki="Galette des Rois")] == ["commons-3", "commons-4"]
 appels.clear()
 medias.reservoir("Galette des rois", "fève", 10)
