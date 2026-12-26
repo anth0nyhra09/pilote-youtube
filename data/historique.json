@@ -5917,7 +5917,6 @@
       "plan 15 (plans 15) : Spijkerbroek merk Levi's 501 objectnr 75214",
       "plan 16 (plans 16) : Rivets Flickr flickrohit"
     ],
-    "dossier_avance": "data/controle_claude/aYtHB8Wx20Y",
     "publication": "2026-12-26T17:30:00Z",
     "vues": 0,
     "likes": 0,
@@ -5927,7 +5926,8 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-26T14:00+00:00"
+    "stats_le": "2026-12-26T14:00+00:00",
+    "en_ligne_verifie": true
   },
   {
     "type": "longue",
@@ -6231,7 +6231,7 @@
       "phrase 101 coupée",
       "phrase 107 coupée"
     ],
-    "dossier_avance": "data/controle_claude/lqZXQ98v-64",
-    "publication": "2026-12-26T16:30:33Z"
+    "publication": "2026-12-26T16:30:33Z",
+    "en_ligne_verifie": true
   }
 ]
