@@ -186,6 +186,22 @@ with tempfile.TemporaryDirectory() as tmp:
     except ValueError:
         pass
 
+    # 26/12 (longue Galette des rois) : « plan:N » reprend l'image d'un autre plan (crédit gardé), « vignette= » pose la
+    # miniature sur le NOUVEL envoi (l'ancienne « INTERDIT PAR LA LOI » ne peut pas revenir)
+    class FauxYTm(FauxYT):
+        def miniature(self, vid, jpg):
+            self.appels.append(("miniature", vid, Path(jpg).exists()))
+            return True
+
+    histo = [{"video_id": "ANCIENNE", "type": "short", "sujet": "x", "statut": "programmee", "publication": "2099-01-01T17:30:00Z"}]
+    yt = FauxYTm()
+    retouche.retoucher(retouche.lire_commande("video=ANCIENNE\nplan=2! | plan:1\nvignette=1 | PAS DE FÈVE | FÈVE\n"),
+                       tmp / "reprise", histo, yt, tmp / "travail10")
+    assert ("miniature", "NOUVELLE", True) in yt.appels and histo[0]["miniature"] is True, yt.appels
+    assert "Photo 0," in yt.appels[0][3] and "Photo 1," not in yt.appels[0][3], yt.appels[0][3]
+    r, g, b = pixel(tmp / "travail10" / "video_retouchee.mp4", 3.0, tmp)
+    assert r > 200 and g < 80 and b < 80, ("image du plan 1 reprise au plan 2", r, g, b)
+
     # deuxième retouche d'une vidéo déjà retouchée : on repart de l'artefact d'origine (id de la toute première vidéo)
     histo = [{"video_id": "DEUXIEME", "retouchee_de": "ANCIENNE", "video_origine": "ANCIENNE", "type": "short", "sujet": "x", "statut": "programmee",
               "publication": "2099-01-01T17:30:00Z"}]

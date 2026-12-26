@@ -36,6 +36,19 @@ def liste_plans(brut) -> list[dict]:
     return [{**p, "image": str(p.get("image") or p.get("fichier"))} for p in plans]
 
 
+def image_du_plan(video: Path, plans: list[dict], total: float, n: int, dest: Path) -> Path:
+    """26/12 (longue Galette des rois : boutiques de La Nouvelle-Orléans pendant le chapitre Versailles) : « plan:N »
+    reprend l'image d'un autre plan de la MÊME vidéo, déjà vue à la relecture, sans recherche Commons ni recherche à
+    l'aveugle. Image prise au milieu du plan N d'origine (choisir un plan sans texte à l'écran)."""
+    if not 1 <= n <= len(plans):
+        raise ValueError(f"plan {n} inconnu (1 à {len(plans)})")
+    fin = plans[n]["debut"] if n < len(plans) else total
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    montage.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{(plans[n - 1]['debut'] + fin) / 2:.3f}", "-i", str(video),
+                 "-frames:v", "1", "-q:v", "2", str(dest)])
+    return dest
+
+
 def plan_a_la_capture(plans: list[dict], total: float, n: int, temps: list[float] | None = None) -> int:
     """Numéro (0, 1, …) du plan affiché à la capture n (1 à 6) de la planche de relecture."""
     temps = temps or montage.temps_planche(total)
@@ -142,6 +155,11 @@ def lire_commande(texte: str) -> dict:
             if not nums or not all(x.isdigit() for x in nums):
                 raise ValueError(f"ligne couper illisible : {ligne}")
             cmd["couper"] = sorted({int(x) for x in nums})
+        elif cle == "vignette":  # 26/12 : miniature d'une longue retouchée, dans le même envoi (image d'un de ses plans)
+            morceaux = [x.strip() for x in val.split("|")]
+            if len(morceaux) < 2 or not morceaux[0].isdigit() or not morceaux[1]:
+                raise ValueError(f"ligne vignette illisible : {ligne}")
+            cmd["vignette"] = (int(morceaux[0]), morceaux[1], morceaux[2] if len(morceaux) > 2 else "")
         elif cle == "capture":
             morceaux = [x.strip() for x in val.split("|")]
             if len(morceaux) < 2 or not morceaux[0].isdigit() or not morceaux[1]:
@@ -393,8 +411,15 @@ def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, che
             k = -capture - 1
         else:
             k = plan_a_la_capture(plans, total, capture, montage_long.temps_planche(total) if longue else None)
+        repris = None
         if requete.lower().startswith("fichier:"):
             image = Path(requete.split(":", 1)[1].strip())
+        elif requete.lower().startswith("plan:"):
+            m = int(requete.split(":", 1)[1])
+            image = image_du_plan(mp4, plans, total, m, travail / f"du_plan_{m}.jpg")
+            repris = str(plans[m - 1].get("credit") or "")
+            if repris:
+                credits.append(repris)
         else:
             ancre = (cmd.get("ancres") or {}).get(capture) or f"{entree.get('wiki') or ''} | {entree.get('sujet') or ''}"
             trouves = chercher_images(chercher, requete, ancre, rang)
@@ -406,7 +431,8 @@ def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, che
             if trouves[rang - 1].get("credit"):
                 credits.append(trouves[rang - 1]["credit"])
         cibles = [k] if capture in (cmd.get("seuls") or ()) else plans_de_l_image(plans, k)
-        neuf = "" if requete.lower().startswith("fichier:") else str(trouves[rang - 1].get("credit") or "")
+        neuf = repris if repris is not None else (
+            "" if requete.lower().startswith("fichier:") else str(trouves[rang - 1].get("credit") or ""))
         for i in cibles:
             remplacements[i] = image
             credit_neuf[i] = neuf
@@ -416,6 +442,12 @@ def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, che
     # crédits des images retirées (une image encore utilisée ailleurs reste créditée)
     gardes = {p.get("credit") for i, p in enumerate(plans) if i not in remplacements}
     retires = [plans[i]["credit"] for i in remplacements if plans[i].get("credit") and plans[i]["credit"] not in gardes]
+
+    vignette = None
+    if cmd.get("vignette"):  # tirée de la vidéo d'origine, avant que la coupe ne décale les plans
+        n, texte, mot = cmd["vignette"]
+        image = image_du_plan(mp4, plans, total, n, travail / "vignette_fond.jpg")
+        vignette = montage_long.miniature(image, texte, mot, travail / "miniature.jpg")
 
     neuve = mp4
     if remplacements:
@@ -472,8 +504,12 @@ def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, che
         yt.ajouter_a_serie(nouveau, f"{entree['serie']} | Faits Cachés", "Une série de Shorts Faits Cachés, présentée par le Gardien.")
     ancien_dossier = sur_disque(DATA / "controle_claude" / ancien)
     shutil.rmtree(ancien_dossier, ignore_errors=True)
+    if vignette and not yt.miniature(nouveau, vignette):
+        log("  ! YouTube a refusé la miniature : à reposer avec « miniature= »")
+        vignette = None
+    entree["miniature"] = bool(vignette)
     sensibles.ecrire_dossier(entree, [], meta=meta, voix_off=script, video=neuve, plus={"retouches": notes},
-                             plans=plans)
+                             plans=plans, miniature=vignette)
     entree["dossier_avance"] = f"data/controle_claude/{nouveau}"
     log(f"  🔧 vidéo retouchée : {ancien} → {nouveau} ({'; '.join(notes)})")
     return {"ancien": ancien, "nouveau": nouveau, "notes": notes, "futur": futur}

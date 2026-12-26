@@ -371,3 +371,4 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 
 ## 26/12/2026 (15 h) — Longue « Galette des rois » du jour : 2 essais perdus, relancée (15 h)
 - Cause : Commons « recherche trop occupée » → repli par nom (14 fichiers), budget images IA vide → 32 plans réutilisés. Correctif : la réserve prend d’abord les fichiers liés (articles Wikipédia FR/EN, catégorie Commons, en base, sans moteur de recherche), `medias._commons_lies`, `tests/test_commons_lies.py`.
+- 26/12 17 h 10 : la session du contrôle de 14 h 47 retouche la longue « Galette des rois » (o_18dZAaLAI) : ne pas la corriger ni la refuser en parallèle.
