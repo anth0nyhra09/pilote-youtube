@@ -1,126 +1,6 @@
 [
  {
   "date": "2026-12-21",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Sa production atteint un volume record jusqu'à la fin de l'année 1998."
- },
- {
-  "date": "2026-12-21",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Sa production totale dépasse les cinq millions d'exemplaires jusqu'à la fin de l'année 1998."
- },
- {
-  "date": "2026-12-21",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Pourquoi cette citadine est-elle devenue le modèle de prédilection des auto-écoles françaises ?"
- },
- {
-  "date": "2026-12-21",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Elles embarquent le moteur XUD7 de 1 769 cm3 qui développe une puissance de 60 chevaux."
- },
- {
-  "date": "2026-12-21",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Elles embarquent le moteur XUD7 de 1 769 cm3 développant une puissance d'environ 60 chevaux."
- },
- {
-  "date": "2026-12-21",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Le projet secret M24 sauve Peugeot de la faillite dès son lancement en 1983."
- },
- {
-  "date": "2026-12-21",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Elles embarquent le moteur XUD7 de 1 769 cm3 développant une puissance adaptée à la ville."
- },
- {
-  "date": "2026-12-21",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Son bloc XUD7 de 1,8 litre offre une grande robustesse aux élèves."
- },
- {
-  "date": "2026-12-21",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Peugeot décline rapidement sa citadine en plusieurs versions motorisées par un bloc diesel."
- },
- {
-  "date": "2026-12-21",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Son moteur diesel équipe les versions de la citadine très utilisées par les auto-écoles."
- },
- {
-  "date": "2026-12-21",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Cette motorisation se distingue par sa faible consommation de gazole en conduite usuelle."
- },
- {
-  "date": "2026-12-21",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Le projet M24 rencontre un succès immédiat dès son lancement en 1983."
- },
- {
-  "date": "2026-12-21",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → La 205 devient ainsi l'un des modèles les plus produits de l'histoire de la marque."
- },
- {
-  "date": "2026-12-21",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase faux → à retirer"
- },
- {
-  "date": "2026-12-21",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Ce moteur fait de la 205 une championne de la faible consommation de gazole."
- },
- {
-  "date": "2026-12-21",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Avec 3,9 L de gazole aux 100 km, ce moteur en fait une championne de l'économie."
- },
- {
-  "date": "2026-12-21",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → La 205 devient la Peugeot la plus produite de l'histoire jusqu'à ce que la 206 la dépasse."
- },
- {
-  "date": "2026-12-21",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Doublon exact de l'image 1 (et d'autres index sur la même statue), redondant."
- },
- {
-  "date": "2026-12-21",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Doublon visuel de la statue de Dom Pérignon."
- },
- {
-  "date": "2026-12-21",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Doublon visuel exact de la statue de Dom Pérignon déjà présente plusieurs fois."
- },
- {
-  "date": "2026-12-21",
   "agent": "controle_image",
   "type": "short",
   "remarque": "image rejetée : Doublon visuel de la statue de Dom Pérignon."
@@ -1798,5 +1678,125 @@
   "agent": "controle_medias",
   "type": "longue",
   "remarque": "plan sans image valable : Forme fantaisie peu représentative du sujet documentaire."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : L'image d'un gâteau ne représente pas l'Église catholique mentionnée."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Collage composé de plusieurs vignettes miniatures inexploitable en vidéo."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Présence de gratte-ciel modernes et véhicules contemporains en arrière-plan."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Planche contact montrant une mosaïque de plusieurs visuels différents."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Passants et éléments urbains contemporains sous une structure moderne."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Assemblage composite de multiples photos et vignettes."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Grille multi-images au format planche contact."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Figurines de fèves coupées au cadrage médiocre."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Programme de pièce de théâtre sans rapport avec la pâtisserie"
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Page vierge de livre sans lien avec le sujet"
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Texte de programme théâtral hors sujet"
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Texte de pièce de théâtre sans rapport avec la galette"
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Dessin de programme théâtral hors sujet"
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Portraits d'acteurs de théâtre sans rapport avec le sujet"
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Simple page vierge sans aucun intérêt visuel"
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Texte d'une pièce de théâtre sans rapport"
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Page vide sans contenu visuel"
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Texte de livret théâtral hors sujet"
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Page vierge sans contenu"
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Portraits d'acteurs de théâtre hors sujet"
  }
 ]

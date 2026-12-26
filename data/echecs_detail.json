@@ -172,5 +172,54 @@
     "reprises": 8
    }
   }
+ },
+ {
+  "quand": "2026-12-26T12:20Z",
+  "genre": "longue",
+  "sujet": "Galette des rois",
+  "raison": "visuels insuffisants",
+  "differents": 58,
+  "mini": 20,
+  "reprises": 32,
+  "plans": 101,
+  "verdicts": {
+   "a": 29,
+   "aucun": 49,
+   "b": 15
+  },
+  "par_chapitre": {
+   "0": {
+    "plans": 20,
+    "reprises": 0
+   },
+   "1": {
+    "plans": 9,
+    "reprises": 0
+   },
+   "2": {
+    "plans": 14,
+    "reprises": 0
+   },
+   "3": {
+    "plans": 18,
+    "reprises": 1
+   },
+   "4": {
+    "plans": 10,
+    "reprises": 7
+   },
+   "5": {
+    "plans": 12,
+    "reprises": 9
+   },
+   "6": {
+    "plans": 8,
+    "reprises": 7
+   },
+   "7": {
+    "plans": 10,
+    "reprises": 8
+   }
+  }
  }
 ]
