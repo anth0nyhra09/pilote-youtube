@@ -5991,7 +5991,7 @@
     "type": "longue",
     "date": "2026-12-26",
     "heure": "15:00",
-    "statut": "fabriquee",
+    "statut": "publiee",
     "jour_utc": "2026-12-26",
     "pour": "2026-12-26",
     "format": "recit_documentaire",
@@ -6087,12 +6087,14 @@
     "hashtag": "#FaitsCachesGaletteDesRois",
     "heure_prevue": "2026-12-26T16:30:00Z",
     "controle_claude": {
-      "etat": "en_attente",
+      "etat": "valide",
       "motifs": [
         "vidéo retouchée : nouvelle relecture obligatoire"
       ],
       "dossier": "data/controle_claude/lqZXQ98v-64",
-      "depuis": "2026-12-26T16:28:26Z"
+      "depuis": "2026-12-26T16:28:26Z",
+      "decide_le": "2026-12-26T16:30:33Z",
+      "note": "26/12 : longue Galette des rois. Planche complète et voix off relues. Retouchée : 39 images hors sujet remplacées (boutiques King Cake à Versailles, soirées, studio radio), 21 phrases fausses ou non confirmées coupées (Tacite et l'esclave, guillotine 1791, or 18 carats, 97 %), miniature « Interdit par la loi » remplacée. Faits : Wikipédia (copie areq.net), lepetitjournal, pariszigzag. 1er contrôle : corrigée."
     },
     "miniature": true,
     "sous_titres": true,
@@ -6231,6 +6233,7 @@
       "phrase 101 coupée",
       "phrase 107 coupée"
     ],
-    "dossier_avance": "data/controle_claude/lqZXQ98v-64"
+    "dossier_avance": "data/controle_claude/lqZXQ98v-64",
+    "publication": "2026-12-26T16:30:33Z"
   }
 ]
