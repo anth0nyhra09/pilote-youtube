@@ -961,7 +961,10 @@ class PiloteLong(Pilote):
             stock, vus = [], set(utilises) | proposes
             for x in relais + medias.reservoir(str(sujet.get("sujet") or ""),
                                                max(set(ancres), key=ancres.count) if ancres else "",
-                                               n=3 * len(manquants), exclus=utilises | proposes):
+                                               n=3 * len(manquants), exclus=utilises | proposes,
+                                               wiki="|".join([str(sujet.get("wiki") or ""),
+                                                              *(sujet.get("wiki_liees") or []),
+                                                              *(getattr(self, "sources_wiki", None) or [])[:4]])):
                 if x["id"] not in vus:
                     vus.add(x["id"])
                     stock.append(x)

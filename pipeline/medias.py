@@ -319,19 +319,28 @@ def court(texte: str, n: int) -> str:
     return coupe.rstrip(" ,;:-—–(.") + "…"
 
 
+_INFOS = {"prop": "imageinfo", "iiprop": "url|size|extmetadata|mime", "iiurlwidth": 1280,
+          "iiextmetadatafilter": "LicenseShortName|Artist|ObjectName|ImageDescription|Categories"}
+
+
 def commons(requete: str, n: int = 4, exige: str = "", ancre: str = "", offset: int = 0,
             vertical: bool = False) -> list[dict]:
     """Archives et photos libres de Wikimedia Commons (licences domaine public, CC0, CC BY, CC BY-SA)."""
     requete = precise_piment(requete)
     params = {
         "action": "query", "format": "json", "generator": "search", "gsrsearch": f"{requete} filetype:bitmap",
-        "gsrnamespace": 6, "gsrlimit": min(50, n * 5), "prop": "imageinfo", "iiprop": "url|size|extmetadata|mime",
-        **({"gsroffset": offset} if offset else {}),
-        "iiurlwidth": 1280, "iiextmetadatafilter": "LicenseShortName|Artist|ObjectName|ImageDescription|Categories"}
+        "gsrnamespace": 6, "gsrlimit": min(50, n * 5), **_INFOS, **({"gsroffset": offset} if offset else {})}
     j = _commons_get(params)
     if not (j.get("query") or {}).get("pages") and ("error" in j or "warnings" in j):  # moteur de recherche occupé
         j = _commons_par_nom(requete, n, params) or j
     pages = sorted((j.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
+    return _retenus(pages, requete, n, exige, ancre, vertical)
+
+
+def _retenus(pages: list[dict], requete: str, n: int, exige: str, ancre: str, vertical: bool = False,
+             nommer: bool = True) -> list[dict]:
+    """Pages Commons → candidats libres et sûrs. nommer=False : fichiers liés au sujet par un article ou une catégorie,
+    sans obligation de le nommer (le contrôle médias les regarde de toute façon)."""
     out, larges = [], []
     for p in pages:
         ii = (p.get("imageinfo") or [{}])[0]
@@ -357,7 +366,8 @@ def commons(requete: str, n: int = 4, exige: str = "", ancre: str = "", offset: 
         if securite.photo_de_drame(tout, f"{exige} {requete} {ancre}"):
             log(f"  ! photo d'attentat ou d'émeute écartée : {titre[:70]}")
             continue
-        if not pertinent(tout, exige or requete, ancre, principal=" ".join([p.get("title", ""), titre, description])):
+        if nommer and not pertinent(tout, exige or requete, ancre,
+                                    principal=" ".join([p.get("title", ""), titre, description])):
             continue
         out.append({"id": f"commons-{p.get('pageid')}", "genre": "image", "apercu": apercu, "url": url,
                     "titre": titre[:90], "credit": f"{court(titre, 70)} — {auteur} ({lic}), Wikimedia Commons"})
@@ -421,9 +431,86 @@ def assez_de_photos(sujet: dict, longue: bool) -> bool:
     return n >= mini
 
 
-def reservoir(sujet: str, ancre: str, n: int = 150, exclus: set[str] | None = None) -> list[dict]:
+def _lecture(url: str, params: dict) -> dict:
+    """Lecture en base (pas de moteur de recherche) : espacée comme les autres, sans toucher au drapeau « occupé »."""
+    with _COMMONS_VERROU:
+        attente = _COMMONS_DERNIERE[0] + COMMONS_INTERVALLE_S - time.monotonic()
+        if attente > 0:
+            time.sleep(attente)
+        try:
+            return _get(url, headers=UA, params={"format": "json", **params})
+        except Exception as e:  # noqa: BLE001
+            log(f"  ! fichiers liés ({url.split('/')[2]}) : {str(e)[:100]}")
+            return {}
+        finally:
+            _COMMONS_DERNIERE[0] = time.monotonic()
+
+
+def _commons_lies(noms: list[str]) -> list[str]:
+    """26/12 (longue Galette des rois : « recherche trop occupée », 32 plans réutilisés) : fichiers LIÉS au sujet, sans
+    moteur de recherche : images des articles Wikipédia (FR puis EN) et catégorie Commons donnée par Wikidata (P373),
+    avec 8 sous-catégories au plus."""
+    fichiers: dict[str, None] = {}
+    categories: dict[str, None] = {}
+    for nom in noms:
+        attente = [("fr", nom)]
+        while attente:
+            langue, titre = attente.pop(0)
+            j = _lecture(f"https://{langue}.wikipedia.org/w/api.php", {
+                "action": "query", "titles": titre, "redirects": 1, "prop": "images|langlinks|pageprops",
+                "imlimit": 200, "lllang": "en", "ppprop": "wikibase_item"})
+            for page in ((j.get("query") or {}).get("pages") or {}).values():
+                for im in page.get("images") or []:
+                    fichiers["File:" + im["title"].split(":", 1)[-1]] = None
+                if langue != "fr":
+                    continue
+                attente += [("en", x["*"]) for x in page.get("langlinks") or []]
+                qid = (page.get("pageprops") or {}).get("wikibase_item")
+                if not qid:
+                    continue
+                w = _lecture("https://www.wikidata.org/w/api.php",
+                             {"action": "wbgetclaims", "entity": qid, "property": "P373"})
+                for c in (w.get("claims") or {}).get("P373") or []:
+                    v = ((c.get("mainsnak") or {}).get("datavalue") or {}).get("value")
+                    if v:
+                        categories[f"Category:{v}"] = None
+    sous: list[str] = []
+
+    def membres(categorie: str) -> list[dict]:
+        j = _lecture("https://commons.wikimedia.org/w/api.php", {
+            "action": "query", "list": "categorymembers", "cmtitle": categorie, "cmtype": "file|subcat", "cmlimit": 200})
+        return (j.get("query") or {}).get("categorymembers") or []
+
+    for categorie in categories:
+        for m in membres(categorie):
+            if m.get("ns") == 14:
+                sous.append(m["title"])
+            else:
+                fichiers[m["title"]] = None
+    for categorie in sous[:8]:
+        fichiers.update({m["title"]: None for m in membres(categorie) if m.get("ns") == 6})
+    return [t for t in fichiers if t.lower().endswith((".jpg", ".jpeg", ".png"))]
+
+
+def _candidats_lies(noms: list[str], contexte: str, n: int, exclus: set[str]) -> list[dict]:
+    titres, out = _commons_lies(noms), []
+    for i in range(0, len(titres), 50):
+        j = _lecture("https://commons.wikimedia.org/w/api.php",
+                     {"action": "query", "titles": "|".join(titres[i:i + 50]), **_INFOS})
+        trouves = {p.get("title"): p for p in ((j.get("query") or {}).get("pages") or {}).values()}
+        pages = [trouves[t] for t in titres[i:i + 50] if t in trouves] or list(trouves.values())
+        out += [c for c in _retenus(pages, contexte, 50, "", contexte, nommer=False) if c["id"] not in exclus]
+        if len(out) >= n:
+            break
+    if out:
+        log(f"  ↪ fichiers liés au sujet (articles et catégorie) : {len(out[:n])}")
+    return out[:n]
+
+
+def reservoir(sujet: str, ancre: str, n: int = 150, exclus: set[str] | None = None, wiki: str = "") -> list[dict]:
     """12/12 (longue Marie Curie : 30 fichiers différents pour 143 plans, les mêmes résultats proposés à tous les
     plans) : toutes les archives Commons qui NOMMENT le sujet, page après page, pour les plans restés sans image.
+    Avec `wiki` (26/12 : articles Wikipédia séparés par « | »), leurs fichiers liés passent d'abord.
     Ces candidats repassent au contrôle médias : rien n'est pris sans avoir été regardé."""
     vus = set(exclus or ())
     if mock_mode():
@@ -434,6 +521,12 @@ def reservoir(sujet: str, ancre: str, n: int = 150, exclus: set[str] | None = No
         return [c for c in fake_candidats(f"réserve {sujet}", "archive", n, "landscape") if c["id"] not in vus]
     noms = [re.sub(r"\([^)]*\)", " ", x or "").split(":")[0].strip() for x in (sujet, ancre)]
     out: list[dict] = []
+    articles = list(dict.fromkeys(x.strip() for x in wiki.split("|") if x.strip()))[:8]
+    if articles:
+        out = _candidats_lies(articles, f"{ancre} | {sujet}", n, vus)
+        vus.update(c["id"] for c in out)
+        if len(out) >= n:
+            return out
     for nom in dict.fromkeys(x for x in noms if x):
         vides = 0
         for page in range(5):

@@ -132,8 +132,8 @@ def chercher_pauvre(requete, source, orientation="landscape", n=3, commons_seul=
     return vrai_chercher("toujours la même", "archive", orientation, min(n, 6))
 
 
-def reserve_espion(sujet, ancre, n=150, exclus=None):
-    r = vraie_reserve(sujet, ancre, n, exclus)
+def reserve_espion(sujet, ancre, n=150, exclus=None, wiki=""):
+    r = vraie_reserve(sujet, ancre, n, exclus, wiki)
     reserves.append((n, len(r), set(exclus or ())))
     return r
 

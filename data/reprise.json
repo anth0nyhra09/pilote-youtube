@@ -10,7 +10,13 @@
       "angle": "Qui a caché une fève dans la galette ? De la fête romaine aux fèves de porcelaine, les coulisses d'un gâteau de saison",
       "signal": "galette des rois (≈ 34 900 recherches/mois, vidIQ 25/12), pic de début janvier",
       "titre_provisoire": "Galette des rois : pourquoi y cache-t-on une fève ?",
-      "modele": "coulisses"
+      "modele": "coulisses",
+      "wiki_liees": [
+        "Épiphanie",
+        "Saturnales",
+        "Fabophilie",
+        "Frangipane"
+      ]
     },
     "contenu": {
       "plan": {

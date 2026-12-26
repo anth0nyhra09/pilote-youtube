@@ -1,13 +1,19 @@
 {
  "longue": {
-  "jusqu_au": "2026-12-26",
+  "jusqu_au": "2026-12-28",
   "sujet": "Galette des rois",
   "format": "recit_documentaire",
   "theme": "aliments du quotidien",
   "wiki": "Galette des Rois",
   "angle": "Qui a caché une fève dans la galette ? De la fête romaine aux fèves de porcelaine, les coulisses d'un gâteau de saison",
   "signal": "galette des rois (≈ 34 900 recherches/mois, vidIQ 25/12), pic de début janvier",
-  "titre_provisoire": "Galette des rois : pourquoi y cache-t-on une fève ?"
+  "titre_provisoire": "Galette des rois : pourquoi y cache-t-on une fève ?",
+  "wiki_liees": [
+   "Épiphanie",
+   "Saturnales",
+   "Fabophilie",
+   "Frangipane"
+  ]
  },
  "short": {
   "jusqu_au": "2026-12-26",
