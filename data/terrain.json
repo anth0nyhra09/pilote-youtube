@@ -1,65 +1,5 @@
 [
  {
-  "date": "2026-12-21",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Doublon visuel de la statue de Dom Pérignon."
- },
- {
-  "date": "2026-12-21",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Doublon de la statue de Dom Pérignon, ne montre pas le verre épais en Angleterre."
- },
- {
-  "date": "2026-12-21",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Montre une bouteille de 'Brut Grande Réserve Champagne Gauthier' au lieu d'une Dom Pérignon ou d'un visuel neutre lié au sujet."
- },
- {
-  "date": "2026-12-21",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre une cabine d'avion de première classe (First Class), complètement hors sujet par rapport au champagne ou à l'histoire de Dom Pérignon."
- },
- {
-  "date": "2026-12-21",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre l'intérieur de cabines de repos ou de sièges d'avion (style capsule bed), totalement hors sujet."
- },
- {
-  "date": "2026-12-21",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre la face avant d'un train (motrice ferroviaire britannique), complètement hors sujet."
- },
- {
-  "date": "2026-12-21",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un train sur des voies ferrées, sans aucun rapport avec le champagne ou la pression d'une bouteille."
- },
- {
-  "date": "2026-12-22",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → La fève est fermentée, torréfiée puis broyée pour devenir une pâte de cacao liquide."
- },
- {
-  "date": "2026-12-22",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Le chocolat est constitué de pâte de cacao, de beurre de cacao et de sucre en proportions variables."
- },
- {
-  "date": "2026-12-22",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → L'industrie y ajoute souvent du lait, des matières grasses végétales, du caramel ou des fruits."
- },
- {
   "date": "2026-12-22",
   "agent": "verificateur",
   "type": "longue",
@@ -1798,5 +1738,65 @@
   "agent": "controle_medias",
   "type": "longue",
   "remarque": "plan sans image valable : Portraits d'acteurs de théâtre hors sujet"
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Mauvais cadrage et hors sujet par rapport au texte"
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucune image ne montre la Loire ou la transition"
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Plan hors sujet sans lien direct."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Plan hors sujet sans lien direct."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Plan hors sujet sans lien direct."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Plan hors sujet sans lien direct."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Plan hors sujet sans lien direct."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Plan hors sujet sans lien direct."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Ne montre pas une galette des rois."
+ },
+ {
+  "date": "2026-12-26",
+  "agent": "controle_final_long",
+  "type": "longue",
+  "remarque": "Presence d'images hors-sujet montrant des parkings de supermarche et des batiments industriels americains contemporains sans rapport avec le sujet historique de la video."
  }
 ]
