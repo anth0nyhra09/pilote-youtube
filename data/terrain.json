@@ -2,108 +2,6 @@
  {
   "date": "2026-12-22",
   "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Le chocolat est un aliment plus ou moins sucré produit à partir de la fève de cacao."
- },
- {
-  "date": "2026-12-22",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → L'analyse des étiquettes permet de distinguer les composants ajoutés à la pâte de cacao."
- },
- {
-  "date": "2026-12-22",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → L'industrie chocolatière a connu plusieurs grandes innovations techniques depuis le XIXe siècle."
- },
- {
-  "date": "2026-12-22",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → L'ajout de lécithine de soja dans les chocolats industriels permet de prolonger l'homogénéité du mélange."
- },
- {
-  "date": "2026-12-22",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase faux → à retirer"
- },
- {
-  "date": "2026-12-22",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → L'usine de Noisiel suivait un parcours de fabrication industrialisé où chaque bâtiment correspondait à une étape précise."
- },
- {
-  "date": "2026-12-22",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase faux → à retirer"
- },
- {
-  "date": "2026-12-22",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Le beurre de cacao est une graisse polymorphe qui peut exister sous six formes cristallines différentes."
- },
- {
-  "date": "2026-12-22",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Le beurre de cacao possède une forme cristalline stable obtenue en réchauffant la pâte à 32 °C maximum."
- },
- {
-  "date": "2026-12-22",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → La traçabilité du chocolat s'appuie sur des analyses chimiques, biomoléculaires et isotopiques."
- },
- {
-  "date": "2026-12-22",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Les Européens ont remplacé le piment par de la vanille pour neutraliser l'amertume naturelle du breuvage."
- },
- {
-  "date": "2026-12-22",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → L'ajout de sucres et de lait par les fabricants augmente le contenu calorique du chocolat."
- },
- {
-  "date": "2026-12-22",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → La vanille a remplacé le piment dans la préparation européenne pour neutraliser l'amertume naturelle du breuvage."
- },
- {
-  "date": "2026-12-22",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → La certification belge AMBAO garantit qu'aucune matière grasse végétale autre que le beurre de cacao n'a été utilisée."
- },
- {
-  "date": "2026-12-22",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Les Européens ont ajouté du sucre et du lait pour neutraliser l'amertume du breuvage et remplacé le piment par de la vanille."
- },
- {
-  "date": "2026-12-22",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → La vanille a remplacé le piment dans la préparation européenne alors que le sucre servait à en neutraliser l'amertume."
- },
- {
-  "date": "2026-12-22",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase faux → Savais-tu qu'à son arrivée en France, certains médecins ont d'abord jugé cette boisson néfaste ?"
- },
- {
-  "date": "2026-12-22",
-  "agent": "verificateur",
   "type": "short",
   "remarque": "phrase imprecis → Hernán Cortés découvre ce breuvage et en rapporte en Espagne en 1527."
  },
@@ -1798,5 +1696,107 @@
   "agent": "controle_final_long",
   "type": "longue",
   "remarque": "Presence d'images hors-sujet montrant des parkings de supermarche et des batiments industriels americains contemporains sans rapport avec le sujet historique de la video."
+ },
+ {
+  "date": "2026-12-27",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre Sylvester Stallone en 2009 avec des logos et du texte moderne en arrière-plan (Venezia 2009), ne correspondant pas à l'année 1976 demandée."
+ },
+ {
+  "date": "2026-12-27",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre l'actrice Tessa Thompson au lieu de Sylvester Stallone."
+ },
+ {
+  "date": "2026-12-27",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un texte tronqué et du gribouillage au lieu d'une photo de Sylvester Stallone."
+ },
+ {
+  "date": "2026-12-27",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Visage inventé par IA pour représenter la personne réelle Sylvester Stallone."
+ },
+ {
+  "date": "2026-12-27",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Visage inventé par IA pour représenter la personne réelle Sylvester Stallone."
+ },
+ {
+  "date": "2026-12-27",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Visage inventé par IA pour représenter Sylvester Stallone et texte incohérent sur l'enseigne du cinéma."
+ },
+ {
+  "date": "2026-12-27",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un homme généré par IA au lieu d'une vraie photo de Sylvester Stallone."
+ },
+ {
+  "date": "2026-12-27",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un homme fictif généré par IA et non Sylvester Stallone."
+ },
+ {
+  "date": "2026-12-27",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un homme fictif généré par IA au lieu de Sylvester Stallone."
+ },
+ {
+  "date": "2026-12-27",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Les captures 4, 8, 9 et 10 répètent la même photo à la suite."
+ },
+ {
+  "date": "2026-12-27",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "La capture 11 montre un ornement doré sans rapport avec les nominations aux Oscars."
+ },
+ {
+  "date": "2026-12-27",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "La capture 12 montre une console de mixage audio sans rapport avec l'écriture du scénario."
+ },
+ {
+  "date": "2026-12-27",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "La capture 15 montre un carton de bocaux totalement hors sujet."
+ },
+ {
+  "date": "2026-12-27",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Répétitions d'images identiques : la capture 4 est réutilisée à l'identique pour les captures 7 et 8."
+ },
+ {
+  "date": "2026-12-27",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "La capture 3 est réutilisée à l'identique pour la capture 13."
+ },
+ {
+  "date": "2026-12-27",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Utilisation répétée d'images de stock génériques sans rapport direct avec Stallone ou le film Rocky (objectif de caméra et ruelle)"
+ },
+ {
+  "date": "2026-12-27",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Nombre excessif d'images d'ambiance/hors-sujet (plus d'une capture sur six)"
  }
 ]
