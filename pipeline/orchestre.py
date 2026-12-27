@@ -1459,6 +1459,8 @@ class Pilote:
             t["description"] = str(script["description_youtube"]).strip()
         else:  # 23/12 : « le cacao s'achetait avec des fèves » (l'inverse du texte) : la description vient du texte vérifié
             t["description"] = description_du_texte(script, t["description"])
+        if str(script.get("commentaire_youtube") or "").strip():  # 27/12 : question fausse du plan B (Harry Potter)
+            t["commentaire"] = str(script["commentaire_youtube"]).strip()
         titre = str(t.get("titre") or script.get("titre_ecran") or sujet.get("sujet") or "").strip()
         t["titre"] = titre_short(titre)
         de_banque = [x for x in imgs or [] if str(x.get("media_id") or "").startswith(("pexels", "pixabay"))]

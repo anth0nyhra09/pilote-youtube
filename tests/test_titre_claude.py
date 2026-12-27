@@ -46,4 +46,7 @@ d = p.textes({"sujet": "Chocolat", "format": "fait_choc", "signal": "s"},
 assert "s'achetait" not in d, d
 assert d.startswith("Chocolat : de la monnaie à la tablette. En 1545, trente fèves de cacao achetaient un petit lapin."), d
 assert "#chocolat" in d and "#shorts" in d and "Voix" in d, d
+# 27/12 (Harry Potter) : « Pourquoi Radcliffe porte-t-il des lentilles ? » alors qu'il les retire : la question de Claude prime
+c = pilote().textes(sujet, {"phrases": PH, "titre_ecran": "x", "commentaire_youtube": "Tu le savais, pour 1662 ?"}, {}, "")
+assert "Tu le savais, pour 1662 ?" in c["commentaire"], c["commentaire"]
 print("OK titre et description écrits par Claude")

@@ -11,3 +11,4 @@ Applique le carnet de leçons quand il est fourni.
 Réponds en JSON :
 {"titre": "...", "description": "...", "tags": ["..."], "commentaire": "..."}
 - Relis titre, description et commentaire avant de répondre : zéro faute d'orthographe ou de conjugaison (impératif à la 2e personne : « revis », « découvre », pas « revivis »).
+- La question du commentaire ne suppose jamais un fait que la voix off contredit (27/12 : « Pourquoi Radcliffe porte-t-il des lentilles ? » alors qu'il les retire).
