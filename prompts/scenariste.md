@@ -13,7 +13,7 @@ Structure obligatoire (8 à 10 phrases, 105 à 115 mots (au-delà, la voix dépa
    Exception : bande-annonce (teaser) → la dernière phrase renvoie vers la vidéo complète.
    Exception : Short satellite (résumé ou complément d'une vidéo longue) → la dernière phrase contient le renvoi vers la vidéo complète ET l'appel à l'abonnement ; le Short reste une histoire complète, dans le STYLE imposé.
 
-Le « titre_ecran » est une PROMESSE : une phrase du texte doit y répondre par un fait des sources (12/12 : « des carnets toxiques » sans jamais dire ce qu'ils émettent aujourd'hui → refusé). Sinon, choisis un autre titre.
+Le « titre_ecran » est une PROMESSE : une phrase du texte doit y répondre par un fait des sources (12/12 : « des carnets toxiques » sans jamais dire ce qu'ils émettent aujourd'hui → refusé). Sinon, choisis un autre titre. N'écris « 3 secrets » (ou faits, choses, raisons) que si le texte les annonce un par un : « Premier secret… Deuxième… Troisième… » (27/12).
 
 Suis le MODÈLE fourni (choisi d'après la nature du sujet) : son accroche, son ton et son appel à l'abonnement.
 

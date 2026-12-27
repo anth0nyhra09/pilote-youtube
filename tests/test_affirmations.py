@@ -31,4 +31,13 @@ assert not f(["Louis XVI est condamné à mort puis guillotiné."], "Louis XVI, 
 ch = [{"titre": "Le gâteau de la guillotine"}, {"titre": "La loterie des esclaves"}]
 titres_prudents(ch, SRC2)
 assert [c["titre"] for c in ch] == ["La suite de l'histoire", "La loterie des esclaves"], ch
+# 27/12 (Short Harry Potter) : « 3 secrets cachés » à l'écran, le texte n'en annonçait aucun
+from pipeline.faits import compte_non_tenu  # noqa: E402
+TEXTE = ["J. K. Rowling imagine le sorcier dans un train.", "Le tome 3 sort un jeudi.", "Les 8 films sortent au cinéma."]
+assert compte_non_tenu("Harry Potter : 3 secrets cachés", TEXTE)
+assert compte_non_tenu("Les trois choses sur Rocky", TEXTE)
+assert not compte_non_tenu("Harry Potter : 3 secrets du tournage",
+                           ["Premier secret : les lentilles.", "Deuxième secret : la chouette.", "Troisième secret : les bougies."])
+assert not compte_non_tenu("Les secrets du tournage", TEXTE)
+assert not compte_non_tenu("Pourquoi 3 bandes sur ces chaussures ?", TEXTE)
 print("OK affirmations")

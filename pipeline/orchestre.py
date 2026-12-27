@@ -1024,6 +1024,9 @@ class Pilote:
                 raise RuntimeError(f"texte refusé avant fabrication : {', '.join(bloquants)}")
             script = {**script, "phrases": [faits.corriger_accords(str(p)) for p in script["phrases"]]}  # 20/12
             defauts = faits.defauts_texte(script["phrases"], self._sources(sujet).get("complet", ""), nom_sujet)
+            promis = faits.compte_non_tenu(str(script.get("titre_ecran") or ""), script["phrases"])  # 27/12
+            if promis:
+                self.faits.setdefault("titre_non_tenu", promis)
             if self.faits.get("titre_non_tenu"):  # 12/12 : vu seulement au contrôle final, voix et images perdues
                 titres_refuses.add(str(script.get("titre_ecran") or ""))
                 if essai == 2 and not defauts:  # seul le titre reste : titre sans promesse plutôt qu'un Short perdu

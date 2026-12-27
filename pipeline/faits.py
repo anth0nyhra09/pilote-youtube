@@ -562,6 +562,26 @@ _PENAL = ((r"par la loi|la loi l'interdit|illegal|hors[- ]la[- ]loi", r"\blois?\
           (r"peine de mort|condamnee?s? a mort", r"\b(?:a|de) mort\b"))
 
 
+# 27/12 (Short Harry Potter : « 3 secrets cachés » à l'écran, des faits sans lien) : un nombre de secrets ou de faits
+# promis à l'écran doit être annoncé un par un dans le texte (« Premier…, Deuxième…, Troisième… »)
+_COMPTE_PROMIS = re.compile(r"\b([2-5]|deux|trois|quatre|cinq)\s+(?:secrets?|faits?|choses?|raisons?|details?|erreurs?|"
+                            r"verites?|anecdotes?)\b")
+_RANGS = (r"\bpremi(?:er|ere)\b", r"\b(?:deuxieme|second|seconde)\b", r"\btroisieme\b", r"\bquatrieme\b",
+          r"\bcinquieme\b")
+
+
+def compte_non_tenu(titre: str, phrases: list[str]) -> str:
+    """Vide si le titre ne promet aucun compte, ou si le texte annonce chaque rang ; sinon le reproche à corriger."""
+    m = _COMPTE_PROMIS.search(_plat(titre))
+    if not m:
+        return ""
+    n = int(m[1]) if m[1].isdigit() else {"deux": 2, "trois": 3, "quatre": 4, "cinq": 5}[m[1]]
+    texte = _plat(" ".join(str(p) for p in phrases or []))
+    if all(re.search(r, texte) for r in _RANGS[:n]):
+        return ""
+    return f"« {m[0]} » promis à l'écran : annoncer chacun (« Premier…, Deuxième… ») ou changer le titre"
+
+
 def promesse_sans_preuve(texte: str, script: str = "") -> bool:
     t, s = _plat(texte), _plat(script)
     return bool(_SANS_PREUVE.search(t)) or any(re.search(m, t) and not re.search(a, s) for m, a in _PENAL)
