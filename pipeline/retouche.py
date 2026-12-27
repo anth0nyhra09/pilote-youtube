@@ -198,7 +198,14 @@ def intervalles_a_couper(mots: list[dict], phrases: list[int], total: float) -> 
         debut = min(m["debut"] for m in mots if m["phrase"] == i)
         return round((fin + debut) / 2, 3)
 
-    return [(frontiere(n - 1), frontiere(n)) for n in phrases]
+    def fin_de_coupe(n: int) -> float:
+        # 27/12 (Short Rocky) : le sous-titre d'une phrase reste affiché jusqu'au mot suivant ; couper au milieu du
+        # silence laissait « DOLLARS. » à l'écran après la coupe. On va jusqu'au premier mot de la phrase gardée.
+        if n == dernier or n + 1 in phrases:
+            return frontiere(n)
+        return max(frontiere(n), round(min(m["debut"] for m in mots if m["phrase"] == n) - 0.03, 3))
+
+    return [(frontiere(n - 1), fin_de_coupe(n)) for n in phrases]
 
 
 def sans_les_phrases(script: dict, phrases: list[int]) -> dict:

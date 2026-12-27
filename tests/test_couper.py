@@ -12,7 +12,9 @@ from pipeline import montage, retouche  # noqa: E402
 
 mots = [{"phrase": p, "debut": a, "fin": b} for p, a, b in
         ((0, 0.1, 1.8), (1, 2.2, 3.0), (1, 3.0, 3.8), (2, 4.2, 5.8))]
-assert retouche.intervalles_a_couper(mots, [2], 6.0) == [(2.0, 4.0)]
+# 27/12 : la coupe va jusqu'au premier mot gardé, sinon le sous-titre de la phrase retirée reste à l'écran
+assert retouche.intervalles_a_couper(mots, [2], 6.0) == [(2.0, 4.17)]
+assert retouche.intervalles_a_couper(mots, [1, 2], 6.0) == [(0.0, 2.0), (2.0, 4.17)]
 assert retouche.intervalles_a_couper(mots, [3], 6.0) == [(4.0, 6.0)]
 for mauvais in ([4], [0], [1, 2, 3]):
     try:
