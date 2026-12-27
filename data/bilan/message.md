@@ -1,13 +1,15 @@
-📊 Bilan Claude du dimanche 20/12 (PDF : data/bilan/rapports/2026-12-20.pdf)
+📊 Bilan Claude du dimanche 27/12 (PDF : data/bilan/rapports/2026-12-27.pdf)
 
-🎯 Abonnés : 38 pour 72 visés (manqué de 34). +16 sur la semaine (22 → 38). Cible du 27/12 : 144, hors de portée.
+🎯 Abonnés : 52 pour 144 visés (manqué de 92). +14 sur la semaine (38 → 52). Le jalon « 50 abonnés au 31/12 » est atteint.
 
-📉 Cause : la diffusion. 8 vidéos sorties sur 10 (7 Shorts, 1 longue sur 3). Un seul Short, la Tour de Pise (6 832 vues, 12 abonnés), fait 74 % des vues ; les 6 autres : ~1 150 vues et 4 abonnés. Longues : 84 vues, 0 abonné.
+✅ 10 vidéos sorties sur 10 (7 Shorts, 3 longues).
 
-💰 Palier 1 : 38/500 abonnés (7,6 %), 4,3 h/3 000 h. Jalon 31/12 (50 abonnés, 25 h) : abonnés possibles, heures hors de portée.
+📉 Cause : la diffusion. Shorts 7 j : 7 097 vues contre 9 234 (−23 %), même conversion. Aucun Short au-dessus de 1 600 vues. Longues : clic ~1,2 %, 0 abonné.
 
-🔧 Cette semaine : un Short avant/après par semaine, sujets reconnus en une image, aucun chiffre qui ne soit dans une source, plus de boucles de plans, longues sans intro. Réserve vide (0 Short, 0 longue d'avance).
+💰 Palier 1 : 52/500 abonnés (10,4 %), 7,6 h/3 000 h. Le jalon de 25 h au 31/12 sera manqué.
 
-⚠️ Short Peugeot 205 du 20/12 (M_OcP5M1Tj4) : le total « 5 278 300 » semble faux (constructeur : 5 278 050). Je ne supprime pas de vidéo dans ce bilan : à toi de dire si on la retire.
+🔧 Cette semaine : réserve virale regarnie (tour Eiffel, hublot d'avion, micro-ondes), au moins un Short « à quoi ça sert », et un essai de miniature sur la longue de mardi (l'objet en énorme).
 
-✅ Autorisation YouTube : OK (durable).
+🛠 Corrigé : le répondeur avait inventé une réponse à un commentaire.
+
+⚠️ Réserve : 1 Short, 0 longue. Autorisation YouTube : OK.

@@ -1,0 +1,271 @@
+{
+ "titre": "Bilan hebdo — Faits Cachés",
+ "sous_titre": "Dimanche 27/12/2026, semaine du 21 au 27/12",
+ "kpis": [
+  {
+   "label": "Abonnés",
+   "valeur": "52",
+   "detail": "Cible 27/12 : 144 (manquée de 92)"
+  },
+  {
+   "label": "Vidéos sorties",
+   "valeur": "10 sur 10",
+   "detail": "7 Shorts, 3 longues"
+  },
+  {
+   "label": "Palier 1 (abonnés)",
+   "valeur": "10,4 %",
+   "detail": "52 / 500"
+  },
+  {
+   "label": "Heures de longues",
+   "valeur": "7,6 h",
+   "detail": "sur 3 000 h (12 mois)"
+  }
+ ],
+ "verdict": "<b>Verdict :</b> tout est sorti et le jalon des 50 abonnés est atteint avec 4 jours d'avance. Mais la cible ×2 est loin et les longues ne retiennent pas.",
+ "sections": [
+  {
+   "titre": "1. Objectif ×2",
+   "blocs": [
+    {
+     "type": "tableau",
+     "entetes": [
+      "Dimanche",
+      "Cible",
+      "Réel"
+     ],
+     "largeurs": [
+      0.4,
+      0.3,
+      0.3
+     ],
+     "lignes": [
+      [
+       "06/12 (base)",
+       "—",
+       "18"
+      ],
+      [
+       "13/12",
+       "36",
+       "22 (−14)"
+      ],
+      [
+       "20/12",
+       "72",
+       "38 (−34)"
+      ],
+      [
+       "27/12",
+       "144",
+       "<b>52</b> (−92)"
+      ],
+      [
+       "03/01",
+       "288",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "texte": "<b>Cause principale chiffrée : la diffusion.</b> Shorts 7 j : 7 097 vues contre 9 234 la semaine d'avant (−23 %), 12 abonnés contre 16. La conversion n'a pas bougé (1,7 abonné pour 1 000 vues). La cible cumulée (288 le 03/01) n'est pas réaliste."
+    }
+   ]
+  },
+  {
+   "titre": "2. Ce qui a marché, ce qui n'a pas marché",
+   "blocs": [
+    {
+     "type": "tableau",
+     "entetes": [
+      "Short (plus de 72 h)",
+      "Vues",
+      "Abo.",
+      "% vu"
+     ],
+     "largeurs": [
+      0.5,
+      0.18,
+      0.14,
+      0.18
+     ],
+     "lignes": [
+      [
+       "Papier bulle (24/12)",
+       "1 522",
+       "4",
+       "57,3 %"
+      ],
+      [
+       "Champagne (21/12)",
+       "1 250",
+       "3",
+       "60,4 %"
+      ],
+      [
+       "Chocolat, 30 fèves (23/12)",
+       "958",
+       "2",
+       "56,7 %"
+      ],
+      [
+       "Chocolat, lapin (22/12)",
+       "128",
+       "0",
+       "68,1 %"
+      ]
+     ]
+    },
+    {
+     "type": "liste",
+     "items": [
+      "<b>Marché :</b> Papier bulle (« cet objet devait servir à autre chose ») : 5,6 abonnés pour 1 000 vues engagées. Une seule vidéo, à confirmer.",
+      "<b>Pas marché :</b> aucun Short de la semaine ne dépasse 1 600 vues. Deux Shorts chocolat à la suite, dont un à 128 vues.",
+      "Clavier (424 vues) et Jean (410 vues) : pas encore de chiffres d'abonnés. Verdict de la grille virale le 10/01.",
+      "<b>Trouvé :</b> la réserve de sujets viraux était vide (les 2 seuls sujets sourcés déjà utilisés)."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "3. Vidéos longues (plus de 72 h)",
+   "blocs": [
+    {
+     "type": "tableau",
+     "entetes": [
+      "Longue",
+      "Vues",
+      "% vu",
+      "Clic"
+     ],
+     "largeurs": [
+      0.5,
+      0.16,
+      0.16,
+      0.18
+     ],
+     "lignes": [
+      [
+       "Peugeot 205 (17/12)",
+       "192",
+       "27,2 %",
+       "1,19 %"
+      ],
+      [
+       "Chocolat (22/12)",
+       "102",
+       "23,5 %",
+       "1,23 %"
+      ],
+      [
+       "Post-it (24/12)",
+       "10",
+       "6,1 %",
+       "1,12 %"
+      ]
+     ]
+    },
+    {
+     "type": "liste",
+     "items": [
+      "Aucune n'a gagné d'abonné. Post-it : 3 vues engagées seulement, échantillon trop petit.",
+      "Galette des rois (26/12) : moins de 72 h, aucune conclusion.",
+      "Le clic reste autour de 1,2 % : la miniature et le titre ne donnent pas envie."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "4. Monétisation et jalons",
+   "blocs": [
+    {
+     "type": "barre",
+     "label": "Abonnés, palier 1",
+     "pct": 10.4,
+     "detail": "52 / 500"
+    },
+    {
+     "type": "barre",
+     "label": "Heures de longues, palier 1",
+     "pct": 0.25,
+     "detail": "7,6 / 3 000 h"
+    },
+    {
+     "type": "tableau",
+     "entetes": [
+      "Jalon 31/12",
+      "Objectif",
+      "Réel"
+     ],
+     "largeurs": [
+      0.4,
+      0.3,
+      0.3
+     ],
+     "lignes": [
+      [
+       "Abonnés",
+       "50",
+       "52 (atteint)"
+      ],
+      [
+       "Heures de longues",
+       "25 h",
+       "7,6 h"
+      ]
+     ]
+    },
+    {
+     "type": "alerte",
+     "texte": "<b>Jalon du 31/12 : les heures seront manquées.</b> Le plan prévu est de revoir sujets, titres et miniatures des longues. C'est ce qui commence mardi. Voie Shorts : 14 692 vues engagées sur 90 j, loin des 3 millions. Revenus 0 €, coûts 0 €."
+    }
+   ]
+  },
+  {
+   "titre": "5. Changements de la semaine",
+   "blocs": [
+    {
+     "type": "liste",
+     "items": [
+      "<b>Réserve virale regarnie</b> avec 3 sujets prêts, vérifiés sur au moins 2 pages : tour Eiffel en été, trou du hublot, four à micro-ondes.",
+      "<b>Au moins un Short « comment ça tient / à quoi ça sert »</b> par semaine (la Tour de Pise reste le record).",
+      "<b>Longue du 29/12, en essai :</b> l'objet en énorme sur la miniature, 3 mots au plus, objet et question dans le titre. Mesure du clic après 72 h."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "6. Erreurs corrigées",
+   "blocs": [
+    {
+     "type": "liste",
+     "items": [
+      "Réponse inventée à un commentaire (Peugeot 205 : « les normes de sécurité ont évolué »). Le répondeur ne devine plus. La réponse reste en ligne.",
+      "Consigne fausse du stratège retirée (titres des satellites, alors qu'ils sont coupés).",
+      "Pendant la semaine : faits faux coupés, photos hors sujet (homonymes, boutiques, Comic-Con), coupes des Shorts, titres à l'envers.",
+      "Contrôles de la semaine : les vidéos relues ont dû être corrigées ou refaites avant de sortir."
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "7. Plan et points ouverts",
+   "blocs": [
+    {
+     "type": "p",
+     "texte": "Réserve : 1 Short (28/12, Harry Potter, validé), 0 longue. La longue du 29/12 reste à fabriquer ; les quotas gratuits forts sont le frein."
+    },
+    {
+     "type": "p",
+     "texte": "Toujours ouvert : le Short Peugeot 205 du 20/12 (M_OcP5M1Tj4) affiche 5 278 300 exemplaires, le constructeur donne 5 278 050. Il reste en ligne sauf demande de ta part."
+    },
+    {
+     "type": "p",
+     "texte": "Autorisation YouTube : OK (vérifiée le 27/12, durable)."
+    }
+   ]
+  }
+ ]
+}

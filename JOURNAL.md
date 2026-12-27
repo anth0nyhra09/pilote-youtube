@@ -376,3 +376,11 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 ## 27/12/2026 (16 h) — Contrôle : Shorts des 27/12 (Rocky, 18 h 30) et 28/12 (Harry Potter, refait) validés
 - 1er contrôle : Short Rocky : corrigée (images IA génériques, allusion « tourne pour 200 dollars » → retouche + phrase coupée ; outils réparés : planche complète jamais écrite après une coupe, « DOLLARS. » resté à l'écran, phrase coupée gardée en description ; consigne directeur artistique ; `test_couper`, `test_planche_complete`).
 - 1er contrôle : Short Harry Potter : corrigée (« 3 secrets » jamais annoncés, « 17 heures », question de commentaire fausse → texte vérifié refait ; `faits.compte_non_tenu`, `commentaire_youtube`, `test_affirmations`, `test_titre_claude`).
+
+## 27/12/2026 (bilan hebdo Claude) — 52 abonnés pour 144 visés, 10 vidéos sur 10
+- Cible ×2 : 52 réels / 144 (+14 sur la semaine). Cause : diffusion (Shorts 7 j 7 097 vues contre 9 234, 12 abonnés, conversion inchangée ≈ 1,7/1 000). Longues : clic 1,1-1,2 %, 0 abonné. Palier 1 : 52/500, 7,6/3 000 h ; 31/12 : 50 abonnés atteint, 25 h manquées.
+- Changements : réserve virale vide (2 sujets sourcés déjà utilisés) → tour Eiffel, hublot d'avion, micro-ondes avec `faits` ; consignes stratégie réécrites (les anciennes du 1er/12 étaient périmées) ; essai miniature/titre sur la SEULE longue du 29/12 (clic à 72 h).
+- Enrichissements : `prompts/repondeur.md` (jamais d'explication devinée, `tests/test_repondeur_devine.py`) ; `data/lecons.json` +1 ; consigne fausse du stratège (titres des satellites) et seuil inventé retirés.
+- 1er contrôle (commentaires) : réponse au commentaire Peugeot 205 : corrigée (cause inventée → règle du répondeur) ; réponse laissée en ligne.
+- Autorisation YouTube revérifiée : OK. Réserve : 1 Short, 0 longue (longue du 29/12 à fabriquer). Peugeot 205 (M_OcP5M1Tj4) « 5 278 300 » toujours en ligne.
+- Pas de sous-agent d'audit (d19) ; simulations non relancées (aucun code de pipeline modifié), CI au push.

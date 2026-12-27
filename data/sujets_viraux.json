@@ -1,5 +1,5 @@
 {
- "date": "2026-12-23",
+ "date": "2026-12-27",
  "source": "vidIQ outliers, Shorts FR, chaînes < 200 000 abonnés (23/12). La preuve porte sur le FILON (objet du quotidien + question que tout le monde s'est posée), pas sur chaque sujet. Réponses lues sur Wikipédia FR. Chaque sujet reçoit un champ `faits` vérifié sur 2 sources (donné au scénariste et au vérificateur).",
  "preuves": [
   "Filet de basket : 1,1 M de vues (25x la chaîne), 312 000 (chaîne de 2 100 abonnés)",
@@ -7,11 +7,84 @@
   "Brosses des escalators : 330 000 et 108 000"
  ],
  "sujets": [
-  {"sujet": "Papier bulle", "question": "Le papier bulle devait décorer tes murs", "source": "papier peint texturé raté, 1957, Fielding et Chavannes", "faits": ["En 1957, Alfred Fielding et Marc Chavannes passent deux rideaux de douche en plastique dans une soudeuse à chaud : des bulles d'air restent prisonnières.", "Ils voulaient en faire un papier peint texturé, en relief : l'idée a échoué.", "Ils ont ensuite essayé de l'utiliser pour isoler des serres, sans succès.", "En 1960, ils fondent la société Sealed Air.", "En 1961, le matériau sert d'emballage : IBM, premier client, protège ainsi son ordinateur 1401 pendant le transport.", "Bubble Wrap (d'abord appelé AirCap) est une marque déposée de Sealed Air.", "Sources : Smithsonian Magazine, « The Accidental Invention of Bubble Wrap » ; Wikipédia en anglais, « Bubble Wrap (brand) »."]},
-  {"sujet": "Four à micro-ondes", "question": "Une barre de chocolat fondue dans une poche", "source": "Percy Spencer, Raytheon, 1945 ; Wikipédia nuance : mise au point progressive et collective"},
-  {"sujet": "Balle de golf", "question": "Pourquoi une balle de golf est pleine de trous", "source": "les alvéoles favorisent la portance et réduisent la traînée ; William Taylor"},
-  {"sujet": "Post-it", "question": "Le Post-it vient d'une colle qui colle mal", "source": "3M : Spencer Silver 1968, Arthur Fry 1974, signets d'un hymnaire"},
-  {"sujet": "AZERTY", "question": "Pourquoi ton clavier n'est pas dans l'ordre", "source": "QWERTY étudié contre le blocage des machines ; origine exacte d'AZERTY inconnue : le dire", "faits": ["Le clavier QWERTY vient de la machine à écrire de l'Américain Christopher Sholes, vendue par Remington à partir de 1874.", "Explication la plus connue : Sholes aurait éloigné des lettres souvent tapées à la suite pour éviter que les tiges de la machine se coincent.", "Des chercheurs de l'université de Kyoto (Yasuoka, 2011) contestent cette explication : l'ordre viendrait surtout des besoins des télégraphistes.", "L'AZERTY apparaît en France dans la dernière décennie du XIXe siècle ; personne ne connaît son auteur.", "Par rapport au QWERTY, le A et le Q sont échangés, ainsi que le Z et le W.", "Sources : Smithsonian Magazine, « The QWERTY Keyboard Will Never Die » et « Fact of Fiction? The Legend of the QWERTY Keyboard » ; Techno-Science et Vikidia, « AZERTY »."]},
-  {"sujet": "Jeans", "question": "À quoi servent les rivets de ton jean", "source": "rivets en cuivre aux points sensibles, Jacob Davis"}
+  {
+   "sujet": "Papier bulle",
+   "question": "Le papier bulle devait décorer tes murs",
+   "source": "papier peint texturé raté, 1957, Fielding et Chavannes",
+   "faits": [
+    "En 1957, Alfred Fielding et Marc Chavannes passent deux rideaux de douche en plastique dans une soudeuse à chaud : des bulles d'air restent prisonnières.",
+    "Ils voulaient en faire un papier peint texturé, en relief : l'idée a échoué.",
+    "Ils ont ensuite essayé de l'utiliser pour isoler des serres, sans succès.",
+    "En 1960, ils fondent la société Sealed Air.",
+    "En 1961, le matériau sert d'emballage : IBM, premier client, protège ainsi son ordinateur 1401 pendant le transport.",
+    "Bubble Wrap (d'abord appelé AirCap) est une marque déposée de Sealed Air.",
+    "Sources : Smithsonian Magazine, « The Accidental Invention of Bubble Wrap » ; Wikipédia en anglais, « Bubble Wrap (brand) »."
+   ]
+  },
+  {
+   "sujet": "Four à micro-ondes",
+   "question": "Une barre de chocolat fondue dans une poche",
+   "source": "Percy Spencer, Raytheon, 1945 ; Wikipédia nuance : mise au point progressive et collective",
+   "faits": [
+    "Percy Spencer travaillait chez Raytheon, une entreprise américaine.",
+    "Près d'un magnétron, la friandise chocolatée qu'il avait sur lui s'est mise à fondre.",
+    "Il a ensuite essayé avec du maïs : les grains ont éclaté en pop-corn.",
+    "Le brevet a été déposé le 8 octobre 1945.",
+    "Le four, appelé Radarange, mesurait environ 1,80 mètre, pesait environ 340 kilos et coûtait autour de 5 000 dollars.",
+    "Sources : https://lemelson.mit.edu/resources/percy-spencer ; https://www.aps.org/apsnews/2015/10/first-patent-for-microwave ; https://spectrum.ieee.org/a-history-of-the-microwave-oven"
+   ]
+  },
+  {
+   "sujet": "Balle de golf",
+   "question": "Pourquoi une balle de golf est pleine de trous",
+   "source": "les alvéoles favorisent la portance et réduisent la traînée ; William Taylor"
+  },
+  {
+   "sujet": "Post-it",
+   "question": "Le Post-it vient d'une colle qui colle mal",
+   "source": "3M : Spencer Silver 1968, Arthur Fry 1974, signets d'un hymnaire"
+  },
+  {
+   "sujet": "AZERTY",
+   "question": "Pourquoi ton clavier n'est pas dans l'ordre",
+   "source": "QWERTY étudié contre le blocage des machines ; origine exacte d'AZERTY inconnue : le dire",
+   "faits": [
+    "Le clavier QWERTY vient de la machine à écrire de l'Américain Christopher Sholes, vendue par Remington à partir de 1874.",
+    "Explication la plus connue : Sholes aurait éloigné des lettres souvent tapées à la suite pour éviter que les tiges de la machine se coincent.",
+    "Des chercheurs de l'université de Kyoto (Yasuoka, 2011) contestent cette explication : l'ordre viendrait surtout des besoins des télégraphistes.",
+    "L'AZERTY apparaît en France dans la dernière décennie du XIXe siècle ; personne ne connaît son auteur.",
+    "Par rapport au QWERTY, le A et le Q sont échangés, ainsi que le Z et le W.",
+    "Sources : Smithsonian Magazine, « The QWERTY Keyboard Will Never Die » et « Fact of Fiction? The Legend of the QWERTY Keyboard » ; Techno-Science et Vikidia, « AZERTY »."
+   ]
+  },
+  {
+   "sujet": "Jeans",
+   "question": "À quoi servent les rivets de ton jean",
+   "source": "rivets en cuivre aux points sensibles, Jacob Davis"
+  },
+  {
+   "sujet": "Tour Eiffel",
+   "question": "Pourquoi la tour Eiffel grandit en été",
+   "source": "dilatation du fer puddlé",
+   "faits": [
+    "La tour Eiffel est en fer puddlé : ce métal se dilate à la chaleur et se rétracte au froid.",
+    "Elle grandit donc en été et rapetisse en hiver, jusqu'à une vingtaine de centimètres.",
+    "Quand le soleil chauffe une face, la tour se penche légèrement du côté opposé au soleil.",
+    "Elle mesurait 312 mètres à son ouverture en 1889.",
+    "Sources : https://www.futura-sciences.com/planete/questions-reponses/monuments-tour-eiffel-change-t-elle-taille-12124/ ; https://www.pariszigzag.fr/insolite/histoire-insolite-paris/tour-eiffel-taille-temperature/"
+   ]
+  },
+  {
+   "sujet": "Hublot d'avion",
+   "question": "Pourquoi il y a un petit trou dans le hublot",
+   "source": "trou d'équilibrage de pression (breather hole)",
+   "faits": [
+    "Un hublot d'avion de ligne est fait de trois vitres en plastique superposées.",
+    "Le petit trou est percé dans la vitre du milieu.",
+    "Il équilibre la pression entre l'espace des vitres et la cabine : c'est la vitre extérieure qui supporte l'essentiel de la charge.",
+    "Il évite aussi la buée entre les vitres.",
+    "Sources : https://www.iflscience.com/why-is-there-a-tiny-hole-in-airplane-windows-82433 ; https://www.afar.com/magazine/why-airplane-windows-have-tiny-holes"
+   ]
+  }
  ]
 }

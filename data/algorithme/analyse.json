@@ -55,13 +55,6 @@
   ],
   "consignes": [
     {
-      "agent": "community_manager",
-      "type": "short",
-      "consigne": "Pour les Shorts satellites, le titre doit être IDENTIQUE à celui de la vidéo longue associée.",
-      "pourquoi": "Passerelle Shorts->Longues inexistante (0 vue).",
-      "priorite": 3
-    },
-    {
       "agent": "scenariste",
       "type": "short",
       "consigne": "L'accroche (1re seconde) doit nommer l'objet et poser un paradoxe (ex: 'Ce papier bulle n'était pas pour vos colis').",
@@ -72,7 +65,7 @@
       "agent": "miniaturiste",
       "type": "longue",
       "consigne": "Un seul objet, gros plan, contraste saturé. Texte : 3 mots maximum.",
-      "pourquoi": "CTR moyen à 1.1% (objectif > 1.5%).",
+      "pourquoi": "CTR moyen à 1.1%.",
       "priorite": 2
     },
     {
@@ -102,5 +95,8 @@
     "community_manager_long"
   ],
   "date": "2026-12-27",
-  "portee": "ok"
+  "portee": "ok",
+  "corrections_claude": [
+    "27/12 : retiré la consigne « titre du satellite identique à la longue » (satellites coupés par Anthony jusqu'au 06/01, d34) et le seuil inventé « CTR > 1,5 % »."
+  ]
 }

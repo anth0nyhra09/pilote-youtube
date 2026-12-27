@@ -61,14 +61,12 @@
   "message": "Salut Anthony. La Tour de Pise nous montre la voie : les monuments iconiques et l'ingénierie captivent. Mais attention, nos vidéos longues 'meurent' en 15 secondes à cause d'intros trop lentes. J'ai donné l'ordre de supprimer toute introduction : on entre direct dans le vif du sujet. Côté technique, on a trop d'anachronismes dans les images, ce qui menace notre future monétisation. On resserre la vis sur la vérification visuelle cette semaine.",
   "semaine": "2026-12-27",
   "consignes": [
-    "Priorité n° 1 : réussir la 1re vraie vidéo longue mardi 1/12 (fabriquée 9 h 13, publiée 17 h 30). Sujet français reconnaissable, 8 à 12 min, ouverture à froid (scène forte), puis le Gardien annonce la promesse et le chemin du dossier ; chapitres YouTube dans la description.",
-    "Shorts : ~40 s (35 à 45 s, 8 à 10 phrases) dès le Short du 03/12 (décision d'Anthony, 02/12 : les 3 Shorts de 60 s et plus ont fait 41, 9 et 0 vue contre 1 153 pour le Tunnel de 36 s ; expérience shorts_duree). Ils tournent autour des vidéos longues (bande-annonce le jour J, puis satellites résumé / complément) ; chaque satellite est écrit en POV « tu… » ou en « avant/après », à parts égales, pour mesurer les deux styles (expérience styles_short ; les 4 Shorts de l'ancien modèle ne comptent plus ; verdict au 3e Short de plus de 24 h de chaque style).",
-    "Hypothèse à tester : d'abord la France (monuments, événements, souvenirs communs) montrés dès la 1re image ; pas d'Antiquité ni de faits étrangers obscurs en Short.",
-    "Les Shorts de mardi, jeudi et samedi sont la bande-annonce de la vidéo longue du jour (dernière phrase + commentaire épinglé) ; les autres jours, un Short satellite de la dernière longue : seules les heures des longues comptent pour la monétisation.",
-    "Aucune règle ni changement de format sur un Short de moins de 24 h ou une longue de moins de 72 h : on note l'hypothèse, on attend.",
-    "Titres des SHORTS : sujet nommé dans les 3 premiers mots + une tension concrète (« Tu… » pour le style POV, « avant / après » visible pour ce style) ; pas de titre encyclopédique. (Vidéos longues : voir le community manager long.)",
-    "Cap figé jusqu'à nouvel ordre (Anthony, 13/12) : uniquement des sujets très connus de tous les Français, parmi les plus recherchés du moment ; pas de niche au début (diversification plus tard, sur décision d'Anthony). Rythme inchangé : 3 longues/semaine + 1 Short/jour, jamais de publication en masse.",
-    "Titres : promesse toujours tenue (Anthony, 01/12). « Caché », « secret », « jamais révélé » seulement si la vidéo révèle un fait vraiment peu connu ; une théorie débattue est présentée comme une hypothèse."
+    "Shorts (d34, 24/12 → bilan du 10/01) : viralité d'abord, objet ou lieu connu de tous + une question que tout le monde s'est posée ; ni bande-annonce ni satellite jusqu'au 06/01. Puiser d'abord dans la réserve virale sourcée.",
+    "Shorts : au moins un par semaine sur une construction ou un objet « comment ça tient / à quoi ça sert » (Tour de Pise : 7 010 vues, 13 abonnés) ; 35 à 45 s, réponse tenue avant la fin.",
+    "Longue de mardi 29/12 (essai sur CETTE vidéo seule) : miniature = l'objet du quotidien lui-même, énorme, reconnu en moins d'une seconde, 3 mots au plus ; titre = cet objet dans les 3 premiers mots + la question. Mesure : taux de clic après 72 h (repère actuel : 1,1 à 1,2 % sur 3 longues).",
+    "Longues : aucune introduction ; la première phrase montre l'objet et commence à répondre au titre.",
+    "Titres : promesse toujours tenue ; « secret » ou « caché » seulement si le fait est réellement peu connu ; une théorie débattue est une hypothèse.",
+    "Aucune conclusion sur un Short de moins de 24 h ni sur une longue de moins de 72 h."
   ],
   "priorites_business": [
     "architecte et redacteur : restructurer les 60 premières secondes des vidéos longues avec une scène d'action immédiate et supprimer toute introduction abstraite pour stopper la perte de rétention à 0:36.",

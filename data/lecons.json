@@ -220,6 +220,13 @@
       "pour": "documentaliste",
       "depuis": "2026-12-27",
       "source": "stratège (bilan du lundi)"
+    },
+    {
+      "regle": "Commentaire : à une question de fait (pourquoi, quand, combien), ne jamais répondre par une explication devinée ; sans réponse sûre, signaler.",
+      "pour": "repondeur",
+      "preuve": "20/12 : « Pourquoi avoir stoppé la production ?! » (Peugeot 205) → réponse « Les normes de sécurité et les standards ont évolué », sans source.",
+      "depuis": "2026-12-27",
+      "source": "bilan Claude"
     }
   ]
 }
