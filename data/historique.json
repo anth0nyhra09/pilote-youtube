@@ -6427,18 +6427,16 @@
     "duree": 29.675,
     "plans": 14,
     "titre": "Pourquoi Harry Potter n'a pas les yeux verts au cinéma ? 👀",
-    "video_id": "OH10cBXbjJ0",
-    "url": "https://youtube.com/shorts/OH10cBXbjJ0",
+    "video_id": "vBmZUaHlZh8",
+    "url": "https://youtube.com/shorts/vBmZUaHlZh8",
     "heure_prevue": "2026-12-28T17:30:00Z",
     "controle_claude": {
       "etat": "en_attente",
       "motifs": [
-        "plan B (modèles légers) : relecture de Claude obligatoire",
-        "texte fourni par Claude : relecture",
-        "images IA sur un fait réel : relecture de Claude (13/12)"
+        "vidéo retouchée : nouvelle relecture obligatoire"
       ],
-      "dossier": "data/controle_claude/OH10cBXbjJ0",
-      "depuis": "2026-12-27T14:37:47Z"
+      "dossier": "data/controle_claude/vBmZUaHlZh8",
+      "depuis": "2026-12-27T14:44:41Z"
     },
     "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nQuel secret du tournage ignorais-tu ?",
     "temps_s": 986,
@@ -6448,6 +6446,17 @@
       "gemini-2.5-flash-preview-tts": 1,
       "gemini-3.5-flash": 4,
       "gemini-3.5-flash-lite": 5
-    }
+    },
+    "retouchee_de": "OH10cBXbjJ0",
+    "video_origine": "OH10cBXbjJ0",
+    "retouches": [
+      "plan 4 (plans 4) : Daniel Radcliffe",
+      "plan 5 (plans 5) : Daniel Radcliffe",
+      "plan 8 (plans 8) : Snowy owl male",
+      "plan 12 (plans 12) : Great Hall Harry Potter Studios",
+      "plan 13 (plans 13) : Great Hall Harry Potter Studios"
+    ],
+    "miniature": false,
+    "dossier_avance": "data/controle_claude/vBmZUaHlZh8"
   }
 ]
