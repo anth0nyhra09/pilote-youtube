@@ -5,4 +5,4 @@ plan=4! | Daniel Radcliffe | 1 | Radcliffe
 plan=5! | Daniel Radcliffe | 2 | Radcliffe
 plan=8! | Snowy owl male | 1 | Snowy owl
 plan=12! | Great Hall Harry Potter Studios | 1 | Great Hall
-plan=13! | candle flames | 1 | candle
+plan=13! | Great Hall Harry Potter Studios | 2 | Great Hall
