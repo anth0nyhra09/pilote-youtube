@@ -372,3 +372,7 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 ## 26/12/2026 (17 h 30) — Longue « Galette des rois » du jour publiée à 17 h 30 (https://youtu.be/lqZXQ98v-64)
 - 1er contrôle : longue Galette des rois : corrigée (2 essais perdus, Commons saturé → images liées aux articles, `medias._commons_lies` ; boutiques King Cake à Versailles → hors article français le fichier doit nommer le sujet ; 39 images reprises d'autres plans avec `plan:N`, 21 phrases fausses coupées dont « guillotine 1791 » et « Tacite : un esclave roi », miniature « Interdit par la loi » remplacée). Cause fermée par le code : auteur nommé, menace pénale, titre de chapitre et miniature (`faits`, `tests/test_affirmations.py`, `tests/test_sujet_nomme.py`).
 - Short du 27/12 : quotas du jour vides (voix, images), fabrication demain à 9 h 13 ; à vérifier à 14 h 47.
+
+## 27/12/2026 (16 h) — Contrôle : Shorts des 27/12 (Rocky, 18 h 30) et 28/12 (Harry Potter, refait) validés
+- 1er contrôle : Short Rocky : corrigée (images IA génériques, allusion « tourne pour 200 dollars » → retouche + phrase coupée ; outils réparés : planche complète jamais écrite après une coupe, « DOLLARS. » resté à l'écran, phrase coupée gardée en description ; consigne directeur artistique ; `test_couper`, `test_planche_complete`).
+- 1er contrôle : Short Harry Potter : corrigée (« 3 secrets » jamais annoncés, « 17 heures », question de commentaire fausse → texte vérifié refait ; `faits.compte_non_tenu`, `commentaire_youtube`, `test_affirmations`, `test_titre_claude`).
