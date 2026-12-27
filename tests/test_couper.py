@@ -32,6 +32,9 @@ with tempfile.TemporaryDirectory() as t:
     assert abs(montage.duree(dest) - 4.0) < 0.2, montage.duree(dest)
 prompt = (Path(__file__).resolve().parent.parent / "prompts/community_manager.md").read_text(encoding="utf-8")
 assert "monté à bord" not in prompt, "un exemple de commentaire dans la consigne est recopié tel quel (Short Verdun)"
+# 27/12 (Short Rocky) : la phrase coupée sort aussi de la description
+d = retouche.description_sans("La vérité. En 1970, il tourne. Ruiné, il écrit.\n\n#cinema", ["En 1970, il tourne."])
+assert d == "La vérité. Ruiné, il écrit.\n\n#cinema", d
 print("OK coupe")
 
 # 17/12 : couper dans une longue (phrases numérotées d'un bout à l'autre, chapitres de la description avancés)

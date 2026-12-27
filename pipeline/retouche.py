@@ -223,6 +223,13 @@ def sans_les_phrases(script: dict, phrases: list[int]) -> dict:
     return {**script, "chapitres": out}
 
 
+def description_sans(description: str, phrases: list[str]) -> str:
+    """27/12 (Short Rocky) : la description, tirée de la voix off, gardait la phrase coupée de la vidéo."""
+    for p in phrases:
+        description = str(description or "").replace(f"{p} ", "").replace(p, "")
+    return description
+
+
 def decaler_chapitres(description: str, coupes: list[tuple[float, float]]) -> str:
     """Horodatages « MM:SS Titre » d'une longue, avancés de ce qui a été coupé avant eux."""
     import re
@@ -456,6 +463,8 @@ def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, che
         image = image_du_plan(mp4, plans, total, n, travail / "vignette_fond.jpg")
         vignette = montage_long.miniature(image, texte, mot, travail / "miniature.jpg")
 
+    # à calculer AVANT la coupe, qui vide `plans` (27/12 : la mention IA restait sur un Short coupé)
+    tout_archive = bool(plans) and all(credit_neuf.get(i, p.get("credit")) for i, p in enumerate(plans))
     neuve = mp4
     if remplacements:
         neuve = remplacer_plans(mp4, origine / ("habillage.ass" if longue else "sous_titres.ass"), plans, total,
@@ -466,6 +475,9 @@ def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, che
         coupes = intervalles_a_couper(lire("mots.json"), cmd["couper"], total)
         neuve = couper_video(neuve, coupes, travail / "video_coupee.mp4")
         attendu = total - sum(b - a for a, b in coupes)
+        if not longue:
+            meta = {**meta, "description": description_sans(
+                meta.get("description"), [str(script["phrases"][n - 1]) for n in cmd["couper"]])}
         script = sans_les_phrases(script, cmd["couper"])
         if longue:
             meta = {**meta, "description": decaler_chapitres(meta["description"], coupes)}
@@ -477,7 +489,7 @@ def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, che
     commentaire = entree.get("commentaire_en_attente") or meta.get("commentaire") or ""
     meta = credits_retouches({**meta, "commentaire": commentaire}, credits, retires)
     # 23/12 : les images IA toutes remplacées par des archives, la description disait encore « certaines images générées par IA »
-    if plans and all(credit_neuf.get(i, p.get("credit")) for i, p in enumerate(plans)):
+    if tout_archive:
         meta["description"] = meta["description"].replace("Voix et certaines images générées par IA.", "Voix générée par IA.")
     quand = entree.get("publication")
     maintenant = maintenant or dt.datetime.now(dt.timezone.utc)
