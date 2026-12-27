@@ -5380,7 +5380,7 @@
         "précision ajoutée à la description"
       ]
     },
-    "titre": "Post-it : l'erreur de laboratoire devenue indispensable",
+    "titre": "Post-it : pourquoi cette erreur a tout changé",
     "fiche": {
       "promesse": "Découvrez comment le post‑it, l’outil de bureau incontournable, est né d’une colle ratée et d’un bricolage du dimanche qui a changé nos habitudes de travail.",
       "chapitres": [
@@ -5524,7 +5524,15 @@
     "retention_pct": 6.1,
     "abonnes_gagnes": 0,
     "vues_engagees": 3,
-    "minutes_regardees": 1.0
+    "minutes_regardees": 1.0,
+    "relancee": {
+      "le": "2026-12-27T20:01+00:00",
+      "ancien_titre": "Post-it : l'erreur de laboratoire devenue indispensable",
+      "vues_avant": 10,
+      "fait": [
+        "titre"
+      ]
+    }
   },
   {
     "type": "short",
@@ -6349,8 +6357,8 @@
       "phrase 2 coupée"
     ],
     "miniature": false,
-    "dossier_avance": "data/controle_claude/Ae_sxi2pE-k",
-    "publication": "2026-12-27T17:30:00Z"
+    "publication": "2026-12-27T17:30:00Z",
+    "en_ligne_verifie": true
   },
   {
     "type": "short",
