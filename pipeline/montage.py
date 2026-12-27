@@ -506,6 +506,14 @@ def planche_complete(video: Path, total: float, dest: Path, pas: float = 1.2, co
     """09/12 (Claude, relecture du Short Louis XVI) : les 6 captures de `planche_video` ne montrent que 6 des ~22 plans
     d'un Short (et une image toutes les 2 s en rate encore : un plan dure parfois 1,3 s). Ici : une image toutes les `pas` secondes sur TOUTE la vidéo, chacune marquée de son instant (« 12.0s »),
     en vertical, pour répondre « est-ce le sujet ? » à CHAQUE image et pas seulement à six."""
+    # 27/12 (Short retouché, phrase coupée) : la piste image peut finir avant le son ; une capture demandée après la
+    # dernière image était vide et ffmpeg n'écrivait RIEN, sans erreur : on s'arrête à la fin de la piste image
+    piste = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=duration",
+                            "-of", "csv=p=0", str(video)], capture_output=True, text=True).stdout.strip()
+    try:
+        total = min(total, float(piste))
+    except ValueError:
+        pass
     n = max(1, math.ceil(total / pas))
     lignes = math.ceil(n / colonnes)
     tw, th = 180, 320
@@ -524,6 +532,8 @@ def planche_complete(video: Path, total: float, dest: Path, pas: float = 1.2, co
                    + f"xstack=inputs={lignes * colonnes}:layout={disposition}[out]")
     run(["ffmpeg", "-y", "-v", "error", *entrees, "-filter_complex", ";".join(filtres), "-map", "[out]",
          "-frames:v", "1", "-q:v", "3", str(dest)])
+    if not Path(dest).exists():
+        raise RuntimeError("planche complète non écrite")
     return dest
 
 

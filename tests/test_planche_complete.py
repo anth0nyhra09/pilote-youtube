@@ -33,4 +33,13 @@ with tempfile.TemporaryDirectory() as tmp:
     im2 = Image.open(montage.planche_complete(video, total, tmp / "pc2.jpg", pas=2.0, colonnes=2)).convert("RGB")
     assert im2.size == (2 * 180, 2 * 320), im2.size
     assert sum(im2.getpixel((180 + 90, 320 + 200))) < 40  # case vide = noir
+with tempfile.TemporaryDirectory() as tmp:
+    # 27/12 (Short Rocky retouché, phrase coupée) : la piste image finissait avant le son, la dernière capture était vide
+    # et la planche entière n'était jamais écrite, sans aucun message : la relecture ne voyait plus que 6 images
+    tmp = Path(tmp)
+    court = tmp / "court.mp4"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "color=c=red:s=216x384:r=30:d=4",
+                    "-f", "lavfi", "-i", "sine=d=5.3", "-c:v", "libx264", "-c:a", "aac", str(court)], check=True)
+    sortie = montage.planche_complete(court, round(montage.duree(court), 3), tmp / "pc.jpg")
+    assert sortie.exists(), "planche complète non écrite"
 print("OK planche complète")
