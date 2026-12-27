@@ -1,72 +1,6 @@
 [
  {
   "date": "2026-12-23",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Tout change en 1828 quand le Néerlandais Van Houten fait breveter un procédé pour retirer une grande partie du gras du cacao."
- },
- {
-  "date": "2026-12-23",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Sa presse sépare le beurre de cacao et laisse une masse sèche, que l'on réduit en poudre."
- },
- {
-  "date": "2026-12-23",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → En France, la maison Menier proposait déjà une tablette de chocolat en 1836."
- },
- {
-  "date": "2026-12-23",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Pourtant, depuis l'an 2000, l'Union européenne autorise jusqu'à 5 % d'autres graisses végétales, ce que l'étiquette doit signaler."
- },
- {
-  "date": "2026-12-23",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un emballage de chocolat hallucinogène américain (« Magic Chocolate », « Walls might melt »), hors sujet par rapport aux étiquettes de chocolat et à "
- },
- {
-  "date": "2026-12-23",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Montre le devant de boîtes de chocolat avec du texte cyrillique (« ЖАДАЮ ВАМ ») et non une étiquette d'ingrédients."
- },
- {
-  "date": "2026-12-23",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Image à l'envers montrant un emballage américain de complément alimentaire (« male enhancement »), hors sujet par rapport à l'étiquetage européen du chocolat."
- },
- {
-  "date": "2026-12-23",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Anachronismes visuels : tablettes modernes et stylos sur des scènes de 1545 et d'il y a 5 000 ans."
- },
- {
-  "date": "2026-12-23",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Couteaux aux taches rougeâtres évoquant du sang (captures 3 et 7)."
- },
- {
-  "date": "2026-12-23",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Visuels très répétitifs avec artefacts IA sur loupes et couteaux (captures 12 et 14)."
- },
- {
-  "date": "2026-12-23",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Captures 8 et 12 hors sujet (détective sans rapport avec Van Houten ou l'étiquetage)"
- },
- {
-  "date": "2026-12-23",
   "agent": "controle_final",
   "type": "short",
   "remarque": "Forte répétition des mêmes visuels génériques (5/11, 6/9/13, 7/10, 8/12)"
@@ -1798,5 +1732,71 @@
   "agent": "controle_final",
   "type": "short",
   "remarque": "Présence d'une pancarte de musée très visible (« Dame Maggie Smith 1934 - 2024 ») sur les captures 2 et 10."
+ },
+ {
+  "date": "2026-12-27",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un hall de bibliothèque et non l'avant-première du film de 2001."
+ },
+ {
+  "date": "2026-12-27",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un costume d'exposition et non Daniel Radcliffe en 2001."
+ },
+ {
+  "date": "2026-12-27",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Masque de carnaval géant non pertinent pour le sujet."
+ },
+ {
+  "date": "2026-12-27",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Dessin d'amateur ne montrant pas la chouette Hedwige."
+ },
+ {
+  "date": "2026-12-27",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Figurants en costume sans rapport avec la chouette Hedwige."
+ },
+ {
+  "date": "2026-12-27",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Image d'un tableau de classe hors sujet."
+ },
+ {
+  "date": "2026-12-27",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Image hors sujet : montre un gratte-ciel moderne la nuit, sans aucun rapport avec Harry Potter ou les lentilles de contact."
+ },
+ {
+  "date": "2026-12-27",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Lien avec la phrase non évident : simple vue de branches d'arbre en forêt sans aucune chouette visible."
+ },
+ {
+  "date": "2026-12-27",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Image hors sujet : montre un relief en pierre sans aucun lien avec les bougies volant à Poudlard ou les effets spéciaux."
+ },
+ {
+  "date": "2026-12-27",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un panneau végétal et non la première du film."
+ },
+ {
+  "date": "2026-12-27",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre la pierre philosophale mal cadrée au lieu de la première du film."
  }
 ]
