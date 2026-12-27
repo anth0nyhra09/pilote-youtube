@@ -1,113 +1,5 @@
 [
  {
-  "date": "2026-12-22",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Hernán Cortés découvre ce breuvage et en rapporte en Espagne en 1527."
- },
- {
-  "date": "2026-12-22",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Daniel Peter crée le premier chocolat au lait à Vevey en 1875 ou 1876."
- },
- {
-  "date": "2026-12-22",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Gâteaux et publicité ancienne non pertinents pour le carré."
- },
- {
-  "date": "2026-12-22",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Croissants et petit-déjeuner moderne trop éloignés."
- },
- {
-  "date": "2026-12-22",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Tasses de chocolat chaud moderne sans rapport historique."
- },
- {
-  "date": "2026-12-22",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Barre de chocolat différente et biscuits non pertinents."
- },
- {
-  "date": "2026-12-22",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Pâtisseries modernes non adaptées à l'origine brute."
- },
- {
-  "date": "2026-12-22",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Tasses de chocolat chaud moderne sans valeur historique."
- },
- {
-  "date": "2026-12-22",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Montre des gâteaux modernes et non de la poudre."
- },
- {
-  "date": "2026-12-22",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Image peu claire sans lien direct avec le beurre."
- },
- {
-  "date": "2026-12-22",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Montre une glace moderne et non un chocolat à croquer."
- },
- {
-  "date": "2026-12-22",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Montre un donut moderne au lieu d'une texture brute."
- },
- {
-  "date": "2026-12-22",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Photo de famille moderne sans rapport avec le cacao."
- },
- {
-  "date": "2026-12-22",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Sculpture contemporaine sans lien direct avec l'histoire."
- },
- {
-  "date": "2026-12-22",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Présente une boîte moderne de chocolats Merci sans pertinence historique"
- },
- {
-  "date": "2026-12-22",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Montre un chocolat Suchard moderne sans lien avec le sujet"
- },
- {
-  "date": "2026-12-22",
-  "agent": "controle_miniature",
-  "type": "longue",
-  "remarque": "La miniature montre un vieux pot en céramique avec l'inscription 'Je suis à Magdelon', ce qui ne correspond pas du tout au sujet du titre sur le chocolat et sa tablette."
- },
- {
-  "date": "2026-12-23",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Domestiqué il y a plus de 5 000 ans en Équateur, le cacao se buvait parfois pimenté."
- },
- {
   "date": "2026-12-23",
   "agent": "verificateur",
   "type": "short",
@@ -1798,5 +1690,113 @@
   "agent": "controle_final",
   "type": "short",
   "remarque": "Nombre excessif d'images d'ambiance/hors-sujet (plus d'une capture sur six)"
+ },
+ {
+  "date": "2026-12-27",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → En 2001, Warner Bros. Pictures engage Daniel Radcliffe, âgé d'environ 10 ans."
+ },
+ {
+  "date": "2026-12-27",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Pour la saga lancée en 2001, Warner Bros. Pictures confie le rôle principal à Daniel Radcliffe, âgé d'environ 10 ans au début de la production."
+ },
+ {
+  "date": "2026-12-27",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Ne montre pas un livre accessoire et texte coupé sur les bords."
+ },
+ {
+  "date": "2026-12-27",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Dessin amateur au crayon mal cadré et inadapté."
+ },
+ {
+  "date": "2026-12-27",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "La capture 15 montre un simple panneau de sortie touristique (« Hogwarts Bridge Exit ») hors sujet et peu professionnel."
+ },
+ {
+  "date": "2026-12-27",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Plusieurs captures affichent d'importants textes parasites en anglais sous les sous-titres (captures 2, 4, 10 et 15)."
+ },
+ {
+  "date": "2026-12-27",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "La capture 5 est mal recadrée et coupe le titre du livre et le nom de l'autrice."
+ },
+ {
+  "date": "2026-12-27",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "La capture 11 est un quasi-doublon de la capture 9 (même balai mécanique sur fond vert)."
+ },
+ {
+  "date": "2026-12-27",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Le texte ne tient pas clairement la promesse du titre (« 3 secrets cachés ») : il enchaîne deux anecdotes, l'âge du casting, le box-office et la date de diffusion de la série sans "
+ },
+ {
+  "date": "2026-12-27",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Promesse du titre non tenue : le titre annonce « 3 secrets cachés » sur les films, mais le texte enchaîne 5 informations disparates sans révéler de véritables secrets (anecdotes tr"
+ },
+ {
+  "date": "2026-12-27",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Inexactitudes dans le texte : Daniel Radcliffe avait 11 ans lors du casting et du tournage en 2000 (et non « environ 10 ans ») ; l'affirmation selon laquelle les 2 premiers épisode"
+ },
+ {
+  "date": "2026-12-27",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Doublon visuel : les captures 10 et 11 utilisent exactement la même photo de J. K. Rowling."
+ },
+ {
+  "date": "2026-12-27",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Panneau parasite coupé en capture 3 (« RIVET DRIVE » avec un long texte anglais explicatif) et décalage entre l'image et la voix off (vitrine de librairie en capture 5 alors que le"
+ },
+ {
+  "date": "2026-12-27",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Le texte ne tient pas la promesse du titre (« 3 secrets cachés » sur les films) : il égrène des faits connus ou sans lien (origine du livre dans le train, sortie du tome 3, box-off"
+ },
+ {
+  "date": "2026-12-27",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Répétition visuelle importante : les captures 9, 10 et 11 dupliquent respectivement les captures 8, 2 et 3, ce qui donne un montage répétitif et peu professionnel."
+ },
+ {
+  "date": "2026-12-27",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Décalage entre images et propos : J. K. Rowling apparaît sur les chiffres du box-office et la série 2026 (captures 8-9) au lieu du passage sur l'invention du sorcier, et Daniel Rad"
+ },
+ {
+  "date": "2026-12-27",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Lisibilité gênée sur la capture 7 : le sous-titre « ANS AU DÉBUT » se superpose à de gros textes anglais en noir et blanc du journal."
+ },
+ {
+  "date": "2026-12-27",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Présence d'une pancarte de musée très visible (« Dame Maggie Smith 1934 - 2024 ») sur les captures 2 et 10."
  }
 ]
