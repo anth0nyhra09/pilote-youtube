@@ -1,2 +1,2 @@
-corriger
-2026-12-27 15h25 : description du Short Rocky
+controle-claude
+2026-12-27 15h20 : Short Rocky validé, Short Harry Potter refusé (refait)

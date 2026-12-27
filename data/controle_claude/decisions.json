@@ -286,5 +286,17 @@
     "publier_a": null,
     "note": "26/12 : longue Galette des rois. Planche complète et voix off relues. Retouchée : 39 images hors sujet remplacées (boutiques King Cake à Versailles, soirées, studio radio), 21 phrases fausses ou non confirmées coupées (Tacite et l'esclave, guillotine 1791, or 18 carats, 97 %), miniature « Interdit par la loi » remplacée. Faits : Wikipédia (copie areq.net), lepetitjournal, pariszigzag. 1er contrôle : corrigée.",
     "fait": "2026-12-26"
+  },
+  {
+    "video_id": "Ae_sxi2pE-k",
+    "decision": "valider",
+    "publier_a": null,
+    "note": "27/12 : Short Rocky du jour. Planche complète et voix off relues. Phrase 2 coupée (tournage à 200 dollars, date et nature douteuses), images IA objectif et ruelle remplacées par des photos réelles, description corrigée. 1er contrôle : corrigée."
+  },
+  {
+    "video_id": "xtfMiWcbeZw",
+    "decision": "refuser",
+    "publier_a": null,
+    "note": "27/12 : Short Harry Potter du 28/12. « 3 secrets cachés » jamais tenu et « 17 heures », « environ 10 ans » inexacts : titre, couper= et retouche ne suffisent pas, refait avec un texte de Claude vérifié (short forcer)."
   }
 ]
