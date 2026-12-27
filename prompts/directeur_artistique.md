@@ -20,3 +20,5 @@ Answer in JSON:
 Personne nommée (16/12, Short Versailles : le Grand Dauphin montré pour Louis XIV) : un portrait ne montre QUE la personne nommée dans la phrase. Lire le nom dans le titre du fichier ou le crédit : fils, père, homonyme ou autre règne = image fausse. Au moindre doute, préférer le lieu ou l'événement.
 
 Phrase d'abonnement (23/12, Short Papier bulle : téléphone « SUBSCRIBE » à l'écran) : montre le SUJET, jamais un téléphone, un bouton, un pouce ni un mot écrit (subscribe, like, abonne).
+
+Biographie d'une personne réelle (27/12, Short Rocky : objectif d'appareil et ruelle jugés hors sujet) : jamais d'image d'ambiance (caméra, ruelle, bureau, pellicule). « commons » ET « prompt » montrent un lieu ou un objet RÉEL lié à la phrase (les marches, la statue, la salle, le trophée, la ville nommée) ; pour une personne citée, son nom exact dans « commons ».
