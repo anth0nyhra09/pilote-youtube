@@ -6277,18 +6277,16 @@
     "plans": 15,
     "titre": "Rocky : la galère de Stallone 🥊",
     "raison": "images sans rapport avec le sujet (captures 8, 9, 11, 12); Utilisation répétée d'images de stock génériques sans rapport direct avec Stallone ou le film Rocky (objectif de caméra et ruelle); Nombre excessif d'images d'ambiance/hors-sujet (plus d'une capture sur six); capture(s) [11, 12] sans rapport",
-    "video_id": "sLxp8dHQRP0",
-    "url": "https://youtube.com/shorts/sLxp8dHQRP0",
+    "video_id": "ypF2xwH2kPY",
+    "url": "https://youtube.com/shorts/ypF2xwH2kPY",
     "heure_prevue": "2026-12-27T17:30:00Z",
     "controle_claude": {
       "etat": "en_attente",
       "motifs": [
-        "à corriger par Claude : images sans rapport avec le sujet (captures 8, 9, 11, 12); Utilisation répétée d'images de stock génériques sans rapport direct avec Stallone ou le film Rocky (objectif de caméra et ruelle); Nombre excessif d'images d'ambiance/hors-sujet (plus d'une capture sur six); capture(s) [11, 12] sans rapport",
-        "images sans rapport avec le sujet (captures 8, 9, 11, 12)",
-        "images IA sur un fait réel : relecture de Claude (13/12)"
+        "vidéo retouchée : nouvelle relecture obligatoire"
       ],
-      "dossier": "data/controle_claude/sLxp8dHQRP0",
-      "depuis": "2026-12-27T08:38:54Z"
+      "dossier": "data/controle_claude/ypF2xwH2kPY",
+      "depuis": "2026-12-27T13:56:39Z"
     },
     "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nAs-tu vu tous les films de la saga Rocky ?",
     "temps_s": 1360,
@@ -6308,7 +6306,25 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-27T08:52+00:00"
+    "stats_le": "2026-12-27T08:52+00:00",
+    "retouchee_de": "sLxp8dHQRP0",
+    "video_origine": "sLxp8dHQRP0",
+    "retouches": [
+      "plan 7 (plans 7) : Philadelphia Museum of Art steps",
+      "plan 8 (plans 8) : Hollywood sign Los Angeles",
+      "plan 11 (plans 11) : Hollywood Boulevard 1970s",
+      "plan 12 (plans 12) : Hollywood sign Los Angeles",
+      "plan 13 (plans 13) : Philadelphia Museum of Art steps",
+      "plan 14 (plans 14) : Rocky statue Philadelphia",
+      "plan 15 (plans 15) : Oscar statuette Academy Award",
+      "plan 16 (plans 16) : Oscar statuette Academy Award",
+      "plan 17 (plans 17) : Charlie Chaplin portrait",
+      "plan 18 (plans 18) : Orson Welles portrait",
+      "plan 19 (plans 19) : Philadelphia skyline",
+      "phrase 2 coupée"
+    ],
+    "miniature": false,
+    "dossier_avance": "data/controle_claude/ypF2xwH2kPY"
   },
   {
     "type": "short",
