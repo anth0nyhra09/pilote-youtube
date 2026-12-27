@@ -1,20 +1,19 @@
 {
   "constats": [
-    "Le Short 'Tour de Pise' est un succès majeur avec 6 832 vues et 88,6 % de rétention, prouvant l'attrait des monuments iconiques.",
-    "La conversion abonnés est portée par les Shorts (16 cette semaine), mais le taux d'engagement (vues engagées/vues) reste sous les 55 % sur la majorité des vidéos, signalant une accroche initiale perfectible.",
-    "Les vidéos longues souffrent d'un décrochage critique dès les 15 premières secondes (-27,7 points sur le Mont-Saint-Michel).",
-    "La passerelle Shorts vers Longues est inexistante (0 vue issue des Shorts pour les 4 dernières longues), malgré l'usage de sujets communs.",
-    "Le taux de clic sur les longues est trop bas (1,4 % à 1,6 %) pour générer une dynamique de découverte."
+    "Le Short « Tour de Pise » génère à lui seul 36,05 h de visionnage et 13 abonnés avec 87,2 % de rétention.",
+    "Décrochage critique sur les vidéos longues : -31,8 points dès 16 secondes sur « Chocolat ».",
+    "Le ratio vues engagées / vues publiques chute à 44,3 % sur « Verdun », signalant une accroche ratée dès la 1re seconde.",
+    "99,5 % des vues proviennent de non-abonnés, confirmant que l'algorithme teste la chaîne auprès d'un nouveau public.",
+    "Zéro conversion Shorts vers longues (0 % de trafic externe) malgré des sujets communs."
   ],
   "lecons_titres": [
-    "Placer le nom du monument ou de l'icône dans les 3 premiers mots (ex: 'Tour de Pise :')",
-    "Utiliser l'angle 'Ce qu'on ne vous dit pas' ou 'La vérité cachée' pour stimuler la curiosité (vu chez les concurrents).",
-    "Shorts : Limiter à 25-50 caractères sans hashtags dans le texte du titre."
+    "Placer le sujet iconique dans les 3 premiers mots (ex: « Tour de Pise : »)",
+    "Utiliser l'angle de l'utilité cachée pour les objets (ex: « À quoi servent les... »)",
+    "Shorts : Titre de 25 à 50 caractères, sans hashtags (supprimés par le code)."
   ],
   "lecons_miniatures": [
-    "Un seul élément central net (monument ou objet) sur fond contrasté, sans surcharge visuelle.",
-    "Texte de 2 à 4 mots maximum, apportant un complément de mystère au titre.",
-    "Éviter les styles IA trop lisses qui ressemblent à de la publicité générique."
+    "Un seul élément central net sur fond contrasté pour les longues.",
+    "Texte de 2 à 4 mots maximum, apportant un complément de mystère."
   ],
   "sujets_porteurs": [
     "Faits cachés sur des choses courantes que tout le monde connaît ou utilise : objets du quotidien, aliments et boissons, habitudes, corps humain, maison, voiture, téléphone, argent, animaux, météo, sport populaire, jeux, fêtes, marques et produits (sans logo), séries et films cultes.",
@@ -28,45 +27,39 @@
     "Les « mystères » ou théories présentés comme des secrets prouvés ; tout titre qui promet plus que la vidéo.",
     "Changer de cap sur une vidéo de moins de 72 h."
   ],
-  "formats_prioritaires_longue": [
-    "recit_documentaire"
-  ],
-  "formats_prioritaires_short": [
-    "fait_choc"
-  ],
+  "formats_prioritaires_longue": "recit_documentaire",
+  "formats_prioritaires_short": "fait_choc",
   "chaines_a_suivre": [
-    {
-      "id": "UC2Gc0FRhxxScNWy1n1w5zNg",
-      "nom": "Encyclopédie du Goût",
-      "pourquoi": "Excellente utilisation de l'angle 'Tout ce que vous ne saviez pas' sur des sujets quotidiens."
-    },
     {
       "id": "UCVZHiI6EL45ABo97wZVayfg",
       "nom": "Pourquoi on fait tous ça ?",
-      "pourquoi": "Maîtrise de l'accroche psychologique immédiate."
+      "pourquoi": "Maîtrise parfaite de l'accroche sur les objets du quotidien."
+    },
+    {
+      "id": "UCQNm-orYZ_Gv6rp2iTUoS7g",
+      "nom": "Minty Comedic Arts",
+      "pourquoi": "Succès massif sur les 'Things You Didn't Know' (listes)."
     }
   ],
   "regles_apprises": [
     {
-      "regle": "Les Shorts doivent durer entre 35 et 45 secondes pour maximiser la rétention et les abonnés.",
-      "pour": "tous"
+      "regle": "Interdiction de dépasser 45 secondes pour un Short (performance maximale constatée à 38s).",
+      "pour": "scenariste"
     },
     {
-      "regle": "Interdiction de répéter deux fois le même plan visuel dans une vidéo.",
-      "pour": "monteur",
-      "depuis": "2026-12-20",
+      "regle": "Chaque plan visuel doit correspondre strictement à l'époque citée (zéro tolérance anachronisme).",
+      "pour": "documentaliste",
+      "depuis": "2026-12-27",
       "source": "stratège (bilan du lundi)"
     },
     {
       "regle": "L'accroche des longues doit montrer une scène d'action ou un mystère visuel avant la 10e seconde.",
-      "pour": "architecte",
-      "depuis": "2026-12-20",
-      "source": "stratège (bilan du lundi)"
+      "pour": "architecte"
     }
   ],
-  "objectif_semaine": "Atteindre 100 abonnés et 10 heures de visionnage sur les longues.",
-  "message": "Bonjour Anthony. Cette semaine, le Short sur la Tour de Pise a explosé, prouvant que les monuments iconiques sont notre moteur de croissance. Cependant, nos vidéos longues 'meurent' dès le début à cause d'intros trop lentes. J'ai donné l'ordre de supprimer toute introduction abstraite. Nous devons aussi être impitoyables sur la précision des images : trop de Peugeot 104 ont été confondues avec des 205, ce qui décrédibilise la chaîne. On se concentre sur le duo 'Sujet Culte + Accroche Immédiate'.",
-  "semaine": "2026-12-20",
+  "objectif_semaine": "Atteindre 100 abonnés et 15h de visionnage cumulées.",
+  "message": "Salut Anthony. La Tour de Pise nous montre la voie : les monuments iconiques et l'ingénierie captivent. Mais attention, nos vidéos longues 'meurent' en 15 secondes à cause d'intros trop lentes. J'ai donné l'ordre de supprimer toute introduction : on entre direct dans le vif du sujet. Côté technique, on a trop d'anachronismes dans les images, ce qui menace notre future monétisation. On resserre la vis sur la vérification visuelle cette semaine.",
+  "semaine": "2026-12-27",
   "consignes": [
     "Priorité n° 1 : réussir la 1re vraie vidéo longue mardi 1/12 (fabriquée 9 h 13, publiée 17 h 30). Sujet français reconnaissable, 8 à 12 min, ouverture à froid (scène forte), puis le Gardien annonce la promesse et le chemin du dossier ; chapitres YouTube dans la description.",
     "Shorts : ~40 s (35 à 45 s, 8 à 10 phrases) dès le Short du 03/12 (décision d'Anthony, 02/12 : les 3 Shorts de 60 s et plus ont fait 41, 9 et 0 vue contre 1 153 pour le Tunnel de 36 s ; expérience shorts_duree). Ils tournent autour des vidéos longues (bande-annonce le jour J, puis satellites résumé / complément) ; chaque satellite est écrit en POV « tu… » ou en « avant/après », à parts égales, pour mesurer les deux styles (expérience styles_short ; les 4 Shorts de l'ancien modèle ne comptent plus ; verdict au 3e Short de plus de 24 h de chaque style).",

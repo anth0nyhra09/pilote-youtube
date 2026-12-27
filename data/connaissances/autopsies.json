@@ -112,6 +112,44 @@
       ],
       "message": "Salut Anthony. La Tour de Pise cartonne grâce à un sujet universel et une rétention frôlant les 90 %. Continuons à miser sur ces icônes architecturales et ces mystères surprenants pour nos prochains shorts, tout en soignant nos accroches.",
       "le": "2026-12-20"
+    },
+    {
+      "meilleure": "Tour de Pise : comment on l'a sauvée 🗼",
+      "moins_bonne": "Malpasset : le barrage cède sous tes yeux 🌊 #Shorts",
+      "pourquoi_meilleure": [
+        "Sujet extrêmement universel et intrigant sur un monument mondialement connu.",
+        "Taux de rétention exceptionnel de 87.2% grâce à un rythme visuel soutenu.",
+        "Génération massive d'abonnés (13) pour un volume de vues élevé (7 010)."
+      ],
+      "pourquoi_moins_bonne": [
+        "Sujet de catastrophe historique peut-être trop anxiogène ou moins fédérateur en format court.",
+        "Rétention plus faible (53.7%) et volume de vues journalier très bas (2/jour).",
+        "Absence totale d'abonnés gagnés sur cette publication."
+      ],
+      "regles": [
+        {
+          "regle": "Capitaliser sur les monuments iconiques et les solutions d'ingénierie insolites pour maximiser la rétention des Shorts.",
+          "pour": "veilleur",
+          "preuve": "Tour de Pise : 7 010 vues, 87.2% de rétention, 13 abonnés"
+        },
+        {
+          "regle": "Éviter les sujets de catastrophes pures sans angle mystérieux ou insolite prononcé, sous peine de diviser par dix l'engagement.",
+          "pour": "scenariste",
+          "preuve": "Malpasset : 48 vues, 2 vues/jour, 0 abonné"
+        }
+      ],
+      "principes_concurrents": [
+        "Poser une liste chiffrée claire dès le titre ou les premières secondes pour structurer la curiosité (ex: '10 choses' ou '13 choses').",
+        "Utiliser une voix off directe et incarnée qui interpelle le spectateur en cassant le rythme avec des questions provocatrices.",
+        "Alterner des plans de situation réels ou d'archives avec des démonstrations pratiques ou des gros plans dynamiques.",
+        "Maintenir une promesse simple et utile dès l'introduction pour capter l'attention immédiatement sans fioritures."
+      ],
+      "a_tester": [
+        "Tester un format de Short centré sur une liste d'éléments insolites autour d'un objet du quotidien.",
+        "Intégrer une question directe au spectateur dès la toute première seconde de la voix off."
+      ],
+      "message": "Salut Anthony. La Tour de Pise cartonne grâce à son sujet universel et sa super rétention. Continuons à privilégier les angles insolites sur des objets ou monuments connus plutôt que les drames purs. Regarde bien les structures des concurrents pour nos prochaines longues !",
+      "le": "2026-12-27"
     }
   ]
 }

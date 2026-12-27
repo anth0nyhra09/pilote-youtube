@@ -207,6 +207,19 @@
       "preuve": "Short Peugeot 205 du 20/12 : 5 278 300 dit, 5 278 050 selon le constructeur.",
       "depuis": "2026-12-20",
       "source": "bilan Claude"
+    },
+    {
+      "regle": "Shorts : durée strictement comprise entre 35 et 45 secondes.",
+      "pour": "tous",
+      "preuve": "111.3 vues publiques/jour pour < 1 min contre 1.8 pour >= 1 min.",
+      "depuis": "2026-12-27",
+      "source": "statisticien (chiffres du bilan)"
+    },
+    {
+      "regle": "Chaque plan visuel doit correspondre strictement à l'époque citée (zéro tolérance anachronisme).",
+      "pour": "documentaliste",
+      "depuis": "2026-12-27",
+      "source": "stratège (bilan du lundi)"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
- "fenetre": "2026-12-20",
+ "fenetre": "2026-12-27",
  "appels": {
   "gemini-3-flash-preview": 2,
   "gemini-3.5-flash-lite": 1
@@ -7,7 +7,13 @@
  "epuises": [
   "gemini-3.5-flash"
  ],
+ "limites": {
+  "gemini-3.5-flash": 15
+ },
+ "limites_fenetre": {
+  "gemini-3.5-flash": "2026-12-27"
+ },
  "epuises_a": {
-  "gemini-3.5-flash": "2026-12-20T17:46:32+00:00"
+  "gemini-3.5-flash": "2026-12-27T17:46:12+00:00"
  }
 }

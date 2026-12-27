@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-20",
-  "releves": 5,
+  "date": "2026-12-27",
+  "releves": 6,
   "actuel": {
-    "date": "2026-12-20",
-    "abonnes": 38,
-    "heures": 4.3,
-    "vues_shorts_90j": 9270,
+    "date": "2026-12-27",
+    "abonnes": 52,
+    "heures": 7.6,
+    "vues_shorts_90j": 14692,
     "vues_shorts_90j_base": "engagées"
   },
   "rythme_par_semaine": {
-    "abonnes": 16.0,
-    "heures_longues": 3.1
+    "abonnes": 14.0,
+    "heures_longues": 3.3
   },
   "seuils": {
     "palier1": {
@@ -26,11 +26,11 @@
   },
   "previsions": {
     "palier1": {
-      "abonnes": "2027-07-10",
+      "abonnes": "2027-08-08",
       "heures_longues": "plus de 10 ans à ce rythme"
     },
     "complet": {
-      "abonnes": "2028-02-14",
+      "abonnes": "2028-04-14",
       "heures_longues": "plus de 10 ans à ce rythme"
     }
   },
@@ -38,55 +38,54 @@
     {
       "nom": "Décollage",
       "date": "2026-12-31",
-      "jours_restants": 11,
+      "jours_restants": 4,
       "etat": "en retard",
       "manque": [
-        "abonnés 38/50",
-        "h longues 4.3/25"
+        "h longues 7.6/25"
       ],
       "si_rate": "pivot : sujets, titres et miniatures des vidéos longues ; Shorts qui renvoient vers les longues"
     },
     {
       "nom": "Traction",
       "date": "2027-02-28",
-      "jours_restants": 70,
+      "jours_restants": 63,
       "etat": "en retard",
       "manque": [
-        "abonnés 38/200",
-        "h longues 4.3/500"
+        "abonnés 52/200",
+        "h longues 7.6/500"
       ],
       "si_rate": "pivot majeur : autre niche ou autre format de vidéo longue, décision avec Anthony"
     },
     {
       "nom": "Monétisable (YPP palier 1)",
       "date": "2027-05-31",
-      "jours_restants": 162,
+      "jours_restants": 155,
       "etat": "en retard",
       "manque": [
-        "abonnés 38/500",
-        "h longues 4.3/3000"
+        "abonnés 52/500",
+        "h longues 7.6/3000"
       ],
       "si_rate": "dernier délai au 31/08/2027 (jalon suivant), tout l'effort sur les heures des vidéos longues"
     },
     {
       "nom": "Dernier délai monétisable",
       "date": "2027-08-31",
-      "jours_restants": 254,
+      "jours_restants": 247,
       "etat": "en retard",
       "manque": [
-        "abonnés 38/500",
-        "h longues 4.3/3000"
+        "abonnés 52/500",
+        "h longues 7.6/3000"
       ],
       "si_rate": "arrêt du projet (proposé à Anthony, jamais décidé seul)"
     },
     {
       "nom": "Pubs YouTube (YPP complet)",
       "date": "2027-11-30",
-      "jours_restants": 345,
+      "jours_restants": 338,
       "etat": "en retard",
       "manque": [
-        "abonnés 38/1000",
-        "h longues 4.3/8000"
+        "abonnés 52/1000",
+        "h longues 7.6/8000"
       ],
       "si_rate": "bonus, pas d'arrêt : si le palier 1 est atteint, on continue"
     }

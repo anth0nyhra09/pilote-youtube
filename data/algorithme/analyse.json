@@ -1,56 +1,55 @@
 {
-  "diagnostic": "L'algorithme identifie la chaîne comme un média de curiosité historique française, mais la 'bulle' de diffusion des Shorts ne profite pas aux vidéos longues. Le blocage principal est la rétention initiale des longues et le manque de clics (CTR), empêchant YouTube d'élargir l'audience au-delà du premier cercle de test.",
+  "diagnostic": "L'algorithme a identifié 'Faits Cachés' comme une chaîne de curiosité grand public grâce aux Shorts (Tour de Pise). Cependant, il 'étouffe' la diffusion des vidéos longues car le public clique peu (CTR < 1.2%) et décroche immédiatement. Le principal blocage est l'absence de tunnel de conversion et la qualité visuelle (anachronismes) qui risque de bloquer la monétisation pour 'contenu répétitif'.",
   "lecture_surfaces": [
-    "Shorts : 97 % des vues viennent du fil Shorts. Le succès dépend à 100 % du ratio 'regardé vs balayé' (actuellement instable).",
-    "Longues : 77,8 % de Suggestions sur la Peugeot 205, signe que l'algorithme tente de nous placer à côté de vidéos similaires, mais le public ne clique pas assez (CTR 1,4 %)."
+    "Shorts : 95% Fil Shorts (poussée algorithmique active).",
+    "Longues : 50% Accueil / 47% Suggestions (dépendance totale à la recommandation, recherche nulle)."
   ],
   "videos": [
     {
       "id": "Tour de Pise",
       "titre": "Tour de Pise : comment on l'a sauvée",
       "etat": "poussee",
-      "lecture": "Rétention exceptionnelle (88,6 %) sur 3392 vues engagées. L'algorithme a trouvé un public large.",
-      "levier": "Décliner ce format 'Sauvetage d'un monument' en vidéo longue."
+      "lecture": "87.2% de rétention sur 3581 vues engagées : l'algorithme a trouvé un 'winner'.",
+      "levier": "Demander à Anthony d'ajouter le lien 'vidéo associée' vers une longue sur l'ingénierie."
     },
     {
       "id": "Peugeot 205",
       "titre": "Comment la Peugeot 205 a sauvé la marque",
-      "etat": "testee",
-      "lecture": "Bonne part de suggestions (77 %) mais CTR trop faible. Le sujet intéresse, l'emballage non.",
-      "levier": "Changer la miniature pour un plan plus serré et mystérieux."
+      "etat": "calee",
+      "lecture": "CTR 1.19% et -24 points à 10s : la promesse est là mais l'entrée en matière est trop lente.",
+      "levier": "Relanceur : simplifier la miniature (un seul logo Peugeot net)."
     }
   ],
   "subtilites": [
-    "99,4 % de non-abonnés : nous sommes une chaîne de pure découverte, la fidélisation est nulle pour l'instant.",
-    "Les vues engagées sur les Shorts sont souvent la moitié des vues publiques : l'accroche visuelle (seconde 0) est le point faible."
+    "Le ratio vues engagées/publiques sur 'Verdun' (44%) montre que l'accroche visuelle est plus faible que le titre.",
+    "Les rejets pour 'images d'ambiance' (6/14 sur Versailles) indiquent un risque de refus YPP pour contenu générique."
   ],
   "risques": [
     {
-      "risque": "Contenu répétitif (IA)",
+      "risque": "Refus de monétisation pour contenu répétitif/générique.",
       "gravite": "grave",
-      "parade": "Varier les structures de récit et intégrer des archives réelles (Wikimedia) systématiquement."
+      "parade": "Varier les structures de scripts et supprimer les images d'ambiance inutiles."
     }
   ],
   "experiences": [
     {
-      "id": "accroche_mystere",
-      "nom": "Test Accroche Mystère",
-      "hypothese": "Commencer par 'Voici ce qu'on vous a toujours caché sur...' augmente la rétention à 30s.",
-      "mesure": "Rétention à 30s > 60 %",
+      "id": "accroche_directe_longue",
+      "nom": "Zéro Intro",
+      "hypothese": "Supprimer l'introduction fera gagner 15 points de rétention à 30s.",
+      "mesure": "Rétention à 0:30 > 40%",
       "duree": "3 vidéos longues"
     }
   ],
   "mots_cles": [
-    "Peugeot 205 GTI",
-    "Secret Mont-Saint-Michel",
-    "Naufrage Titanic",
-    "Histoire de France",
-    "Mystères oubliés"
+    "Tour de Pise",
+    "Titanic secret",
+    "Peugeot 205 histoire",
+    "Secret de fabrication"
   ],
   "demandes_anthony": [
     {
-      "demande": "Lier manuellement le Short 'Tour de Pise' à une future vidéo longue sur les monuments en péril via le bouton 'Vidéo associée' dans Studio.",
-      "pourquoi": "Maximiser le trafic vers les heures de visionnage qualifiées.",
+      "demande": "Lier le Short 'Tour de Pise' à la vidéo longue 'Mont-Saint-Michel' (via 'vidéo associée').",
+      "pourquoi": "Tester la conversion sur notre Short le plus puissant.",
       "temps": "1 min"
     }
   ],
@@ -58,108 +57,50 @@
     {
       "agent": "community_manager",
       "type": "short",
-      "consigne": "Le titre du Short doit être une affirmation factuelle de 40 caractères max.",
-      "why": "Constaté (vidIQ) : efficacité maximale entre 20 et 40 caractères.",
+      "consigne": "Pour les Shorts satellites, le titre doit être IDENTIQUE à celui de la vidéo longue associée.",
+      "pourquoi": "Passerelle Shorts->Longues inexistante (0 vue).",
       "priorite": 3
     },
     {
-      "agent": "documentaliste",
-      "type": "tous",
-      "consigne": "Vérifier l'année exacte des véhicules et monuments. Pas de Peugeot 104 pour illustrer une 205.",
-      "why": "Nombreux rejets en controle_image cette semaine.",
+      "agent": "scenariste",
+      "type": "short",
+      "consigne": "L'accroche (1re seconde) doit nommer l'objet et poser un paradoxe (ex: 'Ce papier bulle n'était pas pour vos colis').",
+      "pourquoi": "Ratio engagé/public trop bas sur les derniers Shorts.",
+      "priorite": 2
+    },
+    {
+      "agent": "miniaturiste",
+      "type": "longue",
+      "consigne": "Un seul objet, gros plan, contraste saturé. Texte : 3 mots maximum.",
+      "pourquoi": "CTR moyen à 1.1% (objectif > 1.5%).",
       "priorite": 2
     },
     {
       "agent": "architecte",
       "type": "longue",
-      "consigne": "Supprimer toute intro de plus de 5 secondes. Commencer par le climax ou une question choc.",
-      "why": "Perte de 27,7 points de rétention avant 0:12 sur le Mont-Saint-Michel.",
+      "consigne": "Supprimer toute intro. Commencer par le climax ou une question visuelle choc à 0:01.",
+      "pourquoi": "Décrochage massif à 0:16 sur Chocolat.",
       "priorite": 1
     },
     {
-      "agent": "miniaturiste",
-      "type": "longue",
-      "consigne": "Couleurs chaudes/contrastées et un seul objet central, reconnaissable en une seconde. Texte court propre au sujet de la vidéo (jamais une formule identique d'une miniature à l'autre), promesse tenue par la vidéo.",
-      "why": "CTR moyen de 1,5 % (officiel|longues|ctr_relatif).",
+      "agent": "documentaliste",
+      "type": "tous",
+      "consigne": "Vérifier la date de chaque photo d'archive. Interdiction d'utiliser une image post-1990 pour un sujet pré-1980.",
+      "pourquoi": "102 rejets controle_image cette semaine.",
       "priorite": 1
-    },
-    {
-      "agent": "veilleur",
-      "type": "tous",
-      "consigne": "Sujet = objet, lieu ou habitude que tout le monde reconnaît en UNE image, avec une 1re phrase qui nomme le sujet. Garder le cap choses courantes (directive 7).",
-      "why": "Tour de Pise : 6 832 vues, 88,6 % regardé, 12 abonnés (74 % des vues de la semaine) ; sujets moins visuels : ~1 150 vues.",
-      "priorite": 1,
-      "source": "bilan Claude 20/12"
-    },
-    {
-      "agent": "programmateur",
-      "type": "short",
-      "consigne": "Au moins un Short « avant / après » par semaine, 35 à 40 s ; sujet avec assez de photos libres.",
-      "why": "Avant/après : Tunnel 20,9 et Pise 3,5 abonnés/1 000 vues engagées, contre ~1,5 pour les autres (petit échantillon).",
-      "priorite": 2,
-      "source": "bilan Claude 20/12"
-    },
-    {
-      "agent": "programmateur_satellite",
-      "type": "short",
-      "consigne": "Le satellite d'une longue renvoie vers elle en une phrase, sans résumer toute la longue ; sujet jamais déjà traité.",
-      "why": "Longue Peugeot 205 : 73 vues seulement en 3 jours ; la longue a besoin des Shorts.",
-      "priorite": 2,
-      "source": "bilan Claude 20/12"
-    },
-    {
-      "agent": "redacteur",
-      "type": "tous",
-      "consigne": "Aucun total, ratio ou chiffre rond repris d'un résumé : chiffre seulement s'il figure tel quel dans une source (Peugeot 205 : 5 278 050 selon le constructeur, pas 5 278 300).",
-      "why": "Short Peugeot 205 du 20/12 : chiffre inexact trouvé à la relecture.",
-      "priorite": 1,
-      "source": "bilan Claude 20/12"
-    },
-    {
-      "agent": "scenariste",
-      "type": "tous",
-      "consigne": "Un plan = une image différente. Jamais une suite de plans qui reprend les premiers (7 à 14 = 1 à 6) : moins de plans plutôt que des répétitions.",
-      "why": "Short Peugeot 205 du 21/12 refusé (boucle de plans).",
-      "priorite": 1,
-      "source": "bilan Claude 20/12"
-    },
-    {
-      "agent": "monteur_long",
-      "type": "longue",
-      "consigne": "Pas d'intro de plus de 5 s ; scène forte dès la 1re seconde ; plans de 1,8 à 3,4 s la 1re minute.",
-      "why": "Longue Peugeot 205 : 29 % regardé ; ~25 % de l'audience perdue dans les 10 premières secondes.",
-      "priorite": 1,
-      "source": "bilan Claude 20/12"
-    },
-    {
-      "agent": "community_manager_long",
-      "type": "longue",
-      "consigne": "Titre à promesse tenue par la vidéo, sujet nommé dans les 3 premiers mots, chapitres dans la description.",
-      "why": "Longues : 84 vues en 7 jours, 0 abonné ; clic et diffusion à améliorer.",
-      "priorite": 2,
-      "source": "bilan Claude 20/12"
-    },
-    {
-      "agent": "directeur_artistique",
-      "type": "tous",
-      "consigne": "Objet réel précis (modèle de voiture, monument) : photo libre réelle ; jamais une image IA pour un modèle précis.",
-      "why": "Short Peugeot 205 du 21/12 : 17 plans IA sans 205.",
-      "priorite": 1,
-      "source": "bilan Claude 20/12"
     }
   ],
   "sans_consigne": [
+    "veilleur",
+    "programmateur",
+    "programmateur_satellite",
+    "redacteur",
     "directeur_voix",
-    "monteur"
+    "directeur_artistique",
+    "monteur",
+    "monteur_long",
+    "community_manager_long"
   ],
-  "date": "2026-12-20",
-  "portee": "ok",
-  "corrections_claude": [
-    {
-      "date": "2026-12-20",
-      "agent": "miniaturiste",
-      "retire": "Texte : 'LE SECRET OUBLIÉ'",
-      "pourquoi": "texte figé répété sur toutes les miniatures = rythme de masse (directive 8) et promesse pas toujours tenue"
-    }
-  ]
+  "date": "2026-12-27",
+  "portee": "ok"
 }

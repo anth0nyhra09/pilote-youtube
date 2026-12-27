@@ -1,455 +1,13 @@
 {
-  "date": "2026-12-20",
+  "date": "2026-12-27",
   "videos": [
-    {
-      "id": "6y2tOBizjc4",
-      "titre": "Tunnel sous la Manche : la fin d'un calvaire maritime #Shorts",
-      "type": "short",
-      "publie": "2026-11-29",
-      "age_h": 508.2,
-      "age_j": 21.2,
-      "duree_s": 37,
-      "format": "avant_apres",
-      "modele": null,
-      "serie": null,
-      "structure": null,
-      "vues_publiques": 1165,
-      "vues_engagees": 526,
-      "engagees_sur_vues_pct": 45.2,
-      "heures_reelles": 4.5,
-      "heures_calcul_vues": 8.74,
-      "duree_moy_s": 27,
-      "pct_regarde": 75.5,
-      "abonnes_nets": 11,
-      "abonnes_1000_engagees": 20.91,
-      "likes_1000": 60.8,
-      "commentaires_1000": 3.8,
-      "partages_1000": 0.0,
-      "sources_pct": {
-        "SHORTS": 96.7,
-        "YT_SEARCH": 2.1,
-        "YT_OTHER_PAGE": 0.9,
-        "YT_CHANNEL": 0.1,
-        "SOUND_PAGE": 0.1,
-        "NO_LINK_OTHER": 0.0
-      },
-      "impressions": 160,
-      "ctr_pct": 0.62,
-      "ctr_par_surface": {
-        "5": 0.83
-      }
-    },
-    {
-      "id": "YEf92IGN1S0",
-      "titre": "Malpasset : le barrage cède sous tes yeux 🌊 #Shorts",
-      "type": "short",
-      "publie": "2026-11-30",
-      "age_h": 480.3,
-      "age_j": 20.0,
-      "duree_s": 77,
-      "format": "pov_immersif",
-      "modele": "catastrophe",
-      "serie": "POV : tu y es",
-      "structure": null,
-      "vues_publiques": 47,
-      "vues_engagees": 23,
-      "engagees_sur_vues_pct": 48.9,
-      "heures_reelles": 0.28,
-      "heures_calcul_vues": 0.55,
-      "duree_moy_s": 42,
-      "pct_regarde": 55.8,
-      "abonnes_nets": 0,
-      "abonnes_1000_engagees": 0.0,
-      "likes_1000": 173.9,
-      "commentaires_1000": 43.5,
-      "partages_1000": 0.0,
-      "sources_pct": {
-        "SHORTS": 66.0,
-        "YT_SEARCH": 17.0,
-        "YT_CHANNEL": 8.5,
-        "SUBSCRIBER": 4.3,
-        "YT_OTHER_PAGE": 4.3,
-        "NO_LINK_OTHER": 0.0
-      },
-      "impressions": 107,
-      "ctr_pct": 4.67,
-      "ctr_par_surface": {
-        "5": 3.08
-      }
-    },
-    {
-      "id": "TFE2NvNemMU",
-      "titre": "Titanic : la terrible faille cachée 🚨",
-      "type": "short",
-      "publie": "2026-12-01",
-      "age_h": 456.3,
-      "age_j": 19.0,
-      "duree_s": 76,
-      "format": "teaser",
-      "modele": "teaser",
-      "serie": null,
-      "structure": null,
-      "vues_publiques": 16,
-      "vues_engagees": 9,
-      "engagees_sur_vues_pct": 56.2,
-      "heures_reelles": 1.25,
-      "heures_calcul_vues": 2.22,
-      "duree_moy_s": 499,
-      "pct_regarde": 657.0,
-      "abonnes_nets": 0,
-      "abonnes_1000_engagees": 0.0,
-      "likes_1000": 111.1,
-      "commentaires_1000": 111.1,
-      "partages_1000": 0.0,
-      "sources_pct": {
-        "SUBSCRIBER": 50.0,
-        "YT_CHANNEL": 18.8,
-        "SHORTS": 18.8,
-        "YT_SEARCH": 12.5,
-        "NO_LINK_OTHER": 0.0
-      },
-      "impressions": 89,
-      "ctr_pct": 4.49,
-      "ctr_par_surface": {}
-    },
-    {
-      "id": "xesjxtFBEyA",
-      "titre": "Titanic : l'économie secrète qui a causé 1 500 morts",
-      "type": "longue",
-      "publie": "2026-12-01",
-      "age_h": 457.3,
-      "age_j": 19.1,
-      "duree_s": 516,
-      "format": "recit_documentaire",
-      "modele": "catastrophe",
-      "serie": "Histoires vraies",
-      "structure": "thriller_chronologique",
-      "vues_publiques": 14,
-      "vues_engagees": 7,
-      "engagees_sur_vues_pct": 50.0,
-      "heures_reelles": 0.4,
-      "heures_calcul_vues": 0.8,
-      "duree_moy_s": 206,
-      "pct_regarde": 40.0,
-      "abonnes_nets": 1,
-      "abonnes_1000_engagees": 142.86,
-      "likes_1000": 0.0,
-      "commentaires_1000": 285.7,
-      "partages_1000": 0.0,
-      "sources_pct": {
-        "SUBSCRIBER": 35.7,
-        "YT_SEARCH": 35.7,
-        "RELATED_VIDEO": 21.4,
-        "YT_CHANNEL": 7.1,
-        "NO_LINK_OTHER": 0.0
-      },
-      "minutes_par_surface": {
-        "SUBSCRIBER": 8,
-        "YT_CHANNEL": 1,
-        "YT_SEARCH": 5,
-        "RELATED_VIDEO": 8
-      },
-      "accueil_detail": [
-        {
-          "detail": "/my_subscriptions",
-          "vues": 4,
-          "minutes": 0
-        },
-        {
-          "detail": "what-to-watch",
-          "vues": 1,
-          "minutes": 8
-        }
-      ],
-      "impressions": 130,
-      "ctr_pct": 5.38,
-      "ctr_par_surface": {}
-    },
-    {
-      "id": "pgJk-6DlQBM",
-      "titre": "Titanic : le calvaire de la clé oubliée",
-      "type": "short",
-      "publie": "2026-12-02",
-      "age_h": 432.3,
-      "age_j": 18.0,
-      "duree_s": 61,
-      "format": "satellite",
-      "modele": "coulisses",
-      "serie": "POV : tu y es",
-      "structure": null,
-      "vues_publiques": 107,
-      "vues_engagees": 50,
-      "engagees_sur_vues_pct": 46.7,
-      "heures_reelles": 0.35,
-      "heures_calcul_vues": 0.65,
-      "duree_moy_s": 22,
-      "pct_regarde": 37.1,
-      "abonnes_nets": 2,
-      "abonnes_1000_engagees": 40.0,
-      "likes_1000": 100.0,
-      "commentaires_1000": 20.0,
-      "partages_1000": 0.0,
-      "sources_pct": {
-        "SHORTS": 86.0,
-        "YT_SEARCH": 6.5,
-        "YT_CHANNEL": 3.7,
-        "SUBSCRIBER": 1.9,
-        "EXT_URL": 1.9,
-        "NO_LINK_OTHER": 0.0
-      },
-      "impressions": 132,
-      "ctr_pct": 3.03,
-      "ctr_par_surface": {
-        "5": 4.62
-      }
-    },
-    {
-      "id": "nGcZnL3WSIY",
-      "titre": "Mont-Saint-Michel : La prison des mers 🌊",
-      "type": "short",
-      "publie": "2026-12-03",
-      "age_h": 408.3,
-      "age_j": 17.0,
-      "duree_s": 42,
-      "format": "teaser",
-      "modele": "teaser",
-      "serie": null,
-      "structure": null,
-      "vues_publiques": 288,
-      "vues_engagees": 140,
-      "engagees_sur_vues_pct": 48.6,
-      "heures_reelles": 1.07,
-      "heures_calcul_vues": 2.08,
-      "duree_moy_s": 26,
-      "pct_regarde": 62.4,
-      "abonnes_nets": 0,
-      "abonnes_1000_engagees": 0.0,
-      "likes_1000": 42.9,
-      "commentaires_1000": 7.1,
-      "partages_1000": 7.1,
-      "sources_pct": {
-        "SHORTS": 95.1,
-        "YT_SEARCH": 3.1,
-        "YT_CHANNEL": 1.0,
-        "SUBSCRIBER": 0.3,
-        "YT_OTHER_PAGE": 0.3,
-        "NO_LINK_OTHER": 0.0
-      },
-      "impressions": 129,
-      "ctr_pct": 2.33,
-      "ctr_par_surface": {
-        "5": 1.59
-      }
-    },
-    {
-      "id": "7nRPgXbfI3s",
-      "titre": "Mont-Saint-Michel : quand la Bastille des Mers terrifiait la France",
-      "type": "longue",
-      "publie": "2026-12-03",
-      "age_h": 409.3,
-      "age_j": 17.1,
-      "duree_s": 599,
-      "format": "recit_documentaire",
-      "modele": "coulisses",
-      "serie": "Histoires vraies",
-      "structure": "enquete_indices",
-      "vues_publiques": 120,
-      "vues_engagees": 49,
-      "engagees_sur_vues_pct": 40.8,
-      "heures_reelles": 2.32,
-      "heures_calcul_vues": 5.53,
-      "duree_moy_s": 166,
-      "pct_regarde": 27.8,
-      "abonnes_nets": 0,
-      "abonnes_1000_engagees": 0.0,
-      "likes_1000": 20.4,
-      "commentaires_1000": 20.4,
-      "partages_1000": 0.0,
-      "sources_pct": {
-        "SUBSCRIBER": 68.3,
-        "RELATED_VIDEO": 28.3,
-        "YT_SEARCH": 1.7,
-        "YT_OTHER_PAGE": 1.7,
-        "NO_LINK_OTHER": 0.0
-      },
-      "minutes_par_surface": {
-        "SUBSCRIBER": 21,
-        "RELATED_VIDEO": 117
-      },
-      "accueil_detail": [
-        {
-          "detail": "what-to-watch",
-          "vues": 73,
-          "minutes": 20
-        },
-        {
-          "detail": "/my_subscriptions",
-          "vues": 8,
-          "minutes": 0
-        },
-        {
-          "detail": "PP",
-          "vues": 1,
-          "minutes": 0
-        }
-      ],
-      "impressions": 1809,
-      "ctr_pct": 1.6,
-      "ctr_par_surface": {
-        "3": 1.37,
-        "7": 1.41
-      }
-    },
-    {
-      "id": "8oW_VTPi1_s",
-      "titre": "Mont-Saint-Michel : de l'abbaye au bagne ⛓️",
-      "type": "short",
-      "publie": "2026-12-04",
-      "age_h": 384.3,
-      "age_j": 16.0,
-      "duree_s": 46,
-      "format": "satellite",
-      "modele": "idee_recue",
-      "serie": "Avant / Après",
-      "structure": null,
-      "vues_publiques": 555,
-      "vues_engagees": 283,
-      "engagees_sur_vues_pct": 51.0,
-      "heures_reelles": 2.23,
-      "heures_calcul_vues": 4.01,
-      "duree_moy_s": 26,
-      "pct_regarde": 56.5,
-      "abonnes_nets": 2,
-      "abonnes_1000_engagees": 7.07,
-      "likes_1000": 67.1,
-      "commentaires_1000": 3.5,
-      "partages_1000": 0.0,
-      "sources_pct": {
-        "SHORTS": 92.1,
-        "YT_SEARCH": 5.9,
-        "YT_CHANNEL": 0.9,
-        "YT_OTHER_PAGE": 0.9,
-        "SOUND_PAGE": 0.2,
-        "NO_LINK_OTHER": 0.0
-      },
-      "impressions": 333,
-      "ctr_pct": 4.2,
-      "ctr_par_surface": {
-        "5": 4.42
-      }
-    },
-    {
-      "id": "0-LEeu2unok",
-      "titre": "Notre-Dame : la bombe oubliée de 1914 💣",
-      "type": "short",
-      "publie": "2026-12-05",
-      "age_h": 360.3,
-      "age_j": 15.0,
-      "duree_s": 41,
-      "format": "teaser",
-      "modele": "teaser",
-      "serie": null,
-      "structure": null,
-      "vues_publiques": 789,
-      "vues_engagees": 411,
-      "engagees_sur_vues_pct": 52.1,
-      "heures_reelles": 2.58,
-      "heures_calcul_vues": 4.38,
-      "duree_moy_s": 20,
-      "pct_regarde": 50.0,
-      "abonnes_nets": 3,
-      "abonnes_1000_engagees": 7.3,
-      "likes_1000": 63.3,
-      "commentaires_1000": 2.4,
-      "partages_1000": 0.0,
-      "sources_pct": {
-        "SHORTS": 94.3,
-        "YT_SEARCH": 4.3,
-        "YT_CHANNEL": 0.6,
-        "YT_OTHER_PAGE": 0.6,
-        "SUBSCRIBER": 0.1,
-        "NO_LINK_OTHER": 0.0
-      },
-      "vitesse": {
-        "total": 411,
-        "jours_suivis": 9,
-        "pic_le": "2026-12-05",
-        "pic_jour_n": 1,
-        "pic_part_pct": 74.5,
-        "part_3_derniers_jours_pct": 0.0,
-        "deuxieme_vague": false
-      },
-      "impressions": 161,
-      "ctr_pct": 3.11,
-      "ctr_par_surface": {
-        "5": 5.31
-      }
-    },
-    {
-      "id": "uncTDv-BVeM",
-      "titre": "Notre-Dame de Paris : la bombe de 1914 qui a failli tout détruire",
-      "type": "longue",
-      "publie": "2026-12-05",
-      "age_h": 361.3,
-      "age_j": 15.1,
-      "duree_s": 499,
-      "format": "recit_documentaire",
-      "modele": "catastrophe",
-      "serie": "Histoires vraies",
-      "structure": "compte_a_rebours",
-      "vues_publiques": 11,
-      "vues_engagees": 4,
-      "engagees_sur_vues_pct": 36.4,
-      "heures_reelles": 0.3,
-      "heures_calcul_vues": 0.47,
-      "duree_moy_s": 155,
-      "pct_regarde": 31.1,
-      "abonnes_nets": 0,
-      "abonnes_1000_engagees": 0.0,
-      "likes_1000": 0.0,
-      "commentaires_1000": 250.0,
-      "partages_1000": 0.0,
-      "sources_pct": {
-        "RELATED_VIDEO": 45.5,
-        "SUBSCRIBER": 36.4,
-        "YT_SEARCH": 18.2,
-        "NO_LINK_OTHER": 0.0
-      },
-      "minutes_par_surface": {
-        "RELATED_VIDEO": 18
-      },
-      "accueil_detail": [
-        {
-          "detail": "/my_subscriptions",
-          "vues": 3,
-          "minutes": 0
-        },
-        {
-          "detail": "what-to-watch",
-          "vues": 1,
-          "minutes": 0
-        }
-      ],
-      "vitesse": {
-        "total": 4,
-        "jours_suivis": 6,
-        "pic_le": "2026-12-05",
-        "pic_jour_n": 1,
-        "pic_part_pct": 50.0,
-        "part_3_derniers_jours_pct": 0.0,
-        "deuxieme_vague": true
-      },
-      "impressions": 365,
-      "ctr_pct": 1.37,
-      "ctr_par_surface": {}
-    },
     {
       "id": "jEHA7MIvEE4",
       "titre": "Notre-Dame 1914 : le drapeau, vraiment ? 🚩",
       "type": "short",
       "publie": "2026-12-06",
-      "age_h": 336.3,
-      "age_j": 14.0,
+      "age_h": 504.3,
+      "age_j": 21.0,
       "duree_s": 38,
       "format": "satellite",
       "modele": "catastrophe",
@@ -476,19 +34,10 @@
         "EXT_URL": 0.1,
         "NO_LINK_OTHER": 0.0
       },
-      "vitesse": {
-        "total": 554,
-        "jours_suivis": 7,
-        "pic_le": "2026-12-06",
-        "pic_jour_n": 1,
-        "pic_part_pct": 71.8,
-        "part_3_derniers_jours_pct": 0.0,
-        "deuxieme_vague": false
-      },
-      "impressions": 267,
-      "ctr_pct": 1.12,
+      "impressions": 289,
+      "ctr_pct": 1.04,
       "ctr_par_surface": {
-        "5": 0.9
+        "5": 0.85
       }
     },
     {
@@ -496,18 +45,18 @@
       "titre": "Quand Pearl Harbor bascule en enfer 🔥",
       "type": "short",
       "publie": "2026-12-07",
-      "age_h": 312.4,
-      "age_j": 13.0,
+      "age_h": 480.4,
+      "age_j": 20.0,
       "duree_s": 37,
       "format": "avant_apres",
       "modele": "catastrophe",
       "serie": "Avant / Après",
       "structure": null,
-      "vues_publiques": 1274,
+      "vues_publiques": 1275,
       "vues_engagees": 655,
       "engagees_sur_vues_pct": 51.4,
       "heures_reelles": 5.12,
-      "heures_calcul_vues": 9.2,
+      "heures_calcul_vues": 9.21,
       "duree_moy_s": 26,
       "pct_regarde": 71.2,
       "abonnes_nets": 1,
@@ -516,25 +65,16 @@
       "commentaires_1000": 1.5,
       "partages_1000": 0.0,
       "sources_pct": {
-        "SHORTS": 97.0,
+        "SHORTS": 96.9,
         "YT_SEARCH": 1.5,
         "YT_OTHER_PAGE": 0.7,
-        "YT_CHANNEL": 0.4,
+        "YT_CHANNEL": 0.5,
         "SUBSCRIBER": 0.3,
         "HASHTAGS": 0.1,
         "NO_LINK_OTHER": 0.0
       },
-      "vitesse": {
-        "total": 655,
-        "jours_suivis": 5,
-        "pic_le": "2026-12-07",
-        "pic_jour_n": 1,
-        "pic_part_pct": 96.5,
-        "part_3_derniers_jours_pct": 0.0,
-        "deuxieme_vague": false
-      },
-      "impressions": 261,
-      "ctr_pct": 0.77,
+      "impressions": 287,
+      "ctr_pct": 0.7,
       "ctr_par_surface": {
         "5": 0.0
       }
@@ -544,136 +84,115 @@
       "titre": "Tour de Pise : comment on l'a sauvée 🗼",
       "type": "short",
       "publie": "2026-12-14",
-      "age_h": 144.3,
-      "age_j": 6.0,
+      "age_h": 312.3,
+      "age_j": 13.0,
       "duree_s": 38,
       "format": "fait_choc",
       "modele": "coulisses",
       "serie": "Le fait caché du jour",
       "structure": null,
-      "vues_publiques": 6478,
-      "vues_engagees": 3392,
-      "engagees_sur_vues_pct": 52.4,
-      "heures_reelles": 34.65,
-      "heures_calcul_vues": 59.38,
+      "vues_publiques": 7001,
+      "vues_engagees": 3581,
+      "engagees_sur_vues_pct": 51.1,
+      "heures_reelles": 36.05,
+      "heures_calcul_vues": 64.18,
       "duree_moy_s": 33,
-      "pct_regarde": 88.6,
-      "abonnes_nets": 12,
-      "abonnes_1000_engagees": 3.54,
-      "likes_1000": 23.0,
+      "pct_regarde": 87.2,
+      "abonnes_nets": 13,
+      "abonnes_1000_engagees": 3.63,
+      "likes_1000": 22.1,
       "commentaires_1000": 0.3,
       "partages_1000": 0.3,
       "sources_pct": {
-        "SHORTS": 97.0,
+        "SHORTS": 96.9,
         "YT_SEARCH": 1.6,
         "YT_OTHER_PAGE": 1.2,
         "YT_CHANNEL": 0.1,
-        "SUBSCRIBER": 0.0,
+        "SUBSCRIBER": 0.1,
         "NO_LINK_OTHER": 0.0,
         "EXT_URL": 0.0,
         "SOUND_PAGE": 0.0
       },
-      "vitesse": {
-        "total": 3392,
-        "jours_suivis": 4,
-        "pic_le": "2026-12-15",
-        "pic_jour_n": 2,
-        "pic_part_pct": 42.9,
-        "part_3_derniers_jours_pct": 12.2,
-        "deuxieme_vague": false
-      },
-      "impressions": 141,
-      "ctr_pct": 1.42,
-      "ctr_par_surface": {}
+      "impressions": 214,
+      "ctr_pct": 1.4,
+      "ctr_par_surface": {
+        "5": 0.0
+      }
     },
     {
       "id": "JMreP4WV-WY",
       "titre": "La guillotine fonctionnait encore en 1977 ⚔️",
       "type": "short",
       "publie": "2026-12-15",
-      "age_h": 120.3,
-      "age_j": 5.0,
+      "age_h": 288.3,
+      "age_j": 12.0,
       "duree_s": 38,
       "format": "fait_choc",
       "modele": "idee_recue",
       "serie": "Le fait caché du jour",
       "structure": null,
-      "vues_publiques": 1277,
-      "vues_engagees": 644,
-      "engagees_sur_vues_pct": 50.4,
-      "heures_reelles": 4.62,
-      "heures_calcul_vues": 8.16,
+      "vues_publiques": 1335,
+      "vues_engagees": 671,
+      "engagees_sur_vues_pct": 50.3,
+      "heures_reelles": 4.8,
+      "heures_calcul_vues": 8.53,
       "duree_moy_s": 23,
-      "pct_regarde": 62.9,
+      "pct_regarde": 62.5,
       "abonnes_nets": 1,
-      "abonnes_1000_engagees": 1.55,
-      "likes_1000": 7.8,
-      "commentaires_1000": 4.7,
+      "abonnes_1000_engagees": 1.49,
+      "likes_1000": 7.5,
+      "commentaires_1000": 4.5,
       "partages_1000": 0.0,
       "sources_pct": {
-        "SHORTS": 97.3,
-        "YT_OTHER_PAGE": 1.3,
-        "YT_SEARCH": 0.9,
-        "YT_CHANNEL": 0.5,
+        "SHORTS": 96.6,
+        "YT_SEARCH": 1.4,
+        "YT_OTHER_PAGE": 1.2,
+        "YT_CHANNEL": 0.6,
+        "HASHTAGS": 0.2,
         "NO_LINK_OTHER": 0.0
       },
-      "vitesse": {
-        "total": 645,
-        "jours_suivis": 3,
-        "pic_le": "2026-12-15",
-        "pic_jour_n": 1,
-        "pic_part_pct": 45.9,
-        "part_3_derniers_jours_pct": 10.4,
-        "deuxieme_vague": false
-      },
-      "impressions": 73,
-      "ctr_pct": 4.11,
-      "ctr_par_surface": {}
+      "impressions": 157,
+      "ctr_pct": 1.91,
+      "ctr_par_surface": {
+        "5": 0.0
+      }
     },
     {
       "id": "DKZB4FkI86Q",
       "titre": "Château de Versailles : la vérité crasseuse",
       "type": "short",
       "publie": "2026-12-16",
-      "age_h": 95.9,
-      "age_j": 4.0,
+      "age_h": 263.9,
+      "age_j": 11.0,
       "duree_s": 38,
       "format": "avant_apres",
       "modele": "idee_recue",
       "serie": "Avant / Après",
       "structure": null,
-      "vues_publiques": 1092,
-      "vues_engagees": 592,
-      "engagees_sur_vues_pct": 54.2,
-      "heures_reelles": 4.8,
-      "heures_calcul_vues": 8.19,
-      "duree_moy_s": 27,
-      "pct_regarde": 72.7,
+      "vues_publiques": 1473,
+      "vues_engagees": 787,
+      "engagees_sur_vues_pct": 53.4,
+      "heures_reelles": 6.22,
+      "heures_calcul_vues": 10.64,
+      "duree_moy_s": 26,
+      "pct_regarde": 70.5,
       "abonnes_nets": 1,
-      "abonnes_1000_engagees": 1.69,
-      "likes_1000": 13.5,
-      "commentaires_1000": 1.7,
+      "abonnes_1000_engagees": 1.27,
+      "likes_1000": 11.4,
+      "commentaires_1000": 1.3,
       "partages_1000": 0.0,
       "sources_pct": {
-        "SHORTS": 96.0,
-        "YT_SEARCH": 2.9,
+        "SHORTS": 92.9,
+        "YT_SEARCH": 5.8,
         "YT_OTHER_PAGE": 1.0,
         "YT_CHANNEL": 0.1,
+        "PLAYLIST": 0.1,
         "NO_LINK_OTHER": 0.0
       },
-      "vitesse": {
-        "total": 592,
-        "jours_suivis": 2,
-        "pic_le": "2026-12-16",
-        "pic_jour_n": 1,
-        "pic_part_pct": 73.0,
-        "part_3_derniers_jours_pct": 27.0,
-        "deuxieme_vague": false
-      },
-      "impressions": 440,
-      "ctr_pct": 1.14,
+      "impressions": 813,
+      "ctr_pct": 1.35,
       "ctr_par_surface": {
-        "5": 1.15
+        "5": 1.41
       }
     },
     {
@@ -681,44 +200,36 @@
       "titre": "Bataille de Verdun : le paysage qui a rapetissé 🌋",
       "type": "short",
       "publie": "2026-12-17",
-      "age_h": 72.3,
-      "age_j": 3.0,
+      "age_h": 240.3,
+      "age_j": 10.0,
       "duree_s": 34,
       "format": "avant_apres",
       "modele": "catastrophe",
       "serie": "Avant / Après",
       "structure": null,
-      "vues_publiques": 352,
-      "vues_engagees": 144,
-      "engagees_sur_vues_pct": 40.9,
-      "heures_reelles": 0.72,
-      "heures_calcul_vues": 1.56,
-      "duree_moy_s": 16,
-      "pct_regarde": 47.3,
+      "vues_publiques": 696,
+      "vues_engagees": 308,
+      "engagees_sur_vues_pct": 44.3,
+      "heures_reelles": 1.65,
+      "heures_calcul_vues": 3.29,
+      "duree_moy_s": 17,
+      "pct_regarde": 50.7,
       "abonnes_nets": 2,
-      "abonnes_1000_engagees": 13.89,
-      "likes_1000": 41.7,
-      "commentaires_1000": 6.9,
+      "abonnes_1000_engagees": 6.49,
+      "likes_1000": 26.0,
+      "commentaires_1000": 3.2,
       "partages_1000": 0.0,
       "sources_pct": {
-        "SHORTS": 96.3,
-        "YT_SEARCH": 2.0,
-        "YT_OTHER_PAGE": 1.7,
+        "SHORTS": 94.4,
+        "YT_SEARCH": 3.6,
+        "YT_OTHER_PAGE": 1.9,
+        "YT_CHANNEL": 0.1,
         "NO_LINK_OTHER": 0.0
       },
-      "vitesse": {
-        "total": 144,
-        "jours_suivis": 1,
-        "pic_le": "2026-12-17",
-        "pic_jour_n": 1,
-        "pic_part_pct": 100.0,
-        "part_3_derniers_jours_pct": 100.0,
-        "deuxieme_vague": false
-      },
-      "impressions": 191,
-      "ctr_pct": 1.05,
+      "impressions": 337,
+      "ctr_pct": 0.89,
       "ctr_par_surface": {
-        "5": 0.0
+        "5": 0.78
       }
     },
     {
@@ -726,38 +237,40 @@
       "titre": "Comment la Peugeot 205 a sauvé la marque de la faillite en 1983",
       "type": "longue",
       "publie": "2026-12-17",
-      "age_h": 73.3,
-      "age_j": 3.1,
+      "age_h": 241.3,
+      "age_j": 10.1,
       "duree_s": 512,
       "format": "recit_documentaire",
       "modele": "coulisses",
       "serie": "Histoires vraies",
       "structure": "mythe_realite",
-      "vues_publiques": 45,
-      "vues_engagees": 31,
-      "engagees_sur_vues_pct": 68.9,
-      "heures_reelles": 1.28,
-      "heures_calcul_vues": 1.85,
-      "duree_moy_s": 148,
-      "pct_regarde": 29.0,
+      "vues_publiques": 150,
+      "vues_engagees": 75,
+      "engagees_sur_vues_pct": 50.0,
+      "heures_reelles": 2.93,
+      "heures_calcul_vues": 5.79,
+      "duree_moy_s": 139,
+      "pct_regarde": 27.2,
       "abonnes_nets": 0,
       "abonnes_1000_engagees": 0.0,
-      "likes_1000": 0.0,
-      "commentaires_1000": 32.3,
+      "likes_1000": 13.3,
+      "commentaires_1000": 13.3,
       "partages_1000": 0.0,
       "sources_pct": {
-        "RELATED_VIDEO": 77.8,
-        "SUBSCRIBER": 22.2,
+        "SUBSCRIBER": 50.7,
+        "RELATED_VIDEO": 47.3,
+        "YT_SEARCH": 2.0,
         "NO_LINK_OTHER": 0.0
       },
       "minutes_par_surface": {
-        "RELATED_VIDEO": 76
+        "SUBSCRIBER": 42,
+        "RELATED_VIDEO": 134
       },
       "accueil_detail": [
         {
           "detail": "what-to-watch",
-          "vues": 9,
-          "minutes": 0
+          "vues": 75,
+          "minutes": 42
         },
         {
           "detail": "/my_subscriptions",
@@ -765,19 +278,11 @@
           "minutes": 0
         }
       ],
-      "vitesse": {
-        "total": 31,
-        "jours_suivis": 1,
-        "pic_le": "2026-12-17",
-        "pic_jour_n": 1,
-        "pic_part_pct": 100.0,
-        "part_3_derniers_jours_pct": 100.0,
-        "deuxieme_vague": false
-      },
-      "impressions": 4477,
-      "ctr_pct": 0.67,
+      "impressions": 5544,
+      "ctr_pct": 1.19,
       "ctr_par_surface": {
-        "7": 0.7
+        "3": 3.56,
+        "7": 0.84
       }
     },
     {
@@ -785,14 +290,430 @@
       "titre": "187 balles contre Charles de Gaulle 🚗",
       "type": "short",
       "publie": "2026-12-18",
-      "age_h": 48.3,
-      "age_j": 2.0,
+      "age_h": 216.3,
+      "age_j": 9.0,
       "duree_s": 37,
       "format": "fait_choc",
       "modele": "idee_recue",
       "serie": "Le fait caché du jour",
       "structure": null,
-      "vues_publiques": 1543,
+      "vues_publiques": 1700,
+      "vues_engagees": 952,
+      "engagees_sur_vues_pct": 56.0,
+      "heures_reelles": 8.28,
+      "heures_calcul_vues": 13.69,
+      "duree_moy_s": 29,
+      "pct_regarde": 80.4,
+      "abonnes_nets": 2,
+      "abonnes_1000_engagees": 2.1,
+      "likes_1000": 18.9,
+      "commentaires_1000": 3.2,
+      "partages_1000": 4.2,
+      "sources_pct": {
+        "SHORTS": 94.5,
+        "YT_SEARCH": 2.9,
+        "YT_OTHER_PAGE": 1.9,
+        "EXT_URL": 0.4,
+        "YT_CHANNEL": 0.1,
+        "SOUND_PAGE": 0.1,
+        "NO_LINK_OTHER": 0.0
+      },
+      "impressions": 332,
+      "ctr_pct": 2.11,
+      "ctr_par_surface": {
+        "5": 2.05
+      }
+    },
+    {
+      "id": "nMFWrILMH7o",
+      "titre": "Monopoly : le jeu était anti-monopole 🎲",
+      "type": "short",
+      "publie": "2026-12-19",
+      "age_h": 192.3,
+      "age_j": 8.0,
+      "duree_s": 36,
+      "format": "fait_choc",
+      "modele": "destin",
+      "serie": "Le fait caché du jour",
+      "structure": null,
+      "vues_publiques": 1029,
+      "vues_engagees": 538,
+      "engagees_sur_vues_pct": 52.3,
+      "heures_reelles": 3.0,
+      "heures_calcul_vues": 4.86,
+      "duree_moy_s": 17,
+      "pct_regarde": 47.9,
+      "abonnes_nets": 2,
+      "abonnes_1000_engagees": 3.72,
+      "likes_1000": 18.6,
+      "commentaires_1000": 1.9,
+      "partages_1000": 0.0,
+      "sources_pct": {
+        "SHORTS": 92.2,
+        "YT_SEARCH": 6.3,
+        "YT_OTHER_PAGE": 1.4,
+        "NOTIFICATION": 0.1,
+        "NO_LINK_OTHER": 0.0
+      },
+      "vitesse": {
+        "total": 538,
+        "jours_suivis": 6,
+        "pic_le": "2026-12-19",
+        "pic_jour_n": 1,
+        "pic_part_pct": 82.9,
+        "part_3_derniers_jours_pct": 0.7,
+        "deuxieme_vague": false
+      },
+      "impressions": 564,
+      "ctr_pct": 3.9,
+      "ctr_par_surface": {
+        "5": 4.98
+      }
+    },
+    {
+      "id": "M_OcP5M1Tj4",
+      "titre": "Peugeot 205 : le design secret de Godfroy 🚗",
+      "type": "short",
+      "publie": "2026-12-20",
+      "age_h": 168.3,
+      "age_j": 7.0,
+      "duree_s": 39,
+      "format": "satellite",
+      "modele": "coulisses",
+      "serie": "Le fait caché du jour",
+      "structure": null,
+      "vues_publiques": 2871,
+      "vues_engagees": 1410,
+      "engagees_sur_vues_pct": 49.1,
+      "heures_reelles": 11.7,
+      "heures_calcul_vues": 22.33,
+      "duree_moy_s": 28,
+      "pct_regarde": 72.7,
+      "abonnes_nets": 2,
+      "abonnes_1000_engagees": 1.42,
+      "likes_1000": 27.7,
+      "commentaires_1000": 1.4,
+      "partages_1000": 0.0,
+      "sources_pct": {
+        "SHORTS": 94.9,
+        "YT_SEARCH": 3.3,
+        "YT_OTHER_PAGE": 1.4,
+        "SUBSCRIBER": 0.4,
+        "SOUND_PAGE": 0.0,
+        "NO_LINK_OTHER": 0.0
+      },
+      "vitesse": {
+        "total": 1410,
+        "jours_suivis": 5,
+        "pic_le": "2026-12-20",
+        "pic_jour_n": 1,
+        "pic_part_pct": 54.5,
+        "part_3_derniers_jours_pct": 0.6,
+        "deuxieme_vague": false
+      },
+      "impressions": 760,
+      "ctr_pct": 2.89,
+      "ctr_par_surface": {
+        "5": 3.77
+      }
+    },
+    {
+      "id": "4f2oEIv8OfU",
+      "titre": "Dom Pérignon n'a pas inventé le champagne 🍾",
+      "type": "short",
+      "publie": "2026-12-21",
+      "age_h": 144.3,
+      "age_j": 6.0,
+      "duree_s": 37,
+      "format": "fait_choc",
+      "modele": "idee_recue",
+      "serie": "Le fait caché du jour",
+      "structure": null,
+      "vues_publiques": 1245,
+      "vues_engagees": 711,
+      "engagees_sur_vues_pct": 57.1,
+      "heures_reelles": 4.68,
+      "heures_calcul_vues": 7.61,
+      "duree_moy_s": 22,
+      "pct_regarde": 60.4,
+      "abonnes_nets": 3,
+      "abonnes_1000_engagees": 4.22,
+      "likes_1000": 29.5,
+      "commentaires_1000": 2.8,
+      "partages_1000": 2.8,
+      "sources_pct": {
+        "SHORTS": 96.5,
+        "YT_SEARCH": 1.8,
+        "YT_OTHER_PAGE": 1.1,
+        "EXT_URL": 0.2,
+        "SUBSCRIBER": 0.2,
+        "YT_CHANNEL": 0.2,
+        "NO_LINK_OTHER": 0.0
+      },
+      "vitesse": {
+        "total": 711,
+        "jours_suivis": 4,
+        "pic_le": "2026-12-21",
+        "pic_jour_n": 1,
+        "pic_part_pct": 89.0,
+        "part_3_derniers_jours_pct": 1.3,
+        "deuxieme_vague": false
+      },
+      "impressions": 162,
+      "ctr_pct": 1.85,
+      "ctr_par_surface": {}
+    },
+    {
+      "id": "9DU4ctNKOIc",
+      "titre": "Avec du chocolat, on achetait un lapin 🍫",
+      "type": "short",
+      "publie": "2026-12-22",
+      "age_h": 120.3,
+      "age_j": 5.0,
+      "duree_s": 32,
+      "format": "fait_choc",
+      "modele": "idee_recue",
+      "serie": "Le fait caché du jour",
+      "structure": null,
+      "vues_publiques": 128,
+      "vues_engagees": 50,
+      "engagees_sur_vues_pct": 39.1,
+      "heures_reelles": 0.32,
+      "heures_calcul_vues": 0.75,
+      "duree_moy_s": 21,
+      "pct_regarde": 68.1,
+      "abonnes_nets": 0,
+      "abonnes_1000_engagees": 0.0,
+      "likes_1000": 40.0,
+      "commentaires_1000": 20.0,
+      "partages_1000": 0.0,
+      "sources_pct": {
+        "SHORTS": 95.3,
+        "YT_SEARCH": 3.1,
+        "SUBSCRIBER": 1.6,
+        "NO_LINK_OTHER": 0.0
+      },
+      "vitesse": {
+        "total": 50,
+        "jours_suivis": 3,
+        "pic_le": "2026-12-23",
+        "pic_jour_n": 2,
+        "pic_part_pct": 54.0,
+        "part_3_derniers_jours_pct": 6.0,
+        "deuxieme_vague": false
+      },
+      "impressions": 81,
+      "ctr_pct": 0.0,
+      "ctr_par_surface": {}
+    },
+    {
+      "id": "cFPVvJVcEcM",
+      "titre": "Chocolat : ce que cache vraiment ta tablette 🍫",
+      "type": "longue",
+      "publie": "2026-12-22",
+      "age_h": 121.3,
+      "age_j": 5.1,
+      "duree_s": 400,
+      "format": "fait_choc",
+      "modele": "idee_recue",
+      "serie": null,
+      "structure": "mythe_realite",
+      "vues_publiques": 74,
+      "vues_engagees": 44,
+      "engagees_sur_vues_pct": 59.5,
+      "heures_reelles": 1.2,
+      "heures_calcul_vues": 1.93,
+      "duree_moy_s": 94,
+      "pct_regarde": 23.5,
+      "abonnes_nets": 0,
+      "abonnes_1000_engagees": 0.0,
+      "likes_1000": 22.7,
+      "commentaires_1000": 22.7,
+      "partages_1000": 22.7,
+      "sources_pct": {
+        "RELATED_VIDEO": 55.4,
+        "SUBSCRIBER": 36.5,
+        "NO_LINK_OTHER": 5.4,
+        "YT_CHANNEL": 2.7
+      },
+      "minutes_par_surface": {
+        "NO_LINK_OTHER": 2,
+        "SUBSCRIBER": 1,
+        "RELATED_VIDEO": 68
+      },
+      "accueil_detail": [
+        {
+          "detail": "what-to-watch",
+          "vues": 27,
+          "minutes": 1
+        }
+      ],
+      "vitesse": {
+        "total": 44,
+        "jours_suivis": 3,
+        "pic_le": "2026-12-22",
+        "pic_jour_n": 1,
+        "pic_part_pct": 84.1,
+        "part_3_derniers_jours_pct": 4.5,
+        "deuxieme_vague": false
+      },
+      "impressions": 2441,
+      "ctr_pct": 1.23,
+      "ctr_par_surface": {}
+    },
+    {
+      "id": "k-YAkAZrN4M",
+      "titre": "Chocolat : 30 fèves pour un lapin 🍫",
+      "type": "short",
+      "publie": "2026-12-23",
+      "age_h": 96.3,
+      "age_j": 4.0,
+      "duree_s": 39,
+      "format": "teaser",
+      "modele": "teaser",
+      "serie": null,
+      "structure": null,
+      "vues_publiques": 825,
+      "vues_engagees": 470,
+      "engagees_sur_vues_pct": 57.0,
+      "heures_reelles": 3.15,
+      "heures_calcul_vues": 5.04,
+      "duree_moy_s": 22,
+      "pct_regarde": 56.7,
+      "abonnes_nets": 2,
+      "abonnes_1000_engagees": 4.26,
+      "likes_1000": 44.7,
+      "commentaires_1000": 2.1,
+      "partages_1000": 0.0,
+      "sources_pct": {
+        "SHORTS": 98.1,
+        "YT_SEARCH": 1.0,
+        "YT_OTHER_PAGE": 0.8,
+        "NO_LINK_OTHER": 0.1
+      },
+      "vitesse": {
+        "total": 470,
+        "jours_suivis": 2,
+        "pic_le": "2026-12-24",
+        "pic_jour_n": 2,
+        "pic_part_pct": 69.1,
+        "part_3_derniers_jours_pct": 69.1,
+        "deuxieme_vague": false
+      },
+      "impressions": 62,
+      "ctr_pct": 0.0,
+      "ctr_par_surface": {}
+    },
+    {
+      "id": "VlqI2dqfHhw",
+      "titre": "Le papier bulle devait décorer tes murs 📦",
+      "type": "short",
+      "publie": "2026-12-24",
+      "age_h": 72.3,
+      "age_j": 3.0,
+      "duree_s": 34,
+      "format": "fait_choc",
+      "modele": "idee_recue",
+      "serie": "Le fait caché du jour",
+      "structure": null,
+      "vues_publiques": 1221,
+      "vues_engagees": 710,
+      "engagees_sur_vues_pct": 58.1,
+      "heures_reelles": 4.15,
+      "heures_calcul_vues": 6.44,
+      "duree_moy_s": 19,
+      "pct_regarde": 57.3,
+      "abonnes_nets": 4,
+      "abonnes_1000_engagees": 5.63,
+      "likes_1000": 53.5,
+      "commentaires_1000": 1.4,
+      "partages_1000": 0.0,
+      "sources_pct": {
+        "SHORTS": 97.5,
+        "YT_SEARCH": 1.2,
+        "YT_OTHER_PAGE": 1.2,
+        "NO_LINK_OTHER": 0.0
+      },
+      "vitesse": {
+        "total": 710,
+        "jours_suivis": 1,
+        "pic_le": "2026-12-24",
+        "pic_jour_n": 1,
+        "pic_part_pct": 100.0,
+        "part_3_derniers_jours_pct": 100.0,
+        "deuxieme_vague": false
+      },
+      "impressions": 32,
+      "ctr_pct": 0.0,
+      "ctr_par_surface": {}
+    },
+    {
+      "id": "R-A4Wdmi4Wc",
+      "titre": "Post-it : l'erreur de laboratoire devenue indispensable",
+      "type": "longue",
+      "publie": "2026-12-24",
+      "age_h": 73.3,
+      "age_j": 3.1,
+      "duree_s": 371,
+      "format": "comment_ca_marche",
+      "modele": "coulisses",
+      "serie": "Les Coulisses",
+      "structure": "enquete_indices",
+      "vues_publiques": 4,
+      "vues_engagees": 3,
+      "engagees_sur_vues_pct": 75.0,
+      "heures_reelles": 0.02,
+      "heures_calcul_vues": 0.02,
+      "duree_moy_s": 22,
+      "pct_regarde": 6.1,
+      "abonnes_nets": 0,
+      "abonnes_1000_engagees": 0.0,
+      "likes_1000": 0.0,
+      "commentaires_1000": 333.3,
+      "partages_1000": 0.0,
+      "sources_pct": {
+        "RELATED_VIDEO": 75.0,
+        "SUBSCRIBER": 25.0,
+        "NO_LINK_OTHER": 0.0
+      },
+      "minutes_par_surface": {
+        "RELATED_VIDEO": 1
+      },
+      "accueil_detail": [
+        {
+          "detail": "what-to-watch",
+          "vues": 1,
+          "minutes": 0
+        }
+      ],
+      "vitesse": {
+        "total": 3,
+        "jours_suivis": 1,
+        "pic_le": "2026-12-24",
+        "pic_jour_n": 1,
+        "pic_part_pct": 100.0,
+        "part_3_derniers_jours_pct": 100.0,
+        "deuxieme_vague": false
+      },
+      "impressions": 357,
+      "ctr_pct": 1.12,
+      "ctr_par_surface": {
+        "7": 1.39
+      }
+    },
+    {
+      "id": "dg2e2RN2sa8",
+      "titre": "Pourquoi ton clavier n'est pas dans l'ordre ⌨️",
+      "type": "short",
+      "publie": "2026-12-25",
+      "age_h": 48.3,
+      "age_j": 2.0,
+      "duree_s": 35,
+      "format": "fait_choc",
+      "modele": "idee_recue",
+      "serie": "Le fait caché du jour",
+      "structure": null,
+      "vues_publiques": 424,
       "vues_engagees": null,
       "engagees_sur_vues_pct": null,
       "heures_reelles": null,
@@ -806,23 +727,23 @@
       "partages_1000": null,
       "sources_pct": {},
       "vitesse": {},
-      "impressions": 92,
-      "ctr_pct": 2.17,
+      "impressions": 8,
+      "ctr_pct": 0.0,
       "ctr_par_surface": {}
     },
     {
-      "id": "nMFWrILMH7o",
-      "titre": "Monopoly : le jeu était anti-monopole 🎲",
+      "id": "aYtHB8Wx20Y",
+      "titre": "À quoi servent les petits clous de ton jean ? 👖",
       "type": "short",
-      "publie": "2026-12-19",
+      "publie": "2026-12-26",
       "age_h": 24.3,
       "age_j": 1.0,
-      "duree_s": 36,
+      "duree_s": 38,
       "format": "fait_choc",
-      "modele": "destin",
+      "modele": "idee_recue",
       "serie": "Le fait caché du jour",
       "structure": null,
-      "vues_publiques": 884,
+      "vues_publiques": 410,
       "vues_engagees": null,
       "engagees_sur_vues_pct": null,
       "heures_reelles": null,
@@ -838,18 +759,45 @@
       "vitesse": {}
     },
     {
-      "id": "M_OcP5M1Tj4",
-      "titre": "Peugeot 205 : le design secret de Godfroy 🚗",
+      "id": "lqZXQ98v-64",
+      "titre": "Galette des rois : la vraie histoire de la fève et de l'Élysée",
+      "type": "longue",
+      "publie": "2026-12-26",
+      "age_h": 25.3,
+      "age_j": 1.1,
+      "duree_s": 410,
+      "format": "recit_documentaire",
+      "modele": "coulisses",
+      "serie": "Histoires vraies",
+      "structure": "trois_questions",
+      "vues_publiques": 23,
+      "vues_engagees": null,
+      "engagees_sur_vues_pct": null,
+      "heures_reelles": null,
+      "heures_calcul_vues": null,
+      "duree_moy_s": null,
+      "pct_regarde": null,
+      "abonnes_nets": 0,
+      "abonnes_1000_engagees": null,
+      "likes_1000": null,
+      "commentaires_1000": null,
+      "partages_1000": null,
+      "sources_pct": {},
+      "vitesse": {}
+    },
+    {
+      "id": "Ae_sxi2pE-k",
+      "titre": "Rocky : la galère de Stallone 🥊",
       "type": "short",
-      "publie": "2026-12-20",
+      "publie": "2026-12-27",
       "age_h": 0.3,
       "age_j": 0.0,
-      "duree_s": 39,
-      "format": "satellite",
-      "modele": "coulisses",
+      "duree_s": 34,
+      "format": "fait_choc",
+      "modele": "destin",
       "serie": "Le fait caché du jour",
       "structure": null,
-      "vues_publiques": 3,
+      "vues_publiques": 4,
       "vues_engagees": null,
       "engagees_sur_vues_pct": null,
       "heures_reelles": null,
@@ -868,13 +816,38 @@
   "recherche_28j": [
     {
       "detail": "versailles",
-      "vues": 9,
-      "minutes": 1
+      "vues": 15,
+      "minutes": 3
+    },
+    {
+      "detail": "monopoly",
+      "vues": 13,
+      "minutes": 4
+    },
+    {
+      "detail": "205 peugeot",
+      "vues": 5,
+      "minutes": 0
     },
     {
       "detail": "notre dame de paris",
       "vues": 5,
       "minutes": 1
+    },
+    {
+      "detail": "peugeot",
+      "vues": 5,
+      "minutes": 1
+    },
+    {
+      "detail": "peugeot 205",
+      "vues": 5,
+      "minutes": 0
+    },
+    {
+      "detail": "205 gti",
+      "vues": 4,
+      "minutes": 0
     },
     {
       "detail": "werenoi",
@@ -887,69 +860,44 @@
       "minutes": 0
     },
     {
-      "detail": "bluey",
+      "detail": "mont saint michel",
+      "vues": 3,
+      "minutes": 0
+    },
+    {
+      "detail": "pise",
+      "vues": 3,
+      "minutes": 0
+    },
+    {
+      "detail": "14 juillet 2026",
+      "vues": 2,
+      "minutes": 0
+    },
+    {
+      "detail": "2026",
       "vues": 2,
       "minutes": 1
     },
     {
-      "detail": "dragon",
-      "vues": 2,
-      "minutes": 1
-    },
-    {
-      "detail": "justin bieber",
+      "detail": "amir",
       "vues": 2,
       "minutes": 0
     },
     {
-      "detail": "lara raj",
-      "vues": 2,
-      "minutes": 0
-    },
-    {
-      "detail": "le film de maman j'ai raté l'avion",
-      "vues": 2,
-      "minutes": 0
-    },
-    {
-      "detail": "le général tchoutchoubatchou",
-      "vues": 2,
-      "minutes": 0
-    },
-    {
-      "detail": "light stick katseye",
-      "vues": 2,
-      "minutes": 0
-    },
-    {
-      "detail": "love me",
-      "vues": 2,
-      "minutes": 0
-    },
-    {
-      "detail": "michael jackson",
-      "vues": 2,
-      "minutes": 0
-    },
-    {
-      "detail": "notre-dame",
-      "vues": 2,
-      "minutes": 0
-    },
-    {
-      "detail": "sexy nana",
+      "detail": "ballon d'or 2026",
       "vues": 2,
       "minutes": 0
     }
   ],
   "voisins_suggestions_28j": [
     {
-      "vues_apportees": 4,
+      "vues_apportees": 5,
       "titre": "L'incroyable évasion de la prison la plus sécurisée de France",
       "chaine": "Jamy - Epicurieux",
       "chaine_id": "UCG9G2dyRv04FDSH1FSYuLBg",
       "duree_s": 653,
-      "vues": 3602690
+      "vues": 3609683
     },
     {
       "vues_apportees": 3,
@@ -957,7 +905,55 @@
       "chaine": "Hexagone Inconnu",
       "chaine_id": "UCawJ3f6VV7ZFg7Y9MGXwBKA",
       "duree_s": 1037,
-      "vues": 391
+      "vues": 395
+    },
+    {
+      "vues_apportees": 2,
+      "titre": "FULL Queen at LIVE AID Side By Side Comparison with Rami Malek (Bohemian Rhapsody 2018)",
+      "chaine": "martyimscared",
+      "chaine_id": "UCWiR_hhnJXwNhdw91-pa-Xw",
+      "duree_s": 1014,
+      "vues": 33352618
+    },
+    {
+      "vues_apportees": 2,
+      "titre": "Poignets fins ? Le problème est 10 cm plus haut",
+      "chaine": "PRFORM",
+      "chaine_id": "UCaQ9vnbvp0SGR8vIff-oECA",
+      "duree_s": 343,
+      "vues": 116168
+    },
+    {
+      "vues_apportees": 2,
+      "titre": "RALLY CRASHES & FAILS - Diciembre 2024 43/24",
+      "chaine": "Chopito Rally",
+      "chaine_id": "UCBtm9ffTA53huo0M937PIDg",
+      "duree_s": 1057,
+      "vues": 84630
+    },
+    {
+      "vues_apportees": 2,
+      "titre": "C'est une 325TD : c'est écrit dessus",
+      "chaine": "Smells Like GASOLINE",
+      "chaine_id": "UCVMfjO8tFOlYQvg1rDBNnAg",
+      "duree_s": 2884,
+      "vues": 362673
+    },
+    {
+      "vues_apportees": 2,
+      "titre": "VARIÉTÉ FRANÇAISE : C'ÉTAIT MIEUX AVANT, NON ?",
+      "chaine": "Guitare LEGENDE",
+      "chaine_id": "UCfwBG8bYJpI7RGnMRmsZ7qQ",
+      "duree_s": 1042,
+      "vues": 43419
+    },
+    {
+      "vues_apportees": 2,
+      "titre": "LE TEMPLE de H.P. Lovecraft | Livre audio d'horreur illustré",
+      "chaine": "L'antre de Cthulhu",
+      "chaine_id": "UCXYAsQj29eHi-dzmeiaZOOg",
+      "duree_s": 1980,
+      "vues": 420
     },
     {
       "vues_apportees": 2,
@@ -965,7 +961,23 @@
       "chaine": "Projets futur",
       "chaine_id": "UC6wVmTDP8chWZ5PeK0N7Nrg",
       "duree_s": 973,
-      "vues": 274
+      "vues": 301
+    },
+    {
+      "vues_apportees": 2,
+      "titre": "Pourquoi aucun constructeur ne peut plus refaire la Peugeot 205 GTI",
+      "chaine": "MÉCANIQUE & DÉMESURE",
+      "chaine_id": "UCjydZtzx8oVOpnHbJkWsCng",
+      "duree_s": 1283,
+      "vues": 19105
+    },
+    {
+      "vues_apportees": 2,
+      "titre": "NAPOLÉON — Épisode 8 : Le Sacre et le Soleil d'Austerlitz  (1804 — 1805)",
+      "chaine": "L'Histoire en Scène",
+      "chaine_id": "UCCPHoFC8GXFH9catPYFRP3w",
+      "duree_s": 1028,
+      "vues": 161
     },
     {
       "vues_apportees": 2,
@@ -973,88 +985,24 @@
       "chaine": "Le Calcul du Prédateur",
       "chaine_id": "UCWVkifEueb6A51JoWjdTK8A",
       "duree_s": 1795,
-      "vues": 37619
-    },
-    {
-      "vues_apportees": 2,
-      "titre": "🚨 2 500 € DE FACTURE POUR RENDRE SA LOA EN CONCESSION… ON TENTE L'IMPOSSIBLE EN 48H !",
-      "chaine": "Ju LRA",
-      "chaine_id": "UCOhwKHMn9LNr_PXPv6tZNmQ",
-      "duree_s": 2115,
-      "vues": 48065
-    },
-    {
-      "vues_apportees": 2,
-      "titre": "WorkHorses / a fun video",
-      "chaine": "DVDphoto_ca",
-      "chaine_id": "UCRjOTVXrlHzVThrfi3ZJSNQ",
-      "duree_s": 451,
-      "vues": 232400
-    },
-    {
-      "vues_apportees": 1,
-      "titre": "MA NOUVELLE 450 YZF EST UN BIJOU DE TECHNOLOGIE !!!",
-      "chaine": "WeedifulTV",
-      "chaine_id": "UC-w-fhQxfy1D7odDtcXD3Eg",
-      "duree_s": 745,
-      "vues": 711641
-    },
-    {
-      "vues_apportees": 1,
-      "titre": "Plus Size Model Tacorey Williams: 7 Times This Plus-Size Beauty Made Jeans Look AMAZING!",
-      "chaine": "Jennifer's Model Stories",
-      "chaine_id": "UCBlqxRBBYQzrMM9m0JvgmjQ",
-      "duree_s": 147,
-      "vues": 4796
-    },
-    {
-      "vues_apportees": 1,
-      "titre": "Derrière ce GENTIL ÉTUDIANT se cachait un CANNIBALE : L'affaire Issei Sagawa",
-      "chaine": "Hugo Varenne",
-      "chaine_id": "UCpNvfGoAvzbEr6UziHrKeBw",
-      "duree_s": 1281,
-      "vues": 72
-    },
-    {
-      "vues_apportees": 1,
-      "titre": "Photos réelles et mystérieuses du Titanic avant son naufrage !",
-      "chaine": "La Liste Inconnue",
-      "chaine_id": "UCTulPQPMY3zGVSDZS8Q5rZQ",
-      "duree_s": 842,
-      "vues": 567399
-    },
-    {
-      "vues_apportees": 1,
-      "titre": "Une révolution dans le monde de la chasse: j'ai testé pour vous le simulateur de tir de chasse GAIM",
-      "chaine": "Feliew Chasse (Hunting)",
-      "chaine_id": "UCWkN-tswUhuJxCAl8z-jwOQ",
-      "duree_s": 1563,
-      "vues": 131301
-    },
-    {
-      "vues_apportees": 1,
-      "titre": "Déboucher et nettoyer son FAP à la maison pour 36€!✅Résultat bluffant!🔥",
-      "chaine": "GLB",
-      "chaine_id": "UCq5akSLluLcgMSxcpu3QYug",
-      "duree_s": 1406,
-      "vues": 1810640
+      "vues": 38216
     }
   ],
   "public_28j": {
-    "non_abonnes_pct": 99.4,
+    "non_abonnes_pct": 99.5,
     "ages_pct": {
-      "65-": 38.8,
-      "55-64": 19.8,
-      "45-54": 13.2,
-      "35-44": 12.8
+      "65-": 32.5,
+      "55-64": 20.3,
+      "45-54": 15.7,
+      "35-44": 14.1
     },
     "pays_pct": {
-      "FR": 77.2,
-      "CI": 5.5,
-      "DZ": 4.8,
-      "CA": 4.6,
-      "BE": 4.2,
-      "SN": 3.6
+      "FR": 79.5,
+      "CI": 4.5,
+      "BE": 4.5,
+      "DZ": 4.4,
+      "CA": 3.8,
+      "SN": 3.3
     }
   },
   "portee": {
@@ -1064,43 +1012,37 @@
   "dispersion": {
     "videos": 10,
     "modeles": [
-      "catastrophe",
       "coulisses",
       "destin",
-      "idee_recue"
+      "idee_recue",
+      "teaser"
     ],
     "formats": [
-      "avant_apres",
+      "comment_ca_marche",
       "fait_choc",
       "recit_documentaire",
-      "satellite"
+      "teaser"
     ],
     "series": [
-      "Avant / Après",
       "Histoires vraies",
       "Le fait caché du jour",
-      "POV : tu y es"
+      "Les Coulisses"
     ]
   },
   "titres_semblables": [],
   "medianes_longues": {
-    "heures_reelles": 0.8400000000000001,
-    "videos": 4
+    "heures_reelles": 1.2,
+    "videos": 3
   },
   "diagnostics": [
-    "Short « Tunnel sous la Manche : la fin d'un calvaire marit » : seulement 45.2 % des lectures deviennent des vues engagées → accroche (1re seconde) à revoir.",
-    "Short « Malpasset : le barrage cède sous tes yeux 🌊 #Short » : seulement 48.9 % des lectures deviennent des vues engagées → accroche (1re seconde) à revoir.",
-    "Short « Titanic : la terrible faille cachée 🚨 » : 657.0 % regardé (> 100 %) mais seulement 9 vues engagées → échantillon trop petit, rien à conclure.",
-    "Longue « Titanic : l'économie secrète qui a causé 1 500 mor » : 0 vue venue des Shorts → les passerelles Short → longue ne marchent pas.",
-    "Short « Titanic : le calvaire de la clé oubliée » : seulement 46.7 % des lectures deviennent des vues engagées → accroche (1re seconde) à revoir.",
-    "Short « Mont-Saint-Michel : La prison des mers 🌊 » : seulement 48.6 % des lectures deviennent des vues engagées → accroche (1re seconde) à revoir.",
-    "Longue « Mont-Saint-Michel : quand la Bastille des Mers ter » : 0 vue venue des Shorts → les passerelles Short → longue ne marchent pas.",
-    "Longue « Notre-Dame de Paris : la bombe de 1914 qui a faill » : 0 vue venue des Shorts → les passerelles Short → longue ne marchent pas.",
-    "« Notre-Dame de Paris : la bombe de 1914 qui a faill » : 2e vague de diffusion → l'algorithme l'a relancée ; refaire ce sujet/angle.",
-    "Short « Bataille de Verdun : le paysage qui a rapetissé 🌋 » : seulement 40.9 % des lectures deviennent des vues engagées → accroche (1re seconde) à revoir.",
+    "Short « Bataille de Verdun : le paysage qui a rapetissé 🌋 » : seulement 44.3 % des lectures deviennent des vues engagées → accroche (1re seconde) à revoir.",
     "Longue « Comment la Peugeot 205 a sauvé la marque de la fai » : 0 vue venue des Shorts → les passerelles Short → longue ne marchent pas.",
-    "17 vidéo(s) où « vues × durée moyenne » surestime les heures de plus de 15 % (vues comptées dès la 1re image depuis le 24/08/2026) : ne juger qu'avec les heures réelles (estimatedMinutesWatched).",
-    "99.4 % des vues (28 j) viennent de NON-abonnés.",
+    "Short « Peugeot 205 : le design secret de Godfroy 🚗 » : seulement 49.1 % des lectures deviennent des vues engagées → accroche (1re seconde) à revoir.",
+    "Short « Avec du chocolat, on achetait un lapin 🍫 » : seulement 39.1 % des lectures deviennent des vues engagées → accroche (1re seconde) à revoir.",
+    "Longue « Chocolat : ce que cache vraiment ta tablette 🍫 » : 0 vue venue des Shorts → les passerelles Short → longue ne marchent pas.",
+    "Longue « Post-it : l'erreur de laboratoire devenue indispen » : 0 vue venue des Shorts → les passerelles Short → longue ne marchent pas.",
+    "15 vidéo(s) où « vues × durée moyenne » surestime les heures de plus de 15 % (vues comptées dès la 1re image depuis le 24/08/2026) : ne juger qu'avec les heures réelles (estimatedMinutesWatched).",
+    "99.5 % des vues (28 j) viennent de NON-abonnés.",
     "Dispersion : 4 modèles et 4 formats sur les 10 dernières vidéos → risque que l'algorithme ne trouve pas UN public."
   ],
   "manques": [
