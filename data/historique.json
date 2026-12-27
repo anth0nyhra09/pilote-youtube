@@ -6408,7 +6408,7 @@
     "type": "short",
     "date": "2026-12-27",
     "heure": "15:21",
-    "statut": "fabriquee",
+    "statut": "programmee",
     "jour_utc": "2026-12-27",
     "pour": "2026-12-28",
     "format": "fait_choc",
@@ -6431,12 +6431,14 @@
     "url": "https://youtube.com/shorts/vBmZUaHlZh8",
     "heure_prevue": "2026-12-28T17:30:00Z",
     "controle_claude": {
-      "etat": "en_attente",
+      "etat": "valide",
       "motifs": [
         "vidéo retouchée : nouvelle relecture obligatoire"
       ],
       "dossier": "data/controle_claude/vBmZUaHlZh8",
-      "depuis": "2026-12-27T14:44:41Z"
+      "depuis": "2026-12-27T14:44:41Z",
+      "decide_le": "2026-12-27T14:48:14Z",
+      "note": "27/12 : Short Harry Potter du 28/12, texte de Claude vérifié (lentilles : Mental Floss, SlashFilm ; Hedwige : L. Erickson, GameStar ; bougies : J. Richardson, SlashFilm). Planche complète vue après retouche (images hors sujet remplacées), question du commentaire corrigée. 1er contrôle : corrigée."
     },
     "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nQuel secret du tournage ignorais-tu ?",
     "temps_s": 986,
@@ -6457,6 +6459,7 @@
       "plan 13 (plans 13) : Great Hall Harry Potter Studios"
     ],
     "miniature": false,
-    "dossier_avance": "data/controle_claude/vBmZUaHlZh8"
+    "dossier_avance": "data/controle_claude/vBmZUaHlZh8",
+    "publication": "2026-12-28T17:30:00Z"
   }
 ]
