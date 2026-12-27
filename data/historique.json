@@ -6257,7 +6257,7 @@
     "type": "short",
     "date": "2026-12-27",
     "heure": "09:16",
-    "statut": "fabriquee",
+    "statut": "programmee",
     "jour_utc": "2026-12-27",
     "pour": "2026-12-27",
     "format": "fait_choc",
@@ -6281,12 +6281,14 @@
     "url": "https://youtube.com/shorts/Ae_sxi2pE-k",
     "heure_prevue": "2026-12-27T17:30:00Z",
     "controle_claude": {
-      "etat": "en_attente",
+      "etat": "valide",
       "motifs": [
         "vidéo retouchée : nouvelle relecture obligatoire"
       ],
       "dossier": "data/controle_claude/Ae_sxi2pE-k",
-      "depuis": "2026-12-27T14:13:56Z"
+      "depuis": "2026-12-27T14:13:56Z",
+      "decide_le": "2026-12-27T14:19:16Z",
+      "note": "27/12 : Short Rocky du jour. Planche complète et voix off relues. Phrase 2 coupée (tournage à 200 dollars, date et nature douteuses), images IA objectif et ruelle remplacées par des photos réelles, description corrigée. 1er contrôle : corrigée."
     },
     "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nAs-tu vu tous les films de la saga Rocky ?",
     "temps_s": 1360,
@@ -6348,13 +6350,14 @@
       "phrase 2 coupée"
     ],
     "miniature": false,
-    "dossier_avance": "data/controle_claude/Ae_sxi2pE-k"
+    "dossier_avance": "data/controle_claude/Ae_sxi2pE-k",
+    "publication": "2026-12-27T17:30:00Z"
   },
   {
     "type": "short",
     "date": "2026-12-27",
     "heure": "09:52",
-    "statut": "fabriquee",
+    "statut": "reserve",
     "jour_utc": "2026-12-27",
     "pour": "2026-12-28",
     "format": "mystere",
@@ -6378,15 +6381,16 @@
     "url": "https://youtube.com/shorts/xtfMiWcbeZw",
     "heure_prevue": "2026-12-28T17:30:00Z",
     "controle_claude": {
-      "etat": "en_attente",
+      "etat": "refuse",
       "motifs": [
         "à corriger par Claude : Le texte ne tient pas la promesse du titre (« 3 secrets cachés » sur les films) : il égrène des faits connus ou sans lien (origine du livre dans le train, sortie du tome 3, box-office, série de 2026) sans structurer 3 secrets cachés.; Répétition visuelle importante : les captures 9, 10 et 11 dupliqu",
         "modèle lite utilisé (controle_image) : relecture de Claude obligatoire"
       ],
       "dossier": "data/controle_claude/xtfMiWcbeZw",
-      "depuis": "2026-12-27T09:41:59Z"
+      "depuis": "2026-12-27T09:41:59Z",
+      "decide_le": "2026-12-27T14:19:16Z",
+      "note": "27/12 : Short Harry Potter du 28/12. « 3 secrets cachés » jamais tenu et « 17 heures », « environ 10 ans » inexacts : titre, couper= et retouche ne suffisent pas, refait avec un texte de Claude vérifié (short forcer)."
     },
-    "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nÀ quel âge as-tu découvert Harry Potter ?",
     "temps_s": 2970,
     "neurones": 0,
     "appels_llm": 17,
@@ -6395,6 +6399,9 @@
       "gemini-3.5-flash": 2,
       "gemini-3.5-flash-lite": 8,
       "gemini-4-hydrogen": 7
-    }
+    },
+    "verrouillee": true,
+    "a_supprimer": true,
+    "supprimee": "2026-12-27T14:19:16Z"
   }
 ]

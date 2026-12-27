@@ -291,12 +291,14 @@
     "video_id": "Ae_sxi2pE-k",
     "decision": "valider",
     "publier_a": null,
-    "note": "27/12 : Short Rocky du jour. Planche complète et voix off relues. Phrase 2 coupée (tournage à 200 dollars, date et nature douteuses), images IA objectif et ruelle remplacées par des photos réelles, description corrigée. 1er contrôle : corrigée."
+    "note": "27/12 : Short Rocky du jour. Planche complète et voix off relues. Phrase 2 coupée (tournage à 200 dollars, date et nature douteuses), images IA objectif et ruelle remplacées par des photos réelles, description corrigée. 1er contrôle : corrigée.",
+    "fait": "2026-12-27"
   },
   {
     "video_id": "xtfMiWcbeZw",
     "decision": "refuser",
     "publier_a": null,
-    "note": "27/12 : Short Harry Potter du 28/12. « 3 secrets cachés » jamais tenu et « 17 heures », « environ 10 ans » inexacts : titre, couper= et retouche ne suffisent pas, refait avec un texte de Claude vérifié (short forcer)."
+    "note": "27/12 : Short Harry Potter du 28/12. « 3 secrets cachés » jamais tenu et « 17 heures », « environ 10 ans » inexacts : titre, couper= et retouche ne suffisent pas, refait avec un texte de Claude vérifié (short forcer).",
+    "fait": "2026-12-27"
   }
 ]
