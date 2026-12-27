@@ -6257,7 +6257,7 @@
     "type": "short",
     "date": "2026-12-27",
     "heure": "09:16",
-    "statut": "programmee",
+    "statut": "publiee",
     "jour_utc": "2026-12-27",
     "pour": "2026-12-27",
     "format": "fait_choc",
@@ -6290,7 +6290,6 @@
       "decide_le": "2026-12-27T14:19:16Z",
       "note": "27/12 : Short Rocky du jour. Planche complète et voix off relues. Phrase 2 coupée (tournage à 200 dollars, date et nature douteuses), images IA objectif et ruelle remplacées par des photos réelles, description corrigée. 1er contrôle : corrigée."
     },
-    "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nAs-tu vu tous les films de la saga Rocky ?",
     "temps_s": 1360,
     "neurones": 1688,
     "appels_llm": 17,
