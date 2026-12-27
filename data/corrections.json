@@ -1,400 +1,401 @@
 [
- {
-  "video_id": "YEf92IGN1S0",
-  "raison": "faute dans la description du Short Malpasset (vue le 01/12)",
-  "remplacer": [
-   [
-    "Revivis la catastrophe",
-    "Revis la catastrophe"
-   ]
-  ],
-  "fait": "2026-12-01"
- },
- {
-  "video_id": "eihfCo8rTe8",
-  "raison": "accent manquant « beret » dans le titre de la longue du 01/12 (vu le 01/12)",
-  "remplacer": [
-   [
-    "Origine beret basque",
-    "Origine du béret basque"
-   ],
-   [
-    "beret basque",
-    "béret basque"
-   ],
-   [
-    "Beret basque",
-    "Béret basque"
-   ]
-  ],
-  "fait": "2026-12-01"
- },
- {
-  "video_id": "eihfCo8rTe8",
-  "raison": "béret basque remplacé par un sujet plus recherché (Anthony 01/12)",
-  "statut": "prive",
-  "fait": "2026-12-01"
- },
- {
-  "video_id": "TFE2NvNemMU",
-  "commentaire": "▶ Vidéo complète : @faits.caches",
-  "raison": "07/12 : essai d'un commentaire très court (Anthony : mention non cliquable, texte trop long)",
-  "rendu": "▶ Vidéo complète : @faits.caches",
-  "fait": "2026-12-07"
- },
- {
-  "video_id": "TFE2NvNemMU",
-  "commentaire": "▶ Vidéo complète sur notre chaîne\nCe drame était-il évitable ?",
-  "raison": "07/12 14h50 (Anthony) : renvoi + question très brève, c'est tout",
-  "rendu": "▶ Vidéo complète sur notre chaîne\nCe drame était-il évitable ?",
-  "fait": "2026-12-07"
- },
- {
-  "video_id": "pgJk-6DlQBM",
-  "commentaire": "▶ Vidéo complète sur notre chaîne\nTu aurais remarqué cet oubli ?",
-  "raison": "07/12 14h50 (Anthony) : renvoi + question très brève, c'est tout",
-  "rendu": "▶ Vidéo complète sur notre chaîne\nTu aurais remarqué cet oubli ?",
-  "fait": "2026-12-07"
- },
- {
-  "video_id": "nGcZnL3WSIY",
-  "commentaire": "▶ Vidéo complète sur notre chaîne\nTu savais, pour la colère de Victor Hugo ?",
-  "raison": "07/12 14h50 (Anthony) : renvoi + question très brève, c'est tout",
-  "rendu": "▶ Vidéo complète sur notre chaîne\nTu savais, pour la colère de Victor Hugo ?",
-  "fait": "2026-12-07"
- },
- {
-  "video_id": "8oW_VTPi1_s",
-  "commentaire": "▶ Vidéo complète sur notre chaîne\nTu savais que c'était une prison ?",
-  "raison": "07/12 14h50 (Anthony) : renvoi + question très brève, c'est tout",
-  "rendu": "▶ Vidéo complète sur notre chaîne\nTu savais que c'était une prison ?",
-  "fait": "2026-12-07"
- },
- {
-  "video_id": "0-LEeu2unok",
-  "commentaire": "▶ Vidéo complète sur notre chaîne\nTu connaissais cet incendie de 1914 ?",
-  "raison": "07/12 14h50 (Anthony) : renvoi + question très brève, c'est tout",
-  "rendu": "▶ Vidéo complète sur notre chaîne\nTu connaissais cet incendie de 1914 ?",
-  "fait": "2026-12-07"
- },
- {
-  "video_id": "jEHA7MIvEE4",
-  "commentaire": "▶ Vidéo complète sur notre chaîne\nTu serais monté sur le toit ?",
-  "raison": "07/12 14h50 (Anthony) : renvoi + question très brève, c'est tout",
-  "rendu": "▶ Vidéo complète sur notre chaîne\nTu serais monté sur le toit ?",
-  "fait": "2026-12-07"
- },
- {
-  "video_id": "qYA2MYVzlJM",
-  "statut": "prive",
-  "raison": "07/12 : fait faux (Notre-Dame « sauvée » d'un incendie en 1914 ; la Ville de Paris dit « légèrement endommagée »). Retenu par Claude avant sa sortie de 18 h 30.",
-  "fait": "2026-12-07"
- },
- {
-  "video_id": "uncTDv-BVeM",
-  "raison": "07/12 : événement central grossi (Ville de Paris : « légèrement endommagée »)",
-  "remplacer": [
-   [
-    "l'incendie de 1914 que l'histoire a oublié",
-    "la bombe de 1914 que l'histoire a oubliée"
-   ],
-   [
-    " Faits vérifiés avant publication.",
-    ""
-   ]
-  ],
-  "debut": "Rectificatif (07/12/2026) : le 11 octobre 1914, la bombe allemande n'a que légèrement endommagé Notre-Dame (source : Ville de Paris). Cette vidéo exagère l'incendie et le risque d'effondrement.",
-  "fait": "2026-12-07"
- },
- {
-  "video_id": "0-LEeu2unok",
-  "raison": "07/12 : même erreur, bande-annonce",
-  "remplacer": [
-   [
-    "l'incendie secret de 1914",
-    "la bombe oubliée de 1914"
-   ],
-   [
-    " Faits vérifiés.",
-    ""
-   ]
-  ],
-  "debut": "Rectificatif (07/12/2026) : le 11 octobre 1914, la bombe allemande n'a que légèrement endommagé Notre-Dame (source : Ville de Paris). Cette vidéo exagère l'incendie et le risque d'effondrement.",
-  "fait": "2026-12-07"
- },
- {
-  "video_id": "jEHA7MIvEE4",
-  "raison": "07/12 : aucune source pour Paris ; l'épisode documenté est à Reims",
-  "remplacer": [
-   [
-    "le drapeau secret",
-    "le drapeau, vraiment ?"
-   ],
-   [
-    " Faits vérifiés.",
-    ""
-   ]
-  ],
-  "debut": "Rectificatif (07/12/2026) : nous n'avons trouvé aucune source pour un drapeau de la Croix-Rouge hissé sur Notre-Dame de Paris en 1914. L'épisode documenté concerne la cathédrale de Reims.",
-  "fait": "2026-12-07"
- },
- {
-  "video_id": "7nRPgXbfI3s",
-  "raison": "07/12 : la cage de Louis XI a été détruite en 1777, avant la Révolution",
-  "remplacer": [
-   [
-    " Faits vérifiés avant publication.",
-    ""
-   ]
-  ],
-  "debut": "Rectificatif (07/12/2026) : la cage de Louis XI a été détruite en 1777, avant la Révolution. Elle n'était donc plus là quand le Mont est devenu une prison.",
-  "fait": "2026-12-07"
- },
- {
-  "video_id": "xesjxtFBEyA",
-  "raison": "07/12 : thèse présentée comme prouvée + remarque d'un spectateur",
-  "remplacer": [
-   [
-    " Faits vérifiés avant publication.",
-    ""
-   ]
-  ],
-  "debut": "Précisions (07/12/2026) : l'opérateur radio travaillait pour la compagnie Marconi et communiquait en morse. Que le navire ait été condamné par ses cloisons est une thèse, pas une certitude prouvée.",
-  "fait": "2026-12-07"
- },
- {
-  "video_id": "4izt2WTXL1M",
-  "remplacer": [
-   [
-    "▶ Le dernier dossier complet du Gardien : Titanic : l'économie secrète qui a causé 1 500 morts https://youtu.be/xesjxtFBEyA\n\n",
-    ""
-   ]
-  ],
-  "raison": "07/12 19h38 (Anthony) : ne garder que les liens cohérents (Pearl Harbor n'a rien à voir avec Titanic)",
-  "fait": "2026-12-07"
- },
- {
-  "video_id": "40HCLLjtBFU",
-  "statut": "prive",
-  "raison": "08/12 : voix ratée (95 s au lieu de 40, 1,07 mot/s brut), bloqué avant sa sortie de 18 h 30",
-  "fait": "2026-12-08"
- },
- {
-  "video_id": "aGX8NmQi-Gs",
-  "statut": "prive",
-  "note": "plan B (Anthony, 08/12) : parfaite ou on ne la sort pas",
-  "raison": "08/12 : texte qui tourne en rond, image d'un autre château",
-  "fait": "2026-12-08"
- },
- {
-  "video_id": "9Ha-wHQTcgw",
-  "raison": "09/12 : Short Concorde, l'avion généré ressemble à un vaisseau spatial (Anthony) ; mis de côté en privé, à corriger",
-  "statut": "prive",
-  "fait": "2026-12-09"
- },
- {
-  "video_id": "UEMVAEQUSMA",
-  "raison": "09/12 : la description annonce des vidéos Pexels/Pixabay alors que le Short n'utilise que des archives Wikimedia",
-  "remplacer": [
-   [
-    "Vidéos : Pexels et Pixabay (licences libres).\n",
-    ""
-   ],
-   [
-    "Vidéos : Pexels et Pixabay (licences libres). ",
-    ""
-   ]
-  ],
-  "fait": "2026-12-09"
- },
- {
-  "video_id": "z2OCDatjmT8",
-  "raison": "09/12 : crédits d'archives coupés en plein mot (Duples, costum, Pari…) et mention Pexels/Pixabay inexacte (le Short n'a que des archives Wikimedia)",
-  "remplacer": [
-   [
-    "Vidéos : Pexels et Pixabay (licences libres). ",
-    ""
-   ],
-   [
-    "Joseph-Siffred Duples —",
-    "Joseph-Siffred Duplessis —"
-   ],
-   [
-    "donjon du Temple. 4è —",
-    "donjon du Temple —"
-   ],
-   [
-    "Convention Nationale, dans la  —",
-    "Convention Nationale —"
-   ],
-   [
-    "avant son e —",
-    "avant son exécution —"
-   ],
-   [
-    "revêtu du grand costum —",
-    "revêtu du grand costume royal en 1779 —"
-   ],
-   [
-    "divisions comparatives des an —",
-    "divisions comparatives des anciennes provinces —"
-   ],
-   [
-    "Valazé à l'assemblée de l —",
-    "Valazé à l'assemblée de la Convention —"
-   ],
-   [
-    "prison de Louis XVI. Pari —",
-    "prison de Louis XVI. Paris Musées —"
-   ],
-   [
-    "Translation de Louis XVI — Swebach-Desfontaines, Jacques François Joseph (Metz, 19–03–1769 - Paris, 10–02–1 (CC0)",
-    "Translation de Louis XVI et de la famille royale — Swebach-Desfontaines, Jacques François Joseph (CC0)"
-   ],
-   [
-    "le 20 janvi —",
-    "le 20 janvier 1793 —"
-   ],
-   [
-    "(Franço —",
-    "(François-Joseph Bosio) —"
-   ]
-  ],
-  "fait": "2026-12-09"
- },
- {
-  "video_id": "40HCLLjtBFU",
-  "statut": "supprimer",
-  "note": "Short Michel-Ange : voix ratée (95 s au lieu de 40), non corrigeable",
-  "raison": "09/12 (Anthony) : corrigeable → corrigée, sinon supprimée tout de suite, jamais gardée en privé",
-  "fait": "2026-12-09"
- },
- {
-  "video_id": "aGX8NmQi-Gs",
-  "statut": "supprimer",
-  "note": "Short Versailles : texte creux, image d'un autre château, non corrigeable",
-  "raison": "09/12 (Anthony) : corrigeable → corrigée, sinon supprimée tout de suite, jamais gardée en privé",
-  "fait": "2026-12-09"
- },
- {
-  "video_id": "Ar62NpypfXg",
-  "statut": "supprimer",
-  "note": "Short Concorde : voix off molle, non corrigeable",
-  "raison": "09/12 (Anthony) : corrigeable → corrigée, sinon supprimée tout de suite, jamais gardée en privé",
-  "fait": "2026-12-09"
- },
- {
-  "video_id": "9Ha-wHQTcgw",
-  "statut": "supprimer",
-  "note": "Short Concorde d'origine (avion généré) : remplacé, plus aucun usage",
-  "raison": "09/12 (Anthony) : corrigeable → corrigée, sinon supprimée tout de suite, jamais gardée en privé",
-  "fait": "2026-12-09"
- },
- {
-  "video_id": "nydxtIH-3rE",
-  "remplacements": [
-   [
-    "Images :\n- The Leaning Tower of Pisa SB — Saffron Blaze (CC BY-SA 3.0), Wikimedia Commons\n- Cathedral and Bell Tower, Square of Miracles, Pisa (29409772904) — Ray in Manila (CC BY 2.0), Wikimedia Commons\n- Pisa - bell in Leaning Tower — Daniel Ventura (CC BY-SA 4.0), Wikimedia Commons\n- Leaning Tower and Cathedral, Pisa 12 — John Samuel (CC BY-SA 4.0), Wikimedia Commons\n- Exterior of the Leaning Tower (Pisa) in April 2024 — PaestumPaestum (CC BY 4.0), Wikimedia Commons\n- Here it is, The Piazza dei Miracoli! Pisa, Italy — Ввласенко (CC BY-SA 3.0), Wikimedia Commons\n- Pisa schiefer turm gewichte 1998 01 — Rolf Gebhardt (CC BY-SA 3.0), Wikimedia Commons\n- Exterior of the Leaning Tower (Pisa) at night — PaestumPaestum (CC BY 4.0), Wikimedia Commons\n- Leaning Tower and Cathedral, Pisa 01 — John Samuel (CC BY-SA 4.0), Wikimedia Commons\n- Leaning Tower and Cathedral, Pisa 02 — John Samuel (CC BY-SA 4.0), Wikimedia Commons\n- Leaning Tower of Pisa Cyark — CyArk, https://www.cyark.org/data-use-policy (CC BY-SA 4.0), Wikimedia Commons\n- Cathedral and Leaning Tower, Pisa 09 — John Samuel (CC BY-SA 4.0), Wikimedia Commons\n- The Leaning Tower of Pisa straightened — Saffron Blaze (CC BY-SA 3.0), Wikimedia Commons\n- Pisa - Leaning Tower — Ingo Mehling (CC BY-SA 4.0), Wikimedia Commons\n- Duomo di Pisa, detail 1 — Lucarelli (CC BY-SA 3.0), Wikimedia Commons\n- Leaning Tower and Cathedral, Pisa 14 — John Samuel (CC BY-SA 4.0), Wikimedia Commons\n- Campanile Dôme - Pise (IT52) - 2022-08-31 - 20 — Chabe01 (CC BY-SA 4.0), Wikimedia Commons\n\nArchives (Wikimedia Commons) :\n- Tour (Pise) — Gzen92 (CC BY-SA 4.0), Wikimedia Commons\n- Tour (Pise) — Gzen92 (CC BY-SA 4.0), Wikimedia Commons\n- Pise-Inclinaison entree de la tour — Bruno Barral, Original uploader was ByB at fr.wikipedia (CC BY-SA 2.5), Wikimedia Commons\n- La Tour de Pise : [photographie de presse] / Agence Meurisse — Agence de presse Meurisse. Agence photographique (commanditaire) (Public domain), Wikimedia Commons\n- Tour Pise depuis Musee — Bruno Barral (CC BY-SA 2.5), Wikimedia Commons\n- Tour pise vue de nuit — Bruno Barral (CC BY-SA 3.0), Wikimedia Commons",
-    "Images (Wikimedia Commons) :\n- The Leaning Tower of Pisa SB — Saffron Blaze (CC BY-SA 3.0)\n- Pisa - bell in Leaning Tower — Daniel Ventura (CC BY-SA 4.0)\n- Exterior of the Leaning Tower (Pisa) in April 2024 — PaestumPaestum (CC BY 4.0)\n- Pisa schiefer turm gewichte 1998 01 — Rolf Gebhardt (CC BY-SA 3.0)\n- Exterior of the Leaning Tower (Pisa) at night — PaestumPaestum (CC BY 4.0)\n- Leaning Tower and Cathedral, Pisa 01 — John Samuel (CC BY-SA 4.0)\n- Leaning Tower and Cathedral, Pisa 02 — John Samuel (CC BY-SA 4.0)\n- Leaning Tower of Pisa Cyark — CyArk, https://www.cyark.org/data-use-policy (CC BY-SA 4.0)\n- Cathedral and Leaning Tower, Pisa 09 — John Samuel (CC BY-SA 4.0)\n- The Leaning Tower of Pisa straightened — Saffron Blaze (CC BY-SA 3.0)\n- Pisa - Leaning Tower — Ingo Mehling (CC BY-SA 4.0)\n- Leaning Tower and Cathedral, Pisa 14 — John Samuel (CC BY-SA 4.0)\n- Campanile Dôme - Pise (IT52) - 2022-08-31 - 20 — Chabe01 (CC BY-SA 4.0)\n- Tour (Pise) — Gzen92 (CC BY-SA 4.0)\n- Pise-Inclinaison entree de la tour — Bruno Barral, Original uploader was ByB at fr.wikipedia (CC BY-SA 2.5)\n- La Tour de Pise : [photographie de presse] / Agence Meurisse — Agence de presse Meurisse. Agence photographique (commanditaire) (Public domain)\n- Tour Pise depuis Musee — Bruno Barral (CC BY-SA 2.5)\n- Tour pise vue de nuit — Bruno Barral (CC BY-SA 3.0)"
-   ]
-  ],
-  "raison": "14/12 : crédits d'images retirées à la retouche, et doublon",
-  "fait": "2026-12-14"
- },
- {
-  "video_id": "nydxtIH-3rE",
-  "remplacements": [],
-  "ajouter": "Autres images (Wikimedia Commons) :\n- Cathedral and Bell Tower, Square of Miracles, Pisa (29409772904) — Ray in Manila (CC BY 2.0)\n- Leaning Tower and Cathedral, Pisa 12 — John Samuel (CC BY-SA 4.0)\n- Here it is, The Piazza dei Miracoli! Pisa, Italy — Ввласенко (CC BY-SA 3.0)\n- Duomo di Pisa, detail 1 — Lucarelli (CC BY-SA 3.0)",
-  "raison": "14/12 : par prudence, aucun crédit retiré (correspondance image/crédit incertaine)",
-  "fait": "2026-12-14"
- },
- {
-  "video_id": "nMFWrILMH7o",
-  "raison": "19/12 : Short Monopoly relu : « dangers du capitalisme sauvage » et « véritable créatrice » dépassent ce que dit la vidéo (Magie = créatrice du Jeu du propriétaire, ancêtre du Monopoly)",
-  "remplacer": [
-   [
-    "Le Monopoly a été inventé à l'origine pour dénoncer les propriétaires terriens et les dangers du capitalisme sauvage. Découvre l'histoire méconnue de sa véritable créatrice, Lizzie Magie.",
-    "Le Monopoly descend d'un jeu créé pour dénoncer les propriétaires qui accaparent la terre. Découvre l'histoire de Lizzie Magie, créatrice du « Jeu du propriétaire », et du brevet qu'elle a vendu 500 dollars."
-   ]
-  ],
-  "fait": "2026-12-19"
- },
- {
-  "video_id": "4f2oEIv8OfU",
-  "raison": "Short Champagne du 21/12 (plan B) : titre de l'agent léger « les bulles n'étaient pas prévues » faux (les tonneliers anglais ajoutaient du sucre exprès en 1662) ; description vague",
-  "remplacer": [
-   [
-    "Champagne : les bulles n'étaient pas prévues 🍾",
-    "Dom Pérignon n'a pas inventé le champagne 🍾"
-   ],
-   [
-    "Le champagne et son histoire insolite avec la pression en bouteille.",
-    "Le vrai début du champagne : un Anglais décrit les bulles en 1662, avant Dom Pérignon."
-   ]
-  ],
-  "fait": "2026-12-21"
- },
- {
-  "video_id": "k-YAkAZrN4M",
-  "raison": "23/12 : Short Chocolat : description à l'envers (« le cacao s'achetait avec des fèves ») et mention d'images IA alors que toutes ont été remplacées",
-  "remplacer": [
-   [
-    "Le chocolat et son histoire révèlent comment le cacao s'achetait autrefois avec des fèves. Découvre l'évolution de la tablette depuis le XVIe siècle jusqu'aux recettes modernes.",
-    "Chocolat : de la monnaie à la tablette. En 1545, trente fèves de cacao achetaient un petit lapin, et 100 fèves une dinde."
-   ],
-   [
-    "Voix et certaines images générées par IA.",
-    "Voix générée par IA."
-   ]
-  ],
-  "fait": "2026-12-23"
- },
- {
-  "video_id": "R-A4Wdmi4Wc",
-  "raison": "24/12 : source hors sujet (Il Post, journal italien), « bricolage du dimanche » coupé du texte, titre de chapitre mal tourné",
-  "remplacer": [
-   [
-    "- Wikipédia — Il Post : https://fr.wikipedia.org/wiki/Il_Post\n",
-    ""
-   ],
-   [
-    "un simple bricolage du dimanche",
-    "un simple marque-page pour hymnaire"
-   ],
-   [
-    "Bricolage du dimanche",
-    "Le prototype"
-   ],
-   [
-    "Regard propre aujourd'hui",
-    "Le Post-it aujourd'hui"
-   ]
-  ],
-  "fait": "2026-12-24"
- },
- {
-  "video_id": "lqZXQ98v-64",
-  "raison": "26/12 : plus aucune phrase sur la guillotine dans la vidéo : titre de chapitre corrigé",
-  "remplacer": [
-   [
-    "Le gâteau de la guillotine",
-    "Le gâteau sous la Révolution"
-   ]
-  ],
-  "fait": "2026-12-26"
- },
- {
-  "video_id": "Ae_sxi2pE-k",
-  "raison": "27/12 Short Rocky : la description gardait la phrase coupée et une mention d'images IA devenue fausse",
-  "remplacer": [
-   [
-    "La vérité sur Rocky. En 1970, il est sans domicile fixe et tourne pour 200 dollars. Ruiné, il écrit seul le scénario du boxeur de Philadelphie Rocky Balboa.",
-    "Sylvester Stallone écrit seul le scénario de Rocky, puis refuse de le vendre sans jouer le rôle-titre. 🥊"
-   ],
-   [
-    "Voix et certaines images générées par IA.",
-    "Voix générée par IA."
-   ]
-  ]
- }
+  {
+    "video_id": "YEf92IGN1S0",
+    "raison": "faute dans la description du Short Malpasset (vue le 01/12)",
+    "remplacer": [
+      [
+        "Revivis la catastrophe",
+        "Revis la catastrophe"
+      ]
+    ],
+    "fait": "2026-12-01"
+  },
+  {
+    "video_id": "eihfCo8rTe8",
+    "raison": "accent manquant « beret » dans le titre de la longue du 01/12 (vu le 01/12)",
+    "remplacer": [
+      [
+        "Origine beret basque",
+        "Origine du béret basque"
+      ],
+      [
+        "beret basque",
+        "béret basque"
+      ],
+      [
+        "Beret basque",
+        "Béret basque"
+      ]
+    ],
+    "fait": "2026-12-01"
+  },
+  {
+    "video_id": "eihfCo8rTe8",
+    "raison": "béret basque remplacé par un sujet plus recherché (Anthony 01/12)",
+    "statut": "prive",
+    "fait": "2026-12-01"
+  },
+  {
+    "video_id": "TFE2NvNemMU",
+    "commentaire": "▶ Vidéo complète : @faits.caches",
+    "raison": "07/12 : essai d'un commentaire très court (Anthony : mention non cliquable, texte trop long)",
+    "rendu": "▶ Vidéo complète : @faits.caches",
+    "fait": "2026-12-07"
+  },
+  {
+    "video_id": "TFE2NvNemMU",
+    "commentaire": "▶ Vidéo complète sur notre chaîne\nCe drame était-il évitable ?",
+    "raison": "07/12 14h50 (Anthony) : renvoi + question très brève, c'est tout",
+    "rendu": "▶ Vidéo complète sur notre chaîne\nCe drame était-il évitable ?",
+    "fait": "2026-12-07"
+  },
+  {
+    "video_id": "pgJk-6DlQBM",
+    "commentaire": "▶ Vidéo complète sur notre chaîne\nTu aurais remarqué cet oubli ?",
+    "raison": "07/12 14h50 (Anthony) : renvoi + question très brève, c'est tout",
+    "rendu": "▶ Vidéo complète sur notre chaîne\nTu aurais remarqué cet oubli ?",
+    "fait": "2026-12-07"
+  },
+  {
+    "video_id": "nGcZnL3WSIY",
+    "commentaire": "▶ Vidéo complète sur notre chaîne\nTu savais, pour la colère de Victor Hugo ?",
+    "raison": "07/12 14h50 (Anthony) : renvoi + question très brève, c'est tout",
+    "rendu": "▶ Vidéo complète sur notre chaîne\nTu savais, pour la colère de Victor Hugo ?",
+    "fait": "2026-12-07"
+  },
+  {
+    "video_id": "8oW_VTPi1_s",
+    "commentaire": "▶ Vidéo complète sur notre chaîne\nTu savais que c'était une prison ?",
+    "raison": "07/12 14h50 (Anthony) : renvoi + question très brève, c'est tout",
+    "rendu": "▶ Vidéo complète sur notre chaîne\nTu savais que c'était une prison ?",
+    "fait": "2026-12-07"
+  },
+  {
+    "video_id": "0-LEeu2unok",
+    "commentaire": "▶ Vidéo complète sur notre chaîne\nTu connaissais cet incendie de 1914 ?",
+    "raison": "07/12 14h50 (Anthony) : renvoi + question très brève, c'est tout",
+    "rendu": "▶ Vidéo complète sur notre chaîne\nTu connaissais cet incendie de 1914 ?",
+    "fait": "2026-12-07"
+  },
+  {
+    "video_id": "jEHA7MIvEE4",
+    "commentaire": "▶ Vidéo complète sur notre chaîne\nTu serais monté sur le toit ?",
+    "raison": "07/12 14h50 (Anthony) : renvoi + question très brève, c'est tout",
+    "rendu": "▶ Vidéo complète sur notre chaîne\nTu serais monté sur le toit ?",
+    "fait": "2026-12-07"
+  },
+  {
+    "video_id": "qYA2MYVzlJM",
+    "statut": "prive",
+    "raison": "07/12 : fait faux (Notre-Dame « sauvée » d'un incendie en 1914 ; la Ville de Paris dit « légèrement endommagée »). Retenu par Claude avant sa sortie de 18 h 30.",
+    "fait": "2026-12-07"
+  },
+  {
+    "video_id": "uncTDv-BVeM",
+    "raison": "07/12 : événement central grossi (Ville de Paris : « légèrement endommagée »)",
+    "remplacer": [
+      [
+        "l'incendie de 1914 que l'histoire a oublié",
+        "la bombe de 1914 que l'histoire a oubliée"
+      ],
+      [
+        " Faits vérifiés avant publication.",
+        ""
+      ]
+    ],
+    "debut": "Rectificatif (07/12/2026) : le 11 octobre 1914, la bombe allemande n'a que légèrement endommagé Notre-Dame (source : Ville de Paris). Cette vidéo exagère l'incendie et le risque d'effondrement.",
+    "fait": "2026-12-07"
+  },
+  {
+    "video_id": "0-LEeu2unok",
+    "raison": "07/12 : même erreur, bande-annonce",
+    "remplacer": [
+      [
+        "l'incendie secret de 1914",
+        "la bombe oubliée de 1914"
+      ],
+      [
+        " Faits vérifiés.",
+        ""
+      ]
+    ],
+    "debut": "Rectificatif (07/12/2026) : le 11 octobre 1914, la bombe allemande n'a que légèrement endommagé Notre-Dame (source : Ville de Paris). Cette vidéo exagère l'incendie et le risque d'effondrement.",
+    "fait": "2026-12-07"
+  },
+  {
+    "video_id": "jEHA7MIvEE4",
+    "raison": "07/12 : aucune source pour Paris ; l'épisode documenté est à Reims",
+    "remplacer": [
+      [
+        "le drapeau secret",
+        "le drapeau, vraiment ?"
+      ],
+      [
+        " Faits vérifiés.",
+        ""
+      ]
+    ],
+    "debut": "Rectificatif (07/12/2026) : nous n'avons trouvé aucune source pour un drapeau de la Croix-Rouge hissé sur Notre-Dame de Paris en 1914. L'épisode documenté concerne la cathédrale de Reims.",
+    "fait": "2026-12-07"
+  },
+  {
+    "video_id": "7nRPgXbfI3s",
+    "raison": "07/12 : la cage de Louis XI a été détruite en 1777, avant la Révolution",
+    "remplacer": [
+      [
+        " Faits vérifiés avant publication.",
+        ""
+      ]
+    ],
+    "debut": "Rectificatif (07/12/2026) : la cage de Louis XI a été détruite en 1777, avant la Révolution. Elle n'était donc plus là quand le Mont est devenu une prison.",
+    "fait": "2026-12-07"
+  },
+  {
+    "video_id": "xesjxtFBEyA",
+    "raison": "07/12 : thèse présentée comme prouvée + remarque d'un spectateur",
+    "remplacer": [
+      [
+        " Faits vérifiés avant publication.",
+        ""
+      ]
+    ],
+    "debut": "Précisions (07/12/2026) : l'opérateur radio travaillait pour la compagnie Marconi et communiquait en morse. Que le navire ait été condamné par ses cloisons est une thèse, pas une certitude prouvée.",
+    "fait": "2026-12-07"
+  },
+  {
+    "video_id": "4izt2WTXL1M",
+    "remplacer": [
+      [
+        "▶ Le dernier dossier complet du Gardien : Titanic : l'économie secrète qui a causé 1 500 morts https://youtu.be/xesjxtFBEyA\n\n",
+        ""
+      ]
+    ],
+    "raison": "07/12 19h38 (Anthony) : ne garder que les liens cohérents (Pearl Harbor n'a rien à voir avec Titanic)",
+    "fait": "2026-12-07"
+  },
+  {
+    "video_id": "40HCLLjtBFU",
+    "statut": "prive",
+    "raison": "08/12 : voix ratée (95 s au lieu de 40, 1,07 mot/s brut), bloqué avant sa sortie de 18 h 30",
+    "fait": "2026-12-08"
+  },
+  {
+    "video_id": "aGX8NmQi-Gs",
+    "statut": "prive",
+    "note": "plan B (Anthony, 08/12) : parfaite ou on ne la sort pas",
+    "raison": "08/12 : texte qui tourne en rond, image d'un autre château",
+    "fait": "2026-12-08"
+  },
+  {
+    "video_id": "9Ha-wHQTcgw",
+    "raison": "09/12 : Short Concorde, l'avion généré ressemble à un vaisseau spatial (Anthony) ; mis de côté en privé, à corriger",
+    "statut": "prive",
+    "fait": "2026-12-09"
+  },
+  {
+    "video_id": "UEMVAEQUSMA",
+    "raison": "09/12 : la description annonce des vidéos Pexels/Pixabay alors que le Short n'utilise que des archives Wikimedia",
+    "remplacer": [
+      [
+        "Vidéos : Pexels et Pixabay (licences libres).\n",
+        ""
+      ],
+      [
+        "Vidéos : Pexels et Pixabay (licences libres). ",
+        ""
+      ]
+    ],
+    "fait": "2026-12-09"
+  },
+  {
+    "video_id": "z2OCDatjmT8",
+    "raison": "09/12 : crédits d'archives coupés en plein mot (Duples, costum, Pari…) et mention Pexels/Pixabay inexacte (le Short n'a que des archives Wikimedia)",
+    "remplacer": [
+      [
+        "Vidéos : Pexels et Pixabay (licences libres). ",
+        ""
+      ],
+      [
+        "Joseph-Siffred Duples —",
+        "Joseph-Siffred Duplessis —"
+      ],
+      [
+        "donjon du Temple. 4è —",
+        "donjon du Temple —"
+      ],
+      [
+        "Convention Nationale, dans la  —",
+        "Convention Nationale —"
+      ],
+      [
+        "avant son e —",
+        "avant son exécution —"
+      ],
+      [
+        "revêtu du grand costum —",
+        "revêtu du grand costume royal en 1779 —"
+      ],
+      [
+        "divisions comparatives des an —",
+        "divisions comparatives des anciennes provinces —"
+      ],
+      [
+        "Valazé à l'assemblée de l —",
+        "Valazé à l'assemblée de la Convention —"
+      ],
+      [
+        "prison de Louis XVI. Pari —",
+        "prison de Louis XVI. Paris Musées —"
+      ],
+      [
+        "Translation de Louis XVI — Swebach-Desfontaines, Jacques François Joseph (Metz, 19–03–1769 - Paris, 10–02–1 (CC0)",
+        "Translation de Louis XVI et de la famille royale — Swebach-Desfontaines, Jacques François Joseph (CC0)"
+      ],
+      [
+        "le 20 janvi —",
+        "le 20 janvier 1793 —"
+      ],
+      [
+        "(Franço —",
+        "(François-Joseph Bosio) —"
+      ]
+    ],
+    "fait": "2026-12-09"
+  },
+  {
+    "video_id": "40HCLLjtBFU",
+    "statut": "supprimer",
+    "note": "Short Michel-Ange : voix ratée (95 s au lieu de 40), non corrigeable",
+    "raison": "09/12 (Anthony) : corrigeable → corrigée, sinon supprimée tout de suite, jamais gardée en privé",
+    "fait": "2026-12-09"
+  },
+  {
+    "video_id": "aGX8NmQi-Gs",
+    "statut": "supprimer",
+    "note": "Short Versailles : texte creux, image d'un autre château, non corrigeable",
+    "raison": "09/12 (Anthony) : corrigeable → corrigée, sinon supprimée tout de suite, jamais gardée en privé",
+    "fait": "2026-12-09"
+  },
+  {
+    "video_id": "Ar62NpypfXg",
+    "statut": "supprimer",
+    "note": "Short Concorde : voix off molle, non corrigeable",
+    "raison": "09/12 (Anthony) : corrigeable → corrigée, sinon supprimée tout de suite, jamais gardée en privé",
+    "fait": "2026-12-09"
+  },
+  {
+    "video_id": "9Ha-wHQTcgw",
+    "statut": "supprimer",
+    "note": "Short Concorde d'origine (avion généré) : remplacé, plus aucun usage",
+    "raison": "09/12 (Anthony) : corrigeable → corrigée, sinon supprimée tout de suite, jamais gardée en privé",
+    "fait": "2026-12-09"
+  },
+  {
+    "video_id": "nydxtIH-3rE",
+    "remplacements": [
+      [
+        "Images :\n- The Leaning Tower of Pisa SB — Saffron Blaze (CC BY-SA 3.0), Wikimedia Commons\n- Cathedral and Bell Tower, Square of Miracles, Pisa (29409772904) — Ray in Manila (CC BY 2.0), Wikimedia Commons\n- Pisa - bell in Leaning Tower — Daniel Ventura (CC BY-SA 4.0), Wikimedia Commons\n- Leaning Tower and Cathedral, Pisa 12 — John Samuel (CC BY-SA 4.0), Wikimedia Commons\n- Exterior of the Leaning Tower (Pisa) in April 2024 — PaestumPaestum (CC BY 4.0), Wikimedia Commons\n- Here it is, The Piazza dei Miracoli! Pisa, Italy — Ввласенко (CC BY-SA 3.0), Wikimedia Commons\n- Pisa schiefer turm gewichte 1998 01 — Rolf Gebhardt (CC BY-SA 3.0), Wikimedia Commons\n- Exterior of the Leaning Tower (Pisa) at night — PaestumPaestum (CC BY 4.0), Wikimedia Commons\n- Leaning Tower and Cathedral, Pisa 01 — John Samuel (CC BY-SA 4.0), Wikimedia Commons\n- Leaning Tower and Cathedral, Pisa 02 — John Samuel (CC BY-SA 4.0), Wikimedia Commons\n- Leaning Tower of Pisa Cyark — CyArk, https://www.cyark.org/data-use-policy (CC BY-SA 4.0), Wikimedia Commons\n- Cathedral and Leaning Tower, Pisa 09 — John Samuel (CC BY-SA 4.0), Wikimedia Commons\n- The Leaning Tower of Pisa straightened — Saffron Blaze (CC BY-SA 3.0), Wikimedia Commons\n- Pisa - Leaning Tower — Ingo Mehling (CC BY-SA 4.0), Wikimedia Commons\n- Duomo di Pisa, detail 1 — Lucarelli (CC BY-SA 3.0), Wikimedia Commons\n- Leaning Tower and Cathedral, Pisa 14 — John Samuel (CC BY-SA 4.0), Wikimedia Commons\n- Campanile Dôme - Pise (IT52) - 2022-08-31 - 20 — Chabe01 (CC BY-SA 4.0), Wikimedia Commons\n\nArchives (Wikimedia Commons) :\n- Tour (Pise) — Gzen92 (CC BY-SA 4.0), Wikimedia Commons\n- Tour (Pise) — Gzen92 (CC BY-SA 4.0), Wikimedia Commons\n- Pise-Inclinaison entree de la tour — Bruno Barral, Original uploader was ByB at fr.wikipedia (CC BY-SA 2.5), Wikimedia Commons\n- La Tour de Pise : [photographie de presse] / Agence Meurisse — Agence de presse Meurisse. Agence photographique (commanditaire) (Public domain), Wikimedia Commons\n- Tour Pise depuis Musee — Bruno Barral (CC BY-SA 2.5), Wikimedia Commons\n- Tour pise vue de nuit — Bruno Barral (CC BY-SA 3.0), Wikimedia Commons",
+        "Images (Wikimedia Commons) :\n- The Leaning Tower of Pisa SB — Saffron Blaze (CC BY-SA 3.0)\n- Pisa - bell in Leaning Tower — Daniel Ventura (CC BY-SA 4.0)\n- Exterior of the Leaning Tower (Pisa) in April 2024 — PaestumPaestum (CC BY 4.0)\n- Pisa schiefer turm gewichte 1998 01 — Rolf Gebhardt (CC BY-SA 3.0)\n- Exterior of the Leaning Tower (Pisa) at night — PaestumPaestum (CC BY 4.0)\n- Leaning Tower and Cathedral, Pisa 01 — John Samuel (CC BY-SA 4.0)\n- Leaning Tower and Cathedral, Pisa 02 — John Samuel (CC BY-SA 4.0)\n- Leaning Tower of Pisa Cyark — CyArk, https://www.cyark.org/data-use-policy (CC BY-SA 4.0)\n- Cathedral and Leaning Tower, Pisa 09 — John Samuel (CC BY-SA 4.0)\n- The Leaning Tower of Pisa straightened — Saffron Blaze (CC BY-SA 3.0)\n- Pisa - Leaning Tower — Ingo Mehling (CC BY-SA 4.0)\n- Leaning Tower and Cathedral, Pisa 14 — John Samuel (CC BY-SA 4.0)\n- Campanile Dôme - Pise (IT52) - 2022-08-31 - 20 — Chabe01 (CC BY-SA 4.0)\n- Tour (Pise) — Gzen92 (CC BY-SA 4.0)\n- Pise-Inclinaison entree de la tour — Bruno Barral, Original uploader was ByB at fr.wikipedia (CC BY-SA 2.5)\n- La Tour de Pise : [photographie de presse] / Agence Meurisse — Agence de presse Meurisse. Agence photographique (commanditaire) (Public domain)\n- Tour Pise depuis Musee — Bruno Barral (CC BY-SA 2.5)\n- Tour pise vue de nuit — Bruno Barral (CC BY-SA 3.0)"
+      ]
+    ],
+    "raison": "14/12 : crédits d'images retirées à la retouche, et doublon",
+    "fait": "2026-12-14"
+  },
+  {
+    "video_id": "nydxtIH-3rE",
+    "remplacements": [],
+    "ajouter": "Autres images (Wikimedia Commons) :\n- Cathedral and Bell Tower, Square of Miracles, Pisa (29409772904) — Ray in Manila (CC BY 2.0)\n- Leaning Tower and Cathedral, Pisa 12 — John Samuel (CC BY-SA 4.0)\n- Here it is, The Piazza dei Miracoli! Pisa, Italy — Ввласенко (CC BY-SA 3.0)\n- Duomo di Pisa, detail 1 — Lucarelli (CC BY-SA 3.0)",
+    "raison": "14/12 : par prudence, aucun crédit retiré (correspondance image/crédit incertaine)",
+    "fait": "2026-12-14"
+  },
+  {
+    "video_id": "nMFWrILMH7o",
+    "raison": "19/12 : Short Monopoly relu : « dangers du capitalisme sauvage » et « véritable créatrice » dépassent ce que dit la vidéo (Magie = créatrice du Jeu du propriétaire, ancêtre du Monopoly)",
+    "remplacer": [
+      [
+        "Le Monopoly a été inventé à l'origine pour dénoncer les propriétaires terriens et les dangers du capitalisme sauvage. Découvre l'histoire méconnue de sa véritable créatrice, Lizzie Magie.",
+        "Le Monopoly descend d'un jeu créé pour dénoncer les propriétaires qui accaparent la terre. Découvre l'histoire de Lizzie Magie, créatrice du « Jeu du propriétaire », et du brevet qu'elle a vendu 500 dollars."
+      ]
+    ],
+    "fait": "2026-12-19"
+  },
+  {
+    "video_id": "4f2oEIv8OfU",
+    "raison": "Short Champagne du 21/12 (plan B) : titre de l'agent léger « les bulles n'étaient pas prévues » faux (les tonneliers anglais ajoutaient du sucre exprès en 1662) ; description vague",
+    "remplacer": [
+      [
+        "Champagne : les bulles n'étaient pas prévues 🍾",
+        "Dom Pérignon n'a pas inventé le champagne 🍾"
+      ],
+      [
+        "Le champagne et son histoire insolite avec la pression en bouteille.",
+        "Le vrai début du champagne : un Anglais décrit les bulles en 1662, avant Dom Pérignon."
+      ]
+    ],
+    "fait": "2026-12-21"
+  },
+  {
+    "video_id": "k-YAkAZrN4M",
+    "raison": "23/12 : Short Chocolat : description à l'envers (« le cacao s'achetait avec des fèves ») et mention d'images IA alors que toutes ont été remplacées",
+    "remplacer": [
+      [
+        "Le chocolat et son histoire révèlent comment le cacao s'achetait autrefois avec des fèves. Découvre l'évolution de la tablette depuis le XVIe siècle jusqu'aux recettes modernes.",
+        "Chocolat : de la monnaie à la tablette. En 1545, trente fèves de cacao achetaient un petit lapin, et 100 fèves une dinde."
+      ],
+      [
+        "Voix et certaines images générées par IA.",
+        "Voix générée par IA."
+      ]
+    ],
+    "fait": "2026-12-23"
+  },
+  {
+    "video_id": "R-A4Wdmi4Wc",
+    "raison": "24/12 : source hors sujet (Il Post, journal italien), « bricolage du dimanche » coupé du texte, titre de chapitre mal tourné",
+    "remplacer": [
+      [
+        "- Wikipédia — Il Post : https://fr.wikipedia.org/wiki/Il_Post\n",
+        ""
+      ],
+      [
+        "un simple bricolage du dimanche",
+        "un simple marque-page pour hymnaire"
+      ],
+      [
+        "Bricolage du dimanche",
+        "Le prototype"
+      ],
+      [
+        "Regard propre aujourd'hui",
+        "Le Post-it aujourd'hui"
+      ]
+    ],
+    "fait": "2026-12-24"
+  },
+  {
+    "video_id": "lqZXQ98v-64",
+    "raison": "26/12 : plus aucune phrase sur la guillotine dans la vidéo : titre de chapitre corrigé",
+    "remplacer": [
+      [
+        "Le gâteau de la guillotine",
+        "Le gâteau sous la Révolution"
+      ]
+    ],
+    "fait": "2026-12-26"
+  },
+  {
+    "video_id": "Ae_sxi2pE-k",
+    "raison": "27/12 Short Rocky : la description gardait la phrase coupée et une mention d'images IA devenue fausse",
+    "remplacer": [
+      [
+        "La vérité sur Rocky. En 1970, il est sans domicile fixe et tourne pour 200 dollars. Ruiné, il écrit seul le scénario du boxeur de Philadelphie Rocky Balboa.",
+        "Sylvester Stallone écrit seul le scénario de Rocky, puis refuse de le vendre sans jouer le rôle-titre. 🥊"
+      ],
+      [
+        "Voix et certaines images générées par IA.",
+        "Voix générée par IA."
+      ]
+    ],
+    "fait": "2026-12-27"
+  }
 ]
