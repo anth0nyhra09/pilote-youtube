@@ -384,3 +384,7 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 - 1er contrôle (commentaires) : réponse au commentaire Peugeot 205 : corrigée (cause inventée → règle du répondeur) ; réponse laissée en ligne.
 - Autorisation YouTube revérifiée : OK. Réserve : 1 Short, 0 longue (longue du 29/12 à fabriquer). Peugeot 205 (M_OcP5M1Tj4) « 5 278 300 » toujours en ligne.
 - Pas de sous-agent d'audit (d19) ; simulations non relancées (aucun code de pipeline modifié), CI au push.
+
+## 28/12/2026 (15 h 40) — Contrôle : longue Hublot (29/12, 17 h 30, ~6 min) et Short Micro-ondes (29/12, 18 h 30) corrigés et programmés ; Harry Potter ce soir
+- 1er contrôle : longue Hublot : corrigée (photo Commons de rechange jamais regardée = module Apollo → `longue.py` ; 28 phrases fausses/sans source → consignes vérificateur et rédacteur ; titre de l'essai ; outils : `phrases.txt`, planche après coupe, plan « fixe », miniature décalée).
+- 1er contrôle : Short Micro-ondes : corrigée (aucune photo libre faute de nom anglais → `medias.nom_anglais` ; « ressent une chaleur » sans source → `couper_fin=` ; `plan:N` refusé si sous-titre incrusté ; `archives` montre les candidats dans `data/archives/`). Tests ciblés ajoutés.
