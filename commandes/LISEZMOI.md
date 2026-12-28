@@ -30,6 +30,10 @@ avec des lignes `plan=`. Repart toujours de la vidéo d'origine : remettre toute
 Repêcher une vidéo bloquée ou supprimée (16/12, directive 26) : `retouche.txt` = `repecher=1`, `run=…`, `artefact=video-…`, puis
 `retoucher` dans `outil.txt`. Elle est renvoyée en privé « en_attente » : la relire, la retoucher, puis `controle-claude`.
 
+- Image d'un autre plan : `plan=7! | plan:23` (longue). Sur un Short le sous-titre est incrusté : l'outil refuse (28/12),
+  donner une requête précise (titre exact du fichier en 4e champ si l'ordre Wikimedia varie).
+- Fin de phrase sans source (28/12) : `couper_fin=3:radars` retire ce qui suit « radars » dans la phrase 3. Numéros des
+  phrases : `phrases.txt` du dossier de relecture (ou `apercu=1`).
 - Miniature d'une longue (17/12) : `commandes/retouche.txt` = `video=<id>` puis `miniature=requête Commons | TEXTE | rang`, outil `retoucher`. Pas besoin de run ni d'artefact.
 
 Photo répétée sur plusieurs plans (17/12) : `plan=7!` ne change que le plan 7. 4e champ = nom que la photo doit porter

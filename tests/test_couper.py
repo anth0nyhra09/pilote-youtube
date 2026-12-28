@@ -101,3 +101,18 @@ with tempfile.TemporaryDirectory() as t:
                                    (320, 180), False)
     assert abs(montage.duree(out) - 4.0) < 0.2
 print("OK plan fixe")
+
+# 28/12 : toutes les anciennes archives retirées → un seul intitulé, avec les neuves
+r = retouche.credits_retouches({"description": "Texte\n\nArchives (Wikimedia Commons) :\n- vieux"}, ["neuf"], ["vieux"])
+assert r["description"].count("Archives (Wikimedia Commons)") == 1 and "- neuf" in r["description"], r["description"]
+print("OK intitulé")
+
+# 28/12 : « plan:N » ne recopie jamais un sous-titre incrusté
+with tempfile.TemporaryDirectory() as t:
+    ass = Path(t) / "s.ass"
+    ass.write_text("[Events]\nDialogue: 0,0:00:00.90,0:00:03.00,S,,0,0,0,,MOT\n", encoding="utf-8")
+    libre = retouche.instant_sans_texte(ass, 0.0, 2.0)
+    assert libre is not None and libre < 0.9, libre
+    assert retouche.instant_sans_texte(ass, 1.0, 2.0) is None
+    assert retouche.instant_sans_texte(None, 1.0, 2.0) == 1.5
+print("OK sans texte")

@@ -37,15 +37,31 @@ def liste_plans(brut) -> list[dict]:
     return [{**p, "image": str(p.get("image") or p.get("fichier"))} for p in plans]
 
 
-def image_du_plan(video: Path, plans: list[dict], total: float, n: int, dest: Path) -> Path:
+def instant_sans_texte(ass: Path | None, debut: float, fin: float) -> float | None:
+    """28/12 (Short Micro-ondes : « plan:4 » recopiait le sous-titre incrusté, deux textes superposés) : l'instant le
+    plus proche du milieu du plan où aucun texte n'est à l'écran, sinon None."""
+    milieu = (debut + fin) / 2
+    if not ass or not Path(ass).exists():
+        return milieu
+    sec = lambda t: sum(float(x) * k for x, k in zip(t.strip().split(":"), (3600, 60, 1)))  # noqa: E731
+    textes = [(sec(c[1]), sec(c[2])) for c in (x.split(",", 3) for x in Path(ass).read_text(encoding="utf-8").splitlines()
+                                              if x.startswith("Dialogue:"))]
+    essais = sorted((debut + (fin - debut) * k / 20 for k in range(2, 19)), key=lambda t: abs(t - milieu))
+    return next((t for t in essais if not any(a - 0.02 <= t <= b + 0.02 for a, b in textes)), None)
+
+
+def image_du_plan(video: Path, plans: list[dict], total: float, n: int, dest: Path, ass: Path | None = None) -> Path:
     """26/12 (longue Galette des rois : boutiques de La Nouvelle-Orléans pendant le chapitre Versailles) : « plan:N »
     reprend l'image d'un autre plan de la MÊME vidéo, déjà vue à la relecture, sans recherche Commons ni recherche à
     l'aveugle. Image prise au milieu du plan N d'origine (choisir un plan sans texte à l'écran)."""
     if not 1 <= n <= len(plans):
         raise ValueError(f"plan {n} inconnu (1 à {len(plans)})")
     fin = plans[n]["debut"] if n < len(plans) else total
+    instant = instant_sans_texte(ass, plans[n - 1]["debut"], fin)
+    if instant is None:
+        raise ValueError(f"plan:{n} : un texte est incrusté sur tout ce plan (Short) — donner une requête Commons")
     dest.parent.mkdir(parents=True, exist_ok=True)
-    montage.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{(plans[n - 1]['debut'] + fin) / 2:.3f}", "-i", str(video),
+    montage.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{instant:.3f}", "-i", str(video),
                  "-frames:v", "1", "-q:v", "2", str(dest)])
     return dest
 
@@ -138,7 +154,9 @@ def credits_retouches(meta: dict, ajoutes: list[str], retires: list[str], maxi: 
     perimes = {f"- {c[:200]}" for c in retires if c}
 
     def sans(texte: str) -> str:
-        return "\n".join(x for x in str(texte or "").split("\n") if x not in perimes)
+        reste = "\n".join(x for x in str(texte or "").split("\n") if x not in perimes)
+        # 28/12 : toutes ses images retirées, l'intitulé restait seul, puis revenait une 2e fois avec les neuves
+        return re.sub(r"\n*(?:Crédits d'archives|Archives) \(Wikimedia Commons\) :(?!\n- )", "", reste)
 
     description, commentaire = sans(meta.get("description")), sans(meta.get("commentaire"))
     neufs = [c for c in dict.fromkeys(str(x)[:200] for x in ajoutes if x) if c not in description and c not in commentaire]
@@ -508,6 +526,7 @@ def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, che
     cadre = "portrait" if entree.get("type") == "short" else "landscape"
     chercher = chercher or (lambda requete, ancre: medias.chercher(requete, "archive", cadre, 6,
                                                                    commons_seul=True, ancre=ancre))
+    ass_origine = origine / ("habillage.ass" if longue else "sous_titres.ass")
     remplacements, credits, notes = {}, [], []
     credit_neuf: dict[int, str] = {}
     for capture, requete, rang in cmd["remplacements"]:
@@ -522,7 +541,7 @@ def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, che
             image = Path(requete.split(":", 1)[1].strip())
         elif requete.lower().startswith("plan:"):
             m = int(requete.split(":", 1)[1])
-            image = image_du_plan(mp4, plans, total, m, travail / f"du_plan_{m}.jpg")
+            image = image_du_plan(mp4, plans, total, m, travail / f"du_plan_{m}.jpg", ass_origine)
             repris = str(plans[m - 1].get("credit") or "")
             if repris:
                 credits.append(repris)
@@ -552,7 +571,7 @@ def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, che
     vignette = None
     if cmd.get("vignette"):  # tirée de la vidéo d'origine, avant que la coupe ne décale les plans
         n, texte, mot = cmd["vignette"]
-        image = image_du_plan(mp4, plans, total, n, travail / "vignette_fond.jpg")
+        image = image_du_plan(mp4, plans, total, n, travail / "vignette_fond.jpg", ass_origine)
         if cmd.get("decalage"):
             decaler_a_droite(image, cmd["decalage"])
         vignette = montage_long.miniature(image, texte, mot, travail / "miniature.jpg")
