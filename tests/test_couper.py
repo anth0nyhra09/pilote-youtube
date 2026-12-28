@@ -86,3 +86,18 @@ with tempfile.TemporaryDirectory() as t:
     im = Image.open(jpg)
     assert im.size == (100, 50) and sum(im.getpixel((10, 25))) < 60 and sum(im.getpixel((80, 25))) > 600, im.getpixel((80, 25))
 print("OK miniature décalée")
+
+# 28/12 (longue Hublot) : un plan tiré d'une vidéo (« fixe ») remplacé par une photo faisait tout échouer (KeyError)
+with tempfile.TemporaryDirectory() as t:
+    t = Path(t)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "testsrc=s=320x180:r=30:d=4", "-f", "lavfi", "-i",
+                    "sine=f=440:d=4", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", str(t / "v.mp4")],
+                   check=True)
+    (t / "h.ass").write_text("[Script Info]\nScriptType: v4.00+\n[Events]\nFormat: Layer, Start, End, Style, Text\n",
+                             encoding="utf-8")
+    Image.new("RGB", (640, 360), "white").save(t / "n.jpg")
+    plans = [{"debut": 0.0, "transition": "cut", "mouvement": "fixe"}, {"debut": 2.0, "transition": "cut", "mouvement": "fixe"}]
+    out = retouche.remplacer_plans(t / "v.mp4", t / "h.ass", plans, 4.0, {1: t / "n.jpg"}, t / "rendu", t / "out.mp4",
+                                   (320, 180), False)
+    assert abs(montage.duree(out) - 4.0) < 0.2
+print("OK plan fixe")

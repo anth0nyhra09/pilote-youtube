@@ -103,7 +103,10 @@ def remplacer_plans(video: Path, ass: Path, plans: list[dict], total: float, rem
     for i, (k, image) in enumerate(sorted(remplacements.items()), start=1):
         t0, t1 = fenetre(plans, k, total)
         n = max(2, round((t1 - t0) * FPS) + 1)
-        clip = montage._rendre_plan(Path(image).resolve(), plans[k]["mouvement"], n, dossier / f"retouche_plan_{k:02d}.mp4", taille)
+        mouvement = plans[k]["mouvement"]
+        if mouvement == "fixe" and Path(image).suffix.lower() not in montage.VIDEO:
+            mouvement = "lent_avant"  # 28/12 : plan issu d'une vidéo (« fixe ») remplacé par une photo → KeyError
+        clip = montage._rendre_plan(Path(image).resolve(), mouvement, n, dossier / f"retouche_plan_{k:02d}.mp4", taille)
         entrees += ["-i", str(clip.resolve())]
         filtres.append(f"[{i}:v]setpts=PTS-STARTPTS+{t0:.3f}/TB,subtitles={ass.name}:fontsdir='{fonts}'[s{i}]")
         filtres.append(f"{courant}[s{i}]overlay=enable='between(t,{t0:.3f},{t1:.3f})':eof_action=pass[o{i}]")

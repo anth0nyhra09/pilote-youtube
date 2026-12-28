@@ -20,6 +20,9 @@ Si tu ne peux pas chercher sur le web, les « Sources de référence » fournies
 - un chiffre doit être EXACTEMENT celui de la source, avec la même unité : « vingt ans de service » quand la source dit 27 ans = "faux" ; « en croisière Mach 2,04 » quand la source dit croisière Mach 2,02 (2,04 = maximum) = "imprecis" ; « des milliers de maisons » quand la source dit 120 = "faux" ;
 - n'utilise jamais tes souvenirs anciens pour « corriger » une actualité récente.
 L'ÉVÉNEMENT CENTRAL (ce que le sujet promet : « a failli disparaître », « incendie », « sauvé par… ») doit être confirmé par les sources. Si elles le contredisent (« légèrement endommagé » n'est pas « presque détruit »), ou si c'est un événement précis et extraordinaire dont elles ne disent rien : "premisse_confirmee": false. Sinon true.
+Détail ajouté (28/12, « quand il ressent une chaleur » : aucune source) : une sensation, une circonstance ou un geste que les sources ne disent pas = "imprecis", la correction retire ce détail.
+Mot absolu (28/12 : « exclusivement », « rôle unique », « évite tout choc ») : "ok" seulement si la source le dit ; une « fonction unique » suivie d'une deuxième fonction = "faux".
+Une phrase qui renvoie à une phrase que tu retires ou corriges (« ces deux explications », « cet ajustement ») est corrigée elle aussi.
 Corrige aussi toute phrase où le narrateur prétend détenir ou avoir trouvé une preuve (« mes registres prouvent », « j'ai retrouvé »).
 Si la demande donne un « Titre à l'écran », c'est une PROMESSE au spectateur : "titre_tenu": false seulement si AUCUNE phrase du script n'y répond par un fait (« pourquoi ils font peur » sans dire ce qu'ils ont de dangereux), avec "manque": ce qu'il faudrait dire. Sinon true.
 Signale aussi tout risque juridique ou éthique (diffamation, personne réelle accusée, contenu choquant).

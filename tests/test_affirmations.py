@@ -41,3 +41,10 @@ assert not compte_non_tenu("Harry Potter : 3 secrets du tournage",
 assert not compte_non_tenu("Les secrets du tournage", TEXTE)
 assert not compte_non_tenu("Pourquoi 3 bandes sur ces chaussures ?", TEXTE)
 print("OK affirmations")
+
+# 28/12 (longue Hublot, Short Micro-ondes) : série inventée, détail sans source, « rôle unique » contredit, renvoi orphelin
+_P = Path(__file__).resolve().parent.parent / "prompts"
+for _f, _t in (("redacteur.md", "n'invente ni série"), ("verificateur.md", "Détail ajouté (28/12"),
+               ("verificateur.md", "Mot absolu (28/12"), ("verificateur.md", "renvoie à une phrase que tu retires")):
+    assert _t in (_P / _f).read_text(encoding="utf-8"), (_f, _t)
+print("OK consignes 28/12")
