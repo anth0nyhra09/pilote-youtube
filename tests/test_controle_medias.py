@@ -1,5 +1,5 @@
 """Contrôle des médias (06/12, crash test bloqué à 3/10) : python tests/test_controle_medias.py
-1. un plan refusé n'est plus remplacé par une photo de banque d'images (Commons seul) ;
+1. un plan refusé n'est plus remplacé par une photo de banque d'images, ni par une photo jamais regardée ;
 2. les plans sans verdict du contrôle sont redemandés (un appel par chapitre), puis journalisés."""
 from __future__ import annotations
 
@@ -98,8 +98,8 @@ verifie(m is not None, "le journal résume les verdicts et les remplacements")
 if m:
     verifie("sans" not in m.group(1), f"plus aucun plan sans verdict après la relance ({m.group(1).strip()})")
     verifie("aucun" in m.group(1), "des plans ont été refusés dans la simulation")
-verifie(any(s == "archive" and c for s, c in appels_chercher),
-        "le remplacement d'un plan refusé cherche dans Commons seul")
+verifie(m is not None and m.group(2) == "0",
+        "un plan refusé n'est jamais remplacé par une photo que le contrôle n'a pas vue (28/12, module Apollo)")
 verifie(any(s == "archive" and not c for s, c in appels_chercher),
         "la recherche d'archive normale (candidats des plans) reste inchangée")
 verifie("Résultat" in journal or "résultat" in journal.lower() or len(journal) > 500, "la simulation est allée au bout")

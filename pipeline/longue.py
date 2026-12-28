@@ -825,19 +825,17 @@ class PiloteLong(Pilote):
                 if lettre in ("a", "b", "c"):
                     ordre = [ordre["abc".index(lettre)]]  # SEUL le plan validé (les autres n'ont pas été choisis)
                 elif lettre == "aucun":
-                    # 01/12 (avis Claude validé par Anthony) : plus jamais de plan de stock générique non contrôlé
-                    # à la place d'un plan refusé (grains de café sur le tunnel sous la Manche) → archive du SUJET
-                    # (ancre du documentaliste) ; sinon reconstitution IA (contrôlée), sinon reprise d'un plan validé
-                    # 06/12 : Commons SEUL (vraies archives) ; les photos de banque d'images remplaçaient le plan refusé
-                    # sans aucun contrôle (crash test 06/12 bloqué à 3/10) → sans archive : IA contrôlée ou plan repris
-                    refuses = {y["id"] for y in p["candidats"]}
-                    ordre = [] if reserve_en_cours[0] else [
-                        x for x in medias.chercher(p.get("ancre") or p["secours"], "archive", "landscape", 6,
-                                                   commons_seul=True, ancre=p["repere"]) if x["id"] not in refuses]
-                    if historique:  # 12/12 : sujet d'époque = rien n'est pris sans avoir été regardé
-                        with verrou:
-                            relais.extend(ordre)
-                        ordre = []
+                    # 01/12 : plus jamais de plan de stock générique non contrôlé à la place d'un plan refusé.
+                    # 28/12 (longue Hublot : un module lunaire Apollo en 1re image ET en miniature) : la photo Commons de
+                    # rechange était prise SANS avoir été regardée hors sujets d'époque → plus jamais. Sujet d'époque :
+                    # elle passe au contrôle par `relais` ; sinon reconstitution IA (contrôlée) ou plan déjà validé.
+                    ordre = []
+                    if historique and not reserve_en_cours[0]:
+                        refuses = {y["id"] for y in p["candidats"]}
+                        trouves = medias.chercher(p.get("ancre") or p["secours"], "archive", "landscape", 6,
+                                                  commons_seul=True, ancre=p["repere"])
+                        with verrou:  # 12/12 : sujet d'époque = rien n'est pris sans avoir été regardé
+                            relais.extend(x for x in trouves if x["id"] not in refuses)
                 for cand in ordre:
                     with verrou:
                         if cand["id"] in utilises:
