@@ -74,3 +74,15 @@ with tempfile.TemporaryDirectory() as t:  # la coupe se cale sur le silence vois
                     "volume=0:enable='between(t,0.9,1.1)'", str(wav)], check=True)
     assert 0.9 <= retouche.creux(wav, 0.84) <= 1.1, retouche.creux(wav, 0.84)
 print("OK fin de phrase")
+
+# 28/12 : miniature = sujet poussé à droite, le texte est à gauche
+assert retouche.lire_commande("video=A\nplan=1 | plan:2\nvignette=2 | CE PETIT TROU | TROU | 0.22\n")["decalage"] == 0.22
+from PIL import Image  # noqa: E402
+
+with tempfile.TemporaryDirectory() as t:
+    jpg = Path(t) / "v.jpg"
+    Image.new("RGB", (100, 50), "white").save(jpg)
+    retouche.decaler_a_droite(jpg, 0.3)
+    im = Image.open(jpg)
+    assert im.size == (100, 50) and sum(im.getpixel((10, 25))) < 60 and sum(im.getpixel((80, 25))) > 600, im.getpixel((80, 25))
+print("OK miniature décalée")

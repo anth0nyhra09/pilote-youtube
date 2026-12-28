@@ -50,6 +50,21 @@ def image_du_plan(video: Path, plans: list[dict], total: float, n: int, dest: Pa
     return dest
 
 
+def decaler_a_droite(image: Path, part: float) -> None:
+    """28/12 (miniature Hublot) : le texte occupe la moitié gauche et cachait le sujet au centre. L'image glisse à
+    droite sur fond noir, bord fondu."""
+    from PIL import Image
+
+    im = Image.open(image).convert("RGB")
+    fondu = max(1, im.width // 6)
+    masque = Image.new("L", im.size, 255)
+    for x in range(fondu):
+        masque.paste(round(255 * x / fondu), (x, 0, x + 1, im.height))
+    fond = Image.new("RGB", im.size)
+    fond.paste(im, (round(im.width * part), 0), masque)
+    fond.save(image, quality=95)
+
+
 def plan_a_la_capture(plans: list[dict], total: float, n: int, temps: list[float] | None = None) -> int:
     """Numéro (0, 1, …) du plan affiché à la capture n (1 à 6) de la planche de relecture."""
     temps = temps or montage.temps_planche(total)
@@ -166,6 +181,8 @@ def lire_commande(texte: str) -> dict:
             if len(morceaux) < 2 or not morceaux[0].isdigit() or not morceaux[1]:
                 raise ValueError(f"ligne vignette illisible : {ligne}")
             cmd["vignette"] = (int(morceaux[0]), morceaux[1], morceaux[2] if len(morceaux) > 2 else "")
+            if len(morceaux) > 3 and morceaux[3]:  # 28/12 : sujet poussé à droite, hors du texte (0.22 = 22 % de large)
+                cmd["decalage"] = min(0.4, max(0.0, float(morceaux[3])))
         elif cle == "capture":
             morceaux = [x.strip() for x in val.split("|")]
             if len(morceaux) < 2 or not morceaux[0].isdigit() or not morceaux[1]:
@@ -533,6 +550,8 @@ def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, che
     if cmd.get("vignette"):  # tirée de la vidéo d'origine, avant que la coupe ne décale les plans
         n, texte, mot = cmd["vignette"]
         image = image_du_plan(mp4, plans, total, n, travail / "vignette_fond.jpg")
+        if cmd.get("decalage"):
+            decaler_a_droite(image, cmd["decalage"])
         vignette = montage_long.miniature(image, texte, mot, travail / "miniature.jpg")
 
     # à calculer AVANT la coupe, qui vide `plans` (27/12 : la mention IA restait sur un Short coupé)
