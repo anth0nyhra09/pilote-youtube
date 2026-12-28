@@ -397,5 +397,27 @@
       ]
     ],
     "fait": "2026-12-27"
+  },
+  {
+    "video_id": "iAU_bic9XVo",
+    "raison": "28/12 : titre de l'essai du bilan (objet en tête + question), description exagérée, intitulé d'archives en double",
+    "remplacer": [
+      [
+        "Hublot d'avion : le secret d'ingénierie qui sauve la cabine",
+        "Hublot d'avion : pourquoi ce petit trou ?"
+      ],
+      [
+        "Sans cette pièce maîtresse, la différence de force entre l'air intérieur et le vide extérieur risquerait de fragiliser gravement la structure de l'appareil.",
+        "Il évite aussi la buée entre les vitres."
+      ],
+      [
+        "\n\nNote technique : Le 'breather hole' est un dispositif de sécurité passif standardisé sur les appareils pressurisés (Airbus, Boeing) pour garantir l'intégrité structurelle en cas de défaillance de la vitre externe.",
+        ""
+      ],
+      [
+        "Archives (Wikimedia Commons) :\n\nArchives (Wikimedia Commons) :",
+        "Archives (Wikimedia Commons) :"
+      ]
+    ]
   }
 ]
