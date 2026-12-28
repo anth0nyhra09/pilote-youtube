@@ -1,2 +1,2 @@
-retoucher
-2026-12-28 16h15 : longue Hublot, images incohérentes remplacées
+controle-claude
+2026-12-28 16h30 : validation longue Hublot après 2e retouche
