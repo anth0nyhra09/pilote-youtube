@@ -1,287 +1,5 @@
 [
  {
-  "date": "2026-12-23",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre des pieds et des mains sales, aucun lien avec les inventeurs ou le sujet."
- },
- {
-  "date": "2026-12-23",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un masque en bois sculpté au lieu de papier bulle."
- },
- {
-  "date": "2026-12-23",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un masque traditionnel chinois au lieu de papier bulle."
- },
- {
-  "date": "2026-12-23",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre l'intérieur sombre d'un camion, le lien avec le papier bulle n'est pas évident."
- },
- {
-  "date": "2026-12-23",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image est trop floue et ne permet pas d'identifier clairement le sujet (papier bulle)."
- },
- {
-  "date": "2026-12-23",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Image hors sujet : montre un masque ou une tête de statue asiatique au lieu de papier bulle."
- },
- {
-  "date": "2026-12-23",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Image hors sujet : montre des piles de papiers ou d'encens dans un magasin au lieu de l'invention du papier bulle."
- },
- {
-  "date": "2026-12-23",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Image hors sujet : montre une sculpture en papier mâché au lieu de papier bulle."
- },
- {
-  "date": "2026-12-23",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Image hors sujet : montre un homme tenant un livre au lieu de l'emballage d'objets fragiles."
- },
- {
-  "date": "2026-12-23",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un bâtiment générique sans le logo ou le nom de la marque 'Sealed Air' demandé."
- },
- {
-  "date": "2026-12-23",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Texte déformé et illisible sur l'étiquette générée par IA."
- },
- {
-  "date": "2026-12-23",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "La capture 2 montre d'étranges fioles dans du papier aluminium, sans aucun rapport avec l'invention du papier bulle ni avec un revêtement mural."
- },
- {
-  "date": "2026-12-23",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Capture 3 : visages IA fictifs pour les inventeurs nommés (Fielding et Chavannes)."
- },
- {
-  "date": "2026-12-23",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Capture 7 : rendu IA irréaliste d'un cylindre vertical brûlant du plastique."
- },
- {
-  "date": "2026-12-23",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Capture 10 : enseigne illisible générée par IA sur le bâtiment."
- },
- {
-  "date": "2026-12-23",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Capture 12 : texte en anglais (« SUBSCRIBE ») sur une vidéo en français."
- },
- {
-  "date": "2026-12-23",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Ne montre pas du papier bulle, mais une personne habillée avec une robe en plastique."
- },
- {
-  "date": "2026-12-23",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Ne montre pas de papier bulle, mais un vieux document manuscrit scellé."
- },
- {
-  "date": "2026-12-23",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Ne montre pas de papier bulle, mais une vieille gravure ancienne avec des figures allégoriques."
- },
- {
-  "date": "2026-12-23",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Ne montre pas de papier bulle, mais un document ou facture ancienne manuscrite."
- },
- {
-  "date": "2026-12-23",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Ne montre pas de papier bulle, mais un tableau de chiffres ou de données typographiques."
- },
- {
-  "date": "2026-12-23",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Ne montre pas de papier bulle, mais une gravure ancienne de portraits de profil."
- },
- {
-  "date": "2026-12-24",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → La fabrication globale s'élève aujourd'hui à des volumes élevés chaque année."
- },
- {
-  "date": "2026-12-24",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Cela représente une immense quantité de notes fabriquées chaque année à travers le monde."
- },
- {
-  "date": "2026-12-24",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → L'ensemble de ces feuillets en papier est aujourd'hui totalement recyclable."
- },
- {
-  "date": "2026-12-24",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase faux → En réalité, Spencer Silver cherchait à créer un adhésif très puissant lorsqu'il a découvert cette formule par hasard."
- },
- {
-  "date": "2026-12-24",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Sur le plan juridique, le brevet de base est désormais entré dans le domaine public."
- },
- {
-  "date": "2026-12-24",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → La technologie continue de progresser avec la numérisation des notes et le développement d'applications dédiées."
- },
- {
-  "date": "2026-12-24",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Il a été calculé qu'il faudrait 506 880 000 Post-it pour faire le tour de la Terre."
- },
- {
-  "date": "2026-12-24",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Le principe s'est transposé au numérique avec des notes virtuelles intégrées à MacOS, Linux ou Windows."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Ne montre pas l'action de découpe, seulement le produit fini."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Caricatures de 1829 totalement hors sujet et anachroniques."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Photos du XIXe siècle anachroniques pour un sujet des années 70."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Voiture de 1939 sans aucun rapport avec les Post-it."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Image trop abstraite ne montrant ni bureau ni Post-it identifiables."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Hors sujet total : montre des bureaux de poste (bâtiments) au lieu d'écrans."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Publicité pour jardin sans aucun rapport avec la chimie."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Gravure politique historique sans lien avec des collègues de bureau."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Gravure sur la Révolution française totalement hors sujet."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Timbres postaux sans rapport avec un tampon de brevet."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Photo politique moderne sans rapport avec le sujet."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Images choquantes et artistiques totalement hors sujet."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Texte incohérent et illisible (gibberish) sur l'étiquette du vaporisateur."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Composition confuse en collage avec des visages et des mains déformés dans les vignettes secondaires."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Texte factice et illisible sur un document présenté comme un brevet officiel."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Texte incohérent (gibberish) à l'intérieur du tampon officiel."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Image IA représentant une personne réelle nommée (Geoffrey Nicholson) et collage de mauvaise qualité."
- },
- {
   "date": "2026-12-24",
   "agent": "controle_image",
   "type": "longue",
@@ -1798,5 +1516,287 @@
   "agent": "verificateur",
   "type": "longue",
   "remarque": "phrase faux → à retirer"
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Cette petite ouverture est directement visible dans la partie inférieure du hublot."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Le hublot est constitué de trois couches distinctes séparant la cabine de l'extérieur."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Et si cette apparente anomalie participait en réalité à la sécurité globale de la structure ?"
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Cette petite perforation suscite souvent des interrogations chez les voyageurs."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → La présence de cette petite ouverture intrigue souvent les personnes non averties."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Le trou est percé uniquement dans la vitre du milieu et ne touche pas la vitre extérieure."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Cette petite ouverture est directement visible sur la vitre du milieu du hublot."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Ce trou d'équilibrage permet également d'éviter la formation de buée entre les vitres."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Ces trois vitres superposées sont fabriquées dans un matériau plastique transparent."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Abonnez-vous pour découvrir d'autres secrets sur la conception des avions."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucune image ne montre le trou minuscule mentionné."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucune image ne montre le trou minuscule mentionné."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucune image ne montre le trou minuscule mentionné."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucune image ne montre le trou minuscule mentionné."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : L'encre dans l'eau est trop abstraite pour les couches."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucun instrument ne montre la pression atmosphérique."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucune image ne montre le petit trou d'équilibrage."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucun technicien n'est visible en train d'inspecter un hublot."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Les usines montrées ne concernent pas la fabrication aéronautique."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Les images montrent des objets modernes sans rapport avec le hublot."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucun plan ne montre l'espace entre les couches du hublot."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucune image ne montre l'intérieur d'une cabine pressurisée."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Équipement de laboratoire médical sans rapport avec un banc d'essai."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Encre abstraite dans l'eau, aucun rapport avec la résine acrylique."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Bulles de savon gelées, pas de givre sur une paroi."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Paysage ou femme photographiant, aucune vue thermique présente."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Parapente en basse altitude, pas la stratosphère ni milieu hostile."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Fenêtres de bâtiments civils, pas un hublot de sous-marin."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucune image ne montre d'inspection technique ou de hangar."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Images abstraites sans rapport avec la résine ou l'aéronautique."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Sujets hors-propos (décharge, concert, entrepôt) sans lien structurel."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Grains de café et fleurs totalement hors sujet."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Lait et eau versés sans rapport avec le plastique."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : "
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : "
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : "
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : "
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : "
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_final_long",
+  "type": "longue",
+  "remarque": "Capture 11 : Utilisation d'une voiture ancienne pour un chapitre sur l'altitude (10km), ce qui est incohérent et hors sujet."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_final_long",
+  "type": "longue",
+  "remarque": "Capture 36 : Image abstraite sans rapport direct avec la technique des hublots."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_final_long",
+  "type": "longue",
+  "remarque": "Capture 39 : Image d'une tasse de café totalement hors sujet."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_final_long",
+  "type": "longue",
+  "remarque": "Trop d'images de type 'ambiance' (19/60), dépassant le quota d'un quart."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_final_long",
+  "type": "longue",
+  "remarque": "Images hors-sujet sans rapport avec les hublots (montres 34-35, électronique 56)"
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_final_long",
+  "type": "longue",
+  "remarque": "Paysages génériques sans contexte aéronautique (47-48)"
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_final_long",
+  "type": "longue",
+  "remarque": "Capture 19 inexploitable (image noire/bruitée)"
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_monetisation",
+  "type": "longue",
+  "remarque": "contenu_reutilise : Avec 50 % de plans issus de banques d'images génériques (Pixabay/Pexels), la vidéo frôle la limite du contenu considéré comme 'répétitif' ou à faible valeur ajo"
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_miniature",
+  "type": "longue",
+  "remarque": "Incohérence totale : l'image montre le module lunaire Apollo au lieu d'un hublot d'avion mentionné dans le titre."
  }
 ]
