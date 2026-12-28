@@ -448,6 +448,20 @@ def _lecture(url: str, params: dict) -> dict:
             _COMMONS_DERNIERE[0] = time.monotonic()
 
 
+def nom_anglais(*noms: str) -> str:
+    """28/12 (Short Micro-ondes : aucune photo libre, 18 images IA fausses) : les fichiers de Commons sont nommés en
+    anglais, « Four à micro-ondes » n'en trouvait aucun. Titre de l'article anglais lié, sinon rien."""
+    if mock_mode():
+        return ""
+    for nom in dict.fromkeys(x for x in noms if x):
+        j = _lecture("https://fr.wikipedia.org/w/api.php",
+                     {"action": "query", "titles": nom, "redirects": 1, "prop": "langlinks", "lllang": "en"})
+        for page in ((j.get("query") or {}).get("pages") or {}).values():
+            for lien in page.get("langlinks") or []:
+                return str(lien.get("*") or "")
+    return ""
+
+
 def _commons_lies(noms: list[str]) -> tuple[list[str], set[str]]:
     """26/12 (longue Galette des rois : « recherche trop occupée », 32 plans réutilisés) : fichiers LIÉS au sujet, sans
     moteur de recherche : images des articles Wikipédia (FR puis EN) et catégorie Commons donnée par Wikidata (P373),

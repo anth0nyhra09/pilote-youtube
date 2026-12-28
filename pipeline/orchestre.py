@@ -1223,8 +1223,10 @@ class Pilote:
         # 07/12 (Short « Concorde » bloqué) : quota IA épuisé → vraies photos du SUJET (Wikimedia Commons), jamais
         # une recherche faite avec les premiers mots de la consigne anglaise (mots de style = photos hors sujet)
         # d'abord l'événement ou l'objet précis du directeur artistique (« Seconde Guerre mondiale » est trop large)
+        # 28/12 : nom anglais de l'article (les fichiers de Commons), seulement pour les photos d'un fait daté
+        anglais = medias.nom_anglais(sujet.get("sujet"), sujet.get("wiki")) if historique else ""
         noms = [" ".join(re.sub(r"[()]", " ", str(n or "")).split())
-                for n in (da.get("archive"), sujet.get("wiki"), sujet.get("sujet"))]
+                for n in (da.get("archive"), sujet.get("wiki"), sujet.get("sujet"), anglais)]
         noms = list(dict.fromkeys(n for n in noms if n))
         verrou_archive = threading.Lock()
         archives: list[list[dict]] = []
@@ -1243,7 +1245,7 @@ class Pilote:
             return prendre(x, archives[0], archive=True)
 
         # noms complets acceptés (medias.pertinent) : le nom anglais exact du directeur artistique, l'article, le sujet
-        ancre = f"{da.get('archive') or ''} | {sujet.get('wiki') or ''} | {sujet.get('sujet') or ''}"
+        ancre = f"{da.get('archive') or ''} | {sujet.get('wiki') or ''} | {sujet.get('sujet') or ''} | {anglais}"
 
         def archive_precise(x: dict) -> bool:
             """Photo Commons cherchée pour CE plan (« commons » du directeur artistique, avec un nom propre)."""
