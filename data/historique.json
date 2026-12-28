@@ -6719,16 +6719,16 @@
     "duree": 35.465,
     "plans": 15,
     "titre": "Four à micro-ondes : né d'un accident",
-    "video_id": "aui6d9ytc_s",
-    "url": "https://youtube.com/shorts/aui6d9ytc_s",
+    "video_id": "hJxdTHr-G9E",
+    "url": "https://youtube.com/shorts/hJxdTHr-G9E",
     "heure_prevue": "2026-12-29T17:30:00Z",
     "controle_claude": {
       "etat": "en_attente",
       "motifs": [
         "vidéo retouchée : nouvelle relecture obligatoire"
       ],
-      "dossier": "data/controle_claude/aui6d9ytc_s",
-      "depuis": "2026-12-28T14:23:57Z"
+      "dossier": "data/controle_claude/hJxdTHr-G9E",
+      "depuis": "2026-12-28T14:36:19Z"
     },
     "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nAviez-vous imaginé cette origine ?",
     "temps_s": 3194,
@@ -6743,7 +6743,7 @@
       "gemini-3.8-flash": 2,
       "groq:qwen/qwen3.8-27b": 5
     },
-    "retouchee_de": "Uf6edENY0Zk",
+    "retouchee_de": "aui6d9ytc_s",
     "video_origine": "Uf6edENY0Zk",
     "retouches": [
       "plan 1 (plans 1) : microwave oven",
@@ -6762,9 +6762,26 @@
       "plan 16 (plans 16) : Radarange",
       "plan 17 (plans 17) : Radarange",
       "plan 18 (plans 18) : microwave oven",
+      "phrase 3 coupée après « radars »",
+      "plan 1 (plans 1) : Microwave 10 By DM",
+      "plan 2 (plans 2) : Melted chocolate 6547776815",
+      "plan 3 (plans 3) : Melted chocolate 6547776815",
+      "plan 6 (plans 6) : Original cavity magnetron 1940 9663811280",
+      "plan 7 (plans 7) : Original cavity magnetron 1940 9663811280",
+      "plan 8 (plans 8) : E1189 magnetron IWM duxford",
+      "plan 9 (plans 9) : Melted chocolate 6547776815",
+      "plan 10 (plans 10) : Cavity magnetron World War II era National Electronics Museum",
+      "plan 11 (plans 11) : Popcorn 1 Khadka",
+      "plan 12 (plans 12) : Cavity magnetron Anode Japan Radio Company 1939",
+      "plan 13 (plans 13) : Cavity magnetron World War II era National Electronics Museum",
+      "plan 14 (plans 14) : Raytheon RadaRange NS Savannah",
+      "plan 15 (plans 15) : Raytheon RadaRange NS Savannah",
+      "plan 16 (plans 16) : Microwave oven NS Savannah Baltimore",
+      "plan 17 (plans 17) : Original cavity magnetron 1940 9663811280",
+      "plan 18 (plans 18) : Microwave 10 By DM",
       "phrase 3 coupée après « radars »"
     ],
     "miniature": false,
-    "dossier_avance": "data/controle_claude/aui6d9ytc_s"
+    "dossier_avance": "data/controle_claude/hJxdTHr-G9E"
   }
 ]
