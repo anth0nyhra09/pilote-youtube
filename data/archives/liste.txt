@@ -1,0 +1,48 @@
+R1 Radarange | Radarange → 5
+  R1.1 Raytheon RadaRange NS Savannah MD1
+  R1.2 Microwave oven NS Savannah Baltimore MD1
+  R1.3 Radarange Amana Microwave
+  R1.4 Amana Radarange Microwave Oven
+  R1.5 Drawn Microwave
+R2 cavity magnetron | magnetron → 6
+  R2.1 Caso SMG20 - Witol 2M219J-0173
+  R2.2 Original cavity magnetron, 1940 (9663811280)
+  R2.3 Cavity magnetron, modern Japanese multi-cavity magnetron - National Electronics Museum - D
+  R2.4 Cavity magnetron, World War II era, multi-cavity magnetron - National Electronics Museum -
+  R2.5 E1189 magnetron IWM duxford
+  R2.6 Cavity magnetron Anode, Japan Radio Company, 1939, similar to that used in Japanese Type 2
+R3 popcorn | popcorn → 6
+  R3.1 Popcorn, 2020-11-26, 02
+  R3.2 Popcorn, Pepsi Max, and a Balloon Hat spells P-A-R-T-Y! (4999284284)
+  R3.3 Popcorn, cigarettes, beer and an iPod on a table, 2009
+  R3.4 Popcorn-Ball
+  R3.5 Popcorn-Parcher.
+  R3.6 Popcorn-Parcher.
+R4 microwave oven | microwave → 6
+  R4.1 Microwave oven NS Savannah Baltimore MD1
+  R4.2 Microwave oven, front
+  R4.3 Microwave oven, rear
+  R4.4 Microwave oven
+  R4.5 Microwave oven2
+  R4.6 Microwave oven "Erisson"
+R5 melted chocolate | chocolate → 1
+  R5.1 Melted chocolate (6547776815)
+R7 airplane window breather hole | window → 3
+  R7.1 Airplane window
+  R7.2 Airplane window capture
+  R7.3 Airplane window sunset (Unsplash)
+R8 aircraft cabin window | window → 6
+  R8.1 Aircraft cabin window views of sunset, a flight towards Kolkata from Hyderabad 01
+  R8.2 Aircraft cabin window views of sunset, a flight towards Kolkata from Hyderabad 02
+  R8.3 Aircraft cabin window views of sunset, a flight towards Kolkata from Hyderabad 03
+  R8.4 Aircraft cabin window views of sunset, a flight towards Kolkata from Hyderabad 04
+  R8.5 Aircraft cabin window views of sunset, a flight towards Kolkata from Hyderabad 05
+  R8.6 Aircraft cabin window views of sunset, a flight towards Kolkata from Hyderabad 06
+R9 airplane window frost | window → 3
+  R9.1 Airplane window
+  R9.2 Airplane window capture
+  R9.3 Airplane window sunset (Unsplash)
+R10 airliner window wing view | window → 0
+R11 submersible viewport | viewport → 0
+R12 Boeing 787 cabin windows | window → 1
+  R12.1 Boeing 787 cabin mockup-1
