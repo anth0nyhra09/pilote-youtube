@@ -115,11 +115,35 @@ def extraits(texte: str, motifs: list[str], largeur: int = 90, maxi: int = 12) -
 def numeros_de_plans(plans: list[dict]) -> str:
     """15/12 (retouche du Short guillotine : plans 6, 8, 10 demandés, les 3 voisins remplacés) : le numéro d'un plan ne se
     devine pas sur la planche. Une ligne par plan, avec son instant de début : « plan 7 : 11.4 s »."""
-    return "\n".join(f"plan {k + 1} : {float(p.get('debut', 0)):.1f} s" for k, p in enumerate(plans or [])) + "\n"
+    return "\n".join(f"plan {p.get('numero', k + 1)} : {float(p.get('debut', 0)):.1f} s"
+                     for k, p in enumerate(plans or [])) + "\n"
+
+
+def numeros_de_phrases(script, mots: list[dict] | None = None, coupees=()) -> str:
+    """28/12 (longue Hublot : « couper=N » sans liste numérotée des phrases) : « n [mm:ss] phrase », n = numéro à
+    donner à la ligne couper= (toujours celui de la vidéo D'ORIGINE ; ✂ = déjà coupée)."""
+    if not isinstance(script, dict):
+        return ""
+    blocs = ([(c.get("titre"), c.get("phrases") or []) for c in script["chapitres"]] if "chapitres" in script
+             else [(None, script.get("phrases") or [])])
+    debuts: dict[int, float] = {}
+    for m in mots or []:
+        debuts.setdefault(m["phrase"], m["debut"])
+    lignes, n = [], 0
+    for titre, phrases in blocs:
+        if titre and phrases:
+            lignes.append(f"## {titre}")
+        for p in phrases:
+            n += 1
+            t = debuts.get(n - 1)
+            heure = "" if t is None else f" [{int(t) // 60:02d}:{int(t) % 60:02d}]"
+            lignes.append(f"{n}{' ✂' if n in coupees else ''}{heure} {p}")
+    return "\n".join(lignes) + "\n" if n else ""
 
 
 def ecrire_dossier(entree: dict, motifs: list[str], *, meta: dict, voix_off, video: Path | None,
-                   miniature: Path | None = None, plus: dict | None = None, plans: list[dict] | None = None) -> dict:
+                   miniature: Path | None = None, plus: dict | None = None, plans: list[dict] | None = None,
+                   phrases: str | None = None) -> dict:
     """Dossier de relecture de Claude (data/controle_claude/<video_id>/ : fiche, voix off, miniature, planche)."""
     vid = entree.get("video_id") or "sans_id"
     dossier = sur_disque(DOSSIER / vid / "fiche.json").parent
@@ -151,6 +175,17 @@ def ecrire_dossier(entree: dict, motifs: list[str], *, meta: dict, voix_off, vid
             (dossier / "plans.txt").write_text(numeros_de_plans(plans), encoding="utf-8")
     except (OSError, ValueError, AttributeError, TypeError) as e:
         log(f"  ! numéros de plans non écrits : {str(e)[:100]}")
+    try:  # phrases.txt : numéros pour la ligne « couper=N » (le script.json du dossier de fabrication les a)
+        if phrases is None:
+            source = Path(video).parent if video else None
+            lire = lambda nom: json.loads((source / nom).read_text(encoding="utf-8"))  # noqa: E731
+            script = lire("script.json") if source and (source / "script.json").exists() else voix_off
+            mots = lire("mots.json") if source and (source / "mots.json").exists() else None
+            phrases = numeros_de_phrases(script, mots)
+        if phrases:
+            (dossier / "phrases.txt").write_text(phrases, encoding="utf-8")
+    except (OSError, ValueError, AttributeError, TypeError, KeyError) as e:
+        log(f"  ! numéros de phrases non écrits : {str(e)[:100]}")
     if miniature and Path(miniature).exists():
         shutil.copy(miniature, dossier / "miniature.jpg")
     if video and Path(video).exists():

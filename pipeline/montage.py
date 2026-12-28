@@ -489,7 +489,7 @@ def planche_plans(video: Path, plans: list[dict], total: float, dest: Path, colo
             t = min(total - 0.05, p["debut"] + max(0.0, fin - p["debut"]) * 0.6)
             entrees += ["-ss", f"{t:.2f}", "-i", str(video)]
             filtres.append(f"[{k}:v]scale=320:180:force_original_aspect_ratio=increase,crop=320:180,setsar=1,"
-                           f"drawtext=fontfile='{police}':text='p{a + k + 1}':x=6:y=6:fontsize=34:fontcolor=yellow:"
+                           f"drawtext=fontfile='{police}':text='p{p.get('numero', a + k + 1)}':x=6:y=6:fontsize=34:fontcolor=yellow:"
                            f"borderw=3:bordercolor=black,trim=end_frame=1[i{k}]")
         cases = -(-len(lot) // colonnes) * colonnes
         filtres += [f"color=c=black:s=320x180:d=1,trim=end_frame=1[i{k}]" for k in range(len(lot), cases)]

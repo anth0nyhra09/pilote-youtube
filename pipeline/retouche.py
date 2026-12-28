@@ -4,6 +4,7 @@ l'artefact du run qui l'a fabriquée (gardé 10 jours). Le plan concerné est re
 et posé sur la vidéo d'origine ; le son est copié tel quel. Aucun appel réseau ici."""
 from __future__ import annotations
 
+import re
 import shutil
 import time
 from pathlib import Path
@@ -155,6 +156,11 @@ def lire_commande(texte: str) -> dict:
             if not nums or not all(x.isdigit() for x in nums):
                 raise ValueError(f"ligne couper illisible : {ligne}")
             cmd["couper"] = sorted({int(x) for x in nums})
+        elif cle == "couper_fin":  # 28/12 : « couper_fin=3:radars » = tout ce qui suit « radars » dans la phrase 3
+            num, _, mot = val.partition(":")
+            if not num.strip().isdigit() or not mot.strip():
+                raise ValueError(f"ligne couper_fin illisible : {ligne}")
+            cmd.setdefault("couper_fin", []).append((int(num), mot.strip()))
         elif cle == "vignette":  # 26/12 : miniature d'une longue retouchée, dans le même envoi (image d'un de ses plans)
             morceaux = [x.strip() for x in val.split("|")]
             if len(morceaux) < 2 or not morceaux[0].isdigit() or not morceaux[1]:
@@ -178,7 +184,7 @@ def lire_commande(texte: str) -> dict:
                 cmd.setdefault("seuls", set()).add(-int(morceaux[0]))
             if len(morceaux) > 3 and morceaux[3]:  # 4e champ : le nom que la photo doit porter (personne ou lieu secondaire)
                 cmd.setdefault("ancres", {})[-int(morceaux[0])] = morceaux[3]
-    if not cmd["video"] or not (cmd["remplacements"] or cmd.get("couper")):
+    if not cmd["video"] or not (cmd["remplacements"] or cmd.get("couper") or cmd.get("couper_fin")):
         raise ValueError("retouche.txt : il faut video=… et au moins une ligne capture=… ou plan=…")
     return cmd
 
@@ -206,6 +212,72 @@ def intervalles_a_couper(mots: list[dict], phrases: list[int], total: float) -> 
         return max(frontiere(n), round(min(m["debut"] for m in mots if m["phrase"] == n) - 0.03, 3))
 
     return [(frontiere(n - 1), fin_de_coupe(n)) for n in phrases]
+
+
+def creux(video: Path, t: float, marge: float = 0.12) -> float:
+    """Instant le plus silencieux autour de t : l'horodatage d'un mot est approché, couper à côté hacherait une syllabe."""
+    import array
+    import subprocess
+
+    debut, pas = max(0.0, t - marge), 160  # 10 ms à 16 kHz
+    brut = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{debut:.3f}", "-t", f"{2 * marge:.3f}", "-i", str(video),
+                           "-vn", "-ac", "1", "-ar", "16000", "-f", "s16le", "-"], capture_output=True, check=True).stdout
+    son = array.array("h", brut[: len(brut) // 2 * 2])
+    fenetres = [(sum(x * x for x in son[i:i + pas]), abs(debut + (i + pas / 2) / 16000 - t), i)
+                for i in range(0, len(son) - pas + 1, pas)]
+    return round(debut + (min(fenetres)[2] + pas / 2) / 16000, 3) if fenetres else t
+
+
+def coupe_de_fin(mots: list[dict], n: int, mot: str, total: float, video: Path | None = None) -> tuple[float, float]:
+    """28/12 (Short Micro-ondes : « … travaille sur des radars quand il ressent une chaleur », aucune source ; couper
+    la phrase entière enlevait Percy Spencer) : début et fin (s) de ce qui suit `mot` dans la phrase n."""
+    de_la = [m for m in mots if m["phrase"] == n - 1]
+    plat = lambda s: re.sub(r"\W", "", str(s)).lower()  # noqa: E731
+    k = next((i for i, m in enumerate(de_la) if plat(m.get("mot")) == plat(mot)), None)
+    if k is None or k == len(de_la) - 1:
+        raise ValueError(f"couper_fin : « {mot} » introuvable avant la fin de la phrase {n}")
+    debut = (de_la[k]["fin"] + de_la[k + 1]["debut"]) / 2
+    debut = creux(video, debut) if video else round(debut, 3)
+    suivants = [m["debut"] for m in mots if m["phrase"] == n]  # jusqu'au mot suivant : son sous-titre part avec
+    return debut, round(min(suivants) - 0.03, 3) if suivants else total
+
+
+def raccourcie(phrase: str, mot: str) -> str:
+    trouve = re.search(r"(?i)(?<!\w)" + re.escape(mot) + r"(?!\w)", phrase)
+    if not trouve:
+        raise ValueError(f"couper_fin : « {mot} » absent de « {phrase} »")
+    return phrase[:trouve.end()] + "."
+
+
+def fins_raccourcies(script: dict, fins: list[tuple[int, str]]) -> tuple[dict, list[tuple[str, str]]]:
+    """Texte avec les fins de phrases retirées (numérotation d'origine) et les couples (ancienne, nouvelle) phrase."""
+    nouveaux, couples, i = dict(fins), [], 0
+    blocs = script["chapitres"] if "chapitres" in script else [script]
+    sortie = []
+    for bloc in blocs:
+        garde = []
+        for p in bloc["phrases"]:
+            i += 1
+            if i in nouveaux:
+                couples.append((str(p), raccourcie(str(p), nouveaux[i])))
+                p = couples[-1][1]
+            garde.append(p)
+        sortie.append({**bloc, "phrases": garde})
+    return ({**script, "chapitres": sortie} if "chapitres" in script else sortie[0]), couples
+
+
+def plans_apres_coupe(plans: list[dict], coupes: list[tuple[float, float]], total: float) -> list[dict]:
+    """28/12 : après une coupe, la longue n'avait plus sa planche plan par plan (relecture impossible). Les plans gardés
+    sont décalés et gardent leur numéro D'ORIGINE, celui de la ligne plan=N."""
+    def apres(t: float) -> float:
+        return t - sum(max(0.0, min(b, t) - a) for a, b in coupes)
+
+    out = []
+    for i, p in enumerate(plans):
+        fin = plans[i + 1]["debut"] if i + 1 < len(plans) else total
+        if apres(fin) - apres(p["debut"]) >= 0.2:
+            out.append({**p, "debut": round(apres(p["debut"]), 3), "numero": i + 1})
+    return out
 
 
 def sans_les_phrases(script: dict, phrases: list[int]) -> dict:
@@ -471,18 +543,30 @@ def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, che
                                 remplacements, travail / "rendu", travail / "video_retouchee.mp4",
                                 *((montage_long.TAILLE, False) if longue else ()))
     attendu = total
-    if cmd.get("couper"):
-        coupes = intervalles_a_couper(lire("mots.json"), cmd["couper"], total)
+    phrases_txt = None
+    if cmd.get("couper") or cmd.get("couper_fin"):
+        mots, entieres, fins = lire("mots.json"), cmd.get("couper") or [], cmd.get("couper_fin") or []
+        if set(entieres) & {n for n, _ in fins}:
+            raise ValueError("une phrase ne peut pas être dans couper= ET couper_fin=")
+        coupes = intervalles_a_couper(mots, entieres, total) if entieres else []
+        coupes += [coupe_de_fin(mots, n, mot, total, mp4) for n, mot in fins]
+        coupes.sort()
         neuve = couper_video(neuve, coupes, travail / "video_coupee.mp4")
         attendu = total - sum(b - a for a, b in coupes)
-        if not longue:
-            meta = {**meta, "description": description_sans(
-                meta.get("description"), [str(script["phrases"][n - 1]) for n in cmd["couper"]])}
-        script = sans_les_phrases(script, cmd["couper"])
+        phrases_txt = sensibles.numeros_de_phrases(script, mots, set(entieres))
+        if fins:
+            script, couples = fins_raccourcies(script, fins)
+            for ancienne, nouvelle in couples:
+                meta = {**meta, "description": str(meta.get("description") or "").replace(ancienne, nouvelle)}
+        if entieres:
+            if not longue:
+                meta = {**meta, "description": description_sans(
+                    meta.get("description"), [str(script["phrases"][n - 1]) for n in entieres])}
+            script = sans_les_phrases(script, entieres)
         if longue:
             meta = {**meta, "description": decaler_chapitres(meta["description"], coupes)}
-        notes += [f"phrase {n} coupée" for n in cmd["couper"]]
-        plans = []  # les numéros de plans d'origine ne valent plus pour la vidéo coupée
+        notes += [f"phrase {n} coupée" for n in entieres] + [f"phrase {n} coupée après « {mot} »" for n, mot in fins]
+        plans = plans_apres_coupe(plans, coupes, total)
     if abs(montage.duree(neuve) - attendu) > 0.3 or neuve.stat().st_size < 20_000:
         raise RuntimeError(f"vidéo retouchée anormale ({montage.duree(neuve):.2f} s au lieu de {attendu:.2f} s)")
 
@@ -528,7 +612,7 @@ def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, che
         vignette = None
     entree["miniature"] = bool(vignette)
     sensibles.ecrire_dossier(entree, [], meta=meta, voix_off=script, video=neuve, plus={"retouches": notes},
-                             plans=plans, miniature=vignette)
+                             plans=plans, miniature=vignette, phrases=phrases_txt)
     entree["dossier_avance"] = f"data/controle_claude/{nouveau}"
     log(f"  🔧 vidéo retouchée : {ancien} → {nouveau} ({'; '.join(notes)})")
     return {"ancien": ancien, "nouveau": nouveau, "notes": notes, "futur": futur}
@@ -548,6 +632,12 @@ def apercu(texte: str, racine: Path) -> int:
     dest = DATA / "controle_claude" / f"apercu_{vid}"
     dest.mkdir(parents=True, exist_ok=True)
     plans = liste_plans(json.loads((origine / "montage_final.json").read_text(encoding="utf-8")))
+    if (origine / "script.json").exists():  # 28/12 : numéros des phrases pour couper=
+        from . import sensibles
+
+        lire = lambda nom: json.loads((origine / nom).read_text(encoding="utf-8"))  # noqa: E731
+        mots = lire("mots.json") if (origine / "mots.json").exists() else None
+        (dest / "phrases.txt").write_text(sensibles.numeros_de_phrases(lire("script.json"), mots), encoding="utf-8")
     if plans and "chapitre" in plans[0]:  # 22/12 : longue = une image par plan
         montage.planche_plans(mp4, plans, total, dest)
     else:

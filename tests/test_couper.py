@@ -44,3 +44,33 @@ assert retouche.sans_les_phrases({"phrases": ["1", "2"]}, [1]) == {"phrases": ["
 d = retouche.decaler_chapitres("x\n00:00 Début\n01:40 Milieu\n05:00 Fin\nà 12:30 pile", [(30.0, 40.0), (200.0, 205.0)])
 assert d == "x\n00:00 Début\n01:30 Milieu\n04:45 Fin\nà 12:30 pile", d
 print("OK longue")
+
+# 28/12 (Short Micro-ondes) : la fin d'une phrase sans source se coupe seule ; après une coupe, la relecture garde
+# tous les plans (numéros d'origine) et la liste numérotée des phrases
+from pipeline import sensibles  # noqa: E402
+
+c = retouche.lire_commande("video=A\ncouper_fin=3:radars\n")
+assert c["couper_fin"] == [(3, "radars")], c
+m = [{"phrase": 0, "mot": "Il", "debut": 0.0, "fin": 0.4}, {"phrase": 0, "mot": "radars,", "debut": 0.5, "fin": 1.0},
+     {"phrase": 0, "mot": "quand", "debut": 1.2, "fin": 1.5}, {"phrase": 1, "mot": "En", "debut": 2.0, "fin": 2.3}]
+assert retouche.coupe_de_fin(m, 1, "radars", 3.0) == (1.1, 1.97)
+for mot in ("absent", "quand"):
+    try:
+        retouche.coupe_de_fin(m, 1, mot, 3.0)
+        raise SystemExit(f"coupe de fin acceptée : {mot}")
+    except ValueError:
+        pass
+s, couples = retouche.fins_raccourcies({"phrases": ["Il voit des radars quand il a chaud.", "En 1945."]}, [(1, "radars")])
+assert s["phrases"][0] == "Il voit des radars." and couples[0][1] == "Il voit des radars.", s
+plans = [{"debut": 0.0}, {"debut": 2.0}, {"debut": 4.0}]
+reste = retouche.plans_apres_coupe(plans, [(2.0, 4.0)], 6.0)
+assert [(p["numero"], p["debut"]) for p in reste] == [(1, 0.0), (3, 2.0)], reste
+assert sensibles.numeros_de_plans(reste) == "plan 1 : 0.0 s\nplan 3 : 2.0 s\n"
+txt = sensibles.numeros_de_phrases({"chapitres": [{"titre": "a", "phrases": ["x", "y"]}]}, [{"phrase": 1, "debut": 65.0}], {2})
+assert txt == "## a\n1 x\n2 ✂ [01:05] y\n", repr(txt)
+with tempfile.TemporaryDirectory() as t:  # la coupe se cale sur le silence voisin (ici de 0,9 à 1,1 s)
+    wav = Path(t) / "son.wav"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "sine=f=440:d=2", "-af",
+                    "volume=0:enable='between(t,0.9,1.1)'", str(wav)], check=True)
+    assert 0.9 <= retouche.creux(wav, 0.84) <= 1.1, retouche.creux(wav, 0.84)
+print("OK fin de phrase")
