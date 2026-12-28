@@ -1,13 +1,13 @@
-portrait: Four à micro-ondes
-Radarange | Radarange
-cavity magnetron | magnetron
-popcorn | popcorn
-microwave oven | microwave
-melted chocolate | chocolate
 paysage: Hublot
-airplane window breather hole | window
-aircraft cabin window | window
-airplane window frost | window
-airliner window wing view | window
-submersible viewport | viewport
-Boeing 787 cabin windows | window
+airliner cabin interior seats | cabin
+Airbus A320 cabin interior | A320
+Boeing 737 cabin | 737
+aircraft fuselage windows | window
+passenger airplane window interior | window
+ice crystals aircraft window | window
+Bathyscaphe Trieste | Trieste
+Alvin submersible | Alvin
+submarine porthole | porthole
+Airbus A380 cockpit | cockpit
+aircraft maintenance hangar engineer | maintenance
+airliner above clouds | clouds
