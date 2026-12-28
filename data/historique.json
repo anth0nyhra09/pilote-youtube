@@ -6513,7 +6513,7 @@
     "type": "longue",
     "date": "2026-12-28",
     "heure": "10:13",
-    "statut": "fabriquee",
+    "statut": "programmee",
     "jour_utc": "2026-12-28",
     "pour": "2026-12-29",
     "format": "recit_documentaire",
@@ -6612,12 +6612,14 @@
     "hashtag": "#FaitsCachesHublotDAvion",
     "heure_prevue": "2026-12-29T16:30:00Z",
     "controle_claude": {
-      "etat": "en_attente",
+      "etat": "valide",
       "motifs": [
         "vidéo retouchée : nouvelle relecture obligatoire"
       ],
       "dossier": "data/controle_claude/xFSeMARTcx0",
-      "depuis": "2026-12-28T15:21:53Z"
+      "depuis": "2026-12-28T15:21:53Z",
+      "decide_le": "2026-12-28T15:25:44Z",
+      "note": "28/12 : 2e retouche demandée par Anthony (images incohérentes : train, vanne, carte électronique, prisme…) ; 33 plans remplacés au total, tous relus ; texte, titre, description et miniature inchangés et justes."
     },
     "miniature": true,
     "sous_titres": true,
@@ -6754,7 +6756,8 @@
       "phrase 95 coupée",
       "phrase 98 coupée"
     ],
-    "dossier_avance": "data/controle_claude/xFSeMARTcx0"
+    "dossier_avance": "data/controle_claude/xFSeMARTcx0",
+    "publication": "2026-12-29T16:30:00Z"
   },
   {
     "type": "short",
