@@ -6420,7 +6420,7 @@
     "type": "short",
     "date": "2026-12-27",
     "heure": "15:21",
-    "statut": "programmee",
+    "statut": "publiee",
     "jour_utc": "2026-12-27",
     "pour": "2026-12-28",
     "format": "fait_choc",
@@ -6452,7 +6452,6 @@
       "decide_le": "2026-12-27T14:48:14Z",
       "note": "27/12 : Short Harry Potter du 28/12, texte de Claude vérifié (lentilles : Mental Floss, SlashFilm ; Hedwige : L. Erickson, GameStar ; bougies : J. Richardson, SlashFilm). Planche complète vue après retouche (images hors sujet remplacées), question du commentaire corrigée. 1er contrôle : corrigée."
     },
-    "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nQuel secret du tournage ignorais-tu ?",
     "temps_s": 986,
     "neurones": 965,
     "appels_llm": 9,
