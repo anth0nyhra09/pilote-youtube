@@ -1,2 +1,2 @@
-corriger
-2026-12-28 15h40 : titre et description de la longue Hublot
+controle-claude
+2026-12-28 15h40 : validation longue Hublot et Short micro-ondes du 29/12

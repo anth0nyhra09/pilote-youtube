@@ -307,5 +307,17 @@
     "publier_a": null,
     "note": "27/12 : Short Harry Potter du 28/12, texte de Claude vérifié (lentilles : Mental Floss, SlashFilm ; Hedwige : L. Erickson, GameStar ; bougies : J. Richardson, SlashFilm). Planche complète vue après retouche (images hors sujet remplacées), question du commentaire corrigée. 1er contrôle : corrigée.",
     "fait": "2026-12-27"
+  },
+  {
+    "video_id": "iAU_bic9XVo",
+    "decision": "valider",
+    "publier_a": null,
+    "note": "28/12 : longue Hublot. Vue plan par plan après retouche (module Apollo et 20 autres plans hors sujet remplacés, miniature refaite), 28 phrases fausses, redites ou sans source coupées, titre et description corrigés. 1er contrôle : corrigée."
+  },
+  {
+    "video_id": "hJxdTHr-G9E",
+    "decision": "valider",
+    "publier_a": null,
+    "note": "28/12 : Short Micro-ondes. Images IA fausses remplacées par des photos Wikimedia, fin de phrase sans source coupée (« quand il ressent une chaleur ») ; faits vérifiés (Lemelson, IEEE Spectrum, APS). Planche complète vue. 1er contrôle : corrigée."
   }
 ]
