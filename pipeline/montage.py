@@ -502,6 +502,27 @@ def planche_plans(video: Path, plans: list[dict], total: float, dest: Path, colo
     return feuilles
 
 
+def planche_candidats(images: list[tuple[str, Path]], dest: Path, colonnes: int = 6) -> Path:
+    """28/12 : voir les photos libres candidates AVANT une retouche (chaque retouche renvoie la vidéo entière)."""
+    from PIL import Image, ImageDraw, ImageFont
+
+    lw, lh = 320, 240
+    fond = Image.new("RGB", (colonnes * lw, -(-len(images) // colonnes) * lh), "black")
+    police = ImageFont.truetype(str(FONTS / "Anton-Regular.ttf"), 26)
+    for k, (etiquette, chemin) in enumerate(images):
+        x, y = (k % colonnes) * lw, (k // colonnes) * lh
+        try:
+            im = Image.open(chemin).convert("RGB")
+            im.thumbnail((lw, lh))
+            fond.paste(im, (x + (lw - im.width) // 2, y + (lh - im.height) // 2))
+        except OSError:
+            pass
+        ImageDraw.Draw(fond).text((x + 6, y + 2), etiquette, font=police, fill="yellow", stroke_width=3,
+                                  stroke_fill="black")
+    fond.save(dest, quality=80)
+    return dest
+
+
 def planche_complete(video: Path, total: float, dest: Path, pas: float = 1.2, colonnes: int = 7) -> Path:
     """09/12 (Claude, relecture du Short Louis XVI) : les 6 captures de `planche_video` ne montrent que 6 des ~22 plans
     d'un Short (et une image toutes les 2 s en rate encore : un plan dure parfois 1,3 s). Ici : une image toutes les `pas` secondes sur TOUTE la vidéo, chacune marquée de son instant (« 12.0s »),

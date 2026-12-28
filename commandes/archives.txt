@@ -1,15 +1,13 @@
-portrait: Jeans
-Closeup of copper rivet on jeans | rivet
-Rivet sur toile selvedge | Rivet
-Virginia Street Bridge Reno | Reno
-Antique leather sewing machine | sewing
-Jeansfabric | Jeansfabric
-Spijkerbroek denim scheuren | Spijkerbroek
-Denim Hole | Denim
-Spijkerbroek merk Levi's 501 objectnr 75214 | Spijkerbroek
-Horse blankets Bridge of Canny | Horse
-Levi-strauss 260 cropped 3x4 | strauss
-Parade Saddle Mexican Style | Saddle
-501xx-rivet-back | rivet
-Levi's 506 back pocket | pocket
-Levi's 506 front pocket | pocket
+portrait: Four à micro-ondes
+Radarange | Radarange
+cavity magnetron | magnetron
+popcorn | popcorn
+microwave oven | microwave
+melted chocolate | chocolate
+paysage: Hublot
+airplane window breather hole | window
+aircraft cabin window | window
+airplane window frost | window
+airliner window wing view | window
+submersible viewport | viewport
+Boeing 787 cabin windows | window

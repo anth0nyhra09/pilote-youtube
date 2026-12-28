@@ -614,18 +614,37 @@ def cmd_retoucher() -> int:
 
 
 def cmd_archives() -> int:
-    """Gratuit, sans quota (08/12) : 1re ligne de commandes/archives.txt = le sujet, lignes suivantes = requêtes."""
-    from pipeline import medias
+    """Gratuit, sans quota (08/12) : 1re ligne de commandes/archives.txt = le sujet, lignes suivantes = requêtes.
+    28/12 : les journaux des runs sont illisibles depuis Claude → planche et liste des candidats dans data/archives/."""
+    import tempfile
+
+    from pipeline import medias, montage
+    from pipeline.config import DATA, sur_disque
 
     lignes = [x.strip() for x in Path("commandes/archives.txt").read_text(encoding="utf-8").splitlines() if x.strip()]
-    # 15/12 : « portrait: sujet » reproduit l'ordre d'un Short (vertical d'abord) pour choisir le rang d'une retouche
-    portrait = lignes[0].lower().startswith("portrait:")
-    ancre = lignes[0].split(":", 1)[1].strip() if portrait else lignes[0]
-    for ligne in lignes[1:]:  # « requête | nom » : la photo doit porter ce nom (personne ou lieu secondaire)
-        requete, _, propre = (x.strip() for x in ligne.partition("|"))
+    liste, vignettes, portrait, ancre = [], [], False, ""
+    tmp = Path(tempfile.mkdtemp())
+    for i, ligne in enumerate(lignes):
+        # 15/12 : « portrait: sujet » reproduit l'ordre d'un Short (vertical d'abord) pour choisir le rang d'une retouche
+        if i == 0 or ligne.lower().startswith(("portrait:", "paysage:")):
+            portrait = ligne.lower().startswith("portrait:")
+            ancre = ligne.split(":", 1)[1].strip() if ligne.lower().startswith(("portrait:", "paysage:")) else ligne
+            continue
+        requete, _, propre = (x.strip() for x in ligne.partition("|"))  # « requête | nom » : la photo doit porter ce nom
         trouves = medias.chercher(requete, "archive", "portrait" if portrait else "landscape", 6, commons_seul=True,
                                   ancre=propre or ancre)
-        log(f"{requete} → {len(trouves)} : " + " | ".join(c.get("titre", "") for c in trouves))
+        liste.append(f"R{i} {ligne} → {len(trouves)}")
+        for rang, c in enumerate(trouves, 1):
+            liste.append(f"  R{i}.{rang} {c.get('titre', '')}")
+            image = medias.telecharger({**c, "url": c.get("apercu") or c.get("url")}, tmp / f"{i}_{rang}")
+            if image:
+                vignettes.append((f"R{i}.{rang}", image))
+    log("\n".join(liste))
+    dossier = sur_disque(DATA / "archives" / "liste.txt").parent
+    (dossier / "liste.txt").write_text("\n".join(liste) + "\n", encoding="utf-8")
+    (dossier / "planche.jpg").unlink(missing_ok=True)
+    if vignettes:
+        montage.planche_candidats(vignettes, dossier / "planche.jpg")
     return 0
 
 
