@@ -81,6 +81,10 @@ renvoient aux anciennes directives citées dans le code et le journal.
 - **d33 (Anthony, 22/12) « vidéo » = Shorts ET longues** : tout ce qu'on met en place pour les Shorts (plans B, corrections, contrôles,
   repêchage, retouche) vaut aussi pour les longues. Longue sans quota fort : `script_claude` dans `sujets_forces.json → longue`
   (`titre_youtube`, `promesse`, `chapitres`, `textes`), vérifié sur 2 sources, puis `longue forcer`.
+- **d35 (Anthony, 28/12) longues : toute image incohérente se retouche** (autre véhicule ou lieu, fausse époque, image choisie par
+  métaphore, répétition à la suite), jamais « pas de retouche » ; **la production s'ajuste aux retours des vidéos passées** : chaque défaut
+  corrigé = une leçon dans `data/lecons.json` (`pour` = agent fautif ou `controle`), relue par les agents d'écriture ET d'images
+  (`tests/test_lecons_agents.py`).
 - Un `script_claude` peut porter `titre_youtube` et `description_youtube` (le community manager « lite » du plan B avait titré à l'inverse du texte, 21/12) : ils priment.
 - d24 quota Gemini épuisé : lire `data/a_rattraper.json`, écrire le texte vérifié (`script_claude`, `jusqu_au`), relancer ; défaut mineur = corriger.
 - **d18/d22/d23/d28/d29 Chaque erreur = corriger la CAUSE dans la même session** : code ou prompt de l'agent fautif + test ciblé (qui aurait

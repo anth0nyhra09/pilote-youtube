@@ -388,3 +388,7 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 ## 28/12/2026 (15 h 40) — Contrôle : longue Hublot (29/12, 17 h 30, ~6 min) et Short Micro-ondes (29/12, 18 h 30) corrigés et programmés ; Harry Potter ce soir
 - 1er contrôle : longue Hublot : corrigée (photo Commons de rechange jamais regardée = module Apollo → `longue.py` ; 28 phrases fausses/sans source → consignes vérificateur et rédacteur ; titre de l'essai ; outils : `phrases.txt`, planche après coupe, plan « fixe », miniature décalée).
 - 1er contrôle : Short Micro-ondes : corrigée (aucune photo libre faute de nom anglais → `medias.nom_anglais` ; « ressent une chaleur » sans source → `couper_fin=` ; `plan:N` refusé si sous-titre incrusté ; `archives` montre les candidats dans `data/archives/`). Tests ciblés ajoutés.
+
+## 28/12/2026 (16 h 25) — Anthony : « retoucher les images des longues pour les incohérences » et « ajuster la production selon les retours des anciennes vidéos » (d35)
+- Cause : le carnet de leçons n'arrivait ni aux agents d'images, ni aux contrôles, ni au vérificateur → `identite.lecons_retour` ; 3 leçons de la longue Hublot inscrites ; tâche « Contrôle » mise à jour.
+- Longue Hublot : images incohérentes laissées au 1er passage (train, vanne, carte électronique) remplacées par des photos réelles ; une retouche repose désormais les corrections de titre et de description.
