@@ -1,102 +1,6 @@
 [
  {
   "date": "2026-12-24",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Sujet hors-propos montrant des scènes agricoles et de cuisine sans rapport avec le marketing industriel chez 3M."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Trop similaire au plan 63 montrant le même mémorial."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Redondant avec la note verte du plan 58."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Répétition superflue de la série de notes manuscrites."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Répétition superflue de la série de notes manuscrites."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Doublon de l'emballage déjà montré au plan 66."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Répétition superflue de la série de notes manuscrites."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Doublon exact du plan 41a, à rejeter."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Mémorial de victimes d'attentat, interdit par les consignes de sécurité."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Street art avec texte proéminent, lien trop éloigné du sujet."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Présence d'un hashtag moderne, anachronique pour le récit historique."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Mention d'une personne célèbre vivante et contenu textuel polémique."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Logo de marque ALBA très visible sur le bloc."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Logo Wikipedia présent sur tous les feuillets du bloc."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Le nom du fichier indique qu'il s'agit d'une simulation."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Le fichier précise qu'il s'agit d'une alternative au produit."
- },
- {
-  "date": "2026-12-24",
   "agent": "controle_medias",
   "type": "longue",
   "remarque": "plan sans image valable : Le fichier indique une alternative, pas le produit réel."
@@ -1798,5 +1702,101 @@
   "agent": "controle_miniature",
   "type": "longue",
   "remarque": "Incohérence totale : l'image montre le module lunaire Apollo au lieu d'un hublot d'avion mentionné dans le titre."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → L'expérience avec des grains de maïs produit du pop-corn en les faisant éclater."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Ce prototype coûtait plusieurs milliers de dollars et ciblait à l'origine un public masculin."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Ton micro-ondes est né d'un accident chocolaté en 1945."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Ce prototype avait un prix élevé et n'était pas encore destiné à un usage domestique."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Le Radarange était refroidi par eau et destiné à un usage commercial dans les restaurants."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_voix",
+  "type": "short",
+  "remarque": "La voix a omis le mot 'a-t-elle' dans la deuxième phrase : 'Comment une simple friandise dans une poche a-t-elle pu changer toute ta cuisine ?'"
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_voix",
+  "type": "short",
+  "remarque": "Le narrateur a omis le mot 'soudaine' dans la phrase : 'quand il ressent une chaleur soudaine'."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_voix",
+  "type": "short",
+  "remarque": "Le narrateur a omis le mot 'alors' dans la phrase : 'confirme alors la théorie...'"
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_voix",
+  "type": "short",
+  "remarque": "Le narrateur a omis le mot 'a' dans la phrase : 'Le Radarange mesurait environ 1,80 mètre et pesait environ 340 kilos.'"
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Appareil scientifique moderne de laboratoire, anachronique et trompeur pour le sujet."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Schéma avec URL et texte moderne incrusté."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Objet indéterminé suspendu au plafond, ne correspond pas au four Radarange posé au sol."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un petit four de comptoir moderne en couleur, ce qui est un anachronisme. Le premier Radarange de 1947 était un appareil imposant mesurant 1,80 mètre"
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un four à micro-ondes moderne (années 80/90) avec un panneau de contrôle numérique et un design qui ne correspond pas au Radarange massif de 1947 dem"
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Trop de captures d'ambiance (4, 6, 10, 13, 15) dépassent le quota autorisé d'une pour six."
+ },
+ {
+  "date": "2026-12-28",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "L'usage excessif d'images générées par IA donne un aspect flou et incohérent (notamment les captures 8 et 9 qui manquent de réalisme historique)."
  }
 ]
