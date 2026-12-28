@@ -139,6 +139,19 @@ def remplacer_plans(video: Path, ass: Path, plans: list[dict], total: float, rem
     return dest
 
 
+def corrections_reposees(meta: dict, ids: set, corrections: list[dict]) -> dict:
+    """28/12 (longue Hublot, 2e retouche) : une retouche repart de textes.json, donc de l'ancien titre et de l'ancienne
+    description : les remplacements déjà appliqués (`data/corrections.json`, `fait`) sont reposés avant l'envoi."""
+    meta = dict(meta)
+    for c in corrections:
+        if c.get("video_id") in ids and c.get("fait"):
+            for ancien, nouveau in c.get("remplacer") or []:
+                for cle in ("titre", "description"):
+                    if meta.get(cle):
+                        meta[cle] = meta[cle].replace(ancien, nouveau)
+    return meta
+
+
 def credits_ajoutes(description: str, credits: list[str]) -> str:
     """Ajoute les crédits d'archives des images remplacées à la description (licence Wikimedia Commons)."""
     neufs = [c for c in credits if c and c not in description]
@@ -613,6 +626,10 @@ def retoucher(cmd: dict, racine: Path, histo: list[dict], yt, travail: Path, che
 
     commentaire = entree.get("commentaire_en_attente") or meta.get("commentaire") or ""
     meta = credits_retouches({**meta, "commentaire": commentaire}, credits, retires)
+    fichier = DATA / "corrections.json"
+    if fichier.exists():
+        meta = corrections_reposees(meta, {ancien, entree.get("video_origine"), entree.get("retouchee_de")} - {None},
+                                    json.loads(fichier.read_text(encoding="utf-8")))
     # 23/12 : les images IA toutes remplacées par des archives, la description disait encore « certaines images générées par IA »
     if tout_archive:
         meta["description"] = meta["description"].replace("Voix et certaines images générées par IA.", "Voix générée par IA.")

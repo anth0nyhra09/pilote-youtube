@@ -20,7 +20,7 @@ from . import calendrier, cloudflare, doublons, exigences, faits, medias, modele
 from .config import (DATA, CleRefusee, Compteur, QuotaEpuise, log, mock_mode, nb_mots, prompt, secret)
 from .gemini import Gemini
 from . import terrain
-from .identite import algorithme_texte, contexte_agents, formats_prioritaires, serie
+from .identite import algorithme_texte, contexte_agents, formats_prioritaires, lecons_retour, serie
 from .youtube import YouTube
 
 PARIS = ZoneInfo("Europe/Paris")
@@ -176,14 +176,17 @@ class Pilote:
 
     def _feuille(self, agent: str) -> str:
         """Consigne de la semaine pour les agents qui ne reçoivent pas le contexte complet (_ctx) : voix, images,
-        montage des Shorts, Short satellite, et points de vigilance des contrôles (Anthony, 07/12)."""
+        montage des Shorts, Short satellite, et points de vigilance des contrôles (Anthony, 07/12). Plus les leçons des
+        vidéos passées (28/12)."""
         pour = "controles" if agent in terrain.CONTROLES else FEUILLE.get(agent)
         if not pour:
             return ""
         c = algorithme_texte(self.cfg, pour)
         if c and pour == "controles":
             c = ("Points de vigilance de la semaine : ils S'AJOUTENT à tes règles et ne les assouplissent jamais.\n" + c)
-        return "\n\n" + c if c else ""
+        # 28/12 : les retours des vidéos passées (carnet de leçons) vont aussi aux agents d'images et aux contrôles
+        morceaux = [x for x in (lecons_retour(agent, agent in terrain.CONTROLES), c) if x]
+        return "\n\n" + "\n\n".join(morceaux) if morceaux else ""
 
     def _ctx(self, pour: str = "tous") -> str:
         """Identité de la chaîne, carnet de leçons, stratégie de la semaine et savoir accumulé."""

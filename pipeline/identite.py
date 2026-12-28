@@ -75,6 +75,31 @@ def lecons_texte(pour: str = "tous") -> str:
     return (tete + "\n- ".join(textes))[:3000]
 
 
+# 28/12 (Anthony : « ajuster la production en fonction des retours des anciennes vidéos ») : le carnet n'arrivait qu'aux
+# agents qui écrivent. Ceux qui choisissent ou contrôlent les images, et le vérificateur, ne recevaient AUCUNE leçon.
+AGENTS_IMAGES = {"documentaliste", "directeur_artistique", "monteur", "controle_medias", "controle_image",
+                 "controle_final", "controle_final_long", "controle_miniature"}
+MOTS_IMAGE = re.compile(r"\b(images?|visuels?|photos?|captures?|archives?|anachroni\w*|vid[ée]o de stock|plans?(?! b\b))", re.I)
+
+
+def lecons_retour(agent: str, controle: bool = False) -> str:
+    """Leçons tirées des vidéos passées, pour un agent qui ne reçoit pas le contexte complet : les siennes, plus, pour les
+    agents d'images, les leçons générales qui parlent d'images (et celles marquées « controle » pour leurs contrôles)."""
+    images = agent in AGENTS_IMAGES
+    siennes = {agent, *ALIAS.get(agent, ())}
+    communes = {"tous", "controle"} if images and controle else {"tous"} if images else set()
+    textes = [r["regle"] for r in _lire(LECONS, {}).get("regles", []) if isinstance(r, dict) and r.get("regle")
+              and (r.get("pour") in siennes
+                   or (r.get("pour", "tous") in communes and MOTS_IMAGE.search(r["regle"])))]
+    if not textes:
+        return ""
+    tete = ("Points de vigilance tirés des vidéos passées : ils S'AJOUTENT à tes règles et ne les assouplissent jamais."
+            if controle else "Leçons tirées des vidéos passées (à respecter absolument) :")
+    while len(textes) > 1 and len(tete + "\n- " + "\n- ".join(textes)) > 2000:
+        textes.pop(0)  # trop long : les plus ANCIENNES d'abord
+    return (tete + "\n- " + "\n- ".join(textes))[:2000]
+
+
 AGENTS_SUJETS = {"veilleur", "veilleur_long", "programmateur", "programmateur_long", "programmateur_satellite"}
 
 

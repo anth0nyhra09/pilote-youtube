@@ -78,7 +78,7 @@
     },
     {
       "regle": "Fabrication d'un Short : ne jamais enchaîner d'essais manuels quand les quotas d'images (Cloudflare) ou Gemini sont vides. Une relance à la main vide le quota du créneau de secours. Une image refaite doit être revérifiée. Un plan de secours (photo Wikimedia de l'événement précis, montage de secours) vaut mieux qu'une recherche sur les premiers mots de la consigne. Le 07/12, 5 Shorts sur 6 ont échoué ou été bloqués pour ces raisons.",
-      "pour": "tous",
+      "pour": "controle_claude",
       "depuis": "2026-12-07",
       "source": "Claude (erreurs de publication du 07/12, demande d'Anthony)"
     },
@@ -98,7 +98,7 @@
     },
     {
       "regle": "Une vidéo est soit corrigeable (outil retoucher ou corriger, AVANT la sortie) soit supprimée immédiatement ; jamais gardée en privé « au cas où », ni plan B. Seules restent en privé les vidéos du programme d'avance (programmées ou en attente de relecture).",
-      "pour": "controle",
+      "pour": "controle_claude",
       "preuve": "09/12 : Versailles, Concorde et Michel-Ange gardés en privé pendant 1 jour sans usage possible (texte ou voix non corrigeable) ; supprimés.",
       "depuis": "2026-12-09",
       "source": "Anthony, 09/12"
@@ -227,6 +227,24 @@
       "preuve": "20/12 : « Pourquoi avoir stoppé la production ?! » (Peugeot 205) → réponse « Les normes de sécurité et les standards ont évolué », sans source.",
       "depuis": "2026-12-27",
       "source": "bilan Claude"
+    },
+    {
+      "pour": "controle",
+      "regle": "Image : « aucun » pour un objet qui n'illustre qu'une métaphore de la phrase (vanne de tuyau pour « soupape », carte électronique pour « électronique », livre pour « manuel ») et pour un autre véhicule (intérieur de train ou de bus sur un sujet d'avion).",
+      "depuis": "2026-12-28",
+      "source": "bilan Claude du 28/12 (longue Hublot)"
+    },
+    {
+      "pour": "documentaliste",
+      "regle": "Requêtes d'images : nommer l'objet du sujet ou le lieu dit (« aircraft window », « Bathyscaphe Trieste »), jamais le mot d'une métaphore de la phrase (« valve », « circuit », « storm »).",
+      "depuis": "2026-12-28",
+      "source": "bilan Claude du 28/12 (longue Hublot)"
+    },
+    {
+      "pour": "directeur_artistique",
+      "regle": "Image d'une phrase : montrer l'objet du sujet, jamais l'illustration littérale d'une comparaison (vanne pour « soupape », carte électronique pour « électronique »).",
+      "depuis": "2026-12-28",
+      "source": "bilan Claude du 28/12 (longue Hublot)"
     }
   ]
 }
