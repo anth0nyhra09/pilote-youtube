@@ -1,35 +1,26 @@
-R1 grocery store interior 1940 | grocery → 6
-  R1.1 Grocery store interior and vendor in Paris France
-  R1.2 Grocery store, Baku
-  R1.3 Grocery store, Baku (26166)
-  R1.4 Grocery store, Dona Estefânia Street, Lisbon, Portugal julesvernex2
-  R1.5 Grocery store, Cromwell, Minnesota
-  R1.6 Grocery store, Kendriya Vihar
-R2 shopping cart supermarket 1942 | cart → 6
-  R2.1 Shopping cart at night
-  R2.2 Shopping cart dispensers, IKEA Groningen (2019) 02
-  R2.3 Shopping cart, Ocee GA
-  R2.4 Shopping cart
-  R2.5 Shopping cart (13917464747)
-  R2.6 Shopping cart (14846769421)
-R3 women shopping supermarket 1940s | shop → 0
-R4 Safeway store interior | Safeway → 2
-  R4.1 Safeway store sign in Lakeview, Oregon.
-  R4.2 Safeway store, Coquitlam, BC
-R5 shoppers carts 1950s supermarket | supermarket → 0
-R6 caddie golf course boy | caddie → 0
-R7 wooden folding chair | chair → 0
-R8 shopping basket 1930s store | basket → 5
-  R8.1 Shopping basket mandarory for those older than 12 years of age in 5 languages at the Jumbo
-  R8.2 Shopping basket mandarory for those older than 12 years of age in 5 languages at the Jumbo
-  R8.3 Shopping basket toys (37895078042)
-  R8.4 Shopping basket - geograph.org.uk - 7002192
-  R8.5 Shopping baskets at the Action non-food discount store. Tomaszów Mazowiecki, Poland
-R9 Oklahoma City downtown 1930s street | Oklahoma → 6
-  R9.1 Oklahoma City downtown skyline May 2024
-  R9.2 Oklahoma City, OK (50954192558)
-  R9.3 Oklahoma City downtown skyline May 2024 (cropped)
-  R9.4 Oklahoma City downtown transit center from SE in 2021
-  R9.5 Oklahoma City's First Police Force
-  R9.6 Oklahoma City's Myriad Gardens
-R10 Marjory Collins grocery store | grocery → 0
+R1 Fortepan shopping cart | Fortepan → 1
+  R1.1 1975 Fortepan 89851
+R2 Bundesarchiv Selbstbedienung Einkaufswagen | Bundesarchiv → 0
+R3 Fortepan self-service shop | Fortepan → 0
+R4 Russell Lee grocery store | grocery → 0
+R5 grocery store 1937 | grocery → 6
+  R5.1 Grocery store, Baku
+  R5.2 Grocery store, Baku (26166)
+  R5.3 Grocery store, Dona Estefânia Street, Lisbon, Portugal julesvernex2
+  R5.4 Grocery store, Cromwell, Minnesota
+  R5.5 Grocery store, Kendriya Vihar
+  R5.6 Grocery store, Laisvės g. 13, Šaukėnai
+R6 caddies golf 1920s | caddies → 0
+R7 caddy golf vintage photograph | caddy → 0
+R8 folding chair wood | chair → 6
+  R8.1 Folding chair "Bistro" by Fermob - France
+  R8.2 Folding chair - have a seat in Oy, Bavaria, Germany
+  R8.3 Folding chair
+  R8.4 Folding chair
+  R8.5 Folding chair
+  R8.6 Folding chair
+R9 Humpty Dumpty store Oklahoma | Humpty → 4
+  R9.1 Humpty Dumpty Millfield Theatre 1988 2014-08-10 12-40
+  R9.2 HumptyDumptyStore (1 of 1)
+  R9.3 Vieux joueur de oud, Cie Humpty-Dumpty (FR)
+  R9.4 Double Humpty-dumpty
