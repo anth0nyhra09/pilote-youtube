@@ -392,3 +392,7 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 ## 28/12/2026 (16 h 25) — Anthony : « retoucher les images des longues pour les incohérences » et « ajuster la production selon les retours des anciennes vidéos » (d35)
 - Cause : le carnet de leçons n'arrivait ni aux agents d'images, ni aux contrôles, ni au vérificateur → `identite.lecons_retour` ; 3 leçons de la longue Hublot inscrites ; tâche « Contrôle » mise à jour.
 - Longue Hublot : images incohérentes laissées au 1er passage (train, vanne, carte électronique) remplacées par des photos réelles ; une retouche repose désormais les corrections de titre et de description.
+
+## 29/12/2026 (17 h 35) — Contrôle : Short du 30/12
+- 2 échecs le matin (sujet refusé, réserve virale vide) puis Short Canette refusé (accroche sans réponse, alerte santé) : supprimé, réserve regarnie, refus de sujet désormais notés dans `data/echecs_detail.json`.
+- 1er contrôle : Short Chariot de supermarché : corrigée (sujet forcé abandonné faute de photos et images d'épaves ou d'une autre époque → compte des photos avec le nom anglais, script imposé gardé, filtre « objet au rebut » ; crédits des images remplacées retirés désormais).

@@ -269,6 +269,12 @@
       "regle": "Image : « aucun » pour un objet abandonné ou jeté (fossé, rivière, herbe, neige) quand la phrase parle de son usage, et préférer l'objet en usage ou une photo d'époque pour un fait daté (Short chariot du 29/12).",
       "depuis": "2026-12-29",
       "source": "bilan Claude du 29/12"
+    },
+    {
+      "pour": "controle",
+      "regle": "Après un échec de fabrication ou un refus, relire le titre, le sujet et le script réellement produits : un « short forcer » peut avoir changé de sujet sans le dire.",
+      "depuis": "2026-12-29",
+      "source": "bilan Claude du 29/12"
     }
   ]
 }
