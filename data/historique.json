@@ -6974,7 +6974,7 @@
     "type": "short",
     "date": "2026-12-29",
     "heure": "16:17",
-    "statut": "fabriquee",
+    "statut": "programmee",
     "jour_utc": "2026-12-29",
     "pour": "2026-12-30",
     "format": "fait_choc",
@@ -6997,12 +6997,14 @@
     "url": "https://youtube.com/shorts/HI388m5HVEo",
     "heure_prevue": "2026-12-30T17:30:00Z",
     "controle_claude": {
-      "etat": "en_attente",
+      "etat": "valide",
       "motifs": [
         "vidéo retouchée : nouvelle relecture obligatoire"
       ],
       "dossier": "data/controle_claude/HI388m5HVEo",
-      "depuis": "2026-12-29T16:27:32Z"
+      "depuis": "2026-12-29T16:27:32Z",
+      "decide_le": "2026-12-29T16:31:27Z",
+      "note": "29/12 : Short chariot (30/12). Texte vérifié sur 2 sources, titre et description justes. Images abandonnées ou de fausse époque remplacées, planche complète vue."
     },
     "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nTu le savais ?",
     "temps_s": 977,
@@ -7052,6 +7054,7 @@
       "plan 19 (plans 19) : Gene Littler prepares to chip"
     ],
     "miniature": false,
-    "dossier_avance": "data/controle_claude/HI388m5HVEo"
+    "dossier_avance": "data/controle_claude/HI388m5HVEo",
+    "publication": "2026-12-30T17:30:00Z"
   }
 ]
