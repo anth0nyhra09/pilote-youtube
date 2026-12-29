@@ -337,6 +337,17 @@ def commons(requete: str, n: int = 4, exige: str = "", ancre: str = "", offset: 
     return _retenus(pages, requete, n, exige, ancre, vertical)
 
 
+# 29/12 (Short chariot : chariots jetés au fossé, dans la rivière, dans l'herbe) : un objet au rebut n'illustre pas son
+# usage. Un LIEU abandonné (gare, village, mine…) reste un sujet à part entière.
+REBUT = re.compile(r"abandon|dumped|discarded|\bditch\b", re.I)
+LIEU_ABANDONNE = re.compile(r"\b(gare|station|village|ville|town|house|maison|ch[âa]teau|castle|mine|usine|factory|h[ôo]pital"
+                            r"|hospital|h[ôo]tel|building|b[âa]timent|church|[ée]glise|railway|quarry|fort)\b", re.I)
+
+
+def objet_au_rebut(titre: str, demande: str) -> bool:
+    return bool(REBUT.search(titre)) and not REBUT.search(demande) and not LIEU_ABANDONNE.search(titre)
+
+
 def _retenus(pages: list[dict], requete: str, n: int, exige: str, ancre: str, vertical: bool = False,
              nommer: bool = True, reperes: set[str] | None = None, surs: set[str] | None = None) -> list[dict]:
     """Pages Commons → candidats libres et sûrs. nommer=False : fichiers liés au sujet par un article ou une catégorie,
@@ -362,6 +373,8 @@ def _retenus(pages: list[dict], requete: str, n: int, exige: str, ancre: str, ve
             log(f"  ! archive interdite écartée : {titre[:70]}")
             continue
         if vitrine_commerciale(tout, f"{exige} {requete}") or photo_d_evenement(tout, f"{exige} {requete}"):
+            continue
+        if objet_au_rebut(f"{p.get('title', '')} {titre}", f"{exige} {requete} {ancre}"):
             continue
         if securite.photo_de_drame(tout, f"{exige} {requete} {ancre}"):
             log(f"  ! photo d'attentat ou d'émeute écartée : {titre[:70]}")
