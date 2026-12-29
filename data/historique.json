@@ -6771,7 +6771,7 @@
     "type": "short",
     "date": "2026-12-28",
     "heure": "12:01",
-    "statut": "programmee",
+    "statut": "publiee",
     "jour_utc": "2026-12-28",
     "pour": "2026-12-29",
     "format": "fait_choc",
@@ -6803,7 +6803,6 @@
       "decide_le": "2026-12-28T14:39:14Z",
       "note": "28/12 : Short Micro-ondes. Images IA fausses remplacées par des photos Wikimedia, fin de phrase sans source coupée (« quand il ressent une chaleur ») ; faits vérifiés (Lemelson, IEEE Spectrum, APS). Planche complète vue. 1er contrôle : corrigée."
     },
-    "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nAviez-vous imaginé cette origine ?",
     "temps_s": 3194,
     "neurones": 2684,
     "appels_llm": 22,
