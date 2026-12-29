@@ -1,26 +1,38 @@
-R1 Fortepan shopping cart | Fortepan → 1
-  R1.1 1975 Fortepan 89851
-R2 Bundesarchiv Selbstbedienung Einkaufswagen | Bundesarchiv → 0
-R3 Fortepan self-service shop | Fortepan → 0
-R4 Russell Lee grocery store | grocery → 0
-R5 grocery store 1937 | grocery → 6
-  R5.1 Grocery store, Baku
-  R5.2 Grocery store, Baku (26166)
-  R5.3 Grocery store, Dona Estefânia Street, Lisbon, Portugal julesvernex2
-  R5.4 Grocery store, Cromwell, Minnesota
-  R5.5 Grocery store, Kendriya Vihar
-  R5.6 Grocery store, Laisvės g. 13, Šaukėnai
-R6 caddies golf 1920s | caddies → 0
-R7 caddy golf vintage photograph | caddy → 0
-R8 folding chair wood | chair → 6
-  R8.1 Folding chair "Bistro" by Fermob - France
-  R8.2 Folding chair - have a seat in Oy, Bavaria, Germany
-  R8.3 Folding chair
-  R8.4 Folding chair
-  R8.5 Folding chair
-  R8.6 Folding chair
-R9 Humpty Dumpty store Oklahoma | Humpty → 4
-  R9.1 Humpty Dumpty Millfield Theatre 1988 2014-08-10 12-40
-  R9.2 HumptyDumptyStore (1 of 1)
-  R9.3 Vieux joueur de oud, Cie Humpty-Dumpty (FR)
-  R9.4 Double Humpty-dumpty
+R1 shopping cart supermarket aisle | aisle → 0
+R2 customers pushing shopping carts store | cart → 0
+R3 golfer and caddie | golfer → 1
+  R3.1 Golfer and onlooker at Fourstones - geograph.org.uk - 3536569
+R4 golf caddie carrying bag | golf → 3
+  R4.1 Gene Littler prepares to chip
+  R4.2 Shinnecock Indians Good Golf Caddies in Brooklyn Eagle of Brooklyn, New York City on Septe
+  R4.3 Mr. Taft Makes the First Drive golf cartoon 1912
+R5 Caddie chariot supermarché | Caddie → 6
+  R5.1 Caddie mangeoire à poussins
+  R5.2 Caddies abandonnés mais rangés, Nîmes
+  R5.3 E.Leclerc Bellerive-sur-Allier, caddies pour personne handicapée
+  R5.4 Chariot de libre service Wind Universel bag caddie
+  R5.5 Lyon 3e - Caddies Lidl cours Lafayette (avril 2019)
+  R5.6 Lyon 8e - Caddie abandonné rue Berthe Morisot (mai 2019)
+R6 Schiltigheim rue | Schiltigheim → 6
+  R6.1 Schiltigheim - Rue des Malteries - boîte à livres
+  R6.2 Schiltigheim - Rue de Vendenheim - boîte à livres
+  R6.3 Schiltigheim - Rue de Saint-Dié - boîte à livres
+  R6.4 Schiltigheim rPrincipale 26
+  R6.5 Schiltigheim rNeuve 18
+  R6.6 Schiltigheim rBrochet 6
+R7 supermarket 1950s interior shoppers | shoppers → 0
+R8 shopping trolleys store | trolleys → 6
+  R8.1 Take me home orange shopping trolleys at the Blokker, Groningen (2019)
+  R8.2 COVID-19 pandemic in Hawick Morrisons store clean trolleys
+  R8.3 Shopping trolley in Black-and-white (27298353551)
+  R8.4 WanzlSalsaSoriana
+  R8.5 TechnibiltRenaissanceSoriana
+  R8.6 Marks and Spencer's through a trolley store Cribbs Causeway shopping centre, Bristol - geo
+R9 Einkaufswagen Supermarkt | Einkaufswagen → 6
+  R9.1 Einkaufswagen Rolltreppe
+  R9.2 Einkaufswagen mit Lupe
+  R9.3 Covid-19, Supermarkt, Bodenmarken, 1
+  R9.4 Kunststoff Supermarkt Einkaufswagen
+  R9.5 2023071001 Einkaufswagen ehemals IhrPlatz an Zülfikar-Laden Leipziger Strasse 2023
+  R9.6 EKW im Supermarkt
+R10 mannequins vitrine 1930s | mannequins → 0
