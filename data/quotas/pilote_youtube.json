@@ -1,24 +1,13 @@
 {
- "fenetre": "2026-12-28",
+ "fenetre": "2026-12-29",
  "appels": {
-  "gemini-3.5-flash-lite": 6,
-  "groq:openai/gpt-oss-120b": 1,
-  "groq:qwen/qwen3.8-27b": 6,
-  "gemini-3.5-flash": 21,
-  "gemini-3-flash-preview": 19,
-  "gemini-3.1-flash-lite": 10,
-  "gemini-2.5-flash-preview-tts": 6,
-  "gemini-3.8-flash": 3,
-  "gemini-3.1-flash-lite-preview": 6,
-  "gemini-3.6-flash": 1
+  "gemini-3.5-flash-lite": 3,
+  "groq:qwen/qwen3.8-27b": 2,
+  "gemini-3-flash-preview": 3,
+  "gemini-3.5-flash": 1
  },
  "epuises": [
-  "groq:openai/gpt-oss-120b",
-  "groq:qwen/qwen3.8-27b",
-  "gemini-3.5-flash",
-  "gemini-3-flash-preview",
-  "gemini-3.6-flash",
-  "gemini-flash-latest"
+  "groq:openai/gpt-oss-120b"
  ],
  "limites": {
   "gemini-3.5-flash": 21,
@@ -32,7 +21,7 @@
   "gemini-2.5-flash-preview-tts": 11
  },
  "muets": {
-  "gemini-3.5-flash": "2026-12-26T08:21:20+00:00",
+  "gemini-3.5-flash": "2026-12-29T08:25:17+00:00",
   "gemini-3.8-flash": "2026-12-28T11:35:44+00:00",
   "gemini-4-hydrogen": "2026-12-28T11:53:14+00:00",
   "gemini-3-flash-preview": "2026-12-27T08:59:07+00:00",
@@ -42,19 +31,7 @@
   "gemini-3.5-flash-lite": "2026-12-28T09:48:49+00:00",
   "gemini-3.1-flash-lite": "2026-12-28T11:14:56+00:00"
  },
- "limites_fenetre": {
-  "groq:openai/gpt-oss-120b": "2026-12-28",
-  "groq:qwen/qwen3.8-27b": "2026-12-28",
-  "gemini-3.5-flash": "2026-12-28",
-  "gemini-3-flash-preview": "2026-12-28",
-  "gemini-3.6-flash": "2026-12-28"
- },
  "epuises_a": {
-  "groq:openai/gpt-oss-120b": "2026-12-28T11:02:05+00:00",
-  "groq:qwen/qwen3.8-27b": "2026-12-28T08:16:32+00:00",
-  "gemini-3.5-flash": "2026-12-28T09:22:35+00:00",
-  "gemini-3-flash-preview": "2026-12-28T11:09:12+00:00",
-  "gemini-3.6-flash": "2026-12-28T11:41:41+00:00",
-  "gemini-flash-latest": "2026-12-28T11:54:10+00:00"
+  "groq:openai/gpt-oss-120b": "2026-12-29T08:16:41+00:00"
  }
 }

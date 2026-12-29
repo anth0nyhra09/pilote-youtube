@@ -1,36 +1,6 @@
 [
  {
   "date": "2026-12-24",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Le fichier indique une alternative, pas le produit réel."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_final_long",
-  "type": "longue",
-  "remarque": "Texte parasite 'ABONNE-TOI POUR LA SUITE' sur la capture 6."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_final_long",
-  "type": "longue",
-  "remarque": "Texte parasite 'Abonne-toi' sur la capture 6"
- },
- {
-  "date": "2026-12-24",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → On a donc éloigné les paires de lettres fréquentes pour éviter ce blocage mécanique."
- },
- {
-  "date": "2026-12-24",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → En 2019, l'AFNOR a normalisé le BÉPO en même temps qu'un nouvel AZERTY."
- },
- {
-  "date": "2026-12-24",
   "agent": "verificateur",
   "type": "short",
   "remarque": "phrase imprecis → En 1878, la disposition QWERTY de Sholes est proposée pour les machines Remington."
@@ -1798,5 +1768,35 @@
   "agent": "controle_final",
   "type": "short",
   "remarque": "L'usage excessif d'images générées par IA donne un aspect flou et incohérent (notamment les captures 8 et 9 qui manquent de réalisme historique)."
+ },
+ {
+  "date": "2026-12-29",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Sais-tu que le mot Caddie est en réalité une marque déposée ?"
+ },
+ {
+  "date": "2026-12-29",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase faux → Le nom fait référence à la voiturette des golfeurs appelée caddie cart."
+ },
+ {
+  "date": "2026-12-29",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → L'entreprise Ateliers réunis est fondée en 1928 par Raymond Joseph et son frère."
+ },
+ {
+  "date": "2026-12-29",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → En 2016, l'entreprise exporte ses chariots dans 120 pays."
+ },
+ {
+  "date": "2026-12-29",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Elle a obtenu plusieurs fois la condamnation de journaux comme Le Figaro ou Libération."
  }
 ]
