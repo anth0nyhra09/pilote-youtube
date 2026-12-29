@@ -6993,18 +6993,16 @@
     "duree": 39.777,
     "plans": 17,
     "titre": "Au début, personne ne voulait du chariot de courses 🛒",
-    "video_id": "UltFOwoM-W0",
-    "url": "https://youtube.com/shorts/UltFOwoM-W0",
+    "video_id": "FBNaZuo25Pc",
+    "url": "https://youtube.com/shorts/FBNaZuo25Pc",
     "heure_prevue": "2026-12-30T17:30:00Z",
     "controle_claude": {
       "etat": "en_attente",
       "motifs": [
-        "plan B (modèles légers) : relecture de Claude obligatoire",
-        "texte fourni par Claude : relecture",
-        "images IA sur un fait réel : relecture de Claude (13/12)"
+        "vidéo retouchée : nouvelle relecture obligatoire"
       ],
-      "dossier": "data/controle_claude/UltFOwoM-W0",
-      "depuis": "2026-12-29T15:33:33Z"
+      "dossier": "data/controle_claude/FBNaZuo25Pc",
+      "depuis": "2026-12-29T16:09:01Z"
     },
     "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nTu le savais ?",
     "temps_s": 977,
@@ -7014,6 +7012,29 @@
       "gemini-2.5-flash-preview-tts": 1,
       "gemini-3.1-flash-lite": 1,
       "gemini-3.5-flash-lite": 8
-    }
+    },
+    "retouchee_de": "UltFOwoM-W0",
+    "video_origine": "UltFOwoM-W0",
+    "retouches": [
+      "plan 1 (plans 1) : TechnibiltRenaissanceSoriana",
+      "plan 2 (plans 2) : 2023071001 Einkaufswagen ehemals IhrPlatz",
+      "plan 4 (plans 4) : Greetings from Oklahoma City, Oklahoma - Large Letter Postcard (6800028300)",
+      "plan 5 (plans 5) : Shopping basket toys (37895078042)",
+      "plan 6 (plans 6) : Folding chair \"Bistro\" by Fermob",
+      "plan 7 (plans 7) : WanzlSalsaSoriana",
+      "plan 8 (plans 8) : Rodney-Mississippi-Grocery-Store-1940",
+      "plan 9 (plans 9) : Kunststoff Supermarkt Einkaufswagen",
+      "plan 10 (plans 10) : Lyon 3e - Caddies Lidl cours Lafayette",
+      "plan 11 (plans 11) : Shopping cart (14846769421)",
+      "plan 12 (plans 12) : Woman with baby carriage, Győr Fortepan 12512",
+      "plan 13 (plans 13) : 1975 Fortepan 89851",
+      "plan 14 (plans 14) : EKW im Supermarkt",
+      "plan 15 (plans 15) : Shopping cart dispensers, IKEA Groningen (2019) 02",
+      "plan 17 (plans 17) : Chariot de libre service Wind Universel bag caddie",
+      "plan 18 (plans 18) : Schiltigheim rPrincipale 26",
+      "plan 19 (plans 19) : Gene Littler prepares to chip"
+    ],
+    "miniature": false,
+    "dossier_avance": "data/controle_claude/FBNaZuo25Pc"
   }
 ]
