@@ -1,48 +1,35 @@
-R1 shopping cart 1940s | cart → 3
-  R1.1 Carpentry Shop, Livingstonia, Malawi, ca. 1894-1904 (imp-cswc-GB-237-CSWC47-LS5-1-041)
-  R1.2 Golden Potlatch Parade, Seattle, showing 1876 fire engine (hose cart with hand pump).
-  R1.3 29B SMV repair shop at Choluteca
-R2 grocery store 1940 | grocery → 6
-  R2.1 Rodney-Mississippi-Grocery-Store-1940
-  R2.2 The Village Store, Cullowhee, NC (31699064167)
-  R2.3 The Village Store, Cullowhee, NC (31699054807)
-  R2.4 The Village Store, Cullowhee, NC (31699061897)
-  R2.5 The Village Store, Cullowhee, NC (32765792038)
-  R2.6 The Village Store, Cullowhee, NC (39675433673)
-R3 supermarket 1930s | market → 6
-  R3.1 Publix and The Evans & Cogswell Confederate Printing Plant Columbia (SC) 2012 (7818513956)
-  R3.2 Publix Coulmbia (SC) 2012 (7770932832)
-  R3.3 2010 - Old Sears Building Allentown PA
-  R3.4 Jim's Super Markets, 50¢ Token - Michigan City, Indiana (47742862672)
-  R3.5 Jim's Super Markets, 10¢ Token - Michigan City, Indiana (47742862862)
-  R3.6 Jim's Super Markets, 25¢ Token - Michigan City, Indiana (47795122391)
-R4 folding chair | chair → 6
-  R4.1 Folding chairs in a display
-  R4.2 Folding chair and piano lamp
-  R4.3 Ngv design, giancarlo piretti, plia folding chair, 1969 01
-  R4.4 Folding chair
-  R4.5 Folding chair
-  R4.6 Folding chair
-R5 baby carriage 1930s | carriage → 6
-  R5.1 Baby carriage Fortepan 83726
-  R5.2 Baby carriage, rattle, barefoot Fortepan 58242
-  R5.3 Baby carriage, crying Fortepan 19896
-  R5.4 Baby carriage, kid Fortepan 1413
-  R5.5 Woman with baby carriage, Győr Fortepan 12512
-  R5.6 Dog, baby carriage, studio Fortepan 15839
-R6 golf caddie 1920 | caddie → 1
-  R6.1 Mouse-trap armor for caddies - here is the newest safety device seen on California links L
-R7 Oklahoma City 1930s | Oklahoma → 6
-  R7.1 Child in Shack Town by Dorothea Lange, 1936, 8b38490a
-  R7.2 Oklahoma City Municipal Building (March, 2019)
-  R7.3 Greetings from Oklahoma City, Oklahoma - Large Letter Postcard (8373927297)
-  R7.4 Greetings from Oklahoma City, Oklahoma - Large Letter Postcard (6800028300)
-  R7.5 Greetings from Oklahoma City, Oklahoma - Large Letter Postcard (4237486546)
-  R7.6 Greetings from Oklahoma City, Oklahoma - Large Letter Postcard (4236712051)
-R8 shopping cart patent | cart → 2
-  R8.1 Citrus fruits
-  R8.2 Citrus fruits 100px
-R9 grocery basket woman 1930s | basket → 3
-  R9.1 Bulbs roses plants of all kinds for winter blooming (15773337584)
-  R9.2 Lavadeiras, Funchal (MOP)
-  R9.3 Lavadeiras da Madeira
+R1 grocery store interior 1940 | grocery → 6
+  R1.1 Grocery store interior and vendor in Paris France
+  R1.2 Grocery store, Baku
+  R1.3 Grocery store, Baku (26166)
+  R1.4 Grocery store, Dona Estefânia Street, Lisbon, Portugal julesvernex2
+  R1.5 Grocery store, Cromwell, Minnesota
+  R1.6 Grocery store, Kendriya Vihar
+R2 shopping cart supermarket 1942 | cart → 6
+  R2.1 Shopping cart at night
+  R2.2 Shopping cart dispensers, IKEA Groningen (2019) 02
+  R2.3 Shopping cart, Ocee GA
+  R2.4 Shopping cart
+  R2.5 Shopping cart (13917464747)
+  R2.6 Shopping cart (14846769421)
+R3 women shopping supermarket 1940s | shop → 0
+R4 Safeway store interior | Safeway → 2
+  R4.1 Safeway store sign in Lakeview, Oregon.
+  R4.2 Safeway store, Coquitlam, BC
+R5 shoppers carts 1950s supermarket | supermarket → 0
+R6 caddie golf course boy | caddie → 0
+R7 wooden folding chair | chair → 0
+R8 shopping basket 1930s store | basket → 5
+  R8.1 Shopping basket mandarory for those older than 12 years of age in 5 languages at the Jumbo
+  R8.2 Shopping basket mandarory for those older than 12 years of age in 5 languages at the Jumbo
+  R8.3 Shopping basket toys (37895078042)
+  R8.4 Shopping basket - geograph.org.uk - 7002192
+  R8.5 Shopping baskets at the Action non-food discount store. Tomaszów Mazowiecki, Poland
+R9 Oklahoma City downtown 1930s street | Oklahoma → 6
+  R9.1 Oklahoma City downtown skyline May 2024
+  R9.2 Oklahoma City, OK (50954192558)
+  R9.3 Oklahoma City downtown skyline May 2024 (cropped)
+  R9.4 Oklahoma City downtown transit center from SE in 2021
+  R9.5 Oklahoma City's First Police Force
+  R9.6 Oklahoma City's Myriad Gardens
+R10 Marjory Collins grocery store | grocery → 0
