@@ -257,6 +257,12 @@
       "regle": "Réserve virale (data/sujets_viraux.json) : s'il reste moins de 2 sujets libres avec `faits` (popularite.reserve_libre), en ajouter 3 vérifiés sur 2 sources ; un refus « premisse_douteuse » se lit dans data/echecs_detail.json.",
       "depuis": "2026-12-29",
       "source": "bilan Claude du 29/12"
+    },
+    {
+      "pour": "scenariste",
+      "regle": "Aucune alerte de santé dans un Short d'objet ou d'aliment (maladie, toxicité, « taux quintuplé ») ; une question posée en accroche reçoit sa réponse dans le texte ; les dates se suivent dans l'ordre.",
+      "depuis": "2026-12-29",
+      "source": "bilan Claude du 29/12"
     }
   ]
 }

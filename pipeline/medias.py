@@ -427,7 +427,11 @@ def assez_de_photos(sujet: dict, longue: bool) -> bool:
                                     sujet.get("titre_ecran")):
         return True
     nom, mini = str(sujet.get("sujet") or ""), 15 if longue else 4  # 13/12 : l'IA complète, il faut des photos du sujet
-    n = len(reservoir(nom, str(sujet.get("wiki") or ""), mini))
+    wiki = str(sujet.get("wiki") or "").strip()
+    wiki = "" if wiki == "-" else wiki
+    # 29/12 (« Chariot de supermarché » écarté avec 1 photo) : compter comme la fabrication cherche, c'est-à-dire avec le
+    # nom anglais (les fichiers de Commons) et les images de l'article (sans moteur de recherche, souvent « trop occupé »)
+    n = len(reservoir(nom, nom_anglais(nom, wiki) or wiki, mini, wiki=wiki or nom))
     if n < mini:
         log(f"  ! « {nom} » écarté : {n} photos libres, il en faut {mini}")
     return n >= mini

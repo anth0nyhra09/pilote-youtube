@@ -641,7 +641,11 @@ class Pilote:
         self.modele = modeles.choisir(self.cfg, sujet)
         sujet["modele"] = self.modele["id"]
         if not medias.assez_de_photos(sujet, self.type_video == "longue"):
-            return None
+            # 29/12 : un texte écrit et vérifié par Claude a été remplacé EN SILENCE par une idée du veilleur. Il sera
+            # relu de toute façon : les images se retouchent à la relecture.
+            if not sujet.get("script_claude"):
+                return None
+            log("  ! texte de Claude gardé malgré le peu de photos libres : images à revoir à la relecture")
         log(f"  → sujet demandé [{sujet['format']}] {sujet['sujet']}")
         return sujet
 
@@ -869,6 +873,10 @@ class Pilote:
             if titre:
                 demande += (f"\n\nTitre à l'écran : « {titre} ». C'est une promesse : réponds aussi « titre_tenu » "
                             "et, si false, « manque ».")
+                if script["phrases"] and script["phrases"][0].rstrip().endswith("?"):
+                    # 29/12 (Short Canette : « servait uniquement à ouvrir ? » jamais répondu)
+                    demande += (" L'accroche (phrase 1) pose une question : elle est aussi une promesse ; si aucune "
+                                "phrase n'y répond, « titre_tenu » = false.")
             v = None
             for essai in range(2):
                 try:
