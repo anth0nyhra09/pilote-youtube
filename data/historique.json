@@ -6923,7 +6923,7 @@
     "type": "short",
     "date": "2026-12-29",
     "heure": "14:53",
-    "statut": "fabriquee",
+    "statut": "reserve",
     "jour_utc": "2026-12-29",
     "pour": "2026-12-30",
     "format": "fait_choc",
@@ -6945,15 +6945,16 @@
     "url": "https://youtube.com/shorts/IoeonaWqGOA",
     "heure_prevue": "2026-12-30T17:30:00Z",
     "controle_claude": {
-      "etat": "en_attente",
+      "etat": "refuse",
       "motifs": [
         "plan B (modèles légers) : relecture de Claude obligatoire",
         "images IA sur un fait réel : relecture de Claude (13/12)"
       ],
       "dossier": "data/controle_claude/IoeonaWqGOA",
-      "depuis": "2026-12-29T15:01:26Z"
+      "depuis": "2026-12-29T15:01:26Z",
+      "decide_le": "2026-12-29T15:14:00Z",
+      "note": "29/12 : Short Canette. Accroche sans réponse (« servait uniquement à ouvrir ? »), alerte santé (aluminium « quintuplé », d34), phrase 2 douteuse et dates à l'envers. Essayé : couper les phrases 2 et 7 = moins de 35 s et accroche toujours sans réponse ; texte à refaire (d31 c) : Short « chariot de supermarché » forcé."
     },
-    "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nQuel poids supporte une canette ?",
     "temps_s": 4086,
     "neurones": 3001,
     "appels_llm": 22,
@@ -6964,6 +6965,9 @@
       "gemini-3.5-flash-lite": 8,
       "gemini-3.6-flash": 8,
       "gemini-flash-latest": 3
-    }
+    },
+    "verrouillee": true,
+    "a_supprimer": true,
+    "supprimee": "2026-12-29T15:14:00Z"
   }
 ]
