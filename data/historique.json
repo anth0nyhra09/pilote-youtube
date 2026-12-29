@@ -6764,8 +6764,8 @@
       "phrase 95 coupée",
       "phrase 98 coupée"
     ],
-    "dossier_avance": "data/controle_claude/xFSeMARTcx0",
-    "publication": "2026-12-29T16:30:00Z"
+    "publication": "2026-12-29T16:30:00Z",
+    "en_ligne_verifie": true
   },
   {
     "type": "short",
@@ -6854,7 +6854,6 @@
       "phrase 3 coupée après « radars »"
     ],
     "miniature": false,
-    "dossier_avance": "data/controle_claude/hJxdTHr-G9E",
     "publication": "2026-12-29T17:30:00Z",
     "vues": 0,
     "likes": 0,
@@ -6864,7 +6863,8 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-29T15:17+00:00"
+    "stats_le": "2026-12-29T15:17+00:00",
+    "en_ligne_verifie": true
   },
   {
     "type": "short",
