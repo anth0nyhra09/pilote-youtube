@@ -1,10 +1,11 @@
 portrait: cart
-shopping cart 1940s | cart
-grocery store 1940 | grocery
-supermarket 1930s | market
-folding chair | chair
-baby carriage 1930s | carriage
-golf caddie 1920 | caddie
-Oklahoma City 1930s | Oklahoma
-shopping cart patent | cart
-grocery basket woman 1930s | basket
+grocery store interior 1940 | grocery
+shopping cart supermarket 1942 | cart
+women shopping supermarket 1940s | shop
+Safeway store interior | Safeway
+shoppers carts 1950s supermarket | supermarket
+caddie golf course boy | caddie
+wooden folding chair | chair
+shopping basket 1930s store | basket
+Oklahoma City downtown 1930s street | Oklahoma
+Marjory Collins grocery store | grocery
