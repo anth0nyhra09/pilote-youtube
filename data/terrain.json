@@ -3,108 +3,6 @@
   "date": "2026-12-24",
   "agent": "controle_image",
   "type": "short",
-  "remarque": "image rejetée : Vue d'une fenêtre sur des décombres, totalement hors sujet."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Schéma manuscrit sans rapport avec un clavier ou le sujet AZERTY."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Disposition et lettrage incohérents générés par IA."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Clavier sans lettrage lisible et morphologie des doigts imprécise."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Touches de clavier totalement vierges ne montrant aucune disposition."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Mécanisme métallique rouillé sans lettres lisibles ni disposition identifiable."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Disposition et lettrage incohérents sur les touches générées par IA."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Glyphes et caractères illisibles et déformés par l'IA au lieu du marquage BÉPO."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Touches déformées avec lettres imaginaires et texte incohérent."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Répétition de la phrase sur les 59 % de frappes à gauche"
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Capture 12 identique à la capture 11"
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Répétition de la statistique de 59 % des frappes à la fin du texte."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Redondance visuelle entre certaines captures."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre le clavier d'une machine à écrire ancienne et non un portrait de l'inventeur Christopher Sholes comme requis."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Image en double strict avec la vignette 1."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Gros plan sur une illustration décorative sans rapport direct avec la disposition des touches."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Image identique à la vignette 0."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_image",
-  "type": "short",
   "remarque": "image rejetée : Image identique à la vignette 0."
  },
  {
@@ -1798,5 +1696,107 @@
   "agent": "verificateur",
   "type": "short",
   "remarque": "phrase imprecis → Il faut entre 660 et 670 canettes en aluminium recyclées pour fabriquer un vélo."
+ },
+ {
+  "date": "2026-12-29",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Surprise : cette boîte de 13,2 grammes peut supporter un poids axial d'environ 100 kg."
+ },
+ {
+  "date": "2026-12-29",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Une boîte en acier pèse 21 grammes contre un peu plus de 50 g en 1937."
+ },
+ {
+  "date": "2026-12-29",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Cet anneau rivé pivote vers l'opercule pour casser et déchirer la zone amincie."
+ },
+ {
+  "date": "2026-12-29",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Ce couvercle à anneau rivé permet d'ouvrir la boîte sans détacher le métal."
+ },
+ {
+  "date": "2026-12-29",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → En 1962, l'invention du couvercle facile par Ermal Fraze est introduite sur la Iron City Beer."
+ },
+ {
+  "date": "2026-12-29",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → En 1992, une étude publiée par le Medical Journal of Australia signale un taux d'aluminium quintuplé dans la boisson."
+ },
+ {
+  "date": "2026-12-29",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Homonymie : montre un immeuble historique de la rue des Canettes à Paris au lieu d'une canette de boisson."
+ },
+ {
+  "date": "2026-12-29",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Hors sujet : montre des modèles réduits de voitures bricolés avec des canettes au lieu de la languette d'ouverture d'une canette."
+ },
+ {
+  "date": "2026-12-29",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Photo amateur floue d'une canette moderne tunisienne Boga Light, inadaptée pour illustrer le brevet de fabrication industrielle D&I de 1974."
+ },
+ {
+  "date": "2026-12-29",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Homonymie : photographie ancienne d'une façade de la rue des Canettes à Paris."
+ },
+ {
+  "date": "2026-12-29",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Photo amateur moderne d'une canette Star Radler, hors sujet et anachronique pour l'invention de 1962 sur l'Iron City Beer par Ermal Fraze."
+ },
+ {
+  "date": "2026-12-29",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Homonymie : bas-relief en pierre sculptée d'un bâtiment de la rue des Canettes à Paris."
+ },
+ {
+  "date": "2026-12-29",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Canette moderne vierge au lieu d'une boîte en acier vintage de 1962 avec languette détachable."
+ },
+ {
+  "date": "2026-12-29",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Anneau déformé et rendu incohérent typique d'un artefact d'IA."
+ },
+ {
+  "date": "2026-12-29",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Canette moderne contemporaine posée sur le comptoir, anachronique pour l'année 1935."
+ },
+ {
+  "date": "2026-12-29",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Représentation IA fictive ne correspondant pas au design historique de la canette Iron City Beer de 1962."
+ },
+ {
+  "date": "2026-12-29",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Boîte en métal vierge et anonyme ne montrant pas la véritable canette sérigraphiée Krueger de 1935."
  }
 ]
