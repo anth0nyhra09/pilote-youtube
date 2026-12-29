@@ -1,41 +1,5 @@
 [
  {
-  "date": "2026-12-24",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Image identique à la vignette 0."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Image identique à la vignette 6."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Lien non évident avec la phrase : montre un détail décoratif (peinture d'une femme lisant) au lieu de l'invention ou du clavier AZERTY."
- },
- {
-  "date": "2026-12-24",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Lien non évident avec la phrase : montre une roue mécanique de profil au lieu de l'action de taper ou d'un clavier moderne pour illustrer la continuité."
- },
- {
-  "date": "2026-12-25",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Pour façonner la nation de Panem, la production a privilégié des décors et des monuments réels."
- },
- {
-  "date": "2026-12-25",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Le premier volet est réalisé par Gary Ross d'après le roman paru en 2008."
- },
- {
   "date": "2026-12-25",
   "agent": "verificateur",
   "type": "longue",
@@ -1798,5 +1762,41 @@
   "agent": "controle_image",
   "type": "short",
   "remarque": "image rejetée : Boîte en métal vierge et anonyme ne montrant pas la véritable canette sérigraphiée Krueger de 1935."
+ },
+ {
+  "date": "2026-12-29",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Image abstraite ou logo illisible qui n'illustre pas le chariot de supermarché."
+ },
+ {
+  "date": "2026-12-29",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Montre des sacs poubelles et un fatras hétéroclite au lieu d'un simple chariot de supermarché."
+ },
+ {
+  "date": "2026-12-29",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Montre un chariot de mobilité pour handicapé en magasin, pas un chariot de supermarché classique."
+ },
+ {
+  "date": "2026-12-29",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Véhicule modifié personnalisé sous forme de gros chariot de supermarché avec des passagers, hors sujet par rapport à l'histoire du chariot."
+ },
+ {
+  "date": "2026-12-29",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : La image 7 montre un chariot Target rouge moderne avec des objets contemporains, ce qui ne correspond pas au brevet de 1937 mentionné."
+ },
+ {
+  "date": "2026-12-29",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Présence explicite d'un logo moderne 'Carrefour' en grand, non conforme pour une illustration historique de Goldman."
  }
 ]

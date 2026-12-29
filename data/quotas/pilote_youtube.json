@@ -1,25 +1,27 @@
 {
  "fenetre": "2026-12-29",
  "appels": {
-  "gemini-3.5-flash-lite": 14,
+  "gemini-3.5-flash-lite": 22,
   "groq:qwen/qwen3.8-27b": 3,
   "gemini-3-flash-preview": 8,
   "gemini-3.5-flash": 1,
   "gemini-3.8-flash": 4,
   "gemini-3.7-flash": 2,
   "gemini-3.6-flash": 8,
-  "gemini-2.5-flash-preview-tts": 1,
+  "gemini-2.5-flash-preview-tts": 2,
   "gemini-flash-latest": 3,
-  "gemini-3.1-flash-lite": 1
+  "gemini-3.1-flash-lite": 2
  },
  "epuises": [
   "groq:openai/gpt-oss-120b",
   "groq:qwen/qwen3.8-27b",
   "gemini-3-flash-preview",
-  "gemini-3.6-flash"
+  "gemini-3.6-flash",
+  "gemini-3.5-flash",
+  "gemini-flash-latest"
  ],
  "limites": {
-  "gemini-3.5-flash": 21,
+  "gemini-3.5-flash": 1,
   "gemini-3.6-flash": 8,
   "gemini-3-flash-preview": 5,
   "gemini-3.7-flash": 2,
@@ -27,7 +29,8 @@
   "groq:openai/gpt-oss-120b": 1,
   "gemini-4-hydrogen": 7,
   "groq:qwen/qwen3.8-27b": 3,
-  "gemini-2.5-flash-preview-tts": 11
+  "gemini-2.5-flash-preview-tts": 11,
+  "gemini-flash-latest": 3
  },
  "muets": {
   "gemini-3.5-flash": "2026-12-29T08:25:17+00:00",
@@ -44,11 +47,15 @@
   "groq:openai/gpt-oss-120b": "2026-12-29T13:56:38+00:00",
   "groq:qwen/qwen3.8-27b": "2026-12-29T13:56:39+00:00",
   "gemini-3-flash-preview": "2026-12-29T09:12:53+00:00",
-  "gemini-3.6-flash": "2026-12-29T14:32:27+00:00"
+  "gemini-3.6-flash": "2026-12-29T14:32:27+00:00",
+  "gemini-3.5-flash": "2026-12-29T15:26:58+00:00",
+  "gemini-flash-latest": "2026-12-29T15:27:06+00:00"
  },
  "limites_fenetre": {
   "groq:qwen/qwen3.8-27b": "2026-12-29",
   "gemini-3-flash-preview": "2026-12-29",
-  "gemini-3.6-flash": "2026-12-29"
+  "gemini-3.6-flash": "2026-12-29",
+  "gemini-3.5-flash": "2026-12-29",
+  "gemini-flash-latest": "2026-12-29"
  }
 }
