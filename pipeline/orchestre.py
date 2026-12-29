@@ -893,6 +893,9 @@ class Pilote:
             self._sauve(f"{nom}_{tour + 1}", v)
             if str(v.get("premisse_confirmee")).lower() == "false":
                 self.faits["premisse_douteuse"] = True
+                self._detail_premisse(nom, tour, v, script["phrases"])
+            elif self.faits.get("premisse_detail"):
+                self.faits["premisse_detail"][-1]["confirmee_ensuite"] = True
             self.faits.pop("titre_non_tenu", None)  # seul le dernier avis compte
             if titre and str(v.get("titre_tenu")).strip().lower() in ("false", "non", "faux"):
                 self.faits["titre_non_tenu"] = str(v.get("manque") or "aucune phrase n'y répond")[:200]
@@ -929,6 +932,29 @@ class Pilote:
         if reste:
             self.faits["preuve_inventee"] = True
         return script
+
+    def _detail_premisse(self, passe: str, tour: int, v: dict, phrases: list[str]) -> None:
+        """29/12 (Shorts Caddie et Canette refusés « premisse_douteuse » sans que personne puisse dire pourquoi : le
+        journal ne le dit pas et l'artefact n'est pas lisible à distance) : ce que le vérificateur a contesté."""
+        contestees = []
+        for x in v.get("verdicts") or []:
+            if isinstance(x, dict) and x.get("verdict") in ("imprecis", "faux"):
+                k = _entier(x.get("phrase"), 0) - 1
+                texte = str(phrases[k])[:120] if 0 <= k < len(phrases) else ""
+                contestees.append(f"[{x.get('verdict')}] {texte} — {str(x.get('source') or '')[:100]}")
+        self.faits.setdefault("premisse_detail", []).append(
+            {"passe": passe, "tour": tour + 1, "risque": str(v.get("risque") or "")[:300],
+             "accroche": " ".join(str(p) for p in phrases[:2])[:240], "contestees": contestees[:8]})
+
+    def _noter_premisse(self, genre: str, nom_sujet: str) -> None:
+        """Refus « fait central non confirmé » : gardé dans data/echecs_detail.json pour le contrôle de Claude."""
+        from . import popularite
+        from .config import noter_echec
+
+        noter_echec(genre, {"sujet": nom_sujet, "raison": "premisse_douteuse",
+                            "article": (getattr(self, "_src", None) or {}).get("titre"),
+                            "reserve_libre": popularite.reserve_libre(getattr(self, "histo", []) or []),
+                            "premisse": (self.faits.get("premisse_detail") or [])[:4]})
 
     def reecrire(self, sujet: dict, script: dict, defauts: list[str]) -> dict:
         """11/12 : le scénariste corrige les phrases que le contrôle DÉTERMINISTE refuse (nombre absent des sources,
@@ -1024,6 +1050,8 @@ class Pilote:
             bloquants = [k for k in ("premisse_douteuse", "texte_vide", "preuve_inventee")
                          if self.faits.get(k) and not (souple and k == "texte_vide")]
             if bloquants and (self.cfg.get("controle_publication") or {}).get("bloquer_avant_envoi", True):
+                if "premisse_douteuse" in bloquants:
+                    self._noter_premisse("short", nom_sujet)
                 raise RuntimeError(f"texte refusé avant fabrication : {', '.join(bloquants)}")
             script = {**script, "phrases": [faits.corriger_accords(str(p)) for p in script["phrases"]]}  # 20/12
             defauts = faits.defauts_texte(script["phrases"], self._sources(sujet).get("complet", ""), nom_sujet)

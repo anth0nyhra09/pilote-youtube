@@ -1,5 +1,5 @@
 {
- "date": "2026-12-27",
+ "date": "2026-12-29",
  "source": "vidIQ outliers, Shorts FR, chaînes < 200 000 abonnés (23/12). La preuve porte sur le FILON (objet du quotidien + question que tout le monde s'est posée), pas sur chaque sujet. Réponses lues sur Wikipédia FR. Chaque sujet reçoit un champ `faits` vérifié sur 2 sources (donné au scénariste et au vérificateur).",
  "preuves": [
   "Filet de basket : 1,1 M de vues (25x la chaîne), 312 000 (chaîne de 2 100 abonnés)",
@@ -84,6 +84,47 @@
     "Il équilibre la pression entre l'espace des vitres et la cabine : c'est la vitre extérieure qui supporte l'essentiel de la charge.",
     "Il évite aussi la buée entre les vitres.",
     "Sources : https://www.iflscience.com/why-is-there-a-tiny-hole-in-airplane-windows-82433 ; https://www.afar.com/magazine/why-airplane-windows-have-tiny-holes"
+   ]
+  },
+  {
+   "sujet": "Rubik's Cube",
+   "question": "Son inventeur a mis un mois à le résoudre",
+   "source": "Ernő Rubik, Hongrie, 1974",
+   "faits": [
+    "Ernő Rubik, un Hongrois, invente le cube en 1974.",
+    "Il a mis environ un mois à résoudre son propre casse-tête.",
+    "Il l'avait d'abord appelé le « cube magique » (Bűvös kocka, en hongrois).",
+    "Le cube a plus de 43 milliards de milliards de positions possibles (8! × 3^7 × 12! × 2^11 / 2, calculé).",
+    "Il a été rebaptisé ensuite Rubik's Cube, du nom de son inventeur.",
+    "Sources : https://qz.com/935952/it-took-the-inventor-of-the-rubiks-cube-a-month-to-solve-his-own-puzzle ; https://www.smithsonianmag.com/innovation/brief-history-rubiks-cube-180975911/"
+   ]
+  },
+  {
+   "sujet": "Velcro",
+   "question": "Une promenade avec son chien a donné le scratch",
+   "source": "George de Mestral, 1941, fruits de bardane",
+   "faits": [
+    "En 1941, l'ingénieur suisse George de Mestral rentre d'une sortie avec son chien (chasse ou randonnée selon les sources : ne pas préciser).",
+    "Des fruits de bardane restent accrochés à ses vêtements et au pelage du chien.",
+    "Au microscope, il découvre qu'ils sont couverts de minuscules crochets (ne pas donner leur nombre : les sources divergent).",
+    "Son brevet est accordé en 1955.",
+    "Le nom Velcro vient des mots français « velours » et « crochet ».",
+    "La NASA l'a ensuite utilisé pour ses missions spatiales.",
+    "Sources : https://lemelson.mit.edu/resources/george-de-mestral ; https://en.wikipedia.org/wiki/George_de_Mestral ; https://www.history.com/articles/velcro-invention"
+   ]
+  },
+  {
+   "sujet": "Emmental",
+   "question": "Pourquoi l'emmental a des trous",
+   "source": "gaz des bactéries et poussière de foin ; Agroscope (Suisse), 2015",
+   "faits": [
+    "Les trous de l'emmental sont des bulles de gaz carbonique produit par des bactéries pendant la fermentation.",
+    "De minuscules particules de foin, de moins de 100 microns, servent de points de départ à ces bulles.",
+    "Des chercheurs suisses (Agroscope et Empa) l'ont montré en 2015.",
+    "Avant cette étude, les fromagers voyaient se former de moins en moins de trous.",
+    "Explication avancée : la traite à la machine donne un lait plus propre, avec moins de poussière de foin.",
+    "Les souris n'ont rien à voir avec ces trous.",
+    "Sources : https://www.letemps.ch/sciences/lenigme-trous-lemmental-enfin-resolue ; https://www.popsci.com/finally-whole-story-swiss-cheese ; https://www.admin.ch/gov/fr/accueil/documentation/communiques.msg-id-57378.html"
    ]
   }
  ]

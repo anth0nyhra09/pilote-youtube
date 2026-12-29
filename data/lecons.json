@@ -245,6 +245,18 @@
       "regle": "Image d'une phrase : montrer l'objet du sujet, jamais l'illustration littérale d'une comparaison (vanne pour « soupape », carte électronique pour « électronique »).",
       "depuis": "2026-12-28",
       "source": "bilan Claude du 28/12 (longue Hublot)"
+    },
+    {
+      "pour": "veilleur",
+      "regle": "Idée de Short sur un objet : le « wiki » est l'article de l'OBJET (« Chariot de supermarché »), jamais la page d'une entreprise ou d'une marque (refus du 29/12 sur « caddie (entreprise) »).",
+      "depuis": "2026-12-29",
+      "source": "bilan Claude du 29/12"
+    },
+    {
+      "pour": "controle",
+      "regle": "Réserve virale (data/sujets_viraux.json) : s'il reste moins de 2 sujets libres avec `faits` (popularite.reserve_libre), en ajouter 3 vérifiés sur 2 sources ; un refus « premisse_douteuse » se lit dans data/echecs_detail.json.",
+      "depuis": "2026-12-29",
+      "source": "bilan Claude du 29/12"
     }
   ]
 }

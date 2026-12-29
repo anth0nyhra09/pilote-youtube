@@ -207,6 +207,14 @@ def sujets_viraux() -> list[dict]:
     return [e for e in sujets if e.get("faits")]
 
 
+def reserve_libre(histo: list[dict]) -> list[str]:
+    """29/12 : sujets sourcés de la réserve virale pas encore traités. Vide = le veilleur invente ses sujets, avec des
+    sources faibles (Shorts Caddie et Canette refusés le matin même) : à regarnir."""
+    from . import doublons
+
+    return [e["sujet"] for e in sujets_viraux() if not doublons.doublon_de({"sujet": e["sujet"]}, histo)]
+
+
 def _fiche_reserve(texte: str) -> dict | None:
     """Entrée de la réserve virale dont le nom entier figure dans le texte (« Post-it » compris)."""
     def net(t: str) -> str:

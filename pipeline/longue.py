@@ -442,6 +442,7 @@ class PiloteLong(Pilote):
             self._sauve(f"verification_{tour + 1}", v)
             if not tour and str(v.get("premisse_confirmee")).lower() == "false":
                 self.faits["premisse_douteuse"] = True
+                self._detail_premisse("longue", tour, v, [textes[c][j] for c, j in a_verifier])
             pb = [x for x in v.get("verdicts") or [] if isinstance(x, dict) and x.get("verdict") in ("imprecis", "faux")
                   and str(x.get("phrase", "")).strip().isdigit()]
             if not pb:
@@ -473,6 +474,8 @@ class PiloteLong(Pilote):
         if exigences.reparer_au_lieu_de_bloquer(self.cfg):
             self.faits.pop("texte_vide", None)  # 13/12 : les phrases fausses sont corrigées ou retirées (plus bas)
         if self.faits.get("premisse_douteuse") or self.faits.get("texte_vide"):
+            if self.faits.get("premisse_douteuse"):
+                self._noter_premisse("longue", str(sujet.get("sujet") or ""))
             raise RuntimeError("texte refusé avant fabrication : " + ", ".join(
                 k for k in ("premisse_douteuse", "texte_vide") if self.faits.get(k)))
         # contrôle par le code : chiffres sourcés, aucune scène inventée, aucune phrase en double
