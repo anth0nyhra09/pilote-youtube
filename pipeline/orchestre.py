@@ -107,6 +107,15 @@ FEUILLE = {"directeur_voix": "directeur_voix", "directeur_voix_long": "directeur
            "programmateur_satellite": "programmateur_satellite"}
 
 
+def credits_par_plan(montage_final: dict, imgs: list[dict]) -> None:
+    """29/12 (retouche du Short chariot) : un plan de Short ne portait pas le crédit de sa photo, la retouche ne savait
+    donc pas quelles lignes « Images : » retirer de la description."""
+    for p in montage_final.get("plans") or []:
+        credit = imgs[p["image"]].get("credit")
+        if credit:
+            p["credit"] = str(credit)[:200]
+
+
 class Pilote:
     """Équipe des Shorts (la classe PiloteLong, dans longue.py, en hérite pour les vidéos longues)."""
     type_video = "short"
@@ -1449,6 +1458,7 @@ class Pilote:
             edl = {}
         self._sauve("montage_ia", edl)
         propre = montage.normaliser(edl, mots, [x["phrase"] for x in imgs], v["duree"] + 0.45, self.cfg)
+        credits_par_plan(propre, imgs)
         self._sauve("montage_final", propre)
         return propre
 

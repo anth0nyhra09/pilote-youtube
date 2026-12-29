@@ -169,7 +169,8 @@ def credits_retouches(meta: dict, ajoutes: list[str], retires: list[str], maxi: 
     def sans(texte: str) -> str:
         reste = "\n".join(x for x in str(texte or "").split("\n") if x not in perimes)
         # 28/12 : toutes ses images retirées, l'intitulé restait seul, puis revenait une 2e fois avec les neuves
-        return re.sub(r"\n*(?:Crédits d'archives|Archives) \(Wikimedia Commons\) :(?!\n- )", "", reste)
+        reste = re.sub(r"\n*(?:Crédits d'archives|Archives) \(Wikimedia Commons\) :(?!\n- )", "", reste)
+        return re.sub(r"\n*^Images :$(?!\n- )", "", reste, flags=re.M)
 
     description, commentaire = sans(meta.get("description")), sans(meta.get("commentaire"))
     neufs = [c for c in dict.fromkeys(str(x)[:200] for x in ajoutes if x) if c not in description and c not in commentaire]
