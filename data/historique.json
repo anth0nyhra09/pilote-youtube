@@ -6977,7 +6977,7 @@
     "type": "short",
     "date": "2026-12-29",
     "heure": "16:17",
-    "statut": "programmee",
+    "statut": "publiee",
     "jour_utc": "2026-12-29",
     "pour": "2026-12-30",
     "format": "fait_choc",
@@ -7009,7 +7009,6 @@
       "decide_le": "2026-12-29T16:31:27Z",
       "note": "29/12 : Short chariot (30/12). Texte vérifié sur 2 sources, titre et description justes. Images abandonnées ou de fausse époque remplacées, planche complète vue."
     },
-    "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nTu le savais ?",
     "temps_s": 977,
     "neurones": 499,
     "appels_llm": 9,
