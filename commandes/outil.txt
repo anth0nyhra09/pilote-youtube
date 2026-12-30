@@ -1,2 +1,2 @@
-retoucher
-2026-12-30 15h35 : longue Rubik (phrases fausses coupées, images, miniature)
+archives
+2026-12-30 15h44 : noms de fichiers des images retenues

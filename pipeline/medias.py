@@ -337,6 +337,14 @@ def commons(requete: str, n: int = 4, exige: str = "", ancre: str = "", offset: 
     return _retenus(pages, requete, n, exige, ancre, vertical)
 
 
+def commons_fichier(nom: str) -> list[dict]:
+    """30/12 (retouche de la longue Rubik refusée : « Rubik's Cube wooden » = 6 images moteur occupé, 0 moteur libre) :
+    UN fichier Commons désigné par son nom exact (« File:… »), sans recherche ni rang. Licences et filtres inchangés."""
+    params = {"action": "query", "format": "json", "titles": nom.strip(), **_INFOS}
+    pages = list(((_commons_get(params).get("query") or {}).get("pages") or {}).values())
+    return _retenus(pages, nom, 1, "", "", False, nommer=False)
+
+
 # 29/12 (Short chariot : chariots jetés au fossé, dans la rivière, dans l'herbe) : un objet au rebut n'illustre pas son
 # usage. Un LIEU abandonné (gare, village, mine…) reste un sujet à part entière.
 REBUT = re.compile(r"abandon|dumped|discarded|\bditch\b", re.I)
@@ -385,7 +393,8 @@ def _retenus(pages: list[dict], requete: str, n: int, exige: str, ancre: str, ve
                                     principal=" ".join([p.get("title", ""), titre, description])):
             continue
         out.append({"id": f"commons-{p.get('pageid')}", "genre": "image", "apercu": apercu, "url": url,
-                    "titre": titre[:90], "credit": f"{court(titre, 70)} — {auteur} ({lic}), Wikimedia Commons"})
+                    "titre": titre[:90], "fichier": p.get("title", ""),
+                    "credit": f"{court(titre, 70)} — {auteur} ({lic}), Wikimedia Commons"})
         larges.append(ii.get("width", 0) > 1.2 * (ii.get("height") or ii.get("width", 0)))
         if len(out) >= n and not vertical:
             break

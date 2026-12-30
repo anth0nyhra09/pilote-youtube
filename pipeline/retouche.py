@@ -22,6 +22,10 @@ def chercher_images(chercher, requete: str, ancre: str, rang: int) -> list[dict]
     """15/12 : la recherche Commons renvoie parfois 0 résultat alors que la même requête en donne 6 une minute plus tard
     (retouche du Short guillotine refusée : « guillotine 1977 » → 0 image libre). Jusqu'à 5 essais espacés de 6 s avant d'échouer (3 essais de 3 s n'ont pas suffi le 15/12)."""
     trouves: list[dict] = []
+    if requete.startswith("File:"):  # 30/12 : nom exact du fichier, aucune recherche
+        from . import medias
+
+        chercher, rang = (lambda nom, _: medias.commons_fichier(nom)), 1
     for essai in range(ESSAIS_RECHERCHE):
         trouves = [c for c in chercher(requete, ancre) if c.get("genre") == "image"]
         if len(trouves) >= rang:
@@ -191,7 +195,8 @@ def lire_commande(texte: str) -> dict:
         capture=2 | requête Commons | rang        (la capture n° 2 de la planche de relecture : nouvelle image)
         capture=5 | fichier:chemin/image.jpg       (ou une image déjà sur le disque)
         plan=7 | requête Commons | rang            (09/12 : le plan n° 7 de la vidéo — la planche n'en montre que 6)
-        plan=7! | requête | rang | Bastien-Thiry   (17/12 : « ! » = ce plan seul ; 4e champ = nom que la photo doit porter)"""
+        plan=7! | requête | rang | Bastien-Thiry   (17/12 : « ! » = ce plan seul ; 4e champ = nom que la photo doit porter)
+        plan=7! | File:Nom exact.jpg              (30/12 : ce fichier Commons précis ; noms dans data/archives/liste.txt)"""
     cmd: dict = {"video": "", "remplacements": []}
     for ligne in texte.splitlines():
         ligne = ligne.strip()

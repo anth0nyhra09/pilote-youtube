@@ -38,3 +38,6 @@ Repêcher une vidéo bloquée ou supprimée (16/12, directive 26) : `retouche.tx
 
 Photo répétée sur plusieurs plans (17/12) : `plan=7!` ne change que le plan 7. 4e champ = nom que la photo doit porter
 (personne ou lieu secondaire) : `plan=6! | Bastien-Thiry | 1 | Bastien-Thiry`. Outil `archives` : même chose avec `requête | nom`.
+
+Image précise (30/12, à préférer) : `plan=7! | File:Nom exact.jpg` (le nom entre crochets dans `data/archives/liste.txt`) ;
+un rang de recherche change quand le moteur de Commons est saturé.

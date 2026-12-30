@@ -631,11 +631,11 @@ def cmd_archives() -> int:
             ancre = ligne.split(":", 1)[1].strip() if ligne.lower().startswith(("portrait:", "paysage:")) else ligne
             continue
         requete, _, propre = (x.strip() for x in ligne.partition("|"))  # « requête | nom » : la photo doit porter ce nom
-        trouves = medias.chercher(requete, "archive", "portrait" if portrait else "landscape", 6, commons_seul=True,
-                                  ancre=propre or ancre)
+        trouves = medias.commons_fichier(requete) if requete.startswith("File:") else medias.chercher(
+            requete, "archive", "portrait" if portrait else "landscape", 6, commons_seul=True, ancre=propre or ancre)
         liste.append(f"R{i} {ligne} → {len(trouves)}")
         for rang, c in enumerate(trouves, 1):
-            liste.append(f"  R{i}.{rang} {c.get('titre', '')}")
+            liste.append(f"  R{i}.{rang} {c.get('titre', '')} [{c.get('fichier', '')}]")
             image = medias.telecharger({**c, "url": c.get("apercu") or c.get("url")}, tmp / f"{i}_{rang}")
             if image:
                 vignettes.append((f"R{i}.{rang}", image))
