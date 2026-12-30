@@ -1,2 +1,2 @@
 archives
-2026-12-30 15h55 : vérification des fichiers exacts
+2026-12-30 16h00 : robot pour la longue Rubik
