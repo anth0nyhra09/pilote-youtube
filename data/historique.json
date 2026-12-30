@@ -7073,7 +7073,7 @@
     "type": "longue",
     "date": "2026-12-30",
     "heure": "09:16",
-    "statut": "fabriquee",
+    "statut": "programmee",
     "jour_utc": "2026-12-30",
     "pour": "2026-12-31",
     "format": "recit_documentaire",
@@ -7155,12 +7155,14 @@
     "hashtag": "#FaitsCachesRubikSCube",
     "heure_prevue": "2026-12-31T16:30:00Z",
     "controle_claude": {
-      "etat": "en_attente",
+      "etat": "valide",
       "motifs": [
         "vidéo retouchée : nouvelle relecture obligatoire"
       ],
       "dossier": "data/controle_claude/2QOD1f-HKac",
-      "depuis": "2026-12-30T15:14:08Z"
+      "depuis": "2026-12-30T15:14:08Z",
+      "decide_le": "2026-12-30T15:31:35Z",
+      "note": "30/12 : longue Rubik (31/12). 44 images hors objet, d'une autre époque ou répétées remplacées, 19 phrases fausses, sans source ou de remplissage coupées, miniature refaite ; planche plan par plan et texte relus. 1er contrôle : corrigée."
     },
     "miniature": true,
     "sous_titres": true,
@@ -7251,7 +7253,8 @@
       "phrase 94 coupée",
       "phrase 96 coupée"
     ],
-    "dossier_avance": "data/controle_claude/2QOD1f-HKac"
+    "dossier_avance": "data/controle_claude/2QOD1f-HKac",
+    "publication": "2026-12-31T16:30:00Z"
   },
   {
     "type": "short",
@@ -7283,7 +7286,7 @@
     "type": "short",
     "date": "2026-12-30",
     "heure": "15:00",
-    "statut": "fabriquee",
+    "statut": "programmee",
     "jour_utc": "2026-12-30",
     "pour": "2026-12-31",
     "format": "fait_choc",
@@ -7306,12 +7309,14 @@
     "url": "https://youtube.com/shorts/METBdR80hhE",
     "heure_prevue": "2026-12-31T17:30:00Z",
     "controle_claude": {
-      "etat": "en_attente",
+      "etat": "valide",
       "motifs": [
         "vidéo retouchée : nouvelle relecture obligatoire"
       ],
       "dossier": "data/controle_claude/METBdR80hhE",
-      "depuis": "2026-12-30T15:19:43Z"
+      "depuis": "2026-12-30T15:19:43Z",
+      "decide_le": "2026-12-30T15:31:35Z",
+      "note": "30/12 : Short Emmental (31/12). Texte vérifié (Agroscope/Empa 2015, Le Temps, swissinfo), 9 images remplacées, planche complète vue, crédits complétés. 1er contrôle : corrigée."
     },
     "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nCombien de trous comptes-tu ?",
     "temps_s": 387,
@@ -7335,6 +7340,7 @@
       "plan 15 (plans 15) : File:Milking a cow into bucket.jpg"
     ],
     "miniature": false,
-    "dossier_avance": "data/controle_claude/METBdR80hhE"
+    "dossier_avance": "data/controle_claude/METBdR80hhE",
+    "publication": "2026-12-31T17:30:00Z"
   }
 ]
