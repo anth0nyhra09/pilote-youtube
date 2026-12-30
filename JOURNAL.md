@@ -396,3 +396,7 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 ## 29/12/2026 (17 h 35) — Contrôle : Short du 30/12
 - 2 échecs le matin (sujet refusé, réserve virale vide) puis Short Canette refusé (accroche sans réponse, alerte santé) : supprimé, réserve regarnie, refus de sujet désormais notés dans `data/echecs_detail.json`.
 - 1er contrôle : Short Chariot de supermarché : corrigée (sujet forcé abandonné faute de photos et images d'épaves ou d'une autre époque → compte des photos avec le nom anglais, script imposé gardé, filtre « objet au rebut » ; crédits des images remplacées retirés désormais).
+
+## 30/12/2026 (16 h 35) — Contrôle : longue et Short du 31/12
+- 1er contrôle : longue Rubik : corrigée (variantes acceptées, faits non sourcés, redites → 44 images par `File:` exact, 19 phrases coupées, miniature ; consignes + leçons ; Gardien : une posture par plan).
+- 1er contrôle : Short Emmental (plan B, texte Claude) : corrigée (photos sans trous ou hors phrase ; 111 mots = 33,9 s → test 120-135 mots ; crédits perdus, montage_final écrit avant réparation → code).

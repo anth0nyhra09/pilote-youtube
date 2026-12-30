@@ -342,5 +342,17 @@
     "publier_a": null,
     "note": "29/12 : Short chariot (30/12). Texte vérifié sur 2 sources, titre et description justes. Images abandonnées ou de fausse époque remplacées, planche complète vue.",
     "fait": "2026-12-29"
+  },
+  {
+    "video_id": "2QOD1f-HKac",
+    "decision": "valider",
+    "publier_a": null,
+    "note": "30/12 : longue Rubik (31/12). 44 images hors objet, d'une autre époque ou répétées remplacées, 19 phrases fausses, sans source ou de remplissage coupées, miniature refaite ; planche plan par plan et texte relus. 1er contrôle : corrigée."
+  },
+  {
+    "video_id": "METBdR80hhE",
+    "decision": "valider",
+    "publier_a": null,
+    "note": "30/12 : Short Emmental (31/12). Texte vérifié (Agroscope/Empa 2015, Le Temps, swissinfo), 9 images remplacées, planche complète vue, crédits complétés. 1er contrôle : corrigée."
   }
 ]
