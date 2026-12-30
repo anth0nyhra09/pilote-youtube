@@ -317,6 +317,18 @@
       "preuve": "30/12, Short emmental.",
       "depuis": "2026-12-30",
       "source": "bilan Claude du 30/12"
+    },
+    {
+      "pour": "documentaliste",
+      "regle": "Phrase qui nomme des personnes réelles (équipe de chercheurs, inventeur, champion) : jamais d'image IA montrant des gens, ils passeraient pour elles (longue Rubik, 30/12) ; montrer la machine, l'objet ou le lieu.",
+      "depuis": "2026-12-30",
+      "source": "bilan Claude du 30/12"
+    },
+    {
+      "pour": "controle",
+      "regle": "Gardien : la même posture jamais sur deux plans de suite (longue Rubik, 30/12, corrigé dans le code) ; toute autre image identique sur deux plans qui se suivent se remplace aussi.",
+      "depuis": "2026-12-30",
+      "source": "bilan Claude du 30/12"
     }
   ]
 }

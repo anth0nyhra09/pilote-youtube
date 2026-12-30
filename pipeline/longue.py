@@ -1062,12 +1062,12 @@ class PiloteLong(Pilote):
                 continue
             nb_ph = 2 if moment == "cloture" or len(poses) > 1 else 1
             debut_ph = max(fin_chap[c] - nb_ph + 1, (fin_chap[c - 1] + 1) if c else 0)
-            mes = [q for q in plans if debut_ph <= q["phrase"] <= fin_chap[c]][:4]
+            # 30/12 (longue Rubik : la même image du Gardien sur deux plans de suite) : une posture = un seul plan
+            mes = [q for q in plans if debut_ph <= q["phrase"] <= fin_chap[c]][:len(poses)]
             if not mes:
                 continue
-            # répartit les postures dans l'ordre sur les plans (la dernière garde la fin)
             for j, p in enumerate(mes):
-                pose = poses[min(j * len(poses) // len(mes), len(poses) - 1)]
+                pose = poses[j]
                 p.update(fichier=gardien.image(pose, True), est_video=False, credit=None, media=f"gardien_{pose}",
                          source="gardien", depart=0.0, mouvement_force="lent_avant" if j % 2 == 0 else "lent_arriere")
                 total += 1

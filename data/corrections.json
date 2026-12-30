@@ -420,5 +420,23 @@
       ]
     ],
     "fait": "2026-12-28"
+  },
+  {
+    "video_id": "METBdR80hhE",
+    "raison": "30/12 : crédits — deux photos à l'écran n'étaient plus créditées (montage_final périmé), titre d'œuvre illisible",
+    "remplacer": [
+      [
+        "- Emmental (fromage) 07 — Coyau (CC BY-SA 3.0), Wikimedia Commons",
+        "- גבינת עין — אבנר אילנאי (CC BY-SA 4.0), Wikimedia Commons"
+      ],
+      [
+        "- Käse auf dem Viktualienmarkt München 01 — Kritzolina (CC BY-SA 4.0), Wikimedia Commons",
+        "- Affoltern-Emmental-Dairy — GabrielleMerk (CC BY 4.0), Wikimedia Commons"
+      ],
+      [
+        "- A Maid Milking a Cow in a Barntitle QS:P1476,en:\"A Maid Milking a Cow… — Gerard ter Borch (Dutch, 1617 - 1681) (1617 - 1681) – artist (Dutch) Details on… (Public domain), Wikimedia Commons",
+        "- A Maid Milking a Cow in a Barn — Gerard ter Borch (Public domain), Wikimedia Commons"
+      ]
+    ]
   }
 ]

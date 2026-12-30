@@ -319,6 +319,11 @@ def court(texte: str, n: int) -> str:
     return coupe.rstrip(" ,;:-—–(.") + "…"
 
 
+def titre_sans_donnees(titre: str) -> str:
+    """30/12 (Short Emmental) : Commons colle au titre d'une œuvre ses champs « title QS:… label QS:… »."""
+    return re.split(r"(?:title|label)\s*QS:", titre or "")[0].strip()
+
+
 _INFOS = {"prop": "imageinfo", "iiprop": "url|size|extmetadata|mime", "iiurlwidth": 1280,
           "iiextmetadatafilter": "LicenseShortName|Artist|ObjectName|ImageDescription|Categories"}
 
@@ -373,7 +378,8 @@ def _retenus(pages: list[dict], requete: str, n: int, exige: str, ancre: str, ve
         url = ii.get("thumburl") or ii.get("url")
         apercu = re.sub(r"/\d+px-", "/330px-", url) if "/thumb/" in url else url
         auteur = court(_nettoie((meta.get("Artist") or {}).get("value", "")), 80) or "auteur inconnu"
-        titre = _nettoie((meta.get("ObjectName") or {}).get("value", "")) or p.get("title", "").replace("File:", "")
+        titre = (titre_sans_donnees(_nettoie((meta.get("ObjectName") or {}).get("value", "")))
+                 or p.get("title", "").replace("File:", ""))
         description = _nettoie((meta.get("ImageDescription") or {}).get("value", ""))
         tout = " ".join([p.get("title", ""), titre, auteur, description,
                          _nettoie((meta.get("Categories") or {}).get("value", ""))])

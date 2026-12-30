@@ -111,6 +111,7 @@ def credits_par_plan(montage_final: dict, imgs: list[dict]) -> None:
     """29/12 (retouche du Short chariot) : un plan de Short ne portait pas le crédit de sa photo, la retouche ne savait
     donc pas quelles lignes « Images : » retirer de la description."""
     for p in montage_final.get("plans") or []:
+        p.pop("credit", None)
         credit = imgs[p["image"]].get("credit")
         if credit:
             p["credit"] = str(credit)[:200]
@@ -1684,6 +1685,10 @@ class Pilote:
                     qa = {**reparation.nettoyer(self.controle_final(video, total, script, temps)), "repare": True}
                     log(f"  contrôle final après réparation : {qa.get('note')}/10 {qa.get('problemes') or ''}")
                 self._sauve("controle_final", qa)
+                # 30/12 (Short Emmental : crédits perdus à la retouche) : répétitions supprimées et images réparées
+                # APRÈS le 1er enregistrement ; montage_final doit décrire la vidéo rendue (la retouche s'y fie)
+                credits_par_plan(edl, imgs)
+                self._sauve("montage_final", edl)
             with self.etape("8/9 Community manager"):
                 montrees = [imgs[i] for i in sorted({p["image"] for p in edl["plans"]})]  # crédits : images à l'écran seulement
                 meta = self.textes(sujet, script, analyse, credit, montrees)
