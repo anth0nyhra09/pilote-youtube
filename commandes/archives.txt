@@ -1,19 +1,28 @@
-portrait: Emmental
-Emmental | Emmental
-Emmental holes | Emmental
-Emmental (fromage) 01 | Emmental
-A slice of Emmental Cheese | Emmental
-Ranflüh im Emmental, 1991 | Emmental
-Hay roll close up | Hay
-Milking a cow into bucket | Milking
-Cow milking machine in action DSC04132 | milking
-A Maid Milking a Cow in a Barn | Milking
 paysage: Rubik's Cube
-Rubik Ernő | Rubik
-Rubiks cube scrambled | Rubik
-Rubik's Cube wooden | Rubik
-Rubik's Cube 3x3 | Rubik
-Rubiks cube hands | Rubik
-Zauberwürfel | Zauberwürfel
-data center racks | data
-Championnat de France de Speedcubing Saverne | Speedcubing
+File:Rubik Ernő.jpg
+File:ErnoRubik 01.jpg
+File:ErnoRubik 02.jpg
+File:Rubiks cube by keqs.jpg
+File:Rubik's Cube 3x3.jpg
+File:A dismantled modern Rubik's 3x3.jpg
+File:Rubiks cube winner gilliland 1982 worlds fair knoxville.jpg
+File:Rubiks cube inside.JPG
+File:Rubik scrambled fridrish 14.jpg
+File:Rubik scrambled petrus 08.jpg
+File:Rubik's Cube (5330894695).jpg
+File:Rubiks-cube in hand.jpg
+File:Rubik cube (345056969).jpg
+File:Roboter zur Lösung Zauberwürfel (2019-11-28 Sp).jpg
+File:Racks Amravati Data Center.jpg
+File:Rear of rack at NERSC data center - closeup.jpg
+File:Championnat de France de Speedcubing 2024 • Saverne - 40.jpg
+portrait: Emmental
+File:Emmental Cheese 2holes.jpg
+File:Emmental (fromage) 01.jpg
+File:Emmental (fromage) 03.jpg
+File:Ranflüh im Emmental, 1991.jpg
+File:A slice of Emmental Cheese.jpg
+File:Hay roll close up.jpg
+File:Gerard ter Borch (Dutch - A Maid Milking a Cow in a Barn - Google Art Project.jpg
+File:Cow milking machine in action DSC04132.jpg
+File:Milking a cow into bucket.jpg
