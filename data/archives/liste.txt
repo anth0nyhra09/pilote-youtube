@@ -1,38 +1,66 @@
-R1 shopping cart supermarket aisle | aisle → 0
-R2 customers pushing shopping carts store | cart → 0
-R3 golfer and caddie | golfer → 1
-  R3.1 Golfer and onlooker at Fourstones - geograph.org.uk - 3536569
-R4 golf caddie carrying bag | golf → 3
-  R4.1 Gene Littler prepares to chip
-  R4.2 Shinnecock Indians Good Golf Caddies in Brooklyn Eagle of Brooklyn, New York City on Septe
-  R4.3 Mr. Taft Makes the First Drive golf cartoon 1912
-R5 Caddie chariot supermarché | Caddie → 6
-  R5.1 Caddie mangeoire à poussins
-  R5.2 Caddies abandonnés mais rangés, Nîmes
-  R5.3 E.Leclerc Bellerive-sur-Allier, caddies pour personne handicapée
-  R5.4 Chariot de libre service Wind Universel bag caddie
-  R5.5 Lyon 3e - Caddies Lidl cours Lafayette (avril 2019)
-  R5.6 Lyon 8e - Caddie abandonné rue Berthe Morisot (mai 2019)
-R6 Schiltigheim rue | Schiltigheim → 6
-  R6.1 Schiltigheim - Rue des Malteries - boîte à livres
-  R6.2 Schiltigheim - Rue de Vendenheim - boîte à livres
-  R6.3 Schiltigheim - Rue de Saint-Dié - boîte à livres
-  R6.4 Schiltigheim rPrincipale 26
-  R6.5 Schiltigheim rNeuve 18
-  R6.6 Schiltigheim rBrochet 6
-R7 supermarket 1950s interior shoppers | shoppers → 0
-R8 shopping trolleys store | trolleys → 6
-  R8.1 Take me home orange shopping trolleys at the Blokker, Groningen (2019)
-  R8.2 COVID-19 pandemic in Hawick Morrisons store clean trolleys
-  R8.3 Shopping trolley in Black-and-white (27298353551)
-  R8.4 WanzlSalsaSoriana
-  R8.5 TechnibiltRenaissanceSoriana
-  R8.6 Marks and Spencer's through a trolley store Cribbs Causeway shopping centre, Bristol - geo
-R9 Einkaufswagen Supermarkt | Einkaufswagen → 6
-  R9.1 Einkaufswagen Rolltreppe
-  R9.2 Einkaufswagen mit Lupe
-  R9.3 Covid-19, Supermarkt, Bodenmarken, 1
-  R9.4 Kunststoff Supermarkt Einkaufswagen
-  R9.5 2023071001 Einkaufswagen ehemals IhrPlatz an Zülfikar-Laden Leipziger Strasse 2023
-  R9.6 EKW im Supermarkt
-R10 mannequins vitrine 1930s | mannequins → 0
+R1 Emmentaler holes | Emmental → 0
+R2 Emmentaler cheese wheel | Emmental → 0
+R3 hay close-up | hay → 6
+  R3.1 Close up, Elizabeth II postbox on Hay Brow Crescent - geograph.org.uk - 4847795
+  R3.2 Two zebras eating hay in Hamilton Zoo close-up
+  R3.3 Close-up of the inscription (OpenBenches 2489)
+  R3.4 Close-up of a specimen of black or deadly nightshade (Atropa belladonna), ca.1920 (CHS-552
+  R3.5 Hay rake (close-up) - geograph.org.uk - 2767924
+  R3.6 Hay roll close up
+R4 milking machine cow | milking → 6
+  R4.1 Cow milking machine in action DSC04132
+  R4.2 Cow Milking Machine 04
+  R4.3 Wall painting: cow with calf and cow milking scene title QS:P1476,en:"Wall painting: cow w
+  R4.4 Wall painting: cow with calf and cow milking scene title QS:P1476,en:"Wall painting: cow w
+  R4.5 Wall painting: cow with calf and cow milking scene title QS:P1476,en:"Wall painting: cow w
+  R4.6 Wall painting: cow with calf and cow milking scene title QS:P1476,en:"Wall painting: cow w
+R5 milking bucket cow barn | milking → 6
+  R5.1 A Maid Milking a Cow in a Barntitle QS:P1476,en:"A Maid Milking a Cow in a Barn"label QS:L
+  R5.2 DMahalko-Step-Saver-Inside-Cart
+  R5.3 The 'Man Behind' - the Fort Snelling Rifle Range
+  R5.4 Wei met koeien die gemolken worden, RP-T-1959-83
+  R5.5 DMahalko-Step-Saver-Usage-In-Barn
+  R5.6 Milking a cow into bucket
+R6 Emmentaler cellar | Emmentaler → 0
+R8 Rubik's Cube 1980 | Rubik → 1
+  R8.1 Original Rubik's cube from 1980
+R9 Ernő Rubik | Rubik → 0
+R10 Rubik's Cube wooden | Rubik → 6
+  R10.1 Rubik's Cube
+  R10.2 Rubik's Cube (4478874827)
+  R10.3 Rubik's Cube (5330894695)
+  R10.4 Rubik's Cube (58672305)
+  R10.5 Rubik's Cube - Michigan
+  R10.6 Rubik's Cube - Taken with Mamiya RZ67 Pro
+R11 Rubik's Cube mechanism | Rubik → 6
+  R11.1 Rubik's Cube
+  R11.2 Rubik's Cube (4478874827)
+  R11.3 Rubik's Cube (5330894695)
+  R11.4 Rubik's Cube (58672305)
+  R11.5 Rubik's Cube - Michigan
+  R11.6 Rubik's Cube - Taken with Mamiya RZ67 Pro
+R12 scrambled Rubik's Cube | Rubik → 0
+R13 hands solving Rubik's Cube | Rubik → 0
+R14 Rubik's Cube disassembled | Rubik → 6
+  R14.1 Rubik's Cube
+  R14.2 Rubik's Cube (4478874827)
+  R14.3 Rubik's Cube (5330894695)
+  R14.4 Rubik's Cube (58672305)
+  R14.5 Rubik's Cube - Michigan
+  R14.6 Rubik's Cube - Taken with Mamiya RZ67 Pro
+R15 Rubik's Cube patent | Rubik → 6
+  R15.1 Rubik's Cube
+  R15.2 Rubik's Cube (4478874827)
+  R15.3 Rubik's Cube (5330894695)
+  R15.4 Rubik's Cube (58672305)
+  R15.5 Rubik's Cube - Michigan
+  R15.6 Rubik's Cube - Taken with Mamiya RZ67 Pro
+R16 CubeStormer | CubeStormer → 0
+R17 Rubik's Cube solving robot | robot → 0
+R18 server room racks | server → 5
+  R18.1 Server room - Flickr - sylvar
+  R18.2 Server room backup power generator (2) - IMG 0449
+  R18.3 Server room backup power generator - IMG 0451
+  R18.4 Server room of liberation war museum, agargaon
+  R18.5 Server room with HP NetServers - IMG 0149
+R19 speedcubing competition | cub → 0
