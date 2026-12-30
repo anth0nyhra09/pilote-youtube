@@ -1,66 +1,61 @@
-R1 Emmentaler holes | Emmental → 0
-R2 Emmentaler cheese wheel | Emmental → 0
-R3 hay close-up | hay → 6
-  R3.1 Close up, Elizabeth II postbox on Hay Brow Crescent - geograph.org.uk - 4847795
-  R3.2 Two zebras eating hay in Hamilton Zoo close-up
-  R3.3 Close-up of the inscription (OpenBenches 2489)
-  R3.4 Close-up of a specimen of black or deadly nightshade (Atropa belladonna), ca.1920 (CHS-552
-  R3.5 Hay rake (close-up) - geograph.org.uk - 2767924
-  R3.6 Hay roll close up
-R4 milking machine cow | milking → 6
-  R4.1 Cow milking machine in action DSC04132
-  R4.2 Cow Milking Machine 04
-  R4.3 Wall painting: cow with calf and cow milking scene title QS:P1476,en:"Wall painting: cow w
-  R4.4 Wall painting: cow with calf and cow milking scene title QS:P1476,en:"Wall painting: cow w
-  R4.5 Wall painting: cow with calf and cow milking scene title QS:P1476,en:"Wall painting: cow w
-  R4.6 Wall painting: cow with calf and cow milking scene title QS:P1476,en:"Wall painting: cow w
-R5 milking bucket cow barn | milking → 6
-  R5.1 A Maid Milking a Cow in a Barntitle QS:P1476,en:"A Maid Milking a Cow in a Barn"label QS:L
-  R5.2 DMahalko-Step-Saver-Inside-Cart
-  R5.3 The 'Man Behind' - the Fort Snelling Rifle Range
-  R5.4 Wei met koeien die gemolken worden, RP-T-1959-83
-  R5.5 DMahalko-Step-Saver-Usage-In-Barn
-  R5.6 Milking a cow into bucket
-R6 Emmentaler cellar | Emmentaler → 0
-R8 Rubik's Cube 1980 | Rubik → 1
-  R8.1 Original Rubik's cube from 1980
-R9 Ernő Rubik | Rubik → 0
-R10 Rubik's Cube wooden | Rubik → 6
-  R10.1 Rubik's Cube
-  R10.2 Rubik's Cube (4478874827)
-  R10.3 Rubik's Cube (5330894695)
-  R10.4 Rubik's Cube (58672305)
-  R10.5 Rubik's Cube - Michigan
-  R10.6 Rubik's Cube - Taken with Mamiya RZ67 Pro
-R11 Rubik's Cube mechanism | Rubik → 6
-  R11.1 Rubik's Cube
-  R11.2 Rubik's Cube (4478874827)
-  R11.3 Rubik's Cube (5330894695)
-  R11.4 Rubik's Cube (58672305)
-  R11.5 Rubik's Cube - Michigan
-  R11.6 Rubik's Cube - Taken with Mamiya RZ67 Pro
-R12 scrambled Rubik's Cube | Rubik → 0
-R13 hands solving Rubik's Cube | Rubik → 0
-R14 Rubik's Cube disassembled | Rubik → 6
-  R14.1 Rubik's Cube
-  R14.2 Rubik's Cube (4478874827)
-  R14.3 Rubik's Cube (5330894695)
-  R14.4 Rubik's Cube (58672305)
-  R14.5 Rubik's Cube - Michigan
-  R14.6 Rubik's Cube - Taken with Mamiya RZ67 Pro
-R15 Rubik's Cube patent | Rubik → 6
-  R15.1 Rubik's Cube
-  R15.2 Rubik's Cube (4478874827)
-  R15.3 Rubik's Cube (5330894695)
-  R15.4 Rubik's Cube (58672305)
-  R15.5 Rubik's Cube - Michigan
-  R15.6 Rubik's Cube - Taken with Mamiya RZ67 Pro
-R16 CubeStormer | CubeStormer → 0
-R17 Rubik's Cube solving robot | robot → 0
-R18 server room racks | server → 5
-  R18.1 Server room - Flickr - sylvar
-  R18.2 Server room backup power generator (2) - IMG 0449
-  R18.3 Server room backup power generator - IMG 0451
-  R18.4 Server room of liberation war museum, agargaon
-  R18.5 Server room with HP NetServers - IMG 0149
-R19 speedcubing competition | cub → 0
+R1 Emmental | Emmental → 6
+  R1.1 Swiss cheese cubes
+  R1.2 Ranflüh im Emmental, 1991
+  R1.3 Emmental slices
+  R1.4 Emmental Cheese 2holes
+  R1.5 Emmental 015
+  R1.6 Emmental (fromage) 01
+R2 Emmental holes | Emmental → 2
+  R2.1 Emmental Cheese 2holes
+  R2.2 Wedge of Swedish Grevé cheese
+R4 Rubik Ernő | Rubik → 3
+  R4.1 Rubik Ernő-Kánya
+  R4.2 Rubik Ernő
+  R4.3 Rubik Ernő emléktáblája
+R5 1980-Rubik's-Cube | Rubik → 0
+R6 Rubiks cube scrambled | Rubik → 6
+  R6.1 Rubiks cube and Cube21
+  R6.2 Rubiks cube by keqs
+  R6.3 Rubiks cube inside
+  R6.4 Rubiks cube keychain
+  R6.5 Rubiks cube on beach 1
+  R6.6 Rubiks cube winner gilliland 1982 worlds fair knoxville
+R7 Rubiks cube keqs | Rubik → 6
+  R7.1 Rubiks cube and Cube21
+  R7.2 Rubiks cube by keqs
+  R7.3 Rubiks cube inside
+  R7.4 Rubiks cube keychain
+  R7.5 Rubiks cube on beach 1
+  R7.6 Rubiks cube winner gilliland 1982 worlds fair knoxville
+R8 Rubiks cube solved | Rubik → 6
+  R8.1 Rubiks cube and Cube21
+  R8.2 Rubiks cube by keqs
+  R8.3 Rubiks cube inside
+  R8.4 Rubiks cube keychain
+  R8.5 Rubiks cube on beach 1
+  R8.6 Rubiks cube winner gilliland 1982 worlds fair knoxville
+R9 Rubik's Cube 3x3 | Rubik → 6
+  R9.1 Rubik's Cube 3x3
+  R9.2 Scrumbled Rubik's Cube
+  R9.3 Rubik's cube, variations 2×2×2 - 5×5×5
+  R9.4 A dismantled modern Rubik's 3x3
+  R9.5 Rubiks cube by keqs
+  R9.6 Cubo Rubik 3x3 con centros intercambiados 02
+R10 Rubik's Cube core | Rubik → 2
+  R10.1 Brasilcubo
+  R10.2 Cubobrasil
+R11 MindCuber | MindCuber → 0
+R12 Lego Rubik robot | Rubik → 0
+R13 data center racks | data → 6
+  R13.1 Data Center Fish Eye View (noirlab-racks-155)
+  R13.2 Racks Amravati Data Center
+  R13.3 UPS Power Management Module, iDataPlex racks with network cabling in NERSC data center (2)
+  R13.4 Rear of rack at NERSC data center - closeup
+  R13.5 UPS Power Management Module, racks with network cabling in NERSC data center
+  R13.6 Duga-1 radar data center inside empty server racks 2018
+R14 StackMat timer | StackMat → 3
+  R14.1 StackMat@9.09
+  R14.2 Sport-Stacking
+  R14.3 Stackmatresized
+R15 Rubik championship competitors | Rubik → 0
+R16 US4378116 | US4378116 → 0
