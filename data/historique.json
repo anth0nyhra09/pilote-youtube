@@ -7302,17 +7302,16 @@
     "duree": 33.92,
     "plans": 18,
     "titre": "Emmental : d'où viennent vraiment les trous ? 🧀",
-    "video_id": "IU_DCgWgdPc",
-    "url": "https://youtube.com/shorts/IU_DCgWgdPc",
+    "video_id": "METBdR80hhE",
+    "url": "https://youtube.com/shorts/METBdR80hhE",
     "heure_prevue": "2026-12-31T17:30:00Z",
     "controle_claude": {
       "etat": "en_attente",
       "motifs": [
-        "plan B (modèles légers) : relecture de Claude obligatoire",
-        "texte fourni par Claude : relecture"
+        "vidéo retouchée : nouvelle relecture obligatoire"
       ],
-      "dossier": "data/controle_claude/IU_DCgWgdPc",
-      "depuis": "2026-12-30T14:07:16Z"
+      "dossier": "data/controle_claude/METBdR80hhE",
+      "depuis": "2026-12-30T15:19:43Z"
     },
     "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nCombien de trous comptes-tu ?",
     "temps_s": 387,
@@ -7321,6 +7320,21 @@
     "appels_par_modele": {
       "gemini-2.5-flash-preview-tts": 1,
       "gemini-3.5-flash-lite": 7
-    }
+    },
+    "retouchee_de": "IU_DCgWgdPc",
+    "video_origine": "IU_DCgWgdPc",
+    "retouches": [
+      "plan 1 (plans 1) : File:Emmental Cheese 2holes.jpg",
+      "plan 2 (plans 2) : File:Emmental (fromage) 01.jpg",
+      "plan 4 (plans 4) : File:Ranflüh im Emmental, 1991.jpg",
+      "plan 6 (plans 6) : File:A slice of Emmental Cheese.jpg",
+      "plan 7 (plans 7) : File:Emmental (fromage) 03.jpg",
+      "plan 10 (plans 10) : File:Hay roll close up.jpg",
+      "plan 11 (plans 11) : File:Gerard ter Borch (Dutch - A Maid Milking a Cow in a Barn - Google Art Project.jpg",
+      "plan 14 (plans 14) : File:Cow milking machine in action DSC04132.jpg",
+      "plan 15 (plans 15) : File:Milking a cow into bucket.jpg"
+    ],
+    "miniature": false,
+    "dossier_avance": "data/controle_claude/METBdR80hhE"
   }
 ]
