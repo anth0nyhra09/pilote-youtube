@@ -55,7 +55,7 @@
     "likes": 21,
     "commentaires": 7,
     "visibilite": "public",
-    "stats_le": "2026-12-29T15:17+00:00",
+    "stats_le": "2026-12-30T08:16+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
     "mots_cles": "Été 98, Coupe du monde 1998, Mondial 98, France 98",
@@ -86,7 +86,7 @@
     "likes": 28,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-29T15:17+00:00",
+    "stats_le": "2026-12-30T08:16+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
     "mots_cles": "Tour Eiffel, Gustave Eiffel, Exposition universelle 1889",
@@ -117,7 +117,7 @@
     "likes": 7,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-29T15:17+00:00",
+    "stats_le": "2026-12-30T08:16+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
     "mots_cles": "Gladiateur, Colisée, Rome antique, arène",
@@ -148,7 +148,7 @@
     "likes": 9,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-29T15:17+00:00",
+    "stats_le": "2026-12-30T08:16+00:00",
     "ignorer": true,
     "ignorer_raison": "ancien modèle (Shorts faits avant le pilote actuel) : exclu de toute analyse, Anthony 30/11",
     "mots_cles": "Black Friday 1961, Philadelphie, policier",
@@ -208,7 +208,7 @@
     "likes": 32,
     "commentaires": 3,
     "visibilite": "public",
-    "stats_le": "2026-12-29T15:17+00:00",
+    "stats_le": "2026-12-30T08:16+00:00",
     "wiki": "tunnel sous la manche",
     "synthetique": null,
     "pour_enfants": false,
@@ -286,7 +286,7 @@
     "likes": 4,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-29T15:17+00:00",
+    "stats_le": "2026-12-30T08:16+00:00",
     "wiki": "barrage de malpasset",
     "synthetique": null,
     "pour_enfants": false,
@@ -608,7 +608,7 @@
     "likes": 0,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-29T15:17+00:00",
+    "stats_le": "2026-12-30T08:16+00:00",
     "en_ligne_verifie": true,
     "synthetique": null,
     "pour_enfants": false,
@@ -680,7 +680,7 @@
     "likes": 1,
     "commentaires": 1,
     "visibilite": "public",
-    "stats_le": "2026-12-29T15:17+00:00",
+    "stats_le": "2026-12-30T08:16+00:00",
     "synthetique": null,
     "pour_enfants": false,
     "envoi": "processed",
@@ -731,7 +731,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-29T15:17+00:00",
+    "stats_le": "2026-12-30T08:16+00:00",
     "duree_moy_s": 22,
     "retention_pct": 37.1,
     "abonnes_gagnes": 2,
@@ -835,7 +835,7 @@
     "traductions": false,
     "temps_s": 4394,
     "neurones": 3547,
-    "vues": 139,
+    "vues": 140,
     "likes": 1,
     "commentaires": 1,
     "visibilite": "public",
@@ -843,7 +843,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-29T15:17+00:00",
+    "stats_le": "2026-12-30T08:16+00:00",
     "en_ligne_verifie": true,
     "hashtag": "#FaitsCachesMontSaintMichel",
     "verrouillee": true,
@@ -883,7 +883,7 @@
     "temps_s": 396,
     "neurones": 2689,
     "en_ligne_verifie": true,
-    "vues": 293,
+    "vues": 294,
     "likes": 6,
     "commentaires": 1,
     "visibilite": "public",
@@ -891,7 +891,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-29T15:17+00:00",
+    "stats_le": "2026-12-30T08:16+00:00",
     "duree_moy_s": 26,
     "retention_pct": 62.6,
     "abonnes_gagnes": 0,
@@ -938,7 +938,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-29T15:17+00:00",
+    "stats_le": "2026-12-30T08:16+00:00",
     "duree_moy_s": 25,
     "retention_pct": 56.3,
     "abonnes_gagnes": 2,
@@ -1050,7 +1050,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-29T15:17+00:00",
+    "stats_le": "2026-12-30T08:16+00:00",
     "en_ligne_verifie": true,
     "hashtag": "#FaitsCachesNotreDameDeParis",
     "verrouillee": true,
@@ -1106,12 +1106,12 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-29T15:17+00:00",
+    "stats_le": "2026-12-30T08:16+00:00",
     "duree_moy_s": 20,
-    "retention_pct": 50.0,
+    "retention_pct": 50.3,
     "abonnes_gagnes": 3,
-    "vues_engagees": 411,
-    "minutes_regardees": 155.0
+    "vues_engagees": 412,
+    "minutes_regardees": 156.0
   },
   {
     "type": "short",
@@ -1153,7 +1153,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-29T15:17+00:00",
+    "stats_le": "2026-12-30T08:16+00:00",
     "duree_moy_s": 13,
     "retention_pct": 36.8,
     "abonnes_gagnes": 2,
@@ -1430,11 +1430,11 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-29T15:17+00:00",
+    "stats_le": "2026-12-30T08:16+00:00",
     "duree_moy_s": 26,
     "retention_pct": 71.2,
     "abonnes_gagnes": 1,
-    "vues_engagees": 655,
+    "vues_engagees": 656,
     "minutes_regardees": 307.0
   },
   {
@@ -3293,7 +3293,7 @@
     ],
     "publication": "2026-12-14T17:30:00Z",
     "en_ligne_verifie": true,
-    "vues": 7014,
+    "vues": 7019,
     "likes": 79,
     "commentaires": 1,
     "visibilite": "public",
@@ -3301,12 +3301,12 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-29T15:17+00:00",
+    "stats_le": "2026-12-30T08:16+00:00",
     "duree_moy_s": 33,
-    "retention_pct": 87.2,
+    "retention_pct": 87.1,
     "abonnes_gagnes": 13,
-    "vues_engagees": 3583,
-    "minutes_regardees": 2164.0
+    "vues_engagees": 3585,
+    "minutes_regardees": 2165.0
   },
   {
     "type": "longue",
@@ -3412,7 +3412,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-29T15:17+00:00",
+    "stats_le": "2026-12-30T08:16+00:00",
     "retouchee_de": "EpY0N4HnkJ4",
     "video_origine": "O8GsgD7A8dA",
     "retouches": [
@@ -3429,8 +3429,8 @@
     "duree_moy_s": 23,
     "retention_pct": 62.5,
     "abonnes_gagnes": 1,
-    "vues_engagees": 671,
-    "minutes_regardees": 288.0
+    "vues_engagees": 674,
+    "minutes_regardees": 289.0
   },
   {
     "type": "longue",
@@ -3673,12 +3673,12 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-29T15:17+00:00",
+    "stats_le": "2026-12-30T08:16+00:00",
     "duree_moy_s": 26,
-    "retention_pct": 69.9,
+    "retention_pct": 69.7,
     "abonnes_gagnes": 1,
-    "vues_engagees": 809,
-    "minutes_regardees": 380.0
+    "vues_engagees": 815,
+    "minutes_regardees": 382.0
   },
   {
     "type": "longue",
@@ -3748,7 +3748,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-29T15:17+00:00",
+    "stats_le": "2026-12-30T08:16+00:00",
     "retouchee_de": "odc9iZiCqzg",
     "video_origine": "U7-g8HLVN-0",
     "retouches": [
@@ -3768,10 +3768,10 @@
     "publication": "2026-12-17T17:30:00Z",
     "en_ligne_verifie": true,
     "duree_moy_s": 17,
-    "retention_pct": 50.8,
+    "retention_pct": 51.5,
     "abonnes_gagnes": 2,
-    "vues_engagees": 309,
-    "minutes_regardees": 100.0
+    "vues_engagees": 312,
+    "minutes_regardees": 102.0
   },
   {
     "type": "longue",
@@ -3948,7 +3948,7 @@
     "heure_prevue": null,
     "miniature": true,
     "publication": "2026-12-17T16:30:00Z",
-    "vues": 216,
+    "vues": 226,
     "likes": 2,
     "commentaires": 1,
     "visibilite": "public",
@@ -3956,13 +3956,13 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-29T15:17+00:00",
+    "stats_le": "2026-12-30T08:16+00:00",
     "en_ligne_verifie": true,
-    "duree_moy_s": 135,
-    "retention_pct": 26.5,
+    "duree_moy_s": 137,
+    "retention_pct": 26.9,
     "abonnes_gagnes": 0,
-    "vues_engagees": 92,
-    "minutes_regardees": 220.0
+    "vues_engagees": 106,
+    "minutes_regardees": 265.0
   },
   {
     "type": "short",
@@ -4042,12 +4042,12 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-29T15:17+00:00",
+    "stats_le": "2026-12-30T08:16+00:00",
     "en_ligne_verifie": true,
     "duree_moy_s": 29,
     "retention_pct": 80.4,
     "abonnes_gagnes": 2,
-    "vues_engagees": 952,
+    "vues_engagees": 954,
     "minutes_regardees": 497.0
   },
   {
@@ -4312,7 +4312,7 @@
       "plan 14 (plans 14) : Landlord's Game"
     ],
     "publication": "2026-12-19T17:30:00Z",
-    "vues": 1060,
+    "vues": 1063,
     "likes": 11,
     "commentaires": 1,
     "visibilite": "public",
@@ -4320,13 +4320,13 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-29T15:17+00:00",
+    "stats_le": "2026-12-30T08:16+00:00",
     "en_ligne_verifie": true,
     "duree_moy_s": 17,
-    "retention_pct": 48.3,
+    "retention_pct": 48.7,
     "abonnes_gagnes": 2,
-    "vues_engagees": 544,
-    "minutes_regardees": 186.0
+    "vues_engagees": 547,
+    "minutes_regardees": 189.0
   },
   {
     "type": "longue",
@@ -4386,13 +4386,13 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-29T15:17+00:00",
+    "stats_le": "2026-12-30T08:16+00:00",
     "en_ligne_verifie": true,
     "duree_moy_s": 28,
     "retention_pct": 72.4,
     "abonnes_gagnes": 2,
-    "vues_engagees": 1416,
-    "minutes_regardees": 703.0
+    "vues_engagees": 1418,
+    "minutes_regardees": 704.0
   },
   {
     "type": "longue",
@@ -4726,12 +4726,12 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-29T15:17+00:00",
+    "stats_le": "2026-12-30T08:16+00:00",
     "duree_moy_s": 22,
-    "retention_pct": 60.5,
+    "retention_pct": 60.6,
     "abonnes_gagnes": 3,
-    "vues_engagees": 713,
-    "minutes_regardees": 282.0
+    "vues_engagees": 714,
+    "minutes_regardees": 283.0
   },
   {
     "type": "longue",
@@ -4967,7 +4967,7 @@
     ],
     "publication": "2026-12-22T16:30:00Z",
     "en_ligne_verifie": true,
-    "vues": 112,
+    "vues": 116,
     "likes": 1,
     "commentaires": 1,
     "visibilite": "public",
@@ -4975,11 +4975,11 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-29T15:17+00:00",
-    "duree_moy_s": 92,
-    "retention_pct": 23.1,
+    "stats_le": "2026-12-30T08:16+00:00",
+    "duree_moy_s": 91,
+    "retention_pct": 22.8,
     "abonnes_gagnes": 0,
-    "vues_engagees": 54,
+    "vues_engagees": 55,
     "minutes_regardees": 88.0
   },
   {
@@ -5037,7 +5037,7 @@
     ],
     "publication": "2026-12-22T17:30:00Z",
     "en_ligne_verifie": true,
-    "vues": 133,
+    "vues": 134,
     "likes": 2,
     "commentaires": 1,
     "visibilite": "public",
@@ -5045,12 +5045,12 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-29T15:17+00:00",
-    "duree_moy_s": 21,
-    "retention_pct": 68.1,
+    "stats_le": "2026-12-30T08:16+00:00",
+    "duree_moy_s": 22,
+    "retention_pct": 70.5,
     "abonnes_gagnes": 0,
-    "vues_engagees": 50,
-    "minutes_regardees": 19.0
+    "vues_engagees": 51,
+    "minutes_regardees": 20.0
   },
   {
     "type": "short",
@@ -5164,13 +5164,13 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-29T15:17+00:00",
+    "stats_le": "2026-12-30T08:16+00:00",
     "en_ligne_verifie": true,
     "duree_moy_s": 21,
-    "retention_pct": 56.0,
+    "retention_pct": 56.1,
     "abonnes_gagnes": 2,
-    "vues_engagees": 557,
-    "minutes_regardees": 220.0
+    "vues_engagees": 561,
+    "minutes_regardees": 222.0
   },
   {
     "type": "short",
@@ -5313,13 +5313,13 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-29T15:17+00:00",
+    "stats_le": "2026-12-30T08:16+00:00",
     "en_ligne_verifie": true,
     "duree_moy_s": 20,
-    "retention_pct": 60.4,
+    "retention_pct": 60.7,
     "abonnes_gagnes": 4,
-    "vues_engagees": 890,
-    "minutes_regardees": 328.0
+    "vues_engagees": 907,
+    "minutes_regardees": 335.0
   },
   {
     "type": "longue",
@@ -5445,7 +5445,7 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-29T15:17+00:00",
+    "stats_le": "2026-12-30T08:16+00:00",
     "retouchee_de": "CwTb73wO5gY",
     "video_origine": "bYs4e9WQd2c",
     "retouches": [
@@ -5640,13 +5640,13 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-29T15:17+00:00",
+    "stats_le": "2026-12-30T08:16+00:00",
     "en_ligne_verifie": true,
-    "duree_moy_s": 71,
-    "retention_pct": 205.0,
+    "duree_moy_s": 70,
+    "retention_pct": 200.6,
     "abonnes_gagnes": 1,
-    "vues_engagees": 163,
-    "minutes_regardees": 203.0
+    "vues_engagees": 172,
+    "minutes_regardees": 210.0
   },
   {
     "type": "longue",
@@ -5941,21 +5941,21 @@
       "plan 16 (plans 16) : Rivets Flickr flickrohit"
     ],
     "publication": "2026-12-26T17:30:00Z",
-    "vues": 1152,
-    "likes": 17,
+    "vues": 1168,
+    "likes": 18,
     "commentaires": 1,
     "visibilite": "public",
     "synthetique": null,
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-29T15:17+00:00",
+    "stats_le": "2026-12-30T08:16+00:00",
     "en_ligne_verifie": true,
-    "duree_moy_s": 23,
-    "retention_pct": 62.8,
-    "abonnes_gagnes": 0,
-    "vues_engagees": 150,
-    "minutes_regardees": 64.0
+    "duree_moy_s": 29,
+    "retention_pct": 77.8,
+    "abonnes_gagnes": 3,
+    "vues_engagees": 490,
+    "minutes_regardees": 254.0
   },
   {
     "type": "longue",
@@ -6261,7 +6261,7 @@
     ],
     "publication": "2026-12-26T16:30:33Z",
     "en_ligne_verifie": true,
-    "vues": 31,
+    "vues": 41,
     "likes": 0,
     "commentaires": 1,
     "visibilite": "public",
@@ -6269,12 +6269,12 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-29T15:17+00:00",
-    "duree_moy_s": 112,
-    "retention_pct": 27.5,
+    "stats_le": "2026-12-30T08:16+00:00",
+    "duree_moy_s": 106,
+    "retention_pct": 26.1,
     "abonnes_gagnes": 0,
-    "vues_engagees": 14,
-    "minutes_regardees": 26.0
+    "vues_engagees": 15,
+    "minutes_regardees": 27.0
   },
   {
     "type": "short",
@@ -6322,15 +6322,15 @@
       "gemini-3.5-flash": 9,
       "gemini-3.5-flash-lite": 7
     },
-    "vues": 1540,
-    "likes": 27,
+    "vues": 1674,
+    "likes": 29,
     "commentaires": 1,
     "visibilite": "public",
     "synthetique": null,
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-29T15:17+00:00",
+    "stats_le": "2026-12-30T08:16+00:00",
     "retouchee_de": "TenxDYoxzi4",
     "video_origine": "sLxp8dHQRP0",
     "retouches": [
@@ -6373,7 +6373,12 @@
     ],
     "miniature": false,
     "publication": "2026-12-27T17:30:00Z",
-    "en_ligne_verifie": true
+    "en_ligne_verifie": true,
+    "duree_moy_s": 21,
+    "retention_pct": 63.6,
+    "abonnes_gagnes": 2,
+    "vues_engagees": 639,
+    "minutes_regardees": 256.0
   },
   {
     "type": "short",
@@ -6481,15 +6486,15 @@
     ],
     "miniature": false,
     "publication": "2026-12-28T17:30:00Z",
-    "vues": 1212,
-    "likes": 33,
+    "vues": 1798,
+    "likes": 49,
     "commentaires": 1,
     "visibilite": "public",
     "synthetique": null,
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-29T15:17+00:00",
+    "stats_le": "2026-12-30T08:16+00:00",
     "en_ligne_verifie": true
   },
   {
@@ -6642,15 +6647,15 @@
       "gemini-3.5-flash": 11,
       "gemini-3.5-flash-lite": 4
     },
-    "vues": 0,
+    "vues": 10,
     "likes": 0,
-    "commentaires": 0,
-    "visibilite": "private",
+    "commentaires": 1,
+    "visibilite": "public",
     "synthetique": null,
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-29T15:17+00:00",
+    "stats_le": "2026-12-30T08:16+00:00",
     "retouchee_de": "iAU_bic9XVo",
     "video_origine": "qvh7TmHyA2c",
     "retouches": [
@@ -6855,15 +6860,15 @@
     ],
     "miniature": false,
     "publication": "2026-12-29T17:30:00Z",
-    "vues": 0,
-    "likes": 0,
-    "commentaires": 0,
-    "visibilite": "private",
+    "vues": 120,
+    "likes": 2,
+    "commentaires": 1,
+    "visibilite": "public",
     "synthetique": null,
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-29T15:17+00:00",
+    "stats_le": "2026-12-30T08:16+00:00",
     "en_ligne_verifie": true
   },
   {
@@ -7053,6 +7058,123 @@
     ],
     "miniature": false,
     "dossier_avance": "data/controle_claude/HI388m5HVEo",
-    "publication": "2026-12-30T17:30:00Z"
+    "publication": "2026-12-30T17:30:00Z",
+    "vues": 0,
+    "likes": 0,
+    "commentaires": 0,
+    "visibilite": "private",
+    "synthetique": null,
+    "pour_enfants": false,
+    "envoi": "processed",
+    "rejet": null,
+    "stats_le": "2026-12-30T08:16+00:00"
+  },
+  {
+    "type": "longue",
+    "date": "2026-12-30",
+    "heure": "09:16",
+    "statut": "fabriquee",
+    "jour_utc": "2026-12-30",
+    "pour": "2026-12-31",
+    "format": "recit_documentaire",
+    "theme": "Rubik's Cube",
+    "sujet": "Rubik's Cube",
+    "signal": "Rubik's Cube — Son inventeur a mis un mois à le résoudre (Ernő Rubik, Hongrie, 1974)",
+    "serie": "Histoires vraies",
+    "modele": "coulisses",
+    "wiki": "rubik's cube",
+    "structure": "trois_questions",
+    "voix": "Gemini Charon",
+    "note_voix": 10,
+    "musique": "Controlled Chaos, Big Mojo, Canon in D for Autoharp",
+    "flash_abonnement_s": 23.7,
+    "duree": 489.954,
+    "plans": 113,
+    "chapitres": 6,
+    "chapitres_debuts": [
+      {
+        "t": 0,
+        "titre": "Le piège de bois"
+      },
+      {
+        "t": 49,
+        "titre": "L'énigme des six faces"
+      },
+      {
+        "t": 133,
+        "titre": "Un mois dans le labyrinthe"
+      },
+      {
+        "t": 234,
+        "titre": "De Budapest au monde entier"
+      },
+      {
+        "t": 339,
+        "titre": "Le nombre de Dieu"
+      },
+      {
+        "t": 442,
+        "titre": "La guerre des millisecondes"
+      }
+    ],
+    "vraies_videos": 0,
+    "monetisation": {
+      "note": 10,
+      "constats": []
+    },
+    "titre": "Rubik's Cube : comment son inventeur a perdu un mois",
+    "fiche": {
+      "promesse": "Découvrir comment le créateur du Rubik's Cube a failli perdre la raison pendant un mois complet pour résoudre son propre prototype de bois.",
+      "chapitres": [
+        "Le piège de bois",
+        "L'énigme des six faces",
+        "Un mois dans le labyrinthe",
+        "De Budapest au monde entier",
+        "Le nombre de Dieu",
+        "La guerre des millisecondes"
+      ],
+      "extraits": [
+        "1974, Budapest. Ernő Rubik manipule un assemblage instable de bois et d’élastiques. Ce professeur d'architecture veut expliquer la géométrie en trois dimensions à ses élèves.",
+        "En 1974, Ernő Rubik ne cherche pas à fabriquer un jouet mondial. Ce professeur d'architecture et de design travaille seul dans son appartement de Budapest.",
+        "L'inventeur a dû essayer différentes combinaisons pendant un mois avant de réussir à réaligner les couleurs d'origine. Le mélange des six couleurs unies rend la tâche d'autant plus difficile pour le concepteur isolé à Budapest.",
+        "En 1976, Ernő Rubik obtient le brevet hongrois pour son invention originale baptisée Bűvös kocka, traduisible par Magic Cube. Le professeur de design commet pourtant une omission de taille : il ne dépose aucun brevet international à l'époque.",
+        "Ce casse-tête de plastique dépasse rapidement le cadre du simple jeu dans les salles de classe. En mathématiques, le cube devient un outil pédagogique fondamental pour enseigner la théorie des groupes.",
+        "Du côté des passionnés, les champions de speedcubing continuent de repousser les limites de la vitesse de manipulation. Le Chinois Xuanyi Geng détient ainsi le record mondial humain avec un temps de résolution hallucinant de 2,51 secondes."
+      ],
+      "points": [
+        "1974, Budapest. Ernő Rubik manipule un assemblage instable de bois et d’élastiques. Ce professeur d'architecture veut expliquer la géométrie en trois dimensions à ses élèves. Son prototype permet de manipuler des blocs sans que la structure ne s'effondre. Un ami lui suggère de peindre chaque face d'une couleur différente. Ernő Rubik effectue quelqu … l, le créateur se heurte à un mur. Il constate alors qu'après le mélange, l'état résolu est extrêmement difficile à retrouver. Il a fallu un mois entier à l'inventeur pour réussir à résoudre son propre casse-tête. Comment un simple professeur de design a-t-il pu concevoir sans le vouloir un casse-tête qui dépassait ses propres capacités ?",
+        "En 1974, Ernő Rubik ne cherche pas à fabriquer un jouet mondial. Ce professeur d'architecture et de design travaille seul dans son appartement de Budapest. Son objectif premier est purement académique. Il souhaite créer un objet capable d'expliquer la géométrie tridimensionnelle à ses étudiants. Rubik veut assembler une structure dont les 26 élémen … on état d'origine. Seul dans son appartement de Budapest, le concepteur réalise l'impensable. Ernő Rubik n'a prévu aucun moyen ni aucune méthode pour revenir en arrière. L'outil pédagogique qu'il vient de fabriquer s'est transformé en un piège mécanique. Jusqu'où cette mécanique allait-elle pousser son inventeur au bord du découragement ?",
+        "L'inventeur a dû essayer différentes combinaisons pendant un mois avant de réussir à réaligner les couleurs d'origine. Le mélange des six couleurs unies rend la tâche d'autant plus difficile pour le concepteur isolé à Budapest. Il réalise rapidement que compter sur le simple hasard pour résoudre ce casse-tête constitue une impasse totale. Le systèm … ment reproductibles. Ce qui n'était au départ qu'un simple support de cours d'architecture devient officiellement un casse-tête génial. Après avoir résolu son propre casse-tête, Ernő Rubik a déposé un brevet en Hongrie en 1975. Maintenant qu'il sait le résoudre, comment convaincre le monde entier de s'attaquer à ce cauchemar géométrique ?",
+        "En 1976, Ernő Rubik obtient le brevet hongrois pour son invention originale baptisée Bűvös kocka, traduisible par Magic Cube. Le professeur de design commet pourtant une omission de taille : il ne dépose aucun brevet international à l'époque. En 1977, les premiers exemplaires sont testés puis vendus au public dans les magasins de jouets de Budapest … maginent également d'autres formes géométriques complexes, notamment des variantes en pyramides ou en dodécaèdres. Commercialisé depuis Budapest, le cube s'est rapidement répandu sur toute la planète au cours des années 1980. Mais quelle est la limite mathématique absolue de ce cube, et combien de coups faut-il vraiment pour le résoudre ?",
+        "Ce casse-tête de plastique dépasse rapidement le cadre du simple jeu dans les salles de classe. En mathématiques, le cube devient un outil pédagogique fondamental pour enseigner la théorie des groupes. La résolution s'appuie sur l'algèbre, en modélisant chaque rotation de face par une lettre. L'ensemble des positions possibles constitue ainsi un gr …  choisie uniformément au hasard, 17 rotations de face suffisent en moyenne. En 2010, des scientifiques ont démontré que n'importe quelle position du Rubik's Cube peut être résolue en 20 mouvements maximum. Si l'esprit humain a posé les bases mathématiques, que se passe-t-il lorsque des machines prennent le relais pour battre nos limites ?",
+        "Du côté des passionnés, les champions de speedcubing continuent de repousser les limites de la vitesse de manipulation. Le Chinois Xuanyi Geng détient ainsi le record mondial humain avec un temps de résolution hallucinant de 2,51 secondes. Mais face au développement de l'automatisme et de la robotique, la dextérité humaine finit par être dépassée.  … ur résoudre un problème de mécanisme à pièces mobiles. Une simple idée de cours d'architecture est ainsi devenue le symbole universel de la persévérance humaine. Ce prototype rudimentaire reste le symbole d'une incroyable invention. Combien de temps avez-vous mis à résoudre votre premier Rubik's Cube, et avez-vous eu besoin d'une notice ?"
+      ]
+    },
+    "video_id": "J2tMwsjRFzA",
+    "url": "https://youtu.be/J2tMwsjRFzA",
+    "hashtag": "#FaitsCachesRubikSCube",
+    "heure_prevue": "2026-12-31T16:30:00Z",
+    "controle_claude": {
+      "etat": "en_attente",
+      "motifs": [
+        "miniature à remplacer par Claude : miniature refusée : Gros plan inhabituel avec faces noires rendant le Rubik's cube moins immédiateme",
+        "images IA sur un fait réel : relecture de Claude (13/12)"
+      ],
+      "dossier": "data/controle_claude/J2tMwsjRFzA",
+      "depuis": "2026-12-30T10:10:29Z"
+    },
+    "miniature": true,
+    "sous_titres": true,
+    "commentaire_en_attente": "Combien de temps as-tu mis pour réussir à terminer ton tout premier Rubik's Cube sans aide ?\n\nCrédits d'archives (Wikimedia Commons) :\n- Expo 82 Rubik's Cube — AppalachianCentrist (CC BY-SA 4.0), Wikimedia Commons\n- Cubo mini 3x3 sobre un cubo 2x2 - 4 — Luis Alvaz (CC BY-SA 4.0), Wikimedia Commons\n- Patent US3655201 — Larry D. Nichols (Public domain), Wikimedia Commons\n- Rubiks Platonic Solids — Monktues (CC BY-SA 4.0), Wikimedia Commons\n- Scrumbled Rubik's Cube — Imk3nnyma (CC BY-SA 4.0), Wikimedia Commons\n- EU Russia USA Rubic's Cube — BalkanPhotos (CC0), Wikimedia Commons\n- Cubo mischiato — Masakazu \"Matto\" Matsumoto from Nagoya, Japan (CC BY 2.0), Wikimedia Commons\n- Fairhaven-weekend-saturday146 (1671400079) — Tom Reynolds from Melbourne, Australia (CC BY 2.0), Wikimedia Commons\n- 2x2-5x5 rubik's cube — Erez the III (CC0), Wikimedia Commons\n- Flying Rubik cube — Arturo Puente (CC BY 2.0), Wikimedia Commons\n- 3x3x3 Speed cube — Zeynoxxx (CC BY-SA 4.0), Wikimedia Commons\n- Graphisoft Park (13) — Elekes Andor (CC BY-SA 4.0), Wikimedia Commons\n- 3×3 rubic toy — ANBARASU THIRAVIYAM (CC BY-SA 4.0), Wikimedia Commons\n- 4x4 Oll parity — Erez the III (CC0), Wikimedia Commons\n- 4x4 Pll parity — Erez the III (CC0), Wikimedia Commons\n- Solved Rubik's cube — Alessandro Di Pretoro (CC BY-SA 4.0), Wikimedia Commons\n- Original Rubik's cube from 1980 — Racomi (CC BY-SA 4.0), Wikimedia Commons\n- Rubik's Cube — Acdx (CC BY-SA 3.0), Wikimedia Commons\n- Rubik's cube partially twisted — Coolshaurya (CC0), Wikimedia Commons\n- Rubik's cube, CN II — kaʁstn Disk/Cat (CC BY-SA 3.0), Wikimedia Commons\n- Rubik's Cube - Taken with Mamiya RZ67 Pro — Okko Pyykkö from Kuopio, Finland (CC BY 2.0), Wikimedia Commons\n- Cubo rubik — User:Godslave (CC BY-SA 3.0), Wikimedia Commons\n- 5x5 rubik's cube — Erez the III (CC0), Wikimedia Commons\n- 8-layer cube — Hellbus (CC BY-SA 4.0), Wikimedia Commons\n- Cubos de Rubik diversos 01 — Luis Alvaz (CC BY-SA 4.0), Wikimedia Commons\n- Jeu de Rubik's cube dans les mains — Cornélie Pamela (CC BY-SA 4.0), Wikimedia Commons\n- Black speed cube in front of a class up close — Danidamiobi (CC BY-SA 4.0), Wikimedia Commons\n- Combination puzzle Rhombicuboctahedron Rubik — SpinningSpark real life identity: SHA-1 commitment… (CC BY-SA 3.0), Wikimedia Commons\n- Rubiks Revenge reduced cubemeister com — cubemeister.com (CC BY-SA 3.0), Wikimedia Commons\n- JPEG-BIG-Monday sesja produktowa Interseroh-2654 01 — depicted work: colaborative work of empolyees of Wikimedia Polska & Interseroh… (CC BY-SA 4.0), Wikimedia Commons\n- Rubik's Cube Collection (4316806619) — Gerwin Sturm from Vienna, Austria (CC BY-SA 2.0), Wikimedia Commons\n- JPEG-BIG-Monday sesja produktowa Interseroh-2654 02 — depicted work: colaborative work of empolyees of Wikimedia Polska & Interseroh… (CC BY-SA 4.0), Wikimedia Commons\n- Cubos de Rubik resueltos 2 — Luisalvaz (CC BY-SA 4.0), Wikimedia Commons\n- Cuatro cubos de Rubik apilados y con patrón — Luis Alvaz (CC BY-SA 4.0), Wikimedia Commons\n- Cuatro cubos de Rubik de diferentes tamaños alineados 01 — Luis Alvaz (CC BY-SA 4.0), Wikimedia Commons\n- Cubos de Rubik resueltos 5 — Luisalvaz (CC BY-SA 4.0), Wikimedia Commons\n- Cuatro cubos de Rubik de diferentes tamaños alineados 03 — Luis Alvaz (CC BY-SA 4.0), Wikimedia Commons\n- Cubos de Rubik resueltos 7 — Luisalvaz (CC BY-SA 4.0), Wikimedia Commons\n- Cuatro cubos de Rubik de diferentes tamaños alineados 05 — Luis Alvaz (CC BY-SA 4.0), Wikimedia Commons\n- Cube (Unsplash) — Marko Blažević kerber (CC0), Wikimedia Commons\n- Cubos resueltos 01 — Luis Alvaz (CC BY-SA 4.0), Wikimedia Commons\n- Cubos resueltos 03 — Luis Alvaz (CC BY-SA 4.0), Wikimedia Commons\n- Kubik-Rubik 2 — Solijon Solayev (CC BY-SA 4.0), Wikimedia Commons\n- Rubiks Cube superflip cubemeister com — cubemeister.com (CC BY-SA 3.0), Wikimedia Commons\n- Cubes on a wooden chess board — Danidamiobi (CC BY-SA 4.0), Wikimedia Commons\n- Cubic solved — Rocky231293 (CC BY-SA 4.0), Wikimedia Commons\n- Rowe877 — Rowehessler (CC BY-SA 3.0), Wikimedia Commons\n- Cubos resueltos 07 — Luis Alvaz (CC BY-SA 4.0), Wikimedia Commons\n- Cubo de Rubik no resuelto con colores candy 2 — Luisalvaz (CC BY-SA 4.0), Wikimedia Commons\n- Cubos resueltos 09 — Luis Alvaz (CC BY-SA 4.0), Wikimedia Commons\n- Cubos revueltos 01 — Luis Alvaz (CC BY-SA 4.0), Wikimedia Commons\n- Cubo de Rubik no resuelto con colores candy 5 — Luisalvaz (CC BY-SA 4.0), Wikimedia Commons\n- Cubos revueltos 03 — Luis Alvaz (CC BY-SA 4.0), Wikimedia Commons\n- Cubo de Rubik no resuelto con colores candy — Luisalvaz (CC BY-SA 4.0), Wikimedia Commons\n- Rubik cube (345056969) — theilr (CC BY-SA 2.0), Wikimedia Commons",
+    "temps_s": 6907,
+    "neurones": 5379,
+    "appels_llm": 30,
+    "appels_par_modele": {
+      "gemini-2.5-flash-preview-tts": 4,
+      "gemini-3-flash-preview": 4,
+      "gemini-3.5-flash": 14,
+      "gemini-3.5-flash-lite": 9,
+      "gemini-3.8-flash": 3
+    }
   }
 ]

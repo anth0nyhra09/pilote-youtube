@@ -1,132 +1,6 @@
 [
  {
   "date": "2026-12-25",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Le tournage des suites s'est déroulé dans des lieux comme Atlanta, Paris et Berlin."
- },
- {
-  "date": "2026-12-25",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Chaque année, le Capitole impose l'organisation des Hunger Games à la population."
- },
- {
-  "date": "2026-12-25",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Vingt-quatre adolescents recrutés dans douze districts s'affrontent au cours d'un combat à mort."
- },
- {
-  "date": "2026-12-25",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Katniss Everdeen se porte volontaire pour remplacer sa jeune sœur Primrose lors du tirage au sort."
- },
- {
-  "date": "2026-12-25",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Le tournage des scènes d'arène de L'Embrasement s'est déroulé à Hawaï, tandis qu'Atlanta a servi pour le Capitole."
- },
- {
-  "date": "2026-12-25",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Woody Harrelson incarne Haymitch Abernathy, le mentor du District 12."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : "
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : "
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : "
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucune image ne montre des décors réels en béton brutaliste."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucune proposition ne montre la couverture originale du livre."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : "
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : "
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Architecture brutaliste générique ne correspondant pas aux monuments réels de Noisy ou Ivry."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Hallucination IA ne représentant pas fidèlement les sites iconiques d'Ivry-sur-Seine."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Livre générique sans aucun lien visuel avec l'œuvre ou l'adaptation mentionnée."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Le réalisateur Gary Ross est absent de l'image."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : L'image montre un objet au lieu de la personne nommée (Katniss Everdeen)."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Représentation IA infidèle de l'architecture historique de Mussolini et des aigles impériaux."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Simple abeille sur une fleur, lien thématique beaucoup trop faible."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Activité récréative avec battes en mousse, lien thématique trop éloigné."
- },
- {
-  "date": "2026-12-25",
   "agent": "controle_medias",
   "type": "longue",
   "remarque": "plan sans image valable : Présence de texte incrusté et logo, interdit par le règlement."
@@ -1798,5 +1672,131 @@
   "agent": "controle_image",
   "type": "short",
   "remarque": "image rejetée : Présence explicite d'un logo moderne 'Carrefour' en grand, non conforme pour une illustration historique de Goldman."
+ },
+ {
+  "date": "2026-12-30",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Ernő Rubik effectue quelques rotations au hasard et mélange le cube."
+ },
+ {
+  "date": "2026-12-30",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Il constate alors qu'après le mélange, l'état résolu est extrêmement difficile à retrouver."
+ },
+ {
+  "date": "2026-12-30",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase faux → à retirer"
+ },
+ {
+  "date": "2026-12-30",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase faux → à retirer"
+ },
+ {
+  "date": "2026-12-30",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Il a fallu un mois entier à l'inventeur pour réussir à résoudre son propre casse-tête."
+ },
+ {
+  "date": "2026-12-30",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Le professeur manipule le mécanisme pendant un mois sans parvenir à aligner à nouveau les couleurs d'origine."
+ },
+ {
+  "date": "2026-12-30",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → L'inventeur a dû essayer différentes combinaisons pendant un mois avant de réussir à réaligner les couleurs d'origine."
+ },
+ {
+  "date": "2026-12-30",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Après avoir résolu son propre casse-tête, Ernő Rubik a déposé un brevet en Hongrie en 1975."
+ },
+ {
+  "date": "2026-12-30",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Plus de 100 millions de cubes ont été vendus dans le monde entre 1980 et 1982."
+ },
+ {
+  "date": "2026-12-30",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Commercialisé depuis Budapest, le cube s'est rapidement répandu sur toute la planète au cours des années 1980."
+ },
+ {
+  "date": "2026-12-30",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → En 2010, des scientifiques ont démontré que n'importe quelle position du Rubik's Cube peut être résolue en 20 mouvements maximum."
+ },
+ {
+  "date": "2026-12-30",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → En 1974, Ernő Rubik a conçu un prototype tridimensionnel pour résoudre un problème de mécanisme à pièces mobiles."
+ },
+ {
+  "date": "2026-12-30",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucune image ne montre Ernő Rubik en 1974."
+ },
+ {
+  "date": "2026-12-30",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Sculptures modernes au lieu du prototype original en bois."
+ },
+ {
+  "date": "2026-12-30",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : L'image montre une simple boîte en bois au lieu d'un prototype de casse-tête cubique."
+ },
+ {
+  "date": "2026-12-30",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : L'image montre une sculpture géante en ville au lieu d'un petit assemblage de blocs de bois."
+ },
+ {
+  "date": "2026-12-30",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : L'image montre du graffiti sur un mur de ruelle au lieu de l'application de peinture sur les faces d'un cube."
+ },
+ {
+  "date": "2026-12-30",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : L'objet représenté est une pièce mécanique circulaire en bois et non le mécanisme interne à trois axes d'un Rubik's Cube."
+ },
+ {
+  "date": "2026-12-30",
+  "agent": "controle_final_long",
+  "type": "longue",
+  "remarque": "Texte parasite d'appel à l'abonnement sur la capture 6"
+ },
+ {
+  "date": "2026-12-30",
+  "agent": "controle_final_long",
+  "type": "longue",
+  "remarque": "Filigrane d'auteur visible en bas à droite sur la capture 51"
+ },
+ {
+  "date": "2026-12-30",
+  "agent": "controle_miniature",
+  "type": "longue",
+  "remarque": "Gros plan inhabituel avec faces noires rendant le Rubik's cube moins immédiatement identifiable sur petit écran."
  }
 ]
