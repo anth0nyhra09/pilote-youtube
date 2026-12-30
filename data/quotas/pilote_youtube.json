@@ -1,10 +1,10 @@
 {
  "fenetre": "2026-12-30",
  "appels": {
-  "gemini-3.5-flash-lite": 11,
+  "gemini-3.5-flash-lite": 18,
   "gemini-3.5-flash": 16,
   "gemini-3-flash-preview": 5,
-  "gemini-2.5-flash-preview-tts": 4,
+  "gemini-2.5-flash-preview-tts": 5,
   "gemini-3.8-flash": 8,
   "groq:qwen/qwen3.8-27b": 1,
   "gemini-3.7-flash": 2,
