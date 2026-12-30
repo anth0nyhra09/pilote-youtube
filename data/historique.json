@@ -7056,7 +7056,6 @@
       "plan 19 (plans 19) : Gene Littler prepares to chip"
     ],
     "miniature": false,
-    "dossier_avance": "data/controle_claude/HI388m5HVEo",
     "publication": "2026-12-30T17:30:00Z",
     "vues": 0,
     "likes": 0,
@@ -7066,7 +7065,8 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-30T14:00+00:00"
+    "stats_le": "2026-12-30T14:00+00:00",
+    "en_ligne_verifie": true
   },
   {
     "type": "longue",
