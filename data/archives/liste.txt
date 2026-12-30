@@ -1,87 +1,51 @@
-R1 Emmental | Emmental → 6
-  R1.1 Swiss cheese cubes [File:Swiss cheese cubes.jpg]
-  R1.2 Ranflüh im Emmental, 1991 [File:Ranflüh im Emmental, 1991.jpg]
-  R1.3 Emmental slices [File:Emmental slices.jpg]
-  R1.4 Emmental Cheese 2holes [File:Emmental Cheese 2holes.jpg]
-  R1.5 Emmental 015 [File:Emmental 015.jpg]
-  R1.6 Emmental (fromage) 01 [File:Emmental (fromage) 01.jpg]
-R2 Emmental holes | Emmental → 2
-  R2.1 Emmental Cheese 2holes [File:Emmental Cheese 2holes.jpg]
-  R2.2 Wedge of Swedish Grevé cheese [File:Wedge of Swedish Grevé cheese.jpg]
-R3 Emmental (fromage) 01 | Emmental → 6
-  R3.1 Emmental (fromage) 04 [File:Emmental (fromage) 04.jpg]
-  R3.2 Emmental (fromage) 07 [File:Emmental (fromage) 07.jpg]
-  R3.3 Emmental (fromage) 01 [File:Emmental (fromage) 01.jpg]
-  R3.4 Emmental (fromage) 01 (cropped) [File:Emmental (fromage) 01 (cropped).jpg]
-  R3.5 Emmental (fromage) 02 [File:Emmental (fromage) 02.jpg]
-  R3.6 Emmental (fromage) 03 [File:Emmental (fromage) 03.jpg]
-R4 A slice of Emmental Cheese | Emmental → 1
-  R4.1 A slice of Emmental Cheese [File:A slice of Emmental Cheese.jpg]
-R5 Ranflüh im Emmental, 1991 | Emmental → 1
-  R5.1 Ranflüh im Emmental, 1991 [File:Ranflüh im Emmental, 1991.jpg]
-R6 Hay roll close up | Hay → 6
-  R6.1 Hay rolls Szalmabálák (28605385311) [File:Hay rolls Szalmabálák (28605385311).jpg]
-  R6.2 Hay roll close up [File:Hay roll close up.jpg]
-  R6.3 Hay roll [File:Hay roll.jpg]
-  R6.4 Hay roll - panoramio [File:Hay roll - panoramio.jpg]
-  R6.5 Hay roll 01 [File:Hay roll 01.JPG]
-  R6.6 Hay roll 02 [File:Hay roll 02.JPG]
-R7 Milking a cow into bucket | Milking → 6
-  R7.1 Milking a cow [File:Milking a cow.jpg]
-  R7.2 Milking a cow at The Barn, Columbus Zoo [File:Milking a cow at The Barn, Columbus Zoo - DPLA - e8b88f153a927de498f48fd8bf66f9ec.jpg]
-  R7.3 Milking a cow into bucket [File:Milking a cow into bucket.jpg]
-  R7.4 Milking a Dairy Cow [File:Milking a Dairy Cow (170a2501-d58d-1b9c-9064-62e0c269226b).jpg]
-  R7.5 Milking a Goat by Bernard Lens (II) [File:Milking a Goat by Bernard Lens (II).jpg]
-  R7.6 Milking a Goat by hand [File:Milking a Goat by hand.jpg]
-R8 Cow milking machine in action DSC04132 | milking → 6
-  R8.1 Cow milking machine in action DSC04132 [File:Cow milking machine in action DSC04132.jpg]
-  R8.2 Cow milking, near Mehsana, Gujarat, India [File:Cow milking, near Mehsana, Gujarat, India.jpg]
-  R8.3 Cow milking, rear view, near Mehsana, Gujarat, India [File:Cow milking, rear view, near Mehsana, Gujarat, India.jpg]
-  R8.4 Cow milking [File:Cow milking.jpg]
-  R8.5 Cow milking in Israel [File:Cow milking in Israel.jpg]
-  R8.6 Cow Milking Machine 04 [File:Cow Milking Machine 04.jpg]
-R9 A Maid Milking a Cow in a Barn | Milking → 6
-  R9.1 A Maid Milking a Cow in a Barn [File:Gerard ter Borch - A Maid Milking a Cow in a Barn - 83.PB.232 - J. Paul Getty Museum.jpg]
-  R9.2 A Maid Milking a Cow in a Barntitle QS:P1476,en:"A Maid Milking a Cow in a Barn"label QS:L [File:Gerard ter Borch (Dutch - A Maid Milking a Cow in a Barn - Google Art Project.jpg]
-  R9.3 A Maid Milking a Cow in a Barn, oil on panel painting by Gerard ter Borch, c. 1652-54, Get [File:Gerard ter Borch (II) "De Koestal".jpg]
-  R9.4 The Family of Preacher Reinier Halma in Langerak on the Lek [File:The Family of Preacher Reinier Halma in Langerak on the Lek (SM 2172).png]
-  R9.5 The Twelve Months [File:The Twelve Months (BM 1927,0614.60).jpg]
-  R9.6 Maids a-milking (11594790325) [File:Maids a-milking (11594790325).jpg]
-R11 Rubik Ernő | Rubik → 6
-  R11.1 ErnoRubik 02 [File:ErnoRubik 02.jpg]
-  R11.2 ErnoRubik 01 [File:ErnoRubik 01.jpg]
-  R11.3 Horthy István, Laborczfy Rezső és Rubik Ernő, 1941 [File:Horthy István, Laborczfy Rezső és Rubik Ernő, 1941.jpg]
-  R11.4 Rubik Ernő emléktáblája [File:Rubik Ernő emléktáblája.jpg]
-  R11.5 Rubik Ernő [File:Rubik Ernő.jpg]
-  R11.6 Beyond Rubik's Cube VIP opening at Liberty Science Center podium photo [File:Beyond Rubik's Cube VIP opening at Liberty Science Center podium photo.JPG]
-R12 Rubiks cube scrambled | Rubik → 6
-  R12.1 Rubiks cube by keqs [File:Rubiks cube by keqs.jpg]
-  R12.2 Rubiks Cube scrambled cubemeister com [File:Rubiks Cube scrambled cubemeister com.jpg]
-  R12.3 Rubik scrambled fridrish 14 [File:Rubik scrambled fridrish 14.jpg]
-  R12.4 Rubik scrambled petrus 08 [File:Rubik scrambled petrus 08.jpg]
-  R12.5 Rubik scrambled fridrish 12 [File:Rubik scrambled fridrish 12.jpg]
-  R12.6 Rubik scrambled fridrish 15 [File:Rubik scrambled fridrish 15.jpg]
-R13 Rubik's Cube wooden | Rubik → 0
-R14 Rubik's Cube 3x3 | Rubik → 6
-  R14.1 Rubik's Cube 3x3 [File:Rubik's Cube 3x3.jpg]
-  R14.2 Scrumbled Rubik's Cube [File:Scrumbled Rubik's Cube.jpg]
-  R14.3 Rubik's cube, variations 2×2×2 - 5×5×5 [File:Rubik's cube, variations 2×2×2 - 5×5×5.jpg]
-  R14.4 A dismantled modern Rubik's 3x3 [File:A dismantled modern Rubik's 3x3.jpg]
-  R14.5 Rubiks cube by keqs [File:Rubiks cube by keqs.jpg]
-  R14.6 Cubo Rubik 3x3 con centros intercambiados 02 [File:Cubo Rubik 3x3 con centros intercambiados 02.jpg]
-R15 Rubiks cube hands | Rubik → 6
-  R15.1 Rubiks cube and Cube21 [File:Rubiks cube and Cube21.jpg]
-  R15.2 Rubiks cube by keqs [File:Rubiks cube by keqs.jpg]
-  R15.3 Rubiks cube inside [File:Rubiks cube inside.JPG]
-  R15.4 Rubiks cube keychain [File:Rubiks cube keychain.jpg]
-  R15.5 Rubiks cube on beach 1 [File:Rubiks cube on beach 1.jpg]
-  R15.6 Rubiks cube winner gilliland 1982 worlds fair knoxville [File:Rubiks cube winner gilliland 1982 worlds fair knoxville.jpg]
-R16 Zauberwürfel | Zauberwürfel → 1
-  R16.1 Zauberwürfel [File:Zauberwürfel.jpg]
-R17 data center racks | data → 5
-  R17.1 Data center backup generators [File:Data center backup generators.jpg]
-  R17.2 Data center cooling tower [File:Data center cooling tower.jpg]
-  R17.3 Data center infrastructure in the United States [File:Data center infrastructure in the United States.jpg]
-  R17.4 Data center roof [File:Data center roof.jpg]
-  R17.5 Data centers in Ashburn [File:Data centers in Ashburn.jpg]
-R18 Championnat de France de Speedcubing Saverne | Speedcubing → 0
+R1 File:Rubik Ernő.jpg → 1
+  R1.1 Rubik Ernő [File:Rubik Ernő.jpg]
+R2 File:ErnoRubik 01.jpg → 1
+  R2.1 ErnoRubik 01 [File:ErnoRubik 01.jpg]
+R3 File:ErnoRubik 02.jpg → 1
+  R3.1 ErnoRubik 02 [File:ErnoRubik 02.jpg]
+R4 File:Rubiks cube by keqs.jpg → 1
+  R4.1 Rubiks cube by keqs [File:Rubiks cube by keqs.jpg]
+R5 File:Rubik's Cube 3x3.jpg → 1
+  R5.1 Rubik's Cube 3x3 [File:Rubik's Cube 3x3.jpg]
+R6 File:A dismantled modern Rubik's 3x3.jpg → 1
+  R6.1 A dismantled modern Rubik's 3x3 [File:A dismantled modern Rubik's 3x3.jpg]
+R7 File:Rubiks cube winner gilliland 1982 worlds fair knoxville.jpg → 1
+  R7.1 Rubiks cube winner gilliland 1982 worlds fair knoxville [File:Rubiks cube winner gilliland 1982 worlds fair knoxville.jpg]
+R8 File:Rubiks cube inside.JPG → 1
+  R8.1 Rubiks cube inside [File:Rubiks cube inside.JPG]
+R9 File:Rubik scrambled fridrish 14.jpg → 1
+  R9.1 Rubik scrambled fridrish 14 [File:Rubik scrambled fridrish 14.jpg]
+R10 File:Rubik scrambled petrus 08.jpg → 1
+  R10.1 Rubik scrambled petrus 08 [File:Rubik scrambled petrus 08.jpg]
+R11 File:Rubik's Cube (5330894695).jpg → 1
+  R11.1 Rubik's Cube (5330894695) [File:Rubik's Cube (5330894695).jpg]
+R12 File:Rubiks-cube in hand.jpg → 1
+  R12.1 Rubiks-cube in hand [File:Rubiks-cube in hand.jpg]
+R13 File:Rubik cube (345056969).jpg → 1
+  R13.1 Rubik cube (345056969) [File:Rubik cube (345056969).jpg]
+R14 File:Roboter zur Lösung Zauberwürfel (2019-11-28 Sp).jpg → 0
+R15 File:Racks Amravati Data Center.jpg → 1
+  R15.1 Racks Amravati Data Center [File:Racks Amravati Data Center.jpg]
+R16 File:Rear of rack at NERSC data center - closeup.jpg → 1
+  R16.1 Rear of rack at NERSC data center - closeup [File:Rear of rack at NERSC data center - closeup.jpg]
+R17 File:Championnat de France de Speedcubing 2024 • Saverne - 40.jpg → 1
+  R17.1 Championnat de France de Speedcubing 2024 • Saverne - 40 [File:Championnat de France de Speedcubing 2024 • Saverne - 40.jpg]
+R19 File:Emmental Cheese 2holes.jpg → 1
+  R19.1 Emmental Cheese 2holes [File:Emmental Cheese 2holes.jpg]
+R20 File:Emmental (fromage) 01.jpg → 1
+  R20.1 Emmental (fromage) 01 [File:Emmental (fromage) 01.jpg]
+R21 File:Emmental (fromage) 03.jpg → 1
+  R21.1 Emmental (fromage) 03 [File:Emmental (fromage) 03.jpg]
+R22 File:Ranflüh im Emmental, 1991.jpg → 1
+  R22.1 Ranflüh im Emmental, 1991 [File:Ranflüh im Emmental, 1991.jpg]
+R23 File:A slice of Emmental Cheese.jpg → 1
+  R23.1 A slice of Emmental Cheese [File:A slice of Emmental Cheese.jpg]
+R24 File:Hay roll close up.jpg → 1
+  R24.1 Hay roll close up [File:Hay roll close up.jpg]
+R25 File:Gerard ter Borch (Dutch - A Maid Milking a Cow in a Barn - Google Art Project.jpg → 1
+  R25.1 A Maid Milking a Cow in a Barntitle QS:P1476,en:"A Maid Milking a Cow in a Barn"label QS:L [File:Gerard ter Borch (Dutch - A Maid Milking a Cow in a Barn - Google Art Project.jpg]
+R26 File:Cow milking machine in action DSC04132.jpg → 1
+  R26.1 Cow milking machine in action DSC04132 [File:Cow milking machine in action DSC04132.jpg]
+R27 File:Milking a cow into bucket.jpg → 1
+  R27.1 Milking a cow into bucket [File:Milking a cow into bucket.jpg]
