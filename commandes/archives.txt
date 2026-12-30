@@ -1,20 +1,17 @@
 portrait: Emmental
-Emmentaler holes | Emmental
-Emmentaler cheese wheel | Emmental
-hay close-up | hay
-milking machine cow | milking
-milking bucket cow barn | milking
-Emmentaler cellar | Emmentaler
+Emmental | Emmental
+Emmental holes | Emmental
 paysage: Rubik's Cube
-Rubik's Cube 1980 | Rubik
-Ernő Rubik | Rubik
-Rubik's Cube wooden | Rubik
-Rubik's Cube mechanism | Rubik
-scrambled Rubik's Cube | Rubik
-hands solving Rubik's Cube | Rubik
-Rubik's Cube disassembled | Rubik
-Rubik's Cube patent | Rubik
-CubeStormer | CubeStormer
-Rubik's Cube solving robot | robot
-server room racks | server
-speedcubing competition | cub
+Rubik Ernő | Rubik
+1980-Rubik's-Cube | Rubik
+Rubiks cube scrambled | Rubik
+Rubiks cube keqs | Rubik
+Rubiks cube solved | Rubik
+Rubik's Cube 3x3 | Rubik
+Rubik's Cube core | Rubik
+MindCuber | MindCuber
+Lego Rubik robot | Rubik
+data center racks | data
+StackMat timer | StackMat
+Rubik championship competitors | Rubik
+US4378116 | US4378116
