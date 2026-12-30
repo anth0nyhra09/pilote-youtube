@@ -37,6 +37,16 @@ def test_texte_sain():
     assert faits.redites(sain) == []
 
 
+def test_meme_chiffre_redit_plus_loin():
+    """30/12, longue Rubik : la même réponse chiffrée dite deux fois, à cinq phrases d'écart."""
+    texte = ["La démonstration est formelle : n'importe quel cube mélangé peut être résolu en 20 mouvements de face maximum.",
+             "Le Nombre de Dieu est désormais connu : il est exactement de vingt.",
+             "La position appelée superflip demande le plus long chemin.",
+             "Les champions de vitesse continuent de repousser leurs limites.",
+             "En 2010, des scientifiques ont démontré que n'importe quelle position du cube peut être résolue en 20 mouvements maximum."]
+    assert "phrases 1 et 5 : même idée redite" in faits.redites(texte)
+
+
 def test_short_meme_chiffre_meme_tournure():
     azerty = ["Résultat, tu réalises près de 59 % des frappes avec la main gauche.",
               "En 2019, l'AFNOR a normalisé le BÉPO en même temps qu'un nouvel AZERTY.",

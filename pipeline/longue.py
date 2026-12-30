@@ -744,7 +744,8 @@ class PiloteLong(Pilote):
         # 17/12 (longue Peugeot 205 : 39 plans remontrés sur 86 alors que Commons a des centaines de 205) : les trous
         # étaient rejugés contre leur phrase, donc refusés une 2e fois. Ils demandent seulement une vue du sujet.
         remplissage = (f"« {sujet.get('sujet')} » — PLAN DE REMPLISSAGE, aucune phrase à illustrer : accepte toute photo "
-                       "authentique, nette et correcte qui montre ce sujet lui-même ; « aucun » si ce n'est pas lui")
+                       "authentique, nette et correcte qui montre ce sujet lui-même ; « aucun » si ce n'est pas lui ou si c'est "
+                       "une variante (autre forme, taille ou modèle)")
 
         def preparer(c: int, mes: list[dict], fichier_planche: str) -> None:
             etat[c] = {"mes": mes}

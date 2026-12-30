@@ -420,12 +420,16 @@ def redites(phrases: list[str], seuil: float = 0.55, partages: int = 3) -> list[
     freq = Counter(w for j in jeux for w in j)
     limite = max(3, 0.12 * len(jeux))
     rares = [{w for w in j if freq[w] <= limite} for j in jeux]
+    # 30/12 (longue Rubik : « résolu en 20 mouvements maximum » dit à la phrase 79 puis redit à la 84) : même chiffre
+    # (hors année) et 4 mots rares communs = la même idée, même si la tournure dilue le rapport
+    chiffres = [{v for v, _, _ in _nombres(p) if not re.fullmatch(r"(1\d|20)\d\d", str(v))} for p in phrases or []]
     out = []
     for a in range(len(rares)):
         for b in range(a + 1, len(rares)):
             commun = len(rares[a] & rares[b])
-            if commun >= partages and min(len(rares[a]), len(rares[b])) >= 3 \
-                    and commun / min(len(rares[a]), len(rares[b])) >= (min(seuil, 0.4) if b == a + 1 else seuil):
+            if (commun >= partages and min(len(rares[a]), len(rares[b])) >= 3
+                    and commun / min(len(rares[a]), len(rares[b])) >= (min(seuil, 0.4) if b == a + 1 else seuil)) \
+                    or (commun >= 4 and chiffres[a] & chiffres[b]):
                 out.append(f"phrases {a + 1} et {b + 1} : même idée redite")
     return out
 

@@ -275,6 +275,48 @@
       "regle": "Après un échec de fabrication ou un refus, relire le titre, le sujet et le script réellement produits : un « short forcer » peut avoir changé de sujet sans le dire.",
       "depuis": "2026-12-29",
       "source": "bilan Claude du 29/12"
+    },
+    {
+      "pour": "verificateur",
+      "regle": "Longue : « faux » pour une fonction prêtée à une personne sans source (« mathématicien à Stanford »), une estimation autre que celle de la source, une moyenne non écrite, une date au jour près absente, un détail d'ambiance inventé (« seul », « isolé »).",
+      "preuve": "30/12, longue Rubik : 300 millions pour 490, 17 coups « en moyenne », 17 mars 2014, Rokicki mathématicien.",
+      "depuis": "2026-12-30",
+      "source": "bilan Claude du 30/12"
+    },
+    {
+      "pour": "redacteur",
+      "regle": "Longue : aucune phrase d'ambiance ni conclusion qui redit une idée ; une méthode ou un choix (couleurs, couche par couche) n'est attribué à un inventeur que si la source le dit.",
+      "preuve": "30/12, longue Rubik : 19 phrases coupées sur 97.",
+      "depuis": "2026-12-30",
+      "source": "bilan Claude du 30/12"
+    },
+    {
+      "pour": "controle",
+      "regle": "Image : « aucun » pour une variante de l'objet du sujet (autre forme ou taille de casse-tête, autre modèle), un brevet d'une autre invention, une sculpture géante, un objet aux couleurs d'un drapeau, des compétiteurs non cités.",
+      "preuve": "30/12, longue Rubik : mégaminx, pyraminx, 4x4 à 11x11, brevet Nichols.",
+      "depuis": "2026-12-30",
+      "source": "bilan Claude du 30/12"
+    },
+    {
+      "pour": "documentaliste",
+      "regle": "Objet précis : requêtes d'images sur l'objet d'origine, son mécanisme, son inventeur et son époque, jamais ses variantes (4x4, mégaminx, cube miroir) sauf si la phrase les cite.",
+      "preuve": "30/12, longue Rubik.",
+      "depuis": "2026-12-30",
+      "source": "bilan Claude du 30/12"
+    },
+    {
+      "pour": "controle",
+      "regle": "Image d'un Short sur une propriété visible (les trous de l'emmental) : « aucun » si elle ne se voit pas (meule sans trou, autres fromages, panier de marché).",
+      "preuve": "30/12, Short emmental : 9 images remplacées sur 18.",
+      "depuis": "2026-12-30",
+      "source": "bilan Claude du 30/12"
+    },
+    {
+      "pour": "controle",
+      "regle": "Short écrit à la main (script_claude) : 120 à 135 mots, la voix lit environ 3,3 mots par seconde (111 mots = 34 s, sous les 35 s voulues).",
+      "preuve": "30/12, Short emmental.",
+      "depuis": "2026-12-30",
+      "source": "bilan Claude du 30/12"
     }
   ]
 }
