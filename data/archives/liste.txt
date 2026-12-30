@@ -1,3 +1,10 @@
-R1 Rubik's cube solving robot → 0
-R2 Zauberwürfel Roboter → 0
-R3 CubeStormer → 0
+R1 File:גבינת עין.jpg → 1
+  R1.1 גבינת עין [File:גבינת עין.jpg]
+R2 File:Affoltern-Emmental-Dairy.jpg → 1
+  R2.1 Affoltern-Emmental-Dairy [File:Affoltern-Emmental-Dairy.jpg]
+R3 File:Affoltern production of Emmentaler cheese 2019.jpg → 1
+  R3.1 Affoltern production of Emmentaler cheese 2019 [File:Affoltern production of Emmentaler cheese 2019.jpg]
+R4 File:Emmental (fromage) 07.jpg → 1
+  R4.1 Emmental (fromage) 07 [File:Emmental (fromage) 07.jpg]
+R5 File:Käse auf dem Viktualienmarkt München 01.jpg → 1
+  R5.1 Käse auf dem Viktualienmarkt München 01 [File:Käse auf dem Viktualienmarkt München 01.jpg]
