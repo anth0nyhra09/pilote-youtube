@@ -1,44 +1,54 @@
 {
  "fenetre": "2026-12-30",
  "appels": {
-  "gemini-3.5-flash-lite": 9,
-  "gemini-3.5-flash": 14,
+  "gemini-3.5-flash-lite": 11,
+  "gemini-3.5-flash": 16,
   "gemini-3-flash-preview": 5,
   "gemini-2.5-flash-preview-tts": 4,
-  "gemini-3.8-flash": 3
+  "gemini-3.8-flash": 8,
+  "groq:qwen/qwen3.8-27b": 1,
+  "gemini-3.7-flash": 2,
+  "gemini-4-hydrogen": 1
  },
  "epuises": [
   "groq:qwen/qwen3.8-27b",
-  "gemini-3.5-flash"
+  "gemini-3.5-flash",
+  "groq:openai/gpt-oss-120b",
+  "gemini-3.6-flash",
+  "gemini-flash-latest"
  ],
  "limites": {
-  "gemini-3.5-flash": 14,
+  "gemini-3.5-flash": 16,
   "gemini-3.6-flash": 8,
   "gemini-3-flash-preview": 5,
   "gemini-3.7-flash": 2,
   "gemini-3.8-flash": 3,
   "groq:openai/gpt-oss-120b": 1,
   "gemini-4-hydrogen": 7,
-  "groq:qwen/qwen3.8-27b": 3,
+  "groq:qwen/qwen3.8-27b": 1,
   "gemini-2.5-flash-preview-tts": 11,
   "gemini-flash-latest": 3
  },
  "muets": {
   "gemini-3.5-flash": "2026-12-29T08:25:17+00:00",
-  "gemini-3.8-flash": "2026-12-29T14:07:53+00:00",
-  "gemini-4-hydrogen": "2026-12-28T11:53:14+00:00",
+  "gemini-3.8-flash": "2026-12-30T12:37:32+00:00",
+  "gemini-4-hydrogen": "2026-12-30T12:47:32+00:00",
   "gemini-3-flash-preview": "2026-12-30T10:07:44+00:00",
-  "gemini-3.7-flash": "2026-12-29T14:13:34+00:00",
+  "gemini-3.7-flash": "2026-12-30T12:42:32+00:00",
   "gemini-3.6-flash": "2026-12-26T15:07:39+00:00",
   "gemini-flash-latest": "2026-12-27T09:33:14+00:00",
   "gemini-3.5-flash-lite": "2026-12-28T09:48:49+00:00",
   "gemini-3.1-flash-lite": "2026-12-28T11:14:56+00:00"
  },
  "epuises_a": {
-  "groq:qwen/qwen3.8-27b": "2026-12-30T08:16:42+00:00",
-  "gemini-3.5-flash": "2026-12-30T09:35:39+00:00"
+  "groq:qwen/qwen3.8-27b": "2026-12-30T12:16:40+00:00",
+  "gemini-3.5-flash": "2026-12-30T12:19:52+00:00",
+  "groq:openai/gpt-oss-120b": "2026-12-30T12:16:37+00:00",
+  "gemini-3.6-flash": "2026-12-30T12:42:32+00:00",
+  "gemini-flash-latest": "2026-12-30T12:48:28+00:00"
  },
  "limites_fenetre": {
-  "gemini-3.5-flash": "2026-12-30"
+  "gemini-3.5-flash": "2026-12-30",
+  "groq:qwen/qwen3.8-27b": "2026-12-30"
  }
 }

@@ -3,24 +3,6 @@
   "date": "2026-12-25",
   "agent": "controle_medias",
   "type": "longue",
-  "remarque": "plan sans image valable : Présence de texte incrusté et logo, interdit par le règlement."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Présence de célébrités vivantes, interdit par les consignes de sécurité."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Acteur célèbre vivant, interdit par les consignes de sécurité."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_medias",
-  "type": "longue",
   "remarque": "plan sans image valable : Acteur célèbre vivant, interdit par les consignes de sécurité."
  },
  {
@@ -1798,5 +1780,23 @@
   "agent": "controle_miniature",
   "type": "longue",
   "remarque": "Gros plan inhabituel avec faces noires rendant le Rubik's cube moins immédiatement identifiable sur petit écran."
+ },
+ {
+  "date": "2026-12-30",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Non, les souris n'ont rien à voir avec les trous de l'emmental."
+ },
+ {
+  "date": "2026-12-30",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → La traite mécanique moderne donne un lait plus propre avec moins de poussières de foin."
+ },
+ {
+  "date": "2026-12-30",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Lors de la traite des vaches, ces micro-particules s'infiltrent dans le lait."
  }
 ]
