@@ -1,61 +1,80 @@
-R1 Emmental | Emmental → 6
-  R1.1 Swiss cheese cubes
-  R1.2 Ranflüh im Emmental, 1991
-  R1.3 Emmental slices
-  R1.4 Emmental Cheese 2holes
-  R1.5 Emmental 015
-  R1.6 Emmental (fromage) 01
-R2 Emmental holes | Emmental → 2
-  R2.1 Emmental Cheese 2holes
-  R2.2 Wedge of Swedish Grevé cheese
-R4 Rubik Ernő | Rubik → 3
-  R4.1 Rubik Ernő-Kánya
-  R4.2 Rubik Ernő
-  R4.3 Rubik Ernő emléktáblája
-R5 1980-Rubik's-Cube | Rubik → 0
-R6 Rubiks cube scrambled | Rubik → 6
-  R6.1 Rubiks cube and Cube21
-  R6.2 Rubiks cube by keqs
-  R6.3 Rubiks cube inside
-  R6.4 Rubiks cube keychain
-  R6.5 Rubiks cube on beach 1
-  R6.6 Rubiks cube winner gilliland 1982 worlds fair knoxville
-R7 Rubiks cube keqs | Rubik → 6
-  R7.1 Rubiks cube and Cube21
-  R7.2 Rubiks cube by keqs
-  R7.3 Rubiks cube inside
-  R7.4 Rubiks cube keychain
-  R7.5 Rubiks cube on beach 1
-  R7.6 Rubiks cube winner gilliland 1982 worlds fair knoxville
-R8 Rubiks cube solved | Rubik → 6
-  R8.1 Rubiks cube and Cube21
-  R8.2 Rubiks cube by keqs
-  R8.3 Rubiks cube inside
-  R8.4 Rubiks cube keychain
-  R8.5 Rubiks cube on beach 1
-  R8.6 Rubiks cube winner gilliland 1982 worlds fair knoxville
-R9 Rubik's Cube 3x3 | Rubik → 6
-  R9.1 Rubik's Cube 3x3
-  R9.2 Scrumbled Rubik's Cube
-  R9.3 Rubik's cube, variations 2×2×2 - 5×5×5
-  R9.4 A dismantled modern Rubik's 3x3
-  R9.5 Rubiks cube by keqs
-  R9.6 Cubo Rubik 3x3 con centros intercambiados 02
-R10 Rubik's Cube core | Rubik → 2
-  R10.1 Brasilcubo
-  R10.2 Cubobrasil
-R11 MindCuber | MindCuber → 0
-R12 Lego Rubik robot | Rubik → 0
-R13 data center racks | data → 6
-  R13.1 Data Center Fish Eye View (noirlab-racks-155)
-  R13.2 Racks Amravati Data Center
-  R13.3 UPS Power Management Module, iDataPlex racks with network cabling in NERSC data center (2)
-  R13.4 Rear of rack at NERSC data center - closeup
-  R13.5 UPS Power Management Module, racks with network cabling in NERSC data center
-  R13.6 Duga-1 radar data center inside empty server racks 2018
-R14 StackMat timer | StackMat → 3
-  R14.1 StackMat@9.09
-  R14.2 Sport-Stacking
-  R14.3 Stackmatresized
-R15 Rubik championship competitors | Rubik → 0
-R16 US4378116 | US4378116 → 0
+R1 Emmental (fromage) 01 | Emmental → 6
+  R1.1 Emmental (fromage) 04
+  R1.2 Emmental (fromage) 07
+  R1.3 Emmental (fromage) 01
+  R1.4 Emmental (fromage) 01 (cropped)
+  R1.5 Emmental (fromage) 03
+  R1.6 Emmental (fromage) 05
+R2 Emmental 015 | Emmental → 1
+  R2.1 Emmental 015
+R3 A slice of Emmental Cheese | Emmental → 5
+  R3.1 Emmental slices
+  R3.2 Emmental (cheese) sliced
+  R3.3 A slice of Emmental Cheese
+  R3.4 Parmesan cheese slices with Emmental Cube
+  R3.5 Cheddar and Emmental
+R4 Ranflüh im Emmental, 1991 | Emmental → 1
+  R4.1 Ranflüh im Emmental, 1991
+R5 Cheese 33 bg 052406 | Cheese → 1
+  R5.1 Cheese 33 bg 052406
+R6 Hay roll close up | Hay → 2
+  R6.1 Hay roll close up
+  R6.2 Welcome Malia and Sasha banner (3194478980)
+R7 Milking a cow into bucket | Milking → 6
+  R7.1 Milking a cow into bucket
+  R7.2 A Maid Milking a Cow in a Barntitle QS:P1476,en:"A Maid Milking a Cow in a Barn"label QS:L
+  R7.3 Izba regionalna w Turtulu - skopek
+  R7.4 The Parcel Post Cow - Why Not?
+  R7.5 Cows in a stable; witches in the four corners label QS:Len,"Cows in a Stable; Witches in t
+  R7.6 Country Scene with Milkmaid and Children Playing with Armour: March and April
+R8 Cow milking machine in action DSC04132 | milking → 6
+  R8.1 Cow milking machine in action DSC04132
+  R8.2 Cow Milking Machine 04
+  R8.3 Wall painting: cow with calf and cow milking scene title QS:P1476,en:"Wall painting: cow w
+  R8.4 Wall painting: cow with calf and cow milking scene title QS:P1476,en:"Wall painting: cow w
+  R8.5 Wall painting: cow with calf and cow milking scene title QS:P1476,en:"Wall painting: cow w
+  R8.6 Wall painting: cow with calf and cow milking scene title QS:P1476,en:"Wall painting: cow w
+R9 A Maid Milking a Cow in a Barn | Milking → 6
+  R9.1 A Maid Milking a Cow in a Barn
+  R9.2 A Maid Milking a Cow in a Barntitle QS:P1476,en:"A Maid Milking a Cow in a Barn"label QS:L
+  R9.3 A Maid Milking a Cow in a Barn, oil on panel painting by Gerard ter Borch, c. 1652-54, Get
+  R9.4 The Family of Preacher Reinier Halma in Langerak on the Lek
+  R9.5 The Twelve Months
+  R9.6 Maids a-milking (11594790325)
+R11 Rubik kocka | Rubik → 6
+  R11.1 Rubik-kocka (2)
+  R11.2 3 rubik kocka elem
+  R11.3 Rubik-kocka
+  R11.4 Rubik kocka
+  R11.5 Rubik-kocka szobor, 2020 Százhalombatta
+  R11.6 Budapest, Graphisoft park, Rubik kocka, 2
+R12 Zauberwürfel | Zauberwürfel → 2
+  R12.1 Roboter zur Lösung Zauberwürfel (2019-11-28 Sp)
+  R12.2 Rubik's cube, CN II
+R13 Rubiks cube hands | Rubik → 6
+  R13.1 Rubiks-cube in hand
+  R13.2 Jeu de Rubik's cube dans les mains
+  R13.3 Rubik cube (345056969)
+  R13.4 Fun facts about Rubik’s Cube
+  R13.5 Great presidential puzzle2
+  R13.6 Anthony Brooks Performing a One-Handed Solve
+R14 Cubo de Rubik | Rubik → 6
+  R14.1 Rubiks cube by keqs
+  R14.2 Proyector con cubo de Rubik como base
+  R14.3 Cubo de Rubik resuelto con colores candy
+  R14.4 Cubo de Rubik resuelto con colores candy 8
+  R14.5 Cubo de Rubik no resuelto con colores candy
+  R14.6 Cubo de Rubik no resuelto con colores candy 6
+R15 Championnat de France de Speedcubing Saverne | Speedcubing → 6
+  R15.1 Championnat de France de Speedcubing 2024 • Saverne - 40
+  R15.2 Championnat de France de Speedcubing 2024 • Saverne - 19
+  R15.3 Championnat de France de Speedcubing 2024 • Saverne - 21
+  R15.4 Championnat de France de Speedcubing 2024 • Saverne - 09
+  R15.5 Championnat de France de Speedcubing 2024 • Saverne - 42
+  R15.6 Championnat de France de Speedcubing 2024 • Saverne - 07
+R16 StackMat@9.09 | StackMat → 5
+  R16.1 StackMat@9.09
+  R16.2 Sport-Stacking
+  R16.3 Stackmatresized
+  R16.4 Porträtt av Karl XV. Klädd i uniform med ordnar och värja. Paris 1861 - Nordiska Museet - 
+  R16.5 Porträtt av Karl XV. Klädd i uniform med ordnar och värja. Paris 1861 - Nordiska Museet - 
