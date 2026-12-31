@@ -7421,7 +7421,7 @@
     "type": "longue",
     "date": "2026-12-31",
     "heure": "09:16",
-    "statut": "fabriquee",
+    "statut": "reserve",
     "jour_utc": "2026-12-31",
     "pour": "2027-01-02",
     "format": "recit_documentaire",
@@ -7513,7 +7513,7 @@
     "hashtag": "#FaitsCachesNutella",
     "heure_prevue": "2027-01-02T16:30:00Z",
     "controle_claude": {
-      "etat": "en_attente",
+      "etat": "refuse",
       "motifs": [
         "croix gammee",
         "SS",
@@ -7521,11 +7521,12 @@
         "modèle lite utilisé (architecte) : relecture de Claude obligatoire"
       ],
       "dossier": "data/controle_claude/FP0_gzV1wqo",
-      "depuis": "2026-12-31T09:34:00Z"
+      "depuis": "2026-12-31T09:34:00Z",
+      "decide_le": "2026-12-31T14:35:16Z",
+      "note": "31/12 : longue Nutella (02/01). Phrases inventées ou répétées, miniature « Fait avec du pain » et photo d'un inconnu légendée « Pietro Ferrero ». Essayé : couper = 64 phrases sur 99, reste moins de 3 min ; texte à refaire (d31 c) : script vérifié forcé."
     },
     "miniature": true,
     "sous_titres": true,
-    "commentaire_en_attente": "Quelle est ta tartine préférée pour le petit-déjeuner au quotidien ?",
     "temps_s": 4719,
     "neurones": 5377,
     "appels_llm": 33,
@@ -7544,7 +7545,10 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2026-12-31T14:01+00:00"
+    "stats_le": "2026-12-31T14:01+00:00",
+    "verrouillee": true,
+    "a_supprimer": true,
+    "supprimee": "2026-12-31T14:35:16Z"
   },
   {
     "type": "short",
