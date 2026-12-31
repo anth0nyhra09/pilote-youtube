@@ -1,215 +1,5 @@
 [
  {
-  "date": "2026-12-25",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Image hors sujet montrant un chalet sous les étoiles au lieu du sol forestier avec rondins."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Image totalement hors sujet montrant un éléphant au lieu d'une personne devant un tronc géant."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Image hors sujet montrant un couturier ou dessinateur en atelier moderne."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Image hors sujet montrant un pompier dans une cage d'escalier métallique urbaine plutôt qu'en forêt."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Mains et doigts déformés sur le tronc."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Hors sujet : allée d'arbres fins sans forestier ni mesure visible."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Incohérence visuelle : le mètre ruban flotte sans fixation à gauche et la main est mal proportionnée."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "La capture 15 montre des champignons en gros plan, ce qui est totalement hors sujet pour conclure une vidéo consacrée au séquoia géant."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Trop de plans d'ambiance génériques en fin de vidéo (11, 13, 14) qui diluent le propos sur le General Sherman."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Trop de plans d'ambiance génériques en fin de vidéo (plans 10, 12 et 13)."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "La capture 4 est une illustration IA stylisée et non une vraie photo de séquoia."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "La capture 13 est un doublon exact de la capture 2 réutilisée telle quelle."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "La capture 14 est un doublon exact de la capture 12 réutilisée deux plans plus loin."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Image de mode moderne ne montrant pas le sujet (rivets) et n'étant pas une archive historique comme demandé."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Personne moderne qui pose et anachronisme flagrant ; ne montre pas l'usure d'une poche d'archive."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Anachronisme flagrant : boutique moderne dans un centre commercial pour illustrer l'année 1873."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre des boîtes d'emballage et non un jean ; le lien avec le sujet n'est pas évident."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre une personne moderne avec un badge, ce qui est hors sujet et anachronique pour illustrer des coutures qui se déchirent au XIXe siècle."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre une maquette d'architecture urbaine moderne au lieu du bâtiment historique de Levi Strauss en 1873."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Lien non évident : montre un bâtiment moderne au lieu des rivets mentionnés dans la question."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Anachronisme : montre l'étiquette rouge (Red Tab) créée en 1936 pour une scène se déroulant en 1871."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Lien non évident : des taches de peinture n'illustrent pas la solidité du pantalon demandée par la phrase."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Lien non évident : montre un bâtiment au lieu d'une poche qui se déchire."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Hors sujet : montre une couture décorative (Arcuate) mais aucun rivet alors que la phrase parle de leur fixation."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Hors sujet : montre une couture mais aucun rivet."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Images répétitives : les captures 5, 8 et 9 sont identiques. Les captures 6, 10, 11 et 12 sont identiques. La capture 13 est identique à la 7."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Trop d'images d'ambiance : la limite d'une image d'ambiance sur six est dépassée (4/13)."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Manque de pertinence visuelle : la vidéo traite des rivets (clous en métal), mais on ne voit presque que des coutures et des étiquettes modernes."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Rendu non professionnel dû au recyclage excessif des mêmes plans."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Anachronisme majeur en capture 7 : montre l'étiquette rouge (créée en 1936) pour illustrer l'année 1873."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Utilisation de jeans modernes avec taches de peinture (captures 2, 6, 12) pour illustrer le XIXe siècle."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "L'étiquette en captures 4 et 9 est moderne (tailles industrielles W/L) alors que le texte parle de l'origine historique."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Le sujet principal (les rivets) n'est jamais montré de près en photo réelle, seulement via un logo illustré."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Répétition abusive de seulement 5 images pour 13 plans, manque de professionnalisme."
- },
- {
-  "date": "2026-12-26",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → La tradition veut que le plus jeune enfant présent à l'assemblée se glisse sous la table."
- },
- {
   "date": "2026-12-26",
   "agent": "verificateur",
   "type": "longue",
@@ -1798,5 +1588,215 @@
   "agent": "controle_final",
   "type": "short",
   "remarque": "La capture 13 montre des rubans textiles colorés classiques au lieu du scratch utilisé par la NASA (hors sujet)."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Les fèves de cacao deviennent rares et chères, et les aliments restent rationnés."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → À Alba, le pâtissier Pietro Ferrero cherche un nouvel aliment pour lutter contre la sous-nutrition des enfants."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Les mères doivent couper le chocolat dur au couteau pour leurs enfants."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Ce pain dur au chocolat répond alors à la rareté des fèves de cacao."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Avec son frère Giovanni, il cherche à pallier la rareté des fèves de cacao."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → Au lendemain de la guerre, les circonstances économiques rendent les fèves de cacao rares et chères."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "verificateur",
+  "type": "longue",
+  "remarque": "phrase imprecis → En 1964, le chimiste Francesco Rivella remet au point la recette pour créer le Nutella."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : aucune image ne montre le mélange de la pâte"
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : vignette moderne non conforme à l'histoire de 1949"
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : pot d'olives vertes totalement hors sujet"
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : plantes et miel hors sujet pour la pâte"
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : images de repas et café non pertinentes"
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : personnage moderne poseur et bibliothèque hors sujet"
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Grains de café montrés au lieu de fèves de cacao."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucune image ne montre du chocolat fondu en écoulement."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Images hors sujet ne montrant pas de rayon de supermarché."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Les images b et c montrent du café, pas du cacao."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucune image ne montre de carte de rationnement italienne."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Fèves de café montrées au lieu de cacao ; c est anachronique."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucun bloc de chocolat brut ; c montre des cookies."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Tous les plans montrent du matériel informatique moderne (anachronisme)."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Plans déjà utilisés ou anachroniques (b)."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Texte illisible et déformé sur le document de rationnement (IA gibberish)."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Le support en ardoise noire est un code visuel de présentation culinaire moderne (anachronisme de style)."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Le visage et l'expression du personnage sont typiques d'une génération IA ratée, donnant un aspect 'clown' ou masque déformé peu naturel."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : Texte totalement incohérent et inventé sur les tickets de rationnement (IA gibberish)."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : L'objet représenté ressemble à un pain aux céréales ou une brioche plutôt qu'à un bloc de chocolat fondant."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_image",
+  "type": "longue",
+  "remarque": "image rejetée : La texture de l'objet coupé ressemble à du pain ou du gâteau (mie visible) au lieu d'une pâte de chocolat et noisettes dense."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_final_long",
+  "type": "longue",
+  "remarque": "Nombreuses métaphores visuelles interdites (engrenages, feu, justice, argent)."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_final_long",
+  "type": "longue",
+  "remarque": "Présence de plans identiques consécutifs (30, 34, 56)."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_final_long",
+  "type": "longue",
+  "remarque": "Lieux hors sujet (Venise, New York) et paysages génériques."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_final_long",
+  "type": "longue",
+  "remarque": "Anachronisme avec smartphone et usine désaffectée."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_final_long",
+  "type": "longue",
+  "remarque": "Texte parasite rouge sur la capture 6"
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_final_long",
+  "type": "longue",
+  "remarque": "Nombreuses répétitions d'images identiques déjà utilisées précédemment"
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_miniature",
+  "type": "longue",
+  "remarque": "Le sujet principal (Nutella) n'est pas visible ; l'image évoque un mystère historique sans lien visuel direct avec le produit ou la nourriture."
  }
 ]
