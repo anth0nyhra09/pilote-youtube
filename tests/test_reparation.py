@@ -43,6 +43,12 @@ for nom, qa in [("aucune capture désignée", {}), ("numéro inconnu", {"capture
     e = {"plans": [dict(p) for p in edl["plans"]]}
     verifie(f"{nom} : rien à réparer", reparation.reparer_short(e, temps, qa) is False and e == edl, e)
 
+# 31/12 (Short Velcro) : une seule image saine ne doit pas envahir toute la vidéo
+e = {"plans": [{"debut": 2.0 * i, "image": i} for i in range(12)]}
+avant = [dict(p) for p in e["plans"]]
+ok = reparation.reparer_short(e, [2.0 * i + 0.5 for i in range(12)], {"captures_fautives": list(range(2, 13))})
+verifie("une seule image saine : pas de réparation qui la recopie partout", ok is False and e["plans"] == avant, e)
+
 absurde = ("Faute d'orthographe manifeste dans le sous-titre de la première image : 'LE SECRET D'INCEPTION' au lieu de "
            "'D'INCEPTION'.")
 qa = reparation.nettoyer({"publier": False, "problemes": [absurde]})

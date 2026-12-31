@@ -4,6 +4,7 @@ Aucun appel réseau ici."""
 from __future__ import annotations
 
 import re
+from collections import Counter
 
 _FAUTE = re.compile(r"(?:^|[\s(:])['«\"]\s*(.+?)\s*['»\"] au lieu de ['«\"]\s*(.+?)\s*['»\"](?=[\s.,;:)]|$)")
 
@@ -46,10 +47,11 @@ def _remplacer(plans: list[dict], mauvaises: set, cle: str, champs: tuple[str, .
     if not mauvaises or not saines:
         return False
     reserve, k = list(saines.values()), 0
-    for i, p in enumerate(plans):
+    essai = [dict(p) for p in plans]
+    for i, p in enumerate(essai):
         if p[cle] not in mauvaises:
             continue
-        voisines = {plans[j][cle] for j in (i - 1, i + 1) if 0 <= j < len(plans)}
+        voisines = {essai[j][cle] for j in (i - 1, i + 1) if 0 <= j < len(essai)}
         ordre = reserve[k % len(reserve):] + reserve[:k % len(reserve)]
         choix = next((s for s in ordre if s[cle] not in voisines), ordre[0])
         genre = p.get("est_video")
@@ -57,6 +59,13 @@ def _remplacer(plans: list[dict], mauvaises: set, cle: str, champs: tuple[str, .
         if "est_video" in champs and bool(genre) != bool(p["est_video"]):  # « fixe » n'existe que pour une vidéo
             p["mouvement"] = "fixe" if p["est_video"] else "lent_avant"
         k += 1
+    # 31/12 (Short Velcro : la seule image saine recopiée sur les 12 plans, note 3 → 1/10) : une réparation qui met la
+    # même image sur plus d'un tiers des plans est pire que le défaut ; on garde la vidéo telle quelle (retouche ensuite)
+    avant, apres = (max(Counter(str(p[cle]) for p in x).values()) for x in (plans, essai))
+    if apres > max(2, len(plans) // 3, avant):
+        return False
+    for p, neuf in zip(plans, essai):
+        p.update(neuf)
     return True
 
 
