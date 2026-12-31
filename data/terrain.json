@@ -3,72 +3,6 @@
   "date": "2026-12-26",
   "agent": "controle_image",
   "type": "longue",
-  "remarque": "image rejetée : Anachronisme : présence de la Tour Eiffel et d'une ville moderne en arrière-plan."
- },
- {
-  "date": "2026-12-26",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Anachronisme : rue moderne avec drapeaux et bâtiments récents."
- },
- {
-  "date": "2026-12-26",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Anachronisme : scènes de manifestations et rues commerçantes modernes."
- },
- {
-  "date": "2026-12-26",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Anachronisme : paysages de rues urbaines contemporaines."
- },
- {
-  "date": "2026-12-26",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Présence d'un logo de groupe musical moderne interdit."
- },
- {
-  "date": "2026-12-26",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Forme fantaisie peu représentative du sujet documentaire."
- },
- {
-  "date": "2026-12-26",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : L'image d'un gâteau ne représente pas l'Église catholique mentionnée."
- },
- {
-  "date": "2026-12-26",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Collage composé de plusieurs vignettes miniatures inexploitable en vidéo."
- },
- {
-  "date": "2026-12-26",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Présence de gratte-ciel modernes et véhicules contemporains en arrière-plan."
- },
- {
-  "date": "2026-12-26",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Planche contact montrant une mosaïque de plusieurs visuels différents."
- },
- {
-  "date": "2026-12-26",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : Passants et éléments urbains contemporains sous une structure moderne."
- },
- {
-  "date": "2026-12-26",
-  "agent": "controle_image",
-  "type": "longue",
   "remarque": "image rejetée : Assemblage composite de multiples photos et vignettes."
  },
  {
@@ -1798,5 +1732,71 @@
   "agent": "controle_final",
   "type": "short",
   "remarque": "Manque total d'illustration des éléments clés : microscope, tisseur de Lyon, brevet de 1951, et surtout la NASA/missions Apollo sur le plan 11."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Produits Nutella modernes anachroniques pour illustrer la Supercrema historique."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucune image ne montre l'action d'étaler la crème au couteau."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Chocolat générique, crêpe peu claire ou vidéo spatiale trop spécifique."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Dattes hors sujet, installation artistique ou vidéo spatiale trop spécifique."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Beurre, canard en plastique ou variante biscuits à rejeter."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucune image ne montre le produit Nutella de façon identifiable."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucun visuel ne montre clairement du produit Nutella"
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Aucune image ne présente le produit Nutella correctement"
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Chien nommé Nutella et gâteaux sans pot visible"
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Plateau de desserts sans présentation évidente du Nutella"
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_medias",
+  "type": "longue",
+  "remarque": "plan sans image valable : Pancakes aux fraises et pot de beurre de cacahuète"
  }
 ]
