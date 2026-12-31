@@ -403,4 +403,4 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 
 ## 31/12/2026 (16 h 15) — Contrôle : Short du 01/01 et longue du 02/01
 - 1er contrôle : Short Velcro : corrigée (plan B « lite » : dates et marque fausses → texte vérifié sur 2 sources, `short forcer` ; puis une seule image sur 12 plans → 11 photos `File:`, et `reparation.py` ne recopie plus une image sur plus d'un tiers des plans, test).
-- 1er contrôle : longue Nutella : corrigée (phrases inventées et répétées, miniature fausse, inconnu légendé Ferrero → refusée, refaite avec `script_claude` vérifié, à relire avant samedi ; 5 leçons au carnet).
+- 1er contrôle : longue Nutella : corrigée (texte inventé → refait avec `script_claude` ; puis images au hasard (Commons saturé) → 44 plans replacés, miniature Artemis, validée pour samedi ; `repartir_reserve` suit les noms propres, images verticales entières en retouche, tests ; 7 leçons).
