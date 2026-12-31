@@ -7723,22 +7723,21 @@
         "Voilà comment un manque de cacao a mené jusqu'à un pot qui flotte près de la Lune. Le prochain objet de votre placard cache peut-être une histoire du même genre. Et vous, le Nutella, c'est sur une tartine ou à la cuillère ?"
       ]
     },
-    "video_id": "zHt_3DMrB0k",
-    "url": "https://youtu.be/zHt_3DMrB0k",
+    "video_id": "c13u4VskbMM",
+    "url": "https://youtu.be/c13u4VskbMM",
     "hashtag": "#FaitsCachesNutella",
     "heure_prevue": "2027-01-02T16:30:00Z",
     "controle_claude": {
       "etat": "en_attente",
       "motifs": [
-        "plan B (modèles légers) : relecture de Claude obligatoire",
-        "texte fourni par Claude : relecture"
+        "vidéo retouchée : nouvelle relecture obligatoire"
       ],
-      "dossier": "data/controle_claude/zHt_3DMrB0k",
-      "depuis": "2026-12-31T15:49:28Z"
+      "dossier": "data/controle_claude/c13u4VskbMM",
+      "depuis": "2026-12-31T16:17:23Z"
     },
     "miniature": true,
     "sous_titres": true,
-    "commentaire_en_attente": "Quel est ton premier souvenir d'enfance associé à ce pot de pâte à tartiner ?\n\nCrédits d'archives (Wikimedia Commons) :\n- Woman with Nutella - Souq Waqif - Doha - Qatar (33804085443) — Adam Jones from Kelowna, BC, Canada (CC BY-SA 2.0), Wikimedia Commons\n- Crêpes con la Nutella — Dawid Skalec (CC BY-SA 3.0), Wikimedia Commons\n- Nutella donut (25984979825) — www.snack-nieuws.nl (CC BY 2.0), Wikimedia Commons\n- MAD OVER NUTELLA — Raginianand (CC BY-SA 4.0), Wikimedia Commons\n- Mandrem, Nutella, Goa — Vyacheslav Argenberg (CC BY 4.0), Wikimedia Commons\n- Pop Nutella (5639103918) — Sunny Ripert from Paris, France (CC BY-SA 2.0), Wikimedia Commons\n- Crepe with nutella and fruits — Leen Karajeh (CC BY-SA 4.0), Wikimedia Commons\n- Nutella Almond Milkshake - Home - Chandigarh - India - 0007 — Yuvraj Singh 97 (CC BY-SA 4.0), Wikimedia Commons\n- Paris Crêpes 001 — Janericloebe (Public domain), Wikimedia Commons\n- Nutella Café — Agentakt (CC BY-SA 4.0), Wikimedia Commons\n- Nutella cases in Milano — Syced (CC0), Wikimedia Commons\n- Nutella cream macarons (3086022566) — Joy (CC BY 2.0), Wikimedia Commons\n- Nutella croissant - Trading Post Coffee Roasters 2026-07-27 — Andy Li (CC0), Wikimedia Commons\n- Nutella Focaccia! What.... (5723571675) — Christine Zenino from Chicago, US (CC BY 2.0), Wikimedia Commons\n- Nutella food truck — Wilfredo Rodríguez (Wilfredor) (CC BY-SA 4.0), Wikimedia Commons\n- Nutella made in Italy - printed on shop bag — User:Pava (CC BY-SA 3.0 it), Wikimedia Commons\n- Nutella on toast (6278920981) — Andres Rodriguez from Salt Lake City, United States of America (CC BY 2.0), Wikimedia Commons\n- Nutella in Artemis 2 (00m11s0) — NASA (Public domain), Wikimedia Commons\n- Window of the Nutella Cafe Chicago (52038860171) — Chris Rycroft from Cambridge, Massachusetts, United States (CC BY 2.0), Wikimedia Commons\n- Nutella Wafel - David's Gelato Café 2024-12-01 — Andy Li (CC0), Wikimedia Commons\n- Para eventos empresariales o familiares deliciosos desayunos a la… — Martin Vandinho (CC BY-SA 4.0), Wikimedia Commons\n- POR Porto Rua Flores 01 — -wuppertaler (CC BY-SA 4.0), Wikimedia Commons\n- SatchmoFest 2010 Food Vendors Banana Nutella Crepe — Infrogmation of New Orleans (CC BY-SA 3.0), Wikimedia Commons\n- Nutella jars with \"brasil\" labels at a Carrefour, São Paulo — Wilfredo Rodríguez (Wilfredor) (CC0), Wikimedia Commons\n- Gaufre au nutella — Marianne Casamance (CC BY-SA 4.0), Wikimedia Commons\n- Cornetto alla Nutella — Brodolò1 (CC0), Wikimedia Commons\n- Американски палачинки со нутела и плазма — Petrushovska Sanja (CC BY-SA 4.0), Wikimedia Commons",
+    "commentaire_en_attente": "Quel est ton premier souvenir d'enfance associé à ce pot de pâte à tartiner ?\n\nCrédits d'archives (Wikimedia Commons) :\n- Crêpes con la Nutella — Dawid Skalec (CC BY-SA 3.0), Wikimedia Commons\n- Nutella cases in Milano — Syced (CC0), Wikimedia Commons\n- Nutella on toast (6278920981) — Andres Rodriguez from Salt Lake City, United States of America (CC BY 2.0), Wikimedia Commons\n- Nutella jars with \"brasil\" labels at a Carrefour, São Paulo — Wilfredo Rodríguez (Wilfredor) (CC0), Wikimedia Commons\n\nCrédits d'archives (Wikimedia Commons) :\n- Statue of Liberty, NY — William Warby (CC BY 2.0), Wikimedia Commons\n- Tour eiffel at sunrise from the trocadero — Tristan Nitot (CC BY-SA 3.0), Wikimedia Commons\n- Gelsenkirchen 001 — Rutger van der Maar (CC BY 2.0), Wikimedia Commons\n- Para eventos empresariales o familiares deliciosos desayunos a la… — Martin Vandinho (CC BY-SA 4.0), Wikimedia Commons\n- VILLERS ECALLES (2) — WCOMFR Mireille GRUMBERG (CC BY-SA 4.0), Wikimedia Commons\n- Row of Nutella Jars on a French Café Counter in New York City — Wiki.cullin (CC0), Wikimedia Commons\n- Window of the Nutella Cafe Chicago (52038860171) — Chris Rycroft from Cambridge, Massachusetts, United States (CC BY 2.0), Wikimedia Commons",
     "temps_s": 3490,
     "neurones": 172,
     "appels_llm": 18,
@@ -7748,6 +7747,55 @@
       "gemini-3.5-flash-lite": 7,
       "gemini-3.6-flash": 3,
       "gemini-3.8-flash": 1
-    }
+    },
+    "retouchee_de": "zHt_3DMrB0k",
+    "video_origine": "zHt_3DMrB0k",
+    "retouches": [
+      "plan 1 (plans 1) : File:Nutella in Artemis 2 (00m12s0).png",
+      "plan 2 (plans 2) : File:Nutella in Artemis 2 (00m13s2).png",
+      "plan 3 (plans 3) : File:Nutella in Artemis 2 (00m11s0).png",
+      "plan 4 (plans 4) : File:Cocoa beans in Guadeloupe.jpg",
+      "plan 5 (plans 5) : File:Cocoa beans in cocoa pod at El Trapiche, Costa Rica.jpg",
+      "plan 9 (plans 9) : File:Piazza Michele Ferrero Alba Piedmont. כיכר מישל פררו אלבה פימונטה.jpg",
+      "plan 10 (plans 10) : File:Alba (CN) - piazza Michele Ferrero.jpg",
+      "plan 11 (plans 11) : File:Cocoa beans on a dryer.jpg",
+      "plan 12 (plans 12) : File:Fermented cocoa beans.png",
+      "plan 13 (plans 13) : plan:7",
+      "plan 14 (plans 14) : File:Hazelnuts without shell.jpg",
+      "plan 15 (plans 15) : File:Abelás en Celanova - Galiza.jpg",
+      "plan 16 (plans 16) : File:Hazelnuts.jpg",
+      "plan 17 (plans 17) : File:Torino - Piazza Castello (24269304747).jpg",
+      "plan 18 (plans 18) : File:Napoleon I of France by Andrea Appiani.jpg",
+      "plan 19 (plans 19) : File:Torino Piazza Castello 21.jpg",
+      "plan 20 (plans 20) : File:Cremino Fiat 02.jpg",
+      "plan 21 (plans 21) : File:Camion Giandujot.jpg",
+      "plan 22 (plans 22) : File:Gianduiotto e cremino Pernigotti.jpg",
+      "plan 23 (plans 23) : File:Gianduja.jpg",
+      "plan 26 (plans 26) : File:Melted chocolate (6547776815).jpg",
+      "plan 28 (plans 28) : plan:2",
+      "plan 29 (plans 29) : plan:1",
+      "plan 30 (plans 30) : File:Alba (CN) - piazza Michele Ferrero - targa nome strada.jpg",
+      "plan 31 (plans 31) : plan:41",
+      "plan 32 (plans 32) : File:Hazelnuts (Corylus avellana) - whole with kernels.jpg",
+      "plan 33 (plans 33) : File:Camion Giandujot.jpg",
+      "plan 34 (plans 34) : File:Brandenburger Tor Berlin-Mitte.jpg",
+      "plan 35 (plans 35) : File:Paris - The Eiffel Tower in spring - 2307.jpg",
+      "plan 37 (plans 37) : File:Hazelnuts (Corylus avellana).jpg",
+      "plan 38 (plans 38) : File:Sugar on a blue plate (close up).jpg",
+      "plan 39 (plans 39) : File:Elaeis guineensis oil palm fruit Portoviejo Ecuador.jpg",
+      "plan 40 (plans 40) : plan:16",
+      "plan 41 (plans 41) : File:Milk powder.jpg",
+      "plan 43 (plans 43) : plan:14",
+      "plan 46 (plans 46) : File:Main Street, Lithgow, NSW, 2026, 06.jpg",
+      "plan 47 (plans 47) : File:Statue of Liberty, NY.jpg",
+      "plan 48 (plans 48) : File:Tour eiffel at sunrise from the trocadero.jpg",
+      "plan 49 (plans 49) : File:Gelsenkirchen 001.jpg",
+      "plan 50 (plans 50) : plan:48",
+      "plan 52 (plans 52) : File:VILLERS ECALLES (2).jpg",
+      "plan 53 (plans 53) : plan:21",
+      "plan 54 (plans 54) : plan:41",
+      "plan 55 (plans 55) : plan:46"
+    ],
+    "dossier_avance": "data/controle_claude/c13u4VskbMM"
   }
 ]
