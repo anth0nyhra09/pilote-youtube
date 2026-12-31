@@ -1,2 +1,2 @@
 controle-claude
-2026-12-30 16h30 : valider la longue et le Short du 31/12
+2026-12-31 15h02 : refuser le Short Velcro (01/01), refait avec un texte vérifié
