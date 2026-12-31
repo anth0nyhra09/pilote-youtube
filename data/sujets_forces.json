@@ -1,19 +1,127 @@
 {
   "longue": {
-    "jusqu_au": "2026-12-26",
-    "sujet": "Galette des rois",
+    "jusqu_au": "2027-01-02",
+    "sujet": "Nutella",
     "format": "recit_documentaire",
     "theme": "aliments du quotidien",
-    "wiki": "Galette des Rois",
-    "angle": "Qui a caché une fève dans la galette ? De la fête romaine aux fèves de porcelaine, les coulisses d'un gâteau de saison",
-    "signal": "galette des rois (≈ 34 900 recherches/mois, vidIQ 25/12), pic de début janvier",
-    "titre_provisoire": "Galette des rois : pourquoi y cache-t-on une fève ?",
-    "wiki_liees": [
-      "Épiphanie",
-      "Saturnales",
-      "Fabophilie",
-      "Frangipane"
-    ]
+    "wiki": "Nutella",
+    "angle": "Née d'une pénurie de cacao, la pâte à tartiner a fini par flotter dans la capsule d'Artemis II",
+    "signal": "31/12 : longue Nutella refusée (phrases inventées), texte vérifié par Claude (nutella.com, Wikipedia, Europe 1, presse)",
+    "titre_provisoire": "Nutella : d'une pénurie de cacao à un voyage près de la Lune",
+    "script_claude": {
+      "titre_travail": "Nutella, de la pénurie à l'espace",
+      "titre_youtube": "Nutella : né d'un manque de cacao, il a fini près de la Lune",
+      "description_youtube": "En 2026, un pot de Nutella flotte dans la capsule d'Artemis II. Pourtant, cette pâte est née d'un manque : en 1946, à Alba, le cacao est rare et Pietro Ferrero mise sur les noisettes du Piémont. Du bloc qu'on tranchait à la Supercrema puis au pot, voici son histoire.\n\nSources : nutella.com, ferrero.com, Wikipedia, Europe 1, Gambero Rosso.",
+      "promesse": "Comment une pâte née d'une pénurie de cacao s'est retrouvée dans une capsule spatiale",
+      "epoque_lieu": "Italie (Alba, Piémont) de 1946 à 1964, puis le monde jusqu'en 2026",
+      "mots_cles_seo": [
+        "histoire du Nutella",
+        "origine du Nutella",
+        "Nutella Artemis",
+        "Ferrero",
+        "Supercrema"
+      ],
+      "chapitres": [
+        {
+          "titre": "Un pot près de la Lune",
+          "ambiance": "mysterieux"
+        },
+        {
+          "titre": "Une Italie sans cacao",
+          "ambiance": "melancolique"
+        },
+        {
+          "titre": "Le bloc à trancher",
+          "ambiance": "calme"
+        },
+        {
+          "titre": "De la tranche au pot",
+          "ambiance": "dynamique"
+        },
+        {
+          "titre": "Ce qu'il y a dedans",
+          "ambiance": "mysterieux"
+        },
+        {
+          "titre": "Un empire de noisettes",
+          "ambiance": "epique"
+        },
+        {
+          "titre": "Du manque au mythe",
+          "ambiance": "joyeux"
+        }
+      ],
+      "textes": [
+        [
+          "En avril 2026, pendant la mission Artemis II, un pot de Nutella traverse la capsule en flottant.",
+          "La scène passe en direct sur la retransmission de la NASA.",
+          "Pourtant, cette pâte est née d'un manque : le manque de cacao.",
+          "Et au tout début, c'était un bloc qu'on coupait en tranches.",
+          "Je suis le Gardien des Faits Cachés, et je remonte le fil de ce pot."
+        ],
+        [
+          "L'histoire commence à Alba, une petite ville du Piémont.",
+          "C'est là que l'entreprise Ferrero démarre son aventure, en 1946.",
+          "La guerre vient de finir, et le cacao est devenu extrêmement rare.",
+          "Le rationnement d'après-guerre pèse encore sur les provisions.",
+          "Le pâtissier Pietro Ferrero cherche une douceur qui demande peu de cacao.",
+          "Sa région lui offre une solution : les noisettes du Piémont.",
+          "À Turin, le mariage du chocolat et de la noisette avait déjà un passé.",
+          "On raconte que le blocus de Napoléon y avait poussé les chocolatiers vers ce mélange.",
+          "Les spécialistes débattent encore de cette version."
+        ],
+        [
+          "En 1946, Pietro Ferrero lance le Giandujot.",
+          "Ce n'est pas un pot, mais un bloc de pâte à la noisette, avec un peu de cacao.",
+          "Son nom vient de Gianduja, un personnage du carnaval de Turin.",
+          "Pour le manger, on en coupe des tranches au couteau.",
+          "Les tranches se posent ensuite sur du pain."
+        ],
+        [
+          "Une anecdote raconte qu'un été brûlant aurait fait fondre les blocs.",
+          "Mais les dates officielles retiennent 1951 pour la version à tartiner.",
+          "Cette année-là, le Giandujot devient une crème, baptisée Supercrema.",
+          "Le couteau qui servait à trancher le bloc sert désormais à étaler.",
+          "En 1963, Michele Ferrero, le fils de Pietro, reprend la recette.",
+          "Il choisit aussi un nouveau nom : Nutella.",
+          "« Nut » veut dire noisette en anglais, et « ella » est une terminaison douce, à l'italienne.",
+          "Le 20 avril 1964, le premier pot sort de l'usine d'Alba.",
+          "L'année suivante, la pâte arrive en Allemagne.",
+          "En 1966, c'est au tour de la France."
+        ],
+        [
+          "La noisette est la vedette du pot, mais pas son ingrédient principal.",
+          "La recette contient 13 % de noisettes et 7,4 % de cacao maigre.",
+          "Le sucre, lui, représente à lui seul plus de la moitié du pot.",
+          "L'autre grand ingrédient, c'est l'huile de palme.",
+          "En novembre 2017, la recette change légèrement.",
+          "Elle reçoit un peu plus de sucre et de lait écrémé en poudre.",
+          "Des consommateurs le remarquent, et le débat s'enflamme.",
+          "Quelques années plus tôt, en 2012, la marque avait déjà dû répondre devant la justice.",
+          "Aux États-Unis, on lui reprochait de présenter sa pâte comme un produit bon pour la santé.",
+          "Ferrero a conclu un accord et accepté de verser 3 millions de dollars."
+        ],
+        [
+          "En 1978, Ferrero ouvre près de Sydney sa première usine hors d'Europe.",
+          "En 1983, le Nutella débarque aux États-Unis.",
+          "En 1996, la marque fête à Paris ses trente ans de présence en France.",
+          "En 2005, à Gelsenkirchen, en Allemagne, 27 854 personnes prennent un petit-déjeuner géant avec du Nutella.",
+          "Le livre Guinness l'enregistre comme le plus grand petit-déjeuner continental.",
+          "En 2007, une blogueuse, Sara Rosso, lance la journée mondiale du Nutella, le 5 février.",
+          "En 2013, la production mondiale tourne autour de 350 000 tonnes.",
+          "La plus grande usine de Nutella au monde se trouve en Normandie, à Villers-Écalles.",
+          "En 2019, elle produisait environ 600 000 pots par jour.",
+          "En 2014, pour les cinquante ans de la pâte, l'Italie lui consacre même un timbre.",
+          "En 2017, un premier restaurant Nutella ouvre ses portes à Chicago.",
+          "Et en 2024, la célèbre pâte a soufflé ses soixante bougies."
+        ],
+        [
+          "Voilà comment un manque de cacao a mené jusqu'à un pot qui flotte près de la Lune.",
+          "Le prochain objet de votre placard cache peut-être une histoire du même genre.",
+          "Et vous, le Nutella, c'est sur une tartine ou à la cuillère ?"
+        ]
+      ]
+    }
   },
   "short": {
     "jusqu_au": "2027-01-01",
