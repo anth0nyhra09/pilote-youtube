@@ -1,103 +1,42 @@
-R1 Nutella in Artemis 2 | Nutella → 6
-  R1.1 Nutella in Artemis 2 (00m11s0) [File:Nutella in Artemis 2 (00m11s0).png]
-  R1.2 Nutella in Artemis 2 (00m12s0) [File:Nutella in Artemis 2 (00m12s0).png]
-  R1.3 Nutella in Artemis 2 (00m13s2) [File:Nutella in Artemis 2 (00m13s2).png]
-  R1.4 Nutella in Artemis 2 (00m14s6) [File:Nutella in Artemis 2 (00m14s6).png]
-  R1.5 Nutella in Artemis 2 (00m14s2) [File:Nutella in Artemis 2 (00m14s2).png]
-  R1.6 Nutella in Artemis 2 (00m14s4) [File:Nutella in Artemis 2 (00m14s4).png]
-R2 cocoa beans | cocoa → 6
-  R2.1 Cocoa beans in cocoa pod at El Trapiche, Costa Rica [File:Cocoa beans in cocoa pod at El Trapiche, Costa Rica.jpg]
-  R2.2 Cocoa beans slightly fermented [File:Cocoa beans slightly fermented.png]
-  R2.3 Cocoa beans in Guadeloupe [File:Cocoa beans in Guadeloupe.jpg]
-  R2.4 Fermented cocoa beans [File:Fermented cocoa beans.png]
-  R2.5 Unfermented cocoa beans [File:Unfermented cocoa beans.png]
-  R2.6 Cocoa beans on a dryer [File:Cocoa beans on a dryer.jpg]
-R3 Alba Piemonte panorama | Alba → 0
-R4 Ferrero Alba | Ferrero → 5
-  R4.1 Alba (CN) - piazza Michele Ferrero - targa nome strada [File:Alba (CN) - piazza Michele Ferrero - targa nome strada.jpg]
-  R4.2 Piazza Michele Ferrero Alba Piedmont. כיכר מישל פררו אלבה פימונטה [File:Piazza Michele Ferrero Alba Piedmont. כיכר מישל פררו אלבה פימונטה.jpg]
-  R4.3 Alba (CN) - piazza Michele Ferrero [File:Alba (CN) - piazza Michele Ferrero.jpg]
-  R4.4 Dettaglio Alba piazza Savona [File:Dettaglio Alba piazza Savona.JPG]
-  R4.5 Laboratorio Ferrero [File:Laboratorio Ferrero.jpeg]
-R5 hazelnuts | hazelnut → 6
-  R5.1 Hazelnuts [File:Hazelnuts.jpg]
-  R5.2 Hazelnuts (Corylus avellana) - whole with kernels [File:Hazelnuts (Corylus avellana) - whole with kernels.jpg]
-  R5.3 Hazelnuts (Corylus avellana) [File:Hazelnuts (Corylus avellana).jpg]
-  R5.4 Abelás en Celanova - Galiza [File:Abelás en Celanova - Galiza.jpg]
-  R5.5 Hazelnuts Oregon State [File:Hazelnuts Oregon State.jpg]
-  R5.6 Hazelnuts without shell [File:Hazelnuts without shell.jpg]
-R6 Gianduiotto | Gianduiotto → 4
-  R6.1 Gianduiotti [File:Gianduiotti.jpg]
-  R6.2 Ugo nespolo, 150° anniversario del gianduiotto, 2015 (coll. caffarel) [File:Ugo nespolo, 150° anniversario del gianduiotto, 2015 (coll. caffarel).JPG]
-  R6.3 Ugo nespolo, packaging del 150° anniversario del gianduiotto, 2015 (coll. caffarel) [File:Ugo nespolo, packaging del 150° anniversario del gianduiotto, 2015 (coll. caffarel).jpg]
-  R6.4 Gianduiotto e cremino Pernigotti [File:Gianduiotto e cremino Pernigotti.jpg]
-R7 Gianduja maschera | Gianduja → 1
-  R7.1 Gianduja [File:Gianduja.jpg]
-R8 Torino piazza Castello | Torino → 6
-  R8.1 Torino - Piazza Castello (24269304747) [File:Torino - Piazza Castello (24269304747).jpg]
-  R8.2 Piazza Castello Torino old [File:Piazza Castello Torino old.jpg]
-  R8.3 Piazza Castello di Torino e scorcio della Piazzetta Reale [File:Piazza Castello di Torino e scorcio della Piazzetta Reale.jpg]
-  R8.4 Torino Piazza Castello 21 [File:Torino Piazza Castello 21.jpg]
-  R8.5 Torino Piazza Castello 14 [File:Torino Piazza Castello 14.jpg]
-  R8.6 Torino Piazza Castello 19 [File:Torino Piazza Castello 19.jpg]
-R9 Napoleon portrait painting | Napoleon → 6
-  R9.1 German: Napoleon I. Bonaparte (1769-1821) als König von Italien Napoleon I of France [File:Napoleon I of France by Andrea Appiani.jpg]
-  R9.2 Italian: Napoleone III Portrait of Napoleon III [File:Franz Xaver Winterhalter Napoleon III.jpg]
-  R9.3 The Emperor Napoleon in His Study at the Tuileries [File:Jacques-Louis David - The Emperor Napoleon in His Study at the Tuileries - Google Art Project.jpg]
-  R9.4 Italian: Napoleone III Portrait of Napoleon III [File:Portrait of Napoleon III in Coronation Robes (by Franz Xaver Winterhalter).jpg]
-  R9.5 Portrait of Emperor Napoleon III (1808-1873) in Coronation Robes [File:Portrait of Emperor Napoleon III of France in Coronation Robes (by Franz Xaver Winterhalter).jpg]
-  R9.6 Portrait of Napoleon III, Emperor of the French, in Coronation Robes [File:Portrait of Napoleon III, Emperor of the French, in Coronation Robes (by After Franz Xaver Winterhalter) - Palace of Versailles.jpg]
-R10 oil palm fruit | palm → 6
-  R10.1 Elaeis guineensis oil palm fruit Portoviejo Ecuador [File:Elaeis guineensis oil palm fruit Portoviejo Ecuador.jpg]
-  R10.2 Oil Palm fruit - stages [File:Oil Palm fruit - stages.jpg]
-  R10.3 Palm Oils - outer pulp vs kernel from African Oil Palm - Elaeis guineenisis [File:Palm Oils - outer pulp vs kernel from African Oil Palm - Elaeis guineenisis.jpg]
-  R10.4 Oil Palm 01 [File:Oil Palm 01.jpg]
-  R10.5 Oil Palm 05 [File:Oil Palm 05.jpg]
-  R10.6 Oil Palm 07 [File:Oil Palm 07.jpg]
-R11 Lithgow New South Wales | Lithgow → 6
-  R11.1 Stagonopleura guttata 1 - Glen Alice [File:Stagonopleura guttata 1 - Glen Alice.jpg]
-  R11.2 Stagonopleura guttata 2 - Glen Alice [File:Stagonopleura guttata 2 - Glen Alice.jpg]
-  R11.3 Geopelia placida - Glen Alice [File:Geopelia placida - Glen Alice.jpg]
-  R11.4 Ptilotula fusca - Glen Alice [File:Ptilotula fusca - Glen Alice.jpg]
-  R11.5 Taeniopygia bichenovii 1 - Glen Alice [File:Taeniopygia bichenovii 1 - Glen Alice.jpg]
-  R11.6 2023-07-12 Hassans Walls Lookout, Lithgow, New South Wales 5 [File:2023-07-12 Hassans Walls Lookout, Lithgow, New South Wales 5.jpg]
-R12 Gelsenkirchen | Gelsenkirchen → 6
-  R12.1 Gelsenkirchen, Sozialamt, 2016-07 CN-04 [File:Gelsenkirchen, Sozialamt, 2016-07 CN-04.jpg]
-  R12.2 Gelsenkirchen aug2004 002 [File:Gelsenkirchen aug2004 002.jpg]
-  R12.3 Gelsenkirchen 001 [File:Gelsenkirchen 001.jpg]
-  R12.4 Schwarzbach GelsenkirchenGermany [File:Schwarzbach GelsenkirchenGermany.jpg]
-  R12.5 The miners' strike in the Rhineland - The military advances with bayonets to disperse the  [File:The miners' strike in the Rhineland - The military advances with bayonets to disperse the strikers in Gelsenkirchen, 1889.jpg]
-  R12.6 Gelsenkirchen Baudenkmal 301 Haus Vogelsangstrasse 10 - Horst 2020-05-23 [File:Gelsenkirchen Baudenkmal 301 Haus Vogelsangstrasse 10 - Horst 2020-05-23.jpg]
-R13 Tour Eiffel Paris | Eiffel → 6
-  R13.1 Tour Eiffel Wikimedia Commons [File:Tour Eiffel Wikimedia Commons.jpg]
-  R13.2 Reflet-tour-Eiffel-Paris-Luc-Viatour [File:Reflet-tour-Eiffel-Paris-Luc-Viatour.jpg]
-  R13.3 Paris - The Eiffel Tower in spring - 2307 [File:Paris - The Eiffel Tower in spring - 2307.jpg]
-  R13.4 Tour Eiffel - 20150801 15h30 (10621) [File:Tour Eiffel - 20150801 15h30 (10621).jpg]
-  R13.5 Tour eiffel at sunrise from the trocadero [File:Tour eiffel at sunrise from the trocadero.jpg]
-  R13.6 Lightning striking the Eiffel Tower - NOAA [File:Lightning striking the Eiffel Tower - NOAA.jpg]
-R14 granulated sugar | sugar → 6
-  R14.1 Sugar on a blue plate (close up) [File:Sugar on a blue plate (close up).jpg]
-  R14.2 Sacks of raw sugar in the Philippines [File:Sacks of raw sugar in the Philippines.jpg]
-  R14.3 Granulated White Sugar with Large Crystals, Light Through the Crystals [File:Granulated White Sugar with Large Crystals, Light Through the Crystals.jpg]
-  R14.4 Granulated White Sugar with Large Crystals, Bright Front Light [File:Granulated White Sugar with Large Crystals, Bright Front Light.jpg]
-  R14.5 Granulated White Sugar with Large Crystals, Bright Side Light [File:Granulated White Sugar with Large Crystals, Bright Side Light.jpg]
-  R14.6 Granulated White Sugar with Large Crystals, Light from Below, No Colour [File:Granulated White Sugar with Large Crystals, Light from Below, No Colour.jpg]
-R15 milk powder | milk → 3
-  R15.1 Milk powder [File:Milk powder.jpg]
-  R15.2 Milk powder Incolac [File:Milk powder Incolac.jpg]
-  R15.3 Milk powder cropped [File:Milk powder cropped.jpg]
-R16 Villers-Écalles | Villers → 6
-  R16.1 VILLERS ECALLES (2) [File:VILLERS ECALLES (2).jpg]
-  R16.2 76743-Villers-Écalles-Hydro [File:76743-Villers-Écalles-Hydro.jpeg]
-  R16.3 76743-Villers-Écalles-Sols [File:76743-Villers-Écalles-Sols.png]
-  R16.4 Limite Saint-Paer-Villers-Ecalles sur voie verte [File:Limite Saint-Paer-Villers-Ecalles sur voie verte.jpg]
-  R16.5 Ancien vélorail sur voie verte Villers-Ecalles-Caudebec [File:Ancien vélorail sur voie verte Villers-Ecalles-Caudebec.jpg]
-  R16.6 VILLERS ECALLES (1) [File:VILLERS ECALLES (1).jpg]
-R17 melted chocolate | chocolate → 6
-  R17.1 Chocolate cake iced with melted dark chocolate [File:Chocolate cake iced with melted dark chocolate.jpg]
-  R17.2 Melted-Chocolate-AH-2022 [File:Melted-Chocolate-AH-2022.jpg]
-  R17.3 Melted chocolate (6547776815) [File:Melted chocolate (6547776815).jpg]
-  R17.4 " 13 ITALY Chocolate melted - italian premium chocolate top quality [File:" 13 ITALY Chocolate melted - italian premium chocolate top quality.JPG]
-  R17.5 Melted Milk Chocolate [File:Melted Milk Chocolate.jpg]
-  R17.6 Partially melted chocolate [File:Partially melted chocolate.png]
-R18 gianduja chocolate block | gianduja → 0
+R1 tessera annonaria | annonaria → 0
+R2 Giandujot | Giandujot → 1
+  R2.1 Camion Giandujot [File:Camion Giandujot.jpg]
+R3 Gianduia cioccolato | Gianduia → 0
+R4 cremino cioccolato | cremino → 3
+  R4.1 Cremino Fiat 03 [File:Cremino Fiat 03.jpg]
+  R4.2 Cremino Fiat 01 [File:Cremino Fiat 01.jpg]
+  R4.3 Cremino Fiat 02 [File:Cremino Fiat 02.jpg]
+R5 chocolate block knife | chocolate → 0
+R6 bread and chocolate slices | chocolate → 6
+  R6.1 Dark chocolate & banana loaf - Bread & Milk 2024-06-27 [File:Dark chocolate & banana loaf - Bread & Milk 2024-06-27.jpg]
+  R6.2 Chocolate-coloured sourdough bread [File:Chocolate-coloured sourdough bread.jpeg]
+  R6.3 Garlic toast and chocolate donuts [File:Garlic toast and chocolate donuts.jpg]
+  R6.4 2020-04-12 16 31 31 A slice of home-made chocolate chip banana bread in the Franklin Farm  [File:2020-04-12 16 31 31 A slice of home-made chocolate chip banana bread in the Franklin Farm section of Oak Hill, Fairfax County, Virginia.jpg]
+  R6.5 2020-04-10 12 14 49 A slice of home-made chocolate chip banana bread in the Franklin Farm  [File:2020-04-10 12 14 49 A slice of home-made chocolate chip banana bread in the Franklin Farm section of Oak Hill, Fairfax County, Virginia.jpg]
+  R6.6 2020-04-12 16 29 28 A slice of home-made chocolate chip banana bread in the Franklin Farm  [File:2020-04-12 16 29 28 A slice of home-made chocolate chip banana bread in the Franklin Farm section of Oak Hill, Fairfax County, Virginia.jpg]
+R7 Nutella knife | Nutella → 0
+R8 Nutella 1960s | Nutella → 0
+R9 Alba Cuneo veduta | Alba → 0
+R10 Brandenburger Tor Berlin | Brandenburger → 6
+  R10.1 Brandenburger Tor Berlin, 2024 [File:Brandenburger Tor Berlin, 2024.jpg]
+  R10.2 Brandenburger Tor Berlin-Mitte [File:Brandenburger Tor Berlin-Mitte.jpg]
+  R10.3 Brandenburger Tor Berlin-Mitte from west 2025-12-12 01 [File:Brandenburger Tor Berlin-Mitte from west 2025-12-12 01.jpg]
+  R10.4 Brandenburger Tor Berlin-Mitte from west 2025-12-12 02 [File:Brandenburger Tor Berlin-Mitte from west 2025-12-12 02.jpg]
+  R10.5 Brandenburger Tor Berlin-Mitte from west 2025-12-12 03 [File:Brandenburger Tor Berlin-Mitte from west 2025-12-12 03.jpg]
+  R10.6 Brandenburger Tor Berlin [File:Brandenburger Tor Berlin.jpg]
+R11 courthouse United States federal building | courthouse → 0
+R12 Lithgow main street | Lithgow → 6
+  R12.1 Main Street, Lithgow, NSW, 2026, 06 [File:Main Street, Lithgow, NSW, 2026, 06.jpg]
+  R12.2 Main Street, Lithgow, NSW, 2026, 16 [File:Main Street, Lithgow, NSW, 2026, 16.jpg]
+  R12.3 Main Street, Lithgow, NSW, 2026, 17 [File:Main Street, Lithgow, NSW, 2026, 17.jpg]
+  R12.4 Main Street, Lithgow, NSW, 2026, 14 [File:Main Street, Lithgow, NSW, 2026, 14.jpg]
+  R12.5 Main Street, Lithgow, NSW, 2026, 11 [File:Main Street, Lithgow, NSW, 2026, 11.jpg]
+  R12.6 Main Street, Lithgow, NSW, 2026, 13 [File:Main Street, Lithgow, NSW, 2026, 13.jpg]
+R13 Statue of Liberty New York | Liberty → 6
+  R13.1 Liberty Island photo Don Ramey Logan [File:Liberty Island photo Don Ramey Logan.jpg]
+  R13.2 Statue of Liberty, NY [File:Statue of Liberty, NY.jpg]
+  R13.3 Statue of Liberty frontal 2 [File:Statue of Liberty frontal 2.jpg]
+  R13.4 Statue of Liberty Annular Solar Eclipse (51239095574) [File:Statue of Liberty Annular Solar Eclipse (51239095574).jpg]
+  R13.5 Statue of Liberty frontal 2 crop [File:Statue of Liberty frontal 2 crop.JPG]
+  R13.6 LibertyStatue [File:LibertyStatue.JPG]
+R14 francobollo Nutella | Nutella → 0
