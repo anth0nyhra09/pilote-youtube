@@ -1,19 +1,15 @@
 paysage: Nutella
-Nutella in Artemis 2 | Nutella
-cocoa beans | cocoa
-Alba Piemonte panorama | Alba
-Ferrero Alba | Ferrero
-hazelnuts | hazelnut
-Gianduiotto | Gianduiotto
-Gianduja maschera | Gianduja
-Torino piazza Castello | Torino
-Napoleon portrait painting | Napoleon
-oil palm fruit | palm
-Lithgow New South Wales | Lithgow
-Gelsenkirchen | Gelsenkirchen
-Tour Eiffel Paris | Eiffel
-granulated sugar | sugar
-milk powder | milk
-Villers-Écalles | Villers
-melted chocolate | chocolate
-gianduja chocolate block | gianduja
+tessera annonaria | annonaria
+Giandujot | Giandujot
+Gianduia cioccolato | Gianduia
+cremino cioccolato | cremino
+chocolate block knife | chocolate
+bread and chocolate slices | chocolate
+Nutella knife | Nutella
+Nutella 1960s | Nutella
+Alba Cuneo veduta | Alba
+Brandenburger Tor Berlin | Brandenburger
+courthouse United States federal building | courthouse
+Lithgow main street | Lithgow
+Statue of Liberty New York | Liberty
+francobollo Nutella | Nutella
