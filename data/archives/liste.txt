@@ -1,10 +1,63 @@
-R1 File:גבינת עין.jpg → 1
-  R1.1 גבינת עין [File:גבינת עין.jpg]
-R2 File:Affoltern-Emmental-Dairy.jpg → 1
-  R2.1 Affoltern-Emmental-Dairy [File:Affoltern-Emmental-Dairy.jpg]
-R3 File:Affoltern production of Emmentaler cheese 2019.jpg → 1
-  R3.1 Affoltern production of Emmentaler cheese 2019 [File:Affoltern production of Emmentaler cheese 2019.jpg]
-R4 File:Emmental (fromage) 07.jpg → 1
-  R4.1 Emmental (fromage) 07 [File:Emmental (fromage) 07.jpg]
-R5 File:Käse auf dem Viktualienmarkt München 01.jpg → 1
-  R5.1 Käse auf dem Viktualienmarkt München 01 [File:Käse auf dem Viktualienmarkt München 01.jpg]
+R1 velcro shoe strap | velcro → 3
+  R1.1 Nike+ chip on Vibram FiveFingers Bikila [File:Nike+ chip on Vibram FiveFingers Bikila.jpg]
+  R1.2 Off-brand Mary Jane shoes on AG doll [File:Off-brand Mary Jane shoes on AG doll.jpg]
+  R1.3 Vibram FiveFingers KSO Trek Brown [File:Vibram FiveFingers KSO Trek Brown.JPG]
+R2 George de Mestral | Mestral → 4
+  R2.1 GraveGeorgeDeMestral-CimetiereDeCommugny RomanDeckert18072022 [File:GraveGeorgeDeMestral-CimetiereDeCommugny RomanDeckert18072022.jpg]
+  R2.2 DeMestralGrave [File:DeMestralGrave.jpg]
+  R2.3 A stable et promenade à cheval 2 fusains sur papier signés et datés 1804 35x40 et 23x29 [File:Henri Georges de Mestral - 1854668981.jpg]
+  R2.4 Star Walk Campus Rütli Berlin Neukölln Georges de Mestral [File:Star Walk Campus Rütli Berlin Neukölln Georges de Mestral.jpg]
+R3 burdock burr hooks macro | burr → 1
+  R3.1 Arctium minus bract spine [File:Arctium minus bract spine.jpg]
+R4 Arctium burr dog | dog → 1
+  R4.1 Dornbirn-Dog and burdocks-02ASD [File:Dornbirn-Dog and burdocks-02ASD.jpg]
+R5 velcro hooks loops microscope | velcro → 6
+  R5.1 Velcro climbing wall, Reykjavik [File:Velcro climbing wall, Reykjavik.jpg]
+  R5.2 Mop, velcro mop and handle [File:Mop, velcro mop and handle.JPG]
+  R5.3 5. Add and attach Velcro for the third Brush [File:5. Add and attach Velcro for the third Brush.jpg]
+  R5.4 U.S. Marine Corps Lance Cpl. Jacob Waser, a rifleman with Kilo Company, 3rd Battalion, 7th [File:U.S. Marine Corps Lance Cpl. Jacob Waser, a rifleman with Kilo Company, 3rd Battalion, 7th Marine Regiment (3-7), jumps onto a velcro wall during 3-7's family day on Marine Corps Air Ground Combat Center 130530-M-PR201-032.jpg]
+  R5.5 Mop, three different mop handles [File:Mop, three different mop handles.jpg]
+  R5.6 Snowboard gloves with integrated wrist protection [File:Snowboard gloves with integrated wrist protection.jpg]
+R6 canut loom Lyon | loom → 0
+R7 nylon yarn spools | nylon → 1
+  R7.1 MARINYLON® dope dyed yarns [File:MARINYLON® dope dyed yarns.jpg]
+R8 Velcro patent drawing | patent → 0
+R9 Apollo 11 Aldrin Moon | Aldrin → 6
+  R9.1 Aldrin Apollo 11 [File:Aldrin Apollo 11.jpg]
+  R9.2 Apollo 11 bootprint [File:Apollo 11 bootprint.jpg]
+  R9.3 Buzz Aldrin by Neil Armstrong [File:Buzz Aldrin by Neil Armstrong.jpg]
+  R9.4 Buzz Aldrin and Apollo 11 Lunar Lander, AS11-40-5927 [File:Buzz Aldrin and Apollo 11 Lunar Lander, AS11-40-5927.jpg]
+  R9.5 Aldrin Apollo 11 original [File:Aldrin Apollo 11 original.jpg]
+  R9.6 Apollo 11 Launch2 [File:Apollo 11 Launch2.jpg]
+R11 Nutella jar | Nutella → 1
+  R11.1 Nutella jars with "brasil" labels at a Carrefour, São Paulo [File:Nutella jars with "brasil" labels at a Carrefour, São Paulo.jpg]
+R12 Nutella jars shelf | Nutella → 1
+  R12.1 Nutella jars with "brasil" labels at a Carrefour, São Paulo [File:Nutella jars with "brasil" labels at a Carrefour, São Paulo.jpg]
+R13 Pietro Ferrero | Ferrero → 6
+  R13.1 Pietro Ferrero Jr memorial stone PNG [File:Pietro Ferrero Jr memorial stone PNG.png]
+  R13.2 Emanuele Tesauro - Giovanni Pietro Giroldi - Francesco Maria Ferrero di Lavriano "Historia [File:Emanuele Tesauro - Giovanni Pietro Giroldi - Francesco Maria Ferrero di Lavriano "Historia dell'Augusta città di Torino". Bartolomeo Zappata, 1679-1712.jpg]
+  R13.3 Ritratto del Cardinal Pietro Francesco Ferrero [File:Ritratto del Cardinal Pietro Francesco Ferrero.jpg]
+  R13.4 Tomba Ferrero [File:Tomba Ferrero.jpg]
+  R13.5 1945–46 Associazione Calcio Torino [File:1945–46 Associazione Calcio Torino.jpg]
+  R13.6 Criminalogia moderna [File:Criminalogia moderna.jpg]
+R14 Alba Piemonte centro | Alba → 0
+R15 Ferrero Villers-Ecalles | Ecalles → 0
+R16 Gianduiotto | Gianduiotto → 1
+  R16.1 Gianduiotto e cremino Pernigotti [File:Gianduiotto e cremino Pernigotti.jpg]
+R17 cocoa beans | cocoa → 6
+  R17.1 Cocoa beans [File:Cocoa beans.jpg]
+  R17.2 Cocoa beans 001 [File:Cocoa beans 001.jpg]
+  R17.3 Cocoa beans 004 [File:Cocoa beans 004.jpg]
+  R17.4 Cocoa beans P1410151 [File:Cocoa beans P1410151.JPG]
+  R17.5 Cocoa beans and its derivatives [File:Cocoa beans and its derivatives.jpg]
+  R17.6 Cocoa beans drying Mpenkro 2014 B002a [File:Cocoa beans drying Mpenkro 2014 B002a.jpg]
+R18 Nutella ingredients label | Nutella → 0
+R19 courthouse United States federal building | courthouse → 6
+  R19.1 Sevier County Courthouse with flag of the United States - 1 [File:Sevier County Courthouse with flag of the United States - 1.jpg]
+  R19.2 Austin us courthouse 2011 [File:Austin us courthouse 2011.jpg]
+  R19.3 U.S. Courthouse, Seattle [File:U.S. Courthouse, Seattle.jpg]
+  R19.4 Thurgood Marshall United States Courthouse 008 [File:Thurgood Marshall United States Courthouse 008.jpg]
+  R19.5 Thurgood Marshall United States Courthouse 006 [File:Thurgood Marshall United States Courthouse 006.jpg]
+  R19.6 Thurgood Marshall United States Courthouse 005 [File:Thurgood Marshall United States Courthouse 005.jpg]
+R20 Nutella bread | Nutella → 1
+  R20.1 Nutella bread 12-2015 [File:Nutella bread 12-2015.jpg]
