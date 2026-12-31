@@ -1,63 +1,49 @@
-R1 velcro shoe strap | velcro → 3
-  R1.1 Nike+ chip on Vibram FiveFingers Bikila [File:Nike+ chip on Vibram FiveFingers Bikila.jpg]
-  R1.2 Off-brand Mary Jane shoes on AG doll [File:Off-brand Mary Jane shoes on AG doll.jpg]
-  R1.3 Vibram FiveFingers KSO Trek Brown [File:Vibram FiveFingers KSO Trek Brown.JPG]
-R2 George de Mestral | Mestral → 4
-  R2.1 GraveGeorgeDeMestral-CimetiereDeCommugny RomanDeckert18072022 [File:GraveGeorgeDeMestral-CimetiereDeCommugny RomanDeckert18072022.jpg]
-  R2.2 DeMestralGrave [File:DeMestralGrave.jpg]
-  R2.3 A stable et promenade à cheval 2 fusains sur papier signés et datés 1804 35x40 et 23x29 [File:Henri Georges de Mestral - 1854668981.jpg]
-  R2.4 Star Walk Campus Rütli Berlin Neukölln Georges de Mestral [File:Star Walk Campus Rütli Berlin Neukölln Georges de Mestral.jpg]
-R3 burdock burr hooks macro | burr → 1
-  R3.1 Arctium minus bract spine [File:Arctium minus bract spine.jpg]
-R4 Arctium burr dog | dog → 1
-  R4.1 Dornbirn-Dog and burdocks-02ASD [File:Dornbirn-Dog and burdocks-02ASD.jpg]
-R5 velcro hooks loops microscope | velcro → 6
-  R5.1 Velcro climbing wall, Reykjavik [File:Velcro climbing wall, Reykjavik.jpg]
-  R5.2 Mop, velcro mop and handle [File:Mop, velcro mop and handle.JPG]
-  R5.3 5. Add and attach Velcro for the third Brush [File:5. Add and attach Velcro for the third Brush.jpg]
-  R5.4 U.S. Marine Corps Lance Cpl. Jacob Waser, a rifleman with Kilo Company, 3rd Battalion, 7th [File:U.S. Marine Corps Lance Cpl. Jacob Waser, a rifleman with Kilo Company, 3rd Battalion, 7th Marine Regiment (3-7), jumps onto a velcro wall during 3-7's family day on Marine Corps Air Ground Combat Center 130530-M-PR201-032.jpg]
-  R5.5 Mop, three different mop handles [File:Mop, three different mop handles.jpg]
-  R5.6 Snowboard gloves with integrated wrist protection [File:Snowboard gloves with integrated wrist protection.jpg]
-R6 canut loom Lyon | loom → 0
-R7 nylon yarn spools | nylon → 1
-  R7.1 MARINYLON® dope dyed yarns [File:MARINYLON® dope dyed yarns.jpg]
-R8 Velcro patent drawing | patent → 0
-R9 Apollo 11 Aldrin Moon | Aldrin → 6
-  R9.1 Aldrin Apollo 11 [File:Aldrin Apollo 11.jpg]
-  R9.2 Apollo 11 bootprint [File:Apollo 11 bootprint.jpg]
-  R9.3 Buzz Aldrin by Neil Armstrong [File:Buzz Aldrin by Neil Armstrong.jpg]
-  R9.4 Buzz Aldrin and Apollo 11 Lunar Lander, AS11-40-5927 [File:Buzz Aldrin and Apollo 11 Lunar Lander, AS11-40-5927.jpg]
-  R9.5 Aldrin Apollo 11 original [File:Aldrin Apollo 11 original.jpg]
-  R9.6 Apollo 11 Launch2 [File:Apollo 11 Launch2.jpg]
-R11 Nutella jar | Nutella → 1
-  R11.1 Nutella jars with "brasil" labels at a Carrefour, São Paulo [File:Nutella jars with "brasil" labels at a Carrefour, São Paulo.jpg]
-R12 Nutella jars shelf | Nutella → 1
-  R12.1 Nutella jars with "brasil" labels at a Carrefour, São Paulo [File:Nutella jars with "brasil" labels at a Carrefour, São Paulo.jpg]
-R13 Pietro Ferrero | Ferrero → 6
-  R13.1 Pietro Ferrero Jr memorial stone PNG [File:Pietro Ferrero Jr memorial stone PNG.png]
-  R13.2 Emanuele Tesauro - Giovanni Pietro Giroldi - Francesco Maria Ferrero di Lavriano "Historia [File:Emanuele Tesauro - Giovanni Pietro Giroldi - Francesco Maria Ferrero di Lavriano "Historia dell'Augusta città di Torino". Bartolomeo Zappata, 1679-1712.jpg]
-  R13.3 Ritratto del Cardinal Pietro Francesco Ferrero [File:Ritratto del Cardinal Pietro Francesco Ferrero.jpg]
-  R13.4 Tomba Ferrero [File:Tomba Ferrero.jpg]
-  R13.5 1945–46 Associazione Calcio Torino [File:1945–46 Associazione Calcio Torino.jpg]
-  R13.6 Criminalogia moderna [File:Criminalogia moderna.jpg]
-R14 Alba Piemonte centro | Alba → 0
-R15 Ferrero Villers-Ecalles | Ecalles → 0
-R16 Gianduiotto | Gianduiotto → 1
-  R16.1 Gianduiotto e cremino Pernigotti [File:Gianduiotto e cremino Pernigotti.jpg]
-R17 cocoa beans | cocoa → 6
-  R17.1 Cocoa beans [File:Cocoa beans.jpg]
-  R17.2 Cocoa beans 001 [File:Cocoa beans 001.jpg]
-  R17.3 Cocoa beans 004 [File:Cocoa beans 004.jpg]
-  R17.4 Cocoa beans P1410151 [File:Cocoa beans P1410151.JPG]
-  R17.5 Cocoa beans and its derivatives [File:Cocoa beans and its derivatives.jpg]
-  R17.6 Cocoa beans drying Mpenkro 2014 B002a [File:Cocoa beans drying Mpenkro 2014 B002a.jpg]
-R18 Nutella ingredients label | Nutella → 0
-R19 courthouse United States federal building | courthouse → 6
-  R19.1 Sevier County Courthouse with flag of the United States - 1 [File:Sevier County Courthouse with flag of the United States - 1.jpg]
-  R19.2 Austin us courthouse 2011 [File:Austin us courthouse 2011.jpg]
-  R19.3 U.S. Courthouse, Seattle [File:U.S. Courthouse, Seattle.jpg]
-  R19.4 Thurgood Marshall United States Courthouse 008 [File:Thurgood Marshall United States Courthouse 008.jpg]
-  R19.5 Thurgood Marshall United States Courthouse 006 [File:Thurgood Marshall United States Courthouse 006.jpg]
-  R19.6 Thurgood Marshall United States Courthouse 005 [File:Thurgood Marshall United States Courthouse 005.jpg]
-R20 Nutella bread | Nutella → 1
-  R20.1 Nutella bread 12-2015 [File:Nutella bread 12-2015.jpg]
+R1 File:Velcro photomicrograph.jpg → 1
+  R1.1 Velcro photomicrograph [File:Velcro photomicrograph.jpg]
+R2 File:Velcro6.jpg → 1
+  R2.1 Velcro6 [File:Velcro6.jpg]
+R3 Velcro hooks loops macro | Velcro → 6
+  R3.1 Bur Macro BlackBg [File:Bur Macro BlackBg.jpg]
+  R3.2 Velcro climbing wall, Reykjavik [File:Velcro climbing wall, Reykjavik.jpg]
+  R3.3 Mop, velcro mop and handle [File:Mop, velcro mop and handle.JPG]
+  R3.4 5. Add and attach Velcro for the third Brush [File:5. Add and attach Velcro for the third Brush.jpg]
+  R3.5 U.S. Marine Corps Lance Cpl. Jacob Waser, a rifleman with Kilo Company, 3rd Battalion, 7th [File:U.S. Marine Corps Lance Cpl. Jacob Waser, a rifleman with Kilo Company, 3rd Battalion, 7th Marine Regiment (3-7), jumps onto a velcro wall during 3-7's family day on Marine Corps Air Ground Combat Center 130530-M-PR201-032.jpg]
+  R3.6 Mop, three different mop handles [File:Mop, three different mop handles.jpg]
+R4 Jacquard loom weaving | loom → 6
+  R4.1 Roubaix An old jacquard weaving loom of wood construction [File:Roubaix An old jacquard weaving loom of wood construction.JPG]
+  R4.2 Van Phuc weaver at Jacquard loom [File:Van Phuc weaver at Jacquard loom.jpg]
+  R4.3 NMS Tartan and Jacquard loom [File:NMS Tartan and Jacquard loom.JPG]
+  R4.4 Jacquard weaving machine-salem meet upDEC2011-Tamil Nadu583 [File:Jacquard weaving machine-salem meet upDEC2011-Tamil Nadu583.jpg]
+  R4.5 Sjöllingstad IMG 3292 Jacquard german 1939 Sachsische Webstuhlfabrik (Louis Schönherr) Che [File:Sjöllingstad IMG 3292 Jacquard german 1939 Sachsische Webstuhlfabrik (Louis Schönherr) Chemnitz.JPG]
+  R4.6 Sjöllingstad IMG 3291 Jacquard german 1939 Sachsische Webstuhlfabrik (Louis Schönherr) Che [File:Sjöllingstad IMG 3291 Jacquard german 1939 Sachsische Webstuhlfabrik (Louis Schönherr) Chemnitz.JPG]
+R5 Jura mountains Switzerland | Jura → 6
+  R5.1 JuraOverhang [File:JuraOverhang.jpg]
+  R5.2 Stream in the Jura Mountains (The Torrent) [File:Courbet - Stream in the Jura Mountains (The Torrent), oil on canves, 1872-3.jpg]
+  R5.3 Jura TopoMap [File:Jura TopoMap.png]
+  R5.4 Jura TopoMap 2 [File:Jura TopoMap 2.png]
+  R5.5 Itjn fig06 stactite-caverns-in-the-jura [File:Itjn fig06 stactite-caverns-in-the-jura.jpg]
+  R5.6 Jura mountains aerial view 01 [File:Jura mountains aerial view 01.jpg]
+R7 File:Nutella ak.jpg → 1
+  R7.1 Nutella ak [File:Nutella ak.jpg]
+R8 Nutella glass jar | Nutella → 2
+  R8.1 Nutella ak [File:Nutella ak.jpg]
+  R8.2 M is for muffin - 6881771879 [File:M is for muffin - 6881771879.jpg]
+R9 Alba Cuneo panorama | Alba → 0
+R10 Villers-Écalles usine | Villers → 0
+R11 hazelnuts Piedmont Langhe | Langhe → 1
+  R11.1 Torta di nocciole [File:Torta di nocciole.jpg]
+R12 gianduja chocolate block | gianduja → 0
+R13 chopped hazelnuts | hazelnut → 6
+  R13.1 Богата чоколадна торта со лешници [File:Богата чоколадна торта со лешници.jpg]
+  R13.2 Chocolate & hazelnut muffins (3256089130) [File:Chocolate & hazelnut muffins (3256089130).jpg]
+  R13.3 Hazelnut Chcoolate Coffee Cake [File:Hazelnut Chcoolate Coffee Cake.jpg]
+  R13.4 Ferrero Rocher Chocolate Drip Cake [File:Ferrero Rocher Chocolate Drip Cake.jpg]
+  R13.5 Dulcia Piperata (Peppered Honey Cake), Apicius, De Re Coquinaria 7,11,4 (23215015284) [File:Dulcia Piperata (Peppered Honey Cake), Apicius, De Re Coquinaria 7,11,4 (23215015284).jpg]
+  R13.6 5月6日 糯米糍 [File:5月6日 糯米糍.jpg]
+R14 supermarket aisle United States | supermarket → 6
+  R14.1 Langenstein's Supermarket Uptown New Orleans, Center aisle, March 2021 01 [File:Langenstein's Supermarket Uptown New Orleans, Center aisle, March 2021 01.jpg]
+  R14.2 Langenstein's Supermarket Uptown New Orleans, Center aisle, March 2021 02 [File:Langenstein's Supermarket Uptown New Orleans, Center aisle, March 2021 02.jpg]
+  R14.3 Aisle view in a Piggly Wiggly Supermarket. 1917-1918 LCCN2017646579 [File:Aisle view in a Piggly Wiggly Supermarket. 1917-1918 LCCN2017646579.jpg]
+  R14.4 Canned and packaged tuna on supermarket shelves [File:Canned and packaged tuna on supermarket shelves.jpg]
+  R14.5 Ingles Supermarket, NC Highway 107 and Webster Road, Sylva, NC 2024 - Aisle [File:Ingles Supermarket, NC Highway 107 and Webster Road, Sylva, NC 2024 - Aisle.jpg]
+  R14.6 Food aisle at Publix Super Market at The Paramount on Lake Eola, Orlando, Florida [File:Food aisle at Publix Super Market at The Paramount on Lake Eola, Orlando, Florida.jpg]
