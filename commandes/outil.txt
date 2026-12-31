@@ -1,2 +1,2 @@
-retoucher
-2026-12-31 17h35 : miniature Nutella (nom lisible sur le pot)
+controle-claude
+2026-12-31 17h40 : valider la longue Nutella du 02/01
