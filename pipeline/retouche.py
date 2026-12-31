@@ -181,7 +181,19 @@ def credits_ajoutes(description: str, credits: list[str]) -> str:
     neufs = [c for c in credits if c and c not in description]
     if not neufs:
         return description
-    return description.rstrip() + "\n\nArchives (Wikimedia Commons) :\n" + "\n".join(f"- {c}" for c in neufs)
+    return bloc_credits(description, "Archives (Wikimedia Commons) :", neufs)
+
+
+def bloc_credits(texte: str, intitule: str, credits: list[str]) -> str:
+    """Complète le bloc de crédits qui termine le texte ; 31/12 (longue Nutella) : une retouche ouvrait un 2e intitulé
+    identique sous le premier, dans la description comme dans le commentaire épinglé."""
+    lignes = texte.rstrip().split("\n")
+    queue = texte.rstrip().split(intitule)[-1].strip("\n").split("\n") if intitule in texte else []
+    neuves = [f"- {c}" for c in credits]
+    if queue and all(x.startswith("- ") for x in queue):
+        fin = len(lignes) - 1 if lignes[-1].startswith("- (suite") else len(lignes)  # le renvoi reste en dernier
+        return "\n".join(lignes[:fin] + neuves + lignes[fin:])
+    return texte.rstrip() + f"\n\n{intitule}\n" + "\n".join(neuves)
 
 
 def credits_retouches(meta: dict, ajoutes: list[str], retires: list[str], maxi: int = 4850) -> dict:
@@ -202,8 +214,7 @@ def credits_retouches(meta: dict, ajoutes: list[str], retires: list[str], maxi: 
     while n and len(credits_ajoutes(description, neufs[:n]).encode()) > maxi:
         n -= 1
     if neufs[n:]:
-        commentaire = (commentaire.rstrip() + "\n\nCrédits d'archives (Wikimedia Commons) :\n"
-                       + "\n".join(f"- {c}" for c in neufs[n:])).strip()[:9000]
+        commentaire = bloc_credits(commentaire, "Crédits d'archives (Wikimedia Commons) :", neufs[n:]).strip()[:9000]
     return {**meta, "description": credits_ajoutes(description, neufs[:n]), "commentaire": commentaire}
 
 

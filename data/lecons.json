@@ -376,6 +376,12 @@
       "regle": "Longue : l'image qui montre l'événement de l'accroche (ex. le pot dans la capsule Artemis II) va sur les premiers plans et la miniature ; une image d'un lieu précis (café de Chicago) ne va que sur la phrase qui nomme ce lieu.",
       "depuis": "2026-12-31",
       "source": "bilan Claude du 31/12"
+    },
+    {
+      "regle": "Après une retouche, la description et le commentaire épinglé ne portent qu'un seul intitulé de crédits : jamais un 2e sous le premier.",
+      "pour": "controle",
+      "depuis": "2026-12-31",
+      "source": "bilan Claude du 31/12"
     }
   ]
 }
