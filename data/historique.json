@@ -7289,7 +7289,7 @@
     "type": "short",
     "date": "2026-12-30",
     "heure": "15:00",
-    "statut": "programmee",
+    "statut": "publiee",
     "jour_utc": "2026-12-30",
     "pour": "2026-12-31",
     "format": "fait_choc",
@@ -7321,7 +7321,6 @@
       "decide_le": "2026-12-30T15:31:35Z",
       "note": "30/12 : Short Emmental (31/12). Texte vérifié (Agroscope/Empa 2015, Le Temps, swissinfo), 9 images remplacées, planche complète vue, crédits complétés. 1er contrôle : corrigée."
     },
-    "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nCombien de trous comptes-tu ?",
     "temps_s": 387,
     "neurones": 26,
     "appels_llm": 7,
