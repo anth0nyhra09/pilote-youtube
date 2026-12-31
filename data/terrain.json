@@ -1,114 +1,6 @@
 [
  {
   "date": "2026-12-25",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Acteur célèbre vivant, interdit par les consignes de sécurité."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Sujet caritatif sans rapport avec la franchise cinématographique Hunger Games."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Image floue sans contenu identifiable, qualité insuffisante pour la diffusion."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Événement local en bibliothèque, lien trop faible avec le sujet professionnel."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Jeu Wii dans une bibliothèque, hors sujet pour un documentaire cinéma."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Scène de vie quotidienne en bibliothèque sans rapport direct avec la saga."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Doublon quasi identique du plan 59, à éviter pour la diversité."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Tête coupée en a et personnalités hors casting principal."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_miniature",
-  "type": "longue",
-  "remarque": "L'image est très sombre et ressemble davantage à une avant-première ou un événement promotionnel qu'à un véritable plateau de tournage du film."
- },
- {
-  "date": "2026-12-25",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Sa plus grosse branche, tombée en 2006, mesurait plus de deux mètres de diamètre."
- },
- {
-  "date": "2026-12-25",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → En 1931, il est identifié comme étant le plus grand arbre au monde."
- },
- {
-  "date": "2026-12-25",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Son tronc massif possède un diamètre de 7,7 mètres à sa base."
- },
- {
-  "date": "2026-12-25",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Protégé du feu en 2021, ce géant millénaire résiste encore."
- },
- {
-  "date": "2026-12-25",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase faux → Avec une hauteur de 83,8 mètres, il est considéré comme l'organisme vivant le plus imposant."
- },
- {
-  "date": "2026-12-25",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Son tronc massif possède un diamètre de 7,7 mètres selon les mesures relevées."
- },
- {
-  "date": "2026-12-25",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → En janvier 2006, une branche de plus de 30 mètres se brise au sol."
- },
- {
-  "date": "2026-12-25",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → S'il mesure 83,8 mètres de haut, c'est son volume qui en fait l'organisme le plus imposant."
- },
- {
-  "date": "2026-12-25",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Image hors sujet montrant un calao dans un arbre au lieu d'une branche massive tombée au sol."
- },
- {
-  "date": "2026-12-25",
   "agent": "controle_image",
   "type": "short",
   "remarque": "image rejetée : Image hors sujet montrant un chalet sous les étoiles au lieu du sol forestier avec rondins."
@@ -1798,5 +1690,113 @@
   "agent": "verificateur",
   "type": "short",
   "remarque": "phrase imprecis → Lors de la traite des vaches, ces micro-particules s'infiltrent dans le lait."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre une structure gonflable de jeu, sans aucun rapport avec le sujet du Velcro ou la promenade avec un chien."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un paysage de cimetière/jardin, sans lien évidents avec George de Mestral ou le Velcro."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un concert de rock, totalement hors sujet."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un batteur lors d'un concert, totalement hors sujet."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un guitariste en concert, totalement hors sujet."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre des musiciens en concert, totalement hors sujet."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Anachronisme : montre le produit fini Velcro pour illustrer la découverte initiale de 1941."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Anachronisme : serpillière moderne pour illustrer un fait de 1941."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Anachronisme : velcro moderne pour illustrer le développement initial dans les années 40-50."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Anachronisme : velcro moderne coloré pour illustrer une date de 1952."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Anachronisme : objet moderne tenu à la main pour illustrer un brevet de 1955."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Anachronisme : montre une cabine Apollo des années 60 pour illustrer un brevet de 1955."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Le document technique est hors sujet : il montre un piston ('Cushion Piston') au lieu du système Velcro, avec du texte incohérent typique de l'IA."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Le schéma technique est trop abstrait et ne représente pas le mécanisme de crochets et boucles, avec des gribouillis de texte incohérents."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : La main droite de l'astronaute posée sur le panneau de commande est déformée et forme un bloc informe (défaut IA)."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "La capture 10 montre un rouleau de ruban adhésif/masquage qui n'est pas du scratch (hors sujet)."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "La capture 12 montre l'équipement de la mission Apollo (1969) pour illustrer le développement du brevet de 1955 (anachronisme majeur)."
+ },
+ {
+  "date": "2026-12-31",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "La capture 13 montre des rubans textiles colorés classiques au lieu du scratch utilisé par la NASA (hors sujet)."
  }
 ]
