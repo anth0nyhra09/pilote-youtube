@@ -1,2 +1,2 @@
-retoucher
-2026-12-31 15h47 : 2e passe images du Short Velcro
+controle-claude
+2026-12-31 15h50 : valider le Short Velcro du 01/01

@@ -329,6 +329,41 @@
       "regle": "Gardien : la même posture jamais sur deux plans de suite (longue Rubik, 30/12, corrigé dans le code) ; toute autre image identique sur deux plans qui se suivent se remplace aussi.",
       "depuis": "2026-12-30",
       "source": "bilan Claude du 30/12"
+    },
+    {
+      "pour": "scenariste",
+      "regle": "Année de dépôt d'une marque, de « première utilisation » ou matériaux successifs : seulement si deux sources concordent ; sinon ne pas les donner.",
+      "preuve": "31/12, Short Velcro : marque « 1952 » et NASA « 1968 » faux.",
+      "depuis": "2026-12-31",
+      "source": "bilan Claude du 31/12"
+    },
+    {
+      "pour": "redacteur",
+      "regle": "Longue : une information n'est dite qu'une fois ; aucun détail de fabrication ni lien de cause que la source ne donne pas.",
+      "preuve": "31/12, longue Nutella : pénurie de cacao redite huit fois, « pains de glace » inventés.",
+      "depuis": "2026-12-31",
+      "source": "bilan Claude du 31/12"
+    },
+    {
+      "pour": "directeur_artistique",
+      "regle": "La 1re image d'un Short montre l'objet lui-même en gros plan (la chaussure à scratch), pas le bâtiment d'une usine de la marque.",
+      "preuve": "31/12, Short Velcro.",
+      "depuis": "2026-12-31",
+      "source": "bilan Claude du 31/12"
+    },
+    {
+      "pour": "documentaliste",
+      "regle": "Jamais un dessin tiré d'un vieux livre sans rapport, ni la photo d'un inconnu sous le nom d'une personne (« Pietro Ferrero » sur la photo d'un enfant).",
+      "preuve": "31/12, Short Velcro et longue Nutella.",
+      "depuis": "2026-12-31",
+      "source": "bilan Claude du 31/12"
+    },
+    {
+      "pour": "miniaturiste",
+      "regle": "La miniature montre le sujet (le pot, l'objet) et son texte est vrai : jamais « Fait avec du pain » pour une pâte à tartiner.",
+      "preuve": "31/12, longue Nutella.",
+      "depuis": "2026-12-31",
+      "source": "bilan Claude du 31/12"
     }
   ]
 }
