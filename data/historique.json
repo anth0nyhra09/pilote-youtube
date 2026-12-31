@@ -7574,20 +7574,16 @@
     "plans": 12,
     "titre": "Scratch : l'idée vient d'une plante qui colle aux chiens 🐕",
     "raison": "images sans rapport avec le sujet (captures 2, 3, 5, 6, 7, 8, 9, 10, 11); images répétées : 1 fichiers différents seulement pour 12 plans; La même image est utilisée pour l'intégralité de la vidéo (12 plans identiques).; Violation de la règle interdisant d'utiliser la même image sur deux plans consé",
-    "video_id": "-PMxMfkbDls",
-    "url": "https://youtube.com/shorts/-PMxMfkbDls",
+    "video_id": "tWPlJKuZ0h0",
+    "url": "https://youtube.com/shorts/tWPlJKuZ0h0",
     "heure_prevue": "2027-01-01T17:30:00Z",
     "controle_claude": {
       "etat": "en_attente",
       "motifs": [
-        "à corriger par Claude : images sans rapport avec le sujet (captures 2, 3, 5, 6, 7, 8, 9, 10, 11); images répétées : 1 fichiers différents seulement pour 12 plans; La même image est utilisée pour l'intégralité de la vidéo (12 plans identiques).; Violation de la règle interdisant d'utiliser la même image sur deux plans consé",
-        "images sans rapport avec le sujet (captures 2, 3, 5, 6, 7, 8, 9, 10, 11)",
-        "plan B (modèles légers) : relecture de Claude obligatoire",
-        "texte fourni par Claude : relecture",
-        "images IA sur un fait réel : relecture de Claude (13/12)"
+        "vidéo retouchée : nouvelle relecture obligatoire"
       ],
-      "dossier": "data/controle_claude/-PMxMfkbDls",
-      "depuis": "2026-12-31T14:17:54Z"
+      "dossier": "data/controle_claude/tWPlJKuZ0h0",
+      "depuis": "2026-12-31T14:38:34Z"
     },
     "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nTu le savais ?",
     "temps_s": 1018,
@@ -7597,6 +7593,23 @@
       "gemini-2.5-flash-preview-tts": 1,
       "gemini-3-flash-preview": 6,
       "gemini-3.5-flash-lite": 5
-    }
+    },
+    "retouchee_de": "-PMxMfkbDls",
+    "video_origine": "-PMxMfkbDls",
+    "retouches": [
+      "plan 1 (plans 1) : File:Vibram FiveFingers KSO Trek Brown.JPG",
+      "plan 2 (plans 2) : File:Jura mountains aerial view 01.jpg",
+      "plan 3 (plans 3) : File:Dornbirn-Dog and burdocks-02ASD.jpg",
+      "plan 5 (plans 5) : File:Arctium minus bract spine.jpg",
+      "plan 6 (plans 6) : File:Velcro photomicrograph.jpg",
+      "plan 7 (plans 7) : File:Roubaix An old jacquard weaving loom of wood construction.JPG",
+      "plan 8 (plans 8) : File:MARINYLON® dope dyed yarns.jpg",
+      "plan 9 (plans 9) : File:Star Walk Campus Rütli Berlin Neukölln Georges de Mestral.jpg",
+      "plan 10 (plans 10) : File:Velcro6.jpg",
+      "plan 11 (plans 11) : File:Buzz Aldrin by Neil Armstrong.jpg",
+      "plan 12 (plans 12) : File:Velcro climbing wall, Reykjavik.jpg"
+    ],
+    "miniature": false,
+    "dossier_avance": "data/controle_claude/tWPlJKuZ0h0"
   }
 ]
