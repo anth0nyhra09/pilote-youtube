@@ -364,6 +364,18 @@
       "preuve": "31/12, longue Nutella.",
       "depuis": "2026-12-31",
       "source": "bilan Claude du 31/12"
+    },
+    {
+      "pour": "directeur_artistique",
+      "regle": "Longue sur une marque : chaque plan montre ce que dit SA phrase (lieu nommé, ingrédient, objet ou véhicule d'époque) ; pas une série de gaufres et de beignets à la chaîne. La requête Commons de chaque plan nomme ce lieu ou cet objet, en anglais ou dans la langue du pays.",
+      "depuis": "2026-12-31",
+      "source": "bilan Claude du 31/12"
+    },
+    {
+      "pour": "controle",
+      "regle": "Longue : l'image qui montre l'événement de l'accroche (ex. le pot dans la capsule Artemis II) va sur les premiers plans et la miniature ; une image d'un lieu précis (café de Chicago) ne va que sur la phrase qui nomme ce lieu.",
+      "depuis": "2026-12-31",
+      "source": "bilan Claude du 31/12"
     }
   ]
 }

@@ -110,6 +110,25 @@ def fenetre(plans: list[dict], k: int, total: float) -> tuple[float, float]:
     return max(0.0, debut), min(total, fin)
 
 
+def fond_flou(image: Path, taille: tuple[int, int], dest: Path) -> Path:
+    """31/12 (longue Nutella) : une image verticale recadrée au centre en 16:9 perdait la tête (Napoléon, Gianduja).
+    Dans une longue, elle est posée entière sur un fond flou ; les autres images restent telles quelles."""
+    from PIL import Image, ImageFilter, ImageOps
+
+    w, h = taille
+    if w <= h or image.suffix.lower() in montage.VIDEO:
+        return image
+    im = Image.open(image).convert("RGB")
+    if im.height <= im.width:
+        return image
+    fond = ImageOps.fit(im, (w, h)).filter(ImageFilter.GaussianBlur(30))
+    devant = ImageOps.contain(im, (w, h))
+    fond.paste(devant, ((w - devant.width) // 2, (h - devant.height) // 2))
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    fond.save(dest, quality=95)
+    return dest
+
+
 def remplacer_plans(video: Path, ass: Path, plans: list[dict], total: float, remplacements: dict[int, Path],
                     dossier: Path, dest: Path, taille: tuple[int, int] = (W, H), barre: bool = True) -> Path:
     """remplacements : numéro de plan → nouvelle image. Sous-titres du plan refaits (mêmes temps), barre de progression
@@ -126,6 +145,7 @@ def remplacer_plans(video: Path, ass: Path, plans: list[dict], total: float, rem
         mouvement = plans[k]["mouvement"]
         if mouvement == "fixe" and Path(image).suffix.lower() not in montage.VIDEO:
             mouvement = "lent_avant"  # 28/12 : plan issu d'une vidéo (« fixe ») remplacé par une photo → KeyError
+        image = fond_flou(Path(image), taille, dossier / f"retouche_fond_{k:02d}.jpg")
         clip = montage._rendre_plan(Path(image).resolve(), mouvement, n, dossier / f"retouche_plan_{k:02d}.mp4", taille)
         entrees += ["-i", str(clip.resolve())]
         filtres.append(f"[{i}:v]setpts=PTS-STARTPTS+{t0:.3f}/TB,subtitles={ass.name}:fontsdir='{fonts}'[s{i}]")

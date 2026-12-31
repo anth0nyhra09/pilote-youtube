@@ -6,6 +6,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import re
+import unicodedata
 import shutil
 import threading
 import time
@@ -30,6 +31,37 @@ def _probleme(qa: dict) -> bool:
     t = str((qa or {}).get("probleme") or "").strip().lower().strip(".!")
     return t not in ("", "aucun", "aucune", "rien", "non", "none", "ras", "-", "null", "n/a", "aucun probleme",
                      "aucun problème")
+
+
+def repartir_reserve(stock: list[dict], phrases: list[str], sujet: str, par_plan: int = 3) -> list[list[dict]]:
+    """31/12 (longue Nutella : la capsule d'Artemis II montrée sur le procès de 2012, le café de Chicago sur l'usine de
+    Sydney) : la réserve était distribuée au hasard. Un fichier dont le nom porte un nom propre d'une phrase va d'abord
+    au plan de cette phrase ; le reste est distribué comme avant (chacun un 1er candidat, puis un 2e, un 3e)."""
+    def plat(texte: str) -> str:
+        return unicodedata.normalize("NFKD", str(texte)).encode("ascii", "ignore").decode().lower()
+
+    def mots(texte: str) -> set[str]:
+        return set(re.findall(r"[a-z]{4,}", plat(texte)))
+
+    propres = []
+    for phrase in phrases:  # nom propre = majuscule ailleurs qu'en tête de phrase
+        suite = re.findall(r"[^\W\d_]+", str(phrase))[1:]
+        propres.append(mots(" ".join(m for m in suite if m[0].isupper())) - mots(sujet))
+    lots: list[list[dict]] = [[] for _ in phrases]
+    reste = []
+    for x in stock:
+        titre = mots(x.get("titre"))
+        notes = [(len(titre & noms), -len(lot), -i) for i, (noms, lot) in enumerate(zip(propres, lots))]
+        meilleur = max(notes, default=(0, 0, 0))
+        if meilleur[0] and -meilleur[1] < par_plan:
+            lots[-meilleur[2]].append(x)
+        else:
+            reste.append(x)
+    for tour in range(par_plan):
+        for lot in lots:
+            if len(lot) == tour and reste:
+                lot.append(reste.pop(0))
+    return lots
 
 
 class PiloteLong(Pilote):
@@ -974,8 +1006,9 @@ class PiloteLong(Pilote):
             if not stock:
                 break
             log(f"  réserve d'archives (tour {tour + 1}) : {len(stock)} fichiers nouveaux pour {len(manquants)} plans")
-            for i, p in enumerate(manquants):  # chacun son 1er candidat d'abord, puis un 2e et un 3e
-                p["source"], p["candidats"] = "archive", stock[i::len(manquants)][:3]
+            lots = repartir_reserve(stock, [phrases[p["phrase"]] for p in manquants], str(sujet.get("sujet") or ""))
+            for p, lot in zip(manquants, lots):
+                p["source"], p["candidats"] = "archive", lot
                 p["remplissage"] = True
                 proposes.update(x["id"] for x in p["candidats"])
                 choix.pop(p["k"], None)
