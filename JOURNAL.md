@@ -400,3 +400,7 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 ## 30/12/2026 (16 h 35) — Contrôle : longue et Short du 31/12
 - 1er contrôle : longue Rubik : corrigée (variantes acceptées, faits non sourcés, redites → 44 images par `File:` exact, 19 phrases coupées, miniature ; consignes + leçons ; Gardien : une posture par plan).
 - 1er contrôle : Short Emmental (plan B, texte Claude) : corrigée (photos sans trous ou hors phrase ; 111 mots = 33,9 s → test 120-135 mots ; crédits perdus, montage_final écrit avant réparation → code).
+
+## 31/12/2026 (16 h 15) — Contrôle : Short du 01/01 et longue du 02/01
+- 1er contrôle : Short Velcro : corrigée (plan B « lite » : dates et marque fausses → texte vérifié sur 2 sources, `short forcer` ; puis une seule image sur 12 plans → 11 photos `File:`, et `reparation.py` ne recopie plus une image sur plus d'un tiers des plans, test).
+- 1er contrôle : longue Nutella : corrigée (phrases inventées et répétées, miniature fausse, inconnu légendé Ferrero → refusée, refaite avec `script_claude` vérifié, à relire avant samedi ; 5 leçons au carnet).
