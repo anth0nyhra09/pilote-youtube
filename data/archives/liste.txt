@@ -1,49 +1,18 @@
-R1 File:Velcro photomicrograph.jpg → 1
-  R1.1 Velcro photomicrograph [File:Velcro photomicrograph.jpg]
-R2 File:Velcro6.jpg → 1
-  R2.1 Velcro6 [File:Velcro6.jpg]
-R3 Velcro hooks loops macro | Velcro → 6
-  R3.1 Bur Macro BlackBg [File:Bur Macro BlackBg.jpg]
-  R3.2 Velcro climbing wall, Reykjavik [File:Velcro climbing wall, Reykjavik.jpg]
-  R3.3 Mop, velcro mop and handle [File:Mop, velcro mop and handle.JPG]
-  R3.4 5. Add and attach Velcro for the third Brush [File:5. Add and attach Velcro for the third Brush.jpg]
-  R3.5 U.S. Marine Corps Lance Cpl. Jacob Waser, a rifleman with Kilo Company, 3rd Battalion, 7th [File:U.S. Marine Corps Lance Cpl. Jacob Waser, a rifleman with Kilo Company, 3rd Battalion, 7th Marine Regiment (3-7), jumps onto a velcro wall during 3-7's family day on Marine Corps Air Ground Combat Center 130530-M-PR201-032.jpg]
-  R3.6 Mop, three different mop handles [File:Mop, three different mop handles.jpg]
-R4 Jacquard loom weaving | loom → 6
-  R4.1 Roubaix An old jacquard weaving loom of wood construction [File:Roubaix An old jacquard weaving loom of wood construction.JPG]
-  R4.2 Van Phuc weaver at Jacquard loom [File:Van Phuc weaver at Jacquard loom.jpg]
-  R4.3 NMS Tartan and Jacquard loom [File:NMS Tartan and Jacquard loom.JPG]
-  R4.4 Jacquard weaving machine-salem meet upDEC2011-Tamil Nadu583 [File:Jacquard weaving machine-salem meet upDEC2011-Tamil Nadu583.jpg]
-  R4.5 Sjöllingstad IMG 3292 Jacquard german 1939 Sachsische Webstuhlfabrik (Louis Schönherr) Che [File:Sjöllingstad IMG 3292 Jacquard german 1939 Sachsische Webstuhlfabrik (Louis Schönherr) Chemnitz.JPG]
-  R4.6 Sjöllingstad IMG 3291 Jacquard german 1939 Sachsische Webstuhlfabrik (Louis Schönherr) Che [File:Sjöllingstad IMG 3291 Jacquard german 1939 Sachsische Webstuhlfabrik (Louis Schönherr) Chemnitz.JPG]
-R5 Jura mountains Switzerland | Jura → 6
-  R5.1 JuraOverhang [File:JuraOverhang.jpg]
-  R5.2 Stream in the Jura Mountains (The Torrent) [File:Courbet - Stream in the Jura Mountains (The Torrent), oil on canves, 1872-3.jpg]
-  R5.3 Jura TopoMap [File:Jura TopoMap.png]
-  R5.4 Jura TopoMap 2 [File:Jura TopoMap 2.png]
-  R5.5 Itjn fig06 stactite-caverns-in-the-jura [File:Itjn fig06 stactite-caverns-in-the-jura.jpg]
-  R5.6 Jura mountains aerial view 01 [File:Jura mountains aerial view 01.jpg]
-R7 File:Nutella ak.jpg → 1
-  R7.1 Nutella ak [File:Nutella ak.jpg]
-R8 Nutella glass jar | Nutella → 2
-  R8.1 Nutella ak [File:Nutella ak.jpg]
-  R8.2 M is for muffin - 6881771879 [File:M is for muffin - 6881771879.jpg]
-R9 Alba Cuneo panorama | Alba → 0
-R10 Villers-Écalles usine | Villers → 0
-R11 hazelnuts Piedmont Langhe | Langhe → 1
-  R11.1 Torta di nocciole [File:Torta di nocciole.jpg]
-R12 gianduja chocolate block | gianduja → 0
-R13 chopped hazelnuts | hazelnut → 6
-  R13.1 Богата чоколадна торта со лешници [File:Богата чоколадна торта со лешници.jpg]
-  R13.2 Chocolate & hazelnut muffins (3256089130) [File:Chocolate & hazelnut muffins (3256089130).jpg]
-  R13.3 Hazelnut Chcoolate Coffee Cake [File:Hazelnut Chcoolate Coffee Cake.jpg]
-  R13.4 Ferrero Rocher Chocolate Drip Cake [File:Ferrero Rocher Chocolate Drip Cake.jpg]
-  R13.5 Dulcia Piperata (Peppered Honey Cake), Apicius, De Re Coquinaria 7,11,4 (23215015284) [File:Dulcia Piperata (Peppered Honey Cake), Apicius, De Re Coquinaria 7,11,4 (23215015284).jpg]
-  R13.6 5月6日 糯米糍 [File:5月6日 糯米糍.jpg]
-R14 supermarket aisle United States | supermarket → 6
-  R14.1 Langenstein's Supermarket Uptown New Orleans, Center aisle, March 2021 01 [File:Langenstein's Supermarket Uptown New Orleans, Center aisle, March 2021 01.jpg]
-  R14.2 Langenstein's Supermarket Uptown New Orleans, Center aisle, March 2021 02 [File:Langenstein's Supermarket Uptown New Orleans, Center aisle, March 2021 02.jpg]
-  R14.3 Aisle view in a Piggly Wiggly Supermarket. 1917-1918 LCCN2017646579 [File:Aisle view in a Piggly Wiggly Supermarket. 1917-1918 LCCN2017646579.jpg]
-  R14.4 Canned and packaged tuna on supermarket shelves [File:Canned and packaged tuna on supermarket shelves.jpg]
-  R14.5 Ingles Supermarket, NC Highway 107 and Webster Road, Sylva, NC 2024 - Aisle [File:Ingles Supermarket, NC Highway 107 and Webster Road, Sylva, NC 2024 - Aisle.jpg]
-  R14.6 Food aisle at Publix Super Market at The Paramount on Lake Eola, Orlando, Florida [File:Food aisle at Publix Super Market at The Paramount on Lake Eola, Orlando, Florida.jpg]
+R1 Klettverschluss Schuh | Klettverschluss → 0
+R2 velcro sneakers | velcro → 6
+  R2.1 Top, match [File:Top, match (AM 2017.66.28-8).jpg]
+  R2.2 Top, match [File:Top, match (AM 2017.66.28-6).jpg]
+  R2.3 Dress, match [File:Dress, match (AM 2017.66.33-1).jpg]
+  R2.4 Sneakers velcro [File:Sneakers velcro.jpg]
+  R2.5 Shoelaces Velcro [File:Shoelaces Velcro.JPG]
+  R2.6 Dress, match [File:Dress, match (AM 2017.66.33-5).jpg]
+R3 children shoes velcro strap | velcro → 0
+R4 Bundeshaus Bern Swiss flag | Bern → 6
+  R4.1 Bundeshaus Bern, 2010 [File:Bundeshaus Bern, 2010.jpg]
+  R4.2 Bundeshaus Bern (33274502668) [File:Bundeshaus Bern (33274502668).jpg]
+  R4.3 Bundeshaus Bern - Enthüllung Kunstwerk Tilo 01 [File:Bundeshaus Bern - Enthüllung Kunstwerk Tilo 01.jpg]
+  R4.4 Bundeshaus Bern - Enthüllung Kunstwerk Tilo 06 [File:Bundeshaus Bern - Enthüllung Kunstwerk Tilo 06.jpg]
+  R4.5 Bundeshaus Bern - Enthüllung Kunstwerk Tilo 07 [File:Bundeshaus Bern - Enthüllung Kunstwerk Tilo 07.jpg]
+  R4.6 Bundeshaus Bern - Enthüllung Kunstwerk Tilo 08 [File:Bundeshaus Bern - Enthüllung Kunstwerk Tilo 08.jpg]
+R5 File:Bur Macro BlackBg.jpg → 1
+  R5.1 Bur Macro BlackBg [File:Bur Macro BlackBg.jpg]
