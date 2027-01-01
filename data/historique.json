@@ -7850,7 +7850,7 @@
     "type": "short",
     "date": "2027-01-01",
     "heure": "09:16",
-    "statut": "fabriquee",
+    "statut": "reserve",
     "jour_utc": "2027-01-01",
     "pour": "2027-01-02",
     "format": "fait_choc",
@@ -7874,7 +7874,7 @@
     "url": "https://youtube.com/shorts/mZHnkyxrq78",
     "heure_prevue": "2027-01-02T17:30:00Z",
     "controle_claude": {
-      "etat": "en_attente",
+      "etat": "refuse",
       "motifs": [
         "à corriger par Claude : images sans rapport avec le sujet (captures 5, 6, 7, 8, 9, 10, 11, 12); images répétées : 4 fichiers différents seulement pour 12 plans; Répétition systématique en boucle des 4 mêmes visuels; Incohérence entre les images répétées et le texte historique; capture(s) [5, 6, 7, 8, 9, 10, 11, 12] sans ra",
         "images sans rapport avec le sujet (captures 5, 6, 7, 8, 9, 10, 11, 12)",
@@ -7882,9 +7882,10 @@
         "images IA sur un fait réel : relecture de Claude (13/12)"
       ],
       "dossier": "data/controle_claude/mZHnkyxrq78",
-      "depuis": "2027-01-01T08:39:32Z"
+      "depuis": "2027-01-01T08:39:32Z",
+      "decide_le": "2027-01-01T14:01:29Z",
+      "note": "01/01 : Short Canette du 02/01 : le titre « 670 boîtes pour un vélo » n'est jamais dit (phrase retirée), texte sur l'origine du mot, 4 images en boucle (vase, dessin). Essayé : titre/retouche = promesse du titre incrusté toujours non tenue, couper = moins de 35 s ; texte à refaire (d31 c) : script vérifié forcé."
     },
-    "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nTu le savais ?",
     "temps_s": 1409,
     "neurones": 1748,
     "appels_llm": 12,
@@ -7892,6 +7893,9 @@
       "gemini-2.5-flash-preview-tts": 1,
       "gemini-3.5-flash": 6,
       "gemini-3.5-flash-lite": 6
-    }
+    },
+    "verrouillee": true,
+    "a_supprimer": true,
+    "supprimee": "2027-01-01T14:01:29Z"
   }
 ]
