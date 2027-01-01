@@ -1,1 +1,65 @@
-{}
+{
+  "short": {
+    "date": "2027-01-01",
+    "reprises": 0,
+    "sujet": {
+      "format": "fait_choc",
+      "sujet": "Canette",
+      "signal": "reserve_virale",
+      "pourquoi_maintenant": "Piste A (fait choc du quotidien) : un objet de consommation ultra courant dont le détail technique intrigue tout le monde.",
+      "accroche": "Ce petit trou sur la languette de ta canette de soda cache une utilité que tu n'as jamais remarquée.",
+      "titre_ecran": "À QUOI SERT CE TROU ?",
+      "viralite": {
+        "connu": 2,
+        "question": 2,
+        "reponse": 2,
+        "partage": 2,
+        "visuel": 2
+      },
+      "phrase_partage": "Le trou sur la languette de la canette sert à caler sa paille pour qu'elle ne remonte pas.",
+      "potentiel": 9,
+      "risque": "faible : objet du quotidien",
+      "popularite": {
+        "article": "Canette (alimentaire)",
+        "vues_30j": 693,
+        "suggestions_youtube": 10,
+        "youtube_mediane": 55803,
+        "vidiq_volume": null,
+        "viral": false,
+        "youtube_3e": 2938861,
+        "verdict": "faible",
+        "score": 2.94
+      },
+      "choix": 1,
+      "theme": "objets du quotidien",
+      "angle": "Révéler la véritable fonction cachée de l'orifice sur la languette d'une canette pour caler une paille, une habitude universelle ignorée de la plupart des gens.",
+      "modele": "coulisses",
+      "raison": "Objet ultra courant et universel avec un détail technique intriguant qui pousse au partage immédiat sans risque.",
+      "wiki": "canette (alimentaire)"
+    },
+    "contenu": {
+      "script": {
+        "titre_ecran": "Canette : 670 boîtes pour 1 vélo",
+        "phrases": [
+          "À l'origine, le mot canette désignait une unité de mesure de la bière ou un vase.",
+          "Attesté au XIIIe siècle, le mot kanete désignait alors un simple vase.",
+          "En 1935, la Gottfried Krueger Brewing Company vendait sa bière dans des boîtes en fer-blanc.",
+          "Ces premières canettes nécessitaient un ouvre-boîte spécial pour créer deux trous distincts.",
+          "Au début des années 1950, la marque Pepsi adopte aussi cette boîte.",
+          "En décembre 1974, la technique de fabrication moderne est brevetée aux États-Unis.",
+          "Avant 1980, l'anneau se détachait et blessait les pieds nus sur la plage.",
+          "Tout ce qu'on croit connaître a ses coulisses : s'abonner pour découvrir les prochaines."
+        ],
+        "ambiance": "dynamique",
+        "epoque_lieu": "Usine de boisson, époque actuelle et archives 1935",
+        "mots_forts": [
+          "1935",
+          "Gottfried Krueger",
+          "fer-blanc",
+          "paille",
+          "opercule"
+        ]
+      }
+    }
+  }
+}
