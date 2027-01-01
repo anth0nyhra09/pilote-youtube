@@ -1,2 +1,2 @@
 controle-claude
-2026-12-31 17h40 : valider la longue Nutella du 02/01
+2027-01-01 15h03 : refuser le Short Canette casse (refait avec un texte verifie)
