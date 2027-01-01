@@ -1,9 +1,4 @@
-portrait: ring | pull | tab | can | beer | bicycle | opener
-Drinking can ring-pull tab
-Ring pull | ring
-Abreisslasche | Abreisslasche
-Pull ring can litter | ring
-Beer can litter beach | can
-Bicycle portrait vertical | bicycle
-File:Mountain bicycle.jpg
-File:Bicycle frame mtb hardtail.jpg
+portrait: picnic | pique-nique
+Family picnic | picnic
+Picnic 1950s | picnic
+Picnic in the park | picnic
