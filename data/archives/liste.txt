@@ -1,48 +1,30 @@
-R1 Beer cans collection vintage → 6
-  R1.1 Vintage Novelty Cigarette Lighter - Genesee Beer Can (Our 1 Brewery Makes It Best) (161678 [File:Vintage Novelty Cigarette Lighter - Genesee Beer Can (Our 1 Brewery Makes It Best) (16167866172).jpg]
-  R1.2 Pair of Vintage Carling Black Label Miniature Beer Can Cigarette Lighters, Made in Japan,  [File:Pair of Vintage Carling Black Label Miniature Beer Can Cigarette Lighters, Made in Japan, "The Best Beers in the World are from Carling" (-88 & -89) (9276801779).jpg]
-  R1.3 Vintage Budweiser Beer Can Novelty Transistor Radio, AM-FM Bands, Windsor Industries Inc., [File:Vintage Budweiser Beer Can Novelty Transistor Radio, AM-FM Bands, Windsor Industries Inc., Made In Hong Kong (44777979884).jpg]
-  R1.4 Vintage Budweiser Beer Can Novelty Transistor Radio, AM-FM Bands, Windsor Industries Inc., [File:Vintage Budweiser Beer Can Novelty Transistor Radio, AM-FM Bands, Windsor Industries Inc., Made In Hong Kong (43686375600).jpg]
-  R1.5 A COLLECTION OF BEER CANS (1424845406) [File:A COLLECTION OF BEER CANS (1424845406).jpg]
-  R1.6 EMPTY STEEL BEER AND SOFT DRINK CANS WERE ACCUMULATED FROM A VARIETY OF SOURCES NEAR TAOS, [File:"Schlitz Beer" detail, Empty beer cans (cropped).jpg]
-R2 Krueger → 6
-  R2.1 Alan Krueger official portrait [File:Alan Krueger official portrait.jpg]
-  R2.2 Alan Krueger (cropped) [File:Alan Krueger (cropped).jpg]
-  R2.3 20170817 AlanKrueger FacultyPortrait CF 0011 (cropped) [File:20170817 AlanKrueger FacultyPortrait CF 0011 (cropped).jpg]
-  R2.4 Ashlyn Krueger (Roland Garros 2023) 03 [File:Ashlyn Krueger (Roland Garros 2023) 03.jpg]
-  R2.5 Ashlyn Krueger (Roland Garros 2023) 05 [File:Ashlyn Krueger (Roland Garros 2023) 05.jpg]
-  R2.6 Ashlyn Krueger (Roland Garros 2023) 01 [File:Ashlyn Krueger (Roland Garros 2023) 01.jpg]
-R3 Flat top can → 3
-  R3.1 Flat white coffee at Highgate Cricket Club, Haringey, top view position 2 [File:Flat white coffee at Highgate Cricket Club, Haringey, top view position 2.jpg]
-  R3.2 Flat white coffee at Highgate Cricket Club, Haringey, top view position 1 [File:Flat white coffee at Highgate Cricket Club, Haringey, top view position 1.jpg]
-  R3.3 Cans on display at the Beer Can Museum [File:Cans on display at the Beer Can Museum.jpg]
-R4 Churchkey → 6
-  R4.1 Opening a Beer Can 1963 [File:Opening a Beer Can 1963.jpg]
-  R4.2 Churchkey patent 1996550 [File:Churchkey patent 1996550.jpg]
-  R4.3 ChurchKey Sampler [File:ChurchKey Sampler.jpg]
-  R4.4 Lucky Lager Can [File:Lucky Lager Can.JPG]
-  R4.5 Punched beer can [File:Punched beer can.jpg]
-  R4.6 - Coca-Cola - Old bottle opener - [File:- Coca-Cola - Old bottle opener -.jpg]
-R5 Pull tab → 1
-  R5.1 Pull tab can [File:Pull tab can.jpg]
-R6 Ring pull can → 0
-R7 Soda can tab closeup → 6
-  R7.1 Soda can melted in ceramic kiln [File:Soda can melted in ceramic kiln.JPG]
-  R7.2 Soda cans for sale (Hoogvliet), Kleiwegkwartier, Rotterdam (2022) 01 [File:Soda cans for sale (Hoogvliet), Kleiwegkwartier, Rotterdam (2022) 01.jpg]
-  R7.3 Soda can stove and stand and wind screen [File:Soda can stove and stand and wind screen.jpg]
-  R7.4 Soda can stove burning 1 [File:Soda can stove burning 1.jpg]
-  R7.5 Soda can stove on tatami [File:Soda can stove on tatami.jpg]
-  R7.6 Soda can stove with mesh stand [File:Soda can stove with mesh stand.jpg]
-R8 bicycle aluminium frame | bicycle → 0
-R9 1959 Cadillac bumper | Cadillac → 6
-  R9.1 1959 Cadillac [File:1959 Cadillac.jpg]
-  R9.2 1959 Cadillac [File:1959 Cadillac.png]
-  R9.3 1959 Cadillac (14010459977) [File:1959 Cadillac (14010459977).jpg]
-  R9.4 1959 Cadillac (16966646780) [File:1959 Cadillac (16966646780).jpg]
-  R9.5 1959 Cadillac (2) (28679652670) [File:1959 Cadillac (2) (28679652670).jpg]
-  R9.6 1959 Cadillac (2525881151) [File:1959 Cadillac (2525881151).jpg]
-R10 Beverage can opening → 4
-  R10.1 Beverage can lids- external and internal views [File:Beverage can lids- external and internal views.png]
-  R10.2 Beverage can lid--open--viewed from inside. [File:Beverage can lid--open--viewed from inside..png]
-  R10.3 Beverage can pull-tab and stay-on-tab [File:Beverage can pull-tab and stay-on-tab.JPG]
-  R10.4 Beverage cans [File:Beverage cans.jpg]
+R1 Bicycle | bicycle → 6
+  R1.1 Bicycle reflections [File:Bicycle reflections.jpg]
+  R1.2 Jackdaw on bicycle handle bars Bustation Amsterdam Sloterdijk 2016-09-12-6540 [File:Jackdaw on bicycle handle bars Bustation Amsterdam Sloterdijk 2016-09-12-6540.jpg]
+  R1.3 Parked bicycle with graffitied building facade and doors in Amsterdam [File:Parked bicycle with graffitied building facade and doors in Amsterdam.jpg]
+  R1.4 Bicycle in the Meuse River Maastricht [File:Bicycle in the Meuse River Maastricht.jpg]
+  R1.5 Bicycle crankset Shimano 105 R7000 (chainring 50-34, length 172.5mm, 11 speed) [File:Bicycle crankset Shimano 105 R7000 (chainring 50-34, length 172.5mm, 11 speed).jpg]
+  R1.6 Commuting by bicycle [File:Commuting by bicycle.jpg]
+R2 Mountain bicycle | bicycle → 6
+  R2.1 Mountain bicycle [File:Mountain bicycle.jpg]
+  R2.2 A rigid fork mountain bicycle [File:A rigid fork mountain bicycle.JPG]
+  R2.3 Bicycle at the Cycling Event, Priory Park - geograph.org.uk - 556628 [File:Bicycle at the Cycling Event, Priory Park - geograph.org.uk - 556628.jpg]
+  R2.4 Bicycle frame mtb hardtail [File:Bicycle frame mtb hardtail.jpg]
+  R2.5 Bukhangang Bicycle Path 1 [File:Bukhangang Bicycle Path 1.jpg]
+  R2.6 Bike frame on a specialist mountain bike [File:Bike frame on a specialist mountain bike.jpg]
+R3 Pull tabs ground | pulltab → 0
+R4 Pulltab → 0
+R5 Aluminium beverage can | can → 6
+  R5.1 Aluminium can model 1 N [File:Aluminium can model 1 N.PNG]
+  R5.2 Aluminium can model 1 J [File:Aluminium can model 1 J.PNG]
+  R5.3 DIY Beverage-can alcohol burner [File:DIY Beverage-can alcohol burner.jpg]
+  R5.4 Beverage pull tab [File:Beverage pull tab.jpg]
+  R5.5 Coca-cola 50cl can - Italia [File:Coca-cola 50cl can - Italia.jpg]
+  R5.6 Can.KuromatsuSarsaparilla [File:Can.KuromatsuSarsaparilla.jpg]
+R6 Beer can 1935 | can → 6
+  R6.1 Beer can (blue) [File:Beer can (blue).jpg]
+  R6.2 Beer can chicken [File:Beer can chicken.jpg]
+  R6.3 Beer can face - Flickr - chidorian [File:Beer can face - Flickr - chidorian.jpg]
+  R6.4 Beer can pop-top display, Budweiser Brewery,jpg (cropped) [File:Beer can pop-top display, Budweiser Brewery,jpg (cropped).jpg]
+  R6.5 Beer can, Ramackan - geograph.org.uk - 3227299 [File:Beer can, Ramackan - geograph.org.uk - 3227299.jpg]
+  R6.6 Beer can chicken 3 [File:Beer can chicken 3.jpg]
