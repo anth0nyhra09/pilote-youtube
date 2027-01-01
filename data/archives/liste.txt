@@ -1,42 +1,25 @@
-R1 tessera annonaria | annonaria → 0
-R2 Giandujot | Giandujot → 1
-  R2.1 Camion Giandujot [File:Camion Giandujot.jpg]
-R3 Gianduia cioccolato | Gianduia → 0
-R4 cremino cioccolato | cremino → 3
-  R4.1 Cremino Fiat 03 [File:Cremino Fiat 03.jpg]
-  R4.2 Cremino Fiat 01 [File:Cremino Fiat 01.jpg]
-  R4.3 Cremino Fiat 02 [File:Cremino Fiat 02.jpg]
-R5 chocolate block knife | chocolate → 0
-R6 bread and chocolate slices | chocolate → 6
-  R6.1 Dark chocolate & banana loaf - Bread & Milk 2024-06-27 [File:Dark chocolate & banana loaf - Bread & Milk 2024-06-27.jpg]
-  R6.2 Chocolate-coloured sourdough bread [File:Chocolate-coloured sourdough bread.jpeg]
-  R6.3 Garlic toast and chocolate donuts [File:Garlic toast and chocolate donuts.jpg]
-  R6.4 2020-04-12 16 31 31 A slice of home-made chocolate chip banana bread in the Franklin Farm  [File:2020-04-12 16 31 31 A slice of home-made chocolate chip banana bread in the Franklin Farm section of Oak Hill, Fairfax County, Virginia.jpg]
-  R6.5 2020-04-10 12 14 49 A slice of home-made chocolate chip banana bread in the Franklin Farm  [File:2020-04-10 12 14 49 A slice of home-made chocolate chip banana bread in the Franklin Farm section of Oak Hill, Fairfax County, Virginia.jpg]
-  R6.6 2020-04-12 16 29 28 A slice of home-made chocolate chip banana bread in the Franklin Farm  [File:2020-04-12 16 29 28 A slice of home-made chocolate chip banana bread in the Franklin Farm section of Oak Hill, Fairfax County, Virginia.jpg]
-R7 Nutella knife | Nutella → 0
-R8 Nutella 1960s | Nutella → 0
-R9 Alba Cuneo veduta | Alba → 0
-R10 Brandenburger Tor Berlin | Brandenburger → 6
-  R10.1 Brandenburger Tor Berlin, 2024 [File:Brandenburger Tor Berlin, 2024.jpg]
-  R10.2 Brandenburger Tor Berlin-Mitte [File:Brandenburger Tor Berlin-Mitte.jpg]
-  R10.3 Brandenburger Tor Berlin-Mitte from west 2025-12-12 01 [File:Brandenburger Tor Berlin-Mitte from west 2025-12-12 01.jpg]
-  R10.4 Brandenburger Tor Berlin-Mitte from west 2025-12-12 02 [File:Brandenburger Tor Berlin-Mitte from west 2025-12-12 02.jpg]
-  R10.5 Brandenburger Tor Berlin-Mitte from west 2025-12-12 03 [File:Brandenburger Tor Berlin-Mitte from west 2025-12-12 03.jpg]
-  R10.6 Brandenburger Tor Berlin [File:Brandenburger Tor Berlin.jpg]
-R11 courthouse United States federal building | courthouse → 0
-R12 Lithgow main street | Lithgow → 6
-  R12.1 Main Street, Lithgow, NSW, 2026, 06 [File:Main Street, Lithgow, NSW, 2026, 06.jpg]
-  R12.2 Main Street, Lithgow, NSW, 2026, 16 [File:Main Street, Lithgow, NSW, 2026, 16.jpg]
-  R12.3 Main Street, Lithgow, NSW, 2026, 17 [File:Main Street, Lithgow, NSW, 2026, 17.jpg]
-  R12.4 Main Street, Lithgow, NSW, 2026, 14 [File:Main Street, Lithgow, NSW, 2026, 14.jpg]
-  R12.5 Main Street, Lithgow, NSW, 2026, 11 [File:Main Street, Lithgow, NSW, 2026, 11.jpg]
-  R12.6 Main Street, Lithgow, NSW, 2026, 13 [File:Main Street, Lithgow, NSW, 2026, 13.jpg]
-R13 Statue of Liberty New York | Liberty → 6
-  R13.1 Liberty Island photo Don Ramey Logan [File:Liberty Island photo Don Ramey Logan.jpg]
-  R13.2 Statue of Liberty, NY [File:Statue of Liberty, NY.jpg]
-  R13.3 Statue of Liberty frontal 2 [File:Statue of Liberty frontal 2.jpg]
-  R13.4 Statue of Liberty Annular Solar Eclipse (51239095574) [File:Statue of Liberty Annular Solar Eclipse (51239095574).jpg]
-  R13.5 Statue of Liberty frontal 2 crop [File:Statue of Liberty frontal 2 crop.JPG]
-  R13.6 LibertyStatue [File:LibertyStatue.JPG]
-R14 francobollo Nutella | Nutella → 0
+R1 crushed aluminium cans recycling → 6
+  R1.1 Crushed can recycling mounds (cropped) [File:Crushed can recycling mounds (cropped).jpg]
+  R1.2 USMC-110114-M-2664B-059 [File:USMC-110114-M-2664B-059.jpg]
+  R1.3 Crushed cans (9691248780) [File:Crushed cans (9691248780).jpg]
+  R1.4 Crushed can recycling mounds [File:Crushed can recycling mounds.jpg]
+  R1.5 Bronze Age lock ring [File:Bronze Age lock ring (FindID 506720).jpg]
+  R1.6 bronzeagegoldlockring [File:Bronzeagegoldlockring (FindID 559966).jpg]
+R2 Krueger beer can → 0
+R3 flat top beer can opener → 0
+R4 church key opener → 0
+R5 pull-tab beverage can → 0
+R6 discarded pull tabs → 1
+  R6.1 Discarded pulltabs 2016 [File:Discarded pulltabs 2016.JPG]
+R7 stay-on tab drink can → 6
+  R7.1 Press-button top on a circa 1977 Shasta soda can from Oregon [File:Press-button top on a circa 1977 Shasta soda can from Oregon.jpg]
+  R7.2 Napoleon Living Statue (8129215348) [File:Napoleon Living Statue (8129215348).jpg]
+  R7.3 Napoleon Living Human Statue (8129190465) [File:Napoleon Living Human Statue (8129190465).jpg]
+  R7.4 Napoleon Human Statue (8129214716) [File:Napoleon Human Statue (8129214716).jpg]
+  R7.5 Mid-1970s Shasta soda cans from Oregon, one with press-button opener, the other requiring  [File:Mid-1970s Shasta soda cans from Oregon, one with press-button opener, the other requiring a church key to open.jpg]
+  R7.6 Cragmont Grapefruit Soda cans from the 1970s, '80s, and '90s [File:Cragmont Grapefruit Soda cans from the 1970s, '80s, and '90s.jpg]
+R8 soda cans supermarket shelf → 2
+  R8.1 Soda cans for sale (Hoogvliet), Kleiwegkwartier, Rotterdam (2022) 01 [File:Soda cans for sale (Hoogvliet), Kleiwegkwartier, Rotterdam (2022) 01.jpg]
+  R8.2 Soda cans for sale (Hoogvliet), Kleiwegkwartier, Rotterdam (2022) 02 [File:Soda cans for sale (Hoogvliet), Kleiwegkwartier, Rotterdam (2022) 02.jpg]
+R9 aluminium bicycle → 0
+R10 1950s picnic car | picnic → 0
