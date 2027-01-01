@@ -1,25 +1,48 @@
-R1 crushed aluminium cans recycling → 6
-  R1.1 Crushed can recycling mounds (cropped) [File:Crushed can recycling mounds (cropped).jpg]
-  R1.2 USMC-110114-M-2664B-059 [File:USMC-110114-M-2664B-059.jpg]
-  R1.3 Crushed cans (9691248780) [File:Crushed cans (9691248780).jpg]
-  R1.4 Crushed can recycling mounds [File:Crushed can recycling mounds.jpg]
-  R1.5 Bronze Age lock ring [File:Bronze Age lock ring (FindID 506720).jpg]
-  R1.6 bronzeagegoldlockring [File:Bronzeagegoldlockring (FindID 559966).jpg]
-R2 Krueger beer can → 0
-R3 flat top beer can opener → 0
-R4 church key opener → 0
-R5 pull-tab beverage can → 0
-R6 discarded pull tabs → 1
-  R6.1 Discarded pulltabs 2016 [File:Discarded pulltabs 2016.JPG]
-R7 stay-on tab drink can → 6
-  R7.1 Press-button top on a circa 1977 Shasta soda can from Oregon [File:Press-button top on a circa 1977 Shasta soda can from Oregon.jpg]
-  R7.2 Napoleon Living Statue (8129215348) [File:Napoleon Living Statue (8129215348).jpg]
-  R7.3 Napoleon Living Human Statue (8129190465) [File:Napoleon Living Human Statue (8129190465).jpg]
-  R7.4 Napoleon Human Statue (8129214716) [File:Napoleon Human Statue (8129214716).jpg]
-  R7.5 Mid-1970s Shasta soda cans from Oregon, one with press-button opener, the other requiring  [File:Mid-1970s Shasta soda cans from Oregon, one with press-button opener, the other requiring a church key to open.jpg]
-  R7.6 Cragmont Grapefruit Soda cans from the 1970s, '80s, and '90s [File:Cragmont Grapefruit Soda cans from the 1970s, '80s, and '90s.jpg]
-R8 soda cans supermarket shelf → 2
-  R8.1 Soda cans for sale (Hoogvliet), Kleiwegkwartier, Rotterdam (2022) 01 [File:Soda cans for sale (Hoogvliet), Kleiwegkwartier, Rotterdam (2022) 01.jpg]
-  R8.2 Soda cans for sale (Hoogvliet), Kleiwegkwartier, Rotterdam (2022) 02 [File:Soda cans for sale (Hoogvliet), Kleiwegkwartier, Rotterdam (2022) 02.jpg]
-R9 aluminium bicycle → 0
-R10 1950s picnic car | picnic → 0
+R1 Beer cans collection vintage → 6
+  R1.1 Vintage Novelty Cigarette Lighter - Genesee Beer Can (Our 1 Brewery Makes It Best) (161678 [File:Vintage Novelty Cigarette Lighter - Genesee Beer Can (Our 1 Brewery Makes It Best) (16167866172).jpg]
+  R1.2 Pair of Vintage Carling Black Label Miniature Beer Can Cigarette Lighters, Made in Japan,  [File:Pair of Vintage Carling Black Label Miniature Beer Can Cigarette Lighters, Made in Japan, "The Best Beers in the World are from Carling" (-88 & -89) (9276801779).jpg]
+  R1.3 Vintage Budweiser Beer Can Novelty Transistor Radio, AM-FM Bands, Windsor Industries Inc., [File:Vintage Budweiser Beer Can Novelty Transistor Radio, AM-FM Bands, Windsor Industries Inc., Made In Hong Kong (44777979884).jpg]
+  R1.4 Vintage Budweiser Beer Can Novelty Transistor Radio, AM-FM Bands, Windsor Industries Inc., [File:Vintage Budweiser Beer Can Novelty Transistor Radio, AM-FM Bands, Windsor Industries Inc., Made In Hong Kong (43686375600).jpg]
+  R1.5 A COLLECTION OF BEER CANS (1424845406) [File:A COLLECTION OF BEER CANS (1424845406).jpg]
+  R1.6 EMPTY STEEL BEER AND SOFT DRINK CANS WERE ACCUMULATED FROM A VARIETY OF SOURCES NEAR TAOS, [File:"Schlitz Beer" detail, Empty beer cans (cropped).jpg]
+R2 Krueger → 6
+  R2.1 Alan Krueger official portrait [File:Alan Krueger official portrait.jpg]
+  R2.2 Alan Krueger (cropped) [File:Alan Krueger (cropped).jpg]
+  R2.3 20170817 AlanKrueger FacultyPortrait CF 0011 (cropped) [File:20170817 AlanKrueger FacultyPortrait CF 0011 (cropped).jpg]
+  R2.4 Ashlyn Krueger (Roland Garros 2023) 03 [File:Ashlyn Krueger (Roland Garros 2023) 03.jpg]
+  R2.5 Ashlyn Krueger (Roland Garros 2023) 05 [File:Ashlyn Krueger (Roland Garros 2023) 05.jpg]
+  R2.6 Ashlyn Krueger (Roland Garros 2023) 01 [File:Ashlyn Krueger (Roland Garros 2023) 01.jpg]
+R3 Flat top can → 3
+  R3.1 Flat white coffee at Highgate Cricket Club, Haringey, top view position 2 [File:Flat white coffee at Highgate Cricket Club, Haringey, top view position 2.jpg]
+  R3.2 Flat white coffee at Highgate Cricket Club, Haringey, top view position 1 [File:Flat white coffee at Highgate Cricket Club, Haringey, top view position 1.jpg]
+  R3.3 Cans on display at the Beer Can Museum [File:Cans on display at the Beer Can Museum.jpg]
+R4 Churchkey → 6
+  R4.1 Opening a Beer Can 1963 [File:Opening a Beer Can 1963.jpg]
+  R4.2 Churchkey patent 1996550 [File:Churchkey patent 1996550.jpg]
+  R4.3 ChurchKey Sampler [File:ChurchKey Sampler.jpg]
+  R4.4 Lucky Lager Can [File:Lucky Lager Can.JPG]
+  R4.5 Punched beer can [File:Punched beer can.jpg]
+  R4.6 - Coca-Cola - Old bottle opener - [File:- Coca-Cola - Old bottle opener -.jpg]
+R5 Pull tab → 1
+  R5.1 Pull tab can [File:Pull tab can.jpg]
+R6 Ring pull can → 0
+R7 Soda can tab closeup → 6
+  R7.1 Soda can melted in ceramic kiln [File:Soda can melted in ceramic kiln.JPG]
+  R7.2 Soda cans for sale (Hoogvliet), Kleiwegkwartier, Rotterdam (2022) 01 [File:Soda cans for sale (Hoogvliet), Kleiwegkwartier, Rotterdam (2022) 01.jpg]
+  R7.3 Soda can stove and stand and wind screen [File:Soda can stove and stand and wind screen.jpg]
+  R7.4 Soda can stove burning 1 [File:Soda can stove burning 1.jpg]
+  R7.5 Soda can stove on tatami [File:Soda can stove on tatami.jpg]
+  R7.6 Soda can stove with mesh stand [File:Soda can stove with mesh stand.jpg]
+R8 bicycle aluminium frame | bicycle → 0
+R9 1959 Cadillac bumper | Cadillac → 6
+  R9.1 1959 Cadillac [File:1959 Cadillac.jpg]
+  R9.2 1959 Cadillac [File:1959 Cadillac.png]
+  R9.3 1959 Cadillac (14010459977) [File:1959 Cadillac (14010459977).jpg]
+  R9.4 1959 Cadillac (16966646780) [File:1959 Cadillac (16966646780).jpg]
+  R9.5 1959 Cadillac (2) (28679652670) [File:1959 Cadillac (2) (28679652670).jpg]
+  R9.6 1959 Cadillac (2525881151) [File:1959 Cadillac (2525881151).jpg]
+R10 Beverage can opening → 4
+  R10.1 Beverage can lids- external and internal views [File:Beverage can lids- external and internal views.png]
+  R10.2 Beverage can lid--open--viewed from inside. [File:Beverage can lid--open--viewed from inside..png]
+  R10.3 Beverage can pull-tab and stay-on-tab [File:Beverage can pull-tab and stay-on-tab.JPG]
+  R10.4 Beverage cans [File:Beverage cans.jpg]
