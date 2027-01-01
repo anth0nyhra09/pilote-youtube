@@ -49,6 +49,17 @@ def chercher(requete, source, orientation="landscape", n=3, commons_seul=False, 
 
 medias.chercher = chercher
 
+lies = [0]  # fichiers LIÉS au sujet (article, catégorie), lus sans le moteur de recherche (01/01)
+
+
+def reservoir(sujet, ancre, n=150, exclus=None, wiki=""):
+    return [{"id": f"lie-{i}", "genre": "image", "url": "mock", "apercu": "mock", "graine": f"lie{i}",
+             "orientation": "portrait", "credit": f"Fichier lié {i} — auteur (CC0), Wikimedia Commons"}
+            for i in range(min(n, lies[0])) if f"lie-{i}" not in (exclus or ())]
+
+
+medias.reservoir = reservoir
+
 CONSIGNE = "Documentary photograph, close-up of an elderly woman looking at the sky, 35mm film"
 phrases = [f"Phrase {i} sur le Concorde." for i in range(8)]
 stock_demande = [""]
@@ -253,6 +264,14 @@ if isinstance(imgs, list):
     verifie("description avec des images IA : « certaines images générées par IA »",
             "Voix et certaines images générées par IA." in texte)
 ia_dispo[0] = False
+
+# 01/01 (Short Canette : Commons « trop occupé » 10 min, 4 fichiers pour 12 plans) : les fichiers liés complètent
+lies[0] = 16
+imgs = fabrique(4)
+verifie("recherche presque vide : les fichiers liés au sujet complètent, aucune image IA",
+        isinstance(imgs, list) and len(imgs) == 16 and not appels_ia
+        and len({str(x["fichier"]) for x in imgs}) == 16)
+lies[0] = 0
 
 shutil.rmtree(dossier, ignore_errors=True)
 sys.exit(1 if erreurs else 0)
