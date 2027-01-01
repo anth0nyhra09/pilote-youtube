@@ -7562,7 +7562,7 @@
     "type": "short",
     "date": "2026-12-31",
     "heure": "15:01",
-    "statut": "programmee",
+    "statut": "publiee",
     "jour_utc": "2026-12-31",
     "pour": "2027-01-01",
     "format": "fait_choc",
@@ -7595,7 +7595,6 @@
       "decide_le": "2026-12-31T14:49:43Z",
       "note": "31/12 : Short Velcro (01/01). Texte vérifié (OMPI, velcro.com, Wikipedia), 11 images remplacées par des photos précises, planche complète vue. 1er contrôle : corrigée."
     },
-    "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nTu le savais ?",
     "temps_s": 1018,
     "neurones": 1282,
     "appels_llm": 11,
