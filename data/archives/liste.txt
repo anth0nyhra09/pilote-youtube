@@ -1,34 +1,15 @@
-R1 Drinking can ring-pull tab → 6
-  R1.1 HK soft drink 芬達 Fanta Orange Flavoured Soda n metal can easy pull ring key October 2024 R [File:HK soft drink 芬達 Fanta Orange Flavoured Soda n metal can easy pull ring key October 2024 R12S 01.jpg]
-  R1.2 Drinking can ring-pull tab [File:Drinking can ring-pull tab.jpg]
-  R1.3 JP 日本 Japan 沖繩 OKINAWA 沖繩美麗海水族館 Okinawa Churaumi Aquarium 禮品店 shop 汽水 soft drink metal can [File:JP 日本 Japan 沖繩 OKINAWA 沖繩美麗海水族館 Okinawa Churaumi Aquarium 禮品店 shop 汽水 soft drink metal can 拉環 Ring-pull tab January 2025 R12S 01.jpg]
-  R1.4 JP 日本 Japan 沖繩 OKINAWA 沖繩美麗海水族館 Okinawa Churaumi Aquarium 禮品店 shop 汽水 soft drink metal can [File:JP 日本 Japan 沖繩 OKINAWA 沖繩美麗海水族館 Okinawa Churaumi Aquarium 禮品店 shop 汽水 soft drink metal can 拉環 Ring-pull tab January 2025 R12S 02.jpg]
-  R1.5 JP 日本 Japan 沖繩 OKINAWA 沖繩美麗海水族館 Okinawa Churaumi Aquarium 禮品店 shop 汽水 soft drink metal can [File:JP 日本 Japan 沖繩 OKINAWA 沖繩美麗海水族館 Okinawa Churaumi Aquarium 禮品店 shop 汽水 soft drink metal can 拉環 Ring-pull tab January 2025 R12S 03.jpg]
-  R1.6 HK soft drink 芬達 Fanta Orange Flavoured Soda n metal can easy pull ring key October 2024 R [File:HK soft drink 芬達 Fanta Orange Flavoured Soda n metal can easy pull ring key October 2024 R12S 02.jpg]
-R2 Ring pull | ring → 6
-  R2.1 Pull the ring up - geograph.org.uk - 6758787 [File:Pull the ring up - geograph.org.uk - 6758787.jpg]
-  R2.2 Made from ring pulls by the Purple Community Fund in the Philippines [File:Made from ring pulls by the Purple Community Fund in the Philippines.jpg]
-  R2.3 Pull the Plug - Ring the Change - geograph.org.uk - 6748384 [File:Pull the Plug - Ring the Change - geograph.org.uk - 6748384.jpg]
-  R2.4 HK soft drink 芬達 Fanta Orange Flavoured Soda n metal can easy pull ring key October 2024 R [File:HK soft drink 芬達 Fanta Orange Flavoured Soda n metal can easy pull ring key October 2024 R12S 01.jpg]
-  R2.5 Beverage pull tab [File:Beverage pull tab.jpg]
-  R2.6 Ring-Pull-System [File:Ring-Pull-System.jpg]
-R3 Abreisslasche | Abreisslasche → 0
-R4 Pull ring can litter | ring → 6
-  R4.1 HK soft drink 芬達 Fanta Orange Flavoured Soda n metal can easy pull ring key October 2024 R [File:HK soft drink 芬達 Fanta Orange Flavoured Soda n metal can easy pull ring key October 2024 R12S 01.jpg]
-  R4.2 Beverage pull tab [File:Beverage pull tab.jpg]
-  R4.3 Ring cap [File:Ring cap.jpg]
-  R4.4 Drinking can ring-pull tab [File:Drinking can ring-pull tab.jpg]
-  R4.5 HK soft drink 芬達 Fanta Orange Flavoured Soda n metal can easy pull ring key October 2024 R [File:HK soft drink 芬達 Fanta Orange Flavoured Soda n metal can easy pull ring key October 2024 R12S 02.jpg]
-  R4.6 JP 日本 Japan 沖繩 OKINAWA 沖繩美麗海水族館 Okinawa Churaumi Aquarium 禮品店 shop 汽水 soft drink metal can [File:JP 日本 Japan 沖繩 OKINAWA 沖繩美麗海水族館 Okinawa Churaumi Aquarium 禮品店 shop 汽水 soft drink metal can 拉環 Ring-pull tab January 2025 R12S 02.jpg]
-R5 Beer can litter beach | can → 6
-  R5.1 BEER CANS IN KILLINEY (1424846664) [File:BEER CANS IN KILLINEY (1424846664).jpg]
-  R5.2 A COLLECTION OF BEER CANS (1424845406) [File:A COLLECTION OF BEER CANS (1424845406).jpg]
-  R5.3 Beer can (blue) [File:Beer can (blue).jpg]
-  R5.4 Beer can chicken [File:Beer can chicken.jpg]
-  R5.5 Beer can face - Flickr - chidorian [File:Beer can face - Flickr - chidorian.jpg]
-  R5.6 Beer can pop-top display, Budweiser Brewery,jpg (cropped) [File:Beer can pop-top display, Budweiser Brewery,jpg (cropped).jpg]
-R6 Bicycle portrait vertical | bicycle → 0
-R7 File:Mountain bicycle.jpg → 1
-  R7.1 Mountain bicycle [File:Mountain bicycle.jpg]
-R8 File:Bicycle frame mtb hardtail.jpg → 1
-  R8.1 Bicycle frame mtb hardtail [File:Bicycle frame mtb hardtail.jpg]
+R1 Family picnic | picnic → 6
+  R1.1 Family picnic, Himeji Castle grounds, Himeji, 2016 [File:Family picnic, Himeji Castle grounds, Himeji, 2016.jpg]
+  R1.2 Family picnic, Dilijan [File:Family picnic, Dilijan.jpg]
+  R1.3 Family picnic, Fishponds Lock - geograph.org.uk - 3958227 [File:Family picnic, Fishponds Lock - geograph.org.uk - 3958227.jpg]
+  R1.4 A family enjoys a picnic beside the Buena Vista Lagoon. The body of water is an excellent  [File:Family picnic Buena Vista Lagoon-557488.jpg]
+  R1.5 Family picnic Kulanaokuaiki Campground NPS Photo Janice Wei (43852400890) [File:Family picnic Kulanaokuaiki Campground NPS Photo Janice Wei (43852400890).jpg]
+  R1.6 Family picnic in Tamilnadu [File:Family picnic in Tamilnadu.jpg]
+R2 Picnic 1950s | picnic → 0
+R3 Picnic in the park | picnic → 6
+  R3.1 Picnic in the Mountains; Single Page Illustration [File:Picnic in the Mountains.jpg]
+  R3.2 Picnic in the Woods (Unsplash) [File:Picnic in the Woods (Unsplash).jpg]
+  R3.3 Picnic in the country, Timor Rock (6104773228) [File:Picnic in the country, Timor Rock (6104773228).jpg]
+  R3.4 Picnic in the forest of Rmilat [File:Picnic in the forest of Rmilat.jpg]
+  R3.5 Picnic in the mountains [File:Picnic in the mountains.jpg]
+  R3.6 Picnic in the Botanics - geograph.org.uk - 2029585 [File:Picnic in the Botanics - geograph.org.uk - 2029585.jpg]
