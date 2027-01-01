@@ -407,3 +407,7 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 
 ## 31/12/2026 (17 h 55) — Contrôle : rien de bloqué ni en attente (Shorts 31/12 et 01/01, longues 31/12 et 02/01 prêtes ou sorties)
 - Longue Nutella : intitulé de crédits doublé après retouche → `retouche.bloc_credits` + test, commentaire épinglé corrigé, leçon (description déjà en ligne : inchangée).
+
+## 01/01/2027 (16 h) — Contrôle : Short Canette du 02/01 refait et validé (18 h 30) ; Short du 01/01 et longue du 02/01 prêts
+- 1er contrôle : Short Canette : corrigée (« 670 » du titre jamais dit, Wikimedia saturé = 4 images en boucle → `faits.chiffre_du_titre_absent`, fichiers liés aussi pour un Short, `test_titre_chiffre`, `test_images_secours`, 3 leçons ; texte vérifié et 14 images).
+- Reste : Wikimedia « trop occupé » tout le run (78 refus) ; piste à essayer sur une vidéo : recherche de secours hors Wikimedia (Openverse).
