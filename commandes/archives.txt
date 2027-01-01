@@ -1,15 +1,11 @@
-paysage: Nutella
-tessera annonaria | annonaria
-Giandujot | Giandujot
-Gianduia cioccolato | Gianduia
-cremino cioccolato | cremino
-chocolate block knife | chocolate
-bread and chocolate slices | chocolate
-Nutella knife | Nutella
-Nutella 1960s | Nutella
-Alba Cuneo veduta | Alba
-Brandenburger Tor Berlin | Brandenburger
-courthouse United States federal building | courthouse
-Lithgow main street | Lithgow
-Statue of Liberty New York | Liberty
-francobollo Nutella | Nutella
+portrait: can | cans | beer can | pull tab | bicycle | tab | opener | picnic
+crushed aluminium cans recycling
+Krueger beer can
+flat top beer can opener
+church key opener
+pull-tab beverage can
+discarded pull tabs
+stay-on tab drink can
+soda cans supermarket shelf
+aluminium bicycle
+1950s picnic car | picnic
