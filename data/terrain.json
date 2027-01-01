@@ -1,161 +1,5 @@
 [
  {
-  "date": "2026-12-26",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Ne montre pas une galette des rois."
- },
- {
-  "date": "2026-12-26",
-  "agent": "controle_final_long",
-  "type": "longue",
-  "remarque": "Presence d'images hors-sujet montrant des parkings de supermarche et des batiments industriels americains contemporains sans rapport avec le sujet historique de la video."
- },
- {
-  "date": "2026-12-27",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre Sylvester Stallone en 2009 avec des logos et du texte moderne en arrière-plan (Venezia 2009), ne correspondant pas à l'année 1976 demandée."
- },
- {
-  "date": "2026-12-27",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre l'actrice Tessa Thompson au lieu de Sylvester Stallone."
- },
- {
-  "date": "2026-12-27",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un texte tronqué et du gribouillage au lieu d'une photo de Sylvester Stallone."
- },
- {
-  "date": "2026-12-27",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Visage inventé par IA pour représenter la personne réelle Sylvester Stallone."
- },
- {
-  "date": "2026-12-27",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Visage inventé par IA pour représenter la personne réelle Sylvester Stallone."
- },
- {
-  "date": "2026-12-27",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Visage inventé par IA pour représenter Sylvester Stallone et texte incohérent sur l'enseigne du cinéma."
- },
- {
-  "date": "2026-12-27",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un homme généré par IA au lieu d'une vraie photo de Sylvester Stallone."
- },
- {
-  "date": "2026-12-27",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un homme fictif généré par IA et non Sylvester Stallone."
- },
- {
-  "date": "2026-12-27",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un homme fictif généré par IA au lieu de Sylvester Stallone."
- },
- {
-  "date": "2026-12-27",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Les captures 4, 8, 9 et 10 répètent la même photo à la suite."
- },
- {
-  "date": "2026-12-27",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "La capture 11 montre un ornement doré sans rapport avec les nominations aux Oscars."
- },
- {
-  "date": "2026-12-27",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "La capture 12 montre une console de mixage audio sans rapport avec l'écriture du scénario."
- },
- {
-  "date": "2026-12-27",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "La capture 15 montre un carton de bocaux totalement hors sujet."
- },
- {
-  "date": "2026-12-27",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Répétitions d'images identiques : la capture 4 est réutilisée à l'identique pour les captures 7 et 8."
- },
- {
-  "date": "2026-12-27",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "La capture 3 est réutilisée à l'identique pour la capture 13."
- },
- {
-  "date": "2026-12-27",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Utilisation répétée d'images de stock génériques sans rapport direct avec Stallone ou le film Rocky (objectif de caméra et ruelle)"
- },
- {
-  "date": "2026-12-27",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Nombre excessif d'images d'ambiance/hors-sujet (plus d'une capture sur six)"
- },
- {
-  "date": "2026-12-27",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → En 2001, Warner Bros. Pictures engage Daniel Radcliffe, âgé d'environ 10 ans."
- },
- {
-  "date": "2026-12-27",
-  "agent": "verificateur",
-  "type": "short",
-  "remarque": "phrase imprecis → Pour la saga lancée en 2001, Warner Bros. Pictures confie le rôle principal à Daniel Radcliffe, âgé d'environ 10 ans au début de la production."
- },
- {
-  "date": "2026-12-27",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Ne montre pas un livre accessoire et texte coupé sur les bords."
- },
- {
-  "date": "2026-12-27",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Dessin amateur au crayon mal cadré et inadapté."
- },
- {
-  "date": "2026-12-27",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "La capture 15 montre un simple panneau de sortie touristique (« Hogwarts Bridge Exit ») hors sujet et peu professionnel."
- },
- {
-  "date": "2026-12-27",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Plusieurs captures affichent d'importants textes parasites en anglais sous les sous-titres (captures 2, 4, 10 et 15)."
- },
- {
-  "date": "2026-12-27",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "La capture 5 est mal recadrée et coupe le titre du livre et le nom de l'autrice."
- },
- {
   "date": "2026-12-27",
   "agent": "controle_final",
   "type": "short",
@@ -1798,5 +1642,161 @@
   "agent": "controle_image",
   "type": "short",
   "remarque": "image rejetée : Non-conforme au prompt : canette fantaisie sans rapport avec la marque Pepsi des années 1950."
+ },
+ {
+  "date": "2027-01-01",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Ne montre pas un vase ou une cruche médiévale, mais de simples fragments de céramique cassés."
+ },
+ {
+  "date": "2027-01-01",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Image IA non fidèle avec du faux texte déformé (« RED TREB ») au lieu d'une canette en fer-blanc de la Krueger Brewing Company de 1935."
+ },
+ {
+  "date": "2027-01-01",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Hors sujet total : montre une façade d'immeuble parisien (rue de la Canette) par homonymie au lieu d'une canette ancienne percée d'un ouvre-boîte."
+ },
+ {
+  "date": "2027-01-01",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Hors sujet : montre des voitures miniatures artisanales en canettes recyclées au lieu d'une canette Pepsi des années 1950."
+ },
+ {
+  "date": "2027-01-01",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Hors sujet : montre un réchaud à alcool fabriqué avec une canette au lieu d'une canette Pepsi des années 1950."
+ },
+ {
+  "date": "2027-01-01",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Hors sujet total : montre une rue ancienne de Paris (rue de la Canette) au lieu de l'invention de la canette moderne en 1974 aux États-Unis."
+ },
+ {
+  "date": "2027-01-01",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre une ruelle parisienne (rue des Canettes) au lieu de l'objet ou vase désigné par le mot d'origine."
+ },
+ {
+  "date": "2027-01-01",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre une façade d'immeuble au lieu de la première canette de bière en fer-blanc de 1935."
+ },
+ {
+  "date": "2027-01-01",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Anachronisme : l'image montre une canette de soda moderne en aluminium au lieu d'une boîte en fer-blanc de 1935."
+ },
+ {
+  "date": "2027-01-01",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre une canette moderne tenue à la main au lieu d'une canette ancienne percée de deux trous triangulaires."
+ },
+ {
+  "date": "2027-01-01",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Hors sujet : l'image montre une canette de marque Look Cola au lieu d'une boîte Pepsi des années 1950."
+ },
+ {
+  "date": "2027-01-01",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Hors sujet : l'image montre une canette de bière suisse Feldschlösschen au lieu d'une boîte Pepsi des années 1950."
+ },
+ {
+  "date": "2027-01-01",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre une canette de tonic moderne tenue en main, hors sujet pour la phrase expliquant le sens médiéval du mot (vase/pichet)."
+ },
+ {
+  "date": "2027-01-01",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre des canettes de bière modernes, en contradiction avec le sujet de la phrase sur le vase du XIIIe siècle."
+ },
+ {
+  "date": "2027-01-01",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre une canette de Coca-Cola moderne, sans rapport avec l'origine médiévale du mot kanete."
+ },
+ {
+  "date": "2027-01-01",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Incohérence physique / défaut IA : les trous triangulaires d'ouverture sont percés sur le flanc latéral de la canette au lieu du dessus."
+ },
+ {
+  "date": "2027-01-01",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Anachronisme : la canette censée dater des années 1950 présente une languette d'ouverture moderne sur le dessus."
+ },
+ {
+  "date": "2027-01-01",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : La canette montre une languette fixe moderne (stay-on tab) et non l'anneau détachable des années 1970 mentionné dans la phrase."
+ },
+ {
+  "date": "2027-01-01",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Capture 5 hors sujet (canette aux couleurs de drapeau sans logo Pepsi)."
+ },
+ {
+  "date": "2027-01-01",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Réutilisation d'images identiques (8/11 et 10/12)."
+ },
+ {
+  "date": "2027-01-01",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Réutilisation répétée de la même séquence d'images dans la seconde moitié de la vidéo (plans 9, 10, 11, 12 identiques aux plans 7, 2, 3, 4)."
+ },
+ {
+  "date": "2027-01-01",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Anachronisme au plan 3 : une boîte en métal moderne est utilisée pour illustrer un vase du XIIIe siècle."
+ },
+ {
+  "date": "2027-01-01",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Anachronisme aux plans 7 et 9 : des canettes en aluminium modernes multicolores illustrent les années 1950 et 1974."
+ },
+ {
+  "date": "2027-01-01",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Décalage sujet/image au plan 10 : l'étiquette Krueger de 1935 illustre la phrase sur les anneaux jetés à la plage dans les années 1970."
+ },
+ {
+  "date": "2027-01-01",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Répétition systématique en boucle des 4 mêmes visuels"
+ },
+ {
+  "date": "2027-01-01",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Incohérence entre les images répétées et le texte historique"
  }
 ]
