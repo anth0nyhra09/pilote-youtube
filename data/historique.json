@@ -7921,16 +7921,16 @@
     "duree": 42.436,
     "plans": 15,
     "titre": "Canette : il en faut 670 pour fabriquer un vélo 🚲",
-    "video_id": "RdLhX-4hoVM",
-    "url": "https://youtube.com/shorts/RdLhX-4hoVM",
+    "video_id": "dj8kl4a2b2w",
+    "url": "https://youtube.com/shorts/dj8kl4a2b2w",
     "heure_prevue": "2027-01-02T17:30:00Z",
     "controle_claude": {
       "etat": "en_attente",
       "motifs": [
         "vidéo retouchée : nouvelle relecture obligatoire"
       ],
-      "dossier": "data/controle_claude/RdLhX-4hoVM",
-      "depuis": "2027-01-01T14:43:53Z"
+      "dossier": "data/controle_claude/dj8kl4a2b2w",
+      "depuis": "2027-01-01T14:51:33Z"
     },
     "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nTu le savais, pour le vélo ?",
     "temps_s": 1416,
@@ -7941,7 +7941,7 @@
       "gemini-3.5-flash": 4,
       "gemini-3.5-flash-lite": 6
     },
-    "retouchee_de": "1RNWv-ZBH70",
+    "retouchee_de": "RdLhX-4hoVM",
     "video_origine": "1RNWv-ZBH70",
     "retouches": [
       "plan 1 (plans 1) : File:Crushed cans (9691248780).jpg",
@@ -7957,9 +7957,23 @@
       "plan 11 (plans 11) : File:Ring-Pull-System.jpg",
       "plan 12 (plans 12) : File:Beverage pull tab.jpg",
       "plan 13 (plans 13) : File:Beer can pop-top display, Budweiser Brewery,jpg (cropped).jpg",
+      "plan 14 (plans 14) : File:Beer can face - Flickr - chidorian.jpg",
+      "plan 1 (plans 1) : File:Crushed cans (9691248780).jpg",
+      "plan 2 (plans 2) : File:Mountain bicycle.jpg",
+      "plan 3 (plans 3) : File:Crushed can recycling mounds (cropped).jpg",
+      "plan 4 (plans 4) : File:USMC-110114-M-2664B-059.jpg",
+      "plan 5 (plans 5) : File:Soda cans for sale (Hoogvliet), Kleiwegkwartier, Rotterdam (2022) 02.jpg",
+      "plan 6 (plans 6) : File:Cans on display at the Beer Can Museum.jpg",
+      "plan 7 (plans 7) : File:Lucky Lager Can.JPG",
+      "plan 8 (plans 8) : File:Opening a Beer Can 1963.jpg",
+      "plan 9 (plans 9) : File:Picnic in the Woods (Unsplash).jpg",
+      "plan 10 (plans 10) : File:1959 Cadillac.jpg",
+      "plan 11 (plans 11) : File:Ring-Pull-System.jpg",
+      "plan 12 (plans 12) : File:Beverage pull tab.jpg",
+      "plan 13 (plans 13) : File:Beer can pop-top display, Budweiser Brewery,jpg (cropped).jpg",
       "plan 14 (plans 14) : File:Beer can face - Flickr - chidorian.jpg"
     ],
     "miniature": false,
-    "dossier_avance": "data/controle_claude/RdLhX-4hoVM"
+    "dossier_avance": "data/controle_claude/dj8kl4a2b2w"
   }
 ]
