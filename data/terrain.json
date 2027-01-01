@@ -1,108 +1,6 @@
 [
  {
   "date": "2026-12-27",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "La capture 11 est un quasi-doublon de la capture 9 (même balai mécanique sur fond vert)."
- },
- {
-  "date": "2026-12-27",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Le texte ne tient pas clairement la promesse du titre (« 3 secrets cachés ») : il enchaîne deux anecdotes, l'âge du casting, le box-office et la date de diffusion de la série sans "
- },
- {
-  "date": "2026-12-27",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Promesse du titre non tenue : le titre annonce « 3 secrets cachés » sur les films, mais le texte enchaîne 5 informations disparates sans révéler de véritables secrets (anecdotes tr"
- },
- {
-  "date": "2026-12-27",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Inexactitudes dans le texte : Daniel Radcliffe avait 11 ans lors du casting et du tournage en 2000 (et non « environ 10 ans ») ; l'affirmation selon laquelle les 2 premiers épisode"
- },
- {
-  "date": "2026-12-27",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Doublon visuel : les captures 10 et 11 utilisent exactement la même photo de J. K. Rowling."
- },
- {
-  "date": "2026-12-27",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Panneau parasite coupé en capture 3 (« RIVET DRIVE » avec un long texte anglais explicatif) et décalage entre l'image et la voix off (vitrine de librairie en capture 5 alors que le"
- },
- {
-  "date": "2026-12-27",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Le texte ne tient pas la promesse du titre (« 3 secrets cachés » sur les films) : il égrène des faits connus ou sans lien (origine du livre dans le train, sortie du tome 3, box-off"
- },
- {
-  "date": "2026-12-27",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Répétition visuelle importante : les captures 9, 10 et 11 dupliquent respectivement les captures 8, 2 et 3, ce qui donne un montage répétitif et peu professionnel."
- },
- {
-  "date": "2026-12-27",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Décalage entre images et propos : J. K. Rowling apparaît sur les chiffres du box-office et la série 2026 (captures 8-9) au lieu du passage sur l'invention du sorcier, et Daniel Rad"
- },
- {
-  "date": "2026-12-27",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Lisibilité gênée sur la capture 7 : le sous-titre « ANS AU DÉBUT » se superpose à de gros textes anglais en noir et blanc du journal."
- },
- {
-  "date": "2026-12-27",
-  "agent": "controle_final",
-  "type": "short",
-  "remarque": "Présence d'une pancarte de musée très visible (« Dame Maggie Smith 1934 - 2024 ») sur les captures 2 et 10."
- },
- {
-  "date": "2026-12-27",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un hall de bibliothèque et non l'avant-première du film de 2001."
- },
- {
-  "date": "2026-12-27",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un costume d'exposition et non Daniel Radcliffe en 2001."
- },
- {
-  "date": "2026-12-27",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Masque de carnaval géant non pertinent pour le sujet."
- },
- {
-  "date": "2026-12-27",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Dessin d'amateur ne montrant pas la chouette Hedwige."
- },
- {
-  "date": "2026-12-27",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Figurants en costume sans rapport avec la chouette Hedwige."
- },
- {
-  "date": "2026-12-27",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Image d'un tableau de classe hors sujet."
- },
- {
-  "date": "2026-12-27",
   "agent": "controle_image",
   "type": "short",
   "remarque": "image rejetée : Image hors sujet : montre un gratte-ciel moderne la nuit, sans aucun rapport avec Harry Potter ou les lentilles de contact."
@@ -1798,5 +1696,107 @@
   "agent": "controle_final",
   "type": "short",
   "remarque": "Incohérence entre les images répétées et le texte historique"
+ },
+ {
+  "date": "2027-01-01",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Image hors sujet : montre un train de marchandises au lieu d'une usine de recyclage de canettes en aluminium."
+ },
+ {
+  "date": "2027-01-01",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Image hors sujet : montre un dépôt d'ordures dans le désert au lieu d'une ligne de fabrication de canettes."
+ },
+ {
+  "date": "2027-01-01",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Image hors sujet : montre la façade d'un bâtiment ancien parisien au lieu de la première bière en canette de 1935."
+ },
+ {
+  "date": "2027-01-01",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Image hors sujet : montre des jouets fabriqués à partir de canettes découpées au lieu d'un ouvre-boîte perçant du métal."
+ },
+ {
+  "date": "2027-01-01",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Image hors sujet : montre une devanture de magasin ancien au lieu d'un pique-nique à la fin des années 1950."
+ },
+ {
+  "date": "2027-01-01",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Image hors sujet : montre un réchaud artisanal fait avec le bas d'une canette au lieu de la difficulté d'ouvrir une canette sans outil."
+ },
+ {
+  "date": "2027-01-01",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre un train sur des rails au lieu d'une usine de recyclage de canettes en aluminium (erreur de recherche d'archive sur le terme 'canette')."
+ },
+ {
+  "date": "2027-01-01",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image montre l'intérieur d'un loft en bois au lieu d'une ligne de production de canettes en aluminium."
+ },
+ {
+  "date": "2027-01-01",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Erreur d'homonymie : l'image montre un immeuble de la rue des Canettes à Paris au lieu d'une canette de boisson."
+ },
+ {
+  "date": "2027-01-01",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Erreur d'homonymie : l'image montre la rue des Canettes à Paris (archive Wikimedia) au lieu d'une canette de boisson."
+ },
+ {
+  "date": "2027-01-01",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Erreur d'homonymie : l'image montre un document d'archive sur la rue des Canettes à Paris au lieu d'une canette de boisson."
+ },
+ {
+  "date": "2027-01-01",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Erreur d'homonymie : l'image montre une cour ancienne de la rue des Canettes à Paris au lieu d'une canette de boisson."
+ },
+ {
+  "date": "2027-01-01",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Image contenant du texte factice généré par IA (« RED TREB ») alors qu'une photo réelle était demandée."
+ },
+ {
+  "date": "2027-01-01",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Anachronisme flagrant : montre une canette de soda moderne (Boga Light) avec paille pour illustrer la première bière de 1935."
+ },
+ {
+  "date": "2027-01-01",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Anachronisme : montre une canette moderne à languette fixe (et Nutri-Score) pour une phrase expliquant qu'il fallait un ouvre-boîte perforateur à l'époque."
+ },
+ {
+  "date": "2027-01-01",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Anachronisme et hors sujet : montre des canettes modernes tenue en main au lieu de l'ouverture d'une canette ancienne au perforateur."
+ },
+ {
+  "date": "2027-01-01",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Hors sujet : l'image montre une rondelle métallique de bricolage posée au sol au lieu d'une languette à anneau de canette (pull tab)."
  }
 ]
