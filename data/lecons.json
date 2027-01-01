@@ -1,12 +1,6 @@
 {
   "regles": [
     {
-      "regle": "La question ouverte ou le choix moral va dans le commentaire épinglé ; la dernière phrase du Short est l'appel à l'abonnement du modèle (décision d'Anthony, 30/11).",
-      "pour": "tous",
-      "depuis": "2026-11-29",
-      "source": "stratège (bilan du lundi)"
-    },
-    {
       "regle": "Hypothèse à tester (pas prouvée sur la chaîne) : le fil des Shorts se joue dans la 1re seconde ; montrer dès la 1re image un sujet que tout Français reconnaît (monument, événement, souvenir commun).",
       "pour": "veilleur",
       "preuve": "Aucune preuve valable : l'ancienne preuve venait des 4 Shorts de l'ancien modèle, exclus par Anthony le 30/11. À vérifier sur les Shorts du pilote actuel (plus de 72 h).",
@@ -382,6 +376,27 @@
       "pour": "controle",
       "depuis": "2026-12-31",
       "source": "bilan Claude du 31/12"
+    },
+    {
+      "pour": "scenariste",
+      "regle": "Le texte répond au titre dès les premières phrases : un titre « 670 canettes pour un vélo » exige cette phrase dite et sourcée ; pas d'histoire du mot (« un vase », « une mesure de bière ») à sa place.",
+      "preuve": "01/01, Short Canette (02/01).",
+      "depuis": "2027-01-01",
+      "source": "bilan Claude du 01/01"
+    },
+    {
+      "pour": "verificateur",
+      "regle": "Si la phrase qui porte le chiffre du titre est imprécise, la corriger (retirer « aujourd'hui », « exactement ») avec la source, jamais la retirer en laissant le titre ; sinon titre_tenu = false.",
+      "preuve": "01/01, Short Canette (02/01).",
+      "depuis": "2027-01-01",
+      "source": "bilan Claude du 01/01"
+    },
+    {
+      "pour": "directeur_artistique",
+      "regle": "Objet courant (canette) : chaque plan montre l'objet réel à l'époque de la phrase (nom de fichier anglais : drink can, pull tab, stay-on tab, church key) ; jamais un vase ni un dessin répété.",
+      "preuve": "01/01, Short Canette (02/01).",
+      "depuis": "2027-01-01",
+      "source": "bilan Claude du 01/01"
     }
   ]
 }

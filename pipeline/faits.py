@@ -586,6 +586,18 @@ def compte_non_tenu(titre: str, phrases: list[str]) -> str:
     return f"« {m[0]} » promis à l'écran : annoncer chacun (« Premier…, Deuxième… ») ou changer le titre"
 
 
+def chiffre_du_titre_absent(titre: str, phrases: list[str], sujet: str = "") -> str:
+    """01/01 (Short Canette) : « 670 boîtes pour 1 vélo » gardé à l'écran et sur YouTube alors que le vérificateur avait
+    retiré la seule phrase des 670 canettes. Un chiffre du titre doit être DIT par la voix off (« 1 » = « un » ; le numéro
+    qui fait partie du nom du sujet, « Apollo 11 », ne compte pas). Vide = titre tenu."""
+    dits = {v for v, _, _ in _nombres(" . ".join(str(p) for p in phrases or []))}
+    nom = {v for v, _, _ in _nombres(sujet or "")}
+    for v, _, _ in _nombres(titre or ""):
+        if v != "1" and v not in dits and v not in nom:
+            return f"« {v} » promis par le titre : la voix off ne le dit jamais (ajouter la phrase sourcée ou changer de titre)"
+    return ""
+
+
 def promesse_sans_preuve(texte: str, script: str = "") -> bool:
     t, s = _plat(texte), _plat(script)
     return bool(_SANS_PREUVE.search(t)) or any(re.search(m, t) and not re.search(a, s) for m, a in _PENAL)

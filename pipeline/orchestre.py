@@ -1073,7 +1073,8 @@ class Pilote:
                 raise RuntimeError(f"texte refusé avant fabrication : {', '.join(bloquants)}")
             script = {**script, "phrases": [faits.corriger_accords(str(p)) for p in script["phrases"]]}  # 20/12
             defauts = faits.defauts_texte(script["phrases"], self._sources(sujet).get("complet", ""), nom_sujet)
-            promis = faits.compte_non_tenu(str(script.get("titre_ecran") or ""), script["phrases"])  # 27/12
+            promis = (faits.compte_non_tenu(str(script.get("titre_ecran") or ""), script["phrases"])  # 27/12
+                      or faits.chiffre_du_titre_absent(str(script.get("titre_ecran") or ""), script["phrases"], nom_sujet))
             if promis:
                 self.faits.setdefault("titre_non_tenu", promis)
             if self.faits.get("titre_non_tenu"):  # 12/12 : vu seulement au contrôle final, voix et images perdues
@@ -1111,6 +1112,10 @@ class Pilote:
                         raise RuntimeError(f"titre écran avec un chiffre absent des sources : « {te} »")
                     log(f"  titre écran « {te} » remplacé par « {alt} » (chiffre non sourcé)")
                     script = {**script, "titre_ecran": alt}
+                # 01/01 : dernier filet (phrase retirée par la réparation ci-dessus, ou titre de remplacement)
+                if faits.chiffre_du_titre_absent(str(script.get("titre_ecran") or ""), script["phrases"], nom_sujet):
+                    log(f"  titre écran « {script.get('titre_ecran')} » : chiffre jamais dit → titre neutre")
+                    script = {**script, "titre_ecran": self._titre_neutre(sujet)}
                 reprise.garder(self.type_video, sujet, {"script": script})
                 return script
             log(f"  ! contrôle du texte par le code : {len(defauts)} défaut(s) — {defauts[0][:120]}")
@@ -1290,6 +1295,14 @@ class Pilote:
                             trouves.setdefault(c["id"], c)
                         if len(trouves) >= (len(imgs) if historique else len(phrases)):
                             break
+                    # 01/01 (Short Canette : Commons « trop occupé » 10 min, 4 fichiers pour 12 plans ; déjà vu sur les
+                    # longues) : fichiers LIÉS au sujet (article, catégorie), lus sans le moteur de recherche
+                    if len(trouves) < len(imgs):
+                        articles = [str(sujet.get("wiki") or ""), *(getattr(self, "sources_wiki", None) or [])[:4]]
+                        for c in medias.reservoir(str(sujet.get("sujet") or ""), anglais, n=len(imgs),
+                                                  exclus=set(trouves),
+                                                  wiki="|".join(a for a in articles if a and a != "-")):
+                            trouves.setdefault(c["id"], c)
                     archives.append(list(trouves.values()))
             return prendre(x, archives[0], archive=True)
 
@@ -1514,6 +1527,12 @@ class Pilote:
         if str(script.get("commentaire_youtube") or "").strip():  # 27/12 : question fausse du plan B (Harry Potter)
             t["commentaire"] = str(script["commentaire_youtube"]).strip()
         titre = str(t.get("titre") or script.get("titre_ecran") or sujet.get("sujet") or "").strip()
+        nom = str(sujet.get("sujet") or "")
+        if faits.chiffre_du_titre_absent(titre_short(titre), script.get("phrases") or [], nom):  # 01/01
+            ecran = str(script.get("titre_ecran") or "")
+            titre = ecran if ecran and not faits.chiffre_du_titre_absent(ecran, script.get("phrases") or [], nom) \
+                else self._titre_neutre(sujet)
+            log(f"  titre YouTube avec un chiffre jamais dit → « {titre} »")
         t["titre"] = titre_short(titre)
         de_banque = [x for x in imgs or [] if str(x.get("media_id") or "").startswith(("pexels", "pixabay"))]
         banque = imgs is None or bool(de_banque)

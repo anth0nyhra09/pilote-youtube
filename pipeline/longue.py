@@ -1361,6 +1361,11 @@ class PiloteLong(Pilote):
                        ).strip()[:100]
         titre = casse_titre(titre, [plan.get("titre_travail") or "", str(sujet.get("sujet") or ""),
                                     " ".join(c["titre"] for c in chapitres)] + [" ".join(x) for x in textes])
+        dites, nom = [x for t_ in textes for x in t_], str(sujet.get("sujet") or "")
+        if faits.chiffre_du_titre_absent(titre, dites, nom):  # 01/01 (d33) : un chiffre du titre est dit par la voix
+            secours = [str(sujet.get("titre_provisoire") or ""), str(plan.get("titre_travail") or ""), nom]
+            titre = next((s for s in secours if s and not faits.chiffre_du_titre_absent(s, dites, nom)), nom)[:100]
+            log(f"  titre avec un chiffre jamais dit → « {titre} »")
         return self._textes_suite(t, titre, sujet, chapitres, plans, credits_musique)
 
     def _cm_long(self, sujet: dict, plan: dict, textes: list[list[str]], analyse: dict, chapitres: list[dict]) -> dict:
