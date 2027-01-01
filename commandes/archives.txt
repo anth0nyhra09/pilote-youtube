@@ -1,7 +1,9 @@
-portrait: Bicycle | pull tab | can | Fahrrad | pulltab
-Bicycle | bicycle
-Mountain bicycle | bicycle
-Pull tabs ground | pulltab
-Pulltab
-Aluminium beverage can | can
-Beer can 1935 | can
+portrait: ring | pull | tab | can | beer | bicycle | opener
+Drinking can ring-pull tab
+Ring pull | ring
+Abreisslasche | Abreisslasche
+Pull ring can litter | ring
+Beer can litter beach | can
+Bicycle portrait vertical | bicycle
+File:Mountain bicycle.jpg
+File:Bicycle frame mtb hardtail.jpg
