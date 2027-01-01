@@ -7902,7 +7902,7 @@
     "type": "short",
     "date": "2027-01-01",
     "heure": "15:02",
-    "statut": "fabriquee",
+    "statut": "programmee",
     "jour_utc": "2027-01-01",
     "pour": "2027-01-02",
     "format": "fait_choc",
@@ -7925,12 +7925,14 @@
     "url": "https://youtube.com/shorts/dj8kl4a2b2w",
     "heure_prevue": "2027-01-02T17:30:00Z",
     "controle_claude": {
-      "etat": "en_attente",
+      "etat": "valide",
       "motifs": [
         "vidéo retouchée : nouvelle relecture obligatoire"
       ],
       "dossier": "data/controle_claude/dj8kl4a2b2w",
-      "depuis": "2027-01-01T14:51:33Z"
+      "depuis": "2027-01-01T14:51:33Z",
+      "decide_le": "2027-01-01T14:55:15Z",
+      "note": "01/01 : Short Canette (02/01). Texte refait et vérifié (2 sources), 14 images remplacées, planche complète vue, titre tenu, crédits sains. 1er contrôle : corrigée."
     },
     "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nTu le savais, pour le vélo ?",
     "temps_s": 1416,
@@ -7974,6 +7976,7 @@
       "plan 14 (plans 14) : File:Beer can face - Flickr - chidorian.jpg"
     ],
     "miniature": false,
-    "dossier_avance": "data/controle_claude/dj8kl4a2b2w"
+    "dossier_avance": "data/controle_claude/dj8kl4a2b2w",
+    "publication": "2027-01-02T17:30:00Z"
   }
 ]
