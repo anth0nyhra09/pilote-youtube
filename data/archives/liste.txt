@@ -1,30 +1,34 @@
-R1 Bicycle | bicycle → 6
-  R1.1 Bicycle reflections [File:Bicycle reflections.jpg]
-  R1.2 Jackdaw on bicycle handle bars Bustation Amsterdam Sloterdijk 2016-09-12-6540 [File:Jackdaw on bicycle handle bars Bustation Amsterdam Sloterdijk 2016-09-12-6540.jpg]
-  R1.3 Parked bicycle with graffitied building facade and doors in Amsterdam [File:Parked bicycle with graffitied building facade and doors in Amsterdam.jpg]
-  R1.4 Bicycle in the Meuse River Maastricht [File:Bicycle in the Meuse River Maastricht.jpg]
-  R1.5 Bicycle crankset Shimano 105 R7000 (chainring 50-34, length 172.5mm, 11 speed) [File:Bicycle crankset Shimano 105 R7000 (chainring 50-34, length 172.5mm, 11 speed).jpg]
-  R1.6 Commuting by bicycle [File:Commuting by bicycle.jpg]
-R2 Mountain bicycle | bicycle → 6
-  R2.1 Mountain bicycle [File:Mountain bicycle.jpg]
-  R2.2 A rigid fork mountain bicycle [File:A rigid fork mountain bicycle.JPG]
-  R2.3 Bicycle at the Cycling Event, Priory Park - geograph.org.uk - 556628 [File:Bicycle at the Cycling Event, Priory Park - geograph.org.uk - 556628.jpg]
-  R2.4 Bicycle frame mtb hardtail [File:Bicycle frame mtb hardtail.jpg]
-  R2.5 Bukhangang Bicycle Path 1 [File:Bukhangang Bicycle Path 1.jpg]
-  R2.6 Bike frame on a specialist mountain bike [File:Bike frame on a specialist mountain bike.jpg]
-R3 Pull tabs ground | pulltab → 0
-R4 Pulltab → 0
-R5 Aluminium beverage can | can → 6
-  R5.1 Aluminium can model 1 N [File:Aluminium can model 1 N.PNG]
-  R5.2 Aluminium can model 1 J [File:Aluminium can model 1 J.PNG]
-  R5.3 DIY Beverage-can alcohol burner [File:DIY Beverage-can alcohol burner.jpg]
-  R5.4 Beverage pull tab [File:Beverage pull tab.jpg]
-  R5.5 Coca-cola 50cl can - Italia [File:Coca-cola 50cl can - Italia.jpg]
-  R5.6 Can.KuromatsuSarsaparilla [File:Can.KuromatsuSarsaparilla.jpg]
-R6 Beer can 1935 | can → 6
-  R6.1 Beer can (blue) [File:Beer can (blue).jpg]
-  R6.2 Beer can chicken [File:Beer can chicken.jpg]
-  R6.3 Beer can face - Flickr - chidorian [File:Beer can face - Flickr - chidorian.jpg]
-  R6.4 Beer can pop-top display, Budweiser Brewery,jpg (cropped) [File:Beer can pop-top display, Budweiser Brewery,jpg (cropped).jpg]
-  R6.5 Beer can, Ramackan - geograph.org.uk - 3227299 [File:Beer can, Ramackan - geograph.org.uk - 3227299.jpg]
-  R6.6 Beer can chicken 3 [File:Beer can chicken 3.jpg]
+R1 Drinking can ring-pull tab → 6
+  R1.1 HK soft drink 芬達 Fanta Orange Flavoured Soda n metal can easy pull ring key October 2024 R [File:HK soft drink 芬達 Fanta Orange Flavoured Soda n metal can easy pull ring key October 2024 R12S 01.jpg]
+  R1.2 Drinking can ring-pull tab [File:Drinking can ring-pull tab.jpg]
+  R1.3 JP 日本 Japan 沖繩 OKINAWA 沖繩美麗海水族館 Okinawa Churaumi Aquarium 禮品店 shop 汽水 soft drink metal can [File:JP 日本 Japan 沖繩 OKINAWA 沖繩美麗海水族館 Okinawa Churaumi Aquarium 禮品店 shop 汽水 soft drink metal can 拉環 Ring-pull tab January 2025 R12S 01.jpg]
+  R1.4 JP 日本 Japan 沖繩 OKINAWA 沖繩美麗海水族館 Okinawa Churaumi Aquarium 禮品店 shop 汽水 soft drink metal can [File:JP 日本 Japan 沖繩 OKINAWA 沖繩美麗海水族館 Okinawa Churaumi Aquarium 禮品店 shop 汽水 soft drink metal can 拉環 Ring-pull tab January 2025 R12S 02.jpg]
+  R1.5 JP 日本 Japan 沖繩 OKINAWA 沖繩美麗海水族館 Okinawa Churaumi Aquarium 禮品店 shop 汽水 soft drink metal can [File:JP 日本 Japan 沖繩 OKINAWA 沖繩美麗海水族館 Okinawa Churaumi Aquarium 禮品店 shop 汽水 soft drink metal can 拉環 Ring-pull tab January 2025 R12S 03.jpg]
+  R1.6 HK soft drink 芬達 Fanta Orange Flavoured Soda n metal can easy pull ring key October 2024 R [File:HK soft drink 芬達 Fanta Orange Flavoured Soda n metal can easy pull ring key October 2024 R12S 02.jpg]
+R2 Ring pull | ring → 6
+  R2.1 Pull the ring up - geograph.org.uk - 6758787 [File:Pull the ring up - geograph.org.uk - 6758787.jpg]
+  R2.2 Made from ring pulls by the Purple Community Fund in the Philippines [File:Made from ring pulls by the Purple Community Fund in the Philippines.jpg]
+  R2.3 Pull the Plug - Ring the Change - geograph.org.uk - 6748384 [File:Pull the Plug - Ring the Change - geograph.org.uk - 6748384.jpg]
+  R2.4 HK soft drink 芬達 Fanta Orange Flavoured Soda n metal can easy pull ring key October 2024 R [File:HK soft drink 芬達 Fanta Orange Flavoured Soda n metal can easy pull ring key October 2024 R12S 01.jpg]
+  R2.5 Beverage pull tab [File:Beverage pull tab.jpg]
+  R2.6 Ring-Pull-System [File:Ring-Pull-System.jpg]
+R3 Abreisslasche | Abreisslasche → 0
+R4 Pull ring can litter | ring → 6
+  R4.1 HK soft drink 芬達 Fanta Orange Flavoured Soda n metal can easy pull ring key October 2024 R [File:HK soft drink 芬達 Fanta Orange Flavoured Soda n metal can easy pull ring key October 2024 R12S 01.jpg]
+  R4.2 Beverage pull tab [File:Beverage pull tab.jpg]
+  R4.3 Ring cap [File:Ring cap.jpg]
+  R4.4 Drinking can ring-pull tab [File:Drinking can ring-pull tab.jpg]
+  R4.5 HK soft drink 芬達 Fanta Orange Flavoured Soda n metal can easy pull ring key October 2024 R [File:HK soft drink 芬達 Fanta Orange Flavoured Soda n metal can easy pull ring key October 2024 R12S 02.jpg]
+  R4.6 JP 日本 Japan 沖繩 OKINAWA 沖繩美麗海水族館 Okinawa Churaumi Aquarium 禮品店 shop 汽水 soft drink metal can [File:JP 日本 Japan 沖繩 OKINAWA 沖繩美麗海水族館 Okinawa Churaumi Aquarium 禮品店 shop 汽水 soft drink metal can 拉環 Ring-pull tab January 2025 R12S 02.jpg]
+R5 Beer can litter beach | can → 6
+  R5.1 BEER CANS IN KILLINEY (1424846664) [File:BEER CANS IN KILLINEY (1424846664).jpg]
+  R5.2 A COLLECTION OF BEER CANS (1424845406) [File:A COLLECTION OF BEER CANS (1424845406).jpg]
+  R5.3 Beer can (blue) [File:Beer can (blue).jpg]
+  R5.4 Beer can chicken [File:Beer can chicken.jpg]
+  R5.5 Beer can face - Flickr - chidorian [File:Beer can face - Flickr - chidorian.jpg]
+  R5.6 Beer can pop-top display, Budweiser Brewery,jpg (cropped) [File:Beer can pop-top display, Budweiser Brewery,jpg (cropped).jpg]
+R6 Bicycle portrait vertical | bicycle → 0
+R7 File:Mountain bicycle.jpg → 1
+  R7.1 Mountain bicycle [File:Mountain bicycle.jpg]
+R8 File:Bicycle frame mtb hardtail.jpg → 1
+  R8.1 Bicycle frame mtb hardtail [File:Bicycle frame mtb hardtail.jpg]
