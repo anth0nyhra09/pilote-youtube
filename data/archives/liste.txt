@@ -1,43 +1,9 @@
-R1 Kiddicraft | Kiddicraft → 6
-  R1.1 Kiddicraft - Billie and His Barrels [File:Kiddicraft - Billie and His Barrels.jpg]
-  R1.2 Kiddicraft-Klim-Bim [File:Kiddicraft-Klim-Bim.jpg]
-  R1.3 Kiddicraft Bricks Bottom [File:Kiddicraft Bricks Bottom.jpg]
-  R1.4 Kiddicraft Compatibility Multi [File:Kiddicraft Compatibility Multi.jpg]
-  R1.5 Kiddicraft Lego Comparison Detail [File:Kiddicraft Lego Comparison Detail.jpg]
-  R1.6 Kiddicraft Set No 1 [File:Kiddicraft Set No 1.jpg]
-R2 Kiddicraft Self-Locking Building Bricks | brick → 0
-R3 Hilary Page toy | Page → 3
-  R3.1 Bri-Plax Interlocking Building Cubes - Hilary Fisher Page 1939 [File:Bri-Plax Interlocking Building Cubes - Hilary Fisher Page 1939.jpg]
-  R3.2 Self-Locking Building Bricks, 4x2 underside, A Hilary Page Design (Kiddicraft 1947) [File:Self-Locking Building Bricks, 4x2 underside, A Hilary Page Design (Kiddicraft 1947).jpg]
-  R3.3 Silver medicine spoon, Europe, 1701-1900 [File:Silver medicine spoon, Europe, 1701-1900 Wellcome L0058607.jpg]
-R4 Ole Kirk Christiansen | Christiansen → 5
-  R4.1 Ole Kirk Christiansen, 1957 [File:Ole Kirk Christiansen, 1957.jpg]
-  R4.2 Ole Kirk Christiansen famille [File:Ole Kirk Christiansen famille.png]
-  R4.3 Ole Kirks Hus 02 [File:Ole Kirks Hus 02.jpg]
-  R4.4 Ole Kirks Hus 01 [File:Ole Kirks Hus 01.jpg]
-  R4.5 Ole Christiansen Give [File:Ole Christiansen Give.png]
-R5 LEGO Automatic Binding Bricks | Binding → 5
-  R5.1 Lego ABB windows [File:Lego ABB windows.jpg]
-  R5.2 ABB bricks A [File:ABB bricks A.jpg]
-  R5.3 ABB bricks B [File:ABB bricks B.jpg]
-  R5.4 ABB bricks C [File:ABB bricks C.jpg]
-  R5.5 ABB 700f [File:ABB 700f.jpg]
-R6 Lego brick underside tubes | Lego → 6
-  R6.1 Lego brick built out of Legos [File:Lego brick built out of Legos.jpg]
-  R6.2 Lego brick construction [File:Lego brick construction.jpg]
-  R6.3 Lego bricks [File:Lego bricks.jpg]
-  R6.4 Lego bricks (banner) [File:Lego bricks (banner).jpg]
-  R6.5 Lego bricks (cropped) [File:Lego bricks (cropped).jpg]
-  R6.6 Lego bricks at Manchester School of Art - geograph.org.uk - 4243279 [File:Lego bricks at Manchester School of Art - geograph.org.uk - 4243279.jpg]
-R7 Lego brick 2x4 | Lego → 6
-  R7.1 Lego brick built out of Legos [File:Lego brick built out of Legos.jpg]
-  R7.2 Lego brick construction [File:Lego brick construction.jpg]
-  R7.3 Lego bricks [File:Lego bricks.jpg]
-  R7.4 Lego bricks (banner) [File:Lego bricks (banner).jpg]
-  R7.5 Lego bricks (cropped) [File:Lego bricks (cropped).jpg]
-  R7.6 Lego bricks at Manchester School of Art - geograph.org.uk - 4243279 [File:Lego bricks at Manchester School of Art - geograph.org.uk - 4243279.jpg]
-R8 Lego red brick | Lego → 2
-  R8.1 Lego red eye [File:Lego red eye.jpg]
-  R8.2 Lego red eye 2 [File:Lego red eye 2.jpg]
-R9 Lego wooden toys Billund 1930s | Lego → 0
-R10 Lego bricks colourful | Lego → 0
+R1 US3005282 toy building brick | brick → 0
+R2 Lego patent 1958 | brick → 5
+  R2.1 US3005282A Toy building brick (1958 filed, 1961 published) by Christiansen Godtfred Kirk - [File:US3005282A Toy building brick (1958 filed, 1961 published) by Christiansen Godtfred Kirk - Lego brick, p.2, Fig. 7~12.png]
+  R2.2 US3005282A Toy building brick (1958 filed, 1961 published) by Christiansen Godtfred Kirk - [File:US3005282A Toy building brick (1958 filed, 1961 published) by Christiansen Godtfred Kirk - Lego brick, p.1, Fig. 1~6.png]
+  R2.3 US Patent Drawings - unknown, Fender Broadcaster (1951), Tupperware (1954), Yo-yo (1866),  [File:US Patent Drawings - unknown, Fender Broadcaster (1951), Tupperware (1954), Yo-yo (1866), Lego brick (1961), Edison light bulb (1880), Eli Whitney's cotton gin (1794), iPod (2008) - National Museum of American History (2015-10-13 by Kazuhisa OTSUBO).jpg]
+  R2.4 Danmarks Tekniske Museum - Lego bricks [File:Danmarks Tekniske Museum - Lego bricks.jpg]
+  R2.5 LEGO display, Deutsche Museum, München (8194869177) [File:LEGO display, Deutsche Museum, München (8194869177).jpg]
+R3 Lego brick underside | Lego → 1
+  R3.1 Self-Locking Building Bricks, 4x2 underside, A Hilary Page Design (Kiddicraft 1947) [File:Self-Locking Building Bricks, 4x2 underside, A Hilary Page Design (Kiddicraft 1947).jpg]
