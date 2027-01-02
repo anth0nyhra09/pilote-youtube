@@ -38,6 +38,8 @@ def photo_de_drame(texte: str, demande: str = "") -> bool:
 def _norm(*textes) -> str:
     t = " ".join(str(x or "") for x in textes)
     t = t.replace("\u2019", "'").replace("\u2018", "'").replace("\u02bc", "'")  # audit 06/12 : « d’otages » (apostrophe courbe)
+    # 02/01 (Short Lego : « Billund (1949‑2022) » lu « 19492022 » : sujet non daté, 18 images IA, 0 photo) : tirets typographiques
+    t = re.sub("[\u2010-\u2015\u2212]", "-", t)
     t = unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode().lower()
     return re.sub(r"\s+", " ", t)
 

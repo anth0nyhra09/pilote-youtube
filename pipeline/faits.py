@@ -456,7 +456,22 @@ def corriger_accords(texte: str) -> str:
         adj = _FEM_MASC[m.group(3).lower()]
         return m.group(1) + m.group(2) + (adj.capitalize() if m.group(3)[0].isupper() else adj)
 
-    return _ACCORD.sub(corrige, texte or "")
+    return _sans_nom_anglais(_ACCORD.sub(corrige, texte or ""))
+
+
+# 02/01 (Short Lego : « The Lego Group fabrique… » lu tel quel par la voix française, l'article de Wikipédia le nomme ainsi)
+_SOCIETE_ANGLAISE = re.compile(r"(\b[Dd]e |\b[Àà] )?\bThe ([A-ZÉ][\w’'-]*) (?:Group|Company)\b")
+
+
+def _sans_nom_anglais(texte: str) -> str:
+    def franc(m: re.Match) -> str:
+        avant = (m.group(1) or "").strip().lower()
+        mot = {"de": "du", "à": "au"}.get(avant, "le")
+        if m.start() == 0:
+            mot = mot.capitalize()
+        return f"{mot} groupe {m.group(2)}"
+
+    return _SOCIETE_ANGLAISE.sub(franc, texte)
 
 
 def fautes_accord(phrases: list[str]) -> list[str]:

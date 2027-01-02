@@ -1,27 +1,6 @@
 {
   "regles": [
     {
-      "regle": "Hypothèse à tester (pas prouvée sur la chaîne) : le fil des Shorts se joue dans la 1re seconde ; montrer dès la 1re image un sujet que tout Français reconnaît (monument, événement, souvenir commun).",
-      "pour": "veilleur",
-      "preuve": "Aucune preuve valable : l'ancienne preuve venait des 4 Shorts de l'ancien modèle, exclus par Anthony le 30/11. À vérifier sur les Shorts du pilote actuel (plus de 72 h).",
-      "depuis": "2026-11-30",
-      "source": "bilan Claude du 29/11, requalifiée le 30/11"
-    },
-    {
-      "regle": "Shorts : aucun format n'est encore prouvé avec le pilote actuel. « POV : tu… » et « avant/après » sont tous deux en test ; verdict après 3 Shorts de plus de 72 h pour chacun.",
-      "pour": "tous",
-      "preuve": "Les 4 Shorts POV de l'ancien modèle ne comptent plus (Anthony 30/11). Seul Short du pilote actuel mesuré : Tunnel sous la Manche (avant/après), 884 vues en moins de 24 h — à confirmer après 72 h.",
-      "depuis": "2026-11-30",
-      "source": "bilan Claude du 29/11, corrigée le 30/11"
-    },
-    {
-      "regle": "Ne jamais conclure sur une vidéo trop jeune : moins de 24 h pour un Short, moins de 72 h pour une longue (Anthony, 02/12 : « 72 h est trop long » pour les Shorts, qui se jouent dans les premières heures). Comparer à âge égal (vues par jour, % regardé, abonnés pour 1 000 vues engagées).",
-      "pour": "tous",
-      "preuve": "Short Tunnel sous la Manche jugé « 12 vues, échec » 1 h après sa sortie ; il a apporté environ 6 abonnés le jour même (Anthony, 29/11).",
-      "depuis": "2026-11-29",
-      "source": "Anthony + Claude, 29/11"
-    },
-    {
       "regle": "Hypothèse à tester (pas encore prouvée) : le contraste « avant/après » sur un sujet connu des Français accroche mieux en Short.",
       "pour": "scenariste",
       "preuve": "(Tunnel sous la Manche, 1er Short « avant/après » : 884 vues en moins de 24 h, 29 j'aime, meilleur départ de la chaîne ; à confirmer après 72 h.) Une seule vidéo, moins de 72 h : ne pas généraliser.",
@@ -397,6 +376,27 @@
       "preuve": "01/01, Short Canette (02/01).",
       "depuis": "2027-01-01",
       "source": "bilan Claude du 01/01"
+    },
+    {
+      "pour": "scenariste",
+      "regle": "Chaque phrase se comprend seule : jamais « il » sans le nom dit avant, jamais un événement sans son année, jamais un nom de société en anglais (« The Lego Group ») ; la question de l'accroche reçoit sa réponse dans le texte.",
+      "preuve": "02/01, Short Lego refusé.",
+      "depuis": "2027-01-02",
+      "source": "bilan Claude du 02/01"
+    },
+    {
+      "pour": "verificateur",
+      "regle": "Corriger sans amputer : si la date ou le nom ne tient pas, récrire toute la phrase avec un autre fait sourcé ; un compte qui change (nombre de parcs Legoland) se vérifie à la date d'aujourd'hui.",
+      "preuve": "02/01, Short Lego : « dix parcs » (11), Star Wars sans année.",
+      "depuis": "2027-01-02",
+      "source": "bilan Claude du 02/01"
+    },
+    {
+      "pour": "directeur_artistique",
+      "regle": "Jouet ou marque connue (Lego) : des photos réelles de l'objet nommé (briques, boîtes d'époque, usine), jamais des petites voitures de la marque à la place des briques, ni la même photo sur la moitié des plans.",
+      "preuve": "02/01, Short Lego : 6 images pour 12 plans.",
+      "depuis": "2027-01-02",
+      "source": "bilan Claude du 02/01"
     }
   ]
 }

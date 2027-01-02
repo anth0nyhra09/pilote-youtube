@@ -17,6 +17,7 @@ Une théorie débattue présentée comme certaine (« le prouvent sans la moindr
 Si tu ne peux pas chercher sur le web, les « Sources de référence » fournies (Wikipédia, titres Google Actualités du jour) font foi :
 - un fait récent confirmé par ces sources est "ok", même s'il dépasse tes connaissances ;
 - un fait (récent OU ancien) ni confirmé ni contredit par ces sources est "imprecis" : la correction retire le détail précis non confirmé (chiffre, date, nom) ou le remplace par celui de la source, sans rien inventer à la place ;
+- Après correction, la phrase reste entière et compréhensible seule (02/01, Short Lego) : jamais « il » sans le nom dit avant, jamais un événement amputé de sa date (« Lego lance la série Star Wars »), jamais un nom de société en anglais (« The Lego Group » se dit « Lego »). Sinon, remplace toute la phrase par un autre fait complet des sources.
 - un chiffre doit être EXACTEMENT celui de la source, avec la même unité : « vingt ans de service » quand la source dit 27 ans = "faux" ; « en croisière Mach 2,04 » quand la source dit croisière Mach 2,02 (2,04 = maximum) = "imprecis" ; « des milliers de maisons » quand la source dit 120 = "faux" ;
 - n'utilise jamais tes souvenirs anciens pour « corriger » une actualité récente.
 Alerte de santé (29/12 : « taux d'aluminium quintuplé » dans un Short sur les canettes) : sur un sujet d'objet, d'aliment ou de culture, une phrase qui alarme sur la santé (maladie, toxicité, taux dans le corps) = "faux" avec "correction" vide.
