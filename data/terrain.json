@@ -1,239 +1,5 @@
 [
  {
-  "date": "2026-12-27",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Image hors sujet : montre un gratte-ciel moderne la nuit, sans aucun rapport avec Harry Potter ou les lentilles de contact."
- },
- {
-  "date": "2026-12-27",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Lien avec la phrase non évident : simple vue de branches d'arbre en forêt sans aucune chouette visible."
- },
- {
-  "date": "2026-12-27",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : Image hors sujet : montre un relief en pierre sans aucun lien avec les bougies volant à Poudlard ou les effets spéciaux."
- },
- {
-  "date": "2026-12-27",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre un panneau végétal et non la première du film."
- },
- {
-  "date": "2026-12-27",
-  "agent": "controle_image",
-  "type": "short",
-  "remarque": "image rejetée : L'image montre la pierre philosophale mal cadrée au lieu de la première du film."
- },
- {
-  "date": "2026-12-28",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → En avion, le hublot se compose de trois vitres en plastique superposées."
- },
- {
-  "date": "2026-12-28",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Ce minuscule orifice logé au bas de la vitre passe souvent inaperçu auprès du public."
- },
- {
-  "date": "2026-12-28",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Chaque niveau de cette structure en plastique possède des propriétés physiques bien spécifiques."
- },
- {
-  "date": "2026-12-28",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Dans cet assemblage de vitres en plastique, chaque élément assure la sécurité du vol."
- },
- {
-  "date": "2026-12-28",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Ce transfert de pression garantit que la vitre extérieure supporte l'essentiel de la charge mécanique."
- },
- {
-  "date": "2026-12-28",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → À 10 000 mètres d'altitude, la pression entre l'intérieur et l'extérieur présente un fort écart."
- },
- {
-  "date": "2026-12-28",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Un petit trou est percé dans la vitre du milieu de la structure."
- },
- {
-  "date": "2026-12-28",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Ce petit trou permet notamment d'éviter la formation de buée entre les vitres."
- },
- {
-  "date": "2026-12-28",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Le trou équilibre la pression entre l'espace séparant les vitres et la cabine."
- },
- {
-  "date": "2026-12-28",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → En altitude, la pression entre l'intérieur de la cabine et l'extérieur présente un fort écart."
- },
- {
-  "date": "2026-12-28",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Grâce à ce petit trou, la vitre extérieure supporte l'essentiel de la charge liée à la pression."
- },
- {
-  "date": "2026-12-28",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → L'équilibre de pression permet d'assumer la charge sur la vitre extérieure."
- },
- {
-  "date": "2026-12-28",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase faux → à retirer"
- },
- {
-  "date": "2026-12-28",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase faux → à retirer"
- },
- {
-  "date": "2026-12-28",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Cette petite ouverture est directement visible dans la partie inférieure du hublot."
- },
- {
-  "date": "2026-12-28",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Le hublot est constitué de trois couches distinctes séparant la cabine de l'extérieur."
- },
- {
-  "date": "2026-12-28",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Et si cette apparente anomalie participait en réalité à la sécurité globale de la structure ?"
- },
- {
-  "date": "2026-12-28",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Cette petite perforation suscite souvent des interrogations chez les voyageurs."
- },
- {
-  "date": "2026-12-28",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → La présence de cette petite ouverture intrigue souvent les personnes non averties."
- },
- {
-  "date": "2026-12-28",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Le trou est percé uniquement dans la vitre du milieu et ne touche pas la vitre extérieure."
- },
- {
-  "date": "2026-12-28",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Cette petite ouverture est directement visible sur la vitre du milieu du hublot."
- },
- {
-  "date": "2026-12-28",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Ce trou d'équilibrage permet également d'éviter la formation de buée entre les vitres."
- },
- {
-  "date": "2026-12-28",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Ces trois vitres superposées sont fabriquées dans un matériau plastique transparent."
- },
- {
-  "date": "2026-12-28",
-  "agent": "verificateur",
-  "type": "longue",
-  "remarque": "phrase imprecis → Abonnez-vous pour découvrir d'autres secrets sur la conception des avions."
- },
- {
-  "date": "2026-12-28",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucune image ne montre le trou minuscule mentionné."
- },
- {
-  "date": "2026-12-28",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucune image ne montre le trou minuscule mentionné."
- },
- {
-  "date": "2026-12-28",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucune image ne montre le trou minuscule mentionné."
- },
- {
-  "date": "2026-12-28",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucune image ne montre le trou minuscule mentionné."
- },
- {
-  "date": "2026-12-28",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : L'encre dans l'eau est trop abstraite pour les couches."
- },
- {
-  "date": "2026-12-28",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucun instrument ne montre la pression atmosphérique."
- },
- {
-  "date": "2026-12-28",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucune image ne montre le petit trou d'équilibrage."
- },
- {
-  "date": "2026-12-28",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucun technicien n'est visible en train d'inspecter un hublot."
- },
- {
-  "date": "2026-12-28",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Les usines montrées ne concernent pas la fabrication aéronautique."
- },
- {
-  "date": "2026-12-28",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Les images montrent des objets modernes sans rapport avec le hublot."
- },
- {
   "date": "2026-12-28",
   "agent": "controle_medias",
   "type": "longue",
@@ -1798,5 +1564,239 @@
   "agent": "controle_image",
   "type": "short",
   "remarque": "image rejetée : Hors sujet : l'image montre une rondelle métallique de bricolage posée au sol au lieu d'une languette à anneau de canette (pull tab)."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → The Lego Group fabrique des briques à verrouillage depuis 1949 à Billund."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → En 1981, Lego rachète discrètement les droits de Kiddicraft pour 45 000 £."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Les pièces sont produites avec une précision de dix micromètres."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → En 2008, un faible nombre de briques par million est jugé défectueux."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → C'est à cause de la crise, de la guerre et d'un incendie que Christiansen s'est tourné vers le plastique."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Après les avoir testées auprès de ses enfants, il commercialise les briques en 1954."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → En 2008, le nombre de pièces défectueuses était estimé à une vingtaine de briques par million."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → L'incendie de son usine, la guerre et la mauvaise qualité du bois ont poussé Christiansen vers le plastique."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Le nombre de pièces défectueuses est estimé à seulement quelques briques par million."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → En 1981, Lego rachète discrètement les droits de Kiddicraft pour 45 000 £."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Lego lance la série LEGO Star Wars, licence cinématographique."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Lego ouvre Legoland Californie, son parc aux États‑Unis."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Dix parcs d'attractions Legoland ont été développés sous la marque Lego."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Les briques sont déformées et semblent fusionner avec le bois (aspect fondu/IA)."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Texte incohérent et illisible sur la boîte de jouets."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Les briques ne ressemblent pas au produit Kiddicraft original et ont un aspect de savon ou de cire."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Le document contient du texte incohérent et des caractères aléatoires."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Texte incohérent sur l'écran de l'outil de mesure numérique."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Le casque du Stormtrooper est déformé et comporte une inscription parasite 'HIGH'."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : La texture de la brique est organique et poreuse, ressemblant à de l'éponge ou de l'os plutôt qu'à du plastique lisse."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : La main de l'enfant est déformée (doigts fusionnés en forme de griffe)."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Les briques montrées ont des tubes internes (système Lego), alors que les briques Kiddicraft de 1947 étaient creuses en dessous."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Le texte 'Kiddicraft' est mal orthographié ('Kilddie') et l'aspect est trop artificiel."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Le vaisseau spatial est une forme abstraite et incohérente qui ne ressemble ni au Faucon Millenium ni à un set Lego officiel."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Le casque du Stormtrooper est asymétrique et déformé (aspect IA raté)."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Anatomie de la brique incohérente (4 tubes internes pour une brique de format 2x2, design inexistant chez Lego)"
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Mains et doigts déformés avec des jointures surnuméraires (IA)"
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : L'image ne montre pas la caractéristique distinctive mentionnée (le dessous creux sans tubes) indispensable pour illustrer la différence entre Kiddicraft et Lego"
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Image hors sujet (montre des jouets en bois anciens alors que la phrase parle du lancement de la gamme Star Wars)"
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Image hors sujet (montre des blocs de bois alors que la phrase parle de la licence Star Wars)"
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "controle_image",
+  "type": "short",
+  "remarque": "image rejetée : Visage de la personne en arrière-plan fortement déformé (IA)"
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "La capture 6 montre une usine robotisée ultra-moderne pour illustrer un rachat datant de 1981 (anachronisme)."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "La capture 8 montre un village médiéval européen alors que le texte mentionne explicitement la série LEGO Star Wars."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Trop d'images d'ambiance (9, 10, 11) : le quota maximum est de 2 pour 12 captures."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "La capture 9 montre la Lego House alors que le texte parle des parcs Legoland (sujets différents)."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "La seconde moitié de la vidéo (plans 8 à 12) n'est qu'une répétition des images précédentes."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Les sujets importants cités (Star Wars, Legoland, Mattel) ne sont jamais montrés à l'écran."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Les voitures miniatures (7, 12) sont hors sujet pour illustrer la précision ou les coulisses."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "controle_final",
+  "type": "short",
+  "remarque": "Décalage important : l'image de précision (6) s'affiche sur le texte du prix (45 000 £)."
  }
 ]
