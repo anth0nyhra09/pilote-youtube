@@ -1,2 +1,2 @@
-retoucher
-2027-01-02 15h55 : plan 2 (texte coupé) et plan 13
+controle-claude
+2027-01-02 16h05 : valider le Short Lego du 03/01
