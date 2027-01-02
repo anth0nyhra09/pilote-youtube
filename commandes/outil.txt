@@ -1,2 +1,2 @@
 controle-claude
-2027-01-01 16h02 : valider le Short Canette du 02/01
+2027-01-02 15h : refuser le Short Lego du 03/01 (texte refait)
