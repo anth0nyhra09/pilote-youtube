@@ -8104,19 +8104,16 @@
     "plans": 15,
     "titre": "Lego n'a pas inventé la brique Lego 🧱",
     "raison": "images sans rapport avec le sujet (captures 7, 8, 9, 12); Images 7 à 15 inacceptables.; Répétition massive d'images déjà vues (11=3, 12=9, 13=4, 14=5, 15=6).; Capture 7 : décor de bureau moderne avec sculpture géante pour illustrer l'année 1949 (anachronisme).; Capture 8 : montre des pièces techniqu",
-    "video_id": "mxxeV7kFD4M",
-    "url": "https://youtube.com/shorts/mxxeV7kFD4M",
+    "video_id": "umVtAQimD1A",
+    "url": "https://youtube.com/shorts/umVtAQimD1A",
     "heure_prevue": "2027-01-03T17:30:00Z",
     "controle_claude": {
       "etat": "en_attente",
       "motifs": [
-        "à corriger par Claude : images sans rapport avec le sujet (captures 7, 8, 9, 12); Images 7 à 15 inacceptables.; Répétition massive d'images déjà vues (11=3, 12=9, 13=4, 14=5, 15=6).; Capture 7 : décor de bureau moderne avec sculpture géante pour illustrer l'année 1949 (anachronisme).; Capture 8 : montre des pièces techniqu",
-        "images sans rapport avec le sujet (captures 7, 8, 9, 12)",
-        "plan B (modèles légers) : relecture de Claude obligatoire",
-        "texte fourni par Claude : relecture"
+        "vidéo retouchée : nouvelle relecture obligatoire"
       ],
-      "dossier": "data/controle_claude/mxxeV7kFD4M",
-      "depuis": "2027-01-02T14:20:49Z"
+      "dossier": "data/controle_claude/umVtAQimD1A",
+      "depuis": "2027-01-02T14:31:31Z"
     },
     "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nTu le savais, pour la brique Lego ?",
     "temps_s": 914,
@@ -8126,6 +8123,27 @@
       "gemini-2.5-flash-preview-tts": 1,
       "gemini-3-flash-preview": 5,
       "gemini-3.5-flash-lite": 5
-    }
+    },
+    "retouchee_de": "mxxeV7kFD4M",
+    "video_origine": "mxxeV7kFD4M",
+    "retouches": [
+      "plan 1 (plans 1) : File:Lego bricks.jpg",
+      "plan 2 (plans 2) : File:Self-Locking Building Bricks, 4x2 underside, A Hilary Page Design (Kiddicraft 1947).jpg",
+      "plan 3 (plans 3) : File:Kiddicraft Set No 1.jpg",
+      "plan 4 (plans 4) : File:Kiddicraft Compatibility Multi.jpg",
+      "plan 5 (plans 5) : File:Ole Kirk Christiansen, 1957.jpg",
+      "plan 6 (plans 6) : File:Kiddicraft Bricks Bottom.jpg",
+      "plan 7 (plans 7) : File:ABB bricks C.jpg",
+      "plan 8 (plans 8) : File:ABB bricks A.jpg",
+      "plan 9 (plans 9) : File:US3005282A Toy building brick (1958 filed, 1961 published) by Christiansen Godtfred Kirk - Lego brick, p.1, Fig. 1~6.png",
+      "plan 10 (plans 10) : File:Kiddicraft Lego Comparison Detail.jpg",
+      "plan 11 (plans 11) : File:ABB bricks B.jpg",
+      "plan 12 (plans 12) : File:Danmarks Tekniske Museum - Lego bricks.jpg",
+      "plan 13 (plans 13) : File:Bri-Plax Interlocking Building Cubes - Hilary Fisher Page 1939.jpg",
+      "plan 14 (plans 14) : File:Kiddicraft Set No 1.jpg",
+      "plan 15 (plans 15) : File:Lego bricks.jpg"
+    ],
+    "miniature": false,
+    "dossier_avance": "data/controle_claude/umVtAQimD1A"
   }
 ]
