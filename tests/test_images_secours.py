@@ -273,5 +273,15 @@ verifie("recherche presque vide : les fichiers liés au sujet complètent, aucun
         and len({str(x["fichier"]) for x in imgs}) == 16)
 lies[0] = 0
 
+# 02/01 (Short Lego) : assez de photos au départ, puis des refus du contrôle image vident la réserve
+lies[0] = 16
+rejeter[:] = [0, 1, 2]
+imgs = fabrique(16)
+verifie("réserve vidée par les refus : les fichiers liés remplacent, aucune photo en double",
+        isinstance(imgs, list) and len(imgs) == 16 and len({str(x["fichier"]) for x in imgs}) == 16
+        and sum(str(x.get("media_id", "")).startswith("lie-") for x in imgs) == 3)
+rejeter.clear()
+lies[0] = 0
+
 shutil.rmtree(dossier, ignore_errors=True)
 sys.exit(1 if erreurs else 0)

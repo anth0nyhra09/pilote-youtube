@@ -411,3 +411,7 @@ Rien n'est supprimé : chercher le titre avec `grep -n "titre" docs/journal_arch
 ## 01/01/2027 (16 h) — Contrôle : Short Canette du 02/01 refait et validé (18 h 30) ; Short du 01/01 et longue du 02/01 prêts
 - 1er contrôle : Short Canette : corrigée (« 670 » du titre jamais dit, Wikimedia saturé = 4 images en boucle → `faits.chiffre_du_titre_absent`, fichiers liés aussi pour un Short, `test_titre_chiffre`, `test_images_secours`, 3 leçons ; texte vérifié et 14 images).
 - Reste : Wikimedia « trop occupé » tout le run (78 refus) ; piste à essayer sur une vidéo : recherche de secours hors Wikimedia (Openverse).
+
+## 02/01/2027 (16 h) — Contrôle : Short Lego du 03/01 refusé, refait et programmé (18 h 30) ; Short et longue du 02/01 prêts
+- 1er contrôle : Short Lego : corrigée (tiret typographique « 1949‑2022 » → sujet non daté, 18 images IA, et texte « lite » amputé → `securite._norm`, consigne vérificateur, `test_short_lego` ; texte vérifié, `short forcer`, 15 images replacées).
+- Wikimedia « trop occupé » (déjà vu le 01/01) : les fichiers liés complètent aussi après les refus d'images (`orchestre.py`, `test_images_secours`) ; 4 leçons.

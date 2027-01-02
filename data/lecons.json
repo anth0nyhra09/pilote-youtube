@@ -1,13 +1,6 @@
 {
   "regles": [
     {
-      "regle": "Hypothèse à tester (pas encore prouvée) : le contraste « avant/après » sur un sujet connu des Français accroche mieux en Short.",
-      "pour": "scenariste",
-      "preuve": "(Tunnel sous la Manche, 1er Short « avant/après » : 884 vues en moins de 24 h, 29 j'aime, meilleur départ de la chaîne ; à confirmer après 72 h.) Une seule vidéo, moins de 72 h : ne pas généraliser.",
-      "depuis": "2026-11-30",
-      "source": "autopsie du 30/11, corrigée par le bilan Claude"
-    },
-    {
       "regle": "Durée des Shorts : ~40 s (35 à 45 s, 8 à 10 phrases) depuis le Short du 03/12 (décision d'Anthony, 02/12). Personne ne la change avant le verdict du Statisticien (expérience shorts_duree : « moins d'1 min » contre « 1 min et plus »).",
       "pour": "tous",
       "preuve": "Les 3 Shorts de 60 s et plus (Malpasset 77 s : 41 vues, annonce Titanic 75 s : 9, Short du 02/12 60 s : 0) contre 1 153 vues pour le Tunnel (36 s). Indice (1 contre 3), pas une preuve ; une règle « 35-45 s » tirée le 30/11 d'un seul Short de moins de 24 h avait été retirée.",
@@ -395,6 +388,13 @@
       "pour": "directeur_artistique",
       "regle": "Jouet ou marque connue (Lego) : des photos réelles de l'objet nommé (briques, boîtes d'époque, usine), jamais des petites voitures de la marque à la place des briques, ni la même photo sur la moitié des plans.",
       "preuve": "02/01, Short Lego : 6 images pour 12 plans.",
+      "depuis": "2027-01-02",
+      "source": "bilan Claude du 02/01"
+    },
+    {
+      "pour": "controle",
+      "regle": "Short : une photo large qui porte un texte (boîte, gravure) est coupée au centre ; prendre un fichier qui reste lisible en vertical et le vérifier sur la planche.",
+      "preuve": "02/01, Short Lego : « A Hilary Page Design » réduit à « ARY ESIG ».",
       "depuis": "2027-01-02",
       "source": "bilan Claude du 02/01"
     }

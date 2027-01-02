@@ -1284,6 +1284,16 @@ class Pilote:
         noms = list(dict.fromkeys(n for n in noms if n))
         verrou_archive = threading.Lock()
         archives: list[list[dict]] = []
+        lies_lus: list[bool] = []
+
+        def ajouter_lies(trouves: dict[str, dict]) -> None:
+            """01/01 (Short Canette : Commons « trop occupé » 10 min, 4 fichiers pour 12 plans ; déjà vu sur les
+            longues) : fichiers LIÉS au sujet (article, catégorie), lus sans le moteur de recherche. Une seule fois."""
+            lies_lus.append(True)
+            articles = [str(sujet.get("wiki") or ""), *(getattr(self, "sources_wiki", None) or [])[:4]]
+            for c in medias.reservoir(str(sujet.get("sujet") or ""), anglais, n=len(imgs), exclus=set(trouves),
+                                      wiki="|".join(a for a in articles if a and a != "-")):
+                trouves.setdefault(c["id"], c)
 
         def archive(x: dict) -> bool:
             with verrou_archive:
@@ -1295,15 +1305,18 @@ class Pilote:
                             trouves.setdefault(c["id"], c)
                         if len(trouves) >= (len(imgs) if historique else len(phrases)):
                             break
-                    # 01/01 (Short Canette : Commons « trop occupé » 10 min, 4 fichiers pour 12 plans ; déjà vu sur les
-                    # longues) : fichiers LIÉS au sujet (article, catégorie), lus sans le moteur de recherche
                     if len(trouves) < len(imgs):
-                        articles = [str(sujet.get("wiki") or ""), *(getattr(self, "sources_wiki", None) or [])[:4]]
-                        for c in medias.reservoir(str(sujet.get("sujet") or ""), anglais, n=len(imgs),
-                                                  exclus=set(trouves),
-                                                  wiki="|".join(a for a in articles if a and a != "-")):
-                            trouves.setdefault(c["id"], c)
+                        ajouter_lies(trouves)
                     archives.append(list(trouves.values()))
+            if prendre(x, archives[0], archive=True):
+                return True
+            # 02/01 (Short Lego : réserve suffisante au départ, vidée par les refus du contrôle image → les mêmes photos
+            # sur la moitié des plans) : les fichiers liés viennent aussi APRÈS, quand plus rien n'est libre
+            with verrou_archive:
+                if not lies_lus:
+                    trouves = {c["id"]: c for c in archives[0]}
+                    ajouter_lies(trouves)
+                    archives[0][:] = list(trouves.values())
             return prendre(x, archives[0], archive=True)
 
         # noms complets acceptés (medias.pertinent) : le nom anglais exact du directeur artistique, l'article, le sujet
