@@ -1,4 +1,11 @@
-portrait: picnic | pique-nique
-Family picnic | picnic
-Picnic 1950s | picnic
-Picnic in the park | picnic
+portrait: lego | kiddicraft | brick
+Kiddicraft | Kiddicraft
+Kiddicraft Self-Locking Building Bricks | brick
+Hilary Page toy | Page
+Ole Kirk Christiansen | Christiansen
+LEGO Automatic Binding Bricks | Binding
+Lego brick underside tubes | Lego
+Lego brick 2x4 | Lego
+Lego red brick | Lego
+Lego wooden toys Billund 1930s | Lego
+Lego bricks colourful | Lego
