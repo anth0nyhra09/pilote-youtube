@@ -1,0 +1,15 @@
+plan 1 : 0.0 s
+plan 2 : 3.8 s
+plan 3 : 8.3 s
+plan 4 : 10.8 s
+plan 5 : 13.1 s
+plan 6 : 15.4 s
+plan 7 : 18.2 s
+plan 8 : 20.6 s
+plan 9 : 23.4 s
+plan 10 : 26.6 s
+plan 11 : 29.3 s
+plan 12 : 32.2 s
+plan 13 : 34.7 s
+plan 14 : 36.8 s
+plan 15 : 39.3 s
