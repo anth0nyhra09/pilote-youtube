@@ -1,132 +1,6 @@
 [
  {
   "date": "2026-12-28",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucun plan ne montre l'espace entre les couches du hublot."
- },
- {
-  "date": "2026-12-28",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucune image ne montre l'intérieur d'une cabine pressurisée."
- },
- {
-  "date": "2026-12-28",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Équipement de laboratoire médical sans rapport avec un banc d'essai."
- },
- {
-  "date": "2026-12-28",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Encre abstraite dans l'eau, aucun rapport avec la résine acrylique."
- },
- {
-  "date": "2026-12-28",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Bulles de savon gelées, pas de givre sur une paroi."
- },
- {
-  "date": "2026-12-28",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Paysage ou femme photographiant, aucune vue thermique présente."
- },
- {
-  "date": "2026-12-28",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Parapente en basse altitude, pas la stratosphère ni milieu hostile."
- },
- {
-  "date": "2026-12-28",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Fenêtres de bâtiments civils, pas un hublot de sous-marin."
- },
- {
-  "date": "2026-12-28",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Aucune image ne montre d'inspection technique ou de hangar."
- },
- {
-  "date": "2026-12-28",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Images abstraites sans rapport avec la résine ou l'aéronautique."
- },
- {
-  "date": "2026-12-28",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Sujets hors-propos (décharge, concert, entrepôt) sans lien structurel."
- },
- {
-  "date": "2026-12-28",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Grains de café et fleurs totalement hors sujet."
- },
- {
-  "date": "2026-12-28",
-  "agent": "controle_medias",
-  "type": "longue",
-  "remarque": "plan sans image valable : Lait et eau versés sans rapport avec le plastique."
- },
- {
-  "date": "2026-12-28",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : "
- },
- {
-  "date": "2026-12-28",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : "
- },
- {
-  "date": "2026-12-28",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : "
- },
- {
-  "date": "2026-12-28",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : "
- },
- {
-  "date": "2026-12-28",
-  "agent": "controle_image",
-  "type": "longue",
-  "remarque": "image rejetée : "
- },
- {
-  "date": "2026-12-28",
-  "agent": "controle_final_long",
-  "type": "longue",
-  "remarque": "Capture 11 : Utilisation d'une voiture ancienne pour un chapitre sur l'altitude (10km), ce qui est incohérent et hors sujet."
- },
- {
-  "date": "2026-12-28",
-  "agent": "controle_final_long",
-  "type": "longue",
-  "remarque": "Capture 36 : Image abstraite sans rapport direct avec la technique des hublots."
- },
- {
-  "date": "2026-12-28",
-  "agent": "controle_final_long",
-  "type": "longue",
-  "remarque": "Capture 39 : Image d'une tasse de café totalement hors sujet."
- },
- {
-  "date": "2026-12-28",
   "agent": "controle_final_long",
   "type": "longue",
   "remarque": "Trop d'images de type 'ambiance' (19/60), dépassant le quota d'un quart."
@@ -1798,5 +1672,131 @@
   "agent": "controle_final",
   "type": "short",
   "remarque": "Décalage important : l'image de précision (6) s'affiche sur le texte du prix (45 000 £)."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Sais-tu pourquoi les poils en soie de porc n'étaient pas hygiéniques avant 1938 ?"
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Sans un trempage dans l'eau de Javel, l'ustensile n'était pas idéal pour ton hygiène."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Dès le 24 février 1938, cette fibre synthétique au diamètre constant remplace les poils naturels."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Bref, le trempage à l'eau de Javel servait alors à désinfecter l'objet."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Les anciens modèles étaient de vrais nids à bactéries."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Aujourd'hui, tes filaments souples mesurent entre 20 et 25 centièmes de millimètre pour protéger ton émail."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Le 24 février 1938, cette fibre synthétique au diamètre constant commence à remplacer les poils naturels."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Les poils naturels étaient en fait creux, ce qui favorisait la prolifération des bactéries."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Sans un trempage dans l'eau de Javel, ce modèle de 1885 n'était pas idéal pour l'hygiène."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Les poils de porc de Sibérie étaient creux, favorisant la prolifération des bactéries."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase faux → à retirer"
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → DuPont résout ce problème en 1938 en introduisant pour la première fois la fibre de nylon."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Commercialisée par DuPont, cette invention en nylon finit par transformer l'hygiène bucco-dentaire."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Commercialisée par DuPont, cette invention en nylon s'impose grâce à son usage obligatoire chez les militaires."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Les filaments souples mesurent entre 20 et 25 centièmes de millimètre pour ne pas agresser l'émail."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Avant 1938, cet objet peu répandu abritait des micro-organismes sans que tu le saches."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Cette invention en nylon s'impose grâce à son usage obligatoire chez les militaires."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Avant 1945, cet objet peu répandu abritait des micro-organismes dans ses poils naturels."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Le brossage quotidien s'impose après la Seconde Guerre mondiale car il était obligatoire chez les militaires."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Avant 1945, le brossage quotidien était peu répandu et les poils naturels abritaient des bactéries."
+ },
+ {
+  "date": "2027-01-02",
+  "agent": "verificateur",
+  "type": "short",
+  "remarque": "phrase imprecis → Cette matière synthétique plus hygiénique empêche la prolifération des bactéries."
  }
 ]
