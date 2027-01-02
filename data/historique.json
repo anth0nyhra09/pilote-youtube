@@ -7996,7 +7996,7 @@
     "type": "short",
     "date": "2027-01-02",
     "heure": "01:57",
-    "statut": "fabriquee",
+    "statut": "reserve",
     "jour_utc": "2027-01-02",
     "pour": "2027-01-03",
     "format": "mystere",
@@ -8020,7 +8020,7 @@
     "url": "https://youtube.com/shorts/Ho7M9ZDhIyI",
     "heure_prevue": "2027-01-03T17:30:00Z",
     "controle_claude": {
-      "etat": "en_attente",
+      "etat": "refuse",
       "motifs": [
         "à corriger par Claude : images sans rapport avec le sujet (captures 7, 8, 9, 10, 11, 12); La seconde moitié de la vidéo (plans 8 à 12) n'est qu'une répétition des images précédentes.; Les sujets importants cités (Star Wars, Legoland, Mattel) ne sont jamais montrés à l'écran.; Les voitures miniatures (7, 12) sont hors sujet",
         "images sans rapport avec le sujet (captures 7, 8, 9, 10, 11, 12)",
@@ -8028,9 +8028,10 @@
         "plan B (modèles légers) : relecture de Claude obligatoire"
       ],
       "dossier": "data/controle_claude/Ho7M9ZDhIyI",
-      "depuis": "2027-01-02T01:08:36Z"
+      "depuis": "2027-01-02T01:08:36Z",
+      "decide_le": "2027-01-02T13:58:45Z",
+      "note": "02/01 : Short Lego (03/01), plan B « lite » : accroche jamais répondue, « il » sans nom, « dix parcs » faux (11), Star Wars sans année, 6 photos pour 12 plans (petites voitures). Essayé : couper/retoucher = texte toujours décousu ; texte à refaire (d31 c) : script vérifié forcé."
     },
-    "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nCombien as-tu de boîtes de Lego chez toi ?",
     "temps_s": 695,
     "neurones": 4790,
     "appels_llm": 22,
@@ -8049,7 +8050,10 @@
     "pour_enfants": false,
     "envoi": "processed",
     "rejet": null,
-    "stats_le": "2027-01-02T08:16+00:00"
+    "stats_le": "2027-01-02T08:16+00:00",
+    "verrouillee": true,
+    "a_supprimer": true,
+    "supprimee": "2027-01-02T13:58:45Z"
   },
   {
     "type": "short",
