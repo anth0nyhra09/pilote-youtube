@@ -8084,7 +8084,7 @@
     "type": "short",
     "date": "2027-01-02",
     "heure": "15:05",
-    "statut": "fabriquee",
+    "statut": "programmee",
     "jour_utc": "2027-01-02",
     "pour": "2027-01-03",
     "format": "fait_choc",
@@ -8108,12 +8108,14 @@
     "url": "https://youtube.com/shorts/608myvcpc3I",
     "heure_prevue": "2027-01-03T17:30:00Z",
     "controle_claude": {
-      "etat": "en_attente",
+      "etat": "valide",
       "motifs": [
         "vidéo retouchée : nouvelle relecture obligatoire"
       ],
       "dossier": "data/controle_claude/608myvcpc3I",
-      "depuis": "2027-01-02T14:34:31Z"
+      "depuis": "2027-01-02T14:34:31Z",
+      "decide_le": "2027-01-02T14:35:45Z",
+      "note": "02/01 : Short Lego (03/01). Texte vérifié (lego.com, Wikipedia Hilary Page, S. Eilers), 15 plans replacés sur leurs phrases, planche complète vue, titre tenu, crédits sains. 1er contrôle : corrigée."
     },
     "commentaire_en_attente": "▶ Nos vidéos complètes sont sur la chaîne\nTu le savais, pour la brique Lego ?",
     "temps_s": 914,
@@ -8159,6 +8161,7 @@
       "plan 15 (plans 15) : File:Lego bricks.jpg"
     ],
     "miniature": false,
-    "dossier_avance": "data/controle_claude/608myvcpc3I"
+    "dossier_avance": "data/controle_claude/608myvcpc3I",
+    "publication": "2027-01-03T17:30:00Z"
   }
 ]
